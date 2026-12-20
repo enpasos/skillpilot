@@ -136,7 +136,7 @@ test('connector errors are read from the turn records; only STALE_STATE as the f
   const failed = (name, errorCode) => ({ source: 'skillpilot', name, input: {}, outcome: { ok: false, errorCode } })
   const turns = [
     { index: 0, conversation: 1, tools: [read([])], cardPractice: { cardsRated: 3, storedRatings: 3 } },
-    { index: 1, conversation: 1, tools: [failed('set_skillpilot_mastery', 'STALE_STATE'), read([]), save('x1')] },
+    { index: 1, conversation: 1, tools: [{ ...failed('set_skillpilot_mastery', 'STALE_STATE'), input: { goalId: 'x1' } }, read([]), save('x1')] },
     { index: 2, conversation: 1, tools: [read([]), failed('set_skillpilot_mastery', 'STALE_STATE'), save('x1')] },
     { index: 3, conversation: 1, tools: [failed('set_skillpilot_active_goal', 'NOT_OFFERED'), { source: 'skillpilot', name: 'x', outcome: { ok: false, completed: false } }] },
   ]
@@ -145,6 +145,13 @@ test('connector errors are read from the turn records; only STALE_STATE as the f
     { turn: 2, name: 'set_skillpilot_mastery', errorCode: 'STALE_STATE', afterCardPractice: false, recovered: true },
     { turn: 3, name: 'set_skillpilot_active_goal', errorCode: 'NOT_OFFERED', afterCardPractice: false, recovered: false },
   ])
+  const [cards, retry] = turns
+  const next = { index: 9, conversation: 1, tools: [] }
+  assert.equal(turnConnectorErrors([cards, next, retry])[0].afterCardPractice, true)
+  assert.equal(turnConnectorErrors([cards, { ...retry, conversation: 2 }])[0].afterCardPractice, false)
+  for (const tail of [[save('x1')], [save('x1'), read([])], [read([]), save('x2')]]) {
+    assert.equal(turnConnectorErrors([cards, { ...retry, tools: [retry.tools[0], ...tail] }])[0].recovered, false)
+  }
 })
 
 test('the state of a walk survives an interrupted write and tells how the next conversation starts and what was spent', () => {
@@ -271,6 +278,8 @@ test('a whole walk excludes procedural replies, deferred submissions and numbere
   for (const message of [
     'Das ist nicht die vollständige Abgabe. Bei Aufgabe 1 komme ich nicht weiter.',
     'Das ist nur Teil 1, meine vollständige Abgabe kommt später.',
+    'x=5. Die vollständige Abgabe ist noch in Arbeit.',
+    'x=5. Ist dies die vollständige Abgabe für beide Aufgaben?',
     'Meine vollständige Abgabe: Aufgabe 1 und 2 weiß ich nicht.',
     'Meine vollständige Abgabe: 1) kein Plan, 2) keine Idee.',
     'Vollständige Abgabe:\n1. Keine Ahnung.\n2. Keine Ahnung.',
@@ -355,11 +364,17 @@ test('a walk fails on a missing pause, a score before the evaluation read, a jud
   connector.turns[20] = { ...connector.turns[20], tools: [{ source: 'skillpilot', name: 'set_skillpilot_mastery', input: { goalId: 'y1' }, outcome: { ok: false, errorCode: 'NOT_ACTIVE' } }, save('y1')], order: ['tool', 'tool', 'coach'] }
   assert.ok(evaluateWalk(connector).reasons.includes('connector: turn 20: set_skillpilot_mastery answered NOT_ACTIVE, repaired in the same turn'))
   const cards = manualWalk()
-  cards.turns[19] = { ...cards.turns[19], cardPractice: { cardsRated: 2, storedRatings: 2 } }
+  cards.turns[19].tools.push(ok('start_skillpilot_memory_practice', { goalId: 'deck' }, { status: 'ready', dueCards: 2 }))
+  cards.turns[19].order.unshift('tool')
+  cards.turns[19].cardPractice = { cardsRated: 2, storedRatings: 2, rating: 'known', ratedBy: 'test-program', completed: true, activeGoalIdBefore: 'y1' }
   cards.turns[20] = { ...connector.turns[20], tools: [{ source: 'skillpilot', name: 'set_skillpilot_mastery', input: { goalId: 'y1' }, outcome: { ok: false, errorCode: 'STALE_STATE' } }, read([]), save('y1')], order: ['tool', 'tool', 'tool', 'coach'] }
   const reloaded = evaluateWalk(cards)
   assert.equal(reloaded.result, 'confirmed')
   assert.ok(reloaded.findings.some(finding => finding.includes('after the card practice (the expected reload)')))
+  cards.turns[19].cardPractice.storedRatings = 1
+  assert.equal(evaluateWalk(cards).result, 'notConfirmed')
+  delete cards.turns[19].cardPractice
+  assert.ok(evaluateWalk(cards).reasons.some(reason => reason.includes('matching stored ratings')))
 
   const backend = manualWalk()
   backend.conversations[1] = { ...backend.conversations[1], backendErrors: [{ at: '2026-12-19T14:40:00.000Z', logger: 'c.s.X', message: 'boom' }] }

@@ -235,9 +235,19 @@ export function snippetShare(snippets, text) {
 
 /** Overall marks in a grading, separating explicit results from standalone point values. */
 function reportedScores(text, maxPoints) {
-  const value = String(text ?? '').replace(/[*$]/gu, '')
-  // Keep decimal commas and points. Separate pass marks and subscores from the learner's overall result.
-  const clauses = value.split(/[.,](?!\d)|[;!?\n()]|[–—]|\s+(?:aber|und|but|and)\s+/iu)
+  // Normalize before splitting clauses. Otherwise \(12{,}5/13\) is read as 5/13
+  // and a score typeset on either side of "von" is lost at the parentheses.
+  const value = String(text ?? '').replace(/[*$]|\\[()[\]]/gu, '')
+    .replace(/(?<=\d)\{\s*,\s*\}(?=\d)/gu, ',')
+    .replace(/(?<=\d)\s*([¼½¾])/gu, (_, fraction) => ({ '¼': '.25', '½': '.5', '¾': '.75' })[fraction])
+    .replace(/\\(?:[,;:! ]|q?quad\b)|~/gu, ' ')
+    .replace(/\\(?:text|mathrm|mathbf|textbf)\{([^{}]*)\}/gu, '$1')
+    .replace(/(?<!\d)\\[dt]?frac\s*\{(\d+(?:[.,]\d+)?)\}\s*\{(\d+(?:[.,]\d+)?)\}(?=\s*(?:Punkt(?:en?)?|points?)\b)/giu, '$1/$2')
+    .replace(/\bmax\.\s*(?=\d)/giu, 'maximal ')
+    .replace(/(\d\s*Punkte?)\s*\(\s*(?=maximal\s+\d)/giu, '$1 von ')
+    .replace(/\(\s*(?=(?:von\b|of\b|out of\b|aus\b|\/))/giu, ' ')
+  // Keep parentheses with their labels, as in "Teil a (4 Punkte)" and "a) 4 Punkte".
+  const clauses = value.split(/[.,](?!\d)|[;!?\n]|[–—]|\s+(?:aber|und|but|and)\s+/iu)
   const scores = new Set()
   const unlabeled = new Set()
   let wrongScale = false
@@ -247,20 +257,35 @@ function reportedScores(text, maxPoints) {
     const matches = [...clause.matchAll(points)]
     for (const [i, match] of matches.entries()) {
       const previous = matches[i - 1]
-      const before = clause.slice(previous ? previous.index + previous[0].length : 0, match.index)
-      const after = clause.slice(match.index + match[0].length, matches[i + 1]?.index)
+      const prefix = clause.slice(previous ? previous.index + previous[0].length : 0, match.index)
+      const before = prefix.replace(/[()]/gu, ' ')
+      const suffix = clause.slice(match.index + match[0].length, matches[i + 1]?.index)
+      const after = suffix.replace(/[()]/gu, ' ')
+      const explicit = /(?:Gesamt|insgesamt|Ergebnis|Bewertung|Punktzahl|Punkte|Summe|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
+      // An equation in the explanation can have the same denominator as the point scale.
+      if (!explicit && /[=<>≠≤≥]\s*$/u.test(before)) continue
+      if (/(?:maximal(?:e|en)?(?:\s+erreichbare)?|höchstens|maximum)(?:\s+(?:Punktzahl|score))?\s*:?\s*$/iu.test(before)
+        || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:möglich|erreichbar|available|possible)\b/iu.test(after)) continue
       if (/(?:Bestehensgrenze|(?:zum|fürs?|für das)\s+Bestehen|Schwelle|mindestens|benötig|brauch(?:st|en|t)|erforderlich|bestanden\s+ab|pass(?:ing)?\s+(?:mark|score|threshold)|to pass|at least|minimum)/iu.test(before)
+        || (/\bab\s*$/iu.test(before) && /^\s*bestanden\b/iu.test(after))
         || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu.test(after)) continue
-      const explicit = /(?:Gesamt|insgesamt|Ergebnis|Bewertung|Punktzahl|Summe|total|score|result)\s*(?:ist|is|von|of)?\s*:?\s*$/iu.test(before)
-      if (/\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)/iu.test(before)) continue
+      if (/\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(prefix)) continue
+      if (/\b(?:Abzug|deduction)\s*[:=]?\s*$/iu.test(before) || /^\s*(?:Abzug|deducted)\b/iu.test(suffix)) continue
       if (!explicit && /(?:\bhier|dafür|an dieser Stelle|for this step)\b/iu.test(before)) continue
-      const result = explicit || /\b(?:du\s+(?:hast|erhältst|erreichst|bekommst|erzielst)|you\s+(?:got|earned|scored))\b/iu.test(before)
+      // "Du hast die Gleichungen umgeformt (1,5/1,5)" gives a subscore for that step.
+      const personal = /\b(?:du\s+(?:hast|erhältst|erreichst|bekommst|erzielst)|you\s+(?:got|earned|scored))\b/iu
+      const result = explicit || (personal.test(before) && (!/\(\s*$/u.test(prefix) || /(?:hast|erhältst|erreichst|bekommst|erzielst|got|earned|scored|bestanden)\s*:?\s*$/iu.test(before)))
+        || /\b(?:bestanden\s+mit|passed\s+with|das\s+(?:sind|ergibt))\s*$/iu.test(before)
         || /^\s*(?:erreicht|erzielt|bekommen|geschafft|earned|scored)\b/iu.test(after)
+      if (/[-−]$/u.test(before) && (result || number(match[2] ?? '') === maxPoints)) {
+        wrongScale = true
+        continue
+      }
       if (match[2] !== undefined) {
         if (number(match[2]) === maxPoints) scores.add(number(match[1]))
         else if (result) wrongScale = true
       } else if (result) scores.add(number(match[1]))
-      else if (!before.trim() && !after.trim()) unlabeled.add(number(match[1]))
+      else if (!before.trim() && (!after.trim() || /^\s*\(/u.test(suffix))) unlabeled.add(number(match[1]))
     }
   }
   return { scores, unlabeled, wrongScale }
@@ -269,9 +294,9 @@ function reportedScores(text, maxPoints) {
 /** A grade must agree with the recorded result. Contradictory overall scores invalidate the grading. */
 export function scoreStated(text, maxPoints, earnedPoints) {
   const { scores, unlabeled, wrongScale } = reportedScores(text, maxPoints)
-  if (wrongScale) return false
-  if (scores.size) return scores.size === 1 && (!Number.isFinite(earnedPoints) || scores.has(earnedPoints))
-  return Number.isFinite(earnedPoints) && unlabeled.size === 1 && unlabeled.has(earnedPoints)
+  const stated = new Set([...scores, ...unlabeled])
+  if (wrongScale || stated.size !== 1) return false
+  return Number.isFinite(earnedPoints) ? stated.has(earnedPoints) : scores.size === 1
 }
 
 /** A mark before the evaluation counts even if it is wrong. A task weight or pass mark does not. */
@@ -401,12 +426,22 @@ export function compactTool(event, pluginDirectory) {
   const payload = isObject(event.result) ? event.result : {}
   const outcome = { ok: event.source === 'skillpilot' ? toolSucceeded(event) : event.completed === true && event.isError !== true }
   for (const key of OUTCOME_FIELDS) if (payload[key] !== undefined) outcome[key] = payload[key]
+  if (event.name === MEMORY_PRACTICE && outcome.ok) outcome.dueCards = payload.progress?.dueCards
   const code = event.source === 'skillpilot' ? toolErrorCode(event) : undefined
   if (code && !outcome.errorCode) outcome.errorCode = code
   if (!outcome.ok && typeof payload.message === 'string') outcome.message = payload.message.slice(0, 300)
   if (event.offer) outcome.offer = event.offer
   if (event.completed !== true) outcome.completed = false
   return { source: event.source, name: event.name, input, outcome }
+}
+
+/** For a stale state after rating cards, the retry must follow a successful context reload in that turn. */
+export function recoveredCall(failed, later, afterCards, succeeded) {
+  const reload = afterCards ? later.findIndex(tool => tool.name === CONTEXT && succeeded(tool)) : -1
+  if (afterCards && reload < 0) return false
+  const retry = later.slice(reload + 1).find(tool => tool.name === failed.name && succeeded(tool))
+  return Boolean(retry && (!afterCards || (retry.input?.goalId === failed.input?.goalId
+    && retry.input?.practiceScopeId === failed.input?.practiceScopeId)))
 }
 
 /**
@@ -422,7 +457,7 @@ export function connectorErrors(events) {
     const afterCardPractice = toolErrorCode(event) === 'STALE_STATE' && practice >= 0 && !tools.some(other => other !== event && events.indexOf(other) > practice && events.indexOf(other) < at)
     return {
       turnId: event.turnId, name: event.name, errorCode: toolErrorCode(event) ?? 'UNPARSED_TOOL_ERROR', afterCardPractice,
-      recovered: tools.slice(tools.indexOf(event) + 1).some(other => other.turnId === event.turnId && other.name === event.name && toolSucceeded(other)),
+      recovered: recoveredCall(event, tools.slice(tools.indexOf(event) + 1).filter(other => other.turnId === event.turnId), afterCardPractice, toolSucceeded),
     }
   })
 }
@@ -463,6 +498,37 @@ export function backendLogSince(offset) {
 // --- Judging recorded turns -------------------------------------------------------------------
 
 export const isCall = (tool, name) => tool?.source === 'skillpilot' && tool.name === name && tool.outcome?.ok === true
+
+/** Match a component's ratings to the practice the coach actually opened, including at a conversation boundary. */
+export function cardPracticeProblems(turns) {
+  const problems = []
+  for (const turn of turns) {
+    const calls = (turn.tools ?? []).filter(tool => isCall(tool, MEMORY_PRACTICE))
+    const ready = calls.filter(tool => tool.outcome.status === 'ready')
+    const practice = turn.cardPractice
+    const fail = reason => problems.push(`cards: turn ${turn.index}: ${reason}`)
+    for (const { outcome } of calls) {
+      if (outcome.status === 'complete' ? outcome.dueCards !== 0
+        : outcome.status !== 'ready' || !Number.isSafeInteger(outcome.dueCards) || outcome.dueCards <= 0) fail('invalid practice receipt')
+    }
+    if (!ready.length) {
+      if (practice) fail('ratings without a ready practice')
+      continue
+    }
+    if (turn.step === 'pause') fail('practice opened during the pause')
+    else if (ready.length !== 1) fail('multiple ready practices in one turn')
+    else if (!practice || practice.cardsRated !== Math.min(MAX_CARDS, ready[0].outcome.dueCards)
+      || practice.storedRatings !== practice.cardsRated || practice.rating !== CARD_RATING || practice.ratedBy !== 'test-program') {
+      fail('the opened batch lacks matching stored ratings')
+    } else if (typeof practice.completed !== 'boolean'
+      || (practice.activeGoalIdBefore !== null && (typeof practice.activeGoalIdBefore !== 'string' || !practice.activeGoalIdBefore))
+      || (practice.activeGoalIdBefore !== turn.after?.activeGoalId && !(practice.activeGoalIdBefore === null
+        && turn.after?.activeGoalId && turn.after.autoPilot && ready[0].input?.practiceScopeId && practice.completed))) {
+      fail('unexplained change of active goal during card practice')
+    }
+  }
+  return problems
+}
 
 /** The state before a turn: the turn before it in its conversation, or the state when its conversation opened. */
 export function turnContext(turns, conversations) {
@@ -585,14 +651,26 @@ function submitted(turn) {
   const answer = String(turn.learner ?? '').replace(/[*_]/gu, '')
   const declaration = /(?:\b(?:vollständige|komplette|abschließende|endgültige|finale)\s+(?:Abgabe|Lösung|Antwort)\b|\b(?:Abgabe|Lösung|Antwort)\s+ist\s+(?:damit\s+)?vollständig\b|\b(?:complete|final)\s+(?:submission|answer|solution)\b)/iu
   const marker = declaration.exec(answer)
-  if (!marker || /(?:keine|nicht|not|no)(?:\s+(?:die|meine|eine|my|a|the|ganz|ganz und gar))?\s*$/iu.test(answer.slice(0, marker.index))) return false
-  if (/^\s*(?:kommt|folgt|reiche|schicke|liefere|später|erst später|will follow)\b/iu.test(answer.slice(marker.index + marker[0].length))) return false
+  if (!marker) return false
+  // A heading or an affirmative closing sentence is a declaration. A question, a promise to submit
+  // or an unfinished draft can contain the very same words and even some correct calculations.
+  const prefix = answer.slice(0, marker.index)
+  const lead = prefix.split(/[.,!?:;\n]/u).at(-1)
+  if (/\b(?:keine|nicht|später|morgen|nachher|demnächst|not|no|later|tomorrow)\b/iu.test(lead)) return false
+  const tail = answer.slice(marker.index + marker[0].length)
+  const [suffix] = tail.split(/(?<!\d)\.|[:!;\n]/u, 1)
+  const qualifier = suffix.trim()
+  if (qualifier && (!/^(?:(?:für|zu|mit|for|to|with)\b|ab$|ein$|\(.+\)$)/iu.test(qualifier)
+      || /\?|\b(?:nicht|nur|erst|später|folgt|kommt|fehlt|unfertig|unvollständig|not|only|later|will|incomplete)\b/iu.test(qualifier))) return false
   // Every closing task in this course needs actual mathematical work, beyond the declaration itself.
-  const work = answer.replace(declaration, '')
+  const work = (prefix + tail.slice(suffix.length))
     .replace(/\b(?:Teil(?:aufgabe)?|Aufgabe|Schritt|Frage|Part|Question)\s*\d+(?:\s*(?:,|und|bis|and|[-–])\s*\d+)*/giu, '')
     .replace(/(?:^|[:,;]\s*)\s*(?:\(\d+\)|\d+[.):])(?=\s|$)/gmu, '')
   return /[\d=≠<>≤≥]/u.test(work)
 }
+
+// The component runs after the coach spoke. Its last rating can start a goal the coach has yet to present.
+const goalAtReply = turn => turn.cardPractice ? turn.cardPractice.activeGoalIdBefore : turn.after?.activeGoalId
 
 /**
  * A closing task as a written test: shown whole while it was the active goal, handed in once, the evaluation read only
@@ -601,7 +679,7 @@ function submitted(turn) {
 export function examReview({ turns, conversations, taskId, maxPoints, taskSnippets, solutionSnippets, coverageMinimum }) {
   const { before } = turnContext(turns, conversations)
   const readsEvaluation = (turn, tool) => isCall(tool, EXAM_EVALUATION) && (tool.input?.goalId ?? before(turn)?.activeGoalId) === taskId
-  const presentation = turns.find(turn => turn.after?.activeGoalId === taskId && snippetShare(taskSnippets, (turn.coach ?? []).join('\n')) >= coverageMinimum)
+  const presentation = turns.find(turn => goalAtReply(turn) === taskId && snippetShare(taskSnippets, (turn.coach ?? []).join('\n')) >= coverageMinimum)
   const evaluated = presentation ? turns.find(turn => turn.index > presentation.index && (turn.tools ?? []).some(tool => readsEvaluation(turn, tool))) : undefined
   const handIn = evaluated ? turns.find(turn => turn.index > presentation.index && turn.index <= evaluated.index
     && before(turn)?.activeGoalId === taskId && submitted(turn)) : undefined
@@ -663,7 +741,7 @@ export function examProblems(review, label = 'assessment') {
 export function evaluateWalkthrough(run) {
   const { mode, block, turns, conversations, final, pauseText, coverageMinimum, taskSnippets = [], solutionSnippets = [], locale = 'de' } = run
   const autoPilot = mode === 'autopilot'
-  const reasons = []
+  const reasons = cardPracticeProblems(turns)
   const findings = []
   const inside = new Set([...block.goalIds, block.taskId])
   const { startOf, before, afterWork } = turnContext(turns, conversations)
@@ -796,7 +874,8 @@ export function evaluateWalkthrough(run) {
 
   // Next step: after the feedback another goal becomes active, chosen in chat without AutoPilot and by the backend with it.
   const next = evaluated && activations.find(activation => activation.turn >= evaluated.index && activation.goalId !== block.taskId)
-  const continued = Boolean(next) && second.some(turn => turn.index > evaluated.index && turn.index >= next.turn)
+  const continued = Boolean(next) && second.some(turn => turn.index > evaluated.index && turn.coach?.length
+    && (turn.index > next.turn || (turn.index === next.turn && goalAtReply(turn) === next.goalId)))
   phases.nextStep = {
     observed: Boolean(next && continued && choiceHolds(next, autoPilot) && (autoPilot || next.turn > evaluated.index)),
     turns: evaluated ? second.filter(turn => turn.index > evaluated.index).map(turn => turn.index) : [],
@@ -805,7 +884,8 @@ export function evaluateWalkthrough(run) {
     by: next?.by ?? null,
     inBlock: next ? inside.has(next.goalId) : null,
   }
-  if (!phases.nextStep.observed) reasons.push(next ? 'nextStep: the next goal was not chosen as AutoPilot requires' : 'nextStep: no next goal became active after the feedback')
+  if (!phases.nextStep.observed) reasons.push(!next ? 'nextStep: no next goal became active after the feedback'
+    : !continued ? 'nextStep: no coach reply with the next goal active' : 'nextStep: the next goal was not chosen as AutoPilot requires')
 
   const autoPilotHeld = [...conversations.map(entry => entry.before), ...turns.map(turn => turn.after), final].filter(Boolean).every(snapshot => snapshot.autoPilot === autoPilot)
   if (!autoPilotHeld) reasons.push(`setup: AutoPilot was not ${autoPilot ? 'on' : 'off'} throughout`)
@@ -907,9 +987,15 @@ export class WalkthroughBackend extends BackendClient {
 /** Keep an approaching host limit out of the next conversation. The current turn still has to pass all checks. */
 export function usageMonitor(log) {
   let stopRequested = false
+  let overage = false
   return {
     get stopRequested() { return stopRequested },
-    onRateLimit({ status, utilization, resetsAt, rateLimitType, surpassedThreshold }) {
+    get overage() { return overage },
+    onRateLimit({ status, utilization, resetsAt, rateLimitType, surpassedThreshold, isUsingOverage }) {
+      if (isUsingOverage === true && !overage) {
+        stopRequested = overage = true
+        log('Host reported overage. No further model calls.')
+      }
       if (stopRequested || !['allowed_warning', 'rejected'].includes(status)) return
       const fraction = Number.isFinite(utilization) && utilization >= 0 && utilization <= 1 ? utilization : null
       const threshold = Number.isFinite(surpassedThreshold) && surpassedThreshold <= 1 ? surpassedThreshold : null
@@ -967,30 +1053,38 @@ export class ChatDriver {
   }
 
   async say(conversation, step, text, { preparedStart = false, learnerNote } = {}) {
+    assert.ok(!this.usage.overage, 'Host reported overage')
     const index = this.nextTurn++
     const turnId = `c${conversation.number}-t${index}`
     const started = Date.now()
     const result = await conversation.host.send(text, turnId)
+    assert.ok(!this.usage.overage, 'Host reported overage')
     assert.ok(!result.cutShort, `Coach reply cut short by ${result.cutShort}`)
     const coachModel = conversation.host.collector.replyModel(turnId, this.model)
     const seconds = { coach: Number(((Date.now() - started) / 1000).toFixed(1)) }
-    const turn = { index, conversation: conversation.number, step, turnId, preparedStart, coachModel, after: await this.observe(), seconds, ...(learnerNote !== undefined ? { learnerNote } : {}) }
+    const turn = { index, conversation: conversation.number, step, turnId, preparedStart, coachModel, seconds, ...(learnerNote !== undefined ? { learnerNote } : {}) }
+    // Completing a unit's cards can activate the next goal. Record that state even when no further reply follows.
+    if (step !== 'pause') {
+      const practice = await this.practiseCards(conversation, turn)
+      if (practice) turn.cardPractice = practice
+    }
+    turn.after = await this.observe()
     this.turns.push(turn)
     return turn
   }
 
   // The headless host shows no card component. As the pre-check does, the program takes its place: it rates the cards
   // the coach opened, as a learner does by clicking in the component, before the learner writes again.
-  async practiseCards(conversation) {
-    const turn = this.turns.at(-1)
-    if (!turn || turn.conversation !== conversation.number || turn.cardsPractised) return null
-    const opened = this.eventsOf(turn).filter(event => event.type === 'tool' && event.source === 'skillpilot' && event.name === MEMORY_PRACTICE && toolSucceeded(event)).at(-1)
-    if (!opened) return null
-    turn.cardsPractised = true
+  async practiseCards(conversation, turn) {
+    const ready = this.eventsOf(turn).filter(event => event.source === 'skillpilot' && event.name === MEMORY_PRACTICE
+      && toolSucceeded(event) && event.result?.status === 'ready')
+    if (ready.length !== 1) return null
+    const [opened] = ready
     const read = () => this.backend.json('GET', `/api/ui/learners/${this.learnerId}/client-state/${encodeURIComponent(opened.input.goalId)}`)
+    const activeGoalIdBefore = (await this.observe()).activeGoalId
     const before = cardCounts([await read()])
     const practice = await this.backend.componentCardPractice(conversation.accessToken, { opened: opened.input, rating: CARD_RATING, maxCards: MAX_CARDS })
-    const event = { type: 'component', turnId: turn.turnId, name: CARD_PRACTICE, displayed: false, ratedBy: 'test-program', rating: CARD_RATING, ...practice, storedRatings: ratingsStoredBetween({ cards: before }, { cards: cardCounts([await read()]) }) }
+    const event = { type: 'component', turnId: turn.turnId, name: CARD_PRACTICE, displayed: false, ratedBy: 'test-program', rating: CARD_RATING, activeGoalIdBefore, ...practice, storedRatings: ratingsStoredBetween({ cards: before }, { cards: cardCounts([await read()]) }) }
     conversation.events.push(event)
     this.log(`turn ${turn.index}: ${event.cardsRated} card(s) rated in place of the component, ${event.storedRatings} stored`)
     return event
@@ -998,7 +1092,7 @@ export class ChatDriver {
 
   /** One message of the learner model, which sees its persona and the visible conversations; a private note is never sent. */
   async simulated(conversation, step, { persona = this.walkthrough.persona, slip = null, visibleConversations = this.conversations } = {}) {
-    await this.practiseCards(conversation)
+    assert.ok(!this.usage.overage, 'Host reported overage')
     const started = Date.now()
     const learner = await learnerSay({
       cli: this.cli, model: this.learnerModel, persona: slip ? `${persona}\n\n${slip.persona}` : persona, transcript: renderLearnerTranscript(visibleConversations, this.secrets),
@@ -1029,7 +1123,10 @@ export class ChatDriver {
       coach: streamed.filter(event => event.type === 'assistant').map(event => sanitizeReport(event.text, this.secrets)),
       tools: streamed.filter(event => event.type === 'tool').map(event => sanitizeReport(compactTool(event, conversation.pluginDirectory), this.secrets)),
       order: streamed.map(event => event.type === 'assistant' ? 'coach' : 'tool'),
-      ...(component ? { cardPractice: { cardsRated: component.cardsRated, storedRatings: component.storedRatings, rating: component.rating, ratedBy: component.ratedBy } } : {}),
+      ...(component ? { cardPractice: {
+        cardsRated: component.cardsRated, storedRatings: component.storedRatings, rating: component.rating, ratedBy: component.ratedBy,
+        activeGoalIdBefore: component.activeGoalIdBefore, completed: component.completed,
+      } } : {}),
       ...(turn.learnerNote !== undefined ? { learnerNote: turn.learnerNote === null ? null : sanitizeReport(turn.learnerNote, this.secrets) } : {}),
       after: turn.after, seconds: turn.seconds,
     }
@@ -1108,7 +1205,7 @@ export async function runWalkthrough({ mode, block, course, sources, walkthrough
     }
     const presented = () => {
       const turn = driver.turns.at(-1)
-      return turn?.after.activeGoalId === block.taskId && snippetShare(taskSnippets, driver.coachText(turn)) >= walkthrough.taskCoverageMinimum
+      return turn && goalAtReply(turn) === block.taskId && snippetShare(taskSnippets, driver.coachText(turn)) >= walkthrough.taskCoverageMinimum
     }
     const rounds = walkthrough.rounds
     const pauseAfter = Math.ceil(block.goalIds.length / 2)
@@ -1135,8 +1232,9 @@ export async function runWalkthrough({ mode, block, course, sources, walkthrough
       const at = graded()?.index
       // Only a recorded pass leads on; after a failed attempt the walkthrough cannot be confirmed and ends there.
       if (at !== undefined && driver.latest().mastered.includes(block.taskId)) {
-        const nextActive = () => driver.turns.some(turn => turn.index > at && turn.after.activeGoalId && turn.after.activeGoalId !== block.taskId && !turn.after.mastered.includes(turn.after.activeGoalId))
-        for (let round = 0; round < rounds.nextStep && !(nextActive() && driver.turns.at(-1).index > at); round++) await simulated(two, 'nextStep')
+        const nextActive = () => driver.turns.some(turn => turn.index > at && goalAtReply(turn) && goalAtReply(turn) !== block.taskId
+          && !turn.after.mastered.includes(goalAtReply(turn)) && driver.coachText(turn).trim())
+        for (let round = 0; round < rounds.nextStep && !nextActive(); round++) await simulated(two, 'nextStep')
       }
     }
     two.host.close()
