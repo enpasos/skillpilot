@@ -21,6 +21,8 @@ The [omission table for this edition](../assessment-omissions.md#recheck-of-the-
 
 A passing result supports the named performances. A claim about any smaller step still needs the actual response. For example, an otherwise complete U2 solution can omit a single row combination. The overall score gives no evidence that the learner wrote that row.
 
+In the [second review](../understanding/closing-review-be1e27610b.md) the readers worked through further answers that combine skills from different goals. The earlier U7 vector rubric allowed 17.75 out of 20 without either dot-product argument. In U8 a learner could complete the orthogonal matrix and pass without solving in that basis or recovering the requested weight. The revised weights and retained partial credit leave at most 16.75 against 17 in U7 and 7.75 against 8 in U8. The [omission tests](../../../../../../app/scripts/testLinearAlgebraUnitsOnClusters.ts) exercise both cases. The pass marks, goals and identifiers are unchanged.
+
 ## Observations on the 19 December edition
 
 The observations below describe the earlier rubrics. The recheck above supersedes the corresponding numerical limits.

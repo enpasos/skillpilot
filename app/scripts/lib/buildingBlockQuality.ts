@@ -5,14 +5,15 @@
  *
  * Criterion 2 is computed from the closing task's rubric and the indispensable performances the course names for it.
  * Criteria 1, 3, 4 and 5 are recorded readings and runs. Each record is bound to the digest of its building block: its
- * goals, its big question, its closing task with the rubric and the named performances, and its cards. The reading of
- * the path (criterion 1) is also bound to the prior knowledge the knowledge context names. A changed block keeps none
+ * goals and their learning resources, its big question, its closing task with the rubric and the named performances,
+ * and its cards. The path reading also binds the prior knowledge of the goals and the task. A changed block keeps none
  * of its records. Nothing here stops a change: a changed block loses M9 until it is evidenced again.
  */
 import { createHash } from 'node:crypto'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
 import { projectCatalogLearningUnits } from '../../src/utils/catalogLearningUnits'
 import { fingerprintCurrentCurriculumDocument as digest } from '../currentCurriculumCatalog'
+import { blockLinks, comicText, type BlockComics } from './buildingBlockResources'
 import { courseMapDigest } from './courseMap'
 import { KnowledgeContextIndex, type ContextLandscape } from './knowledgeContext'
 
@@ -66,6 +67,8 @@ export interface EvidenceRegister { schemaVersion: 1; landscapeId: string; recor
 
 export type Finding =
   | { code: 'performancesMissing' }
+  | { code: 'invalidRubric' }
+  | { code: 'invalidPerformance' }
   | { code: 'stepUnknown'; performanceId: string; stepId: string }
   | { code: 'goalOutsideTask'; performanceId: string; goalId: string }
   | { code: 'partialOutOfRange'; performanceId: string }
@@ -137,6 +140,8 @@ const text = (value: unknown) => typeof value === 'string' ? value : ''
 
 /** Points with the precision of the rubrics, so that a sum of quarters stays exact. */
 const round = (value: number) => Math.round(value * 1000) / 1000
+const uniqueIds = (ids: string[]) => Array.isArray(ids) && ids.length > 0
+  && ids.every(id => !!id && text(id).trim() === id) && new Set(ids).size === ids.length
 
 /** Criterion 2: whoever leaves out an indispensable performance does not pass, and the pass mark leaves room for slips. */
 export function evaluateClosingTask(task: Goal | undefined, named: IndispensablePerformances['assessments'][string] | undefined)
@@ -147,24 +152,39 @@ export function evaluateClosingTask(task: Goal | undefined, named: Indispensable
   if (scoring.passingPoints > maximumPassShare * scoring.maxPoints) {
     findings.push({ code: 'passMarkTooHigh', passingPoints: scoring.passingPoints, maxPoints: scoring.maxPoints })
   }
-  if (!named) findings.push({ code: 'performancesMissing' })
-  const points = new Map(scoring.steps.map(step => [step.id, step.points]))
   const covered = task.examData?.coveredGoalIds ?? []
+  if (!Array.isArray(scoring.steps) || !uniqueIds(scoring.steps.map(step => step?.id)) || !uniqueIds(covered)
+      || !Number.isFinite(scoring.passingPoints) || scoring.passingPoints <= 0
+      || scoring.steps.some(step => !Number.isFinite(step.points) || step.points <= 0)
+      || round(scoring.steps.reduce((sum, step) => sum + step.points, 0)) !== scoring.maxPoints) {
+    findings.push({ code: 'invalidRubric' })
+  }
+  const listed = named?.performances ?? []
+  if (!Array.isArray(listed) || !listed.length) findings.push({ code: 'performancesMissing' })
+  else if (!uniqueIds(listed.map(performance => performance?.id))
+    || listed.some(performance => !uniqueIds(performance.steps) || !uniqueIds(performance.goalIds))) {
+    // Sharing a step across performances is valid. Counting it twice in a single omission is not.
+    findings.push({ code: 'invalidPerformance' })
+  }
+  if (findings.length) return { result: { met: false, findings }, performances: [] }
+  const points = new Map(scoring.steps.map(step => [step.id, step.points]))
   const carried = new Set<string>()
-  const performances = (named?.performances ?? []).map(performance => {
+  const performances = listed.map(performance => {
+    const before = findings.length
     for (const stepId of performance.steps) if (!points.has(stepId)) findings.push({ code: 'stepUnknown', performanceId: performance.id, stepId })
     for (const goalId of performance.goalIds) if (!covered.includes(goalId)) findings.push({ code: 'goalOutsideTask', performanceId: performance.id, goalId })
     const weight = performance.steps.reduce((sum, stepId) => sum + (points.get(stepId) ?? 0), 0)
-    if (!(performance.partialPoints >= 0 && performance.partialPoints < weight)) findings.push({ code: 'partialOutOfRange', performanceId: performance.id })
+    if (!Number.isFinite(performance.partialPoints) || !(performance.partialPoints >= 0 && performance.partialPoints < weight)) {
+      findings.push({ code: 'partialOutOfRange', performanceId: performance.id })
+    }
     const ceiling = round(scoring.maxPoints - (weight - performance.partialPoints))
-    const holds = ceiling < scoring.passingPoints && performance.steps.every(stepId => points.has(stepId))
-    if (!holds) findings.push({ code: 'performancePasses', performanceId: performance.id, ceiling, passingPoints: scoring.passingPoints })
+    const holds = ceiling < scoring.passingPoints && findings.length === before
+    if (ceiling >= scoring.passingPoints) findings.push({ code: 'performancePasses', performanceId: performance.id, ceiling, passingPoints: scoring.passingPoints })
     if (holds) performance.goalIds.filter(goalId => covered.includes(goalId)).forEach(goalId => carried.add(goalId))
     return { id: performance.id, goalIds: performance.goalIds, label: performance.label, labelEn: performance.labelEn,
       steps: performance.steps, partialPoints: performance.partialPoints, ceiling, holds }
   })
-  // A task that names no performance has nothing to compute; its missing names are the one finding.
-  if (named) for (const goalId of covered) if (!carried.has(goalId)) findings.push({ code: 'goalWithoutPerformance', goalId })
+  for (const goalId of covered) if (!carried.has(goalId)) findings.push({ code: 'goalWithoutPerformance', goalId })
   return { result: { met: findings.length === 0, findings }, performances }
 }
 
@@ -214,10 +234,13 @@ export function buildingBlockPriorKnowledge(knowledge: KnowledgeContextIndex, go
   const prior = new Set(goalIds.flatMap(outside))
   const priorGoalIds = [...prior].sort()
   const assessmentOnlyGoalIds = taskId ? outside(taskId).filter(id => !prior.has(id)).sort() : []
-  const describe = (id: string) => goalText(knowledge.graph.goal(knowledge.resolveAtomicGoal(id)))
+  const goal = (id: string) => knowledge.graph.goal(knowledge.resolveAtomicGoal(id))
+  // Two goals can trade a direct prerequisite without changing the block's combined prior knowledge.
+  const direct = goalIds.map(id => ({ id, requires: (goal(id).requires ?? []).filter(required => prior.has(required)) }))
   const priorKnowledgeSha256 = digest([
-    ...priorGoalIds.map(describe),
-    ...assessmentOnlyGoalIds.map(id => ({ ...describe(id), assessmentOnly: true })),
+    ...priorGoalIds.map(id => goalText(goal(id))),
+    ...assessmentOnlyGoalIds.map(id => ({ ...goalText(goal(id)), assessmentOnly: true })),
+    ...direct.filter(entry => entry.requires.length),
   ])
   return { priorGoalIds, assessmentOnlyGoalIds, priorKnowledgeSha256 }
 }
@@ -226,6 +249,7 @@ export function evaluateBuildingBlocks(course: SkillLandscape, input: {
   performances: IndispensablePerformances | null
   register: EvidenceRegister | null
   decks: Deck[]
+  comics: BlockComics
   readEvidence: (file: string) => Buffer | null
 }): CourseBuildingBlocks {
   const goals = new Map((course.goals as Goal[]).map(goal => [goal.id, goal]))
@@ -247,11 +271,18 @@ export function evaluateBuildingBlocks(course: SkillLandscape, input: {
       .sort((a, b) => a.deck.localeCompare(b.deck) || a.id.localeCompare(b.id))
     const declaration = unit.declaration as { promise?: string; promiseEn?: string }
     const entry = task ? named[task.id] : undefined
+    const localGoal = (goal: Goal) => ({
+      ...goalText(goal), links: blockLinks(goal.resourceLinks),
+      requires: (goal.requires ?? []).filter(id => goalIds.includes(id)),
+    })
     const contentSha256 = digest({
       unitId: unit.id, title: cluster.title, titleEn: cluster.titleEn ?? null,
       promise: declaration.promise ?? '', promiseEn: declaration.promiseEn ?? '',
-      goals: understanding.map(goalText),
-      task: task ? { id: task.id, title: task.title, titleEn: task.titleEn ?? null, examData: task.examData ?? null } : null,
+      goals: understanding.map(goal => {
+        const comic = input.comics.get(goal.id)
+        return { ...localGoal(goal), comic: { de: comicText(comic, 'de'), en: comicText(comic, 'en') } }
+      }),
+      task: task ? { ...localGoal(task), examData: task.examData ?? null } : null,
       performances: entry?.performances ?? null,
       cards,
     })
@@ -277,8 +308,11 @@ export function evaluateBuildingBlocks(course: SkillLandscape, input: {
       awardedM9: buildingBlockCriteria.every(criterion => criteria[criterion].met),
     } satisfies BuildingBlockResult
   })
-  // The whole walk is bound to every block and to the map: a changed block or a new order is walked again.
-  const courseSha256 = digest({ blocks: blocks.map(block => block.contentSha256), mapSha256: courseMapDigest(course) })
+  // The full course also presents the opening texts, folder resources and final review beyond individual blocks.
+  const inBlocks = new Set(blocks.flatMap(block => [...block.goalIds, block.taskId]))
+  const courseMaterials = course.goals.filter(goal => !inBlocks.has(goal.id))
+    .map(goal => ({ ...goalText(goal), links: blockLinks(goal.resourceLinks) }))
+  const courseSha256 = digest({ blocks: blocks.map(block => block.contentSha256), mapSha256: courseMapDigest(course), courseMaterials })
   const root = blocksRoot(course)
   const walk = recorded(records.filter(record => record.criterion === 'walk' && record.unitId === root),
     { contentSha256: courseSha256 }, input.readEvidence, [false, true])

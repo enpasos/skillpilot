@@ -1476,13 +1476,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Markov-Matrizen & Eigenwert 1: Warum ist $A - I$ ohne Determinante singulär – und warum ist $(1,\\dots,1)$ selten der Eigenvektor?",
+        "title": "Warum ist $A - I$ für eine Markov-Matrix $A$ singulär und wann ist $(1,\\dots,1)$ ein rechter Eigenvektor von $A$?",
         "path": "/comics/linear-algebra/u11/markov-matrices",
         "pdfPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.de.oer.pdf",
         "thumbPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.de.thumb.webp"
       },
       "en": {
-        "title": "Markov Matrices & Eigenvalue 1: Why Is $A - I$ Singular Without a Determinant — and Why Isn't $(1,\\dots,1)$ the Eigenvector?",
+        "title": "Why Is $A - I$ Singular for a Markov Matrix $A$ and When Is $(1,\\dots,1)$ a Right Eigenvector of $A$?",
         "path": "/comics/linear-algebra/u11/markov-matrices/en",
         "pdfPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.en.oer.pdf",
         "thumbPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.en.thumb.webp"

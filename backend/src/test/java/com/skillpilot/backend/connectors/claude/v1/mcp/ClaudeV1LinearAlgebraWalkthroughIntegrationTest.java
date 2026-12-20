@@ -434,7 +434,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             case "linear-algebra-u3-closing-task-lu" -> {
                 // In the cost question only scaling the dimension was answered (20 points, pass mark 17 since 18 December 2026).
                 missing = Set.of("cost-matrix", "cost-right-side", "cost-reuse");
-                expected = 16.75;
+                expected = 16.25;
             }
             case "linear-algebra-u3-closing-task-permutations" -> {
                 // The exchanges and the lower factor are correct. The upper factor and reconstruction are absent.
@@ -445,13 +445,13 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 // Both columns are stated, but the submission proves neither inclusion for the proposed plane.
                 missing = Set.of("column-construct");
                 partialCredits = Map.of("column-construct", 0.25);
-                expected = 11.75;
+                expected = 11.5;
             }
             case "linear-algebra-u4-closing-task-nullspace" -> {
                 // For an arbitrary M the submission checks only M0=0, without proving closure.
                 missing = Set.of("nullspace-proof");
                 partialCredits = Map.of("nullspace-proof", 0.25);
-                expected = 9.5;
+                expected = 9.25;
             }
             case "linear-algebra-u5-closing-task-special-solutions" -> {
                 // Gives the reverse example but omits the forward reduction and free-column calculation.
@@ -535,7 +535,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 } else {
                     // Finds x and the weight by elimination instead of with the transpose, and checks lengths on one example.
                     missing = Set.of("onc-inverse", "onc-length", "onc-weight");
-                    expected = 7.75;
+                    partialCredits = Map.of("onc-inverse", 0.25);
+                    expected = 7.5;
                 }
             }
             case "linear-algebra-u8-closing-task-gram-schmidt-trial" -> {
