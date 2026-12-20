@@ -901,3 +901,50 @@ test('in a table with separate earned and maximum columns the total must agree o
     assert.ok(!scoreStated(grade + bad, 20, 19.75))
   }
 })
+
+test('a total per numbered task needs matching entries, scale, overview and an independent overall grade', () => {
+  const details = [
+    '## Aufgabe 1 – Eigenwerte',
+    '| Kriterium | Punkte |',
+    '|---|---:|',
+    '| Normschranke | 0,25/0,25 |',
+    '| Konstruktion | 4/4,25 |',
+    '| **Gesamt** | **4,25/4,5** |',
+    '',
+    '## Aufgabe 2 – Dynamik',
+    '| Kriterium | Punkte |',
+    '|---|---:|',
+    '| Begründung | 1,5/1,5 |',
+    '| Gesamt | 1,5/1,5 |',
+  ].join('\n')
+  const summary = [
+    '## Gesamtergebnis',
+    '| Aufgabe | Erreicht | Möglich |',
+    '|---|---:|---:|',
+    '| Aufgabe 1 | 4,25 | 4,50 |',
+    '| Aufgabe 2 | 1,50 | 1,50 |',
+    '| Gesamt | 5,75 | 6 |',
+  ].join('\n')
+  const grade = details + '\n' + summary
+  const numbered = grade.replaceAll(/\| Aufgabe (\d) \|/gu, '| $1 |')
+  assert.ok(statesScore(details, 6))
+  assert.ok(!scoreStated(details, 6, 5.75))
+  assert.ok(scoreStated(grade, 6, 5.75))
+  assert.ok(scoreStated(numbered, 6, 5.75))
+  assert.ok(scoreStated(grade.replace('4/4,25', '4/4,25 Punkte'), 6, 5.75))
+  assert.ok(scoreStated(details + '\nDu hast 5,75/6 Punkte.', 6, 5.75))
+  for (const bad of [
+    grade.replace('4/4,25', '3/4,25'), grade.replace('4/4,25', '4/4,5'),
+    grade.replace('4,25/4,5', '4,5/4,5'), grade.replace('4,25/4,5', '4,25/4,75'),
+    grade.replace('4,25 | 4,50', '4,50 | 4,50'), grade.replace('1,50 | 1,50', '1,50 | 2,00'),
+    numbered.replace('1,50 | 1,50', '0,50 | 1,50'),
+    grade.replace('| Aufgabe 2 |', '| Aufgabe 2 | 1,50 | 1,50 |\n| Aufgabe 2 |'),
+    grade.replace('| Gesamt | 5,75', '| Aufgabe 3 | 0 | 1 |\n| Gesamt | 5,75'),
+    grade.replace('| **Gesamt**', '| Begründung | 0/1 Punkte |\n| **Gesamt**'),
+    grade.replace('**4,25/4,5** |', '**4,25/4,5** |\n| Begründung | 0/1 |'),
+    grade.replace('Aufgabe 2 –', 'Aufgabe 1 –'), grade.replace('## Aufgabe 1', '## Bewertung'),
+    grade + '\nGesamt: 5,75/7.', grade + '\n5 von 6 Punkten.',
+  ]) assert.ok(!scoreStated(bad, 6, 5.75), bad)
+  assert.ok(!scoreStated(grade.replace('5,75', '5,5'), 6, 5.5))
+  assert.ok(!scoreStated(grade.replace('5,75 | 6', '5,75 | 7'), 7, 5.75))
+})
