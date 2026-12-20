@@ -464,6 +464,69 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         assertThat(storedBlocks().getFirst().focusGoalIds()).containsExactly(first);
     }
 
+    private static final String D1 = "c2f6b981-f832-52ab-aa20-5e816eb33e64";
+    private static final String MATH_GK_SECTION = "composition:de-de-gym-sekii-math-gk:structure:";
+    private static final String TRIALS = MATH_GK_SECTION + "3b2c7b6c-e463-5ef2-9c33-a2b8f991146f";
+
+    @Test
+    void aSpectrumTaskInProgressKeepsTheEarlierQ3Focus() throws Exception {
+        createLearner(PHYSICS, "DE", "SekII", "GK", false);
+        String task = "93cdaa49-88e8-5e26-8506-656366d9ce3c";
+        String q3 = "composition:de-de-gym-sekii-physics-gk:structure:physics-q3";
+        learnerService.setPlannedGoals(learnerId, Set.of(q3));
+        structural = invoke(projection(), "structuralGoals");
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAllAndFlush(prerequisites(task, structural).stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        // This review task could also be active without a direct-assessment workflow.
+        learner.setFollowLearningPlans(false);
+        learner.setActiveGoalId(task);
+        learners.saveAndFlush(learner);
+        newChat();
+        assertThat(activeId(context())).isEqualTo(task);
+        assertThat(focusIds()).containsExactly(q3);
+    }
+
+    @Test
+    void aD1AttemptStartedInTheFormerQ2UnitSurvivesItsReturnToQ4() throws Exception {
+        createLearner(MATHEMATICS, "DE", "SekII", "GK", false);
+        Learner stored = learners.findById(learnerId).orElseThrow();
+        stored.setFollowLearningPlans(false);
+        stored.setUseAssessmentShortcuts(false);
+        learners.saveAndFlush(stored);
+        String q4 = MATH_GK_SECTION + "math-abitur";
+        learnerService.setPlannedGoals(learnerId, Set.of(q4));
+        learnerService.getLearnerState(learnerId);
+        long version = learners.findById(learnerId).orElseThrow().getCoachStateRevision();
+        session = sessions.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start",
+                new com.skillpilot.backend.api.CompletionAssessmentStart("automatic:" + q4, D1, version)))
+                .learningSessionId();
+        authenticate();
+        JsonNode pending = context().path("completionContract").path("receiptCapability");
+        if (pending.isTextual()) read(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));
+        assertThat(activeId(context())).isEqualTo(D1);
+
+        // Recreate the saved focus and profile of the former placement, with the original session and attempt.
+        Learner owner = learners.findById(learnerId).orElseThrow();
+        var workflow = (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(owner.getCompletionWorkflow());
+        assertThat(workflow.required("profileId").asText()).isEqualTo("automatic:" + q4);
+        JsonNode attempt = workflow.required("directAssessment");
+        transactions.executeWithoutResult(status -> {
+            Learner learner = learners.findById(learnerId).orElseThrow();
+            plannedGoals.deleteByLearner_SkillpilotId(learnerId);
+            plannedGoals.save(new PlannedGoal(learner, TRIALS));
+            learner.setCompletionWorkflow(workflow.put("profileId", "automatic:" + TRIALS).toString());
+        });
+
+        learnerService.getLearnerState(learnerId);
+        JsonNode resumed = context();
+        assertThat(activeId(resumed)).isEqualTo(D1);
+        String persisted = learners.findById(learnerId).orElseThrow().getCompletionWorkflow();
+        assertThat(mapper.readTree(persisted).required("directAssessment")).isEqualTo(attempt);
+        assertThat(learnerService.getMastery(learnerId).getOrDefault(D1, 0.0)).isZero();
+        complete(resumed);
+        assertThat(learnerService.getMastery(learnerId)).containsEntry(D1, 1.0);
+    }
+
     static Stream<Arguments> attempts() {
         return Stream.of(Arguments.of(EMPTIED_Q2, EMPTIED_Q2_TASK), Arguments.of(EXERCISES_Q2, OSCILLATION_TASK));
     }
