@@ -1315,8 +1315,9 @@ class CourseTaskScopeIntegrationTest {
 
     @Test
     void theCatalogFallbackOffersTheSplitTasksAndKeepsTheOldDefinitionOnlyForHistory() throws Exception {
-        String old = CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK;
-        assertThat(landscapes.getGoalDefinition(old).getExamData()).isNotNull();
+        var old = List.of(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK,
+                CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK, CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
+        for (String id : old) assertThat(landscapes.getGoalDefinition(id).getExamData()).isNotNull();
         for (String land : java.util.Arrays.asList(null, "DE-HE", "DE-BE")) {
             String id = learner(MATHEMATICS, land, "SekII", null, null);
             Object p = projection(id);
@@ -1324,11 +1325,52 @@ class CourseTaskScopeIntegrationTest {
             Set<String> offered = invoke(p, "targetGoalIds");
             PersonalCurriculumLearningScope scope = invoke(p, "learningScope");
             assertThat(views).as("catalog fallback for %s", land).isEmpty();
-            assertThat(offered).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContain(old);
-            assertThat(scope.learningAtomicGoalIds()).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContain(old);
+            assertThat(offered).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContainAnyElementsOf(old);
+            assertThat(scope.learningAtomicGoalIds()).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContainAnyElementsOf(old);
             String archive = "72c22362-17b9-5b6a-804e-286819e380ef";
             if ("DE-HE".equals(land)) assertThat(offered).doesNotContain(archive);
             if (land == null) assertThat(offered).contains(archive, "567e352a-af31-53b0-ac9d-cbcafa0622b7");
+            assertThat(offered).contains(CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK);
+            assertThat(scope.learningAtomicGoalIds()).contains(CourseTaskScopeTestData.HYPOTHESIS_TASK,
+                    CourseTaskScopeTestData.DATA_TASK);
+        }
+    }
+
+    @Test
+    void q3CorrectionsKeepThePlanAndExamPassesOnTheirOriginalEditions() throws Exception {
+        String id = courseChangingLearner(MATHEMATICS, "DE-HE", "SekII", "LK");
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = day.with(DayOfWeek.MONDAY);
+        String shared = "77940875-ad1e-5272-9002-3ca9db810a18";
+        var old = List.of(CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK, CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
+        var current = List.of(CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK);
+        learningPlans.upsert(id, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q3",
+                List.of(unfocusedBlock("q3", monday, List.of(shared)))), day);
+        storeCapturedBlocks(id, MATHEMATICS, List.of(unfocusedBlock("q3", monday, List.of(shared, old.get(0), old.get(1)))));
+        var row = storedRow(id, MATHEMATICS);
+        var owner = learners.findById(id).orElseThrow();
+        for (String task : old) {
+            var revision = AssessmentMaterialRevision.of(landscapes.getGoalDefinition(task).getExamData());
+            masteries.saveAndFlush(new Mastery(owner, task, 1.0));
+            transactions.executeWithoutResult(status -> examPasses.record(id, task, revision, 10., 20., 10.));
+        }
+        var receipts = old.stream().map(task -> examPasses.findForGoal(id, task).getFirst()).toList();
+        for (String course : List.of("GK", "LK")) {
+            changeCourse(id, MATHEMATICS, course);
+            var plan = learningPlans.getPlan(id, MATHEMATICS, day);
+            assertThat(plan.stale()).isFalse();
+            assertThat(plan.blocks()).singleElement().satisfies(block -> assertThat(block.atomicGoalIds()).containsExactly(shared));
+            assertThat(storedRow(id, MATHEMATICS)).isEqualTo(row);
+            var open = learnerService.getPlanningScope(id, MATHEMATICS).openAtomicGoalIds();
+            assertThat(open).doesNotContainAnyElementsOf(old);
+            if (course.equals("LK")) assertThat(open).containsAll(current);
+            else assertThat(open).doesNotContainAnyElementsOf(current);
+            var mastery = learnerService.getMastery(id);
+            for (int i = 0; i < old.size(); i++) {
+                assertThat(mastery).containsEntry(old.get(i), 1.0).doesNotContainKey(current.get(i));
+                assertThat(examPasses.findForGoal(id, old.get(i))).containsExactly(receipts.get(i));
+                assertThat(examPasses.findForGoal(id, current.get(i))).isEmpty();
+            }
         }
     }
 

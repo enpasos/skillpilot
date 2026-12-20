@@ -35,6 +35,10 @@ export const mathDurationViewSha256 = (value: unknown): string => createHash('sh
 
 export interface MathCoursePrerequisiteDelta {
   currentCatalogSha256WithoutLearningUnits: string
+  q3Assessments?: {
+    previousCatalogSha256WithoutLearningUnits: string
+    currentSha256ByGoalId: Record<string, string>
+  }
   pathB: {
     previousCatalogSha256WithoutLearningUnits: string
     assessments: { goalId: string; releasedSha256: string }[]
@@ -79,6 +83,50 @@ interface MathCatalog {
 
 const identifiers = (values: unknown): values is string[] => Array.isArray(values)
   && values.every(value => typeof value === 'string' && value.trim()) && values.length === new Set(values).size
+
+/** Recover the two Q3 slots on the calendar copy. Each original keeps its own exam data. */
+function restoreQ3Assessments(catalog: MathCatalog, change: MathCoursePrerequisiteDelta['q3Assessments']) {
+  const editions = [
+    ['99e45593-8509-5f51-832e-39ed2a9c10d9', '76f38b00-03a8-5afd-8bc8-f737abbb30cb'],
+    ['c83dc2d1-f44f-5fae-86ce-280c68c3c55e', 'a03dc5af-44b4-53a6-9d82-fa5103d69374'],
+  ] as const
+  const pins = change?.currentSha256ByGoalId
+  const rows = catalog.goals ?? []
+  const goals = new Map(rows.map(goal => [goal.id, goal] as const))
+  const active = goals.get('f24096c6-6ca0-5c15-a2f5-7bdaec789a8d')?.contains
+  const archive = goals.get('72c22362-17b9-5b6a-804e-286819e380ef')?.contains
+  if (!change || Object.keys(change).length !== 2 || !pins || Object.keys(pins).length !== editions.length
+    || !identifiers(active) || !identifiers(archive)
+    || editions.some(([former, current], i) => archive.at(i - editions.length) !== former
+      || rows.at(i - editions.length)?.id !== current)) {
+    throw new Error('Invalid Mathematics Q3 assessment editions')
+  }
+  for (const [former, current] of editions) {
+    const old = goals.get(former)
+    const task = goals.get(current)
+    const history = old?.extendedData as { applicabilityProjection?: string; applicabilityMappingInheritance?: string } | undefined
+    const original = old?.examData as { coveredGoalIds?: string[] } | undefined
+    const exam = task?.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
+    if (!active.includes(current) || active.includes(former) || !old || 'applicability' in old
+      || history?.applicabilityProjection !== 'excluded' || history.applicabilityMappingInheritance !== 'boundary'
+      || Object.keys(history).length !== 2 || !task?.applicability || mathDurationViewSha256(task) !== pins[current]
+      || task.type !== 'atomic' || !Array.isArray(task.contains) || task.contains.length
+      || JSON.stringify(task.tags) !== JSON.stringify(old.tags) || JSON.stringify(task.requires) !== JSON.stringify(old.requires)
+      || exam?.reviewStatus !== 'released' || !original
+      || JSON.stringify(exam.coveredGoalIds) !== JSON.stringify(original.coveredGoalIds)) {
+      throw new Error('Invalid Mathematics Q3 assessment: ' + current)
+    }
+    active[active.indexOf(current)] = former
+    // The predecessor digest binds the position of applicability in the original JSON.
+    rows[rows.indexOf(old)] = Object.fromEntries(Object.entries(old).map(([field, value]) =>
+      field === 'extendedData' ? ['applicability', task.applicability] : [field, value]))
+  }
+  rows.splice(-editions.length)
+  archive.splice(-editions.length)
+  if (mathDurationViewSha256(catalog) !== change.previousCatalogSha256WithoutLearningUnits) {
+    throw new Error('Mathematics Q3 assessments do not restore the previous catalog')
+  }
+}
 
 /** Undo just the two appended prerequisites before checking the earlier task and image pins. */
 function restoreApplicationPreparations(
@@ -185,6 +233,7 @@ export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, de
   }
   const { pathB, ...earlier } = delta
   const previous = structuredClone(live)
+  if ('q3Assessments' in delta) restoreQ3Assessments(previous, delta.q3Assessments)
   if ('applicationPreparations' in pathB) restoreApplicationPreparations(previous, pathB.applicationPreparations)
   if ('visualizations' in pathB) restorePathBVisualizations(previous, pathB.visualizations)
   const rows = previous.goals ?? []

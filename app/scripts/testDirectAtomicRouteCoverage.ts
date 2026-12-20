@@ -50,25 +50,41 @@ test('upper-stage mathematics checks the stage anchor and every subject route, i
   assert(evaluateDirectAtomicRouteCoverage(broken, scope).missingDirectMotivation.some(item => item.id === first.id))
 })
 
-test('Q4.3 checks both current exams independently and only retains the original as history', () => {
+function checkArchivedMathExam(archivedId: string, currentIds: string[]) {
   const landscape = JSON.parse(readFileSync(resolve(root,
     'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), 'utf8')) as SkillLandscape
   const scope = routeProfiles.find(item => item.profileId === 'canonical-math-sek2')!
   const byId = new Map(landscape.goals.map(item => [item.id, item]))
-  const old = byId.get('a8525adc-fad3-53f5-953f-213bd37b09e8')!
+  const old = byId.get(archivedId)!
+  assert(byId.get('72c22362-17b9-5b6a-804e-286819e380ef')!.contains.includes(old.id))
   assert(old.examData && scope.clusterSelector(old) && !scope.goalSelector(old))
   assert(scope.goalSelector({ ...old, extendedData: undefined }))
   assert(scope.goalSelector({ ...old, requires: [] }))
+  const changed = { ...old, examData: { ...old.examData, solutionContent: 'Changed solution' } }
+  assert(scope.goalSelector(changed), 'A changed solution invalidates the archive pin')
+  const edited = { ...landscape, goals: landscape.goals.map(g => g === old ? changed : g) }
+  assert(evaluateDirectAtomicRouteCoverage(edited, scope).missingDirectTerminal.some(g => g.id === old.id))
   assert(!landscape.goals.some(g => g.requires?.some(ref => ref.split(':').at(-1) === old.id)))
   const terminals = scope.terminalAutonomyClusterIds.flatMap(id => byId.get(id)!.contains)
   assert(!terminals.includes(old.id) && !scope.terminalAutonomyGoalIds?.includes(old.id))
-  for (const id of ['95445a98-d6c5-53e5-b4d9-b11e8a0ea962', '29a3514b-f2fa-577f-8888-f0bd6f408194']) {
+  for (const id of currentIds) {
     const current = byId.get(id)!
-    assert(current.examData && terminals.includes(id) && scope.goalSelector(current))
+    assert(current.examData?.reviewStatus === 'released' && terminals.includes(id) && scope.goalSelector(current))
     assert(scope.goalSelector({ ...current, extendedData: old.extendedData }))
     const missing = { ...landscape, goals: landscape.goals.map(g => g === current ? { ...g, requires: [] } : g) }
     assert(evaluateDirectAtomicRouteCoverage(missing, scope).missingDirectMotivation.some(g => g.id === id))
   }
+}
+
+test('Q4.3 checks both current exams independently and only retains the original as history', () => {
+  checkArchivedMathExam('a8525adc-fad3-53f5-953f-213bd37b09e8', [
+    '95445a98-d6c5-53e5-b4d9-b11e8a0ea962', '29a3514b-f2fa-577f-8888-f0bd6f408194',
+  ])
+})
+
+test('Q3 checks both corrected statistics exams and excludes only their exact archived editions', () => {
+  checkArchivedMathExam('99e45593-8509-5f51-832e-39ed2a9c10d9', ['76f38b00-03a8-5afd-8bc8-f737abbb30cb'])
+  checkArchivedMathExam('c83dc2d1-f44f-5fae-86ce-280c68c3c55e', ['a03dc5af-44b4-53a6-9d82-fa5103d69374'])
 })
 
 test('a G8 upper-stage assessment is not a lower-stage endpoint, but a wrong early placement remains visible', () => {
