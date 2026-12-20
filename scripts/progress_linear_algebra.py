@@ -10,6 +10,7 @@ ROOT = "curricula/US/MIT_OCW/18.06-aligned/"
 CATALOG = ROOT + "json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json"
 STATUS = "docs/qa-ci/status/learning-unit-quality-status.json"
 BLOCKS = "docs/qa-ci/status/building-block-quality-status.json"
+REGISTER = ROOT + "reviews/building-blocks/review.json"
 CRITERIA = ("path", "closing", "level", "chat", "acceptance")
 UNITS = ROOT + "reviews/units/"
 OMISSIONS = ROOT + "reviews/assessment-omissions.md"
@@ -109,6 +110,37 @@ def block_report(read, course):
     return row
 
 
+def confirmed_runs(results, records):
+    """Each failed mode has findings. Several outdated files can all concern the same mode."""
+    modes = {row["file"]: row.get("autoPilot") for row in records}
+    count = 0
+    for result in results:
+        if result.get("met"):
+            count += 2
+            continue
+        missing = {f.get("autoPilot", modes.get(f.get("file"))) for f in result["findings"]}
+        if not missing or any(type(mode) is not bool for mode in missing):
+            return None
+        count += 2 - len(missing)
+    return count
+
+
+def work_note(path, course_sha, now):
+    """A dated local annotation is separate from all main measurements, including the seven-day change."""
+    if not course_sha:
+        return None
+    try:
+        note = json.loads(path.read_bytes())
+        if (note["courseSha256"] == course_sha
+                and datetime.fromisoformat(note["asOf"]) <= now < datetime.fromisoformat(note["expires"])
+                and isinstance(note["forecast"], str)
+                and isinstance(note["questions"], list) and all(isinstance(q, str) for q in note["questions"])):
+            return {key: note[key] for key in ("asOf", "forecast", "questions")}
+    except (OSError, KeyError, TypeError, ValueError):
+        pass
+    return None
+
+
 def omissions(notes, objects):
     for revision in READINGS:
         if not notes or notes != objects.read(f"{revision}:{OMISSIONS}"):
@@ -180,6 +212,7 @@ def measure(sha, git, objects):
     reviewed, readings = omissions(read(OMISSIONS), objects)
     report = block_report(read, course)
     measured = {b["unitId"]: b for b in (report or {}).get("buildingBlocks", [])}
+    records = doc(REGISTER).get("records", []) if report and REGISTER in report["inputs"] else []
     titles = {g["id"]: g.get("title", g["id"]) for g in catalog["goals"]}
 
     blocks = []
@@ -208,9 +241,14 @@ def measure(sha, git, objects):
                                           performances=[{k: p[k] for k in ("id", "goalIds", "label", "ceiling", "holds")}
                                                         for p in m9["performances"]],
                                           goals={i: titles.get(i, i) for i in m9["goalIds"]})))
+    chat_runs = walk_runs = None
+    if report and all(b["m9"] for b in blocks):
+        chat_runs = confirmed_runs([b["m9"]["criteria"]["chat"] for b in blocks], records)
+        walk_runs = confirmed_runs([report["walk"]], records)
     return dict(blocks=blocks, m8=m8, readingAvailable=reviewed is not None, findings=points,
                 courseReading=whole, m9Report=report is not None,
-                walk=(report or {}).get("walk"), courseM9=bool(report and report.get("awardedM9")),
+                chatRuns=chat_runs, walkRuns=walk_runs, courseSha256=(report or {}).get("courseSha256"),
+                walk=(report or {}).get("walk"), courseM9=bool(m8 and report and report.get("awardedM9")),
                 source=f"https://github.com/enpasos/skillpilot/blob/{sha}/{ROOT}reviews/")
 
 

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Only evidence for this edition belongs in the algebra overview."""
-from datetime import date
+from datetime import date, datetime
 import json
 from unittest import TestCase
 from unittest.mock import Mock
@@ -73,6 +73,36 @@ class AlgebraTest(TestCase):
         self.assertIsNone(result["findings"])
         self.assertEqual(["one line", "two"], la.known_points(b"## Known points\n- one\n  line\n- two\n## Next\n- other"))
 
+    def test_runs_count_modes_not_files_and_ignore_outdated_evidence(self):
+        manual = dict(file="manual.md", autoPilot=False)
+        outdated = dict(met=False, findings=[dict(code=code, file=manual["file"])
+                                             for code in ("contentChanged", "changedRecord")])
+        self.assertIsNone(la.confirmed_runs([outdated], []))
+        self.assertEqual(1, la.confirmed_runs([outdated], [manual]))
+        outdated["findings"].append(dict(code="noRecord", autoPilot=True))
+        self.assertEqual(0, la.confirmed_runs([outdated], [manual]))
+        criteria, block, row = self.m9_report()
+        block["awardedM9"] = False
+        criteria["chat"] = dict(met=False, findings=[dict(code="noRecord", autoPilot=False)])
+        row["walk"]["findings"] = [dict(code="noRecord", autoPilot=mode) for mode in (False, True)]
+        measured = self.report(blocks=row)
+        self.assertEqual((1, 0), (measured["chatRuns"], measured["walkRuns"]))
+        row["inputs"] = {la.CATALOG: la.digest(b"older")}
+        self.assertIsNone(self.report(blocks=row)["chatRuns"])
+
+    def test_local_context_expires_and_cannot_override_a_measurement(self):
+        now = datetime.fromisoformat("2026-12-20T08:30:00+01:00")
+        note = dict(courseSha256="this", asOf="2026-12-20T08:00:00+01:00", expires="2026-12-20T09:00:00+01:00",
+                    forecast="Noch offen", questions=["Ist der Weg fair?"], courseM9=True)
+        path = Mock()
+        path.read_bytes.return_value = raw(note)
+        self.assertEqual({"asOf", "forecast", "questions"}, set(la.work_note(path, "this", now)))
+        self.assertIsNone(la.work_note(path, "other", now))
+        self.assertIsNone(la.work_note(path, "this", now.replace(hour=9)))
+        self.assertIsNone(la.work_note(path, "this", now.replace(hour=7)))
+        path.read_bytes.return_value = b"invalid"
+        self.assertIsNone(la.work_note(path, "this", now))
+
     def test_m8_needs_current_evidence_even_when_the_catalog_is_unchanged(self):
         for review in (b"new findings", None):
             with self.subTest(review=review):
@@ -100,6 +130,9 @@ class AlgebraTest(TestCase):
         self.assertNotIn("u14-compression", labels)
         self.assertEqual("new", previous["exam"]["fingerprint"])
         self.assertEqual((None, set()), la.omissions(notes + b"changed", Mock(read=data.get)))
+        # A partial recheck above the historical table does not renew that table.
+        recheck = b"## Recheck of the current edition\n| Part I | counterexample |\n" + notes
+        self.assertEqual((None, set()), la.omissions(recheck, Mock(read=data.get)))
 
     def test_older_reading_or_dialog_is_not_current(self):
         self.feedback["records"][0].update(materialFingerprint="old", savedPass=dict(fingerprint="old"))
