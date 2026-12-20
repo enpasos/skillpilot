@@ -119,8 +119,11 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   const needing = all.filter(item => item.needs.length)
   const needed = all.filter(item => item.neededBy.length)
   const crossEdges = all.reduce((sum, item) => sum + item.needs.length, 0)
-  assert.deepEqual([needing.length, needed.length, crossEdges], [83, 67, 124],
+  assert.deepEqual([needing.length, needed.length, crossEdges], [84, 67, 125],
     `linear algebra (${leaves.length} goals): external prerequisites, externally needed goals and distinct connections`)
+  // Diagonalisation now draws on the Gauss–Jordan inverse in Part I.
+  const diagonalisation = all.find(item => item.id === 'c5edbcd4-7568-569a-9981-682d356c0f13')!
+  assert.deepEqual(diagonalisation.needs.map(connection => connection.goalId), ['ea1467ac-faf5-5f0e-aaa2-cebefc12c2da'])
   const crossings = { siblings: 0, parentAndChild: 0, acrossParts: 0 }
   for (const { id, board, needs } of all) for (const prerequisite of needs) {
     const sourceBoard = boardOf(fixture, prerequisite.goalId)
@@ -134,7 +137,7 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   }
   // Since the cut into building blocks (17 December 2026) every goal but the openings and decks lies in a building block,
   // the integrating goals of a part included: no connection runs between a part and one of its blocks.
-  assert.deepEqual(crossings, { siblings: 85, parentAndChild: 0, acrossParts: 39 })
+  assert.deepEqual(crossings, { siblings: 85, parentAndChild: 0, acrossParts: 40 })
   assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [4, 5],
     'no side of a rail in the course needs bundling')
   // Part III combines the continuous system solution, Euler's formula, similarity and discrete difference equations.
@@ -169,4 +172,4 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 }
 
 console.log('Learner map outside connections passed: nested unit paths, backward mark, not-on-map goals, '
-  + 'bundling above six, reverse index once per fixture, linear algebra 83/67/124 and exact authored connections.')
+  + 'bundling above six, reverse index once per fixture, linear algebra 84/67/125 and exact authored connections.')

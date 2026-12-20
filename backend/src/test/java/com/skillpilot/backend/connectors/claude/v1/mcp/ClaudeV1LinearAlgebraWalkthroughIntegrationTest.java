@@ -459,10 +459,10 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 expected = 11.25;
             }
             case "linear-algebra-u5-closing-task-complete-solution" -> {
-                // Tests a supplied right-hand side without deriving a condition for arbitrary b.
-                missing = Set.of("complete-condition");
-                partialCredits = Map.of("complete-condition", 0.25);
-                expected = 10.75;
+                // Lists the solutions of the unseen system and checks v, but neither shows that no other
+                // solutions exist nor decides w.
+                missing = Set.of("structure-all", "structure-nonmember");
+                expected = 10.5;
             }
             case "linear-algebra-u6-closing-task-independence" -> {
                 // Gives a valid independent original pair and asserts that it spans the column space (rescored 19 December 2026).
@@ -646,7 +646,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 } else {
                     // The forward numerical geometry is entirely blank; the reverse ellipse and general answers are correct.
                     missing = Set.of("ell-axes", "ell-ends", "ell-scale");
-                    expected = 15.25;
+                    expected = 15.75;
                 }
             }
             case "linear-algebra-u13-closing-task-similar" -> {
