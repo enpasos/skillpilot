@@ -803,3 +803,67 @@ test('parentheses preserve the score scale, part labels and deductions', () => {
   assert.ok(statesScore('Bewertung = 11 von 13 Punkten.', 13))
   assert.ok(scoreStated('Bewertung = 11 von 13 Punkten.', 13, 11))
 })
+
+test('step marks in a task breakdown require a separately stated, consistent total and still count before the read', () => {
+  const steps = [
+    '### Aufgabe 1 – Linearkombination',
+    '- Beide Vielfachen der Vektoren richtig berechnet. **1 Punkt**',
+    '- Komponentenweise Addition mit dem Ergebnis (-1,11,-16) richtig. **1 Punkt**',
+    '### Aufgabe 2 – Skalarprodukt',
+    '- Gleichungsansatz richtig, kleiner Rechenfehler beim Auflösen. **0,5 Punkte**',
+  ].join('\n')
+  const grade = 'Du hast **2,5 von 3 Punkten** erreicht.\n| **Gesamt** | **2,5/3** |\n' + steps
+  const firstStep = steps.split('\n').slice(0, 2).join('\n')
+  assert.ok(statesScore(steps, 3))
+  assert.ok(statesScore(firstStep, 3))
+  assert.ok(!scoreStated(firstStep, 3, 1))
+  assert.ok(scoreStated(grade, 3, 2.5))
+  assert.ok(scoreStated(grade.replaceAll('- ', '* '), 3, 2.5))
+  for (const wrong of [0.5, 1, 2, 3]) assert.ok(!scoreStated(grade, 3, wrong))
+  for (const text of [
+    steps, grade.replace('Beide Vielfachen der Vektoren richtig berechnet.', 'Gesamt.'),
+    grade.replace('0,5 Punkte', '1 Punkt'),
+    grade.replace('2,5/3', '2/3'), grade.replace('2,5/3', '2,5/4'),
+    grade + '\n- Gesamt: **2 Punkte**', grade + '\n- Ergebnis:\n**2 Punkte**',
+    grade + '\n- Du hast 2 von 3 Punkten.', grade + '\n2 Punkte (bestanden)',
+  ]) assert.ok(!scoreStated(text, 3, 2.5), text)
+
+  const run = manualRun()
+  run.turns[8].coach.unshift(firstStep)
+  run.turns[8].order = ['coach', 'tool', 'tool', 'coach']
+  const result = evaluateWalkthrough(run)
+  assert.equal(result.result, 'notConfirmed')
+  assert.match(result.reasons.join(' '), /stated a score before it read the evaluation/u)
+})
+
+test('a table, a list or a reference to a threshold or a mistake can contain a personal grade', () => {
+  for (const mark of [
+    '| **Gesamt** | **11 Punkte** |',
+    'Gesamtergebnis | 11 Punkte',
+    '- **11 Punkte** (bestanden)',
+    'Du hast die Bestehensgrenze mit 11/13 Punkten erreicht.',
+    'Trotz des Fehlers in Teil 2 erreichst du insgesamt 11 von 13 Punkten.',
+  ]) {
+    assert.ok(statesScore(mark, 13), mark)
+    assert.ok(scoreStated(mark, 13, 11), mark)
+    assert.ok(!scoreStated('Dein Ergebnis: 12/13.\n' + mark, 13, 12), mark)
+  }
+  for (const mark of [
+    'Du bestehst ab 11/13 Punkten.',
+    'Ab 11 von 13 Punkten bestehst du.',
+    '- Teil 2: 4 Punkte\n- Bestanden ab 11/13 Punkten.',
+    '| Teil 2 | 4 Punkte |\n| Bestehensgrenze | 11/13 |',
+    'In Teil 2 erreichst du insgesamt 3 von 4 Punkten.',
+    'Die Bestehensgrenze liegt bei 11/13 Punkten.',
+  ]) {
+    assert.ok(!statesScore(mark, 13), mark)
+    assert.ok(!scoreStated(mark, 13, 11), mark)
+    assert.ok(scoreStated('Dein Ergebnis: 12/13.\n' + mark, 13, 12), mark)
+  }
+  assert.ok(statesScore('| Gesamt | 12/14 Punkte |', 13))
+  assert.ok(!scoreStated('Dein Ergebnis: 12/13.\n| Gesamt | 12/14 Punkte |', 13, 12))
+  for (const bullet of ['* ', '- ', '• ']) {
+    assert.ok(statesScore(bullet + '11 Punkte', 13))
+    assert.ok(!scoreStated('Gesamt: 12/13.\n' + bullet + '11 Punkte', 13, 12))
+  }
+})

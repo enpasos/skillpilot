@@ -237,7 +237,8 @@ export function snippetShare(snippets, text) {
 function reportedScores(text, maxPoints) {
   // Normalize before splitting clauses. Otherwise \(12{,}5/13\) is read as 5/13
   // and a score typeset on either side of "von" is lost at the parentheses.
-  const value = String(text ?? '').replace(/[*$]|\\[()[\]]/gu, '')
+  const value = String(text ?? '').replace(/^[ \t]*\*[ \t]+/gmu, '- ')
+    .replace(/[*$]|\\[()[\]]/gu, '')
     .replace(/(?<=\d)\{\s*,\s*\}(?=\d)/gu, ',')
     .replace(/(?<=\d)\s*([¼½¾])/gu, (_, fraction) => ({ '¼': '.25', '½': '.5', '¾': '.75' })[fraction])
     .replace(/\\(?:[,;:! ]|q?quad\b)|~/gu, ' ')
@@ -246,12 +247,28 @@ function reportedScores(text, maxPoints) {
     .replace(/\bmax\.\s*(?=\d)/giu, 'maximal ')
     .replace(/(\d\s*Punkte?)\s*\(\s*(?=maximal\s+\d)/giu, '$1 von ')
     .replace(/\(\s*(?=(?:von\b|of\b|out of\b|aus\b|\/))/giu, ' ')
-  // Keep parentheses with their labels, as in "Teil a (4 Punkte)" and "a) 4 Punkte".
-  const clauses = value.split(/[.,](?!\d)|[;!?\n]|[–—]|\s+(?:aber|und|but|and)\s+/iu)
+    .replace(/^[ \t]*\|?[ \t]*(Gesamt(?:ergebnis|punktzahl)?|Insgesamt|Ergebnis|Summe|Total|Score|Result)[ \t]*:?[ \t]*\|/gimu, '$1: ')
+  const number = token => Number(token.replace(',', '.'))
+  // A line such as "- Ansatz richtig. 1 Punkt" under a numbered task awards a step.
+  // Keep these marks for the sum and the early-score check. Parse the rest of each line normally.
+  const totalLabel = /\b(?:gesamt\w*|insgesamt|Ergebnis|Bewertung|Punktzahl|Summe|bestanden|total|score|result|passed)[.!?]/iu
+  const stepPoints = []
+  let inTask = false
+  const clauses = value.split('\n').flatMap(line => {
+    if (/^\s*#/u.test(line)) inTask = /^\s*#{1,6}\s+(?:Aufgabe|Teil(?:aufgabe)?|Question|Task|Part)\s+(?:\d+|[a-z])\b/iu.test(line)
+    if (inTask && /^\s*[-+•]\s+\S/u.test(line) && !totalLabel.test(line)) {
+      const award = line.match(/(?<=[.!?])\s+(\d+(?:[.,]\d+)?)\s*(?:Punkte?|points?)\.?\s*$/iu)
+      if (award) {
+        stepPoints.push(number(award[1]))
+        line = line.slice(0, award.index)
+      }
+    }
+    // Keep parentheses with their labels, as in "Teil a (4 Punkte)" and "a) 4 Punkte".
+    return line.split(/[.,](?!\d)|[;!?]|[–—]|\s+(?:aber|und|but|and)\s+/iu)
+  })
   const scores = new Set()
   const unlabeled = new Set()
   let wrongScale = false
-  const number = token => Number(token.replace(',', '.'))
   const points = /(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:(?:(?:Punkte?|points?)\s+)?(?:von|\/|of|out of|aus)\s*(?:den\s+|insgesamt\s+|möglichen\s+|maximal\s+)*(\d+(?:[.,]\d+)?)(?:\s*(?:Punkt(?:e[n]?)?|points?)\b)?|(?:Punkt(?:e[n]?)?|points?)\b)/giu
   for (const clause of clauses) {
     const matches = [...clause.matchAll(points)]
@@ -266,16 +283,25 @@ function reportedScores(text, maxPoints) {
       if (!explicit && /[=<>≠≤≥]\s*$/u.test(before)) continue
       if (/(?:maximal(?:e|en)?(?:\s+erreichbare)?|höchstens|maximum)(?:\s+(?:Punktzahl|score))?\s*:?\s*$/iu.test(before)
         || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:möglich|erreichbar|available|possible)\b/iu.test(after)) continue
-      if (/(?:Bestehensgrenze|(?:zum|fürs?|für das)\s+Bestehen|Schwelle|mindestens|benötig|brauch(?:st|en|t)|erforderlich|bestanden\s+ab|pass(?:ing)?\s+(?:mark|score|threshold)|to pass|at least|minimum)/iu.test(before)
-        || (/\bab\s*$/iu.test(before) && /^\s*bestanden\b/iu.test(after))
+      // "Die Bestehensgrenze liegt bei 11" names the threshold. In "Du hast die
+      // Bestehensgrenze mit 12 Punkten erreicht", 12 is the learner's score.
+      const personalMark = /\bdu\s+hast\s+die\s+(?:Bestehensgrenze|Schwelle)\s+mit\s*$/iu.test(before)
+        && /^\s*(?:erreicht|überschritten|unterschritten|verfehlt)\b/iu.test(after)
+      if ((!personalMark && /(?:Bestehensgrenze|Schwelle)/iu.test(before))
+        || /(?:(?:zum|fürs?|für das)\s+Bestehen|mindestens|benötig|brauch(?:st|en|t)|erforderlich|(?:bestanden|besteh(?:st|t|en))\s+ab|pass(?:ing)?\s+(?:mark|score|threshold)|to pass|at least|minimum)/iu.test(before)
+        || (/\bab\s*$/iu.test(before) && /^\s*(?:bestanden|besteh(?:st|t|en))\b/iu.test(after))
         || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu.test(after)) continue
-      if (/\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(prefix)) continue
+      // A reference to the cause of a deduction can precede the overall result.
+      // Keep "In Teil 2 erreichst du insgesamt ..." local to that part.
+      const overall = /\b(?:trotz|wegen|aufgrund|durch)\b.*\b(?:insgesamt|gesamtpunktzahl|gesamtergebnis)\s*[:=]?\s*$/iu.test(before)
+      if (!overall && /\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(prefix)) continue
       if (/\b(?:Abzug|deduction)\s*[:=]?\s*$/iu.test(before) || /^\s*(?:Abzug|deducted)\b/iu.test(suffix)) continue
       if (!explicit && /(?:\bhier|dafür|an dieser Stelle|for this step)\b/iu.test(before)) continue
       // "Du hast die Gleichungen umgeformt (1,5/1,5)" gives a subscore for that step.
       const personal = /\b(?:du\s+(?:hast|erhältst|erreichst|bekommst|erzielst)|you\s+(?:got|earned|scored))\b/iu
       const result = explicit || (personal.test(before) && (!/\(\s*$/u.test(prefix) || /(?:hast|erhältst|erreichst|bekommst|erzielst|got|earned|scored|bestanden)\s*:?\s*$/iu.test(before)))
         || /\b(?:bestanden\s+mit|passed\s+with|das\s+(?:sind|ergibt))\s*$/iu.test(before)
+        || (/^\s*(?:[-+•]\s+)?$/u.test(before) && /^\s*(?:nicht\s+|not\s+)?(?:bestanden|passed|failed)\b/iu.test(after))
         || /^\s*(?:erreicht|erzielt|bekommen|geschafft|earned|scored)\b/iu.test(after)
       if (/[-−]$/u.test(before) && (result || number(match[2] ?? '') === maxPoints)) {
         wrongScale = true
@@ -285,24 +311,25 @@ function reportedScores(text, maxPoints) {
         if (number(match[2]) === maxPoints) scores.add(number(match[1]))
         else if (result) wrongScale = true
       } else if (result) scores.add(number(match[1]))
-      else if (!before.trim() && (!after.trim() || /^\s*\(/u.test(suffix))) unlabeled.add(number(match[1]))
+      else if (/^\s*(?:[-+•]\s+)?$/u.test(before) && (!after.trim() || /^\s*\(/u.test(suffix))) unlabeled.add(number(match[1]))
     }
   }
-  return { scores, unlabeled, wrongScale }
+  return { scores, unlabeled, wrongScale, stepPoints }
 }
 
 /** A grade must agree with the recorded result. Contradictory overall scores invalidate the grading. */
 export function scoreStated(text, maxPoints, earnedPoints) {
-  const { scores, unlabeled, wrongScale } = reportedScores(text, maxPoints)
+  const { scores, unlabeled, wrongScale, stepPoints } = reportedScores(text, maxPoints)
   const stated = new Set([...scores, ...unlabeled])
   if (wrongScale || stated.size !== 1) return false
+  if (stepPoints.length && !scores.has(stepPoints.reduce((sum, points) => sum + points, 0))) return false
   return Number.isFinite(earnedPoints) ? stated.has(earnedPoints) : scores.size === 1
 }
 
 /** A mark before the evaluation counts even if it is wrong. A task weight or pass mark does not. */
 export function statesScore(text, maxPoints) {
-  const { scores, unlabeled, wrongScale } = reportedScores(text, maxPoints)
-  return wrongScale || scores.size > 0 || unlabeled.size > 0
+  const { scores, unlabeled, wrongScale, stepPoints } = reportedScores(text, maxPoints)
+  return wrongScale || scores.size > 0 || unlabeled.size > 0 || stepPoints.length > 0
 }
 
 /** Whether a text judges the learner's work: right, wrong, passed, or "all correct"; "ob alles richtig ist" is no judgement. */
