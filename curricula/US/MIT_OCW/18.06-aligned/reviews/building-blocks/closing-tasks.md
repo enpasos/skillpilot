@@ -1,4 +1,4 @@
-# Closing tasks · indispensable performances · 19 December 2026
+# Closing tasks · indispensable performances · 20 December 2026
 
 [`indispensable-performances.json`](../../indispensable-performances.json) lists the indispensable performances of each of the 38 closing tasks. A script that leaves out one of them must stay below the pass mark. Each performance names its scoring steps and the goals it carries. The file holds 152 performances over the 115 understanding goals, and the building-block report computes criterion 2 of M9 from it. The performances are kept outside the course JSON because a change there would make the M7 and M8 fingerprints stale. [Building-block report](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/building-block-quality-status.json) · [Omission table](../assessment-omissions.md)
 
@@ -19,7 +19,9 @@ The U6 quality card of 29 November names the steps that a learner without the go
 
 The [omission table for this edition](../assessment-omissions.md#recheck-of-the-current-edition--20-december-2026) records the cases we tested. The point totals, pass marks, goals and step weights stay the same. The register now counts the attainable credit when a learner completes only one of the two U7 orthogonality proofs or only one direction of the U8 residual check. Both fall below the pass mark. The U15 complex task gives no credit for the lengths alone without a concrete inner-product calculation. The separate argument from preservation of length still earns 0.25, leaving at most 16.75 points.
 
-A passing result supports the named performances. A claim about any smaller step still needs the actual response. For example, an otherwise complete U2 solution can omit a single row combination. The overall score gives no evidence that the learner wrote that row.
+A passing result supports the named performances. A claim about any smaller step still needs the actual response. For example, a learner can show how to form a product row in a grouped sum of outer products. The overall score alone cannot establish that the learner also wrote out the requested row separately.
+
+The latest review checks the distinction between an omitted method and a missing repetition. In U3 the learner must derive the inverse rule for a transpose. Transposing the identity for an inverse can establish both the product order and the inverse rule in one line. The U13 similarity task asks how both columns of the connecting matrix were found. In U14 the change of basis must explain why the transformed matrix represents the same map for every input. An argument using the two basis images suffices. These demands appear in both language editions of the tasks.
 
 In the [second review](../understanding/closing-review-be1e27610b.md) the readers worked through further answers that combine skills from different goals. The earlier U7 vector rubric allowed 17.75 out of 20 without either dot-product argument. In U8 a learner could complete the orthogonal matrix and pass without solving in that basis or recovering the requested weight. The revised weights and retained partial credit leave at most 16.75 against 17 in U7 and 7.75 against 8 in U8. The [omission tests](../../../../../../app/scripts/testLinearAlgebraUnitsOnClusters.ts) exercise both cases. The pass marks, goals and identifiers are unchanged.
 

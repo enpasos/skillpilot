@@ -340,6 +340,24 @@ const leibniz = byKey(course, 'u9-big-formula')
 const cofactor = byKey(course, 'u9-cofactors')
 for (const language of ['de', 'en'] as const) {
   const { blocks } = buildPackets(language)
+  // The catalog summary can reveal the pass mark and the weights. Only the grader should see it.
+  assert.deepEqual(blocks.map(packet => packet.taskId), all.map(block => block.taskId))
+  for (const { taskId, label, partA, prior, partB } of blocks) {
+    const goal = course.goals.find(entry => entry.id === taskId) as Goal
+    const { taskContent, taskContentEn, scoring } = goal.examData!
+    const title = language === 'de' ? goal.title : goal.titleEn
+    const description = language === 'de' ? goal.description : goal.descriptionEn
+    const content = language === 'de' ? taskContent : taskContentEn
+    const context = `${label} (${language})`
+    assert.ok(title && description && content, context)
+    const question = partA.slice(0, -1).split('\n\n## Practice linked from the closing task ', 1)[0]
+      .split('\n\n## Closing task · ')[1]
+    assert.equal(question, `${title}\n\n${content}`, context)
+    assert.doesNotMatch(partA + prior, /Bestehensgrenze|pass mark/iu, context)
+    assert.ok(!partA.includes(description), context)
+    assert.ok(partB.includes(`## Catalog description of the closing task\n\n${description}\n\n`), context)
+    assert.ok(partB.includes(`## Scoring: ${scoring.maxPoints} points, pass mark ${scoring.passingPoints}\n`), context)
+  }
   const alternative = comics.get(row.id)![language]!.altText
   assert.ok(alternative && blocks.find(entry => entry.taskId === task.id)!.partA.includes(`- Alternative text: ${alternative}`))
   assert.deepEqual(blocks.filter(entry => entry.assessmentOnlyGoalIds?.length).map(entry => entry.label), [...assessmentOnly.keys()])

@@ -11,16 +11,16 @@ This folder holds the recorded evidence of the Linear Algebra course for M9: cri
 
 **Reader.** Claude Sonnet 5.5 (`claude-sonnet-5-5`). It took no part in building the course; Claude Opus 5.5, Claude Fable 5.2 and Codex (GPT) built it. The Product Owner chose one independent reviewer for all criteria on 19 December 2026.
 
-**Packets.** `app/scripts/buildingBlockPacket.ts` writes three parts per block, outside the repository:
-- part A, what the learner has;
-- part B, what the grader has: model solution, scoring, indispensable performances and cards;
-- the full texts of the prior knowledge.
+**Packets.** `app/scripts/buildingBlockPacket.ts` writes three parts per block outside the repository.
+- Part A contains the lessons and the closing task as given to the learner. It excludes the pass mark and the weighting.
+- Part B gives the grader the catalog description of the task, the model solution, scoring, indispensable performances and cards. The description belongs here because it can disclose grading conditions.
+- A separate file contains the full texts of the prior knowledge.
 
 Its digests are those of the central report.
 
 **Calls.** Each call runs `claude -p` without tools, in a fresh empty directory, at effort high.
 - Path:
-  1. Call 1 gives part A only, and the reader solves the closing task.
+  1. Call 1 gives the reader part A and the specified prior knowledge to solve the closing task.
   2. Call 2 gives part A, the answer of call 1 and part B. The reader compares, grades fairly and checks small errors and the indispensable performances.
   3. Call 3 compares the German and the English edition.
 - Level: one call. It gives the closing task with its solution and scoring, the exam problems it links and the published MIT 18.06 Spring 2010 exams. The exams are extracted outside the repository and only named, never quoted. The prompt states their format as the course pages give it.

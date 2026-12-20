@@ -7,9 +7,9 @@
  *
  * Part A is what a learner has: the block's title and big question, its goals in learning order with their texts,
  * goal images, idea comics, lecture segments and the prior knowledge that the knowledge context secures, and the
- * closing task as the learner reads it. Part B is what a grader has: the model solution, the scoring steps, the pass
- * mark, the named indispensable performances and the block's cards. A third file holds the full texts of the prior
- * goals, which part A only summarizes, for a reader who needs to look one up. The label of a block is the short key of
+ * closing task as the learner reads it. Part B gives the grader the catalog description of the task, the model solution,
+ * the scoring steps, the pass mark, the named indispensable performances and the block's cards. A third file holds
+ * the full texts of the prior goals, which part A summarizes. The label of a block is the short key of
  * its closing task as scripts/progress_linear_algebra.py derives it.
  *
  * The digests printed for each block are those of the central report (generateBuildingBlockQualityStatus), so a
@@ -194,7 +194,8 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
       fullPrior.push('', `## ${heading}`, '', scope)
       for (const id of additional) fullPrior.push('', `### ${field(goals.get(id), 'title', language)}`, '', field(goals.get(id), 'description', language).trim())
     }
-    a.push('', `## Closing task · ${field(task, 'title', language)}`, '', field(task, 'description', language).trim(), '',
+    // The catalog description can contain the pass mark and the weighting of the parts.
+    a.push('', `## Closing task · ${field(task, 'title', language)}`, '',
       (language === 'en' ? exam.taskContentEn : undefined) ?? exam.taskContent ?? '')
     const practice = (task.resourceLinks ?? []).filter(link => link.type === 'practice')
     if (practice.length) {
@@ -207,6 +208,10 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
 
     const b: string[] = [
       `# Part B · What the grader has · ${field(cluster, 'title', language)}`,
+      '',
+      '## Catalog description of the closing task',
+      '',
+      field(task, 'description', language),
       '',
       `## Model solution`,
       '',
