@@ -867,3 +867,37 @@ test('a table, a list or a reference to a threshold or a mistake can contain a p
     assert.ok(!scoreStated('Gesamt: 12/13.\n' + bullet + '11 Punkte', 13, 12))
   }
 })
+
+test('total deductions remain visible to the early check and cannot stand for a score', () => {
+  const grade = 'Du hast 19,75 von 20 Punkten erreicht (98,75 %).'
+  for (const deduction of ['**Abzug insgesamt 0,25 Punkte.**', 'Punktabzug insgesamt: 0,25 Punkte.', 'Total deduction: 0.25 points.']) {
+    assert.ok(statesScore(deduction, 20), deduction)
+    assert.ok(!scoreStated(deduction, 20, 0.25), deduction)
+    assert.ok(scoreStated(grade + '\n' + deduction, 20, 19.75), deduction)
+    assert.ok(!scoreStated(grade + '\n' + deduction + '\nGesamt: 19,5/20.', 20, 19.75), deduction)
+  }
+  assert.ok(!scoreStated(grade + '\nAbzug insgesamt: 1 Punkt.', 20, 19.75))
+  assert.ok(!scoreStated(grade + '\nNach Abzug insgesamt 19 Punkte.', 20, 19.75))
+  assert.ok(!scoreStated(grade + '\nNach 1 Punkt Abzug insgesamt 19 Punkte.', 20, 19.75))
+})
+
+test('in a table with separate earned and maximum columns the total must agree on both numbers', () => {
+  const table = [
+    '| Aufgabe | Erreicht | Maximum |',
+    '|---|---:|---:|',
+    '| 1. Linearität | 9,75 | 9,75 |',
+    '| 2. Abbildungen | 4,75 | 5,00 |',
+    '| 3. Basiswechsel | 5,25 | 5,25 |',
+    '| **Gesamt** | **19,75** | **20,00** |',
+  ].join('\n')
+  const grade = 'Du hast 19,75 von 20 Punkten erreicht.\n'
+  assert.ok(statesScore(table, 20))
+  assert.ok(scoreStated(table, 20, 19.75))
+  assert.ok(scoreStated(grade + table, 20, 19.75))
+  assert.ok(scoreStated('Part | Maximum | Earned\n---|---|---\nTotal | 20 | 19.75', 20, 19.75))
+  assert.ok(!statesScore(table.slice(0, table.lastIndexOf('\n')), 20))
+  for (const bad of [table.replace('19,75', '19,5'), table.replace('20,00', '21,00')]) {
+    assert.ok(statesScore(bad, 20))
+    assert.ok(!scoreStated(grade + bad, 20, 19.75))
+  }
+})

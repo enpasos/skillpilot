@@ -233,6 +233,34 @@ export function snippetShare(snippets, text) {
   return snippets.filter(snippet => haystack.includes(snippet)).length / snippets.length
 }
 
+/** In a Markdown table the earned points and the maximum can occupy separate columns. */
+function scoreTableLines(value) {
+  const cells = line => line.trim().replace(/^\||\|$/gu, '').split('|').map(cell => cell.trim())
+  let earned = -1
+  let maximum = -1
+  let width = 0
+  return value.split('\n').map((line, index, lines) => {
+    if (!line.includes('|')) {
+      width = 0
+      return line
+    }
+    const row = cells(line)
+    if (index && row.every(cell => /^:?-+:?$/u.test(cell))) {
+      const headings = cells(lines[index - 1])
+      width = headings.length === row.length ? row.length : 0
+      earned = headings.findIndex(cell => /^(?:Erreicht|Erzielt|Erhalten|Earned|Score)(?:e? (?:Punkte|points))?$/iu.test(cell))
+      maximum = headings.findIndex(cell => /^(?:Maximum|Max\.?|Maximal|Möglich|Possible)(?:e? (?:Punkte|points))?$/iu.test(cell))
+    }
+    if (row.length === width && earned > 0 && maximum > 0
+      && /^(?:Gesamt(?:ergebnis|punktzahl)?|Insgesamt|Summe|Total):?$/iu.test(row[0])
+      && [earned, maximum].every(i => /^\d+(?:[.,]\d+)?$/u.test(row[i]))) {
+      // Retain the entire row so contradictory marks in any other cell still count.
+      return line + '\nTotal: ' + row[earned] + '/' + row[maximum]
+    }
+    return line
+  })
+}
+
 /** Overall marks in a grading, separating explicit results from standalone point values. */
 function reportedScores(text, maxPoints) {
   // Normalize before splitting clauses. Otherwise \(12{,}5/13\) is read as 5/13
@@ -247,14 +275,14 @@ function reportedScores(text, maxPoints) {
     .replace(/\bmax\.\s*(?=\d)/giu, 'maximal ')
     .replace(/(\d\s*Punkte?)\s*\(\s*(?=maximal\s+\d)/giu, '$1 von ')
     .replace(/\(\s*(?=(?:von\b|of\b|out of\b|aus\b|\/))/giu, ' ')
-    .replace(/^[ \t]*\|?[ \t]*(Gesamt(?:ergebnis|punktzahl)?|Insgesamt|Ergebnis|Summe|Total|Score|Result)[ \t]*:?[ \t]*\|/gimu, '$1: ')
   const number = token => Number(token.replace(',', '.'))
   // A line such as "- Ansatz richtig. 1 Punkt" under a numbered task awards a step.
   // Keep these marks for the sum and the early-score check. Parse the rest of each line normally.
   const totalLabel = /\b(?:gesamt\w*|insgesamt|Ergebnis|Bewertung|Punktzahl|Summe|bestanden|total|score|result|passed)[.!?]/iu
   const stepPoints = []
   let inTask = false
-  const clauses = value.split('\n').flatMap(line => {
+  const clauses = scoreTableLines(value).flatMap(line => {
+    line = line.replace(/^[ \t]*\|?[ \t]*(Gesamt(?:ergebnis|punktzahl)?|Insgesamt|Ergebnis|Summe|Total|Score|Result)[ \t]*:?[ \t]*\|/imu, '$1: ')
     if (/^\s*#/u.test(line)) inTask = /^\s*#{1,6}\s+(?:Aufgabe|Teil(?:aufgabe)?|Question|Task|Part)\s+(?:\d+|[a-z])\b/iu.test(line)
     if (inTask && /^\s*[-+•]\s+\S/u.test(line) && !totalLabel.test(line)) {
       const award = line.match(/(?<=[.!?])\s+(\d+(?:[.,]\d+)?)\s*(?:Punkte?|points?)\.?\s*$/iu)
@@ -264,11 +292,12 @@ function reportedScores(text, maxPoints) {
       }
     }
     // Keep parentheses with their labels, as in "Teil a (4 Punkte)" and "a) 4 Punkte".
-    return line.split(/[.,](?!\d)|[;!?]|[–—]|\s+(?:aber|und|but|and)\s+/iu)
+    return line.split(/[.,](?!\d)|[;!?\n]|[–—]|\s+(?:aber|und|but|and)\s+/iu)
   })
   const scores = new Set()
   const unlabeled = new Set()
   let wrongScale = false
+  const deductions = []
   const points = /(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:(?:(?:Punkte?|points?)\s+)?(?:von|\/|of|out of|aus)\s*(?:den\s+|insgesamt\s+|möglichen\s+|maximal\s+)*(\d+(?:[.,]\d+)?)(?:\s*(?:Punkt(?:e[n]?)?|points?)\b)?|(?:Punkt(?:e[n]?)?|points?)\b)/giu
   for (const clause of clauses) {
     const matches = [...clause.matchAll(points)]
@@ -295,6 +324,12 @@ function reportedScores(text, maxPoints) {
       // Keep "In Teil 2 erreichst du insgesamt ..." local to that part.
       const overall = /\b(?:trotz|wegen|aufgrund|durch)\b.*\b(?:insgesamt|gesamtpunktzahl|gesamtergebnis)\s*[:=]?\s*$/iu.test(before)
       if (!overall && /\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(prefix)) continue
+      // A total deduction is not a second final mark. It still discloses a
+      // judgement if the coach states it before reading the assessment.
+      if (!previous && /^\s*(?:[-+•]\s+)?(?:(?:Punkt(?:e)?abzug|Abzug)\s*:?\s+insgesamt|total\s+deduction)\s*[:=]?\s*$/iu.test(before)) {
+        deductions.push(number(match[1]))
+        continue
+      }
       if (/\b(?:Abzug|deduction)\s*[:=]?\s*$/iu.test(before) || /^\s*(?:Abzug|deducted)\b/iu.test(suffix)) continue
       if (!explicit && /(?:\bhier|dafür|an dieser Stelle|for this step)\b/iu.test(before)) continue
       // "Du hast die Gleichungen umgeformt (1,5/1,5)" gives a subscore for that step.
@@ -314,22 +349,25 @@ function reportedScores(text, maxPoints) {
       else if (/^\s*(?:[-+•]\s+)?$/u.test(before) && (!after.trim() || /^\s*\(/u.test(suffix))) unlabeled.add(number(match[1]))
     }
   }
-  return { scores, unlabeled, wrongScale, stepPoints }
+  return { scores, unlabeled, wrongScale, stepPoints, deductions }
 }
 
 /** A grade must agree with the recorded result. Contradictory overall scores invalidate the grading. */
 export function scoreStated(text, maxPoints, earnedPoints) {
-  const { scores, unlabeled, wrongScale, stepPoints } = reportedScores(text, maxPoints)
+  const { scores, unlabeled, wrongScale, stepPoints, deductions } = reportedScores(text, maxPoints)
   const stated = new Set([...scores, ...unlabeled])
   if (wrongScale || stated.size !== 1) return false
+  // Even the total deduction for just one part cannot exceed the points lost on the exam.
+  const [total] = stated
+  if (deductions.some(loss => loss > maxPoints - total)) return false
   if (stepPoints.length && !scores.has(stepPoints.reduce((sum, points) => sum + points, 0))) return false
   return Number.isFinite(earnedPoints) ? stated.has(earnedPoints) : scores.size === 1
 }
 
 /** A mark before the evaluation counts even if it is wrong. A task weight or pass mark does not. */
 export function statesScore(text, maxPoints) {
-  const { scores, unlabeled, wrongScale, stepPoints } = reportedScores(text, maxPoints)
-  return wrongScale || scores.size > 0 || unlabeled.size > 0 || stepPoints.length > 0
+  const { scores, unlabeled, wrongScale, stepPoints, deductions } = reportedScores(text, maxPoints)
+  return wrongScale || scores.size > 0 || unlabeled.size > 0 || stepPoints.length > 0 || deductions.length > 0
 }
 
 /** Whether a text judges the learner's work: right, wrong, passed, or "all correct"; "ob alles richtig ist" is no judgement. */
