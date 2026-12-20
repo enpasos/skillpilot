@@ -1275,7 +1275,7 @@ def report(plan, head, now=None):
     """No working tree or pull request can enter these measurements."""
     from progress_flow_products import flow_products
     from progress_overview import PREVIEW, overview
-    from progress_linear_algebra import linear_algebra
+    from progress_linear_algebra import linear_algebra, work_note
     from progress_learning_goals import learning_goals
     from progress_products import history_trees, walk
     from progress_sprint_evidence import attach_checks
@@ -1313,6 +1313,8 @@ def report(plan, head, now=None):
         item["rows"] = [{k: r[k] for k in ("kind", "label", "group", "done", "total", "open")}
                         for r in item["rows"]]
     measured = datetime.fromtimestamp(now, BERLIN)
+    if algebra and not algebra["courseM9"]:
+        algebra["work"] = work_note(OUTPUT / "lineare-algebra.json", algebra["courseSha256"], measured)
     return {"measuredAt": measured.isoformat(timespec="seconds"),
             "learningGoals": goals, "overview": overall, "linearAlgebra": algebra,
             "sunday": sunday_report(schedule, goals) if measured.weekday() == 6 else None,

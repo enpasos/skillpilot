@@ -1,8 +1,40 @@
-# Assessment omissions · 13 December 2026
+# Assessment omissions
+
+## Recheck of the current edition · 20 December 2026
+
+The [current register](../indispensable-performances.json) names 152 performances in 38 assessments covering 115 understanding goals. The [central report](../../../../../docs/qa-ci/status/building-block-quality-status.json) gives the steps, credit retained on omission and the resulting ceiling for each one. The earlier tables below describe the editions their reviewers saw. In particular, the old U8 scores refer to different papers.
+
+We tested what a learner can still earn by another method or with knowledge from a different goal. Each row gives full marks for unrelated work. The ceiling includes every point still available inside the omitted performance.
+
+| Paper | Counterexample tested | Maximum with that gap | Pass |
+|---|---|---:|---:|
+| U1 elimination | Count solutions but leave out the second picture in both cases | 11 | 12 |
+| U2 inverses | Find the singular parameter and a kernel vector but never connect the vector to the absence of an inverse | 11.75 | 12 |
+| U5 complete solution | State the right cases for one matrix without explaining them from its rank | 10.75 | 11 |
+| U6 four subspaces | Supply the elimination matrix and solve the transposed system without identifying the row that gives the left kernel | 16.75 | 17 |
+| Part I | Omit the general solvability argument, even with its proposed vector | 16.75 | 17 |
+| U7 orthogonality | Derive one pair only, even when both pairs are named | 16.75 | 17 |
+| U7 projections | Compute a projection by a different basis without establishing the required normal equations for the given columns | 16.75 | 17 |
+| U8 least squares | Check the fitted residual in only one of the two required directions | 8.75 | 9 |
+| U9 cofactors | Give a general proof and apply it to a different coordinate while omitting one of the two requested determinant calculations | 16.75 | 17 |
+| U14 pseudoinverse | Give a least-squares solution and check its residual without justifying minimum norm | 16 | 17 |
+| U15 complex | Give the two lengths and use length preservation but omit the concrete mixed inner products | 16.75 | 17 |
+| U15 Fourier | Use the forward weights throughout recovery without conversion, or omit the numerical combination with twiddle factors | 16.75 | 17 |
+| Part III | Omit the required boundary analysis or the action of the pseudoinverse in the reversed bases | 16.75 | 17 |
+
+The same evidence can appear in more than one form. For example, transposing a general orthogonality proof establishes the second pair. Two explicit residual tests can verify coefficients found using a different basis. A derivation with one arithmetic slip still demonstrates the method. The rubric charges at most half a point where the slip arose and accepts consistent later work unless the error substantially simplified it.
+
+The [review of the 29 revised papers](scoring/closing-tasks-2026-12-20.md) gives the checks for each change. The [historical register](../../../../../backend/src/test/resources/linear-algebra-assessment-editions.csv) now retains 159 editions across 40 assessment IDs, including earlier U8 assessments. The [regression](../../../../../backend/src/test/java/com/skillpilot/backend/service/VerifiedExamPassIntegrationTest.java) checks that the original result remains attached to its own edition.
+
+## Historical reviews · 13–19 December 2026
+
+All sections below record earlier editions. Each use of “current” refers to the edition at the time of that review. The figures for U8 and U15 and the earlier register of 65 editions have since changed. For the present limits see the [recheck above](#recheck-of-the-current-edition--20-december-2026).
+
+### Original review · 13 December 2026
 
 The baseline for this desk review is commit 604cefa02b. The first review changed eight assessments. The subsequent U1 review changed the two closing assessments on pictures and elimination. The U2 review subsequently revised both assessments on products and inverses. The U3 review revised the LU paper again and the permutation paper for the first time. The U4 review revised both papers, including the nullspace assessment for a second time. The U5 review revised both rectangular-systems papers. U6 revised the column-basis and four-subspace papers, U6b revised both matrix-space and network papers, Part I revised its integrating exam, U7 revised both papers on orthogonality and projections, U8 revised both papers on least squares and Gram–Schmidt, U9 revised both determinant papers, U10 revised both papers on eigenvalues and diagonalization, U11 revised the differential-equations and Markov papers, U12 revised the symmetric and positive-definite papers, Part II revised its integrating exam, U13 revised both Jordan and SVD papers, U14 revised both transformation and pseudoinverse papers, U15 revised both complex and Fourier papers, and Part III revised its integrating exam. Across these rounds the 36 assessment IDs, maxima, pass marks and allocation of the 114 ordinary goals are preserved. Earlier scoring criteria belong to their original editions. Three related pairs of small criteria are combined in the current U15 complex paper. Each ordinary goal still occurs exactly once. The course has no R2 recognition contract for the ordinary goals. [Baseline edition](https://github.com/enpasos/skillpilot/commit/604cefa02b) · [Current bilingual course and rubrics](../json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json)
 
-## U6 rescoring · 19 December 2026
+### U6 rescoring · 19 December 2026
 
 Criterion 2 of M9 found four goals of the two U6 closing tasks without a holding performance. The rescoring of 19 December 2026 changes the scoring of both tasks. Their task texts are unchanged, and both stay at 20 points with pass mark 17. Both worked solutions now open with the grading principle of the whole course, and the general rule for minor slips left the first rubric step of each task. Each omission below leaves out one indispensable performance, gives full marks elsewhere and keeps what a learner without the goal can still earn with the skill of another goal or by another valid method. [Closing tasks and criterion 2](building-blocks/closing-tasks.md) · [Reading of the rescoring](scoring/u6-closing-2026-12-19-reading.md) · [Correction reading](scoring/u6-closing-2026-12-19-correction-reading.md) · [Second correction reading](scoring/u6-closing-2026-12-19-second-correction-reading.md) · [Third correction reading](scoring/u6-closing-2026-12-19-third-correction-reading.md) · [Fourth correction reading](scoring/u6-closing-2026-12-19-fourth-correction-reading.md)
 
@@ -15,7 +47,7 @@ In both rubrics complete work with two independent slips of half a point still p
 
 The new weights also move combinations of blank subquestions from different performances across the pass mark. In `ec7fa52b`, a script that proves both basis properties of the chosen columns of $B$ but leaves out the elimination, the echelon question, the other pairs, the changed matrix and the last two dimension answers now reaches 18.5, before 16.75. In `3667f9bd`, a script that leaves out the second basis, $c$ and $d$, the invertible case, the refusal of the $4 \times 3$ matrix, both questions on the row and column space, the value of $t$, the check of the row relation with the name of the left nullspace and the combination with the weight $6$ reaches 17.75, before 15.75. No performance named above is missing in either script.
 
-## Findings fix · 18 December 2026
+### Findings fix · 18 December 2026
 
 The findings fix of 18 December 2026 changed the scoring of four assessments and added one. Two more papers, U9 properties and U12 positive definite matrices, only changed the wording of their worked solutions: a zero diagonal entry after elimination is no pivot. The course now has 38 assessments and 115 understanding goals. Positive definiteness became two goals: `567c2eec` tests a given matrix and `0f09b12e` builds one. The U12 closing task `77427ccb` covers both and is unchanged. Compression has its own building block with the closing task `1976e0ca`. An independent reader recomputed the changed rubrics, and a correction reading checked the repairs. [Reading of the changed assessments](scoring/findings-fix-2026-12-18-reading.md) · [Correction reading](scoring/findings-fix-2026-12-18-correction-reading.md) · [Correction reading of the U3 solve and the cards](understanding/cards-and-pivots-correction-reading.md)
 
@@ -34,7 +66,7 @@ In U3 a learner who states and maintains the false general rule $(BC)^{-1}=B^{-1
 
 The correction reading had found one more passing submission: in the reweighted Part I exam a script with the general proof $N(CD)=N(D)$ and the general consistency condition, but no concrete solution family through the factors, reached exactly 17 / 17, and with the block work 17.5. The reweighting had also removed the protection of the general consistency work. The six steps on $C$ and $D$ are back at their earlier weights, so the paper stops at 16.5 with both general entries blank, or at 16.75 with only the bare condition equation, and a cap in `factor-complete` protects the family: without it the six steps earn at most 1.25 together, and the paper stops at 16.25. No passing submission found by the readings of this section remains open. [Reading of the cap](scoring/findings-fix-2026-12-18-part-1-cap-reading.md) · [Reading of the weights](scoring/findings-fix-2026-12-18-part-1-weights-reading.md)
 
-## What happens to earlier passes
+### What happens to earlier passes
 
 All eight rubrics in the first round changed. Seven assessments kept their task and solution texts. The U15 complex assessment changed both. The two later U1 revisions also changed the task, solution and rubric. The earlier U1 assessment material is identical in commits 604cefa02b and 4c85c569b0. In U2 the products task changes its block matrix and the inverse task changes its rubric. The earlier editions for both are identical in 604cefa02b and 4b23f269ab. U3 has an additional intermediate LU edition and an earlier permutation paper. U4 has an intermediate nullspace edition and an earlier subspace paper. The two earlier U5 editions correspond to commit 4b14858ee0. The two earlier U6 editions correspond to `9e266ac36e`, and the two editions before the rescoring of 19 December 2026 to `8865194652`. Both U6b papers have a previous edition at `1fd6934efe`, and the graph paper also has an earlier edition at `604cefa02b`. The earlier Part I exam comes from `9b97aa53a6`. Both U7 papers preserve the editions used at commit `de3134fc50`. Both earlier U8 editions were present at `387f7b9170`. Both U9 papers preserve their earlier editions from `387f7b9170`, also present at `c5366a65fd`. The U10 sources at `bc1a77e971` add an intermediate eigenvalue paper and an earlier diagonalization paper. The U11 differential-equations and Markov papers both retain the editions already delivered at `bc1a77e971`. The Markov paper additionally keeps its earlier `604cefa02b` edition. Both U12 assessments retain the earlier editions from `6bb0c7747d`. The positive-definite paper also preserves the actually scored local rubric of `7f4662a18d`, where the two coaches assigned 15.25 and 15.75 to the same numerical omission. The Part II exam preserves its previous edition at `438723f8c1`. Both U13 papers preserve their previous editions from `bab63b11e0`. Both U14 papers preserve their `08bd42a619` editions; the compression/pseudoinverse paper additionally retains its `604cefa02b` edition. Both U15 papers preserve their previous editions from `8f2c2b16c8` in addition to the earlier `604cefa02b` editions. The Part III paper retains the edition delivered at `ae6e8f8a11`. The fixture covers 65 prior editions of 35 current assessments. Six of them, from `a79621ecfe`, are the editions that the findings fix of 18 December 2026 changed: the U3 LU task, the Part I and Part III exams, the U14 pseudoinverse task, the U9 properties paper and the U12 positive-definite paper. A learner with two earlier receipts for LU, nullspace or the graph paper keeps both when a third is added. [U4 review](understanding/u4-synthesis.md) [U3 review](understanding/u3-synthesis.md) · [U2 review](understanding/u2-synthesis.md) [U1 review A](understanding/u1-review-a.md) · [U1 review B](understanding/u1-review-b.md)
 
@@ -42,7 +74,7 @@ The regression seeds the earlier mastery and scored receipt of a synthetic learn
 
 The coach grading regression separately exercises rejection of a stale grading capability and an insufficient score. The stored earlier result continues to describe the edition taken. [Coach grading regression](../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsAssessmentRevisionIntegrationTest.java)
 
-## What changes at the pass boundary
+### What changes at the pass boundary
 
 In these counterfactual submissions all unrelated work earns full marks. A missed performance earns zero. Separate items that the learner could still solve are credited. Partial credit remains available for visible mathematics, including follow-through, and a minor slip costs at most half a point once.
 
@@ -86,7 +118,7 @@ In the earlier Part II exam, the entire final spatial-geometry paragraph could b
 
 In the older U13 similarity paper, the entire Jordan change of basis for G and the separate dense example could disappear together for 12/15. The revised paper caps the entire G omission at 11.25/15. It also limits a submission without any rank-based or chain-based evidence for block sizes to 11.75/15. In the older SVD exam the reverse rectangular construction could be left blank for 13/15. In the current edition this earns 11/15, whereas omitting only the free-column explanation may still reach 14.5/15. [U13 assessment limits](understanding/u13-review-b.md)
 
-## One checked omission in every assessment
+### One checked omission in every assessment
 
 The last column is the highest score when the named rubric entries are absent, followed by the required score. An asterisk denotes all entries with that prefix. This is a finite check of specified performances. The arithmetic alone cannot show how a coach would score every possible answer. The table holds 35 of the 38 current assessments. The three closing tasks of *Least squares*, *Orthonormal directions* and *Gram–Schmidt and $A = QR$* are newer and have no row yet; the two U8 rows describe the earlier U8 papers. In all rubrics of this table, full work with two independent minor slips is still above the pass mark.
 
@@ -130,7 +162,7 @@ The last column is the highest score when the named rubric entries are absent, f
 | u15-fourier | Invert the Fourier transform on the data | `fm-coeff` | 16.5 / 17 |
 | Part 3-exam | Construct the allowed range and a checked eigenvalue/singular-value witness | `cmp-range` | 16.75 / 17 with the allowed partial setup |
 
-## What an overall score leaves open
+### What an overall score leaves open
 
 The course rule permits omissions within a carrying performance. Examples matter when reporting a learner’s result.
 

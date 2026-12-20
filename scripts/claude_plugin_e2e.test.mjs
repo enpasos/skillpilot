@@ -726,6 +726,45 @@ test('an error of the CLI is never a message of the simulated learner', async ()
   } finally { rmSync(workspace, { recursive: true, force: true }) }
 })
 
+test('a walkthrough forwards the complete reply of the requested learner or fails before sending it to the coach', async () => {
+  const workspace = mkdtempSync(join(tmpdir(), 'learner-submission-'))
+  try {
+    const path = join(workspace, 'learner')
+    const say = (result, { requireComplete = true, exitCode = 0, stopReason = 'end_turn', model = 'any', tokens = 2, text = result, onRateLimit } = {}) => {
+      // Split a multibyte character between writes, as can happen with a long mathematical answer.
+      const last = { type: 'result', subtype: 'success', result, stop_reason: stopReason, modelUsage: { helper: { outputTokens: 10 }, any: { outputTokens: tokens } } }
+      const payload = requireComplete ? [
+        { type: 'system', subtype: 'init', model: 'any' },
+        { type: 'assistant', message: { model, content: [{ type: 'text', text }] } },
+        { type: 'rate_limit_event', rate_limit_info: { status: 'allowed_warning' } },
+        last,
+      ].map(raw => JSON.stringify(raw)).join('\n') : JSON.stringify(last)
+      writeFileSync(path, `#!/usr/bin/env node
+process.stdin.resume()
+process.stdin.on('end', () => {
+  const bytes = Buffer.from(${JSON.stringify(payload)})
+  const cut = bytes.indexOf('λ') + 1
+  process.stdout.write(bytes.subarray(0, cut))
+  setTimeout(() => process.stdout.end(bytes.subarray(cut)), 20)
+  process.exitCode = ${exitCode}
+})
+`, { mode: 0o755 })
+      return learnerSay({ cli: { path }, model: 'any', persona: 'persona', transcript: 'transcript', workspace, timeoutMs: 10_000, maxCharacters: 12000, requireComplete, onRateLimit })
+    }
+    const reply = 'λ = 3'.padStart(12000, 'x')
+    const warnings = []
+    assert.deepEqual(await say(reply, { onRateLimit: event => warnings.push(event) }), { text: reply, costUsd: 0, model: 'any' })
+    assert.deepEqual(warnings, [{ status: 'allowed_warning' }])
+    await assert.rejects(say('λ', { model: 'helper' }), /unexpected model/u)
+    await assert.rejects(say('λ', { tokens: 0 }), /No output recorded/u)
+    await assert.rejects(say('λ', { text: 'different' }), /differs from the assistant message/u)
+    await assert.rejects(say(reply + '\nNOTIZ: Vorzeichen'), /Simulated learner failed: .*12000/u)
+    await assert.rejects(say(reply, { stopReason: 'max_tokens' }), /Simulated learner failed: .*max_tokens/u)
+    await assert.rejects(say(reply, { exitCode: 7 }), /Simulated learner failed: .*code 7/u)
+    assert.equal((await say(reply + '!', { requireComplete: false })).text, reply)
+  } finally { rmSync(workspace, { recursive: true, force: true }) }
+})
+
 // The first due date of a plan block by the rule of LearnerLearningPlanService (workdays Monday to
 // Friday, goal k due on the first workday at which the rounded cumulative expectation reaches k).
 const firstDueDate = ({ startDate, endDate }, goals) => {

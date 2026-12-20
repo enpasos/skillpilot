@@ -199,6 +199,29 @@ function blocksInOrder(course: SkillLandscape) {
   return units.filter(unit => !unit.childUnitIds.length)
 }
 
+/** The texts available to a reader in the block or in the full prior-knowledge packet. */
+function goalText(goal: { id: string; title?: string; titleEn?: string; description?: string; descriptionEn?: string }) {
+  return { id: goal.id, title: goal.title ?? null, titleEn: goal.titleEn ?? null,
+    description: goal.description ?? null, descriptionEn: goal.descriptionEn ?? null }
+}
+
+/** A closing task can require earlier work that the block's learning goals do not assume.
+ * Keep those goals separate, including their transitive prerequisites. The path digest binds both
+ * language editions and the stage at which each prerequisite becomes available. */
+export function buildingBlockPriorKnowledge(knowledge: KnowledgeContextIndex, goalIds: string[], taskId?: string | null) {
+  const outside = (id: string) => knowledge.securedKeys(knowledge.resolveAtomicGoal(id))
+    .map(key => knowledge.graph.goal(key).id).filter(required => !goalIds.includes(required))
+  const prior = new Set(goalIds.flatMap(outside))
+  const priorGoalIds = [...prior].sort()
+  const assessmentOnlyGoalIds = taskId ? outside(taskId).filter(id => !prior.has(id)).sort() : []
+  const describe = (id: string) => goalText(knowledge.graph.goal(knowledge.resolveAtomicGoal(id)))
+  const priorKnowledgeSha256 = digest([
+    ...priorGoalIds.map(describe),
+    ...assessmentOnlyGoalIds.map(id => ({ ...describe(id), assessmentOnly: true })),
+  ])
+  return { priorGoalIds, assessmentOnlyGoalIds, priorKnowledgeSha256 }
+}
+
 export function evaluateBuildingBlocks(course: SkillLandscape, input: {
   performances: IndispensablePerformances | null
   register: EvidenceRegister | null
@@ -227,24 +250,12 @@ export function evaluateBuildingBlocks(course: SkillLandscape, input: {
     const contentSha256 = digest({
       unitId: unit.id, title: cluster.title, titleEn: cluster.titleEn ?? null,
       promise: declaration.promise ?? '', promiseEn: declaration.promiseEn ?? '',
-      goals: understanding.map(goal => ({ id: goal.id, title: goal.title, titleEn: goal.titleEn ?? null,
-        description: goal.description ?? null, descriptionEn: goal.descriptionEn ?? null })),
+      goals: understanding.map(goalText),
       task: task ? { id: task.id, title: task.title, titleEn: task.titleEn ?? null, examData: task.examData ?? null } : null,
       performances: entry?.performances ?? null,
       cards,
     })
-    // The prior knowledge is what the knowledge context secures for the block's goals, outside the block.
-    const prior = new Set<string>()
-    for (const goal of understanding) {
-      for (const key of knowledge.securedKeys(knowledge.resolveAtomicGoal(goal.id))) {
-        const id = knowledge.graph.goal(key).id
-        if (!goalIds.includes(id)) prior.add(id)
-      }
-    }
-    const priorKnowledgeSha256 = digest([...prior].sort().map(id => {
-      const goal = goals.get(id)
-      return { id, title: goal?.title ?? null, titleEn: goal?.titleEn ?? null }
-    }))
+    const { priorKnowledgeSha256 } = buildingBlockPriorKnowledge(knowledge, goalIds, task?.id)
     const closing = evaluateClosingTask(task, entry)
     const blockRecords = records.filter(record => record.unitId === unit.id)
     const of = (criterion: RecordedCriterion) => blockRecords.filter(record => record.criterion === criterion)

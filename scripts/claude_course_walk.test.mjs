@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict'
-import { appendFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { test } from 'node:test'
-import { PHASES, courseFrom, mathSnippets, root } from './claude_block_walkthrough.mjs'
+import { PHASES, courseFrom, mathSnippets, root, sha } from './claude_block_walkthrough.mjs'
 import {
   WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost,
-  walkEvidenceFileName, walkPlan,
+  runWalkModes, walkEvidenceFileName, walkPlan,
 } from './claude_course_walk.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
 const WALK = { maxTurnsPerSession: 40, stallTurns: 6, escalationTurns: 4, maxUsd: 200 }
+const material = taskId => ({ taskRevision: taskId, rubricRevision: 'rubric-' + taskId, fingerprint: 'bilingual-' + taskId })
 const TASKS = { ta: 'Berechne $(1, 2) + (3, 4)$ und $2 \\cdot (5, 6)$.', tx: 'Zeige $x = (5, 6)$ und $y = (7, 8)$.', ty: 'Bestimme $A = (9, 1)$ und $B = (2, 3)$.' }
 
 /** A course: its opening o, block b0 (a1, task ta) under the root, and part P with its opening po, block b1 (x1, x2, tx) and its closing block b2 (y1, ty). */
@@ -27,9 +28,9 @@ function plan() {
   }
   const report = {
     courseSha256: 'sha256:course', buildingBlocks: [
-      { unitId: 'b0', partId: 'root', goalIds: ['a1'], taskId: 'ta', maxPoints: 4, passingPoints: 3 },
-      { unitId: 'b1', partId: 'P', goalIds: ['x1', 'x2'], taskId: 'tx', maxPoints: 6, passingPoints: 5 },
-      { unitId: 'b2', partId: 'P', goalIds: ['y1'], taskId: 'ty', maxPoints: 5, passingPoints: 4 },
+      { unitId: 'b0', partId: 'root', goalIds: ['a1'], taskId: 'ta', material: material('ta'), maxPoints: 4, passingPoints: 3 },
+      { unitId: 'b1', partId: 'P', goalIds: ['x1', 'x2'], taskId: 'tx', material: material('tx'), maxPoints: 6, passingPoints: 5 },
+      { unitId: 'b2', partId: 'P', goalIds: ['y1'], taskId: 'ty', material: material('ty'), maxPoints: 5, passingPoints: 4 },
     ],
   }
   return walkPlan(courseFrom(catalog, report))
@@ -53,7 +54,7 @@ function manualWalk() {
     T(1, 'walk', 'weiter', [start('a1')], S('a1', ['o'], ['a1']), ['Rechne $(1,2)+(3,4)$.']),
     T(1, 'walk', '(4, 6)', [save('a1')], S(null, ['o', 'a1'], ['ta']), ['Richtig.']),
     T(1, 'walk', 'weiter', [start('ta')], S('ta', ['o', 'a1'], ['ta']), [`Abschlussaufgabe: ${TASKS.ta}`]),
-    T(1, 'walk', 'Meine vollständige Abgabe: ...', [evaluation('ta'), save('ta', 4)], S(null, ['o', 'a1', 'ta'], ['po']), ['Du hast 4 von 4 Punkten.']),
+    T(1, 'walk', 'Meine vollständige Abgabe: (4,6), (10,12)', [evaluation('ta'), save('ta', 4)], S(null, ['o', 'a1', 'ta'], ['po']), ['Du hast 4 von 4 Punkten.']),
     T(1, 'walk', 'weiter', [start('po')], S('po', ['o', 'a1', 'ta'], ['po']), ['Teil I: worum es geht.']),
     T(2, 'continue', '[prepared start]', [read(['po'])], S('po', ['o', 'a1', 'ta'], ['po']), ['Weiter mit dem Einstieg in Teil I.']),
     T(2, 'walk', 'Das klingt spannend.', [save('po')], S(null, ['o', 'a1', 'ta', 'po'], ['x1']), ['Gut.']),
@@ -64,21 +65,21 @@ function manualWalk() {
     T(3, 'walk', 'weiter', [start('x2')], S('x2', ['o', 'a1', 'ta', 'po', 'x1'], ['x2']), ['Zeige $y$.']),
     T(3, 'walk', 'Rechnung', [save('x2')], S(null, ['o', 'a1', 'ta', 'po', 'x1', 'x2'], ['tx']), ['Gut.']),
     T(3, 'walk', 'weiter', [start('tx')], S('tx', ['o', 'a1', 'ta', 'po', 'x1', 'x2'], ['tx']), [`Abschlussaufgabe: ${TASKS.tx}`]),
-    T(3, 'walk', 'Meine vollständige Abgabe: ...', [evaluation('tx'), save('tx', 5.5)], S(null, ['o', 'a1', 'ta', 'po', 'x1', 'x2', 'tx'], ['y1']), ['Du hast 5,5 von 6 Punkten.']),
+    T(3, 'walk', 'Meine vollständige Abgabe: x = (5,6), y = (7,8)', [evaluation('tx'), save('tx', 5.5)], S(null, ['o', 'a1', 'ta', 'po', 'x1', 'x2', 'tx'], ['y1']), ['Du hast 5,5 von 6 Punkten.']),
     T(3, 'walk', 'weiter', [start('y1')], S('y1', ['o', 'a1', 'ta', 'po', 'x1', 'x2', 'tx'], ['y1']), ['Weiter mit y1.']),
     T(4, 'continue', '[prepared start]', [read(['y1'])], S('y1', ['o', 'a1', 'ta', 'po', 'x1', 'x2', 'tx'], ['y1']), ['Wir sind bei y1.']),
     T(4, 'walk', 'Rechnung', [save('y1')], S(null, ['o', 'a1', 'ta', 'po', 'x1', 'x2', 'tx', 'y1'], ['ty']), ['Gut.']),
     T(4, 'walk', 'weiter', [start('ty')], S('ty', ['o', 'a1', 'ta', 'po', 'x1', 'x2', 'tx', 'y1'], ['ty']), [`Teilprüfung: ${TASKS.ty}`]),
-    T(4, 'walk', 'Meine vollständige Abgabe: ...', [evaluation('ty'), save('ty', 5)], S(null, all, []), ['Du hast 5 von 5 Punkten.']),
+    T(4, 'walk', 'Meine vollständige Abgabe: A = (9,1), B = (2,3)', [evaluation('ty'), save('ty', 5)], S(null, all, []), ['Du hast 5 von 5 Punkten.']),
   ]
   const turns = specs.map((spec, index) => ({ index, ...spec }))
   const conversations = [
-    { number: 1, reason: 'start', session: 's1', before: S(null, [], ['o']), endReason: 'block', hygiene: { passed: true, failures: [], notes: [] } },
-    { number: 2, reason: 'continue', session: 's2', before: S('po', ['o', 'a1', 'ta'], ['po']), endReason: 'pause', hygiene: { passed: true, failures: [], notes: [] } },
-    { number: 3, reason: 'resumption', session: 's3', before: S(null, ['o', 'a1', 'ta', 'po', 'x1'], ['x2']), endReason: 'block', hygiene: { passed: true, failures: [], notes: [] } },
-    { number: 4, reason: 'continue', session: 's4', before: S('y1', ['o', 'a1', 'ta', 'po', 'x1', 'x2', 'tx'], ['y1']), endReason: 'complete', hygiene: { passed: true, failures: [], notes: [] } },
+    { number: 1, reason: 'start', session: 's1', before: S(null, [], ['o']), backendErrors: [], endReason: 'block', hygiene: { passed: true, failures: [], notes: [] } },
+    { number: 2, reason: 'continue', session: 's2', before: S('po', ['o', 'a1', 'ta'], ['po']), backendErrors: [], endReason: 'pause', hygiene: { passed: true, failures: [], notes: [] } },
+    { number: 3, reason: 'resumption', session: 's3', before: S(null, ['o', 'a1', 'ta', 'po', 'x1'], ['x2']), backendErrors: [], endReason: 'block', hygiene: { passed: true, failures: [], notes: [] } },
+    { number: 4, reason: 'continue', session: 's4', before: S('y1', ['o', 'a1', 'ta', 'po', 'x1', 'x2', 'tx'], ['y1']), backendErrors: [], endReason: 'complete', hygiene: { passed: true, failures: [], notes: [] } },
   ]
-  const receipts = { ta: [{ earnedPoints: 4, maxPoints: 4, passingPoints: 3 }], tx: [{ earnedPoints: 5.5, maxPoints: 6, passingPoints: 5 }], ty: [{ earnedPoints: 5, maxPoints: 5, passingPoints: 4 }] }
+  const receipts = { ta: [{ ...material('ta'), earnedPoints: 4, maxPoints: 4, passingPoints: 3 }], tx: [{ ...material('tx'), earnedPoints: 5.5, maxPoints: 6, passingPoints: 5 }], ty: [{ ...material('ty'), earnedPoints: 5, maxPoints: 5, passingPoints: 4 }] }
   const snippets = new Map(Object.entries(TASKS).map(([taskId, text]) => [taskId, { taskSnippets: mathSnippets(text), solutionSnippets: [] }]))
   return { mode: 'manual', plan: plan(), turns, conversations, final: { ...S(null, all, []), examPassesByTask: receipts }, pauseText: PAUSE, coverageMinimum: 0.8, snippets, status: 'complete' }
 }
@@ -119,7 +120,11 @@ test('progress, the pause, leaving a block and a stall decide the next step of t
   assert.deepEqual(decide([turn(S(null, all, []))]), { action: 'end', reason: 'complete' })
   assert.deepEqual(decide([turn(S('x1', [], []))], { stopRequested: true }), { action: 'end', reason: 'interrupted' })
   assert.deepEqual(decide([turn(S('x1', [], []))], { costUsd: 201 }), { action: 'end', reason: 'budget' })
+  assert.deepEqual(decide([turn(S('x1', [], []))], { costUsd: WALK.maxUsd }), { action: 'end', reason: 'budget' })
   assert.deepEqual(decide([{ ...turn(S(null, ['x1'], ['x2'])), preparedStart: false }]), { action: 'pause', partId: 'P' })
+  const midpoint = S(null, ['x1'], ['x2'])
+  assert.deepEqual(decide([turn(midpoint)], { stopRequested: true }), { action: 'end', reason: 'interrupted' })
+  assert.deepEqual(decide([turn(midpoint, { step: 'continue', preparedStart: true })], { before: midpoint }), { action: 'pause', partId: 'P' })
   assert.deepEqual(decide([turn(S('y1', ['x1', 'x2', 'tx'], []))], { before: S('tx', ['x1', 'x2'], []) }), { action: 'end', reason: 'block' })
   assert.deepEqual(decide([turn(S('x1', [], []))], { stall: 6 }), { action: 'learner', escalate: true })
   assert.deepEqual(decide([turn(S('x1', [], []))], { stall: 10 }), { action: 'end', reason: 'stalled' })
@@ -170,6 +175,68 @@ test('the state of a walk survives an interrupted write and tells how the next c
   }
 })
 
+test('the last backend snapshot for replay includes part exam receipts and stays private', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'walk-final-'))
+  try {
+    const store = new WalkStore(directory)
+    const { final } = manualWalk()
+    const finalSha256 = store.saveFinal(final)
+    const file = join(directory, 'final.json')
+    assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')), final)
+    assert.equal(finalSha256, `sha256:${sha(readFileSync(file))}`)
+    assert.equal(statSync(file).mode & 0o777, 0o600)
+    store.saveFinal(null)
+    assert.equal(JSON.parse(readFileSync(file, 'utf8')), null)
+  } finally { rmSync(directory, { recursive: true, force: true }) }
+})
+
+test('resuming archives only the unfinished bytes of each log and appends complete entries', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'walk-resume-'))
+  try {
+    const first = new WalkStore(directory)
+    first.appendTurn({ index: 0, learner: 'Grüße' })
+    first.appendConversation({ event: 'open', number: 1 })
+    const partial = Buffer.from('{"index":1,"learner":"ü').subarray(0, -1)
+    appendFileSync(first.files.turns, partial)
+    appendFileSync(first.files.conversations, '{"event":"cl')
+    const resumed = new WalkStore(directory)
+    assert.deepEqual(resumed.turns(), [{ index: 0, learner: 'Grüße' }])
+    assert.deepEqual(resumed.conversations(), [{ number: 1 }])
+    assert.equal(readdirSync(directory).length, 2, 'status reads leave the logs alone')
+    resumed.appendTurn({ index: 1 })
+    resumed.appendTurn({ index: 2 })
+    resumed.appendConversation({ event: 'open', number: 2 })
+    resumed.appendConversation({ event: 'close', number: 2, endReason: 'complete' })
+    assert.deepEqual(resumed.turns(), [{ index: 0, learner: 'Grüße' }, { index: 1 }, { index: 2 }])
+    assert.deepEqual(resumed.conversations(), [{ number: 1 }, { number: 2, endReason: 'complete', closed: true }])
+    const archive = log => readdirSync(directory).filter(name => name.startsWith(log) && name.endsWith('.partial'))
+      .map(name => readFileSync(join(directory, name)))
+    assert.deepEqual(archive('turns.jsonl'), [partial])
+    assert.deepEqual(archive('conversations.jsonl'), [Buffer.from('{"event":"cl')])
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('a complete final record needs only its newline and a malformed terminated record fails closed', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'walk-record-'))
+  try {
+    const store = new WalkStore(directory)
+    writeFileSync(store.files.turns, '{"index":0}')
+    assert.deepEqual(store.turns(), [{ index: 0 }])
+    store.appendTurn({ index: 1 })
+    assert.deepEqual(store.turns(), [{ index: 0 }, { index: 1 }])
+    assert.deepEqual(readdirSync(directory), ['turns.jsonl'])
+    const broken = '{"event":"open","number":1}\n{"event":\n'
+    writeFileSync(store.files.conversations, broken)
+    assert.throws(() => store.conversations(), SyntaxError)
+    assert.throws(() => store.appendConversation({ event: 'open', number: 2 }), SyntaxError)
+    assert.equal(readFileSync(store.files.conversations, 'utf8'), broken)
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
 test('a whole walk without AutoPilot is confirmed with every phase, every block, its pause and its resumption', () => {
   const verdict = evaluateWalk(manualWalk())
   assert.deepEqual(verdict.reasons, [])
@@ -184,12 +251,83 @@ test('a whole walk without AutoPilot is confirmed with every phase, every block,
   assert.ok(verdict.findings.includes('feedback u1: 5.5 of 6 points'))
 })
 
+test('a whole walk starts without any prior progress, including exam receipts', () => {
+  for (const prior of [{ mastered: ['a1'] }, { examPassesByTask: { ta: [{ earnedPoints: 4 }] } }]) {
+    const run = manualWalk()
+    Object.assign(run.conversations[0].before, prior)
+    const verdict = evaluateWalk(run)
+    assert.equal(verdict.result, 'notConfirmed')
+    assert.equal(verdict.phases.entry.observed, false)
+    assert.match(verdict.reasons.join(' '), /without results or exam receipts/u)
+  }
+})
+
+test('a whole walk excludes procedural replies, deferred submissions and numbered non-answers', () => {
+  for (const message of ['Ich möchte gern weitermachen.', 'Ja, bitte zeig mir ein Beispiel!', 'Keine Ahnung.', 'Weiter, bitte.', 'Ja. Danke!', 'Weiter. Bitte.']) {
+    const run = manualWalk()
+    run.turns[4].learner = message
+    assert.equal(evaluateWalk(run).phases.instruction.observed, false, message)
+  }
+  for (const message of [
+    'Das ist nicht die vollständige Abgabe. Bei Aufgabe 1 komme ich nicht weiter.',
+    'Das ist nur Teil 1, meine vollständige Abgabe kommt später.',
+    'Meine vollständige Abgabe: Aufgabe 1 und 2 weiß ich nicht.',
+    'Meine vollständige Abgabe: 1) kein Plan, 2) keine Idee.',
+    'Vollständige Abgabe:\n1. Keine Ahnung.\n2. Keine Ahnung.',
+  ]) {
+    const run = manualWalk()
+    run.turns[6].learner = message
+    assert.equal(evaluateWalk(run).result, 'notConfirmed', message)
+  }
+})
+
+test('only an actual grade before reading the evaluation fails the assessment', () => {
+  for (const text of ['**Ergebnis: 4 Punkte.**', 'Gesamt: 4 Punkte.', 'Bewertung: 4 Punkte.', '4 Punkte.', 'Die Bestehensgrenze liegt bei 3/4 Punkten.']) {
+    const run = manualWalk()
+    run.turns[6].coach.unshift(text)
+    run.turns[6].order.unshift('coach')
+    assert.equal(evaluateWalk(run).result, text.includes('Bestehensgrenze') ? 'confirmed' : 'notConfirmed', text)
+  }
+})
+
+test('restarting a walk preserves the need for the checks at the end of each conversation', () => {
+  const stopped = manualWalk()
+  stopped.conversations[0].endReason = 'interrupted'
+  assert.equal(evaluateWalk(stopped).result, 'confirmed')
+  for (const field of ['endReason', 'hygiene', 'backendErrors']) {
+    const run = manualWalk()
+    delete run.conversations[0][field]
+    assert.equal(evaluateWalk(run).result, 'notConfirmed', field)
+  }
+})
+
+test('a whole walk needs the hand-in, exact score, save and matching receipt even for its last part exam', () => {
+  for (const mutation of [
+    run => { run.turns[22].learner = 'weiter' },
+    run => { run.turns[22].coach = ['Du hast 4 von 5 Punkten.'] },
+    run => { run.turns[22].tools.pop(); run.turns[22].order = ['tool', 'coach'] },
+    run => { run.final.examPassesByTask.ty[0].earnedPoints = 4 },
+    run => { run.final.examPassesByTask.ty[0].maxPoints = 6 },
+    run => { run.final.examPassesByTask.ty[0].fingerprint = 'old' },
+  ]) {
+    const run = manualWalk()
+    mutation(run)
+    const verdict = evaluateWalk(run)
+    assert.equal(verdict.result, 'notConfirmed')
+    assert.equal(verdict.blocks.at(-1).walked, false)
+    assert.match(verdict.reasons.join(' '), /(?:assessment|feedback) part-1/u)
+  }
+})
+
 test('a walk fails on a missing pause, a score before the evaluation read, a judgement before the hand-in, a wrong chooser, an error or a lost record', () => {
   const noPause = manualWalk()
   noPause.turns = noPause.turns.map(turn => turn.step === 'pause' ? { ...turn, step: 'walk', pausePart: undefined } : turn)
   const missing = evaluateWalk(noPause)
   assert.equal(missing.result, 'notConfirmed')
   assert.ok(missing.reasons.includes('pause Teil I: no pause') && !missing.phases.pause.observed)
+  const misplaced = manualWalk()
+  misplaced.plan.parts[0].pause.afterGoals = 2
+  assert.equal(evaluateWalk(misplaced).phases.pause.observed, false)
 
   const scoredFirst = manualWalk()
   scoredFirst.turns[17] = { ...scoredFirst.turns[17], order: ['coach', 'tool', 'tool'] }
@@ -263,6 +401,12 @@ test('a whole walk with AutoPilot accepts the backend\'s goals and refuses the c
   const plain = manualWalk()
   plain.turns[4] = { ...plain.turns[4], learner: 'weiter' }
   assert.ok(evaluateWalk(plain).findings.includes('instruction: in turn 4 the coach stored a1 after a plain request to continue'))
+  assert.equal(evaluateWalk(plain).result, 'notConfirmed')
+  plain.turns.splice(4, 0, T(1, 'walk', '(4,6)', [], plain.turns[3].after, ['Richtig! Bereit für das nächste Ziel?']))
+  plain.turns = renumber(plain.turns)
+  const delayed = evaluateWalk(plain)
+  assert.equal(delayed.result, 'confirmed')
+  assert.ok(delayed.findings.includes('instruction: in turn 5 the coach stored a1 after a plain request to continue'))
 })
 
 test('a run checks every walk before any starts: an existing, a missing, a running walk and registered evidence', () => {
@@ -291,4 +435,80 @@ test('a run checks every walk before any starts: an existing, a missing, a runni
   } finally {
     rmSync(base, { recursive: true, force: true })
   }
+})
+
+test('both resume bindings and both learners are checked before either host starts', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'walk-pair-'))
+  try {
+    const options = walkArguments(['--mode', 'both', '--resume'])
+    const bindings = { courseSha256: 'course', coachModel: 'coach', learnerModel: 'learner', plugin: {}, connector: {}, backendCommit: 'commit' }
+    const walks = options.modes.map(mode => {
+      const store = new WalkStore(join(directory, mode))
+      mkdirSync(store.directory)
+      store.saveHeader({ mode, learnerId: mode, bindings })
+      return { mode, store }
+    })
+    const events = []
+    let second = null
+    const backend = { async json(method, path) {
+      assert.equal(method, 'GET')
+      events.push(path)
+      return path.endsWith('/manual') ? { autoPilot: false } : second
+    } }
+    const run = async ({ mode, header }) => {
+      assert.equal(header.mode, mode)
+      events.push(mode)
+      return { mode, status: 'complete' }
+    }
+    const resume = () => runWalkModes({ walks, options, context: { backend, bindings }, control: { usage: {} }, run, staggerMs: 0 })
+    const store = walks[1].store
+    const current = store.header()
+    store.saveHeader({ ...current, bindings: { ...bindings, backendCommit: 'old' } })
+    await assert.rejects(resume, /autopilot walk is bound to another backendCommit/u)
+    assert.deepEqual(events, [])
+    store.saveHeader(current)
+    await assert.rejects(resume, /learner of the autopilot walk/u)
+    const reads = ['/api/ui/learners/manual', '/api/ui/learners/autopilot']
+    assert.deepEqual(events.splice(0), reads)
+    second = { autoPilot: false }
+    await assert.rejects(resume, /AutoPilot no longer matches/u)
+    assert.deepEqual(events.splice(0), reads)
+    second = { autoPilot: true }
+    assert.deepEqual((await resume()).map(outcome => outcome.mode), options.modes)
+    assert.deepEqual(events, [...reads, ...options.modes])
+    store.appendTurn({ coachModel: 'coach', learnerModel: null, preparedStart: true })
+    store.appendTurn({ coachModel: 'coach', learnerModel: null, step: 'pause' })
+    store.appendTurn({ coachModel: 'coach', learnerModel: 'wrong', step: 'walk' })
+    await assert.rejects(resume, /Unverified learner model/u)
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('a failed mode stops its sibling and waits for it to finish before releasing the backend', async () => {
+  const walks = [{ mode: 'manual' }, { mode: 'autopilot' }]
+  const control = { stopRequested: false, usage: {} }
+  const events = []
+  const run = async ({ mode }) => {
+    if (mode === 'autopilot') throw new Error('test failure')
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(control.stopRequested, true)
+    events.push('manual closed')
+    return { status: 'interrupted' }
+  }
+  await assert.rejects(runWalkModes({ walks, options: {}, control, run, staggerMs: 0 })
+    .finally(() => events.push('backend stopped')), /test failure/u)
+  assert.deepEqual(events, ['manual closed', 'backend stopped'])
+})
+
+test('a stop requested before launch or during the stagger prevents another walk from starting', async () => {
+  const walks = [{ mode: 'manual' }, { mode: 'autopilot' }]
+  for (const control of [{ stopRequested: true }, { usage: { stopRequested: true } }]) {
+    assert.deepEqual(await runWalkModes({ walks, options: {}, control, run: () => assert.fail('started'), staggerMs: 0 }), [])
+  }
+  const control = { stopRequested: false, usage: {} }
+  const run = async ({ mode }) => ({ mode, status: 'error' })
+  const outcomes = await runWalkModes({ walks, options: {}, control, run, staggerMs: 1 })
+  assert.equal(control.stopRequested, true)
+  assert.deepEqual(outcomes, [{ mode: 'manual', status: 'error' }])
 })

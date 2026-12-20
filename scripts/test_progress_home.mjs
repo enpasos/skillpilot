@@ -123,7 +123,7 @@ try {
     let response = base
     await page.route('**/*',route=>{
       const target = route.request().url()
-      if (target === url) return route.fulfill({contentType:'text/html',body:pageHtml})
+      if (target === url || target === url+'?kurs=lineare-algebra') return route.fulfill({contentType:'text/html',body:pageHtml})
       if (target === url+'data.json') return route.fulfill({json:response,status:response.root?200:202})
       const katexFile = target.startsWith(url+'katex/') && target.slice((url+'katex/').length)
       if (katexFile && /^[\w-]+(?:\/\w[\w.-]*|\.[\w.-]+)$/.test(katexFile)) return route.fulfill({path:katexDist+katexFile})
@@ -394,6 +394,30 @@ try {
     await page.evaluate(()=>refresh())
     assert.match(await pace.locator('thead').innerText(),/Seit 18\. Dez\./)
     assert.match(await page.locator('#pace-note').innerText(),/Neuer Zuschnitt am 18\. Dezember 2026.*seit 18\. Dezember/s)
+    await fits()
+
+    // The local work note never changes either the main counts or the central course award.
+    const m9Criteria = Object.fromEntries(['path','closing','level','chat','acceptance'].map(key=>[key,{met:true,findings:[]}]))
+    const unit = {id:'z',part:'Teil I',name:'Rang',question:'Wann gibt es eine Lösung?',targets:1,cards:1,
+      exceptions:0,comics:0,state:3,m9:{criteria:m9Criteria,performances:[],maxPoints:10,passingPoints:8}}
+    const algebra = {day:'2026-12-20',m8:true,m9Report:true,courseM9:false,blocks:[unit],chatRuns:2,walkRuns:1,
+      walk:{met:false},work:{asOf:response.measuredAt,forecast:'Frühestens morgen.',questions:['Begründung <img src=x>']}}
+    response.linearAlgebra = algebra
+    await page.goto(url+'?kurs=lineare-algebra')
+    const outlook = page.locator('#algebra-outlook')
+    await outlook.waitFor()
+    assert.match(await page.locator('.course-line').innerText(),/1 von 1 Bausteinen.*2 von 2.*1 von 2/s)
+    assert.match(await outlook.innerText(),/Frühestens morgen/)
+    assert.match(await page.locator('#algebra-work').innerText(),/Begründung <img src=x>/)
+    assert.equal(await page.locator('#overview img').count(),0)
+    await fits()
+    delete algebra.work
+    await page.evaluate(()=>refresh())
+    assert.match(await outlook.innerText(),/Kursvergabe steht noch aus/)
+    Object.assign(algebra,{courseM9:true,walkRuns:2,walk:{met:true}})
+    await page.evaluate(()=>refresh())
+    assert.match(await outlook.innerText(),/Kurs auf M9/)
+    assert.doesNotMatch(await page.locator('#overview').innerText(),/Abschluss noch nicht abschätzbar/)
     await fits()
     await page.close()
   }

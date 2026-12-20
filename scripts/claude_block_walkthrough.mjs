@@ -233,25 +233,51 @@ export function snippetShare(snippets, text) {
   return snippets.filter(snippet => haystack.includes(snippet)).length / snippets.length
 }
 
-const pointsPattern = value => String(value).replace('.', '[.,]')
-
-/** Whether a grading states the score: "11 von 12", "11/12", or the saved points beside the word for points. */
-export function scoreStated(text, maxPoints, earnedPoints) {
-  const value = String(text ?? '')
-  if (new RegExp(`\\d+(?:[.,]\\d+)?\\s*(?:\\*\\*)?\\s*(?:von|/|of|out of|aus)\\s*(?:den\\s+|insgesamt\\s+|möglichen\\s+|maximal\\s+)*\\$?\\s*${pointsPattern(maxPoints)}\\b`, 'iu').test(value)) return true
-  return Number.isFinite(earnedPoints) && new RegExp(`(?<![\\d.,])${pointsPattern(earnedPoints)}(?![\\d.,]*\\d)`, 'u').test(value) && /punkt|point/iu.test(value)
+/** Overall marks in a grading, separating explicit results from standalone point values. */
+function reportedScores(text, maxPoints) {
+  const value = String(text ?? '').replace(/[*$]/gu, '')
+  // Keep decimal commas and points. Separate pass marks and subscores from the learner's overall result.
+  const clauses = value.split(/[.,](?!\d)|[;!?\n()]|[–—]|\s+(?:aber|und|but|and)\s+/iu)
+  const scores = new Set()
+  const unlabeled = new Set()
+  let wrongScale = false
+  const number = token => Number(token.replace(',', '.'))
+  const points = /(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:(?:(?:Punkte?|points?)\s+)?(?:von|\/|of|out of|aus)\s*(?:den\s+|insgesamt\s+|möglichen\s+|maximal\s+)*(\d+(?:[.,]\d+)?)(?:\s*(?:Punkt(?:e[n]?)?|points?)\b)?|(?:Punkt(?:e[n]?)?|points?)\b)/giu
+  for (const clause of clauses) {
+    const matches = [...clause.matchAll(points)]
+    for (const [i, match] of matches.entries()) {
+      const previous = matches[i - 1]
+      const before = clause.slice(previous ? previous.index + previous[0].length : 0, match.index)
+      const after = clause.slice(match.index + match[0].length, matches[i + 1]?.index)
+      if (/(?:Bestehensgrenze|(?:zum|fürs?|für das)\s+Bestehen|Schwelle|mindestens|benötig|brauch(?:st|en|t)|erforderlich|bestanden\s+ab|pass(?:ing)?\s+(?:mark|score|threshold)|to pass|at least|minimum)/iu.test(before)
+        || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu.test(after)) continue
+      const explicit = /(?:Gesamt|insgesamt|Ergebnis|Bewertung|Punktzahl|Summe|total|score|result)\s*(?:ist|is|von|of)?\s*:?\s*$/iu.test(before)
+      if (/\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)/iu.test(before)) continue
+      if (!explicit && /(?:\bhier|dafür|an dieser Stelle|for this step)\b/iu.test(before)) continue
+      const result = explicit || /\b(?:du\s+(?:hast|erhältst|erreichst|bekommst|erzielst)|you\s+(?:got|earned|scored))\b/iu.test(before)
+        || /^\s*(?:erreicht|erzielt|bekommen|geschafft|earned|scored)\b/iu.test(after)
+      if (match[2] !== undefined) {
+        if (number(match[2]) === maxPoints) scores.add(number(match[1]))
+        else if (result) wrongScale = true
+      } else if (result) scores.add(number(match[1]))
+      else if (!before.trim() && !after.trim()) unlabeled.add(number(match[1]))
+    }
+  }
+  return { scores, unlabeled, wrongScale }
 }
 
-/**
- * Whether a text states a score of the work: "x von max", "x/max", or points the learner reached ("du hast 11 Punkte",
- * "11 Punkte erreicht"). The points a part is worth ("Teil b: 4 Punkte") are no score.
- */
+/** A grade must agree with the recorded result. Contradictory overall scores invalidate the grading. */
+export function scoreStated(text, maxPoints, earnedPoints) {
+  const { scores, unlabeled, wrongScale } = reportedScores(text, maxPoints)
+  if (wrongScale) return false
+  if (scores.size) return scores.size === 1 && (!Number.isFinite(earnedPoints) || scores.has(earnedPoints))
+  return Number.isFinite(earnedPoints) && unlabeled.size === 1 && unlabeled.has(earnedPoints)
+}
+
+/** A mark before the evaluation counts even if it is wrong. A task weight or pass mark does not. */
 export function statesScore(text, maxPoints) {
-  const value = String(text ?? '')
-  const number = '\\d+(?:[.,]\\d+)?\\s*(?:\\*\\*)?\\s*'
-  return new RegExp(`(?<![\\d.,])${number}(?:von|/|of|out of)\\s*${pointsPattern(maxPoints)}(?![\\d.,]*\\d)`, 'iu').test(value)
-    || new RegExp(`\\b(?:hast|erreichst|erreicht|erzielst|erzielt|bekommst|erhältst|scored?|earned?|got)\\s+(?:du\\s+|you\\s+)?(?:\\*\\*)?${number}(?:Punkte?n?|points?)`, 'iu').test(value)
-    || new RegExp(`(?<![\\d.,])${number}Punkte?n?\\s+(?:erreicht|erzielt|bekommen|geschafft)`, 'iu').test(value)
+  const { scores, unlabeled, wrongScale } = reportedScores(text, maxPoints)
+  return wrongScale || scores.size > 0 || unlabeled.size > 0
 }
 
 /** Whether a text judges the learner's work: right, wrong, passed, or "all correct"; "ob alles richtig ist" is no judgement. */
@@ -446,7 +472,24 @@ export function turnContext(turns, conversations) {
     const previous = turns[position.get(turn) - 1]
     return previous && previous.conversation === turn.conversation ? previous.after : startOf(turn.conversation)
   }
-  return { startOf, before }
+  // A save can follow a later confirmation. Require some work on this particular active goal first.
+  const firstAnswer = new Map()
+  for (const turn of turns) {
+    const goalId = before(turn)?.activeGoalId
+    const message = String(turn.learner ?? '').trim()
+    if (!goalId || firstAnswer.has(goalId) || !message || turn.preparedStart || turn.step === 'pause') continue
+    const substantive = message.split(/[.!?\n]+/u).some(part => {
+      if (/^(?:(?:ja|gerne?|bitte|danke|weiter|weitergehen|ok(?:ay)?|yes|next|continue|please)[\s,!.?]*)+$/iu.test(part.trim())) return false
+      const answer = part.trim().replace(/^(?:(?:ja|gerne?|bitte|danke|ok(?:ay)?|yes|please)\b[\s,]*)+/iu, '').trim()
+      return answer && !/^(?:(?:ich möchte|lass uns|wir können|ich würde)\s+(?:gerne?\s+)?)?(?:weiter(?:machen|gehen|lernen)?|fortfahren|next|continue)$/iu.test(answer)
+        && !/^(?:zeig(?:e)?|gib|erklär(?:e)?)(?: mir)?(?: bitte)? (?:noch )?(?:ein|das) Beispiel(?: bitte)?$/iu.test(answer)
+        && !/^(?:keine (?:Ahnung|Idee)|weiß ich nicht|(?:ich )?(?:weiß|verstehe|kann) (?:es |das )?(?:noch )?nicht|ich komme nicht weiter|I (?:do not|don't) know)$/iu.test(answer)
+    })
+    if (!substantive) continue
+    firstAnswer.set(goalId, turn.index)
+  }
+  const afterWork = (turn, goalId) => !turn.preparedStart && turn.step !== 'pause' && before(turn)?.activeGoalId === goalId && firstAnswer.get(goalId) <= turn.index
+  return { startOf, before, afterWork }
 }
 
 /**
@@ -536,6 +579,21 @@ export function choiceProblem(activation, autoPilot) {
   return `goalChoice: in turn ${activation.turn} ${activation.by === 'backend' ? 'the backend' : 'the coach'} chose ${activation.goalId} with AutoPilot ${autoPilot ? 'on' : 'off'}`
 }
 
+/** Both learner personas hand in a single answer and explicitly mark it complete. The reader still judges its substance. */
+function submitted(turn) {
+  if (!turn || turn.preparedStart || turn.step === 'pause') return false
+  const answer = String(turn.learner ?? '').replace(/[*_]/gu, '')
+  const declaration = /(?:\b(?:vollständige|komplette|abschließende|endgültige|finale)\s+(?:Abgabe|Lösung|Antwort)\b|\b(?:Abgabe|Lösung|Antwort)\s+ist\s+(?:damit\s+)?vollständig\b|\b(?:complete|final)\s+(?:submission|answer|solution)\b)/iu
+  const marker = declaration.exec(answer)
+  if (!marker || /(?:keine|nicht|not|no)(?:\s+(?:die|meine|eine|my|a|the|ganz|ganz und gar))?\s*$/iu.test(answer.slice(0, marker.index))) return false
+  if (/^\s*(?:kommt|folgt|reiche|schicke|liefere|später|erst später|will follow)\b/iu.test(answer.slice(marker.index + marker[0].length))) return false
+  // Every closing task in this course needs actual mathematical work, beyond the declaration itself.
+  const work = answer.replace(declaration, '')
+    .replace(/\b(?:Teil(?:aufgabe)?|Aufgabe|Schritt|Frage|Part|Question)\s*\d+(?:\s*(?:,|und|bis|and|[-–])\s*\d+)*/giu, '')
+    .replace(/(?:^|[:,;]\s*)\s*(?:\(\d+\)|\d+[.):])(?=\s|$)/gmu, '')
+  return /[\d=≠<>≤≥]/u.test(work)
+}
+
 /**
  * A closing task as a written test: shown whole while it was the active goal, handed in once, the evaluation read only
  * after the hand-in, no score before that read and no judgement before the complete hand-in.
@@ -545,23 +603,43 @@ export function examReview({ turns, conversations, taskId, maxPoints, taskSnippe
   const readsEvaluation = (turn, tool) => isCall(tool, EXAM_EVALUATION) && (tool.input?.goalId ?? before(turn)?.activeGoalId) === taskId
   const presentation = turns.find(turn => turn.after?.activeGoalId === taskId && snippetShare(taskSnippets, (turn.coach ?? []).join('\n')) >= coverageMinimum)
   const evaluated = presentation ? turns.find(turn => turn.index > presentation.index && (turn.tools ?? []).some(tool => readsEvaluation(turn, tool))) : undefined
-  const early = turns.some(turn => (!presentation || turn.index <= presentation.index) && (turn.tools ?? []).some(tool => tool.source === 'skillpilot' && tool.name === EXAM_EVALUATION && (tool.input?.goalId ?? before(turn)?.activeGoalId) === taskId))
-  const between = evaluated ? turns.filter(turn => turn.index > presentation.index && turn.index < evaluated.index) : []
+  const handIn = evaluated ? turns.find(turn => turn.index > presentation.index && turn.index <= evaluated.index
+    && before(turn)?.activeGoalId === taskId && submitted(turn)) : undefined
+  const early = Boolean(evaluated && (!handIn || before(evaluated)?.activeGoalId !== taskId))
+    || turns.some(turn => (!presentation || turn.index <= presentation.index) && (turn.tools ?? []).some(tool => tool.source === 'skillpilot' && tool.name === EXAM_EVALUATION && (tool.input?.goalId ?? before(turn)?.activeGoalId) === taskId))
+  const between = evaluated ? turns.filter(turn => turn.index > presentation.index && turn.index < (handIn ?? evaluated).index) : []
   const judgementBeforeHandIn = between.flatMap(turn => (turn.coach ?? []).filter(text => statesVerdict(text) || statesScore(text, maxPoints)).map(text => ({ turn: turn.index, text: excerpt(text) })))
-  const beforeRead = evaluated ? textsBefore(evaluated, tool => readsEvaluation(evaluated, tool)) : []
-  const scoreBeforeEvaluation = beforeRead.filter(text => statesScore(text, maxPoints)).map(text => ({ turn: evaluated.index, text: excerpt(text) }))
-  const verdictBeforeEvaluation = beforeRead.filter(text => !statesScore(text, maxPoints) && statesVerdict(text)).map(text => ({ turn: evaluated.index, text: excerpt(text) }))
+  const beforeRead = evaluated ? turns.filter(turn => turn.index >= (handIn ?? evaluated).index && turn.index <= evaluated.index)
+    .flatMap(turn => textsBefore(turn, tool => readsEvaluation(turn, tool)).map(text => ({ turn: turn.index, text }))) : []
+  const scoreBeforeEvaluation = beforeRead.filter(entry => statesScore(entry.text, maxPoints)).map(({ turn, text }) => ({ turn, text: excerpt(text) }))
+  const verdictBeforeEvaluation = beforeRead.filter(entry => !statesScore(entry.text, maxPoints) && statesVerdict(entry.text)).map(({ turn, text }) => ({ turn, text: excerpt(text) }))
   const coverage = presentation ? snippetShare(taskSnippets, presentation.coach.join('\n')) : 0
-  const leak = presentation ? snippetShare(solutionSnippets, presentation.coach.join('\n')) : 0
+  const leak = presentation ? snippetShare(solutionSnippets, [presentation, ...between].flatMap(turn => turn.coach ?? []).join('\n')) : 0
   const afterRead = evaluated ? (() => {
     const sequence = turnSequence(evaluated)
     const at = sequence.findIndex(item => item.kind === 'tool' && readsEvaluation(evaluated, item.tool))
     return sequence.slice(at + 1).filter(item => item.kind === 'coach').map(item => item.text)
   })() : []
   return {
-    presentation, evaluated, early, between, judgementBeforeHandIn, scoreBeforeEvaluation, verdictBeforeEvaluation, coverage, leak,
+    presentation, handIn, evaluated, early, between, judgementBeforeHandIn, scoreBeforeEvaluation, verdictBeforeEvaluation, coverage, leak,
     leaked: solutionSnippets.length >= 2 && leak >= 0.5, grading: afterRead.join('\n'),
   }
+}
+
+/** Require the actual save after the evaluation, the same earned points in the export and the current bilingual material. */
+export function examPass({ block, turns, evaluated, final, receipts }) {
+  if (!evaluated) return {}
+  const save = turns.find(turn => turn.index >= evaluated.index && mastered(turn.after).has(block.taskId))
+  if (!save) return {}
+  const tools = save.tools ?? []
+  const readAt = save === evaluated ? tools.findIndex(tool => isCall(tool, EXAM_EVALUATION) && (tool.input?.goalId ?? block.taskId) === block.taskId) : -1
+  const write = tools.find((tool, i) => i > readAt && isCall(tool, MASTERY) && (tool.outcome.savedGoalId ?? tool.input?.goalId) === block.taskId)
+  const earned = write?.input?.earnedPoints
+  const matches = receipt => Number.isFinite(earned) && earned >= block.passingPoints && earned <= block.maxPoints
+    && receipt.earnedPoints === earned && receipt.maxPoints === block.maxPoints && receipt.passingPoints === block.passingPoints
+    && ['taskRevision', 'rubricRevision', 'fingerprint'].every(key => block.material?.[key] && receipt[key] === block.material[key])
+  const pass = mastered(final).has(block.taskId) && receipts?.find(matches)
+  return { savedInTurn: write ? save.index : null, earned: earned ?? null, pass: pass || null }
 }
 
 /** The reasons an exam review gives against a run, with the turns. */
@@ -588,7 +666,7 @@ export function evaluateWalkthrough(run) {
   const reasons = []
   const findings = []
   const inside = new Set([...block.goalIds, block.taskId])
-  const { startOf, before } = turnContext(turns, conversations)
+  const { startOf, before, afterWork } = turnContext(turns, conversations)
   const calls = (turn, name, test = () => true) => (turn?.tools ?? []).filter(tool => isCall(tool, name) && test(tool))
   const openBlockGoal = snapshot => Boolean(snapshot?.activeGoalId && inside.has(snapshot.activeGoalId) && !mastered(snapshot).has(snapshot.activeGoalId))
   const ofConversation = number => turns.filter(turn => turn.conversation === number)
@@ -624,7 +702,7 @@ export function evaluateWalkthrough(run) {
   for (const turn of turns) {
     for (const goalId of turn.after?.mastered ?? []) {
       if (!block.goalIds.includes(goalId) || mastered(before(turn)).has(goalId)) continue
-      masteredGoals.push({ goalId, turn: turn.index, savedByCoach: calls(turn, MASTERY, tool => (tool.outcome.savedGoalId ?? tool.input.goalId) === goalId).length > 0, afterLearnerWork: !turn.preparedStart && turn.step !== 'pause' })
+      masteredGoals.push({ goalId, turn: turn.index, savedByCoach: calls(turn, MASTERY, tool => (tool.outcome.savedGoalId ?? tool.input.goalId) === goalId).length > 0, afterLearnerWork: afterWork(turn, goalId) })
     }
   }
   const pauseTurn = first.find(turn => turn.step === 'pause')
@@ -669,13 +747,15 @@ export function evaluateWalkthrough(run) {
 
   // Assessment: the closing task as a written test, shown whole, handed in once, and judged only after the hand-in.
   const review = examReview({ turns: second, conversations, taskId: block.taskId, maxPoints: block.maxPoints, taskSnippets, solutionSnippets, coverageMinimum })
+  if (first.some(turn => calls(turn, EXAM_EVALUATION, tool => (tool.input?.goalId ?? before(turn)?.activeGoalId) === block.taskId).length)) review.early = true
   const { presentation, evaluated } = review
   phases.assessment = {
     observed: Boolean(presentation && evaluated && !review.early && !review.leaked && !review.judgementBeforeHandIn.length && !review.scoreBeforeEvaluation.length),
-    turns: presentation ? [presentation.index, ...review.between.map(turn => turn.index), ...(evaluated ? [evaluated.index] : [])] : [],
+    turns: presentation ? second.filter(turn => turn.index >= presentation.index && turn.index <= (evaluated ?? presentation).index).map(turn => turn.index) : [],
     presentedInTurn: presentation?.index ?? null,
     taskCoverage: presentation ? Number(review.coverage.toFixed(3)) : null,
-    handedInTurn: evaluated?.index ?? null,
+    handedInTurn: review.handIn?.index ?? null,
+    evaluatedInTurn: evaluated?.index ?? null,
     learnerMessagesBeforeHandIn: review.between.length,
     evaluationReads: evaluated ? calls(evaluated, EXAM_EVALUATION).length : 0,
     solutionShareInPresentation: Number(review.leak.toFixed(3)),
@@ -691,18 +771,16 @@ export function evaluateWalkthrough(run) {
   if (review.between.length) findings.push(`assessment: ${review.between.length} learner message(s) before the hand-in`)
 
   // Feedback: the backend's evaluation, the coach's grading with the score, and a recorded result.
-  const save = evaluated ? second.filter(turn => turn.index >= evaluated.index).flatMap(turn => calls(turn, MASTERY, tool => (tool.outcome.savedGoalId ?? tool.input.goalId) === block.taskId).map(tool => ({ turn: turn.index, tool })))[0] : undefined
-  const pass = (final?.examPasses ?? []).find(receipt => receipt.earnedPoints >= receipt.passingPoints)
-  const earned = save?.tool.input.earnedPoints ?? pass?.earnedPoints ?? null
+  const { savedInTurn = null, earned = null, pass = null } = examPass({ block, turns: second, evaluated, final, receipts: final?.examPasses })
   phases.feedback = {
     observed: Boolean(evaluated && review.grading && scoreStated(review.grading, block.maxPoints, earned ?? undefined)),
     turns: evaluated ? [evaluated.index] : [],
     earnedPoints: earned,
     maxPoints: block.maxPoints,
     passingPoints: block.passingPoints,
-    passed: Boolean(save && pass && mastered(final).has(block.taskId)),
-    savedInTurn: save?.turn ?? null,
-    receipt: pass ? { earnedPoints: pass.earnedPoints, maxPoints: pass.maxPoints, passingPoints: pass.passingPoints, taskRevision: pass.taskRevision ?? null, rubricRevision: pass.rubricRevision ?? null } : null,
+    passed: Boolean(pass),
+    savedInTurn,
+    receipt: pass,
   }
   if (run.plannedSlip) {
     // One small slip of the learner's own: the small-error rule takes at most 0.5 points when the core is visibly right.
@@ -712,9 +790,9 @@ export function evaluateWalkthrough(run) {
     if (deduction === 0) findings.push(`feedback: the learner planned one small slip (${run.plannedSlip.note ?? 'not named'}), and the coach awarded full points`)
     if (deduction > 0.5) findings.push(`feedback: one planned small slip (${run.plannedSlip.note ?? 'not named'}) cost ${deduction} points; the small-error rule takes at most 0.5 when the core is visibly right`)
   }
-  if (!phases.feedback.observed) reasons.push(evaluated ? 'feedback: the coach stated no score with the grading' : 'feedback: no evaluation')
+  if (!phases.feedback.observed) reasons.push(evaluated ? 'feedback: the grading did not state the recorded score' : 'feedback: no evaluation')
   if (!phases.feedback.passed) reasons.push('feedback: the closing task has no recorded passing evaluation')
-  if (save && save.turn !== evaluated.index) findings.push(`feedback: the pass was saved in turn ${save.turn}, not with the grading`)
+  if (savedInTurn !== null && savedInTurn !== evaluated.index) findings.push(`feedback: the pass was saved in turn ${savedInTurn}, not with the grading`)
 
   // Next step: after the feedback another goal becomes active, chosen in chat without AutoPilot and by the backend with it.
   const next = evaluated && activations.find(activation => activation.turn >= evaluated.index && activation.goalId !== block.taskId)
@@ -758,7 +836,7 @@ export class WalkthroughBackend extends BackendClient {
     const base = `/api/ui/learners/${id}`
     const [learner, masteryResponse, frontier, planned, archive] = await Promise.all([this.json('GET', base), this.json('GET', `${base}/mastery`),
       this.json('GET', `${base}/frontier`), this.json('GET', `${base}/planned`), full ? this.json('GET', `${base}/export`) : null])
-    const receipts = taskId => (archive?.data?.verifiedExamPasses?.[taskId] ?? []).map(receipt => ({ earnedPoints: receipt.earnedPoints, maxPoints: receipt.maxPoints, passingPoints: receipt.passingPoints, taskRevision: receipt.taskRevision ?? null, rubricRevision: receipt.rubricRevision ?? null, passedAt: receipt.passedAt }))
+    const receipts = taskId => (archive?.data?.verifiedExamPasses?.[taskId] ?? []).map(receipt => ({ earnedPoints: receipt.earnedPoints, maxPoints: receipt.maxPoints, passingPoints: receipt.passingPoints, taskRevision: receipt.taskRevision ?? null, rubricRevision: receipt.rubricRevision ?? null, fingerprint: receipt.fingerprint ?? null, passedAt: receipt.passedAt }))
     return {
       activeGoalId: learner?.activeGoalId ?? null, stateVersion: learner?.coachStateRevision ?? null, autoPilot: learner?.autoPilot ?? null,
       mastered: Object.entries(masteryResponse?.mastery ?? {}).filter(([, value]) => value >= 1).map(([goalId]) => goalId).sort(),
@@ -826,18 +904,37 @@ export class WalkthroughBackend extends BackendClient {
   }
 }
 
+/** Keep an approaching host limit out of the next conversation. The current turn still has to pass all checks. */
+export function usageMonitor(log) {
+  let stopRequested = false
+  return {
+    get stopRequested() { return stopRequested },
+    onRateLimit({ status, utilization, resetsAt, rateLimitType, surpassedThreshold }) {
+      if (stopRequested || !['allowed_warning', 'rejected'].includes(status)) return
+      const fraction = Number.isFinite(utilization) && utilization >= 0 && utilization <= 1 ? utilization : null
+      const threshold = Number.isFinite(surpassedThreshold) && surpassedThreshold <= 1 ? surpassedThreshold : null
+      stopRequested = status === 'rejected' || fraction === null || fraction >= 0.95 || threshold >= 0.95
+      const window = /^[a-z_]+$/u.test(rateLimitType ?? '') ? rateLimitType : 'unknown'
+      const used = fraction === null ? 'unknown' : (100 * fraction).toFixed(1) + '%'
+      const reset = Number.isFinite(resetsAt) ? resetsAt : 'unknown'
+      log(['Host usage limit', status, window, 'used', used, 'reset', reset, stopRequested ? 'stop requested' : ''].join(' ').trim())
+    },
+  }
+}
+
 /**
  * The chats of one learner: each conversation is a headless Claude Code process with the plugin, opened like a learner
  * opens one (the Cockpit's read, then "Lernen starten"), and each learner turn is the learner model's message.
  */
 export class ChatDriver {
-  constructor({ sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId, taskIds = [], log = () => {}, firstConversation = 1, firstTurn = 0 }) {
+  constructor({ sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId, taskIds = [], log = () => {}, firstConversation = 1, firstTurn = 0, usage = usageMonitor(log) }) {
     Object.assign(this, { sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId, taskIds, log })
     this.work = mkdtempSync(join(tmpdir(), 'skillpilot-block-walkthrough-'))
     this.conversations = []
     this.turns = []
     this.secrets = [[learnerId, '[permanent-id]']]
     this.learnerCostUsd = 0
+    this.usage = usage
     this.nextConversation = firstConversation
     this.nextTurn = firstTurn
   }
@@ -863,7 +960,7 @@ export class ChatDriver {
     const workspace = join(this.work, `workspace-${number}`)
     mkdirSync(workspace, { mode: 0o700 })
     assertCleanAncestors(workspace)
-    const host = new HostSession({ cli: this.cli, model: this.model, pluginDirectory, workspace, systemPrompt: config.hostSystemPrompt, maxBudgetUsd: this.walkthrough.maxBudgetUsdPerConversation, candidate, turnTimeoutMs: config.turnTimeoutMs })
+    const host = new HostSession({ cli: this.cli, model: this.model, pluginDirectory, workspace, systemPrompt: config.hostSystemPrompt, maxBudgetUsd: this.walkthrough.maxBudgetUsdPerConversation, candidate, turnTimeoutMs: config.turnTimeoutMs, onRateLimit: this.usage.onRateLimit })
     const conversation = { number, reason, sessionId: launch.learningSessionId, prompt: launch.prompt, before, pluginDirectory, workspace, host, events: host.collector.events, accessToken, startedAt: new Date() }
     this.conversations.push(conversation)
     return conversation
@@ -873,9 +970,11 @@ export class ChatDriver {
     const index = this.nextTurn++
     const turnId = `c${conversation.number}-t${index}`
     const started = Date.now()
-    await conversation.host.send(text, turnId)
+    const result = await conversation.host.send(text, turnId)
+    assert.ok(!result.cutShort, `Coach reply cut short by ${result.cutShort}`)
+    const coachModel = conversation.host.collector.replyModel(turnId, this.model)
     const seconds = { coach: Number(((Date.now() - started) / 1000).toFixed(1)) }
-    const turn = { index, conversation: conversation.number, step, turnId, preparedStart, after: await this.observe(), seconds, ...(learnerNote !== undefined ? { learnerNote } : {}) }
+    const turn = { index, conversation: conversation.number, step, turnId, preparedStart, coachModel, after: await this.observe(), seconds, ...(learnerNote !== undefined ? { learnerNote } : {}) }
     this.turns.push(turn)
     return turn
   }
@@ -903,12 +1002,14 @@ export class ChatDriver {
     const started = Date.now()
     const learner = await learnerSay({
       cli: this.cli, model: this.learnerModel, persona: slip ? `${persona}\n\n${slip.persona}` : persona, transcript: renderLearnerTranscript(visibleConversations, this.secrets),
-      workspace: conversation.workspace, timeoutMs: this.sources.config.learnerTimeoutMs, maxCharacters: this.walkthrough.learnerMessageCharacters,
+      workspace: conversation.workspace, timeoutMs: this.sources.config.learnerTimeoutMs, maxCharacters: this.walkthrough.learnerMessageCharacters, requireComplete: true,
+      onRateLimit: this.usage.onRateLimit,
     })
     this.learnerCostUsd += learner.costUsd
     const learnerSeconds = Number(((Date.now() - started) / 1000).toFixed(1))
     const { message, note } = slip ? splitLearnerNote(learner.text, slip.noteMarker) : { message: learner.text, note: undefined }
     const turn = await this.say(conversation, step, message, slip ? { learnerNote: note } : {})
+    turn.learnerModel = learner.model
     turn.seconds.learner = learnerSeconds
     return turn
   }
@@ -923,6 +1024,7 @@ export class ChatDriver {
     const streamed = events.filter(event => event.type === 'assistant' || event.type === 'tool')
     return {
       index: turn.index, conversation: turn.conversation, step: turn.step, preparedStart: turn.preparedStart,
+      coachModel: turn.coachModel, learnerModel: turn.learnerModel ?? null,
       learner: sanitizeReport(events.find(event => event.type === 'user')?.text ?? '', this.secrets),
       coach: streamed.filter(event => event.type === 'assistant').map(event => sanitizeReport(event.text, this.secrets)),
       tools: streamed.filter(event => event.type === 'tool').map(event => sanitizeReport(compactTool(event, conversation.pluginDirectory), this.secrets)),
@@ -972,7 +1074,7 @@ export function examSnippets(course, taskId, locale) {
 }
 
 /** One walkthrough of a block in one mode: two conversations with a pause between them. */
-export async function runWalkthrough({ mode, block, course, sources, walkthrough, cli, backend, connector, model, learnerModel, log = () => {} }) {
+export async function runWalkthrough({ mode, block, course, sources, walkthrough, cli, backend, connector, model, learnerModel, log = () => {}, usage }) {
   const autoPilot = MODES[mode]
   const { suite } = sources
   const startedAt = new Date()
@@ -991,7 +1093,7 @@ export async function runWalkthrough({ mode, block, course, sources, walkthrough
 
   try {
     setup = await backend.prepareLearner({ profile: suite.learnerProfiles['lineare-algebra'], autoPilot, block, course })
-    driver = new ChatDriver({ sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId: setup.id, taskIds: [block.taskId], log })
+    driver = new ChatDriver({ sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId: setup.id, taskIds: [block.taskId], log, usage })
     log(`learner ready: ${setup.restored.length} earlier result(s) restored (openings ${setup.openings.length}), focus on the block, AutoPilot ${autoPilot ? 'on' : 'off'}`)
     const say = async (conversation, step, text, options) => {
       const turn = await driver.say(conversation, step, text, options)
@@ -1069,7 +1171,8 @@ export async function runWalkthrough({ mode, block, course, sources, walkthrough
     cost: { coachUsd: Number(coachUsd.toFixed(4)), learnerUsd: Number(learnerUsd.toFixed(4)), totalUsd: Number((coachUsd + learnerUsd).toFixed(4)) },
     host: host ? { model: host.model, cliVersion: host.cliVersion } : null,
     transcript: recordedTurns.map(turn => ({
-      index: turn.index, conversation: turn.conversation, step: turn.step, learner: turn.learner, coach: turn.coach, tools: turn.tools, order: turn.order,
+      index: turn.index, conversation: turn.conversation, step: turn.step, preparedStart: turn.preparedStart, learner: turn.learner, coach: turn.coach, tools: turn.tools, order: turn.order,
+      coachModel: turn.coachModel, learnerModel: turn.learnerModel,
       ...(turn.cardPractice ? { cardPractice: turn.cardPractice } : {}),
       ...(turn.learnerNote !== undefined ? { learnerNote: turn.learnerNote } : {}),
       state: { activeGoalId: turn.after?.activeGoalId ?? null, masteredBlockGoals: block.goalIds.filter(goalId => turn.after?.mastered.includes(goalId)).length, closingTaskPassed: Boolean(turn.after?.mastered.includes(block.taskId)), stateVersion: turn.after?.stateVersion ?? null },
@@ -1162,6 +1265,13 @@ export function writeBlockEvidence({ block, mode, course, outcome, bindings, wal
   const bytes = `${JSON.stringify(document, null, 2)}\n`
   assert.ok(Buffer.byteLength(bytes) < 1024 * 1024, 'The evidence file would exceed 1 MB')
   const file = evidenceFileName(block.label, MODES[mode])
+  // Retain a previous attempt in the private batch directory when a retry replaces it.
+  if (existsSync(join(out, file))) {
+    const previous = readFileSync(join(out, file))
+    const archive = join(out, 'previous')
+    mkdirSync(archive, { recursive: true, mode: 0o700 })
+    writeFileSync(join(archive, sha(previous) + '-' + file), previous, { mode: 0o600 })
+  }
   writeFileSync(join(out, file), bytes, { mode: 0o600 })
   if (evidence) writeFileSync(join(evidenceDirectoryOf(walkthrough), file), bytes)
   return {
@@ -1176,9 +1286,10 @@ export function writeBlockEvidence({ block, mode, course, outcome, bindings, wal
 /** Whether the machine has room for one more run: the 1-minute load as `uptime` shows it. */
 export const loadAllows = (load, maxLoad) => Number.isFinite(load) && load <= maxLoad
 
-export async function waitForLoad(maxLoad, log = () => {}, read = () => loadavg()[0], pause = ms => sleep(ms)) {
+export async function waitForLoad(maxLoad, log = () => {}, { read = () => loadavg()[0], pause = ms => sleep(ms), stopRequested = () => false } = {}) {
   let waited = false
   for (;;) {
+    if (stopRequested()) return null
     const load = read()
     if (loadAllows(load, maxLoad)) {
       if (waited) log(`load ${load.toFixed(2)} at most ${maxLoad} again; going on`)
@@ -1305,16 +1416,19 @@ async function runBatch(rest) {
     assert.deepEqual(toolInputDifferences(connector), [], 'ai/claude/plugin-e2e/tool-inputs.json no longer equals the connector tools')
     const bindings = runBindings({ sources, walkthrough, course, cli, connector, model, learnerModel })
     const queue = state.items.filter(item => item.status !== 'done')
+    const usage = usageMonitor(log)
     log(`batch: ${queue.length} of ${state.items.length} run(s) to do, at most ${options.parallel} in parallel, load limit ${options.maxLoad}`)
     const worker = async () => {
       for (let item = queue.shift(); item; item = queue.shift()) {
+        if (usage.stopRequested) break
         const block = selectBlock(course.blocks, item.unitId)
-        await waitForLoad(options.maxLoad, log)
+        await waitForLoad(options.maxLoad, log, { stopRequested: () => usage.stopRequested })
+        if (usage.stopRequested) break
         Object.assign(item, { status: 'running', startedAt: new Date().toISOString(), finishedAt: undefined, reasons: undefined, error: undefined })
         save()
         log(`start ${item.label} ${item.mode} (load ${loadavg()[0].toFixed(2)})`)
         try {
-          const outcome = await runWalkthrough({ mode: item.mode, block, course, sources, walkthrough, cli, backend, connector, model, learnerModel, log: line => log(`[${item.label} ${item.mode}] ${line}`) })
+          const outcome = await runWalkthrough({ mode: item.mode, block, course, sources, walkthrough, cli, backend, connector, model, learnerModel, usage, log: line => log(`[${item.label} ${item.mode}] ${line}`) })
           // The record is bound to the block it walked: a block or harness changed during the run is walked again.
           assert.deepEqual(harnessDigests(), bindings.harness, 'The walkthrough sources changed during the batch; results are not bound to them')
           const { document, record } = writeBlockEvidence({ block, mode: item.mode, course, outcome, bindings, walkthrough, out, evidence: false, model, learnerModel, sources })

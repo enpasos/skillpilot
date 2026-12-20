@@ -108,6 +108,14 @@ for (const exam of course.goals.filter(entry => entry.nodeKind === 'exam')) {
   const { maxPoints, passingPoints, steps } = exam.examData.scoring
   assert.equal(steps.reduce((total, step) => total + step.points, 0), maxPoints, exam.shortKey)
   assert.ok(passingPoints > 0 && passingPoints <= 0.85 * maxPoints, exam.shortKey)
+  // ClaudeV1McpContractAdapter rejects the entire evaluation if a step exceeds 2,000 UTF-16 code units.
+  for (const step of steps) {
+    for (const field of ['description', 'descriptionEn'] as const) {
+      const text = step[field]
+      assert.ok(text?.trim() && text.length <= 2000,
+        `${exam.shortKey} / ${step.id} / ${field} must have 1–2,000 characters for the coach (got ${text?.length ?? 0})`)
+    }
+  }
 }
 // A passing total must require concrete work on these independent performances.
 // Give full credit for every unlisted step, including unrelated transfer answers.

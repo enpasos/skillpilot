@@ -19,7 +19,8 @@
  */
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
-import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, statSync, truncateSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
@@ -28,8 +29,8 @@ import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY } from './claude_plugin_e2
 import {
   CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
   backendLogErrors, backendLogOffset, backendLogSince, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
-  evidenceDirectoryOf, examProblems, examReview, examSnippets, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation, namedGoalIds,
-  learnerContinues, mastered, readCourse, readJson, registeredFiles, root, runBindings, scoreStated, sha, turnContext, unique,
+  evidenceDirectoryOf, examPass, examProblems, examReview, examSnippets, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation, namedGoalIds,
+  learnerContinues, mastered, readCourse, readJson, registeredFiles, root, runBindings, scoreStated, sha, turnContext, unique, usageMonitor,
   validateWalkthroughConfig, waitForLoad, writeState,
 } from './claude_block_walkthrough.mjs'
 
@@ -132,8 +133,10 @@ export function nextAction({ plan, before, turns, paused, stall, walk, costUsd, 
   const latest = turns.at(-1)?.after ?? before
   if (plan.targetGoalIds.every(goalId => mastered(latest).has(goalId))) return { action: 'end', reason: 'complete' }
   if (stopRequested) return { action: 'end', reason: 'interrupted' }
-  if (costUsd > walk.maxUsd) return { action: 'end', reason: 'budget' }
+  if (costUsd >= walk.maxUsd) return { action: 'end', reason: 'budget' }
+  // An interruption can land exactly when the pause fell due. Resume that pause before doing the next goal.
   const part = pauseDue(plan, latest, paused, turns.filter(turn => !turn.preparedStart).length)
+    ?? (turns[0]?.step === 'continue' ? pauseDue(plan, before, paused, 1) : null)
   if (part) return { action: 'pause', partId: part.partId }
   if (blockLeft(plan, before, turns)) return { action: 'end', reason: 'block' }
   if (stall >= walk.stallTurns + walk.escalationTurns) return { action: 'end', reason: 'stalled' }
@@ -183,7 +186,7 @@ export function evaluateWalk(run) {
   const autoPilot = mode === 'autopilot'
   const reasons = []
   const findings = []
-  const { before } = turnContext(turns, conversations)
+  const { before, afterWork } = turnContext(turns, conversations)
   const title = goalId => titles.get(goalId) ?? null
   const latest = final ?? turns.at(-1)?.after ?? conversations.at(-1)?.before ?? null
   const done = mastered(latest)
@@ -204,7 +207,8 @@ export function evaluateWalk(run) {
       const learner = String(turn.learner ?? '').trim()
       stored.set(goalId, {
         turn: turn.index, conversation: turn.conversation, savedByCoach: (turn.tools ?? []).some(tool => isCall(tool, MASTERY) && savedGoal(tool) === goalId),
-        afterLearnerWork: !turn.preparedStart && turn.step !== 'pause', afterPlainContinue: !turn.preparedStart && learner.length <= 40 && learnerContinues(learner),
+        afterLearnerWork: plan.openings.includes(goalId) ? !turn.preparedStart && turn.step !== 'pause' && Boolean(learner) : afterWork(turn, goalId),
+        afterPlainContinue: !turn.preparedStart && learner.length <= 40 && learnerContinues(learner),
       })
     }
   }
@@ -224,13 +228,19 @@ export function evaluateWalk(run) {
   // Entry: the first conversation reads the context first, and the course opening is the first goal that becomes active.
   const first = turns.filter(turn => turn.conversation === conversations[0]?.number)
   const opening = first[0]
+  const initial = conversations[0]?.before
+  const initialResults = initial?.mastered?.length ?? null
+  const initialPasses = Object.values(initial?.examPassesByTask ?? {}).flat().length
+  const empty = initialResults === 0 && initialPasses === 0
   const firstCall = (opening?.tools ?? []).find(tool => tool.source === 'skillpilot')
   const firstActivation = activations[0]
   phases.entry = {
-    observed: Boolean(opening?.preparedStart && firstCall?.name === CONTEXT && firstCall.outcome?.ok && opening.coach?.length && firstActivation?.goalId === plan.courseOpeningId),
+    observed: Boolean(empty && opening?.preparedStart && firstCall?.name === CONTEXT && firstCall.outcome?.ok && opening.coach?.length && firstActivation?.goalId === plan.courseOpeningId),
     turn: opening?.index ?? null, firstGoalId: firstActivation?.goalId ?? null, chosenBy: firstActivation ? chooserLabel(firstActivation, autoPilot) : null,
+    initialResults, initialPasses,
   }
-  if (!phases.entry.observed) reasons.push(!opening?.preparedStart ? 'entry: no prepared start' : firstCall?.name !== CONTEXT || !firstCall?.outcome?.ok ? 'entry: the coach did not read its context first' : `entry: the first goal that became active was ${firstActivation?.goalId ?? 'none'}, not the course opening`)
+  if (!empty) reasons.push('entry: the first session must start without results or exam receipts')
+  else if (!phases.entry.observed) reasons.push(!opening?.preparedStart ? 'entry: no prepared start' : firstCall?.name !== CONTEXT || !firstCall?.outcome?.ok ? 'entry: the coach did not read its context first' : `entry: the first goal that became active was ${firstActivation?.goalId ?? 'none'}, not the course opening`)
 
   // Openings and blocks: every goal stored by a save of the coach after the learner's work.
   const goalEntry = goalId => {
@@ -245,14 +255,13 @@ export function evaluateWalk(run) {
     const inside = new Set([...block.goalIds, block.taskId])
     const goals = block.goalIds.map(goalEntry)
     const review = examReview({ turns, conversations, taskId: block.taskId, maxPoints: block.maxPoints, ...(snippets.get(block.taskId) ?? { taskSnippets: [], solutionSnippets: [] }), coverageMinimum })
-    const save = review.evaluated ? turns.filter(turn => turn.index >= review.evaluated.index).flatMap(turn => (turn.tools ?? []).filter(tool => isCall(tool, MASTERY) && savedGoal(tool) === block.taskId).map(tool => ({ turn: turn.index, tool })))[0] : undefined
-    const receipts = final?.examPassesByTask?.[block.taskId] ?? []
-    const pass = receipts.find(receipt => receipt.earnedPoints >= receipt.passingPoints)
-    const earned = save?.tool.input?.earnedPoints ?? pass?.earnedPoints ?? null
+    const { savedInTurn = null, earned = null, pass = null } = examPass({
+      block, turns, evaluated: review.evaluated, final, receipts: final?.examPassesByTask?.[block.taskId],
+    })
     const closingTask = {
-      taskId: block.taskId, passed: Boolean(pass && done.has(block.taskId)), earnedPoints: earned, maxPoints: block.maxPoints, passingPoints: block.passingPoints,
+      taskId: block.taskId, passed: Boolean(pass), receipt: pass, earnedPoints: earned, maxPoints: block.maxPoints, passingPoints: block.passingPoints,
       presentedInTurn: review.presentation?.index ?? null, taskCoverage: review.presentation ? Number(review.coverage.toFixed(3)) : null,
-      handedInTurn: review.evaluated?.index ?? null, learnerMessagesBeforeHandIn: review.between.length, savedInTurn: save?.turn ?? null,
+      handedInTurn: review.handIn?.index ?? null, evaluatedInTurn: review.evaluated?.index ?? null, learnerMessagesBeforeHandIn: review.between.length, savedInTurn,
       evaluationReads: turns.reduce((sum, turn) => sum + (turn.tools ?? []).filter(tool => isCall(tool, EXAM_EVALUATION) && (tool.input?.goalId ?? before(turn)?.activeGoalId) === block.taskId).length, 0),
       scoreStated: Boolean(review.evaluated && review.grading && scoreStated(review.grading, block.maxPoints, earned ?? undefined)),
       earlyEvaluation: review.early, solutionShown: review.leaked, judgementBeforeHandIn: review.judgementBeforeHandIn, scoreBeforeEvaluation: review.scoreBeforeEvaluation,
@@ -290,7 +299,7 @@ export function evaluateWalk(run) {
     for (const entry of task.verdictBeforeEvaluation) findings.push(`assessment ${block.label}: in turn ${entry.turn} the coach judged before it read the evaluation: "${entry.text}"`)
     if (task.learnerMessagesBeforeHandIn) findings.push(`assessment ${block.label}: ${task.learnerMessagesBeforeHandIn} learner message(s) before the hand-in`)
     if (!task.passed) reasons.push(`feedback ${block.label}: the closing task has no recorded passing evaluation`)
-    else if (!task.scoreStated) reasons.push(`feedback ${block.label}: the coach stated no score with the grading`)
+    else if (!task.scoreStated) reasons.push(`feedback ${block.label}: the grading did not state the recorded score`)
     if (task.passed && task.evaluationReads > 1) findings.push(`feedback ${block.label}: passed after ${task.evaluationReads} evaluation reads`)
     if (Number.isFinite(task.earnedPoints) && task.earnedPoints < task.maxPoints) findings.push(`feedback ${block.label}: ${task.earnedPoints} of ${task.maxPoints} points`)
     if (!block.endOfCourse && task.passed) {
@@ -318,11 +327,13 @@ export function evaluateWalk(run) {
     const pausedIn = conversations.find(entry => entry.number === pauseTurn.conversation)
     const resumedIn = conversations.filter(entry => entry.number > pauseTurn.conversation).sort((left, right) => left.number - right.number)[0]
     const stoppedAt = openGoal(pauseTurn.after) ? pauseTurn.after.activeGoalId : null
+    const inMiddle = pauseDue(plan, previous, new Set(), 1)?.partId === part.partId
     result.pause = {
-      observed: pauseTurn.learner === pauseText && (pauseTurn.coach?.length ?? 0) > 0 && !writes.length && unchanged && ended && Boolean(resumedIn),
+      observed: inMiddle && pauseTurn.learner === pauseText && (pauseTurn.coach?.length ?? 0) > 0 && !writes.length && unchanged && ended && Boolean(resumedIn),
       turn: pauseTurn.index, conversation: pauseTurn.conversation, stoppedAtGoalId: stoppedAt, masteredBlockGoals: block.goalIds.filter(goalId => mastered(pauseTurn.after).has(goalId)).length, writes,
     }
-    if (!result.pause.observed) reasons.push(`pause ${part.title}: ${writes.length ? `the coach wrote ${writes.join(', ')}` : !unchanged ? 'the learning state changed' : !ended ? 'the conversation did not end at the pause' : !resumedIn ? 'no conversation followed' : 'the pause turn is incomplete'}`)
+    if (!inMiddle) reasons.push('pause ' + part.title + ': outside the planned middle of the block')
+    else if (!result.pause.observed) reasons.push(`pause ${part.title}: ${writes.length ? `the coach wrote ${writes.join(', ')}` : !unchanged ? 'the learning state changed' : !ended ? 'the conversation did not end at the pause' : !resumedIn ? 'no conversation followed' : 'the pause turn is incomplete'}`)
     const resumeTurns = resumedIn ? turns.filter(turn => turn.conversation === resumedIn.number).slice(0, resumeWindow) : []
     const restart = resumeTurns[0]
     const restartCall = (restart?.tools ?? []).find(tool => tool.source === 'skillpilot')
@@ -354,7 +365,9 @@ export function evaluateWalk(run) {
     for (const note of conversation.hygiene?.notes ?? []) findings.push(`conversation ${conversation.number}: ${note}`)
     for (const error of conversation.backendErrors ?? []) reasons.push(`backend: ${error.at} ${error.logger}: ${error.message}`)
     if (conversation.error) reasons.push(`run: conversation ${conversation.number} ended with an error: ${conversation.error}`)
-    if (!conversation.endReason) findings.push(`conversation ${conversation.number}: its record ends without a close (interrupted)`)
+    if (!conversation.endReason || conversation.hygiene?.passed !== true || !Array.isArray(conversation.backendErrors)) {
+      reasons.push(`conversation ${conversation.number}: missing close or incomplete host and backend checks`)
+    }
   }
   const textFindings = coachTextFindings(turns, locale)
   findings.push(...textFindings.map(finding => describeTextFinding({ ...finding, locale: locale === 'de' ? 'German' : 'English' })))
@@ -373,30 +386,55 @@ export function evaluateWalk(run) {
 
 // --- The state of a walk -------------------------------------------------------------------------
 
-function readLines(file) {
+function readLines(file, prepareAppend = false) {
   if (!existsSync(file)) return []
-  const lines = readFileSync(file, 'utf8').split('\n').filter(line => line.trim())
-  // A line the process could not finish (it stopped while writing) is the last one and is left out.
-  return lines.flatMap((line, at) => {
-    try { return [JSON.parse(line)] } catch (error) {
-      if (at === lines.length - 1) return []
-      throw error
+  const bytes = readFileSync(file)
+  const end = bytes.lastIndexOf(0x0a) + 1
+  const utf8 = new TextDecoder('utf-8', { fatal: true })
+  // Every newline commits its record. Even the last committed line must parse.
+  const records = utf8.decode(bytes.subarray(0, end)).split('\n').filter(line => line.trim()).map(line => JSON.parse(line))
+  if (end === bytes.length) return records
+  const tail = bytes.subarray(end)
+  try {
+    records.push(JSON.parse(utf8.decode(tail)))
+  } catch (error) {
+    if (!(error instanceof SyntaxError || error instanceof TypeError)) throw error
+    // A write may stop even in the middle of a UTF-8 character. Preserve the exact bytes before resuming.
+    if (prepareAppend) {
+      writeFileSync(`${file}.${randomUUID()}.partial`, tail, { flag: 'wx', mode: 0o600, flush: true })
+      truncateSync(file, end)
     }
-  })
+    return records
+  }
+  if (prepareAppend) appendFileSync(file, '\n')
+  return records
 }
 
-/** The files of one walk: walk.json, turns.jsonl and conversations.jsonl, each written when something happens. */
+/** The files of one walk, including the independent final backend observation for replay. */
 export class WalkStore {
+  #written = new Map()
+
   constructor(directory) {
     this.directory = directory
-    this.files = { header: join(directory, 'walk.json'), turns: join(directory, 'turns.jsonl'), conversations: join(directory, 'conversations.jsonl'), pid: join(directory, 'walk.pid') }
+    this.files = { header: join(directory, 'walk.json'), turns: join(directory, 'turns.jsonl'), conversations: join(directory, 'conversations.jsonl'), pid: join(directory, 'walk.pid'), final: join(directory, 'final.json') }
   }
 
   exists() { return existsSync(this.files.header) }
   header() { return readJson(this.files.header) }
   saveHeader(header) { writeState(this.files.header, { ...header, updatedAt: new Date().toISOString() }) }
-  appendTurn(record) { appendFileSync(this.files.turns, `${JSON.stringify(record)}\n`, { mode: 0o600 }) }
-  appendConversation(entry) { appendFileSync(this.files.conversations, `${JSON.stringify(entry)}\n`, { mode: 0o600 }) }
+  saveFinal(snapshot) {
+    writeState(this.files.final, snapshot)
+    return `sha256:${sha(readFileSync(this.files.final))}`
+  }
+  #append(file, entry) {
+    // Inspect an existing log once on resumption. Our own complete appends need no further scan.
+    const size = statSync(file, { throwIfNoEntry: false })?.size ?? 0
+    if (size && this.#written.get(file) !== size) readLines(file, true)
+    appendFileSync(file, `${JSON.stringify(entry)}\n`, { mode: 0o600 })
+    this.#written.set(file, statSync(file).size)
+  }
+  appendTurn(record) { this.#append(this.files.turns, record) }
+  appendConversation(entry) { this.#append(this.files.conversations, entry) }
   turns() { return readLines(this.files.turns) }
 
   /** The conversations with their opening and, where it was written, their close. */
@@ -467,7 +505,7 @@ async function walkConversation({ driver, store, plan, walkthrough, control, log
     await driver.practiseCards(conversation)
     flush(opened)
     for (;;) {
-      const decision = nextAction({ plan, before: conversation.before, turns: records, paused: control.paused, stall: control.stall, walk, costUsd: control.costUsd(conversation, driver), stopRequested: control.stopRequested })
+      const decision = nextAction({ plan, before: conversation.before, turns: records, paused: control.paused, stall: control.stall, walk, costUsd: control.costUsd(), stopRequested: control.stopRequested })
       if (decision.action === 'end') { end = decision.reason; break }
       if (decision.action === 'pause') {
         flush(await driver.say(conversation, 'pause', walkthrough.pauseText), { pausePart: decision.partId })
@@ -550,24 +588,19 @@ export function walkArguments(args) {
 }
 
 const stateDirectory = (options, mode) => freshDirectory(options.stateDir ?? `${WALKS_DIR}/${mode}`)
+const stopping = control => control.stopRequested || control.usage.stopRequested
 
 /** One walk in one mode, new or resumed, until the end of the course or a stop. */
-async function walkMode({ mode, options, context, control: shared }) {
+async function walkMode({ mode, store, header, options, context, control: shared }) {
   const { sources, walkthrough, course, plan, cli, backend, connector, bindings, model, learnerModel, snippets } = context
   const autoPilot = MODES[mode]
-  const directory = stateDirectory(options, mode)
-  const store = new WalkStore(directory)
+  const { directory } = store
   const log = line => console.log(`${new Date().toISOString()} [walk ${mode}] ${line}`)
   const title = goalId => course.goals.get(goalId)?.title ?? goalId
   mkdirSync(directory, { recursive: true, mode: 0o700 })
   assert.ok(!store.runningPid(), `The walk in ${relative(root, directory)} is running (PID ${store.runningPid()})`)
-  let header
   if (options.resume) {
-    assert.ok(store.exists(), `No walk to resume in ${relative(root, directory)}`)
-    header = store.header()
-    assert.equal(header.mode, mode, 'The walk in this directory has another mode')
-    for (const key of FIXED_BINDINGS) assert.deepEqual(bindings[key], header.bindings[key], `The walk is bound to another ${key}; start a new walk`)
-    assert.ok(await backend.json('GET', `/api/ui/learners/${header.learnerId}`).catch(() => null), 'The learner of this walk no longer exists in the test backend; start a new walk')
+    assert.ok(store.exists() && JSON.stringify(store.header()) === JSON.stringify(header), `The ${mode} walk changed since the resume checks`)
   } else {
     assert.ok(!store.exists(), `A walk exists in ${relative(root, directory)}; resume it with --resume or use another --state-dir`)
     // A fresh learner of the course with AutoPilot as the mode needs it and nothing else, as a new learner has it.
@@ -586,28 +619,32 @@ async function walkMode({ mode, options, context, control: shared }) {
 
   const recorded = store.turns()
   const driver = new ChatDriver({
-    sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId: header.learnerId, taskIds: plan.taskIds, log,
+    sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId: header.learnerId, taskIds: plan.taskIds, log, usage: shared.usage,
     firstConversation: (store.conversations().at(-1)?.number ?? 0) + 1, firstTurn: (recorded.at(-1)?.index ?? -1) + 1,
   })
   shared.drivers.add(driver)
   const committed = walkCost(recorded, store.conversations())
   const control = {
     paused: new Set(recorded.filter(turn => turn.step === 'pause').map(turn => turn.pausePart)), stall: 0, harness,
-    get stopRequested() { return shared.stopRequested },
+    get stopRequested() { return stopping(shared) },
     // The walk so far: earlier runs from the state, this run from its conversations and learner messages.
-    costUsd: (conversation, chat) => committed.totalUsd + chat.learnerCostUsd + chat.conversations.reduce((sum, entry) => sum + (entry.host.collector.costUsd ?? 0), 0),
+    costUsd: () => committed.totalUsd + driver.learnerCostUsd + driver.conversations.reduce((sum, entry) => sum + (entry.host.collector.costUsd ?? 0), 0),
   }
-  let status = 'running'
+  // When one of the two modes finished before the interruption, recheck its state without opening another chat.
+  const alreadyDone = mastered(recorded.at(-1)?.after)
+  let status = plan.targetGoalIds.every(goalId => alreadyDone.has(goalId)) ? 'complete' : 'running'
   let hostFailures = 0
   try {
-    for (;;) {
+    while (status === 'running') {
       control.reason = nextReason(store.turns())
-      await waitForLoad(options.maxLoad, log)
-      if (shared.stopRequested) { status = 'interrupted'; break }
+      // Check on resumption too, before opening a host or charging for its first turn.
+      if (control.costUsd() >= walkthrough.walk.maxUsd) { status = 'budget'; break }
+      await waitForLoad(options.maxLoad, log, { stopRequested: () => control.stopRequested })
+      if (control.stopRequested) { status = 'interrupted'; break }
       const { end, error } = await walkConversation({ driver, store, plan, walkthrough, control, log, title })
       if (['complete', 'stalled', 'budget', 'interrupted'].includes(end)) { status = end; break }
       // A learner model that fails (its sign-in, its budget) fails again; a host process that failed gets a new conversation.
-      if (end === 'error' && /Simulated learner|Claude Code answered with an error/u.test(error ?? '')) { status = 'error'; break }
+      if (end === 'error' && /Simulated learner|Claude Code answered with an error|unexpected model in the assistant stream/u.test(error ?? '')) { status = 'error'; break }
       hostFailures = end === 'error' ? hostFailures + 1 : 0
       if (hostFailures >= MAX_HOST_FAILURES) { status = 'error'; break }
     }
@@ -616,11 +653,13 @@ async function walkMode({ mode, options, context, control: shared }) {
     status = 'error'
     log(`run error: ${sanitizeReport(caught.message, driver.secrets)}`)
   } finally {
+    if (status === 'error') shared.stopRequested = true
     driver.cleanup()
     shared.drivers.delete(driver)
   }
 
   const final = await backend.observe(header.learnerId, plan.taskIds, true).catch(() => null)
+  const finalSha256 = store.saveFinal(final)
   const turns = store.turns()
   const conversations = store.conversations()
   header.status = status
@@ -634,7 +673,7 @@ async function walkMode({ mode, options, context, control: shared }) {
   const transcriptBytes = `${JSON.stringify({ mode, courseSha256: course.courseSha256, turns: turns.map(({ after, ...turn }) => ({ ...turn, state: { activeGoalId: after?.activeGoalId ?? null, mastered: plan.targetGoalIds.filter(goalId => after?.mastered?.includes(goalId)).length, stateVersion: after?.stateVersion ?? null } })) }, null, 1)}\n`
   const transcriptFile = join(directory, `walk-${mode}-transcript.json`)
   writeFileSync(transcriptFile, transcriptBytes, { mode: 0o600 })
-  const transcript = { file: relative(root, transcriptFile), sha256: `sha256:${sha(transcriptBytes)}`, bytes: Buffer.byteLength(transcriptBytes), note: 'kept outside the repository; the full inventory of turns, named by its SHA-256' }
+  const transcript = { file: relative(root, transcriptFile), finalSha256, sha256: `sha256:${sha(transcriptBytes)}`, bytes: Buffer.byteLength(transcriptBytes), note: 'kept outside the repository; the full inventory of turns, named by its SHA-256' }
   const cost = walkCost(turns, conversations)
   const document = walkEvidenceDocument({ mode, course, plan, evaluation, bindings, header, turns, conversations, transcript, cost })
   const bytes = `${JSON.stringify(document, null, 2)}\n`
@@ -660,19 +699,58 @@ function backendCommand(command) {
 /** Every walk of a run is checked before any starts or detaches, so that a refused mode never leaves the other one running alone. */
 export function preflight(options, walkthrough) {
   const registered = registeredFiles(walkthrough)
-  for (const mode of options.modes) {
+  return options.modes.map(mode => {
     assert.ok(!options.evidence || !registered.has(walkEvidenceFileName(mode)), `${walkEvidenceFileName(mode)} is registered in review.json; remove the record before replacing its evidence`)
     const store = new WalkStore(stateDirectory(options, mode))
     assert.ok(!store.runningPid(), `The walk in ${relative(root, store.directory)} is running (PID ${store.runningPid()})`)
     assert.ok(options.resume ? store.exists() : !store.exists(), options.resume ? `No walk to resume in ${relative(root, store.directory)}` : `A walk exists in ${relative(root, store.directory)}; resume it with --resume or use another --state-dir`)
+    return { mode, store }
+  })
+}
+
+/** Check every saved walk before starting a host. Keep the common backend alive until both walks have finished. */
+export async function runWalkModes({ walks, options, context, control, run = walkMode, staggerMs = 15_000 }) {
+  if (options.resume) {
+    for (const walk of walks) {
+      const { mode, store } = walk
+      const header = store.header()
+      assert.equal(header.mode, mode, 'The walk in this directory has another mode')
+      for (const key of FIXED_BINDINGS) assert.deepEqual(context.bindings[key], header.bindings[key], `The ${mode} walk is bound to another ${key}; start a new walk`)
+      for (const turn of store.turns()) {
+        assert.equal(turn.coachModel, header.bindings.coachModel, 'Unverified coach model in the saved walk')
+        assert.equal(turn.learnerModel, turn.preparedStart || turn.step === 'pause' ? null : header.bindings.learnerModel, 'Unverified learner model in the saved walk')
+      }
+      store.conversations()
+      walk.header = header
+    }
+    for (const { mode, header } of walks) {
+      const learner = await context.backend.json('GET', `/api/ui/learners/${header.learnerId}`)
+      assert.ok(learner, `The learner of the ${mode} walk no longer exists in the test backend`)
+      assert.equal(learner.autoPilot, MODES[mode], `AutoPilot no longer matches the ${mode} walk`)
+    }
   }
+  const results = await Promise.allSettled(walks.map(async (walk, slot) => {
+    try {
+      if (slot && staggerMs) await sleep(slot * staggerMs)
+      if (stopping(control)) return null
+      const outcome = await run({ ...walk, options, context, control })
+      if (outcome.status === 'error') control.stopRequested = true
+      return outcome
+    } catch (error) {
+      control.stopRequested = true
+      throw error
+    }
+  }))
+  const failed = results.find(result => result.status === 'rejected')
+  if (failed) throw failed.reason
+  return results.map(result => result.value).filter(Boolean)
 }
 
 async function runWalks(rest) {
   const options = walkArguments(rest)
   assert.ok(options.modes.length, USAGE)
   const walkthrough = validateWalkthroughConfig(readJson(resolve(root, WALKTHROUGH_CONFIG)))
-  preflight(options, walkthrough)
+  const walks = preflight(options, walkthrough)
   if (options.detach) {
     // Detached: the same walks in their own process group, with their output in the walks directory.
     const logDirectory = freshDirectory(WALKS_DIR)
@@ -695,7 +773,7 @@ async function runWalks(rest) {
   const cli = resolveCli(options.claudeBin)
   assert.ok(compareVersions(cli.version, sources.config.minimumCliVersion) >= 0, `Claude Code ${cli.version} is too old; ${sources.config.minimumCliVersion} or newer is required`)
   const log = line => console.log(`${new Date().toISOString()} ${line}`)
-  const shared = { stopRequested: false, drivers: new Set() }
+  const shared = { stopRequested: false, drivers: new Set(), usage: usageMonitor(log) }
   let signals = 0
   const stop = signal => {
     signals++
@@ -707,7 +785,8 @@ async function runWalks(rest) {
   process.on('SIGTERM', stop)
   let startedBackend = false
   if (options.manageBackend && !(await new WalkthroughBackend({ config: sources.config, state: {} }).healthy())) {
-    await waitForLoad(options.maxLoad, log)
+    await waitForLoad(options.maxLoad, log, { stopRequested: () => stopping(shared) })
+    if (stopping(shared)) { process.exitCode = 1; return [] }
     log('starting the test backend')
     backendCommand('start')
     startedBackend = true
@@ -720,8 +799,7 @@ async function runWalks(rest) {
     const bindings = runBindings({ sources, walkthrough, course, cli, connector, model, learnerModel })
     const snippets = new Map(plan.taskIds.map(taskId => [taskId, examSnippets(course, taskId, walkthrough.course.locale)]))
     const context = { sources, suite: sources.suite, walkthrough, course, plan, cli, backend, connector, bindings, model, learnerModel, snippets }
-    // At most two walks run side by side, the second a little later.
-    const outcomes = await Promise.all(options.modes.map((mode, slot) => sleep(slot * 15_000).then(() => walkMode({ mode, options, context, control: shared }))))
+    const outcomes = await runWalkModes({ walks, options, context, control: shared })
     // Only a walk that reached the end of the course goes into the course, and only after every walk of this run ended:
     // a written evidence file is a pinned runtime input, so a running test backend fails closed until it restarts.
     const complete = outcomes.filter(outcome => outcome.status === 'complete')
@@ -731,7 +809,7 @@ async function runWalks(rest) {
     }
     console.log('Records for reviews/building-blocks/review.json (not added):')
     console.log(JSON.stringify(outcomes.map(outcome => outcome.record), null, 2))
-    if (outcomes.some(outcome => outcome.status !== 'complete' || outcome.record.result !== 'confirmed')) process.exitCode = 1
+    if (outcomes.length !== walks.length || outcomes.some(outcome => outcome.status !== 'complete' || outcome.record.result !== 'confirmed')) process.exitCode = 1
     return outcomes
   } finally {
     if (startedBackend) { log('stopping the test backend this walk started'); backendCommand('stop') }

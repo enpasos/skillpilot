@@ -22,9 +22,8 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
 import { courses, generateBuildingBlockQualityStatus, performancesFile } from './generateBuildingBlockQualityStatus'
-import type { IndispensablePerformances } from './lib/buildingBlockQuality'
+import { buildingBlockPriorKnowledge, type IndispensablePerformances } from './lib/buildingBlockQuality'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -124,7 +123,8 @@ const points = (value: number) => Number.isInteger(value) ? String(value) : Stri
 
 export interface PacketBlock {
   order: number; label: string; unitId: string; title: string; part: string; taskId: string; taskShortKey: string
-  goalIds: string[]; priorGoalIds: string[]; contentSha256: string; priorKnowledgeSha256: string
+  goalIds: string[]; priorGoalIds: string[]; assessmentOnlyGoalIds?: string[]
+  contentSha256: string; priorKnowledgeSha256: string
   maxPoints: number | null; passingPoints: number | null; linkedExams: string[]; partA: string; partB: string; prior: string
 }
 
@@ -137,26 +137,19 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
   const goals = new Map(course.goals.map(goal => [goal.id, goal]))
   const named = readJson<IndispensablePerformances>(`${packetCourse.directory}/${performancesFile}`).assessments
   const deckDirectory = `${packetCourse.directory}/json`
-  const decks = readdirSync(join(root, deckDirectory)).filter(name => new RegExp(`_deck\\.${language}\\.json$`).test(name)).sort()
-    .map(name => ({ file: name, cards: readJson<{ cards: Card[] }>(`${deckDirectory}/${name}`).cards }))
+  const cards = readdirSync(join(root, deckDirectory)).filter(name => new RegExp(`_deck\\.${language}\\.json$`).test(name)).sort()
+    .flatMap(name => readJson<{ cards: Card[] }>(`${deckDirectory}/${name}`).cards)
   const { comics, notes } = comicsByGoal(course.landscapeId)
-  // The prior knowledge exactly as evaluateBuildingBlocks reads it: secured goals of the block's goals, outside the block.
   const knowledge = new KnowledgeContextIndex([course as unknown as ContextLandscape])
   const parts = new Map<string, string>()
   const blocks = row.buildingBlocks.map((block, index): PacketBlock => {
     const task = goals.get(block.taskId ?? '')
     assert.ok(task?.examData?.scoring, `Block ${block.unitId} has no scored closing task`)
     const label = blockLabel(task.shortKey)
-    const prior = new Set<string>()
-    for (const goalId of block.goalIds) {
-      for (const key of knowledge.securedKeys(knowledge.resolveAtomicGoal(goalId))) {
-        const id = knowledge.graph.goal(key).id
-        if (!block.goalIds.includes(id)) prior.add(id)
-      }
-    }
-    const priorIds = [...prior].sort()
-    const priorDigest = digest(priorIds.map(id => ({ id, title: goals.get(id)?.title ?? null, titleEn: goals.get(id)?.titleEn ?? null })))
-    assert.equal(priorDigest, block.priorKnowledgeSha256,
+    const { priorGoalIds: priorIds, assessmentOnlyGoalIds, priorKnowledgeSha256 } =
+      buildingBlockPriorKnowledge(knowledge, block.goalIds, task.id)
+    const prior = new Set(priorIds)
+    assert.equal(priorKnowledgeSha256, block.priorKnowledgeSha256,
       `The prior knowledge of ${label} differs from the report's: buildingBlockPacket.ts no longer reads it as evaluateBuildingBlocks does`)
     const cluster = goals.get(block.unitId)!
     const part = block.partId ? field(goals.get(block.partId), 'title', language) : ''
@@ -219,20 +212,29 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
     })
     a.push('', '## Prior knowledge the knowledge context secures', '')
     const ordering = new Map(course.goals.map((goal, position) => [goal.id, position]))
-    const priorInOrder = [...priorIds].sort((x, y) => (ordering.get(x) ?? 0) - (ordering.get(y) ?? 0))
+    const inCourseOrder = (ids: string[]) => [...ids].sort((x, y) => (ordering.get(x) ?? 0) - (ordering.get(y) ?? 0))
+    const priorInOrder = inCourseOrder(priorIds)
+    const summary = (id: string) => `- **${field(goals.get(id), 'title', language)}**: ${shortDescription(field(goals.get(id), 'description', language))}`
     if (!priorIds.length) a.push('None: the goals of this block require no goal of the course outside the block.')
     else {
       a.push('These goals of earlier blocks are required, directly or transitively, by the goals of this block. A learner',
         'may use what they develop. Rule of the knowledge context: what a goal of the course develops may be used only if',
         'that goal is secured; what no goal of the course develops counts as baseline knowledge and is judged by review.', '')
-      for (const id of priorInOrder) {
-        a.push(`- **${field(goals.get(id), 'title', language)}**: ${shortDescription(field(goals.get(id), 'description', language))}`)
-      }
+      a.push(...priorInOrder.map(summary))
     }
     const fullPrior = [`# Prior knowledge in full · ${field(cluster, 'title', language)}`, '',
       'The complete goal texts of the prior knowledge that part A summarizes, in course order.']
     if (!priorIds.length) fullPrior.push('', 'None.')
     for (const id of priorInOrder) fullPrior.push('', `## ${field(goals.get(id), 'title', language)}`, '', field(goals.get(id), 'description', language).trim())
+    if (assessmentOnlyGoalIds.length) {
+      const heading = 'Additional prior knowledge for the closing task only'
+      const scope = 'The closing task requires these earlier goals directly or transitively. Assume them only when solving the task. '
+        + 'The learning goals of this block must be teachable without them.'
+      const additional = inCourseOrder(assessmentOnlyGoalIds)
+      a.push('', `### ${heading}`, '', scope, '', ...additional.map(summary))
+      fullPrior.push('', `## ${heading}`, '', scope)
+      for (const id of additional) fullPrior.push('', `### ${field(goals.get(id), 'title', language)}`, '', field(goals.get(id), 'description', language).trim())
+    }
     a.push('', `## Closing task · ${field(task, 'title', language)}`, '', field(task, 'description', language).trim(), '',
       (language === 'en' ? exam.taskContentEn : undefined) ?? exam.taskContent ?? '')
     const practice = (task.resourceLinks ?? []).filter(link => link.type === 'practice')
@@ -269,16 +271,35 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
         + ` partial points ${points(performance.partialPoints)}; ceiling ${computed ? points(computed.ceiling) : '?'} of ${points(scoring.maxPoints)}`
         + ` (${computed?.holds ? 'below' : 'not below'} the pass mark ${points(scoring.passingPoints)})`)
     }
-    const cards = decks.flatMap(deck => deck.cards.filter(card => (card.originGoalIds ?? []).some(id => block.goalIds.includes(id)))
-      .map(card => ({ deck: deck.file, card })))
-    b.push('', `## Cards of the block (${cards.length})`, '')
-    if (!cards.length) b.push('None.')
-    for (const { card } of cards) {
-      b.push(`- Front: ${String(card.front ?? '').trim()}`, `  Back: ${String(card.back ?? '').trim()}`)
+    // Unit membership needs one matching origin. Release in the full course needs every origin.
+    // Report what this path prepares, independently of any particular learner's progress.
+    const prepared: string[] = []
+    const deferred: string[] = []
+    for (const card of cards) {
+      const origins = card.originGoalIds ?? []
+      if (!origins.some(id => block.goalIds.includes(id))) continue
+      const outside = origins.filter(id => !block.goalIds.includes(id))
+      const lines = [`- Front: ${String(card.front ?? '').trim()}`, `  Back: ${String(card.back ?? '').trim()}`]
+      if (outside.length) {
+        const sources = origins.map(id => {
+          const scope = block.goalIds.includes(id) ? 'this block' : prior.has(id) ? 'prior knowledge' : 'additional goal'
+          return `“${field(goals.get(id), 'title', language)}” (${scope}, \`${id}\`)`
+        })
+        lines.push(`  Shared card \`${card.id}\` requires a pass on every listed goal.\n  ${sources.join(', ')}.`)
+      }
+      const section = outside.some(id => !prior.has(id)) ? deferred : prepared
+      section.push(lines.join('\n'))
+    }
+    b.push('', `## Cards of the block (${prepared.length})`, '', ...prepared)
+    if (!prepared.length) b.push('None.')
+    if (deferred.length) {
+      b.push('', `## Shared cards requiring additional goals (${deferred.length})`, '',
+        'The block and its secured prior knowledge alone do not unlock these cards.', '', ...deferred)
     }
     return {
       order: index + 1, label, unitId: block.unitId, title: field(cluster, 'title', language), part, taskId: task.id,
       taskShortKey: task.shortKey ?? '', goalIds: ordered, priorGoalIds: priorIds,
+      ...(assessmentOnlyGoalIds.length ? { assessmentOnlyGoalIds } : {}),
       contentSha256: block.contentSha256, priorKnowledgeSha256: block.priorKnowledgeSha256,
       maxPoints: scoring.maxPoints, passingPoints: scoring.passingPoints, linkedExams,
       partA: a.join('\n').replace(/\n{3,}/gu, '\n\n') + '\n', partB: b.join('\n').replace(/\n{3,}/gu, '\n\n') + '\n',
@@ -334,7 +355,8 @@ function main() {
   console.log('| --- | --- | --- | --- | --- | --- | --- | --- |')
   for (const block of wanted) {
     console.log(`| ${block.order} | ${block.label} | ${block.unitId} | ${block.contentSha256} | ${block.priorKnowledgeSha256}`
-      + ` | ${block.goalIds.length} | ${block.priorGoalIds.length} | ${block.passingPoints}/${block.maxPoints} |`)
+      + ` | ${block.goalIds.length} | ${block.priorGoalIds.length}${block.assessmentOnlyGoalIds ? ' + ' + block.assessmentOnlyGoalIds.length + ' for the task' : ''}`
+      + ` | ${block.passingPoints}/${block.maxPoints} |`)
   }
   console.log(`${wanted.length} of ${blocks.length} blocks written to ${out}`)
 }

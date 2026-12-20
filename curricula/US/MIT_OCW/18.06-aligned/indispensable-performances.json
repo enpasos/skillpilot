@@ -285,30 +285,30 @@
           "goalIds": [
             "d78472df-ce6a-5946-a9e8-b03ab6f81082"
           ],
-          "label": "Prüfen, wann $AB$ und $BA$ übereinstimmen: Produkte vergleichen, vertauschbare Matrix bauen, Formate begründen",
-          "labelEn": "Check when $AB$ and $BA$ agree: compare products, build a commuting matrix, explain shapes",
+          "label": "Die beiden Reihenfolgen bei quadratischen Matrizen vergleichen und begründen, wann die Produkte übereinstimmen",
+          "labelEn": "Compare both orders for square matrices and justify when the products agree",
           "steps": [
             "order-products",
             "order-condition",
             "order-construction",
             "order-shapes"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "singular-by-elimination",
           "goalIds": [
             "abab02f7-cb47-594a-b28c-ba6186ffbd77"
           ],
-          "label": "Mit Elimination entscheiden, für welches $t$ die Matrix $M$ singulär ist, und das Fehlen der Inversen mit einem Nullvektor begründen",
-          "labelEn": "Decide by elimination for which $t$ the matrix $M$ is singular and explain the missing inverse with a null vector",
+          "label": "Mit Elimination entscheiden, für welches $t$ die Matrix $M$ singulär ist, und mit einem von null verschiedenen Kernvektor begründen, warum es keine Inverse gibt",
+          "labelEn": "Decide by elimination which $t$ makes $M$ singular and use a nonzero vector in the kernel to explain why there is no inverse",
           "steps": [
             "invert-pivot",
             "invert-condition",
             "invert-null-vector",
             "invert-reason"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "gauss-jordan",
@@ -322,7 +322,7 @@
             "gauss-jordan-up",
             "gauss-jordan-result"
           ],
-          "partialPoints": 0
+          "partialPoints": 1
         }
       ]
     },
@@ -621,8 +621,8 @@
           "goalIds": [
             "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
           ],
-          "label": "Aus vollem Spaltenrang auf $N(M)$, $R$ und die Zahl der Lösungen schließen",
-          "labelEn": "Conclude $N(M)$, $R$ and the number of solutions from full column rank",
+          "label": "Aus dem Rang von $M$ begründen, wann es genau eine Lösung und wann es keine gibt",
+          "labelEn": "Use the rank of $M$ to justify when there is exactly one solution and when there is none",
           "steps": [
             "rank-column"
           ],
@@ -633,8 +633,8 @@
           "goalIds": [
             "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
           ],
-          "label": "Aus vollem Zeilenrang auf Lösbarkeit für jedes $\\mathbf{b}$ und die freien Variablen schließen",
-          "labelEn": "Conclude solvability for every $\\mathbf{b}$ and the free variables from full row rank",
+          "label": "Aus dem Rang von $K$ begründen, warum es für jede rechte Seite unendlich viele Lösungen gibt",
+          "labelEn": "Use the rank of $K$ to justify infinitely many solutions for every right-hand side",
           "steps": [
             "rank-row"
           ],
@@ -1025,7 +1025,7 @@
             "perp-left",
             "perp-pairs"
           ],
-          "partialPoints": 0.75
+          "partialPoints": 2
         },
         {
           "id": "complement-basis",
@@ -1077,12 +1077,13 @@
           "goalIds": [
             "9fe43b35-ead9-56c0-b51f-a49955ab9074"
           ],
-          "label": "Projektion und Fehler auf $C(A)$ aus $\\hat{\\mathbf{x}}$ konkret berechnen und an beiden Spalten prüfen",
-          "labelEn": "Compute the projection and the error on $C(A)$ from $\\hat{\\mathbf{x}}$ and check them against both columns",
+          "label": "Projektion und Fehler auf $C(A)$ mit den Normalgleichungen konkret bestimmen und an beiden Spalten prüfen",
+          "labelEn": "Compute the projection onto $C(A)$ and the error using the normal equations and check the error against both columns",
           "steps": [
+            "plane-normal",
             "plane-error"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 1.5
         },
         {
           "id": "both-residual-checks",
@@ -1140,7 +1141,7 @@
           "steps": [
             "fit-sums"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 1.25
         }
       ]
     },
@@ -1331,8 +1332,8 @@
           "goalIds": [
             "7436cd38-d45c-556a-a5f2-232db16f5dc4"
           ],
-          "label": "$x_3$ und $x_1$ mit den Ersatzdeterminanten konkret berechnen und die Regel daran begründen",
-          "labelEn": "Compute $x_3$ and $x_1$ with the replacement determinants and justify the rule on them",
+          "label": "$x_3$ und $x_1$ mit ihren Ersatzdeterminanten berechnen und die Regel für $x_3$ begründen",
+          "labelEn": "Compute $x_3$ and $x_1$ with their replacement determinants and justify the rule for $x_3$",
           "steps": [
             "cramer-x3",
             "cramer-x1",
@@ -1880,7 +1881,7 @@
           "goalIds": [
             "9d5cda6e-e53f-59ae-887e-256de2f51f11"
           ],
-          "label": "Linearität für alle Eingaben begründen und Nichtlinearität mit einer gescheiterten Zahlenprobe widerlegen",
+          "label": "Linearität für alle Eingaben begründen und durch ein Gegenbeispiel mit Zahlen widerlegen, wenn sie nicht gilt",
           "labelEn": "Justify linearity for all inputs and refute linearity with a failing numerical check",
           "steps": [
             "lin-linear"
