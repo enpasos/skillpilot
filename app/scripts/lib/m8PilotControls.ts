@@ -25,9 +25,9 @@ const reviewedMaterials: Record<string, string> = {
   [measurementTask]: 'c003439d399175690007f36f44584e774eff90fc965153d4dbdde9df4ac56021',
   [sliderTask]: 'a3c5842e3cbb8adba4a6ec2d9bbb3d0d7b817e7c64d757aeae2e0f2976beaa6e',
   [accelerationTask]: 'ee8df70c6cc77906c88ae1132385c545e139f7ac967467eb3f6b7bc873bec097',
-  [matrixTask]: '64d04d0e7dd5a564342fb821ee3d81aa2a691fb33188ae36c8aac9ec3016ab6d',
+  [matrixTask]: 'd909b88335e9800efd7ae10940423ca401ea0d66febf680ba693d27ff5499484',
   [pseudoinverseTask]: '3e484f00fb7df37ffd17d69c3d1dc16cd76fdea284763b338d1503e34b2f420c',
-  [compressionTask]: 'fa2c25a1f6057e3ecd1e5f2300f06f40a27328f99a12704b4a25ab90f53927e0',
+  [compressionTask]: '34654c540c8a78a03ce9cfb3eebbb8ed5bde875aa996db41e5697aff32c2de2c',
 }
 
 function reviewedTask(catalog: SkillLandscape, offered: ReadonlySet<string>, id: string) {
