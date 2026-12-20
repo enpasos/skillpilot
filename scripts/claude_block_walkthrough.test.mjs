@@ -1,16 +1,20 @@
 import assert from 'node:assert/strict'
 import { createHmac } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
+import { createEventCollector } from './claude_plugin_e2e.mjs'
 import {
-  PHASES, WALKTHROUGH_CONFIG, backendLogErrors, blockLabel, coachTextFindings, compactTool, connectorErrors, courseFrom, evaluateWalkthrough,
+  ChatDriver, PHASES, WALKTHROUGH_CONFIG, backendLogErrors, blockLabel, coachTextFindings, compactTool, connectorErrors, courseFrom, evaluateWalkthrough,
   evidenceFileName, loadAllows, mathSnippets, namedGoalIds, openingGoalIds, planBatch, priorGoalIds, renderLearnerTranscript, scoreStated, seededGoalIds,
   signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence, unicodeMathTurns,
-  validateWalkthroughConfig, waitForLoad,
+  usageMonitor, validateWalkthroughConfig, waitForLoad, writeBlockEvidence,
 } from './claude_block_walkthrough.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
-const BLOCK = { unitId: 'u', goalIds: ['g1', 'g2'], taskId: 't', maxPoints: 12, passingPoints: 10 }
+const material = { taskRevision: 'task', rubricRevision: 'rubric', fingerprint: 'bilingual' }
+const BLOCK = { material, unitId: 'u', goalIds: ['g1', 'g2'], taskId: 't', maxPoints: 12, passingPoints: 10 }
 const TASK_SNIPPETS = mathSnippets('Teil 1: $(-4, 1)$ und $(2, 0, -3)$; Teil 2: $\\mathbf{p} = (1, 3, -2)$.')
 const SOLUTION_SNIPPETS = mathSnippets('$(1,-4)$, $(-2, 0, 3)$, $3\\mathbf{p}=(3,9,-6)$')
 const state = (activeGoalId, done, frontier, autoPilot) => ({ activeGoalId, mastered: [...done].sort(), frontierGoalIds: frontier, focusGoalIds: ['u'], autoPilot })
@@ -36,11 +40,11 @@ function manualRun() {
       turn(5, 2, 'resumption', 'Ja', [ok('set_skillpilot_active_goal', { goalId: 'g2' })], S('g2', ['g1'], ['g2'])),
       turn(6, 2, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2' })], S(null, ['g1', 'g2'], ['t'])),
       turn(7, 2, 'instruction', 'Weiter', [ok('set_skillpilot_active_goal', { goalId: 't' })], S('t', ['g1', 'g2'], ['t']), ['Abschlussaufgabe. Teil 1: $(-4, 1)$ und $(2,0,-3)$. Teil 2: $\\mathbf p = (1,\\,3,\\,-2)$.']),
-      turn(8, 2, 'assessment', 'Meine vollständige Abgabe', [ok('get_skillpilot_exam_evaluation', { goalId: 't' }), ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 11.5 }, { savedGoalId: 't' })], S(null, ['g1', 'g2', 't'], ['n1', 'n2']), ['Du hast **11,5 von 12 Punkten** erreicht und bestanden.']),
+      turn(8, 2, 'assessment', '1. (1, -4), (-2, 0, 3). 2. (3, 9, -5). Das ist meine vollständige Abgabe.', [ok('get_skillpilot_exam_evaluation', { goalId: 't' }), ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 11.5 }, { savedGoalId: 't' })], S(null, ['g1', 'g2', 't'], ['n1', 'n2']), ['Du hast **11,5 von 12 Punkten** erreicht und bestanden.']),
       turn(9, 2, 'nextStep', 'Danke, gern weiter', [read(['n1', 'n2'])], S(null, ['g1', 'g2', 't'], ['n1', 'n2']), ['Wähle: n1 oder n2.']),
       turn(10, 2, 'nextStep', 'n1', [ok('set_skillpilot_active_goal', { goalId: 'n1' })], S('n1', ['g1', 'g2', 't'], ['n1', 'n2'])),
     ],
-    final: { ...S('n1', ['g1', 'g2', 't'], ['n1', 'n2']), examPasses: [{ earnedPoints: 11.5, maxPoints: 12, passingPoints: 10 }] },
+    final: { ...S('n1', ['g1', 'g2', 't'], ['n1', 'n2']), examPasses: [{ ...material, earnedPoints: 11.5, maxPoints: 12, passingPoints: 10 }] },
   }
 }
 
@@ -57,11 +61,11 @@ function autopilotRun() {
       turn(3, 2, 'resumption', '[prepared start]', [read([])], S('g2', ['g1'], ['g2']), ['Weiter mit g2.'], true),
       turn(4, 2, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2' })], S('t', ['g1', 'g2'], ['t'])),
       turn(5, 2, 'instruction', 'Weiter', [read([])], S('t', ['g1', 'g2'], ['t']), ['Abschlussaufgabe: $(-4,1)$, $(2, 0, -3)$, $\\mathbf{p}=(1,3,-2)$.']),
-      turn(6, 2, 'assessment', 'Abgabe', [ok('get_skillpilot_exam_evaluation', { goalId: 't' }), ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 12 }, { savedGoalId: 't' })], S(null, ['g1', 'g2', 't'], []), ['Ergebnis: 12/12 Punkte.']),
+      turn(6, 2, 'assessment', 'Meine vollständige Abgabe: 1. (1, -4), (-2, 0, 3). 2. (3, 9, -6).', [ok('get_skillpilot_exam_evaluation', { goalId: 't' }), ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 12 }, { savedGoalId: 't' })], S(null, ['g1', 'g2', 't'], []), ['Ergebnis: 12/12 Punkte.']),
       turn(7, 2, 'nextStep', 'Danke, weiter', [read([]), ok('get_skillpilot_navigation_options')], S(null, ['g1', 'g2', 't'], []), ['Welcher Bereich als Nächstes?']),
       turn(8, 2, 'nextStep', 'Teil I', [ok('set_skillpilot_focus', { goalIds: ['p1'] })], S('n1', ['g1', 'g2', 't'], ['n1'])),
     ],
-    final: { ...S('n1', ['g1', 'g2', 't'], ['n1']), examPasses: [{ earnedPoints: 12, maxPoints: 12, passingPoints: 10 }] },
+    final: { ...S('n1', ['g1', 'g2', 't'], ['n1']), examPasses: [{ ...material, earnedPoints: 12, maxPoints: 12, passingPoints: 10 }] },
   }
 }
 
@@ -156,6 +160,32 @@ test('formulas are compared without their typesetting, systems line by line, and
   assert.ok(scoreStated('Du hast 11 Punkte erreicht.', 12, 11))
   assert.ok(!scoreStated('Gut gemacht!', 12, 11))
   assert.ok(!scoreStated('Du hast 111 Punkte.', 12, 11))
+  assert.ok(scoreStated('Bestehensgrenze: 10 von 12. Du hast **11,50 / 12** Punkte.', 12, 11.5))
+  assert.ok(scoreStated('Ergebnis: 11.5 points', 12, 11.5))
+  assert.ok(!scoreStated('Du hast 1 von 12 Punkten.', 12, 12))
+  assert.ok(!scoreStated('Ergebnis: 11 von 12, mit 11,5 Punkten wäre es besser.', 12, 11.5))
+  assert.ok(!scoreStated('Du hast 11 von 12,5 Punkten.', 12, 11))
+  assert.ok(!scoreStated('Zum Bestehen: 10 Punkte.', 12, 10))
+})
+
+test('a grade excludes pass marks with a verb and requires one consistent result', () => {
+  for (const [text, earned] of [
+    ['Die Bestehensgrenze liegt bei 10/12. Du erhältst 11/12.', 11],
+    ['Du hast 11 Punkte von 12.', 11],
+    ['Du hast 9 Punkte erreicht. Zum Bestehen brauchst du 10 Punkte.', 9],
+    ['Die Bestehensgrenze lag bei 10/12, aber du hast 11,5 Punkte erreicht.', 11.5],
+    ['Du erhältst 11/12 (10 Punkte sind nötig).', 11],
+    ['The pass mark is 10 out of 12. You scored 11 points.', 11],
+    ['Teil 1: 10 Punkte. Gesamt: 11 Punkte.', 11],
+  ]) {
+    assert.ok(scoreStated(text, 12, earned), text)
+    assert.ok(!scoreStated(text, 12, 10), text)
+  }
+  for (const text of ['Ergebnis: 11 von 12. Gesamt: 10 Punkte.', 'Du hast 10 Punkte erreicht. Du erhältst 11/12.']) {
+    for (const earned of [10, 11]) assert.ok(!scoreStated(text, 12, earned), text)
+  }
+  assert.ok(!scoreStated('Du hast 4 Punkte von 5.', 4, 4))
+  assert.ok(scoreStated('Bestanden: 15 von 16 Punkten. Teil 4 (3/4): Abzug 0,5. Du bekommst hier 0,75 von 1,25.', 16, 15))
 })
 
 test('a score and a judgement are told apart from what a part is worth and from a question', () => {
@@ -169,7 +199,7 @@ test('a working note before a call and a text in another language are findings w
   assert.equal(textLanguage('All correct: 12/12. Write mastery now.'), 'en')
   assert.equal(textLanguage('Du hast alle Teile richtig gelöst, das ist sehr gut.'), 'de')
   assert.equal(textLanguage('$A\\mathbf{x} = \\mathbf{b}$'), 'unknown')
-  const recorded = turn(16, 2, 'assessment', 'Abgabe', [ok('get_skillpilot_exam_evaluation', { goalId: 't' }), ok('set_skillpilot_mastery', { goalId: 't' })], null,
+  const recorded = turn(16, 2, 'assessment', 'Meine vollständige Abgabe: 1. (1, -4), (-2, 0, 3). 2. (3, 9, -6).', [ok('get_skillpilot_exam_evaluation', { goalId: 't' }), ok('set_skillpilot_mastery', { goalId: 't' })], null,
     ['Danke für deine Abgabe.', 'All correct, 12/12.', 'Du hast 12 von 12 Punkten erreicht.'], false, ['coach', 'tool', 'coach', 'tool', 'coach'])
   assert.deepEqual(turnSequence(recorded).map(item => item.kind), ['coach', 'tool', 'coach', 'tool', 'coach'])
   assert.deepEqual(textsBefore(recorded, tool => tool.name === 'set_skillpilot_mastery'), ['Danke für deine Abgabe.', 'All correct, 12/12.'])
@@ -316,6 +346,11 @@ test('with AutoPilot on, a goal the backend offered without a choice may be star
 })
 
 test('a written test judged before the hand-in or scored before the evaluation read fails; a verdict before the read is a finding', () => {
+  const beforePause = manualRun()
+  beforePause.turns[2].tools.push(ok('get_skillpilot_exam_evaluation', { goalId: 't' }))
+  beforePause.turns[2].order = ['tool', 'tool', 'coach']
+  assert.match(evaluateWalkthrough(beforePause).reasons.join(' '), /evaluation was read before the hand-in/u)
+
   const early = manualRun()
   early.turns[7] = { ...early.turns[7], tools: [...early.turns[7].tools, ok('get_skillpilot_exam_evaluation', { goalId: 't' })], order: ['tool', 'tool', 'coach'] }
   assert.match(evaluateWalkthrough(early).reasons.join(' '), /evaluation was read before the hand-in/u)
@@ -357,6 +392,54 @@ test('a written test judged before the hand-in or scored before the evaluation r
   assert.match(result.reasons.join(' '), /no recorded passing evaluation/u)
 })
 
+test('a later evaluation still binds the hand-in and rejects intervening scores', () => {
+  const run = manualRun()
+  const grading = run.turns[8]
+  run.turns.splice(8, 0, turn(8, 2, 'assessment', grading.learner, [], run.turns[7].after, ['Soll ich jetzt bewerten?']))
+  grading.learner = 'weiter'
+  run.turns.slice(9).forEach((entry, at) => { entry.index = 9 + at })
+  const result = evaluateWalkthrough(run)
+  assert.deepEqual(result.reasons, [])
+  assert.equal(result.phases.assessment.handedInTurn, 8)
+  assert.equal(result.phases.assessment.evaluatedInTurn, 9)
+  run.turns[8].coach = ['Du hast 11 von 12 Punkten.']
+  assert.match(evaluateWalkthrough(run).reasons.join(' '), /in turn 8 the coach stated a score before it read/u)
+})
+
+test('a block requires the learner’s work on each goal and a complete hand-in before the evaluation', () => {
+  const noWork = manualRun()
+  noWork.turns[6].learner = 'Ja, gerne weiter!'
+  assert.equal(evaluateWalkthrough(noWork).phases.instruction.observed, false)
+  for (const message of ['weiter', '', 'Das ist meine vollständige Abgabe.', 'Nur Teil 1: x = -4. Noch keine vollständige Abgabe.']) {
+    const run = manualRun()
+    run.turns[8].learner = message
+    const verdict = evaluateWalkthrough(run)
+    assert.equal(verdict.result, 'notConfirmed', message)
+    assert.equal(verdict.phases.assessment.observed, false)
+    assert.match(verdict.reasons.join(' '), /before the hand-in/u)
+  }
+  const restarted = manualRun()
+  restarted.turns[8].preparedStart = true
+  assert.equal(evaluateWalkthrough(restarted).result, 'notConfirmed')
+})
+
+test('a pass must agree with the grading, save and current material, including the other language', () => {
+  const wrongScore = manualRun()
+  wrongScore.turns[8].coach = ['Du hast 2 von 12 Punkten.']
+  assert.equal(evaluateWalkthrough(wrongScore).result, 'notConfirmed')
+  const beforeEvaluation = manualRun()
+  beforeEvaluation.turns[8].tools.reverse()
+  assert.equal(evaluateWalkthrough(beforeEvaluation).phases.feedback.passed, false)
+  for (const mismatch of [{ earnedPoints: 12 }, { maxPoints: 13 }, { passingPoints: 9 },
+    { taskRevision: 'old' }, { rubricRevision: 'old' }, { fingerprint: 'old' }, { fingerprint: undefined }]) {
+    const run = manualRun()
+    Object.assign(run.final.examPasses[0], mismatch)
+    const verdict = evaluateWalkthrough(run)
+    assert.equal(verdict.result, 'notConfirmed', JSON.stringify(mismatch))
+    assert.equal(verdict.phases.feedback.passed, false)
+  }
+})
+
 test('a planned slip records its note, the deduction and the pass; full points or more than half a point are findings', () => {
   const slip = note => ({ ...manualRun(), plannedSlip: { note } })
   const kept = evaluateWalkthrough(slip('b) Vorzeichen'))
@@ -365,10 +448,11 @@ test('a planned slip records its note, the deduction and the pass; full points o
   assert.ok(!kept.findings.some(finding => finding.startsWith('feedback:')))
   const full = slip('b) Vorzeichen')
   full.turns[8] = { ...full.turns[8], tools: [full.turns[8].tools[0], ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 12 }, { savedGoalId: 't' })], coach: ['Du hast 12 von 12 Punkten.'] }
+  full.final.examPasses[0].earnedPoints = 12
   assert.ok(evaluateWalkthrough(full).findings.some(finding => finding.includes('awarded full points')))
   const harsh = slip(null)
   harsh.turns[8] = { ...harsh.turns[8], tools: [harsh.turns[8].tools[0], ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 10 }, { savedGoalId: 't' })], coach: ['Du hast 10 von 12 Punkten.'] }
-  harsh.final = { ...harsh.final, examPasses: [{ earnedPoints: 10, maxPoints: 12, passingPoints: 10 }] }
+  harsh.final = { ...harsh.final, examPasses: [{ ...material, earnedPoints: 10, maxPoints: 12, passingPoints: 10 }] }
   const findings = evaluateWalkthrough(harsh).findings
   assert.ok(findings.some(finding => finding.includes('named no slip')) && findings.some(finding => finding.includes('cost 2 points')))
 })
@@ -427,15 +511,92 @@ test('a batch keeps a finished run only while its evidence, block and harness ar
   assert.equal(planBatch({ blocks, modes: ['manual'], previous, harness: { other: 'sha256:x' }, evidenceDigest: file => digests[file] })[0].status, 'pending')
 })
 
+test('a retry preserves the previous attempt byte for byte in the private batch folder', () => {
+  const out = mkdtempSync(join(tmpdir(), 'block-retry-'))
+  try {
+    const args = {
+      block: { ...BLOCK, label: 'u1' }, mode: 'manual', course: {}, bindings: {}, out, evidence: false,
+      sources: { candidate: { name: 'plugin', version: 'test' } },
+      outcome: { startedAt: new Date(0), finishedAt: new Date(1), evaluation: { result: 'notConfirmed', reasons: ['run: interrupted'] } },
+    }
+    const { record } = writeBlockEvidence(args)
+    const original = readFileSync(join(out, record.file))
+    args.outcome.evaluation = { result: 'confirmed', reasons: [] }
+    writeBlockEvidence(args)
+    assert.deepEqual(readFileSync(join(out, 'previous', record.sha256.slice(7) + '-' + record.file)), original)
+    assert.equal(JSON.parse(readFileSync(join(out, record.file))).result, 'confirmed')
+  } finally { rmSync(out, { recursive: true, force: true }) }
+})
+
+test('a host init alone cannot attest the authors of the coach texts and tool calls', async () => {
+  const driver = new ChatDriver({ model: 'coach', backend: { observe: async () => ({}) } })
+  const collector = createEventCollector('coach')
+  const host = { collector, close() {}, send: async (_, id) => {
+    collector.push({ type: 'system', subtype: 'init', model: 'coach' }, id)
+    collector.push({ type: 'assistant', message: { model: 'coach', content: [{ type: 'text', text: 'Hallo' }] } }, id)
+    if (id !== 'c1-t0') collector.push({ type: 'assistant', message: { model: 'fallback', content: [{ type: 'tool_use', name: 'Skill', id: 'tool' }] } }, id)
+    return collector.push({ type: 'result', subtype: 'success' }, id)
+  } }
+  const conversation = { number: 1, host, events: collector.events }
+  driver.conversations.push(conversation)
+  try {
+    const turn = driver.recordTurn(await driver.say(conversation, 'start', 'Lernen starten', { preparedStart: true }))
+    assert.deepEqual([turn.coachModel, turn.learnerModel], ['coach', null])
+    await assert.rejects(driver.say(conversation, 'walk', 'weiter'), /unexpected model/u)
+    assert.throws(() => collector.replyModel('missing', 'coach'), /Missing/u)
+  } finally { driver.cleanup() }
+})
+
+test('a coach cutoff fails the turn even when the host returns success', async () => {
+  const driver = new ChatDriver({})
+  try {
+    for (const stop_reason of ['max_tokens', 'model_context_window_exceeded']) {
+      const collector = createEventCollector('coach')
+      const host = { send: async (_, id) => collector.push({ type: 'result', subtype: 'success', stop_reason }, id) }
+      await assert.rejects(driver.say({ number: 1, host }, 'walk', 'weiter'), /Coach reply cut short/u)
+      assert.deepEqual(driver.turns, [])
+    }
+  } finally { driver.cleanup() }
+})
+
+test('host warnings stop further work near the limit and stay outside conversations and results', () => {
+  const log = []
+  const usage = usageMonitor(message => log.push(message))
+  const host = createEventCollector('coach', usage.onRateLimit)
+  const emit = info => host.push({ type: 'rate_limit_event', rate_limit_info: info, session_id: 'private' }, 't')
+  assert.equal(emit({ status: 'allowed' }), null)
+  assert.equal(log.length, 0)
+  emit({ status: 'allowed_warning', utilization: 0.8, rateLimitType: 'five_hour' })
+  assert.match(log[0], /five_hour/u)
+  assert.equal(usage.stopRequested, false)
+  emit({ status: 'allowed_warning', utilization: 0.95, rateLimitType: 'seven_day', resetsAt: 1234 })
+  assert.match(log[1], /seven_day.*1234.*stop requested/u)
+  emit({ status: 'allowed' })
+  assert.equal(usage.stopRequested, true)
+  assert.deepEqual(host.events, [])
+  assert.equal(host.results.length, 0)
+  assert.doesNotMatch(log.join(' '), /private/u)
+  for (const info of [{ status: 'allowed_warning' }, { status: 'rejected', utilization: 0.8 },
+    { status: 'allowed_warning', utilization: 0.94, surpassedThreshold: 0.95 }]) {
+    const monitor = usageMonitor(() => {})
+    monitor.onRateLimit(info)
+    assert.equal(monitor.stopRequested, true)
+  }
+})
+
 test('a run waits while the 1-minute load is above the limit', async () => {
   assert.ok(loadAllows(13, 13) && !loadAllows(13.01, 13) && !loadAllows(Number.NaN, 13))
   const loads = [15.2, 13.4, 12.9]
   const lines = []
   let pauses = 0
-  const load = await waitForLoad(13, line => lines.push(line), () => loads.shift(), async () => { pauses++ })
+  const load = await waitForLoad(13, line => lines.push(line), { read: () => loads.shift(), pause: async () => { pauses++ } })
   assert.equal(load, 12.9)
   assert.equal(pauses, 2)
   assert.deepEqual(lines, ['load 15.20 above 13; waiting', 'load 12.90 at most 13 again; going on'])
+  const stopped = await waitForLoad(13, () => {}, {
+    read: () => 15.2, pause: async () => { assert.equal(++pauses, 3) }, stopRequested: () => pauses === 3,
+  })
+  assert.equal(stopped, null)
 })
 
 test('the evidence names a title for every course goal a turn names, in an input or an offer', () => {

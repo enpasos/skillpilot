@@ -62,7 +62,7 @@
     {
       "id": "a2b79042-a7e3-58d8-b1c6-22ecc985a35b",
       "front": "Why does a Markov matrix $A$ have eigenvalue $1$? Give sufficient conditions for $\\mathbf{u}_{k+1}=A\\mathbf{u}_k$ to converge, and explain how the steady state depends on the total population.",
-      "back": "Its columns sum to $1$, so the rows of $A-I$ sum to zero and $A-I$ is singular. If $1$ is a simple eigenvalue, all others have magnitude below $1$ and $A$ has an eigenbasis, every initial distribution converges to the stationary probability distribution $p$ with $Ap=p$. Strict positivity of all entries is also sufficient. For a total count $N$, expected counts converge to $Np$.",
+      "back": "The entries in each column sum to $1$. Adding the row vectors of $A-I$ therefore gives the zero row, so $A-I$ is singular. If $1$ is a simple eigenvalue, all others have magnitude below $1$ and $A$ has an eigenbasis, every initial distribution converges to the stationary probability distribution $p$ with $Ap=p$. Strict positivity of all entries is also sufficient. For a total count $N$, expected counts converge to $Np$.",
       "originGoalIds": [
         "570b3dce-c660-5ec6-8304-1440db235f70",
         "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
@@ -130,7 +130,7 @@
     {
       "id": "3b01f391-a697-5b9a-a87b-2d10309df546",
       "front": "What are the axes of the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ for a positive definite $2 \\times 2$ matrix $A$?",
-      "back": "They lie along the unit eigenvectors $\\mathbf{q}_1$ and $\\mathbf{q}_2$, with the half-lengths $\\frac{1}{\\sqrt{\\lambda_1}}$ and $\\frac{1}{\\sqrt{\\lambda_2}}$, because $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2$ for $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$.",
+      "back": "They lie along an orthonormal pair of eigenvectors $\\mathbf{q}_1$ and $\\mathbf{q}_2$, with the half-lengths $\\frac{1}{\\sqrt{\\lambda_1}}$ and $\\frac{1}{\\sqrt{\\lambda_2}}$, because $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2$ for $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$.",
       "originGoalIds": [
         "3a806116-f7ac-5dee-943b-7588ba9d3b59"
       ],
@@ -162,8 +162,8 @@
     },
     {
       "id": "7e11e05a-e35d-53b9-9208-3f30767b801f",
-      "front": "How do you connect two $n \\times n$ matrices with the same $n$ different eigenvalues?",
-      "back": "Diagonalize both with the eigenvalues in the same order: $S_A^{-1}AS_A = \\Lambda = S_B^{-1}BS_B$. Then $M = S_AS_B^{-1}$ gives $B = M^{-1}AM$; check it with $AM = MB$ and $\\det M \\neq 0$.",
+      "front": "How do you connect two real $n \\times n$ matrices with the same $n$ distinct real eigenvalues?",
+      "back": "For $n$ distinct real eigenvalues, choose a real eigenvector for each one and keep the same order for both matrices. Then $S_A^{-1}AS_A = \\Lambda = S_B^{-1}BS_B$. Then $M = S_AS_B^{-1}$ gives $B = M^{-1}AM$; check it with $AM = MB$ and $\\det M \\neq 0$.",
       "originGoalIds": [
         "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
       ],
@@ -262,7 +262,7 @@
     {
       "id": "c374a5a0-2504-5475-9dd4-6b509e9987f8",
       "front": "Which one-sided inverses does a matrix of full rank have, and what are the products in the other order?",
-      "back": "Independent columns: $L = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ with $LA = I$, and $AL$ is the projection onto $C(A)$. Independent rows: $R = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}$ with $AR = I$, and $RA$ is the projection onto the row space.",
+      "back": "For full column rank, one left inverse is $L = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$. Then $LA = I$ and $AL$ projects orthogonally onto $C(A)$. For full row rank, one right inverse is $R = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}$. Then $AR = I$ and $RA$ projects orthogonally onto the row space. Other one-sided inverses need not give orthogonal projections.",
       "originGoalIds": [
         "ba4e43fb-ca69-545c-b20d-5821e155e99c"
       ],
@@ -295,7 +295,7 @@
     {
       "id": "64c7401a-e06e-5681-ae19-9d848162da24",
       "front": "What are the solutions of $z^n = 1$ for a positive integer exponent, and what is $w = e^{2\\pi i/n}$?",
-      "back": "There are $n$ of them, all with $\\lvert z\\rvert = 1$: the powers $1, w, \\dots, w^{n-1}$ of $w$, equally spaced on the unit circle from $1$, with $w^n = 1$ and $\\bar w = w^{n-1}$. For $n = 4$, $w = i$; for $n = 8$, $w = \\frac{1 + i}{\\sqrt{2}}$; for $n = 3$, $w = \\frac{-1 + i\\sqrt{3}}{2}$, checked by multiplication.",
+      "back": "There are $n$ of them, all with $\\lvert z\\rvert = 1$: the powers $1, w, \\dots, w^{n-1}$ of $w$, equally spaced on the unit circle from $1$, with $w^n = 1$ and $\\bar w = w^{n-1}$. For $n = 4$, $w = i$; for $n = 8$, $w = \\frac{1 + i}{\\sqrt{2}}$; for $n = 3$, $w = \\frac{-1 + i\\sqrt{3}}{2}$. For $n > 1$, $w$ is the next root counterclockwise from $1$. Multiply to check that the first positive power of $w$ equal to $1$ is the $n$th. For $n = 1$, $w = 1$.",
       "originGoalIds": [
         "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
       ],
@@ -328,7 +328,7 @@
     {
       "id": "62583d0e-3b67-5ade-8899-d2f15ffa5fe7",
       "front": "How do you find the Fourier coefficients of a function $f$ on $[0, 2\\pi]$?",
-      "back": "For a real $f$, by projection onto the orthogonal functions, with $(f, g)$ the integral of $fg$: $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$, $b_k = \\frac{(f, \\sin kx)}{\\pi}$, because $\\lVert 1\\rVert^2 = 2\\pi$ and $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$. The first terms are the closest combination, with the squared distance $\\lVert f\\rVert^2 - 2\\pi a_0^2 - \\pi\\sum(a_k^2 + b_k^2)$.",
+      "back": "For a continuous or more generally square-integrable real function $f$, project onto orthogonal functions. Write $(f,g)$ for the integral of $fg$. Then $a_0=\\frac{(f,1)}{2\\pi}$ and for $k\\ge1$ we have $a_k=\\frac{(f,\\cos kx)}{\\pi}$, $b_k=\\frac{(f,\\sin kx)}{\\pi}$. The denominators are the squared norms of $1$, $\\cos kx$ and $\\sin kx$. The closest approximation using frequencies $0$ through $m$ has squared distance $\\lVert f\\rVert^2-2\\pi a_0^2-\\pi\\sum_{k=1}^m(a_k^2+b_k^2)$.",
       "originGoalIds": [
         "4162f580-d1b3-5818-9123-099029c9750e"
       ],
@@ -352,7 +352,7 @@
     {
       "id": "64179628-21f6-54be-9a5e-ad15539bc7b9",
       "front": "How do the real eigenvalues of a real square matrix compare with its singular values, and why?",
-      "back": "Every real eigenvalue $\\lambda$ has $\\sigma_{\\min} \\leq \\lvert\\lambda\\rvert \\leq \\sigma_{\\max}$: an eigenvector has $\\lVert A\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, and no vector is stretched by more than $\\sigma_{\\max}$ or by less than $\\sigma_{\\min}$. When all eigenvalues are real, their product is $\\det A$, so $\\lvert\\lambda_1\\cdots\\lambda_n\\rvert = \\sigma_1\\cdots\\sigma_n$; for $2 \\times 2$ matrices these two facts decide which eigenvalues are possible.",
+      "back": "Include all $n$ singular values, even zeros. Every real eigenvalue $\\lambda$ has $\\sigma_{\\min} \\leq \\lvert\\lambda\\rvert \\leq \\sigma_{\\max}$: an eigenvector has $\\lVert A\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, and no vector is stretched by more than $\\sigma_{\\max}$ or by less than $\\sigma_{\\min}$. When all eigenvalues are real, their product is $\\det A$, so $\\lvert\\lambda_1\\cdots\\lambda_n\\rvert = \\sigma_1\\cdots\\sigma_n$; for $2 \\times 2$ matrices these two facts decide which eigenvalues are possible.",
       "originGoalIds": [
         "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
       ],
@@ -374,7 +374,7 @@
     {
       "id": "f6f2a5b2-3450-517c-88bb-1c0ee6e74a05",
       "front": "For a real matrix with $n$ independent eigenvectors, when do the solutions of $d\\mathbf{u}/dt = A\\mathbf{u}$ and of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decay, also with complex eigenvalues?",
-      "back": "The differential equation decays exactly when every eigenvalue has a negative real part. The powers decay exactly when every eigenvalue has $\\lvert\\lambda\\rvert < 1$, because $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$ and the eigenvectors are independent. Conjugate eigenvalues of a real matrix have conjugate parts, so a real start gives real solutions.",
+      "back": "All initial vectors give $\\mathbf u(t)\\to\\mathbf 0$ exactly when every eigenvalue has negative real part. In discrete time all initial vectors give $\\mathbf u_k\\to\\mathbf 0$ exactly when every $\\lvert\\lambda\\rvert<1$, since $\\lvert\\lambda^k\\rvert=\\lvert\\lambda\\rvert^k$ and the eigenvectors are independent. For a particular start, only its active eigenvector components matter. For a real start the contributions of a conjugate pair of nonreal eigenvalues sum to a real vector.",
       "originGoalIds": [
         "d2e4d5bd-9885-594f-9668-14a93ce7a592"
       ],

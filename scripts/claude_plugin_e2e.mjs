@@ -176,13 +176,27 @@ export function contextOffer(payload) {
   }
 }
 
+const CUT_SHORT = new Set(['max_tokens', 'model_context_window_exceeded'])
+
 /** Turns the host's stream-json lines into the small event model the checks read. */
-export function createEventCollector(candidateName) {
+export function createEventCollector(candidateName, onRateLimit) {
   const prefix = `mcp__plugin_${candidateName}_${CONNECTOR_SERVER}__`
   const pending = new Map()
+  const replyModels = new Map()
   const collector = { events: [], host: null, permissionDenials: [], costUsd: 0, results: [] }
+  // The host's init names its configuration. Bind the actual text and tool calls of each turn as well.
+  collector.replyModel = (turnId, expected) => {
+    const models = replyModels.get(turnId)
+    assert.ok(expected && models?.size === 1 && models.has(expected), 'Missing or unexpected model in the assistant stream')
+    return [...models][0]
+  }
   collector.push = (raw, turnId) => {
     if (!isObject(raw)) return null
+    // Operational signal only. Never put account metadata into a learner transcript or tool trace.
+    if (raw.type === 'rate_limit_event' && isObject(raw.rate_limit_info)) {
+      onRateLimit?.(raw.rate_limit_info)
+      return null
+    }
     if (raw.type === 'system' && raw.subtype === 'init') {
       collector.host ??= {
         model: raw.model, cliVersion: raw.claude_code_version, plugins: (raw.plugins ?? []).map(plugin => ({ name: plugin.name, version: plugin.version ?? null, builtin: plugin.path === 'builtin' || /@builtin$/u.test(plugin.source ?? '') })),
@@ -192,6 +206,10 @@ export function createEventCollector(candidateName) {
     }
     if (raw.type === 'assistant') {
       for (const block of raw.message?.content ?? []) {
+        if (block.type === 'tool_use' || (block.type === 'text' && block.text?.trim())) {
+          if (!replyModels.has(turnId)) replyModels.set(turnId, new Set())
+          replyModels.get(turnId).add(raw.message.model)
+        }
         if (block.type === 'text' && block.text?.trim()) collector.events.push({ type: 'assistant', turnId, text: block.text })
         if (block.type === 'tool_use') {
           const connector = block.name.startsWith(prefix)
@@ -226,6 +244,7 @@ export function createEventCollector(candidateName) {
       if (Number.isFinite(raw.total_cost_usd)) collector.costUsd = Math.max(collector.costUsd, raw.total_cost_usd)
       collector.permissionDenials.push(...(raw.permission_denials ?? []).map(denial => ({ turnId, tool: denial.tool_name ?? null })))
       const result = { turnId, subtype: raw.subtype, isError: raw.is_error === true, hostTurns: raw.num_turns ?? null }
+      if (CUT_SHORT.has(raw.stop_reason)) result.cutShort = raw.stop_reason
       collector.results.push(result)
       return result
     }
@@ -236,9 +255,9 @@ export function createEventCollector(candidateName) {
 
 /** One headless Claude Code process per scenario; turns arrive as stream-json user messages. */
 export class HostSession {
-  constructor({ cli, model, pluginDirectory, workspace, systemPrompt, maxBudgetUsd, candidate, turnTimeoutMs }) {
+  constructor({ cli, model, pluginDirectory, workspace, systemPrompt, maxBudgetUsd, candidate, turnTimeoutMs, onRateLimit }) {
     this.turnTimeoutMs = turnTimeoutMs
-    this.collector = createEventCollector(candidate.name)
+    this.collector = createEventCollector(candidate.name, onRateLimit)
     const connector = `mcp__plugin_${candidate.name}_${CONNECTOR_SERVER}`
     const args = ['-p', '--model', model, '--plugin-dir', pluginDirectory, '--add-dir', pluginDirectory, '--setting-sources', 'project',
       '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--no-session-persistence',
@@ -260,7 +279,9 @@ export class HostSession {
     })
     const fail = error => { this.closed = true; if (this.waiting) { const { rejectTurn, timer } = this.waiting; this.waiting = null; clearTimeout(timer); rejectTurn(error) } }
     this.child.on('error', error => fail(new Error(`Host process failed: ${error.message}`)))
-    this.child.on('exit', code => fail(new Error(`Host process exited with code ${code}: ${this.stderr.trim().split('\n').at(-1) ?? ''}`)))
+    // A broken pipe is a failed turn, never an uncaught error that takes down every concurrent walk.
+    this.child.stdin.on('error', error => { this.child.kill(); fail(new Error(`Host input failed: ${error.message}`)) })
+    this.child.on('close', code => fail(new Error(`Host process exited with code ${code}: ${this.stderr.trim().split('\n').at(-1) ?? ''}`)))
   }
 
   send(text, turnId) {
@@ -291,25 +312,57 @@ export function renderTranscript(events, secrets = []) {
   return `Bisheriger Gesprächsverlauf (Coach ist der Lerncoach, Ich ist die lernende Person):\n\n${lines.join('\n\n')}\n\nSchreibe jetzt die nächste Nachricht der lernenden Person.`
 }
 
+/** Only the walkthrough needs the actual author of the learner message. Helper models also appear in modelUsage. */
+function learnerStream(output, onRateLimit) {
+  const collector = createEventCollector('learner', onRateLimit)
+  let result
+  for (const line of output.trim().split('\n')) {
+    if (!line.trim()) continue
+    let raw
+    try { raw = JSON.parse(line) } catch { throw new Error('Malformed JSON in the learner stream') }
+    if (collector.push(raw, 'reply')) {
+      assert.ok(!result, 'Multiple learner results')
+      result = raw
+    }
+  }
+  assert.ok(result, 'Missing learner result')
+  return { collector, result }
+}
+
 /** The simulated learner is a separate model call without tools, plugin or connector. */
-export function learnerSay({ cli, model, persona, transcript, workspace, timeoutMs, maxCharacters = 4000 }) {
+export function learnerSay({ cli, model, persona, transcript, workspace, timeoutMs, maxCharacters = 4000, requireComplete = false, onRateLimit }) {
   return new Promise((resolveSay, rejectSay) => {
-    const child = spawn(cli.path, ['-p', '--model', model, '--system-prompt', persona, '--tools', '', '--setting-sources', 'project', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json', '--max-budget-usd', '1'],
+    const format = requireComplete ? ['--output-format', 'stream-json', '--verbose'] : ['--output-format', 'json']
+    const child = spawn(cli.path, ['-p', '--model', model, '--system-prompt', persona, '--tools', '', '--setting-sources', 'project', '--strict-mcp-config', '--no-session-persistence', ...format, '--max-budget-usd', '1'],
       { cwd: workspace, env: childEnvironment(process.env, { ENABLE_CLAUDEAI_MCP_SERVERS: 'false' }), stdio: ['pipe', 'pipe', 'ignore'] })
     let output = ''
     const timer = setTimeout(() => { child.kill(); rejectSay(new Error('Simulated learner timed out')) }, timeoutMs)
-    child.stdout.on('data', chunk => { output += chunk })
+    child.stdout.setEncoding('utf8').on('data', chunk => { output += chunk })
     child.on('error', error => { clearTimeout(timer); rejectSay(error) })
-    child.on('exit', () => {
+    child.stdin.on('error', error => { clearTimeout(timer); child.kill(); rejectSay(new Error(`Simulated learner input failed: ${error.message}`)) })
+    child.on('close', (code, signal) => {
       clearTimeout(timer)
       try {
-        const result = JSON.parse(output)
+        const { result, collector } = requireComplete ? learnerStream(output, onRateLimit) : { result: JSON.parse(output) }
         const text = String(result.result ?? '').trim()
         // An error of the CLI arrives as its result text ("Failed to authenticate: this login reached
         // its time limit", run 2026-12-06T09-39-03.801Z); it is never a message of the learner.
         assert.ok(result.is_error !== true, `Claude Code answered with an error instead of a learner message: ${text.slice(0, 300)}`)
         assert.ok(result.subtype === 'success' && text, 'Simulated learner returned no message')
-        resolveSay({ text: text.slice(0, maxCharacters), costUsd: Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : 0 })
+        // A walkthrough may contain a full exam submission and a private note. Never grade a truncated answer.
+        let author
+        if (requireComplete) {
+          assert.ok(code === 0, `Learner process ended with ${signal ?? `code ${code}`}`)
+          assert.ok(!CUT_SHORT.has(result.stop_reason), `Learner reply cut short by ${result.stop_reason}`)
+          assert.ok(text.length <= maxCharacters, `Learner reply has ${text.length} characters, exceeding the limit of ${maxCharacters}. No part was sent to the coach.`)
+          author = collector.replyModel('reply', model)
+          const tokens = result.modelUsage?.[author]?.outputTokens
+          assert.ok(Number.isSafeInteger(tokens) && tokens > 0, 'No output recorded for the learner model')
+          assert.ok(collector.events.every(event => event.type === 'assistant'), 'Unexpected learner tool call')
+          const visible = collector.events.map(event => event.text.trim()).join('\n')
+          assert.ok(visible === text, 'Learner result differs from the assistant message')
+        }
+        resolveSay({ text: text.slice(0, maxCharacters), costUsd: Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : 0, ...(author && { model: author }) })
       } catch (error) { rejectSay(new Error(`Simulated learner failed: ${error.message}`)) }
     })
     child.stdin.end(transcript)

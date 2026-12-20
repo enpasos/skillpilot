@@ -10,6 +10,7 @@ import {
   evaluateBuildingBlocks, type Deck, type EvidenceRecord, type EvidenceRegister, type IndispensablePerformances,
 } from './lib/buildingBlockQuality'
 import { evidenceRecord, upsertEvidence } from './recordBuildingBlockEvidence'
+import { buildPackets } from './buildingBlockPacket'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const directory = resolve(root, 'curricula/US/MIT_OCW/18.06-aligned')
@@ -19,7 +20,7 @@ const decks: Deck[] = readdirSync(resolve(directory, 'json')).filter(name => /_d
 const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
 
 type Goal = SkillLandscape['goals'][number] & {
-  shortKey?: string; description?: string
+  shortKey?: string; description?: string; titleEn?: string; descriptionEn?: string
   examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { id: string; points: number }[] } }
 }
 const fresh = () => JSON.parse(original) as SkillLandscape & { goals: Goal[] }
@@ -151,6 +152,16 @@ renamedPrior.goals.find(goal => goal.id === prerequisite)!.title += ' '
 block = blockOf(evaluate({ course: renamedPrior, register: complete, readEvidence }))
 assert.deepEqual(block.criteria.path.findings, [{ code: 'priorKnowledgeChanged', file: 'path.md' }])
 assert.equal(block.criteria.acceptance.met, true, 'the other records read the block, not its prior knowledge')
+// Even when both titles stay the same, a change to either text in the full prior packet invalidates the path.
+for (const field of ['description', 'descriptionEn'] as const) {
+  const revised = fresh()
+  const priorGoal = (revised.goals as Goal[]).find(goal => goal.id === prerequisite)!
+  assert.ok(priorGoal[field])
+  priorGoal[field] += '\n\nAdditional example.'
+  const reread = blockOf(evaluate({ course: revised, register: complete, readEvidence }))
+  assert.deepEqual(reread.criteria.path.findings, [{ code: 'priorKnowledgeChanged', file: 'path.md' }], field)
+  for (const criterion of ['level', 'chat', 'acceptance'] as const) assert.ok(reread.criteria[criterion].met)
+}
 
 // The whole walk is bound to every block and to the map, with and without AutoPilot.
 result = evaluate({ register: complete, readEvidence })
@@ -192,4 +203,74 @@ const all = evaluate().buildingBlocks
 assert.equal(all.length, 38)
 assert.ok(all.every(entry => entry.taskId && entry.goalIds.length >= 1 && entry.goalIds.length <= 8))
 assert.equal(new Set(all.map(entry => entry.contentSha256)).size, all.length)
+
+// A reading made without the additional prerequisites of a closing task cannot establish its path.
+const properties = byKey(course, 'u9-closing-task-properties')
+const orthonormal = byKey(course, 'u8-orthonormal-columns')
+const omitted = fresh()
+byKey(omitted, 'u9-closing-task-properties').requires = properties.requires.filter(id => id !== orthonormal.id)
+const oldBlock = evaluate({ course: omitted }).buildingBlocks.find(entry => entry.taskId === properties.id)!
+const oldPath = record('path', { contentSha256: oldBlock.contentSha256, priorKnowledgeSha256: oldBlock.priorKnowledgeSha256 }, oldBlock.unitId)
+const updated = evaluate({ register: { ...complete, records: [oldPath] }, readEvidence })
+  .buildingBlocks.find(entry => entry.taskId === properties.id)!
+assert.deepEqual(updated.criteria.path.findings, [{ code: 'priorKnowledgeChanged', file: oldPath.file }])
+// The same set of prerequisites at a different stage must also require a new reading.
+const earlier = fresh()
+byKey(earlier, 'u9-big-formula').requires.push(orthonormal.id)
+const moved = evaluate({ course: earlier }).buildingBlocks.find(entry => entry.taskId === properties.id)!
+assert.equal(moved.contentSha256, updated.contentSha256)
+assert.notEqual(moved.priorKnowledgeSha256, updated.priorKnowledgeSha256)
+const revisedTaskPrior = fresh()
+byKey(revisedTaskPrior, 'u8-orthonormal-columns').descriptionEn += '\n\nAdditional example.'
+const revisedTask = evaluate({ course: revisedTaskPrior }).buildingBlocks.find(entry => entry.taskId === properties.id)!
+assert.equal(revisedTask.contentSha256, updated.contentSha256)
+assert.notEqual(revisedTask.priorKnowledgeSha256, updated.priorKnowledgeSha256)
+
+// Each list includes the direct additions and a prerequisite that only their transitive closure supplies.
+const assessmentOnly = new Map([
+  ['part-1-exam', ['u6b-matrix-spaces', 'u6b-incidence-matrix', 'u3-symmetric-matrices']],
+  ['u9-properties', ['u8-orthonormal-columns', 'u7-orthogonal-vectors']],
+  ['part-3-exam', ['u11-markov-steady-state', 'u14-signal-compression', 'u11-markov-matrices']],
+])
+// The joint card needs both expansions. Only the second block secures the other expansion as prior knowledge.
+const leibniz = byKey(course, 'u9-big-formula')
+const cofactor = byKey(course, 'u9-cofactors')
+for (const language of ['de', 'en'] as const) {
+  const { blocks } = buildPackets(language)
+  assert.deepEqual(blocks.filter(entry => entry.assessmentOnlyGoalIds?.length).map(entry => entry.label), [...assessmentOnly.keys()])
+  for (const [label, examples] of assessmentOnly) {
+    const packet = blocks.find(entry => entry.label === label)!
+    const heading = 'Additional prior knowledge for the closing task only'
+    const [learning, assessment] = packet.partA.split(heading)
+    const [, full] = packet.prior.split(heading)
+    assert.ok(assessment.includes('## Closing task'))
+    assert.ok(packet.assessmentOnlyGoalIds!.every(id => !packet.priorGoalIds.includes(id) && !packet.goalIds.includes(id)))
+    for (const key of examples) {
+      const required = byKey(course, key)
+      const title = language === 'de' ? required.title : required.titleEn!
+      assert.ok(packet.assessmentOnlyGoalIds!.includes(required.id))
+      assert.ok(!learning.includes(`- **${title}**`))
+      assert.ok(assessment.includes(`- **${title}**`))
+      assert.ok(full.includes(language === 'de' ? required.description.trim() : required.descriptionEn!.trim()))
+    }
+  }
+  const first = blocks.find(entry => entry.label === 'u9-properties')!
+  const second = blocks.find(entry => entry.label === 'u9-cofactors')!
+  const joint = decks.filter(deck => deck.file.endsWith(`.${language}.json`)).flatMap(deck => deck.cards)
+    .find(card => card.originGoalIds?.includes(leibniz.id) && card.originGoalIds.includes(cofactor.id))
+  assert.ok(joint)
+  const [prepared, deferred] = first.partB.split('## Shared cards requiring additional goals (1)')
+  assert.ok(deferred)
+  assert.match(prepared, /## Cards of the block \(3\)/u)
+  assert.ok(!prepared.includes(String(joint.front)))
+  assert.ok(deferred.includes(`additional goal, \`${cofactor.id}\``))
+  assert.match(second.partB, /## Cards of the block \(3\)/u)
+  assert.ok(!second.partB.includes('## Shared cards requiring additional goals'))
+  assert.ok(second.partB.includes(`prior knowledge, \`${leibniz.id}\``))
+  for (const section of [deferred, second.partB]) {
+    assert.ok(section.includes(joint.id))
+    assert.ok(section.includes(String(joint.front)))
+    assert.ok(section.includes(String(joint.back)))
+  }
+}
 console.log(`Building-block quality: the M9 rules hold on ${all.length} building blocks of the real course.`)

@@ -316,11 +316,11 @@ ends as an error that names the unmet precondition.
 
 Criterion 4 of [milestone M9](../concept/curriculum-quality-and-human-trial.en.md#sec-qa-learning-quality-m9)
 asks for a recorded walkthrough of every building block in chat, with and
-without AutoPilot, and the course needs one walk from its beginning to its
-end. Two programs record it on the layer of this page: headless Claude Code
-with the plugin candidate against the local test backend, coach and learner
-both real models. Every evidence file states that layer and
-`hostAcceptance: "claude_ai_not_tested"`; it is no evidence for claude.ai.
+without AutoPilot. The course needs a complete walk in each mode. Two
+programs record these chats in headless Claude Code with the plugin candidate
+against the local test backend. Real models play the coach and the learner.
+Every evidence file states that layer and
+`hostAcceptance: "claude_ai_not_tested"`.
 
 - **Block walkthrough** (`scripts/claude_block_walkthrough.mjs`): one new
   synthetic learner per block and mode. A signed backup import restores
@@ -338,14 +338,13 @@ both real models. Every evidence file states that layer and
   completed, the closing-task result and the transition to the next block.
 - **Learner model** (Claude Sonnet 5.5 by default): it sees its persona, its
   own messages and the coach's visible text, never a tool result, solution,
-  rubric or catalog. It picks the option the coach recommends, otherwise the
-  first. The program rates the cards of a card practice the coach opens, as
-  in the suite above.
-- **Planned slip:** without AutoPilot the learner makes one small slip of its
-  own in one result a part of the closing task asks for, not in a side
-  calculation, and names it in a private note that is never sent. The
-  evidence records the deduction and whether the learner still passed. With
-  AutoPilot there is no planned slip.
+  rubric or catalog. In a block it picks the option the coach recommends,
+  otherwise the first. In a whole walk it replies "weiter" to an offer.
+  The program rates the cards the coach opens, as in the suite above.
+- **Planned slip** applies only to a block walkthrough without AutoPilot.
+  The learner makes one small slip in a result the closing task asks for
+  and names it in a private note that is never sent. The evidence records
+  the deduction and whether the learner still passed.
 
 A run fails on a score, verdict or judgement of a part before the learner's
 complete hand-in, a score before the evaluation read, a missing phase (entry,
@@ -358,6 +357,17 @@ coach may then start the offered goal at the learner's request, but not on
 its own in the turn that saved the previous goal. The closing task counts as
 shown when the coach writes its formulas in TeX or with the same Unicode
 symbols.
+
+A whole walk must start with no results or exam receipts. A learner must
+answer while each instructional goal is active before the coach saves it.
+A plain "weiter" alone cannot establish that work. The programs look for a
+declaration of a complete hand-in and mathematical work in the same message.
+The reader still checks the substance of the solution. A truncated or overlong
+learner reply fails before it reaches the coach. A token or context cutoff
+also fails the coach turn. After the evaluation read, the score in the
+grading, the save and the exported pass must agree. The pass must match
+the point scale, task, rubric and bilingual material of that block.
+
 Findings are listed with their turn and do not fail a run: visible working
 notes, text in another language than the course, mathematics written with
 Unicode symbols outside TeX, a goal started at the learner's request that the
@@ -387,10 +397,30 @@ node scripts/claude_course_walk.mjs run --mode both --detach --manage-backend
 node scripts/claude_course_walk.mjs status
 ```
 
-The same `batch` command with the same `--batch-dir` resumes a batch: a run
-stays done while the harness, the block's digest and its evidence file are
-unchanged, and a run that ended in an error is done again. A walk stops after
-the current turn on the first `SIGTERM`. `walk.maxUsd` and
+The same `batch` command with the same `--batch-dir` resumes a batch.
+A run stays done while the harness, the block's digest and its evidence
+file are unchanged. A retry of an error keeps the previous attempt under
+`runs/previous/`. A walk stops after the current turn on the first `SIGTERM`.
+With `--resume`, an incomplete final log line is preserved separately as
+`*.partial` before the next write. Conversation errors and missing host or
+backend checks prevent confirmation. Both learners and their bindings are
+checked before a joint restart. If a stop during the first 15 seconds left
+only one mode with state, resume that mode and start the other separately.
+Use `--no-evidence` on all runs that share a live backend.
+
+The programs log [host usage warnings](https://code.claude.com/docs/en/agent-sdk/typescript#sdkratelimitevent)
+when either model stream emits a `rate_limit_event`. A warning at 95% usage
+or higher, a warning without usable utilization data or a rejection stops
+both course walks after their current turns. A batch lets its active blocks
+finish and starts no more. Advance warning is not guaranteed.
+
+Each recorded turn names the model that issued the coach's text and tool
+calls, and the model that wrote the learner reply. Prepared starts and fixed
+pause messages have no learner model. The walkthrough checks the actual
+assistant messages in both streams and verifies output tokens for the
+learner model. Helper models can also appear in the usage totals.
+
+`walk.maxUsd` and
 `maxBudgetUsdPerConversation` in `scripts/config/claude-block-walkthrough.json`
 cap the cost. The pilot runs of 19 December 2026 on the first two blocks took
 192 to 350 seconds and an estimated 1.51 to 2.75 USD each.
@@ -399,7 +429,9 @@ The evidence goes to `curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks
 as `<label>-chat-manual.json`, `<label>-chat-autopilot.json`,
 `walk-manual.json` and `walk-autopilot.json`, each below 1 MB, with learning
 sessions, tokens and IDs replaced. The walk keeps its full transcript beside
-its state below `tmp/` and names it by its SHA-256. The programs print the
+its state below `tmp/`. The last backend observation, including the exam
+receipts, is stored separately there in `final.json`. The evidence binds both
+files by their SHA-256 digests. The programs print the
 records and never change `review.json`. Record a confirmed run with
 `app/scripts/recordBuildingBlockEvidence.ts` on the course content the run
 used, because the recorder binds the digests it computes when it records.

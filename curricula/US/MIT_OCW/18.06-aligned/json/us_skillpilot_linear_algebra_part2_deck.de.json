@@ -95,7 +95,7 @@
     {
       "id": "c9664d77-7515-594c-b000-50682e550ad2",
       "front": "Welche zwei Gleichungen bestimmen die Ausgleichsgerade $b = C + Dt$ zu den Punkten $(t_i, b_i)$, $i = 1, \\dots, m$?",
-      "back": "Es gelten $mC + (\\sum t_i)D = \\sum b_i$ und $(\\sum t_i)C + (\\sum t_i^2)D = \\sum t_ib_i$, die Normalgleichungen für die Einsenspalte und die Spalte der Zeitpunkte.",
+      "back": "Es gelten $mC + (\\sum t_i)D = \\sum b_i$ und $(\\sum t_i)C + (\\sum t_i^2)D = \\sum t_ib_i$, die Normalgleichungen für die Einsenspalte und die Spalte der Zeitpunkte. Sie legen $C$ und $D$ genau dann eindeutig fest, wenn mindestens zwei $t_i$ verschieden sind.",
       "originGoalIds": [
         "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
       ],
@@ -128,7 +128,7 @@
     {
       "id": "3466c469-a404-54d9-b2d4-a301bb686559",
       "front": "Wie macht das Gram-Schmidt-Verfahren den zweiten Vektor $\\mathbf{b}$ zum ersten Vektor $\\mathbf{A} = \\mathbf{a}$ orthogonal?",
-      "back": "Es zieht die Projektion von $\\mathbf{b}$ auf die Gerade durch $\\mathbf{A}$ ab: $\\mathbf{B} = \\mathbf{b} - \\frac{\\mathbf{A}^{\\mathrm T}\\mathbf{b}}{\\mathbf{A}^{\\mathrm T}\\mathbf{A}}\\mathbf{A}$. Du kannst am Ende oder nach jedem Schritt normieren. Mit der bereits normierten Richtung $\\mathbf q_1$ ziehst du $(\\mathbf q_1^{\\mathrm T}\\mathbf b)\\mathbf q_1$ ab.",
+      "back": "Nimm linear unabhängige Vektoren $\\mathbf a$ und $\\mathbf b$. Das Verfahren zieht die Projektion von $\\mathbf{b}$ auf die Gerade durch $\\mathbf{A}$ ab: $\\mathbf{B} = \\mathbf{b} - \\frac{\\mathbf{A}^{\\mathrm T}\\mathbf{b}}{\\mathbf{A}^{\\mathrm T}\\mathbf{A}}\\mathbf{A}$. Du kannst am Ende oder nach jedem Schritt normieren. Mit der bereits normierten Richtung $\\mathbf q_1$ ziehst du $(\\mathbf q_1^{\\mathrm T}\\mathbf b)\\mathbf q_1$ ab.",
       "originGoalIds": [
         "00c5180c-f41a-5a3e-84fa-65035cc042df"
       ],
@@ -139,7 +139,7 @@
     {
       "id": "9da4f64b-2599-5e3a-90b7-9ca7c5bcc043",
       "front": "Warum ist $R$ in $A = QR$ eine obere Dreiecksmatrix?",
-      "back": "Die Einträge sind $\\mathbf{q}_i^{\\mathrm T}\\mathbf{a}_j$. Jeder Vektor $\\mathbf{q}_i$ ist zu den früheren Spalten $\\mathbf{a}_1, \\dots, \\mathbf{a}_{i-1}$ orthogonal.",
+      "back": "Gram-Schmidt bildet aus den linear unabhängigen Spalten von $A$ die Spalten von $Q$. Die Einträge von $R$ sind $\\mathbf{q}_i^{\\mathrm T}\\mathbf{a}_j$. Jeder Vektor $\\mathbf{q}_i$ ist zu den früheren Spalten $\\mathbf{a}_1, \\dots, \\mathbf{a}_{i-1}$ orthogonal.",
       "originGoalIds": [
         "7c59107d-6dfb-596a-9d7c-9532891b36ed"
       ],
@@ -301,7 +301,7 @@
     {
       "id": "76793d83-b825-54ca-be7a-571fa75ad1f2",
       "front": "Welche Eigenwerte und welche Determinante hat $2P - I$, wenn $P$ die Matrix der orthogonalen Projektion von $\\mathbf{R}^n$ auf einen Unterraum der Dimension $k$ ist?",
-      "back": "Auf dem Unterraum tritt der Eigenwert $1$ mit Vielfachheit $k$ auf, auf seinem orthogonalen Komplement der Eigenwert $-1$ mit Vielfachheit $n - k$. Also gilt $\\det(2P - I) = (-1)^{n-k}$. Wegen $P^{\\mathrm T} = P$ und $P^2 = P$ ist $2P - I$ symmetrisch und erfüllt $(2P - I)^2 = I$. Sie ist damit orthogonal.",
+      "back": "Die Eigenwertliste enthält $k$ Einträge $1$ für den Unterraum und $n-k$ Einträge $-1$ für sein orthogonales Komplement. Bei $k=0$ fehlt $1$, bei $k=n$ fehlt $-1$. Also gilt $\\det(2P - I) = (-1)^{n-k}$. Wegen $P^{\\mathrm T} = P$ und $P^2 = P$ ist $2P - I$ symmetrisch und erfüllt $(2P - I)^2 = I$. Sie ist damit orthogonal.",
       "originGoalIds": [
         "8a01847e-f45a-511a-941d-0f4b0845a062"
       ],
@@ -312,7 +312,7 @@
     {
       "id": "2e34bacd-1e03-5e63-85c2-13676f29a52e",
       "front": "Welche Rekursion ergibt die Kofaktorentwicklung für die Determinanten $D_n$ der $n \\times n$-Matrizen mit $d$ auf der Hauptdiagonalen, $b$ unmittelbar darüber, $c$ unmittelbar darunter und $0$ an allen übrigen Stellen?",
-      "back": "Die Entwicklung nach der ersten Zeile liefert $D_n = dD_{n-1} - bc\\,D_{n-2}$ für $n \\geq 3$. Die Untermatrix zum Eintrag $b$ hat in der ersten Spalte allein den Eintrag $c$. In die Rekursion geht nur das Produkt $bc$ ein. Die Anfangswerte sind $D_1 = d$ und $D_2 = d^2 - bc$.",
+      "back": "Die Entwicklung nach der ersten Zeile liefert $D_n = dD_{n-1}-bc\\,D_{n-2}$ für $n\\ge3$. Nach Streichen von Zeile $1$ und Spalte $2$ hat die verbleibende Matrix die erste Spalte $(c,0,\\ldots,0)^{\\mathrm T}$. Daher treten $b$ und $c$ nur als Produkt $bc$ auf. Es gilt $D_1=d$ und $D_2=d^2-bc$.",
       "originGoalIds": [
         "b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
       ],

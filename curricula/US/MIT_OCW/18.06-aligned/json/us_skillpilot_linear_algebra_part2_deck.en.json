@@ -95,7 +95,7 @@
     {
       "id": "c9664d77-7515-594c-b000-50682e550ad2",
       "front": "Which two equations give the best line $b = C + Dt$ fitted to the points $(t_i, b_i)$, $i = 1, \\dots, m$?",
-      "back": "$mC + (\\sum t_i)D = \\sum b_i$ and $(\\sum t_i)C + (\\sum t_i^2)D = \\sum t_ib_i$, the normal equations for the column of ones and the column of times.",
+      "back": "$mC + (\\sum t_i)D = \\sum b_i$ and $(\\sum t_i)C + (\\sum t_i^2)D = \\sum t_ib_i$, the normal equations for the column of ones and the column of times. They determine $C$ and $D$ uniquely if and only if at least two of the $t_i$ differ.",
       "originGoalIds": [
         "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
       ],
@@ -128,7 +128,7 @@
     {
       "id": "3466c469-a404-54d9-b2d4-a301bb686559",
       "front": "How does the Gram–Schmidt process make a second vector $\\mathbf{b}$ orthogonal to the first vector $\\mathbf{A} = \\mathbf{a}$?",
-      "back": "It subtracts the projection of $\\mathbf{b}$ onto the line through $\\mathbf{A}$: $\\mathbf{B} = \\mathbf{b} - \\frac{\\mathbf{A}^{\\mathrm T}\\mathbf{b}}{\\mathbf{A}^{\\mathrm T}\\mathbf{A}}\\mathbf{A}$. You can normalize at the end or after each step. With an already normalized direction $\\mathbf q_1$, subtract $(\\mathbf q_1^{\\mathrm T}\\mathbf b)\\mathbf q_1$.",
+      "back": "Take linearly independent vectors $\\mathbf a$ and $\\mathbf b$. The process subtracts the projection of $\\mathbf{b}$ onto the line through $\\mathbf{A}$: $\\mathbf{B} = \\mathbf{b} - \\frac{\\mathbf{A}^{\\mathrm T}\\mathbf{b}}{\\mathbf{A}^{\\mathrm T}\\mathbf{A}}\\mathbf{A}$. You can normalize at the end or after each step. With an already normalized direction $\\mathbf q_1$, subtract $(\\mathbf q_1^{\\mathrm T}\\mathbf b)\\mathbf q_1$.",
       "originGoalIds": [
         "00c5180c-f41a-5a3e-84fa-65035cc042df"
       ],
@@ -139,7 +139,7 @@
     {
       "id": "9da4f64b-2599-5e3a-90b7-9ca7c5bcc043",
       "front": "Why is $R$ upper triangular in $A = QR$?",
-      "back": "Its entries are $\\mathbf{q}_i^{\\mathrm T}\\mathbf{a}_j$, and each $\\mathbf{q}_i$ is orthogonal to the earlier columns $\\mathbf{a}_1, \\dots, \\mathbf{a}_{i-1}$.",
+      "back": "Gram–Schmidt constructs the columns of $Q$ from the independent columns of $A$. The entries of $R$ are $\\mathbf{q}_i^{\\mathrm T}\\mathbf{a}_j$, and each $\\mathbf{q}_i$ is orthogonal to the earlier columns $\\mathbf{a}_1, \\dots, \\mathbf{a}_{i-1}$.",
       "originGoalIds": [
         "7c59107d-6dfb-596a-9d7c-9532891b36ed"
       ],
@@ -301,7 +301,7 @@
     {
       "id": "76793d83-b825-54ca-be7a-571fa75ad1f2",
       "front": "What are the eigenvalues and the determinant of $2P - I$ when $P$ is the matrix of the orthogonal projection of $\\mathbf{R}^n$ onto a subspace of dimension $k$?",
-      "back": "The eigenvalue $1$ on the subspace, $k$ times, and $-1$ on its orthogonal complement, $n - k$ times, so $\\det(2P - I) = (-1)^{n-k}$. Because $P^{\\mathrm T} = P$ and $P^2 = P$, the matrix $2P - I$ is symmetric with $(2P - I)^2 = I$, so it is orthogonal.",
+      "back": "The eigenvalue list has $k$ copies of $1$ for the subspace and $n-k$ copies of $-1$ for its orthogonal complement. For $k=0$ there is no $1$, and for $k=n$ there is no $-1$. Thus $\\det(2P - I) = (-1)^{n-k}$. Because $P^{\\mathrm T} = P$ and $P^2 = P$, the matrix $2P - I$ is symmetric with $(2P - I)^2 = I$, so it is orthogonal.",
       "originGoalIds": [
         "8a01847e-f45a-511a-941d-0f4b0845a062"
       ],
@@ -312,7 +312,7 @@
     {
       "id": "2e34bacd-1e03-5e63-85c2-13676f29a52e",
       "front": "Which recursion do cofactors give for the determinants $D_n$ of the $n \\times n$ matrices with $d$ on the main diagonal, $b$ just above it, $c$ just below it and $0$ everywhere else?",
-      "back": "Along the first row, $D_n = dD_{n-1} - bc\\,D_{n-2}$ for $n \\geq 3$: the minor of the entry $b$ has a first column with the single entry $c$. Only the product $bc$ enters, and $D_1 = d$, $D_2 = d^2 - bc$.",
+      "back": "Expanding along the first row gives $D_n = dD_{n-1}-bc\\,D_{n-2}$ for $n\\ge3$. After deleting row $1$ and column $2$, the remaining matrix has first column $(c,0,\\ldots,0)^{\\mathrm T}$. Thus $b$ and $c$ enter only through their product $bc$. We have $D_1=d$ and $D_2=d^2-bc$.",
       "originGoalIds": [
         "b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
       ],

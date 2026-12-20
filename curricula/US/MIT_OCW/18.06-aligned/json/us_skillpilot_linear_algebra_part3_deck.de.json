@@ -62,7 +62,7 @@
     {
       "id": "a2b79042-a7e3-58d8-b1c6-22ecc985a35b",
       "front": "Warum hat eine Markov-Matrix $A$ den Eigenwert $1$? Nenne hinreichende Bedingungen für die Konvergenz von $\\mathbf{u}_{k+1}=A\\mathbf{u}_k$ und erkläre, wie der Gleichgewichtszustand vom Gesamtbestand abhängt.",
-      "back": "Ihre Spalten haben Summe $1$. Die Zeilen von $A-I$ summieren sich zur Nullzeile, also ist $A-I$ singulär. Ist $1$ ein einfacher Eigenwert, sind alle übrigen Eigenwerte betragsmäßig kleiner als $1$ und besitzt $A$ eine Eigenbasis, konvergiert jede Anfangsverteilung zur stationären Wahrscheinlichkeitsverteilung $p$ mit $Ap=p$. Auch ausschließlich positive Einträge genügen. Für einen Gesamtbestand $N$ konvergieren die erwarteten Bestände gegen $Np$.",
+      "back": "Die Einträge jeder Spalte summieren sich zu $1$. Addierst du alle Zeilenvektoren von $A-I$, erhältst du deshalb die Nullzeile. Also ist $A-I$ singulär. Ist $1$ ein einfacher Eigenwert, sind alle übrigen Eigenwerte betragsmäßig kleiner als $1$ und besitzt $A$ eine Eigenbasis, konvergiert jede Anfangsverteilung zur stationären Wahrscheinlichkeitsverteilung $p$ mit $Ap=p$. Auch ausschließlich positive Einträge genügen. Für einen Gesamtbestand $N$ konvergieren die erwarteten Bestände gegen $Np$.",
       "originGoalIds": [
         "570b3dce-c660-5ec6-8304-1440db235f70",
         "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
@@ -130,7 +130,7 @@
     {
       "id": "3b01f391-a697-5b9a-a87b-2d10309df546",
       "front": "Wie verlaufen die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ zu einer positiv definiten $2 \\times 2$-Matrix $A$?",
-      "back": "Sie verlaufen in Richtung der normierten Eigenvektoren $\\mathbf{q}_1$ und $\\mathbf{q}_2$, mit den Halbachsenlängen $\\frac{1}{\\sqrt{\\lambda_1}}$ und $\\frac{1}{\\sqrt{\\lambda_2}}$, denn es gilt $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2$ für $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$.",
+      "back": "Sie verlaufen in Richtung der orthonormal gewählten Eigenvektoren $\\mathbf{q}_1$ und $\\mathbf{q}_2$, mit den Halbachsenlängen $\\frac{1}{\\sqrt{\\lambda_1}}$ und $\\frac{1}{\\sqrt{\\lambda_2}}$, denn es gilt $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2$ für $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$.",
       "originGoalIds": [
         "3a806116-f7ac-5dee-943b-7588ba9d3b59"
       ],
@@ -162,8 +162,8 @@
     },
     {
       "id": "7e11e05a-e35d-53b9-9208-3f30767b801f",
-      "front": "Wie verbindest du zwei $n \\times n$-Matrizen mit denselben $n$ paarweise verschiedenen Eigenwerten?",
-      "back": "Diagonalisiere beide mit den Eigenwerten in derselben Reihenfolge: $S_A^{-1}AS_A = \\Lambda = S_B^{-1}BS_B$. Dann liefert $M = S_AS_B^{-1}$ die Gleichung $B = M^{-1}AM$. Prüfe sie anhand von $AM = MB$ und $\\det M \\neq 0$.",
+      "front": "Wie verbindest du zwei reelle $n \\times n$-Matrizen mit denselben $n$ paarweise verschiedenen reellen Eigenwerten?",
+      "back": "Für $n$ verschiedene reelle Eigenwerte wähle zu jedem einen reellen Eigenvektor und behalte bei beiden Matrizen dieselbe Reihenfolge bei. Dann gilt $S_A^{-1}AS_A = \\Lambda = S_B^{-1}BS_B$. Dann liefert $M = S_AS_B^{-1}$ die Gleichung $B = M^{-1}AM$. Prüfe sie anhand von $AM = MB$ und $\\det M \\neq 0$.",
       "originGoalIds": [
         "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
       ],
@@ -262,7 +262,7 @@
     {
       "id": "c374a5a0-2504-5475-9dd4-6b509e9987f8",
       "front": "Welche einseitigen Inversen hat eine Matrix mit vollem Rang, und was ergeben die Produkte in der anderen Reihenfolge?",
-      "back": "Linear unabhängige Spalten: $L = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ mit $LA = I$, und $AL$ ist die Projektion auf $C(A)$. Linear unabhängige Zeilen: $R = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}$ mit $AR = I$, und $RA$ ist die Projektion auf den Zeilenraum.",
+      "back": "Bei vollem Spaltenrang ist $L = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ eine Linksinverse. Es gilt $LA = I$ und $AL$ projiziert orthogonal auf $C(A)$. Bei vollem Zeilenrang ist $R = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}$ eine Rechtsinverse. Es gilt $AR = I$ und $RA$ projiziert orthogonal auf den Zeilenraum. Bei anderen einseitigen Inversen müssen die Projektionen nicht orthogonal sein.",
       "originGoalIds": [
         "ba4e43fb-ca69-545c-b20d-5821e155e99c"
       ],
@@ -295,7 +295,7 @@
     {
       "id": "64c7401a-e06e-5681-ae19-9d848162da24",
       "front": "Welche Lösungen hat $z^n = 1$ für einen positiven ganzzahligen Exponenten, und was ist $w = e^{2\\pi i/n}$?",
-      "back": "Es gibt $n$ Lösungen, alle mit $\\lvert z\\rvert = 1$. Es sind die Potenzen $1, w, \\dots, w^{n-1}$ von $w$. Sie liegen von $1$ aus gleichmäßig verteilt auf dem Einheitskreis, mit $w^n = 1$ und $\\bar w = w^{n-1}$. Für $n = 4$ gilt $w = i$, für $n = 8$ gilt $w = \\frac{1 + i}{\\sqrt{2}}$ und für $n = 3$ gilt $w = \\frac{-1 + i\\sqrt{3}}{2}$. Das kannst du durch Multiplikation prüfen.",
+      "back": "Es gibt $n$ Lösungen, alle mit $\\lvert z\\rvert = 1$. Es sind die Potenzen $1, w, \\dots, w^{n-1}$ von $w$. Sie liegen von $1$ aus gleichmäßig verteilt auf dem Einheitskreis, mit $w^n = 1$ und $\\bar w = w^{n-1}$. Für $n = 4$ gilt $w = i$, für $n = 8$ gilt $w = \\frac{1 + i}{\\sqrt{2}}$ und für $n = 3$ gilt $w = \\frac{-1 + i\\sqrt{3}}{2}$. Für $n > 1$ ist $w$ von $1$ aus die nächste Wurzel gegen den Uhrzeigersinn. Durch Multiplikation kannst du prüfen, dass die erste positive Potenz von $w$ mit dem Wert $1$ die $n$-te ist. Für $n = 1$ ist $w = 1$.",
       "originGoalIds": [
         "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
       ],
@@ -328,7 +328,7 @@
     {
       "id": "62583d0e-3b67-5ade-8899-d2f15ffa5fe7",
       "front": "Wie bestimmst du die Fourier-Koeffizienten einer Funktion $f$ auf $[0, 2\\pi]$?",
-      "back": "Für eine reelle Funktion $f$ projizierst du auf die orthogonalen Basisfunktionen. Dabei ist $(f, g)$ das Integral von $fg$. Du erhältst $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$ und $b_k = \\frac{(f, \\sin kx)}{\\pi}$, weil $\\lVert 1\\rVert^2 = 2\\pi$ und $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$ gelten. Die ersten Terme bilden die nächstgelegene Linearkombination, mit dem Abstandsquadrat $\\lVert f\\rVert^2 - 2\\pi a_0^2 - \\pi\\sum(a_k^2 + b_k^2)$.",
+      "back": "Für eine stetige oder allgemeiner quadratintegrierbare reelle Funktion $f$ projizierst du auf orthogonale Funktionen. Dabei ist $(f,g)$ das Integral von $fg$. Es gilt $a_0=\\frac{(f,1)}{2\\pi}$ und für $k\\ge1$ gilt $a_k=\\frac{(f,\\cos kx)}{\\pi}$, $b_k=\\frac{(f,\\sin kx)}{\\pi}$. Die Nenner sind die Normquadrate von $1$, $\\cos kx$ und $\\sin kx$. Die beste Näherung mit den Frequenzen $0$ bis $m$ hat das Abstandsquadrat $\\lVert f\\rVert^2-2\\pi a_0^2-\\pi\\sum_{k=1}^m(a_k^2+b_k^2)$.",
       "originGoalIds": [
         "4162f580-d1b3-5818-9123-099029c9750e"
       ],
@@ -352,7 +352,7 @@
     {
       "id": "64179628-21f6-54be-9a5e-ad15539bc7b9",
       "front": "Wie hängen die reellen Eigenwerte einer reellen quadratischen Matrix mit ihren Singulärwerten zusammen? Warum?",
-      "back": "Für jeden reellen Eigenwert $\\lambda$ gilt $\\sigma_{\\min} \\leq \\lvert\\lambda\\rvert \\leq \\sigma_{\\max}$. Ein Eigenvektor erfüllt $\\lVert A\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, und kein Vektor wird um mehr als $\\sigma_{\\max}$ oder weniger als $\\sigma_{\\min}$ gestreckt. Sind alle Eigenwerte reell, ist ihr Produkt $\\det A$. Daraus folgt $\\lvert\\lambda_1\\cdots\\lambda_n\\rvert = \\sigma_1\\cdots\\sigma_n$. Bei $2 \\times 2$-Matrizen entscheiden diese beiden Bedingungen, welche Eigenwerte infrage kommen.",
+      "back": "Zähle alle $n$ Singulärwerte, auch Nullen. Für jeden reellen Eigenwert $\\lambda$ gilt $\\sigma_{\\min} \\leq \\lvert\\lambda\\rvert \\leq \\sigma_{\\max}$. Ein Eigenvektor erfüllt $\\lVert A\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, und kein Vektor wird um mehr als $\\sigma_{\\max}$ oder weniger als $\\sigma_{\\min}$ gestreckt. Sind alle Eigenwerte reell, ist ihr Produkt $\\det A$. Daraus folgt $\\lvert\\lambda_1\\cdots\\lambda_n\\rvert = \\sigma_1\\cdots\\sigma_n$. Bei $2 \\times 2$-Matrizen entscheiden diese beiden Bedingungen, welche Eigenwerte infrage kommen.",
       "originGoalIds": [
         "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
       ],
@@ -374,7 +374,7 @@
     {
       "id": "f6f2a5b2-3450-517c-88bb-1c0ee6e74a05",
       "front": "Eine reelle Matrix hat $n$ linear unabhängige Eigenvektoren. Wann klingen die Lösungen von $d\\mathbf{u}/dt = A\\mathbf{u}$ und von $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ ab, auch wenn komplexe Eigenwerte vorkommen?",
-      "back": "Die Lösungen der Differentialgleichung klingen genau dann ab, wenn jeder Eigenwert einen negativen Realteil hat. Die Potenzen klingen genau dann ab, wenn jeder Eigenwert $\\lvert\\lambda\\rvert < 1$ erfüllt, denn $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$ gilt und die Eigenvektoren sind linear unabhängig. Bei einer reellen Matrix gehören zu konjugierten Eigenwerten konjugierte Beiträge. Ein reeller Anfangsvektor liefert deshalb reelle Lösungen.",
+      "back": "Für alle Anfangsvektoren gilt bei der Differentialgleichung genau dann $\\mathbf u(t)\\to\\mathbf 0$, wenn alle Eigenwerte negativen Realteil haben. Im diskreten Fall gilt für alle Starts genau dann $\\mathbf u_k\\to\\mathbf 0$, wenn alle $\\lvert\\lambda\\rvert<1$ sind. Denn $\\lvert\\lambda^k\\rvert=\\lvert\\lambda\\rvert^k$ und die Eigenvektoren sind unabhängig. Für einen einzelnen Start zählen nur seine angeregten Eigenrichtungen. Bei reellem Start ergeben konjugiert komplexe Eigenwerte zusammen einen reellen Beitrag.",
       "originGoalIds": [
         "d2e4d5bd-9885-594f-9668-14a93ce7a592"
       ],

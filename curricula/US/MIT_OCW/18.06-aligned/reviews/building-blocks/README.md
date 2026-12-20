@@ -41,3 +41,13 @@ Wave 1 read 36 blocks. It left out the two U6 blocks, whose scoring was being co
 - Both editions are equivalent in 34 blocks. The path readings of `u1` and `u13-svd` found a divergence; they are kept here and not recorded.
 
 The fix items are worked through in one content batch, and every block it changes is read again.
+
+## Recheck of the reading materials, 20 December 2026
+
+The register retains seven pairs of original Sonnet readings from 19 December with the suffix `-w3`. Each has the content and prior-knowledge digests from the session that produced it. The central report decides which readings are current.
+
+The packet now separates prerequisites available for the lesson from additional prerequisites of the assessment. Part I, U9 on determinant properties and Part III need three, twelve and five further goals respectively, including indirect prerequisites. The path digest includes the full German and English texts of the prior goals and the phase in which each becomes available. A changed explanation therefore invalidates affected readings even if its title stays the same.
+
+The card on the Leibniz formula and cofactors needs both of its origins. The first U9 packet shows that it is deferred. Its question and answer are available for review with the cofactor block. This matches the condition for practice in the course.
+
+For new level readings the reference set comprises all three [MIT quizzes and the final](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/exams/). The [syllabus](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/) and [course announcements](https://web.mit.edu/18.06/www/Spring10/announcements.html) establish the time available. Use the marks on the question paper where the solution sheet differs. Distinguish an exam item that tests the skill directly from one that uses it as an intermediate step.
