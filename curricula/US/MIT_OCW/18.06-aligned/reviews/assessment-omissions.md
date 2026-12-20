@@ -2,37 +2,68 @@
 
 ## Recheck of the current edition · 20 December 2026
 
-The [current register](../indispensable-performances.json) names 152 performances in 38 assessments covering 115 understanding goals. The [central report](../../../../../docs/qa-ci/status/building-block-quality-status.json) gives the steps, credit retained on omission and the resulting ceiling for each one. The earlier tables below describe the editions their reviewers saw. In particular, the old U8 scores refer to different papers.
+The [register](../indispensable-performances.json) names 152 indispensable performances in 38 assessments covering 115 understanding goals. The [rubrics](../json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json) determine how many points a learner can still earn when some of the required work is missing. The [course test](../../../../../app/scripts/testLinearAlgebraUnitsOnClusters.ts) checks the arithmetic for 211 omission cases. It adds the stated partial credit to full marks for all other steps.
 
-We tested what a learner can still earn by another method or with knowledge from a different goal. Each row gives full marks for unrelated work. The ceiling includes every point still available inside the omitted performance.
+Read the whole submission before applying a shared limit. Apply it when a required part of the argument is missing throughout. One calculation can establish several parts. For example, transposing $MM^{-1}=I$ with the factors reversed and identifying the inverse of $M^{\mathrm T}$ demonstrates both transpose rules. Simply applying the inverse rule to one matrix leaves its derivation missing. Once both rules are established, an omitted numerical application costs only its own points.
 
-| Paper | Counterexample tested | Maximum with that gap | Pass |
+In U5, giving $R$ alone earns 0.75 of the 5 points for reduced form, leaving a ceiling of 10.75 out of 15. A stronger answer reduces $U$ to $R$ and reads $N$ from $F$ but never reconstructs $\widetilde{R}$ from the supplied special solutions. Each demonstrated operation then earns up to 0.5. The ceiling rises to $10+0.75+0.5+0.5=11.75$, still below 12. An earlier substitution that already clears the entry above the pivot counts as the reduction.
+
+| Paper | Work shown and evidence still missing | Ceiling | Pass |
 |---|---|---:|---:|
-| U1 pictures | Write coefficients, unknowns and right-hand side separately without expressing the system as a matrix product | 12.75 | 13 |
-| U1 elimination | Count solutions but leave out the second picture in both cases | 11 | 12 |
-| U2 products | Factor the separate matrix and rule out the impossible case, but supply only one term of the outer-product sum | 12.75 | 13 |
-| U2 inverses | Find the singular parameter and a kernel vector but never connect the vector to the absence of an inverse | 11.75 | 12 |
-| U3 elimination cost | Calculate the two costs without comparing them to explain reuse | 16.75 | 17 |
-| U5 complete solution | State the right cases for one matrix without explaining them from its rank | 10.75 | 11 |
-| U6 four subspaces | Supply the elimination matrix and solve the transposed system without identifying the row that gives the left kernel | 16.75 | 17 |
-| Part I | Omit the general solvability argument, even with its proposed vector | 16.75 | 17 |
-| U7 vectors | Check the lengths for a stated parameter and handle the unit and zero vectors, but derive neither the parameter nor the link between the dot product and the squared lengths | 16.75 | 17 |
-| U7 orthogonality | Derive one pair only, even when both pairs are named | 16.75 | 17 |
-| U7 Gram matrices | Find the proportional columns and do the product, norm and separate size calculations without justifying rank and invertibility for the given matrix | 16.5 | 17 |
-| U7 projections | Compute a projection by a different basis without establishing the required normal equations for the given columns | 16.75 | 17 |
-| U8 least squares | Check the fitted residual in only one of the two required directions | 8.75 | 9 |
-| U8 orthonormal directions | Complete the orthogonal matrix and compare lengths, but neither solve in that basis nor recover the weight | 7.75 | 8 |
-| U9 cofactors | Give a general proof and apply it to a different coordinate while omitting one of the two requested determinant calculations | 16.75 | 17 |
-| U14 pseudoinverse | Give a least-squares solution and check its residual without justifying minimum norm | 16 | 17 |
-| U15 complex | Give the two lengths and use length preservation but omit the concrete mixed inner products | 16.75 | 17 |
-| U15 Fourier | Use the forward weights throughout recovery without conversion, or omit the numerical combination with twiddle factors | 16.75 | 17 |
-| Part III | Omit the required boundary analysis or the action of the pseudoinverse in the reversed bases | 16.75 | 17 |
+| U0 vector arithmetic | Stop at separate multiples without combining components, or list the individual products without ever setting up their sum | 9 | 10 |
+| U0 reverse questions | Complete both forward calculations but never relate either unknown to its target. The four forward steps together retain 3.75 of 4 points | 9.75 | 10 |
+| U1 pictures | Check the equations numerically without connecting either point to the lines or planes | 12.75 | 13 |
+| U1 matrix form | List coefficients, unknowns and right-hand side separately without showing which matrix multiplies which vector | 12.75 | 13 |
+| U1 product | Evaluate by rows and only set up the column calculation, leaving no comparison | 12.75 | 13 |
+| U1 elimination | Count solutions for $s=5$ and $s\ne5$ but omit the justification in one picture for exactly one case, losing 3.25 points | 11.75 | 12 |
+| U1 elimination | Make the same omission in both cases, retaining 0.25 for each correct count | 8.5 | 12 |
+| U2 products | Compute the two fixed entries but never show how the unknown entry gives the required zero | 12.5 | 13 |
+| U2 rows and columns | Show both combinations with given weights but never explain how to choose or verify an input column for the required sum | 12.25 | 13 |
+| U2 outer products | Form the sum but give no argument for recognizing a single column times a row | 12.75 | 13 |
+| U2 block product | Compute the square but never show how to make the new upper right block vanish | 12.5 | 13 |
+| U2 order | Compute both products, give a commuting example and compare shapes without justifying when $HG=GH$ | 11.75 | 12 |
+| U2 inverses | Find the singular parameter and a nonzero kernel vector without explaining why the vector rules out an inverse | 11.75 | 12 |
+| U2 Gauss–Jordan | Stop at a diagonal left block and check a separately computed inverse without deriving it from the reduction | 11.75 | 12 |
+| U3 inverse product | Verify $((BC)^{-1}B)C=I$ without establishing the general order of the inverse factors | 16.75 | 17 |
+| U3 factors | Split off the pivot diagonal correctly but insist that $A=DLU_1$ | 16.75 | 17 |
+| U3 cost | Estimate both costs without comparing them to explain reuse | 16.75 | 17 |
+| U3 transposes | Transpose a product correctly and use the inverse rule without deriving it | 12.75 | 13 |
+| U3 permutations | Construct $P$ and its inverse without showing how $AP$ orders the columns | 12.5 | 13 |
+| U3 permuted factors | State $L$ and $U$ without reconstructing a changed row of $PA$ anywhere in the work | 12.75 | 13 |
+| U3 symmetry | Compare mirrored entries and compute the given Gram matrix without proving symmetry in general | 12.75 | 13 |
+| U5 special solutions | Derive both vectors separately and state their span without showing it exhausts the kernel | 11.75 | 12 |
+| U5 complete solution | List the solution counts for the matrix of full column rank without justifying them | 10.75 | 11 |
+| U6 left nullspace | Supply the elimination matrix $E$ and solve the transposed system without linking the kernel to the row of $E$ that produced zero | 16.75 | 17 |
+| U6 solvability | Derive the condition from the left nullspace but justify only one implication | 16.75 | 17 |
+| Part I | Derive the general vector and prove necessity of the solvability condition but leave sufficiency open | 16.75 | 17 |
+| U7 vectors | Derive the parameter from orthogonality without relating the dot product to squared lengths | 16.75 | 17 |
+| U7 orthogonality | Name both pairs of subspaces but derive only one relationship | 16.75 | 17 |
+| U7 Gram matrices | Justify rank from the nullspaces for only one product order | 16.5 | 17 |
+| U7 projections | Check the line residual fully and the plane residual against only one column | 16.5 | 17 |
+| U8 least squares | Check and interpret the fitted residual in only one of the two required directions | 8.75 | 9 |
+| U8 orthonormal directions | Complete the matrix and recover the separate weight without using orthonormality to solve the system | 7.75 | 8 |
+| U9 cofactors | Prove Cramer’s rule and apply it to only one of the two requested coordinates | 16.75 | 17 |
+| U10 eigenvectors | Verify the image direction and one kernel direction but give no evidence of a second independent kernel direction | 16.75 | 17 |
+| U10 invariants | Find the eigenvalue pair but never show how trace and determinant together determine the missing entry | 16.75 | 17 |
+| U10 shift | Shift all eigenvalues and copy the directions without explaining why they persist | 16.75 | 17 |
+| U13 similarity | Verify $PM=MR$ without establishing invertibility of the chosen $M$ | 11.75 | 12 |
+| U13 Jordan blocks | Justify the repeated pattern $(2,1)$ only, leaving the single block of size three unjustified | 11.75 | 12 |
+| U14 linearity | Give numerical counterexamples to all three nonlinear maps but no general proof for either linear map | 16.75 | 17 |
+| U14 change of basis | Compute $W^{-1}AW$ without showing how it represents the same map in the new basis | 16.75 | 17 |
+| U14 pseudoinverse | Give a least-squares solution and check its residual without proving that it uniquely minimizes the norm | 16 | 17 |
+| U15 complex | Give the lengths and use length preservation without applying the complex inner product to concrete vectors | 16.75 | 17 |
+| U15 Fourier | Use the inverse formula without deriving it, or apply twiddle factors to the inputs and stop before either smaller transform | 16.75 | 17 |
+| Part III | Leave a decay boundary unjustified, or omit the derivation of the pseudoinverse in the interchanged bases | 16.75 | 17 |
 
-The same evidence can appear in more than one form. For example, transposing a general orthogonality proof establishes the second pair. Two explicit residual tests can verify coefficients found using a different basis. A derivation with one arithmetic slip still demonstrates the method. The rubric charges at most half a point where the slip arose and accepts consistent later work unless the error substantially simplified it.
+In U6 the limits are absolute point amounts. Deriving a complete $E$ and checking a row of $EA=R$ earns 0.25 points. A kernel found by another method without the link to the zero row earns at most 0.5 more. With an incomplete $E$, a justified direction from a tracked row earns up to 0.75 out of 3.75 points and $E$ itself earns zero. A missing implication in the separate solvability proof leaves at most 0.75 out of 4 points.
 
-The [first review](scoring/closing-tasks-2026-12-20.md) covered 29 revised papers. In a [second review](understanding/closing-review-be1e27610b.md), two readers checked each of the 36 affected blocks. The [historical register](../../../../../backend/src/test/resources/linear-algebra-assessment-editions.csv) retains the previous 159 editions and the 33 just superseded, across 40 assessment IDs including earlier U8 assessments. The [regression](../../../../../backend/src/test/java/com/skillpilot/backend/service/VerifiedExamPassIntegrationTest.java) checks that each original result remains attached to its own edition.
+Credit equivalent methods wherever the task leaves the method open. In U10, deriving $x_1=-3x_2-x_3$ with $x_2$ and $x_3$ free exhibits both kernel directions. In U13, constructing the change of basis from verified eigenbases in matching order establishes both invertibility and $PM=MR$. In Part III a projected reconstruction for arbitrary data also covers arbitrary changes in the measurement. The numerical evaluation has its own share of the points.
 
-The second review also challenged the treatment of incomplete answers. In U12 a learner can prove that a scalar matrix admits two orthonormal eigenbases with no common direction by checking a pair explicitly. Omitting only the extension to every orthonormal basis costs half a point. Giving just the condition for a repeated root without establishing the choice of directions leaves at most 11.75 out of 15, below 12. In Part III a verified family can supply the triangular example directly or through a justified orthogonal change of basis. A derivation of the projected reconstruction for all measurements also establishes the reconstruction under arbitrary changes to a particular measurement. The numerical evaluation has its own share of the points.
+An incomplete answer can still establish the central claim. In U12, exhibiting two orthonormal eigenbases with no common direction for every $2\times 2$ scalar matrix proves that the directions can vary. Omitting only the extension to every orthonormal basis costs half a point. In U13, justifying both Jordan patterns but omitting one repeat of $(2,1)$ earns 2 of 3.5 points for the classifications.
+
+A small arithmetic, sign, rounding or labelling slip in a sound method costs at most half a point where it occurs. Correct later work with the learner’s value earns full credit unless the slip makes that work substantially easier. A conceptual error that the learner explicitly maintains affects each step that relies on it.
+
+The [first review](scoring/closing-tasks-2026-12-20.md) and [second review](understanding/closing-review-be1e27610b.md) describe earlier editions. The current revision changes 33 assessments and retains their IDs, goals, step weights and pass marks. The [historical register](../../../../../backend/src/test/resources/linear-algebra-assessment-editions.csv) contains 225 editions across 40 assessment IDs, including the superseded editions from `dfa23e03d5` and the former U8 assessments. The [regression test](../../../../../backend/src/test/java/com/skillpilot/backend/service/VerifiedExamPassIntegrationTest.java) checks that each result stays with its own edition. In the [M7 follow-up](understanding/closing-review-dfa23e03d5.md), two readers checked each of the 33 revised assessments in both languages against the lessons, scoring rules and transfer tasks. The independent M9 decision is separate.
 
 ## Historical reviews · 13–19 December 2026
 

@@ -36,6 +36,12 @@ public final class CoachStateProjection {
 
     private static final String IMAGE_PATH_PREFIX = "IMAGE_PATH: ";
 
+    // Some public exam descriptions append the pass mark, weights and conditions for credit
+    // to the subject summary. This text is also present on selectable summaries without ExamData.
+    private static final Pattern EXAM_GRADING_SECTION = Pattern.compile(
+            "(?iuU)\\b(?:(?:die\\s+)?Bestehensgrenze|(?:beim|zum)\\s+Bestehen"
+                    + "|(?:the\\s+)?pass\\s+mark|passing\\s+(?:score|threshold|establishes))\\b");
+
     public enum ExamImages { LEADING_PATH, INLINE }
 
     private final String assetBase;
@@ -339,8 +345,16 @@ public final class CoachStateProjection {
         return atomic.isEmpty() ? frontier : atomic;
     }
 
+    private static String coachDescription(FrontierGoal goal, String text) {
+        if (text == null || (!"exam".equals(goal.nodeKind()) && goal.examData() == null)) {
+            return text;
+        }
+        Matcher grading = EXAM_GRADING_SECTION.matcher(text);
+        return grading.find() ? text.substring(0, grading.start()).stripTrailing() : text;
+    }
+
     private static String courseDescription(FrontierGoal goal, FrontierGoal.PreparationTarget target, String language) {
-        String description = goal.description();
+        String description = coachDescription(goal, goal.description());
         if (target == null || description == null || description.isBlank()) return description;
         boolean english = SessionLanguage.english(language);
         String title = english ? target.titleEn() : target.title();
@@ -395,7 +409,7 @@ public final class CoachStateProjection {
                 goal.studyGuidance(),
                 goal.titleEn(),
                 source.preparationTarget() != null && SessionLanguage.english(language)
-                        ? description : goal.descriptionEn());
+                        ? description : coachDescription(goal, goal.descriptionEn()));
     }
 
     private List<GoalSourceLink> rewriteResourceLinks(List<GoalSourceLink> links) {

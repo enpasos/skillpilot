@@ -124,32 +124,69 @@ const omissionTrials: Array<{
   omitted: string[]
   partialCredit?: number
 }> = [
+  // Stop at the two scaled vectors without combining their entries in either direction.
+  { assessment: 'u0-check', omitted: ['scale-vectors', 'subtract-vectors', 'combination-weight'] },
+  // List all three products but never sum them, even in the reverse question.
+  { assessment: 'u0-check', omitted: ['coordinate-products', 'dot-product-sum', 'dot-product-unknown'] },
+  // Compute both forward answers but set up neither equation for the requested unknown.
+  { assessment: 'u0-check', omitted: ['scale-vectors', 'subtract-vectors', 'combination-weight', 'coordinate-products', 'dot-product-sum', 'dot-product-unknown'], partialCredit: 3.75 },
   // Construct a line and name the planes, but check neither proposed point.
   { assessment: 'u1-closing-task', omitted: ['row-planar-check', 'row-space-common-point'] },
+  // Check all the equations numerically without connecting the point to the lines or planes.
+  { assessment: 'u1-closing-task', omitted: ['row-planar-construction', 'row-planar-check', 'row-space-objects', 'row-space-common-point'], partialCredit: 0.75 },
   // List the ordered coefficients, unknowns and right-hand side separately without relating them by matrix multiplication.
   { assessment: 'u1-closing-task', omitted: ['matrix-coefficients', 'matrix-row-order', 'matrix-unknown-vector', 'matrix-right-hand-side'], partialCredit: 0.75 },
   { assessment: 'u1-closing-task', omitted: ['product-row-setup', 'product-row-values', 'product-method-check'] },
   { assessment: 'u1-closing-task', omitted: ['product-column-setup', 'product-column-values', 'product-method-check'] },
+  // Evaluate one product and merely set up the other, so there is no comparison.
+  { assessment: 'u1-closing-task', omitted: ['product-row-setup', 'product-row-values', 'product-column-setup', 'product-column-values', 'product-method-check'], partialCredit: 0.75 },
   { assessment: 'u1-closing-task-elimination', omitted: ['substitution-middle', 'substitution-top', 'substitution-arithmetic', 'substitution-vector'] },
+  // Give the count and justify it in only one picture in one parameter case, then in both cases.
   { assessment: 'u1-closing-task-elimination', omitted: ['classification-consistent'], partialCredit: 0.25 },
   { assessment: 'u1-closing-task-elimination', omitted: ['classification-inconsistent'], partialCredit: 0.25 },
+  { assessment: 'u1-closing-task-elimination', omitted: ['classification-consistent', 'classification-inconsistent'], partialCredit: 0.5 },
+  // Keep the earlier, more generous allowance of 1.5 per case as a stress test.
   { assessment: 'u1-closing-task-elimination', omitted: ['classification-consistent', 'classification-inconsistent'], partialCredit: 3 },
+  // Compute both products, check GG = GG and compare the shapes without establishing the condition on s.
+  { assessment: 'u2-closing-task-inverses', omitted: ['order-products', 'order-condition', 'order-construction', 'order-shapes'], partialCredit: 0.75 },
+  // Stop at a diagonal left block without recovering the inverse, but check a separately computed inverse.
+  { assessment: 'u2-closing-task-inverses', omitted: ['gauss-jordan-down', 'gauss-jordan-up', 'gauss-jordan-result'], partialCredit: 1 },
   // State both entries and t = 5 without showing how any row and column produce an entry.
   { assessment: 'u2-closing-task-products', omitted: ['product-entry-ab', 'product-entry-ba', 'product-entry-backward'] },
+  // Combine columns but never rows, or rows but never columns.
+  { assessment: 'u2-closing-task-products', omitted: ['by-columns-combination', 'by-rows-combination', 'by-columns-construction', 'by-columns-reason'], partialCredit: 0.25 },
   // Factor the separate matrix and explain the impossible case, but give only one term of AB.
   { assessment: 'u2-closing-task-products', omitted: ['outer-terms', 'outer-sum'], partialCredit: 0.25 },
+  // Form the sum of outer products without recognising when a matrix can be a single outer product.
+  { assessment: 'u2-closing-task-products', omitted: ['outer-terms', 'outer-sum', 'outer-factor', 'outer-reason'], partialCredit: 0.75 },
+  // Compute the square without showing how to obtain a zero upper right block in the new product.
+  { assessment: 'u2-closing-task-products', omitted: ['blocks-square', 'blocks-values', 'blocks-backward'] },
+  // Verify (KB)C = I for K = (BC)^{-1} without establishing the reversed order of the inverse factors.
+  { assessment: 'u3-closing-task-lu', omitted: ['inverse-reverse', 'inverse-check', 'inverse-backward-formula', 'inverse-backward-value'], partialCredit: 0.5 },
   { assessment: 'u3-closing-task-lu', omitted: ['lu-ldu'] },
+  // Split off the pivot diagonal correctly but explicitly insist that A = DLU_1.
+  { assessment: 'u3-closing-task-lu', omitted: ['lu-ldu'], partialCredit: 0.25 },
   { assessment: 'u3-closing-task-lu', omitted: ['lu-lower', 'lu-check', 'lu-ldu'], partialCredit: 1 },
   // Estimate both costs and the scaling time, but never compare the costs to explain reuse.
   { assessment: 'u3-closing-task-lu', omitted: ['cost-reuse'] },
   // Compute the shapes and the entry of AB without applying either transpose rule.
   { assessment: 'u3-closing-task-permutations', omitted: ['transpose-entry', 'transpose-inverse', 'transpose-reason'], partialCredit: 0.25 },
+  // Apply the transpose rule to a product without relating transposition to inversion.
+  { assessment: 'u3-closing-task-permutations', omitted: ['transpose-shapes', 'transpose-entry', 'transpose-inverse', 'transpose-reason'], partialCredit: 0.75 },
+  // Construct P and its inverse without showing how multiplication on the right orders the columns.
+  { assessment: 'u3-closing-task-permutations', omitted: ['permutation-build', 'permutation-inverse', 'permutation-columns', 'permutation-count'], partialCredit: 0.5 },
+  // State the factors but never relate a changed row of the permuted matrix to the upper factor.
+  { assessment: 'u3-closing-task-permutations', omitted: ['palu-lower', 'palu-upper'], partialCredit: 0.25 },
   // Compute the Gram product and the parameter for diagonality without identifying mirrored entries or proving symmetry.
   { assessment: 'u3-closing-task-permutations', omitted: ['symmetric-entries', 'symmetric-proof'] },
+  // Identify the mirror entries as well, but give no general symmetry argument.
+  { assessment: 'u3-closing-task-permutations', omitted: ['symmetric-entries', 'symmetric-product', 'symmetric-diagonal', 'symmetric-proof'], partialCredit: 0.75 },
   // Check nonemptiness and closure under just one operation.
   { assessment: 'u4-closing-task-subspaces', omitted: ['space-proof'], partialCredit: 0.5 },
   // Solve the concrete intersection but give neither a general proof nor a counterexample for the union.
   { assessment: 'u4-closing-task-subspaces', omitted: ['subspace-intersection', 'subspace-union'] },
+  // Prove closure for intersections or show how a union can fail closure, but never do both.
+  { assessment: 'u4-closing-task-subspaces', omitted: ['subspace-intersection', 'subspace-line', 'subspace-union', 'subspace-construct', 'subspace-zero'], partialCredit: 1.75 },
   // Choose suitable columns and prove only that their span lies in the plane.
   { assessment: 'u4-closing-task-subspaces', omitted: ['column-construct'], partialCredit: 0.5 },
   { assessment: 'u4-closing-task-nullspace', omitted: ['nullspace-proof'] },
@@ -160,10 +197,17 @@ const omissionTrials: Array<{
   // Identify the ambient spaces and derive a necessary direction without establishing the entire line.
   { assessment: 'u4-closing-task-nullspace', omitted: ['nullspace-line'], partialCredit: 0.75 },
   // Copy both directions and the correct general formula without deriving pivot coordinates or proving completeness.
+  // The same ceiling applies to two correct individual calculations with no proof they span the kernel.
   { assessment: 'u5-closing-task-special-solutions', omitted: ['special-first', 'special-second', 'special-nullspace'], partialCredit: 1.25 },
+  // Reduce U, read the nullspace from F and reconstruct the other reduced matrix.
+  // With any one absent, credit R itself and up to 0.5 per remaining operation.
+  { assessment: 'u5-closing-task-special-solutions', omitted: ['reduced-divide', 'reduced-r', 'reduced-nullspace', 'reduced-pivots', 'reduced-backward'], partialCredit: 1.75 },
+  // Decide membership for individual vectors without deriving the solution family in both directions.
+  { assessment: 'u5-closing-task-complete-solution', omitted: ['structure-solves', 'structure-all', 'structure-member', 'structure-nonmember'], partialCredit: 0.75 },
   // Criterion 2 of M9 for U6 (19 December 2026): each indispensable performance of both closing tasks, left out with
   // what a learner without it can still earn with the skill of another goal, stays below 17 of 20.
   // The reason from dimension for the fourth vector of item 1.
+  // The same limit applies if the work shows dependence but never establishes independence by a trivial kernel.
   { assessment: 'u6-closing-task-independence', omitted: ['independence-dependent', 'independence-other', 'independence-four', 'independence-zero', 'independence-construct'], partialCredit: 0.25 },
   // The matrix check of $\mathbf{w}$, and the dimension theorem for $\mathbf{P}$ and for the two pairs.
   { assessment: 'u6-closing-task-independence', omitted: ['basis-plane', 'basis-outside', 'basis-complete', 'basis-properties', 'basis-choose'], partialCredit: 0.75 },
@@ -181,33 +225,47 @@ const omissionTrials: Array<{
   // Without the basis from $E$: 0.25 for $E$ itself and 0.5 for a kernel found another way; with an incomplete $E$: 0.75 for the tracked row.
   { assessment: 'u6-closing-task-four-subspaces', omitted: ['left-e', 'left-basis'], partialCredit: 0.75 },
   { assessment: 'u6-closing-task-four-subspaces', omitted: ['left-condition'], partialCredit: 0.75 },
+  // Establish a basis of the trace-zero subspace without extending it to the full space.
   { assessment: 'u6b-closing-task-matrix-spaces', omitted: ['matrix-basis', 'matrix-extend'], partialCredit: 0.5 },
   { assessment: 'u6b-closing-task-matrix-spaces', omitted: ['sum-dimension', 'sum-diagonal'] },
+  // Find the rank-one factors and image directions but derive no nullspace condition.
   { assessment: 'u6b-closing-task-matrix-spaces', omitted: ['rank-backward', 'rank-spaces'], partialCredit: 0.5 },
   { assessment: 'u6b-closing-task-matrix-spaces', omitted: ['rank-split'], partialCredit: 0.25 },
   // Use the row relation to justify a single outer product without constructing the second summand.
   { assessment: 'u6b-closing-task-matrix-spaces', omitted: ['rank-split'], partialCredit: 0.5 },
   { assessment: 'u6b-closing-task-graph', omitted: ['inc-matrix', 'inc-ground'] },
   { assessment: 'u6b-closing-task-graph', omitted: ['inc-nullspace', 'inc-ground'] },
+  // Prove independence using a grounded minor alone, missing the directed row rule or the ungrounded kernel.
+  { assessment: 'u6b-closing-task-graph', omitted: ['inc-matrix', 'inc-ground'], partialCredit: 0.25 },
+  { assessment: 'u6b-closing-task-graph', omitted: ['inc-nullspace', 'inc-ground'], partialCredit: 0.25 },
   // Give the incidence matrix and its nullspace without explaining why grounding makes the four columns independent.
   { assessment: 'u6b-closing-task-graph', omitted: ['inc-ground'] },
   { assessment: 'u6b-closing-task-graph', omitted: ['inc-backward', 'kcl-backward'] },
   { assessment: 'u6b-closing-task-graph', omitted: ['kcl-basis', 'kcl-backward'] },
+  // Justify the loop-current basis but never recover its weights from the measured edges.
   { assessment: 'u6b-closing-task-graph', omitted: ['kcl-loops', 'kcl-basis', 'kcl-backward'], partialCredit: 0.25 },
+  // Choose a spanning tree without ever relating the chosen edges to a row basis.
   { assessment: 'u6b-closing-task-graph', omitted: ['tree-choose'] },
+  // Count both graphs and the new tree edges without explaining the increase in independent cycles.
   { assessment: 'u6b-closing-task-graph', omitted: ['tree-euler'], partialCredit: 0.5 },
   { assessment: 'u7-closing-task-orthogonality', omitted: ['orth-backward', 'orth-pythagoras', 'orth-difference', 'orth-unit', 'orth-zero'] },
   // Keep the length check for a stated k, the unit vector and the zero-vector argument, but omit both dot-product arguments.
+  // The same ceiling applies to k from the dot product alone or the cross term without the test for the given pair.
   { assessment: 'u7-closing-task-orthogonality', omitted: ['orth-backward', 'orth-pythagoras', 'orth-difference', 'orth-unit', 'orth-zero'], partialCredit: 1 },
+  // Test one pair and expand the general dot product, leaving the parameter-dependent pairs unchecked.
   { assessment: 'u7-closing-task-orthogonality', omitted: ['sub-backward'], partialCredit: 0.25 },
   { assessment: 'u7-closing-task-orthogonality', omitted: ['perp-row', 'perp-pairs'], partialCredit: 0.5 },
   { assessment: 'u7-closing-task-orthogonality', omitted: ['perp-left', 'perp-pairs'], partialCredit: 0.5 },
   { assessment: 'u7-closing-task-orthogonality', omitted: ['comp-basis'], partialCredit: 1.25 },
   { assessment: 'u7-closing-task-projections', omitted: ['ata-backward', 'ata-reason', 'ata-rank', 'ata-wide', 'ata-sizes'] },
   // Find t = 3 from column dependence, do the product and norm work and solve the separate size question only.
+  // The same ceiling applies if ranks are justified from the nullspaces in only one product order.
   { assessment: 'u7-closing-task-projections', omitted: ['ata-backward', 'ata-reason', 'ata-rank', 'ata-wide', 'ata-sizes'], partialCredit: 1.25 },
   { assessment: 'u7-closing-task-projections', omitted: ['line-error'], partialCredit: 0.25 },
   { assessment: 'u7-closing-task-projections', omitted: ['plane-error'], partialCredit: 0.25 },
+  // Find the plane projection without relating the chosen coefficients to the normal equations.
+  { assessment: 'u7-closing-task-projections', omitted: ['plane-normal', 'plane-error'], partialCredit: 1.5 },
+  // Check only one projection, or test the plane residual against just one column.
   { assessment: 'u7-closing-task-projections', omitted: ['line-error', 'plane-error'], partialCredit: 3.5 },
   { assessment: 'u7-closing-task-projections', omitted: ['pmat-derive'], partialCredit: 0.75 },
   // The two former closing tasks of least squares and Gram-Schmidt are three tasks with the same steps since the cut
@@ -218,17 +276,23 @@ const omissionTrials: Array<{
   { assessment: 'u8-closing-task-orthonormal-directions-trial', omitted: ['onc-backward', 'onc-inverse', 'onc-weight'] },
   // Complete Q and compare lengths, but neither solve with its orthonormal columns nor extract the weight.
   { assessment: 'u8-closing-task-orthonormal-directions-trial', omitted: ['onc-inverse', 'onc-weight'], partialCredit: 0.25 },
+  // Recover the weight as well, but never use the orthonormal columns to solve the system.
+  { assessment: 'u8-closing-task-orthonormal-directions-trial', omitted: ['onc-backward', 'onc-inverse', 'onc-weight'], partialCredit: 1.5 },
   { assessment: 'u8-closing-task-gram-schmidt-trial', omitted: ['gs-second', 'gs-third', 'gs-unit'] },
   // Check and normalize stated remainders without deriving either one.
   { assessment: 'u8-closing-task-gram-schmidt-trial', omitted: ['gs-second', 'gs-third'], partialCredit: 0.5 },
   { assessment: 'u8-closing-task-gram-schmidt-trial', omitted: ['qr-r', 'qr-scale'], partialCredit: 0.25 },
   { assessment: 'u8-closing-task-gram-schmidt-trial', omitted: ['qr-derive', 'qr-least'], partialCredit: 0.5 },
+  // Extract both factors of two but leave the remaining row unsplit.
   { assessment: 'u9-closing-task-properties', omitted: ['prop-sum'], partialCredit: 0.25 },
+  // Find both triangular forms but never account for the sign change due to the row swap.
   { assessment: 'u9-closing-task-properties', omitted: ['elim-value'], partialCredit: 0.25 },
+  // Use products and transposition without connecting inversion to the reciprocal determinant.
   { assessment: 'u9-closing-task-properties', omitted: ['prod-product', 'prod-inverse'], partialCredit: 0.5 },
   { assessment: 'u9-closing-task-properties', omitted: ['big-value'], partialCredit: 0.5 },
   { assessment: 'u9-closing-task-cofactors', omitted: ['cof-value', 'cof-backward'] },
   { assessment: 'u9-closing-task-cofactors', omitted: ['inv-inverse'] },
+  // Prove the off-diagonal case of the adjugate identity and check only one diagonal entry.
   { assessment: 'u9-closing-task-cofactors', omitted: ['inv-offdiag'], partialCredit: 0.25 },
   { assessment: 'u9-closing-task-cofactors', omitted: ['cramer-reason'] },
   { assessment: 'u9-closing-task-cofactors', omitted: ['cramer-x3', 'cramer-x1', 'cramer-backward', 'cramer-reason'], partialCredit: 0.75 },
@@ -238,12 +302,18 @@ const omissionTrials: Array<{
   { assessment: 'part-2-exam', omitted: ['proj-eigen'], partialCredit: 0.25 },
   { assessment: 'part-2-exam', omitted: ['proj-inverse', 'proj-orthogonal', 'proj-reflection'] },
   // Justify the invertibility condition alone without constructing the inverse, orthogonal pairs or reflection.
+  // Even a correct inverse alone leaves orthogonality and the action of the reflection unproved.
   { assessment: 'part-2-exam', omitted: ['proj-inverse', 'proj-orthogonal', 'proj-reflection'], partialCredit: 0.25 },
   { assessment: 'part-2-exam', omitted: ['rec-corner-split'], partialCredit: 0.25 },
   { assessment: 'part-2-exam', omitted: ['rec-corner', 'rec-corner-split', 'rec-corner-growth'] },
+  // Derive the recurrence and the formula for U_n but never explain when the growing mode vanishes.
+  { assessment: 'part-2-exam', omitted: ['rec-corner', 'rec-corner-split', 'rec-corner-growth'], partialCredit: 0.25 },
   { assessment: 'part-2-exam', omitted: ['vol-height', 'vol-qr'] },
   { assessment: 'part-2-exam', omitted: ['vol-height', 'vol-qr'], partialCredit: 0.75 },
+  // Use |det Q| = 1 for the square factor without establishing the area identity for rectangular G.
   { assessment: 'part-2-exam', omitted: ['vol-gram', 'vol-qr'], partialCredit: 0.5 },
+  // Find the area and height geometrically without the QR volume check. The shared step counts only once.
+  { assessment: 'part-2-exam', omitted: ['vol-gram', 'vol-height', 'vol-qr'], partialCredit: 1.25 },
   { assessment: 'part-3-exam', omitted: ['cmp-range'], partialCredit: 1 },
   { assessment: 'part-3-exam', omitted: ['cmp-range', 'cmp-pairs'] },
   { assessment: 'part-3-exam', omitted: ['run-criteria'], partialCredit: 0.75 },
@@ -253,27 +323,36 @@ const omissionTrials: Array<{
   { assessment: 'part-3-exam', omitted: ['bas-pinv'] },
   { assessment: 'part-3-exam', omitted: ['bas-pinv'], partialCredit: 0.75 },
   { assessment: 'part-1-exam', omitted: ['rebuild-relations', 'rebuild-columns', 'rebuild-check'] },
+  // Verify a single matrix without establishing that its third column can vary.
   { assessment: 'part-1-exam', omitted: ['rebuild-choose'], partialCredit: 0.5 },
   { assessment: 'part-1-exam', omitted: ['factor-general', 'factor-condition'], partialCredit: 0.25 },
   // Without a concrete solution family through the factors the six steps on C and D keep at most 1.25 together.
   { assessment: 'part-1-exam', omitted: ['factor-reason', 'factor-special', 'factor-substitute', 'factor-complete', 'factor-general', 'factor-condition'], partialCredit: 1.25 },
+  // Verify just one counterexample, on equal column spaces or on equal range and nullspace.
   { assessment: 'part-1-exam', omitted: ['judge-column', 'judge-four'], partialCredit: 1.5 },
   { assessment: 'part-1-exam', omitted: ['judge-three', 'judge-four', 'judge-even'] },
+  // Add four to each eigenvalue without proving that the eigendirections persist.
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-values', 'shift-vectors'] },
+  // Verify only the image direction or only the kernel directions of the rank-one map.
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['eig-rank-u', 'eig-rank-plane'] },
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['char-poly'] },
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['char-poly', 'char-vectors'], partialCredit: 0.25 },
+  // Determine the eigenvalue pair but never use the invariants to recover the missing entry.
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['trace-pair', 'trace-backward'] },
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-reason'], partialCredit: 0.25 },
   { assessment: 'u10-closing-task-diagonalization', omitted: ['rep-geometric'], partialCredit: 0.25 },
+  // Verify only one eigendirection and derive the powers independently.
   { assessment: 'u10-closing-task-diagonalization', omitted: ['diag-check'], partialCredit: 0.25 },
   { assessment: 'u10-closing-task-diagonalization', omitted: ['pow-formula'], partialCredit: 0.25 },
   { assessment: 'u10-closing-task-diagonalization', omitted: ['pow-formula', 'pow-entry', 'pow-steady'] },
+  // Derive the power formula without explaining which mode survives at the positive boundary.
+  { assessment: 'u10-closing-task-diagonalization', omitted: ['pow-formula', 'pow-entry', 'pow-steady'], partialCredit: 0.25 },
   { assessment: 'u10-closing-task-diagonalization', omitted: ['de-formula'], partialCredit: 0.25 },
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-pair', 'shift-reason'] },
   { assessment: 'u11-closing-task-markov', omitted: ['chain-uk'] },
   { assessment: 'u11-closing-task-differential-equations', omitted: ['exp-rate', 'exp-backward'] },
   // Read C = -4 from the initial value alone without relating either derivative to the rate.
+  // Differentiating the sum alone or doing only the reverse calculation has the same ceiling.
   { assessment: 'u11-closing-task-differential-equations', omitted: ['exp-rate', 'exp-backward'], partialCredit: 0.25 },
   { assessment: 'u11-closing-task-differential-equations', omitted: ['sys-solution'], partialCredit: 0.25 },
   { assessment: 'u11-closing-task-differential-equations', omitted: ['mexp-build'], partialCredit: 0.5 },
@@ -281,8 +360,10 @@ const omissionTrials: Array<{
   { assessment: 'u11-closing-task-differential-equations', omitted: ['ode-solution'], partialCredit: 0.25 },
   { assessment: 'u11-closing-task-differential-equations', omitted: ['ode-system', 'ode-eigen', 'ode-solution'] },
   { assessment: 'u11-closing-task-markov', omitted: ['markov-size'], partialCredit: 0.5 },
+  // Obtain the stationary ratio but never turn it into absolute counts.
   { assessment: 'u11-closing-task-markov', omitted: ['chain-balance'], partialCredit: 0.25 },
   { assessment: 'u11-closing-task-markov', omitted: ['chain-uk'], partialCredit: 1.25 },
+  // Exhibit both bases for a scalar matrix without ruling out distinct eigenvalues.
   { assessment: 'u12-closing-task-symmetric', omitted: ['sym-perp'], partialCredit: 0.5 },
   { assessment: 'u12-closing-task-symmetric', omitted: ['sym-real', 'sym-perp', 'sym-repeat'] },
   { assessment: 'u12-closing-task-symmetric', omitted: ['spec-pieces'], partialCredit: 0.5 },
@@ -290,13 +371,16 @@ const omissionTrials: Array<{
   { assessment: 'u12-closing-task-symmetric', omitted: ['piv-count', 'piv-shift', 'piv-between'] },
   { assessment: 'u12-closing-task-positive-definite', omitted: ['pd-three'], partialCredit: 0.25 },
   { assessment: 'u12-closing-task-positive-definite', omitted: ['pd-three', 'pd-energy', 'pd-border-pair'] },
+  // Establish a trivial common kernel without relating it to positive definiteness.
   { assessment: 'u12-closing-task-positive-definite', omitted: ['build-two'], partialCredit: 0.25 },
   { assessment: 'u12-closing-task-positive-definite', omitted: ['build-ata', 'build-shift', 'build-two'] },
   { assessment: 'u12-closing-task-positive-definite', omitted: ['ell-axes'], partialCredit: 0.5 },
   { assessment: 'u12-closing-task-positive-definite', omitted: ['ell-axes', 'ell-ends', 'ell-scale'] },
   { assessment: 'u12-closing-task-positive-definite', omitted: ['ell-backward'], partialCredit: 0.25 },
+  // Check PM = MR without establishing that M is invertible.
   { assessment: 'u13-closing-task-similar', omitted: ['sim-connect', 'sim-check'], partialCredit: 0.5 },
   { assessment: 'u13-closing-task-similar', omitted: ['sim-connect', 'sim-check'] },
+  // Identify only the repeated (2,1) block pattern and miss the block of size three.
   { assessment: 'u13-closing-task-similar', omitted: ['jor-blocks'], partialCredit: 0.25 },
   { assessment: 'u13-closing-task-similar', omitted: ['jor-blocks', 'jor-similar'] },
   { assessment: 'u13-closing-task-similar', omitted: ['jor-chain', 'jor-check'], partialCredit: 0.5 },
@@ -316,6 +400,8 @@ const omissionTrials: Array<{
   // its ID and short key, compression has its own task.
   { assessment: 'u14-closing-task-compression', omitted: ['comp-orth-keep'], partialCredit: 0.25 },
   { assessment: 'u14-closing-task-compression', omitted: ['comp-single'], partialCredit: 0.25 },
+  // Expand the nonorthogonal cross term without explaining why the orthogonal pair has none.
+  { assessment: 'u14-closing-task-compression', omitted: ['comp-single', 'comp-why'], partialCredit: 1.25 },
   { assessment: 'u14-closing-task-compression', omitted: ['comp-pair', 'comp-single'] },
   { assessment: 'u14-closing-task-compression', omitted: ['comp-coeffs', 'comp-pieces', 'comp-pair', 'comp-size', 'comp-single', 'comp-closest', 'comp-why'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-left'], partialCredit: 0.25 },
@@ -326,6 +412,8 @@ const omissionTrials: Array<{
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-left', 'pinv-other'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-right', 'pinv-row'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-matrix', 'pinv-solve', 'pinv-diag'] },
+  // Find the shortest fit for the given data without deriving the action of the pseudoinverse on arbitrary data.
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-matrix', 'pinv-solve', 'pinv-diag'], partialCredit: 0.5 },
   { assessment: 'u15-closing-task-complex', omitted: ['un-backward'] },
   { assessment: 'u15-closing-task-complex', omitted: ['un-inverse'] },
   { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth'] },
@@ -333,14 +421,18 @@ const omissionTrials: Array<{
   { assessment: 'u15-closing-task-complex', omitted: ['cv-orth', 'cv-backward', 'cv-project', 'un-eigen'] },
   { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth', 'he-skew'] },
   { assessment: 'u15-closing-task-fourier', omitted: ['fm-coeff'] },
+  // Check the six generated roots without showing that the list is exhaustive.
   { assessment: 'u15-closing-task-complex', omitted: ['cn-roots-why'], partialCredit: 0.25 },
   { assessment: 'u15-closing-task-complex', omitted: ['un-backward'], partialCredit: 0.25 },
   { assessment: 'u15-closing-task-complex', omitted: ['un-inverse'], partialCredit: 0.25 },
   { assessment: 'u15-closing-task-complex', omitted: ['he-orth'], partialCredit: 0.25 },
+  // Give only norms and an abstract unitarity argument, with no concrete mixed inner product.
   { assessment: 'u15-closing-task-complex', omitted: ['cv-orth', 'cv-backward', 'cv-project', 'un-eigen'], partialCredit: 0.25 },
   { assessment: 'u15-closing-task-fourier', omitted: ['fs-closest'], partialCredit: 0.25 },
   { assessment: 'u15-closing-task-fourier', omitted: ['fm-general'], partialCredit: 0.25 },
+  // Use the inverse formula for the measurements without deriving it.
   { assessment: 'u15-closing-task-fourier', omitted: ['fm-coeff'], partialCredit: 0.25 },
+  // Apply the twiddle factors before the two F3 products and stop before evaluating either product.
   { assessment: 'u15-closing-task-fourier', omitted: ['fft-combine'], partialCredit: 0.25 },
   { assessment: 'u15-closing-task-fourier', omitted: ['fft-split', 'fft-combine'] },
   { assessment: 'u15-closing-task-fourier', omitted: ['fs-norm', 'fs-distance', 'fs-backward', 'fs-built', 'fs-closest'], partialCredit: 0.25 },
