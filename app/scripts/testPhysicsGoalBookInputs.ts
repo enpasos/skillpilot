@@ -4282,6 +4282,25 @@ function checkNationalPhysicsCourse(path: string) {
   assert(profile && courseLevels[profile] && !livePhysicsProfiles.has(profile), path)
   livePhysicsProfiles.add(profile)
   const expected = new Set(physicsCourse.decks[profile])
+  // Check direct homes independently of the generator. A deck shared by several
+  // blocks belongs to their grade or semester, never to one of the blocks alone.
+  const decksByUnit = new Map<string, string>()
+  const expectDeck = (unitId: string, deckId: string, offered: boolean) => {
+    assert.equal(expected.has(deckId), offered, view.viewId + ': ' + deckId)
+    if (!offered) return
+    const units = collectCompositionStructures(view.rootNodes, unitId)
+    assert.equal(units.length, 1, unitId)
+    const entries = units[0].children.filter(node => node.kind === 'goalEntry'
+      && node.goalId === deckId && node.projectionRole !== 'prerequisiteOnly')
+    assert.equal(entries.length, 1, view.viewId + ': ' + deckId + ' in ' + unitId)
+    decksByUnit.set(unitId, deckId)
+  }
+  expectDeck('physics-j8', '616e5896-9ad0-53a4-96ca-4c941aebe431', stage !== 'SekII')
+  expectDeck('e5aeee62-98e5-5e14-a939-1d475ccf2a20', 'c1812ded-4ed2-50af-80ae-7f3e52af9b1a', stage !== 'SekI')
+  expectDeck('7108eee3-95d4-5f99-aeec-c6575259b7a5', '327d1635-b6fe-546d-a779-3c82b57b6f62', stage !== 'SekI')
+  expectDeck('physics-q1', '3701f1c3-aa3d-59e9-8cfc-cac6df053f0c', stage !== 'SekI')
+  expectDeck('c9f3a6ea-6ddf-5589-bda6-83e1eac8ad40', '39eb74b9-41fa-5980-87d9-aaf819d9fc8b', courseProfile === 'LK')
+  expectDeck('45bba9ee-8538-5222-8926-0d5cd4777dca', '3bf7cf08-daa9-556b-9f02-7c83914be8f6', courseProfile === 'LK')
   for (const [phase, opening] of Object.entries(physicsCourse.openingIds)) {
     if (stage === 'CrossStage' || stage === phase) expected.add(opening)
   }
@@ -4289,6 +4308,8 @@ function checkNationalPhysicsCourse(path: string) {
     if (!courseLevels[profile].includes(block.level)) continue
     const ids = block.goalIds.filter(id => !block.plannedGoalIds?.includes(id))
     ids.push(...(block.practiceIds ?? []))
+    const deck = decksByUnit.get(block.id)
+    if (deck) ids.push(deck)
     if (block.taskId) ids.push(block.taskId)
     if (!ids.length) continue
     const units = collectCompositionStructures(view.rootNodes, block.id)

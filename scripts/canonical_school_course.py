@@ -36,6 +36,33 @@ def members(node):
         yield node['goalId']
 
 
+def deck_container(sections, origins):
+    """Descend only while one section holds all the original teaching goals.
+
+    A prerequisite-only excerpt or a course filter can make a mixed deck
+    appear local. Never assign the whole deck based on that fragment.
+    """
+    if not origins:
+        return None
+    for node in sections:
+        if node['kind'] == 'structure' and origins <= set(members(node)):
+            return deck_container(node['children'], origins) or node
+    return None
+
+
+def card_origins(deck):
+    source = deck['extendedData']['vocabularySource']
+    data = read(CATALOG.parent / 'memory-decks' / Path(source).name)
+    if 'srs-deck:' + data['deckId'] not in deck['tags']:
+        raise ValueError(f"{deck['id']}: wrong deck source {source}")
+    origins = set()
+    for card in data['cards']:
+        if not card.get('originGoalIds'):
+            return set()
+        origins.update(card['originGoalIds'])
+    return origins
+
+
 def ordered(keys, need, context):
     """Stable topological order, with only direct dependencies between siblings."""
     keys = list(keys)
@@ -260,7 +287,19 @@ class Course:
             deck_ids = self.data['decks'][profile]
             for g in deck_ids:
                 if g not in placed and (not lower or g in self.data['decks']['seki']):
-                    children.append(target(g))
+                    # Use regular targets only, before adding preparations.
+                    destination = deck_container(times, card_origins(self.goals[g]))
+                    container = destination['children'] if destination else children
+                    entry = target(g)
+                    label = self.data.get('deckLabels', {}).get(g)
+                    if label:
+                        entry['displayLabel'] = label
+                    # Keep the closing task last, even when adding a second deck.
+                    if destination and (blocks.get(destination['id'], {}).get('taskId')
+                                        or folders.get(destination['id'], {}).get('closingTaskId')):
+                        container.insert(len(container) - 1, entry)
+                    else:
+                        container.append(entry)
                     placed.add(g)
             if self.subject == 'math':
                 key = 'sek1' if lower else ('sek2-' + track if stage == 'CrossStage' else 'sek-ii')

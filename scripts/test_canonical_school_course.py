@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """Contracts shared by the national course projections and their source blocks."""
 import unittest
+from unittest.mock import patch
 from copy import deepcopy
 
-from canonical_school_course import CATALOG, LOWER, UPPER, Course, course, ordered, project, read
+from canonical_school_course import CATALOG, LOWER, UPPER, Course, card_origins, course, deck_container, ordered, project, read
 
 SUBJECTS = ('mathematik', 'physik')
 
@@ -94,6 +95,55 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                     shared = first.keys() & use.keys()
                     self.assertTrue(shared)
                     self.assertFalse({g for g in shared if first[g] > use[g]})
+
+    def test_decks_follow_complete_origins_in_each_national_profile(self):
+        for subject in SUBJECTS:
+            source = course(subject)
+            for view in views(subject).values():
+                root, = view['rootNodes']
+                entries = {row['goalId']: (row, path) for row, path in leaves(root)
+                           if row.get('projectionRole') != 'prerequisiteOnly'}
+                decks = {d for profile in source.data['decks'].values() for d in profile}
+                for goal in entries.keys() & decks:
+                    row, path = entries[goal]
+                    data = source.goals[goal]['extendedData']
+                    cards = read(CATALOG.parent / 'memory-decks' / data['vocabularySource'].rsplit('/', 1)[-1])['cards']
+                    origins = {g for card in cards for g in card['originGoalIds']}
+                    with self.subTest(view=view['viewId'], deck=goal):
+                        # A missing origin can belong to a different profile.
+                        # A shared deck spanning stages keeps its original stage.
+                        trails = [entries[g][1] for g in origins if g in entries]
+                        joint = []
+                        if origins and len(trails) == len(origins):
+                            for group in zip(*trails):
+                                if len(set(group)) != 1:
+                                    break
+                                joint.append(group[0])
+                        if len(joint) > 2:
+                            self.assertEqual(path, tuple(joint))
+                        else:
+                            self.assertEqual(len(path), 2)
+                        if goal in source.data.get('deckLabels', {}):
+                            self.assertEqual(row['displayLabel'], source.data['deckLabels'][goal])
+
+    def test_deck_shared_by_two_blocks_precedes_the_folder_task(self):
+        source = course('physik')
+        folder = next(f for f in source.data['folders']['gk'] if f.get('closingTaskId'))
+        origins = {source.blocks[b]['goalIds'][0] for b in folder['children']}
+        deck = source.data['decks']['sekii-gk'][-1]
+        # Model a deck whose prerequisites are the same goals as its origins.
+        with (patch.dict(source.requires, {deck: origins}),
+              patch('canonical_school_course.card_origins',
+                    side_effect=lambda g: origins if g['id'] == deck else card_origins(g))):
+            root, = source.project(views('physik')['SekII', 'GK'])['rootNodes']
+        direct = [row['goalId'] for row, path in leaves(root) if path[-1] == folder['id']]
+        self.assertEqual(direct[-2:], [deck, folder['closingTaskId']])
+
+    def test_an_incomplete_deck_has_no_local_home(self):
+        section = {'kind': 'structure', 'children': [{'kind': 'goalEntry', 'goalId': 'a'}]}
+        self.assertIs(deck_container([section], {'a'}), section)
+        self.assertIsNone(deck_container([section], {'a', 'missing'}))
+        self.assertIsNone(deck_container([section], set()))
 
     def test_invalid_assignments(self):
         for subject in SUBJECTS:
