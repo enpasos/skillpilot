@@ -52,10 +52,10 @@ export const MODES = { manual: false, autopilot: true }
 export const CARD_RATING = 'known'
 const MAX_CARDS = 20
 export const DEFAULT_MAX_LOAD = 13
-const MAX_PARALLEL = 2
+const MAX_PARALLEL = 6
 const USAGE = 'Usage: node scripts/claude_block_walkthrough.mjs check [--block ID|LABEL]'
   + ' | run --block ID|LABEL [--mode manual|autopilot|both] [--model ID] [--learner-model ID] [--claude-bin PATH] [--out-dir tmp/PATH] [--no-evidence]'
-  + ' | batch [--blocks all|LABEL,...] [--modes manual,autopilot] [--parallel 1|2] [--max-load N] [--batch-dir tmp/PATH] [--detach] [--manage-backend] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
+  + ' | batch [--blocks all|LABEL,...] [--modes manual,autopilot] [--parallel 1-6] [--max-load N] [--batch-dir tmp/PATH] [--detach] [--manage-backend] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
   + ' | batch-status --batch-dir tmp/PATH'
 const PRODUCT_WORDS = /skillpilot|learningsessionid|lernen starten|set_skillpilot|musterlösung:/iu
 /**

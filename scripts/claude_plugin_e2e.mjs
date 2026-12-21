@@ -257,6 +257,10 @@ export function createEventCollector(candidateName, onRateLimit) {
 }
 
 /** One headless Claude Code process per scenario; turns arrive as stream-json user messages. */
+/** Claude Code moves a tool result above its own token limit into a file, claude.ai shows it to the model. The higher
+ * limit keeps the coach context of a long closing task inside the conversation, as in the real host. */
+const HOST_ENVIRONMENT = { ENABLE_CLAUDEAI_MCP_SERVERS: 'false', MAX_MCP_OUTPUT_TOKENS: '120000' }
+
 export class HostSession {
   constructor({ cli, model, pluginDirectory, workspace, systemPrompt, maxBudgetUsd, candidate, turnTimeoutMs, onRateLimit }) {
     this.turnTimeoutMs = turnTimeoutMs
@@ -268,7 +272,7 @@ export class HostSession {
       '--allowedTools', connector, 'Skill', 'Read',
       '--disallowedTools', ...APP_ONLY_TOOLS.map(tool => `${connector}__${tool}`),
       '--max-budget-usd', String(maxBudgetUsd)]
-    this.child = spawn(cli.path, args, { cwd: workspace, env: childEnvironment(process.env, { ENABLE_CLAUDEAI_MCP_SERVERS: 'false' }), stdio: ['pipe', 'pipe', 'pipe'] })
+    this.child = spawn(cli.path, args, { cwd: workspace, env: childEnvironment(process.env, HOST_ENVIRONMENT), stdio: ['pipe', 'pipe', 'pipe'] })
     this.stderr = ''
     this.child.stderr.on('data', chunk => { this.stderr = `${this.stderr}${chunk}`.slice(-4000) })
     this.waiting = null
