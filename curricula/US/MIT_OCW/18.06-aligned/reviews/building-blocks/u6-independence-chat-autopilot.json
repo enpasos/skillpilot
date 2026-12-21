@@ -1,0 +1,1531 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "e96ffbb9-7d54-5276-b036-addc69c6d974",
+  "label": "u6-independence",
+  "title": "Lineare Unabhängigkeit, Basis und Dimension",
+  "taskId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+  "contentSha256": "sha256:8d4e1bb5f2a39cb0ef0dbea311e507c7f246bb3379293116304546d9097c37ce",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 8 turn(s) (turn 9: ℝ ³; turn 10: ℝ ³ ₁ ₂; turn 11: ≠; turn 13: ℝ ⁴; turn 14: ⱼ; turn 18: ≠ ₁ ₂ ℝ ³ ₃; turn 19: ℝ ³ ₁ ₂ ⁵ ⁿ ᵀ; turn 20: ≠ ₙ ₁ ₂)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+          "turn": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+          "turn": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "stoppedAtGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        17,
+        18
+      ],
+      "presentedInTurn": 17,
+      "taskCoverage": 1,
+      "handedInTurn": 18,
+      "evaluatedInTurn": 18,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.016,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        18
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 18,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:b45433dd6c2677c24b6b4c4874bab594f8557b49ebff0e6b0445348fbcac2355",
+        "rubricRevision": "sha256:ab34d1ceb134366e1ebd4e4a2a463b2a54da57e4c996cb810f4cd5656d2dc136",
+        "fingerprint": "sha256:0d0e44040ef6ed62ab22755989aacc133d1949b43408b51e52d771df257271e4",
+        "passedAt": "2026-12-21T06:32:30.317271Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        19,
+        20
+      ],
+      "nextGoalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 11,
+      "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 16,
+      "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 20,
+      "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "focusGoalIds": [
+        "e96ffbb9-7d54-5276-b036-addc69c6d974"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": false,
+        "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": false,
+        "5f240566-e802-56df-8a49-cb317cf5b360": false,
+        "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": false
+      },
+      "closingTask": {
+        "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+      "focusGoalIds": [
+        "e96ffbb9-7d54-5276-b036-addc69c6d974"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": true,
+        "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": true,
+        "5f240566-e802-56df-8a49-cb317cf5b360": false,
+        "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": false
+      },
+      "closingTask": {
+        "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+      "focusGoalIds": [
+        "e96ffbb9-7d54-5276-b036-addc69c6d974"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": true,
+        "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": true,
+        "5f240566-e802-56df-8a49-cb317cf5b360": false,
+        "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": false
+      },
+      "closingTask": {
+        "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+      "focusGoalIds": [
+        "b79acd45-f20f-5935-a312-8f10a2113a02"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": true,
+        "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": true,
+        "5f240566-e802-56df-8a49-cb317cf5b360": true,
+        "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": true
+      },
+      "closingTask": {
+        "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:b45433dd6c2677c24b6b4c4874bab594f8557b49ebff0e6b0445348fbcac2355",
+            "rubricRevision": "sha256:ab34d1ceb134366e1ebd4e4a2a463b2a54da57e4c996cb810f4cd5656d2dc136",
+            "fingerprint": "sha256:0d0e44040ef6ed62ab22755989aacc133d1949b43408b51e52d771df257271e4",
+            "passedAt": "2026-12-21T06:32:30.317271Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "ec7fa52b-ea83-5d14-a19b-002887c2d941": "Abschlussaufgabe · Lineare Unabhängigkeit, Basis und Dimension",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "Die allgemeine Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$ angeben",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 2.3193,
+    "learnerUsd": 1.0541,
+    "totalUsd": 3.3734
+  },
+  "durationSeconds": 431,
+  "startedAt": "2026-12-21T06:26:24.749Z",
+  "finishedAt": "2026-12-21T06:33:36.207Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Entscheiden, ob Vektoren linear unabhängig sind\n\nDarum geht's: Vektoren $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ heißen **linear unabhängig**, wenn sich der Nullvektor nur auf die „langweilige“ Art kombinieren lässt:\n\n$$c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n = \\mathbf{0} \\;\\Rightarrow\\; c_1 = \\dots = c_n = 0.$$\n\nFindest du dagegen Koeffizienten, die nicht alle null sind und trotzdem $\\mathbf{0}$ ergeben, sind die Vektoren **linear abhängig**.\n\nHier kommt dein Vorwissen ins Spiel: Du kannst schon die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen. Schreibst du die Vektoren als Spalten in eine Matrix $A$, dann ist jede Linearkombination einfach $A\\mathbf{c}$. Die Frage „unabhängig?“ wird damit zu: **Enthält der Nullraum $N(A)$ nur den Nullvektor?**\n\n**Zum Einstieg eine Frage an dich:**\nNimm $\\mathbf{v}_1 = (1, 2)$, $\\mathbf{v}_2 = (3, 6)$ und $\\mathbf{v}_3 = (1, 0)$ im $\\mathbf{R}^2$.\n\n1. Sind $\\mathbf{v}_1$ und $\\mathbf{v}_2$ allein linear unabhängig? Falls nicht, gib eine konkrete Kombination an, die $\\mathbf{0}$ ergibt.\n2. Ohne viel zu rechnen: Was kannst du über alle drei Vektoren zusammen sagen, und warum?\n\nSchreib einfach deine Idee auf. Wenn du lieber erst eine ausführlichere Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 15
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Nein, v₁ und v₂ sind linear abhängig. Es gilt v₂ = 3·v₁, denn 3·(1, 2) = (3, 6). Eine Kombination, die 0 ergibt:\n\n3·v₁ − 1·v₂ = (3, 6) − (3, 6) = (0, 0).\n\nDie Koeffizienten (3, −1) sind nicht alle null, also ist es eine nichttriviale Kombination.\n\nAls Matrix mit den Vektoren als Spalten: A = [[1, 3], [2, 6]]. Der Vektor c = (3, −1) liegt im Nullraum: 1·3 + 3·(−1) = 0 und 2·3 + 6·(−1) = 0. Stimmt.\n\n**2.** Alle drei zusammen sind auch linear abhängig. Man kann einfach 0·v₃ dazunehmen: 3·v₁ − 1·v₂ + 0·v₃ = 0, und das ist weiterhin nichttrivial. Außerdem sind es drei Vektoren im R², und ich glaube, im R² kann es höchstens 2 unabhängige Vektoren geben. Bei A mit 2 Zeilen und 3 Spalten gibt es mindestens eine freie Variable, also ist der Nullraum nicht nur {0}.\n\nIst meine Begründung mit der freien Variablen richtig, oder reicht schon das erste Argument?",
+      "coach": [
+        "Sehr gut, beide Antworten stimmen, und du hast sauber begründet.\n\n**Zu deiner Frage:** Beide Argumente sind richtig, und jedes reicht für sich allein.\n\n- **Erstes Argument (Teilmenge):** Sind einige der Vektoren schon abhängig, bleibt die ganze Menge abhängig. Du nimmst die übrigen Vektoren einfach mit Koeffizient $0$ dazu, und die Kombination bleibt nichttrivial. Das klappt hier, weil du die Abhängigkeit von $\\mathbf{v}_1, \\mathbf{v}_2$ schon kennst.\n- **Zweites Argument (freie Variable):** Das ist das allgemeinere. Es funktioniert auch dann, wenn du keine abhängige Teilmenge siehst. Bei $A$ mit $m = 2$ Zeilen und $n = 3$ Spalten gibt es höchstens 2 Pivots, also mindestens eine freie Variable. Die zugehörige Basislösung ist ein Vektor $\\neq \\mathbf{0}$ in $N(A)$. Allgemein gilt: **Mehr als $m$ Vektoren aus $\\mathbf{R}^m$ sind immer linear abhängig.** Dein „ich glaube“ darfst du also streichen.\n\n**Damit ist diese Aufgabe abgeschlossen.** Gezeigt hast du: Abhängigkeit über ein Vielfaches erkennen, sie als Nullraumvektor deuten und das Argument „$n > m$“. Noch offen ist der Fall, in dem man nichts „sieht“: Keine zwei Vektoren sind Vielfache voneinander, und du musst wirklich mit Elimination entscheiden, ob nur die triviale Kombination $\\mathbf{0}$ ergibt.\n\n**Neue Aufgabe:**\nGegeben sind im $\\mathbf{R}^3$ die Vektoren\n\n$$\\mathbf{w}_1 = (1, 0, 2), \\quad \\mathbf{w}_2 = (2, 1, 3), \\quad \\mathbf{w}_3 = (0, 1, h).$$\n\na) Für welchen Wert von $h$ sind die drei Vektoren linear abhängig? Gib für diesen Fall eine konkrete nichttriviale Kombination an, die $\\mathbf{0}$ ergibt.\nb) Begründe, warum sie für alle anderen Werte von $h$ linear unabhängig sind.\nc) Keine zwei der Vektoren liegen auf einer gemeinsamen Geraden durch $\\mathbf{0}$. Warum reicht diese Beobachtung trotzdem nicht, um Unabhängigkeit zu folgern?\n\nWenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 12.2,
+        "learner": 6.8
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich schreibe die Vektoren als Spalten in A und eliminiere:\n\nA = [[1, 2, 0], [0, 1, 1], [2, 3, h]]\n\n- Z3 − 2·Z1 ergibt (0, −1, h).\n- Dann Z3 + Z2 ergibt (0, 0, h + 1).\n\nDie Stufenform ist [[1, 2, 0], [0, 1, 1], [0, 0, h+1]]. Die dritte Spalte hat nur dann keinen Pivot, wenn h + 1 = 0 ist. Die Vektoren sind also genau für **h = −1** linear abhängig.\n\nKonkrete Kombination für h = −1, also w₃ = (0, 1, −1): c₃ ist die freie Variable, ich setze c₃ = 1.\n- Zeile 2: c₂ + c₃ = 0, also c₂ = −1.\n- Zeile 1: c₁ + 2c₂ = 0, also c₁ = 2.\n\nProbe: 2·(1, 0, 2) − (2, 1, 3) + (0, 1, −1) = (2, 0, 4) + (−2, −1, −3) + (0, 1, −1) = (0, 0, 0). Das stimmt. Auch Zeile 3 passt: 4 − 3 − 1 = 0.\n\n**b)** Für h ≠ −1 ist h + 1 ≠ 0, also hat jede der drei Spalten einen Pivot. Dann gibt es keine freie Variable. Aus A·c = 0 folgt durch Rückwärtseinsetzen:\n- (h+1)·c₃ = 0, also c₃ = 0.\n- Dann c₂ = 0 und c₁ = 0.\n\nDer Nullraum ist also nur {0}, und die Vektoren sind linear unabhängig.\n\n**c)** Weil Abhängigkeit mehr sein kann als „zwei Vektoren sind Vielfache voneinander“. Bei drei Vektoren kann einer in der Ebene liegen, die von den anderen beiden aufgespannt wird. Genau das passiert hier bei h = −1: Keine zwei Vektoren sind Vielfache voneinander, aber es gilt w₂ = 2w₁ + w₃. Man muss also wirklich die Gleichung A·c = 0 lösen, also eliminieren und nach freien Variablen schauen.",
+      "coach": [
+        "Alles richtig, eine starke Bearbeitung!\n\n- **a)** Die Elimination ist sauber, und das Kriterium „kein Pivot in Spalte 3 ⇔ $h + 1 = 0$“ ist genau der richtige Gedanke. Deine Kombination $2\\mathbf{w}_1 - \\mathbf{w}_2 + \\mathbf{w}_3 = \\mathbf{0}$ hast du über die Basislösung gefunden und vollständig geprüft.\n- **b)** Drei Pivots, keine freie Variable, also $N(A) = \\{\\mathbf{0}\\}$. Das ist die vollständige Begründung, inklusive Rückwärtseinsetzen.\n- **c)** Genau: Abhängigkeit heißt nicht nur „zwei liegen auf einer Geraden“. Ein Vektor kann auch in der Ebene der anderen beiden liegen, wie hier bei $\\mathbf{w}_2 = 2\\mathbf{w}_1 + \\mathbf{w}_3$.\n\nZusammen mit der ersten Aufgabe hast du gezeigt, dass du lineare Unabhängigkeit sicher entscheidest: über Vielfache, mit dem Argument $n > m$ und mit Elimination und Nullraum im nicht offensichtlichen Fall. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist jetzt als gemeistert gespeichert.** 🎉\n\nAls Nächstes käme das Thema **„Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden“**. Es baut direkt auf dem auf, was du gerade gezeigt hast. Möchtest du weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 9.1,
+        "learner": 10.9
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das hat mir sehr geholfen! Ja, ich möchte gern weitermachen und mit dem Thema „Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden“ anfangen.",
+      "coach": [
+        "Schön, dass es dir geholfen hat! Bevor wir mit dem neuen Thema anfangen: In dieser Einheit ist **1 Lernkarte** fällig. Du kannst sie jetzt im Kartenbereich üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann starten wir mit „Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "e96ffbb9-7d54-5276-b036-addc69c6d974",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 7,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Wir können jetzt mit dem Thema „Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden“ starten.",
+      "coach": [
+        "Dein aktives Lernziel: Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden\n\nDu kannst jetzt entscheiden, ob Vektoren **unabhängig** sind. Heute kommt eine zweite Frage dazu: **Reichen sie aus, um einen ganzen Raum zu erreichen?**\n\n**Die zwei Begriffe:**\n- Vektoren **spannen einen Raum auf** (sie bilden ein *Erzeugendensystem*), wenn **jeder** Vektor des Raums eine Linearkombination von ihnen ist. Die Spalten von $A$ spannen zum Beispiel genau den Spaltenraum $C(A)$ auf.\n- Eine **Basis** eines Raums erfüllt beides zugleich: Die Vektoren sind **linear unabhängig** *und* **spannen den Raum auf**. Es gibt also keinen überflüssigen Vektor, und es fehlt keiner.\n\n**Ein Beispiel:** $\\mathbf{u} = (1,1,0)$ und $\\mathbf{w} = (0,2,1)$ sind unabhängig. Sie spannen aber nur eine **Ebene** durch $\\mathbf{0}$ auf, nicht den ganzen $\\mathbf{R}^3$. Den Vektor $(0,0,1)$ erreichst du nicht: Aus $c\\mathbf{u} + d\\mathbf{w} = (0,0,1)$ folgt über die erste Komponente $c = 0$, über die zweite $d = 0$, und dann ist die dritte Komponente $0 \\neq 1$. Für diese Ebene sind $\\mathbf{u}, \\mathbf{w}$ also eine Basis, für den $\\mathbf{R}^3$ nicht.\n\n**Die Abkürzung im quadratischen Fall:** $n$ Vektoren aus $\\mathbf{R}^n$ bilden genau dann eine Basis, wenn die $n \\times n$-Matrix mit diesen Spalten **invertierbar** ist, also $n$ Pivots hat. Dann ist $N(A) = \\{\\mathbf{0}\\}$ (unabhängig), und $A\\mathbf{x} = \\mathbf{b}$ ist für jedes $\\mathbf{b}$ lösbar (aufspannend).\n\n**Deine Einstiegsfrage:**\nGegeben sind im $\\mathbf{R}^3$\n\n$$\\mathbf{a} = (1, 0, 1), \\quad \\mathbf{b} = (0, 1, 1), \\quad \\mathbf{c} = (1, 1, 2), \\quad \\mathbf{d} = (1, 0, 0).$$\n\n1. Spannen $\\mathbf{a}, \\mathbf{b}, \\mathbf{c}$ den $\\mathbf{R}^3$ auf? Bilden sie eine Basis von $\\mathbf{R}^3$? Begründe kurz.\n2. Bilden $\\mathbf{a}, \\mathbf{b}, \\mathbf{d}$ eine Basis von $\\mathbf{R}^3$?\n3. Bilden alle vier Vektoren $\\mathbf{a}, \\mathbf{b}, \\mathbf{c}, \\mathbf{d}$ eine Basis von $\\mathbf{R}^3$? Spannen sie ihn auf?\n\nSchreib deine Überlegungen auf. Wenn du zuerst noch eine Erklärung zu einem Punkt möchtest, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 15.1,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Ich sehe c = a + b: (1,0,1) + (0,1,1) = (1,1,2). Das stimmt. Also sind a, b, c linear abhängig, denn a + b − c = 0.\n\nDamit ist a, b, c keine Basis. Sie spannen auch nicht den R³ auf. Mit A = [a b c] als Spalten eliminiere ich:\nA = [[1,0,1],[0,1,1],[1,1,2]]\nZ3 − Z1 ergibt (0,1,1), dann Z3 − Z2 ergibt (0,0,0).\nEs gibt nur 2 Pivots, Spalte 3 ist frei. Der Spaltenraum ist also nur eine Ebene. Zum Beispiel ist (0,0,1) nicht erreichbar: Aus ca + db = (0,0,1) folgt aus Zeile 1 c = 0, aus Zeile 2 d = 0, und Zeile 3 ergibt 0 ≠ 1.\n\n**2.** A = [a b d] = [[1,0,1],[0,1,0],[1,1,0]]\nZ3 − Z1 ergibt (0,1,−1), dann Z3 − Z2 ergibt (0,0,−1).\nStufenform: [[1,0,1],[0,1,0],[0,0,−1]]. Das sind 3 Pivots, also ist A invertierbar. Damit sind a, b, d linear unabhängig und spannen den R³ auf. Ja, sie bilden eine Basis.\n\n**3.** Vier Vektoren im R³ sind nie linear unabhängig (n > m), denn es gibt mindestens eine freie Variable. Konkret: a + b − c + 0·d = 0. Also keine Basis.\n\nSie spannen den R³ aber auf, denn schon a, b, d allein spannen ihn auf, und weitere Vektoren dazuzunehmen erweitert den Raum nicht, sie verkleinern ihn auch nicht. Das System ist aufspannend, aber überbestimmt, c ist überflüssig.\n\nPasst das so, vor allem die Begründung in 3?",
+      "coach": [
+        "Ja, das passt alles, und die Begründungen sind sauber:\n\n- **1.** Richtig. Die Abhängigkeit $\\mathbf{a} + \\mathbf{b} - \\mathbf{c} = \\mathbf{0}$ hast du gefunden, und der Gegenbeweis mit $(0,0,1)$ ist stichhaltig. Nur 2 Pivots: keine Basis, nicht aufspannend.\n- **2.** Richtig. Drei Pivots, also ist $A$ invertierbar und $\\mathbf{a}, \\mathbf{b}, \\mathbf{d}$ bilden eine Basis von $\\mathbf{R}^3$.\n- **3.** Deine Begründung stimmt. Weil $\\mathbf{a}, \\mathbf{b}, \\mathbf{d}$ schon aufspannen, tun es alle vier erst recht. Die Linearkombinationen einer größeren Menge umfassen alle der kleineren. Wegen $n > m$ sind sie aber abhängig, also keine Basis. Eine kleine Korrektur beim Begriff: „**überbestimmt**“ sagt man eher bei Gleichungssystemen mit mehr Gleichungen als Unbekannten. Für ein Erzeugendensystem mit überflüssigem Vektor sagt man **„nicht minimal“** bzw. „linear abhängiges Erzeugendensystem“. In der Sache hast du recht: $\\mathbf{c}$ ist überflüssig.\n\n**Diese Aufgabe ist damit abgeschlossen.** Gezeigt hast du alle drei Fälle im $\\mathbf{R}^3$: aufspannend und Basis, weder noch, und aufspannend ohne Basis. Noch offen ist der Teil „Basis **eines Unterraums**“: Vektoren, die nicht den ganzen $\\mathbf{R}^n$ aufspannen, können trotzdem eine Basis des Raums sein, den sie aufspannen.\n\n**Kurze Abschlussaufgabe:**\nSei $E$ die Ebene im $\\mathbf{R}^3$, die von $\\mathbf{a} = (1,0,1)$, $\\mathbf{b} = (0,1,1)$ und $\\mathbf{c} = (1,1,2)$ aus Teil 1 aufgespannt wird.\n\n1. Gib eine Basis von $E$ an und begründe, warum sie eine ist (beide Eigenschaften!).\n2. Liegt $\\mathbf{p} = (2, -1, 1)$ in $E$? Falls ja, schreib $\\mathbf{p}$ als Kombination deiner Basisvektoren.\n3. Für welchen Wert von $t$ ergänzt der Vektor $(1, 2, t)$ deine Basis aus 1. **nicht** zu einer Basis von $\\mathbf{R}^3$?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 13.1,
+        "learner": 7
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Basis von E: a = (1,0,1) und b = (0,1,1).\n\n- Unabhängig: c₁a + c₂b = 0 ergibt in Zeile 1 c₁ = 0 und in Zeile 2 c₂ = 0. Also nur die triviale Kombination.\n- Aufspannend: E wird von a, b, c erzeugt, und c = a + b. Jede Kombination αa + βb + γc ist also gleich (α+γ)a + (β+γ)b. a, b spannen damit ganz E auf.\n\nAlso ist (a, b) eine Basis von E, und dim E = 2.\n\n**2.** Ich suche x·a + y·b = (2, −1, 1):\n- Zeile 1: x = 2\n- Zeile 2: y = −1\n- Zeile 3: x + y = 2 − 1 = 1 ✓.\n\nZeile 3 passt, also liegt p in E, und p = 2a − b.\nProbe: 2·(1,0,1) − (0,1,1) = (2,0,2) + (0,−1,−1) = (2,−1,1) ✓.\n\n**3.** Ich bilde A = [a b (1,2,t)] mit Spalten:\n[[1,0,1],[0,1,2],[1,1,t]]\n- Z3 − Z1 ergibt (0,1,t−1).\n- Z3 − Z2 ergibt (0,0,t−3).\n\nDie Stufenform hat 3 Pivots genau dann, wenn t − 3 ≠ 0 ist. Der Vektor (1,2,t) ergänzt a, b also **nicht** zu einer Basis des R³ für **t = 3**.\n\nProbe: Für t = 3 gilt (1,2,3) = a + 2b = (1,0,1) + (0,2,2) = (1,2,3) ✓. Der Vektor liegt dann in E und bringt nichts Neues.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Alles richtig, saubere Arbeit!\n\n- **1.** Du hast beide Basiseigenschaften gezeigt: die Unabhängigkeit über die ersten beiden Komponenten und das Aufspannen über $\\mathbf{c} = \\mathbf{a} + \\mathbf{b}$. Der Schritt $\\alpha\\mathbf{a} + \\beta\\mathbf{b} + \\gamma\\mathbf{c} = (\\alpha+\\gamma)\\mathbf{a} + (\\beta+\\gamma)\\mathbf{b}$ ist genau das richtige Argument. Ein überflüssiger Vektor verändert den aufgespannten Raum nicht.\n- **2.** Die Koeffizienten bestimmst du aus zwei Zeilen, und die dritte Zeile dient als Verträglichkeitsprüfung. Das ist methodisch genau richtig, und die Probe bestätigt $\\mathbf{p} = 2\\mathbf{a} - \\mathbf{b}$.\n- **3.** $t = 3$ ist richtig. Besonders gut ist die Probe $(1,2,3) = \\mathbf{a} + 2\\mathbf{b}$. Sie zeigt, *warum* es scheitert: Der Vektor liegt dann in $E$.\n\nÜber beide Aufgaben hinweg hast du alle Aspekte gezeigt: Aufspannen prüfen (mit Gegenbeispiel), Basis von $\\mathbf{R}^3$ über Pivots bzw. Invertierbarkeit, „aufspannend, aber keine Basis“ und die Basis eines Unterraums. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist jetzt als gemeistert gespeichert.** 🎉\n\nAls Nächstes käme das Thema **„Die Dimension eines Raums bestimmen“**. Du hast mit „dim E = 2“ sogar schon vorgegriffen. Möchtest du weitermachen, oder hast du noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.2,
+        "learner": 7.2
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Kein Problem, du hast heute richtig viel geschafft: zwei Lernziele gemeistert, und beide sind gespeichert. 👏\n\nWenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis zum nächsten Mal!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.4
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Bei dir ist gerade **1 Lernkarte** aus dieser Einheit fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSchreib mir einfach, wenn du fertig bist. Danach machen wir mit deinem aktuellen Lernziel weiter: **Die Dimension eines Raums bestimmen**."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "e96ffbb9-7d54-5276-b036-addc69c6d974",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "5f240566-e802-56df-8a49-cb317cf5b360",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 11.5
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Wir können jetzt mit dem Thema „Die Dimension eines Raums bestimmen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Die Dimension eines Raums bestimmen\n\nDu weißt schon, wie man prüft, ob Vektoren einen Raum aufspannen und eine Basis bilden. Jetzt kommt eine wichtige Tatsache dazu: Ein Raum kann **viele verschiedene Basen** haben, aber **jede Basis hat gleich viele Vektoren**. Diese Anzahl ist die **Dimension** des Raums.\n\nEin Beispiel: Die Vektoren **u** = (1, 1, 0) und **w** = (0, 2, 1) spannen eine Ebene durch den Ursprung auf und bilden eine Basis dieser Ebene. Die Vektoren **u + w** = (1, 3, 1) und **u − w** = (1, −1, −1) bilden eine andere Basis derselben Ebene. Beide Basen haben **2** Vektoren, also hat die Ebene die Dimension 2.\n\n**Zum Einstieg:** Was meinst du, welche Dimension hat\n1. der ganze Raum ℝ³,\n2. eine Gerade durch den Ursprung und\n3. der Raum **Z**, der nur aus dem Nullvektor besteht?\n\nUnd noch etwas zum Nachdenken: Können in einer Ebene der Dimension 2 **drei** Vektoren linear unabhängig sein? Begründe kurz, was du vermutest. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 6.3
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** dim ℝ³ = 3, denn die Standardbasis e₁, e₂, e₃ hat 3 Vektoren und ist unabhängig und aufspannend.\n\n**2.** Eine Gerade durch den Ursprung hat Dimension 1. Ein Vektor v ≠ 0 reicht als Basis: Er ist unabhängig und seine Vielfachen ergeben die ganze Gerade.\n\n**3.** Für Z = {0} vermute ich Dimension 0. Der Nullvektor allein ist linear abhängig (1·0 = 0 ist nichttrivial), also ist er keine Basis. Die leere Menge spannt {0} auf und ist trivialerweise unabhängig, also hat die Basis 0 Vektoren.\n\n**Zur Zusatzfrage:** Nein, in einer Ebene der Dimension 2 können nicht drei Vektoren linear unabhängig sein. Ich vermute das aus dem Argument n > m: Die Ebene hat eine Basis mit 2 Vektoren, also lässt sich jeder Vektor der Ebene durch zwei Koordinaten beschreiben. Schreibe ich drei Vektoren als Spalten einer Matrix mit 2 Zeilen (in den Koordinaten der Basis), hat sie höchstens 2 Pivots, also gibt es eine freie Variable und damit eine nichttriviale Kombination, die 0 ergibt.\n\nStimmt das so, vor allem die Begründung mit den Koordinaten der Basis?",
+      "coach": [
+        "Ja, das stimmt alles, und deine Begründungen sind sauber:\n\n- **ℝ³ → 3** und **Gerade → 1**: richtig, jeweils mit einer passenden Basis begründet.\n- **Z = {0} → 0**: genau richtig. Den Nullvektor allein kann man nicht als Basis nehmen, weil er linear abhängig ist. Die einzige Basis ist die leere Menge. Viele stolpern genau an dieser Stelle, du nicht.\n- **Drei Vektoren in einer Ebene**: Deine Koordinaten-Begründung trägt. Ein Punkt verdient Beachtung: Das Übersetzen in Koordinaten ist umkehrbar und verträgt sich mit Linearkombinationen. Eine nichttriviale Kombination der Koordinatenvektoren, die 0 ergibt, ist deshalb auch eine nichttriviale Kombination der ursprünglichen Vektoren, die 0 ergibt. Damit ist das Argument „2 Zeilen, 3 Spalten → freie Variable → abhängig“ vollständig. Genau so begründet man allgemein, dass alle Basen gleich viele Vektoren haben.\n\nDamit hast du den ersten Teil des Ziels gezeigt: die Dimension bestimmen und verstehen, warum sie eindeutig ist. Offen ist noch der zweite Teil: **die Dimension nutzen, um eine Basis zu prüfen.** Die Abkürzung dazu lautet: Hat ein Raum die Dimension d, dann reicht es bei **genau d** Vektoren aus dem Raum, **eine** der beiden Eigenschaften zu prüfen, entweder „unabhängig“ oder „spannen auf“.\n\n**Aufgabe:** Sei P die Ebene x + y − z = 0 in ℝ³.\n\n**a)** Welche Dimension hat P? Begründe kurz.\n\n**b)** Bilden v₁ = (1, 0, 1) und v₂ = (0, 1, 1) eine Basis von P? Prüfe dabei nur so viel, wie wirklich nötig ist, und sag, warum das reicht.\n\n**c)** Angenommen, **p** und **q** bilden irgendeine Basis von P. Für welche Zahlen t bilden **2p + q** und **p + t·q** ebenfalls eine Basis von P? Begründe deine Antwort."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 17.3,
+        "learner": 6.5
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** P: x + y − z = 0 ist eine Gleichung für A = [1 1 −1]. Pivot in Spalte 1, freie Variablen y und z. Also dim P = 2.\nKonkret: x = −y + z, also (x,y,z) = y·(−1,1,0) + z·(1,0,1). Die Vektoren (−1,1,0) und (1,0,1) sind unabhängig (Komponenten y und z) und spannen P auf. Das sind 2 Vektoren, also dim P = 2.\n\n**b)** Zuerst prüfe ich, ob v₁ und v₂ in P liegen:\n- v₁ = (1,0,1): 1 + 0 − 1 = 0 ✓\n- v₂ = (0,1,1): 0 + 1 − 1 = 0 ✓\n\nBeide liegen in P. Weil dim P = 2 ist und ich genau 2 Vektoren aus P habe, reicht eine Eigenschaft. Ich prüfe die Unabhängigkeit: c₁v₁ + c₂v₂ = 0 ergibt in Zeile 1 c₁ = 0 und in Zeile 2 c₂ = 0. Also sind sie unabhängig.\n\nDamit sind sie eine Basis von P. Das Aufspannen muss ich nicht extra prüfen: Zwei unabhängige Vektoren in einem 2-dimensionalen Raum spannen ihn automatisch auf. Wären sie kein Erzeugendensystem, könnte man sie zu einer Basis mit mehr als 2 Vektoren ergänzen, und das widerspricht dim P = 2.\n\n**c)** p, q ist eine Basis von P, also dim P = 2. Die Vektoren 2p + q und p + t·q liegen in P und es sind genau 2 Stück. Es reicht also, die Unabhängigkeit zu prüfen.\n\nAnsatz: α(2p + q) + β(p + tq) = 0, also (2α + β)p + (α + tβ)q = 0.\nDa p, q unabhängig sind, folgt:\n- 2α + β = 0\n- α + tβ = 0\n\nKoeffizientenmatrix [[2, 1], [1, t]]. Elimination: Z1 − 2·Z2 ergibt (0, 1 − 2t). Zwei Pivots genau dann, wenn 1 − 2t ≠ 0, also t ≠ 1/2.\n\nFür t ≠ 1/2 gibt es nur α = β = 0, die Vektoren sind unabhängig und damit eine Basis.\nFür t = 1/2 ist p + ½q = ½(2p + q), die Vektoren sind abhängig, also keine Basis.\n\nProbe: Determinante 2t − 1 ist 0 genau bei t = 1/2. ✓\n\n**Ergebnis:** Basis genau für alle t ≠ 1/2.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Sehr stark, deine Abgabe ist in allen Teilen richtig und gut begründet:\n\n- **a)** Du hast die Dimension sauber über die freien Variablen bestimmt und mit einer konkreten Basis, (−1, 1, 0) und (1, 0, 1), bestätigt.\n- **b)** Die Reihenfolge stimmt genau: Erst hast du geprüft, dass beide Vektoren **in P liegen**. Dieser Schritt wird oft vergessen. Danach hast du nur die Unabhängigkeit geprüft. Deine Begründung, warum das Aufspannen nicht mehr extra geprüft werden muss (sonst ließe sich auf mehr als 2 unabhängige Vektoren ergänzen), ist genau das richtige Argument.\n- **c)** Du hast das Problem auf das Koeffizientensystem in p und q übertragen. Die Fallunterscheidung t ≠ 1/2 bzw. t = 1/2 ist korrekt, und für t = 1/2 hast du die Abhängigkeit sogar explizit angegeben. Eine Probe mit der Determinante rundet das ab.\n\nDamit hast du beide Teile gezeigt: Du kannst die Dimension bestimmen und mit ihr eine Basis prüfen. Nach meiner Einschätzung beherrschst du das Lernziel **„Die Dimension eines Raums bestimmen“**. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes käme das Thema **„Eine Basis und die Dimension des Spaltenraums bestimmen“**. Möchtest du damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.8,
+        "learner": 8.7
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das hat mir sehr geholfen! Ja, ich möchte gern weitermachen und mit dem Thema „Eine Basis und die Dimension des Spaltenraums bestimmen\" anfangen.",
+      "coach": [
+        "Gern! Bevor wir mit dem neuen Thema anfangen: Aus dieser Einheit ist gerade **1 Lernkarte** fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSchreib mir einfach, wenn du fertig bist. Dann starten wir mit **„Eine Basis und die Dimension des Spaltenraums bestimmen“**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "e96ffbb9-7d54-5276-b036-addc69c6d974",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 4.5,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Wir können jetzt mit dem Thema „Eine Basis und die Dimension des Spaltenraums bestimmen“ starten.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Basis und die Dimension des Spaltenraums bestimmen\n\nDamit baust du direkt auf dem letzten Thema auf. Die Frage ist jetzt: **Wie findet man unter den Spalten einer Matrix A eine Basis des Spaltenraums C(A), und welche Dimension hat er?**\n\nDas Vorgehen in Kurzform:\n1. Bring A durch Elimination auf Stufenform U.\n2. Lies ab, in welchen Spalten die **Pivots** stehen.\n3. Nimm die Spalten an diesen Positionen, und zwar **aus A selbst**.\n\nDiese Pivotspalten bilden eine Basis von C(A). Ihre Anzahl ist der Rang r, also gilt **dim C(A) = r**.\n\n**Beispiel:**\n\n$$\nA = \\begin{bmatrix} 1 & -3 & 2 \\\\ 2 & -6 & 5 \\\\ 0 & 0 & 2 \\\\ -1 & 3 & -1 \\end{bmatrix}\n\\;\\to\\;\nU = \\begin{bmatrix} 1 & -3 & 2 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}\n$$\n\nDie Pivots stehen in den Spalten 1 und 3. Also bilden (1, 2, 0, −1) und (2, 5, 2, −1) eine Basis von C(A), und es gilt dim C(A) = 2. Der Spaltenraum ist also eine Ebene durch 0 in ℝ⁴. Spalte 2 ist das −3-Fache von Spalte 1 und bringt deshalb nichts Neues hinzu.\n\n**Zum Einstieg zwei Fragen an dich:**\n\n1. Warum nimmt man die Pivotspalten aus **A** und nicht aus **U**? Die dritte Spalte von U ist (2, 1, 0, 0). Liegt dieser Vektor in C(A)?\n2. Warum sind die Pivotspalten von A linear unabhängig? Ein Tipp, falls du ihn brauchst: Überleg dir, was eine Linearkombination **nur** der Pivotspalten für das Gleichungssystem Ax = 0 bedeutet.\n\nVersuch dich ruhig daran. Wenn du lieber erst eine ausführlichere Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 12.3,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Elimination verändert den Spaltenraum, der Nullraum bleibt aber gleich. Deshalb gehören die Spalten von U im Allgemeinen nicht zu C(A). Ich prüfe es an (2, 1, 0, 0) mit dem Ansatz a·(1, 2, 0, −1) + b·(2, 5, 2, −1) = (2, 1, 0, 0):\n- Zeile 3: 2b = 0, also b = 0.\n- Zeile 4: −a = 0, also a = 0.\n- Dann ist die linke Seite (0, 0, 0, 0), aber es soll (2, 1, 0, 0) sein. Das ist ein Widerspruch.\n\n(Zeile 1 mit b = 0 ergäbe a = 2, und Zeile 2 würde 4 ≠ 1 liefern. Das passt zum selben Ergebnis.)\n\nDer Vektor liegt also nicht in C(A). U hat in den Zeilen 3 und 4 Nullen, die Spalten von A haben dort aber nicht nur Nullen. Die Pivotpositionen sagen mir nur, welche Spalten ich aus A nehmen muss. Die Vektoren selbst müssen aus A kommen.\n\n**2.** Ich nehme eine Linearkombination nur der Pivotspalten, die 0 ergibt. Das ist ein Vektor x mit Ax = 0, bei dem alle Einträge zu freien Spalten 0 sind. Da Elimination den Nullraum nicht ändert, gilt auch Ux = 0. In U stehen die Pivots in Stufenform:\n- Im Beispiel gibt Zeile 2 (1·x₃ = 0) sofort x₃ = 0.\n- Danach gibt Zeile 1 (x₁ − 3x₂ + 2x₃ = 0) mit x₂ = 0 auch x₁ = 0.\n\nRückwärtseinsetzen liefert also nur x = 0, und die Pivotspalten sind unabhängig. Allgemein hat jede Pivotspalte in U einen Pivot in einer eigenen Zeile, deshalb bleibt nur die triviale Kombination.\n\nDass die Pivotspalten den ganzen Spaltenraum aufspannen, vermute ich so: Jede freie Spalte ist eine Kombination der Pivotspalten, denn jede Basislösung von Ax = 0 liefert so eine Beziehung. Im Beispiel ist das Spalte 2 = −3·Spalte 1. Stimmt dieses Argument für das Aufspannen?",
+      "coach": [
+        "Ja, alles richtig, und dein Argument fürs Aufspannen stimmt. So kannst du es noch ganz präzise machen:\n\n- **Zu 1:** Deine Rechnung ist sauber. Die dritte Komponente erzwingt b = 0, danach bleibt nur ein Vielfaches von (1, 2, 0, −1) übrig, und (2, 1, 0, 0) ist keines. Auch deine Schlussfolgerung ist genau die richtige: **U liefert die Positionen, A liefert die Vektoren.**\n- **Zu 2:** Genau so geht es. Eine Kombination nur der Pivotspalten ist ein Ax mit freien Variablen gleich 0. Weil der Nullraum gleich bleibt, gilt auch Ux = 0, und Rückwärtseinsetzen erzwingt x = 0.\n- **Zum Aufspannen:** Für eine freie Spalte j nimmst du die Basislösung mit xⱼ = 1, alle anderen freien Variablen sind 0. Aus Ax = 0 folgt dann: Spalte j ist gleich minus die Summe aus (Pivotvariable · Pivotspalte). Jede freie Spalte liegt also im Spann der Pivotspalten. Damit liegt auch jede Kombination aller Spalten dort, also ganz C(A). ✓\n\nDas Verständnis ist also da. Jetzt fehlt noch, dass du das Verfahren selbst an einer neuen Matrix durchführst.\n\n**Aufgabe:**\n\n$$\nA = \\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 2 & 4 & 1 & 4 \\\\ 3 & 6 & 1 & 5 \\end{bmatrix}\n$$\n\n**a)** Bring A auf Stufenform U. Gib eine Basis von C(A) an, die nur aus Spalten von A besteht, und bestimme dim C(A).\n\n**b)** Schreib Spalte 4 von A als Linearkombination deiner Basisvektoren. Nutze dafür die passende Basislösung von Ax = 0.\n\n**c)** Bilden auch Spalte 2 und Spalte 4 von A eine Basis von C(A)? Begründe möglichst kurz mit der Dimension.\n\n**d)** Welche Dimension hat der Spaltenraum der 3×2-Nullmatrix, und was ist seine Basis?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 11.9,
+        "learner": 11.1
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Elimination von A = [[1,2,0,1],[2,4,1,4],[3,6,1,5]]:\n- Z2 − 2·Z1 ergibt (0,0,1,2).\n- Z3 − 3·Z1 ergibt (0,0,1,2).\n- Z3 − Z2 ergibt (0,0,0,0).\n\nStufenform: U = [[1,2,0,1],[0,0,1,2],[0,0,0,0]].\n\nDie Pivots stehen in Spalte 1 und Spalte 3, also ist der Rang r = 2. Spalte 2 und Spalte 4 sind frei.\n\nEine Basis von C(A), aus Spalten von A, ist (1,2,3) und (0,1,1). Damit gilt dim C(A) = 2. Der Spaltenraum ist eine Ebene in ℝ³.\n\n**b)** Ich nehme die Basislösung mit x₄ = 1 und x₂ = 0 (der anderen freien Variable).\n- Zeile 2 von U: x₃ + 2x₄ = 0, also x₃ = −2.\n- Zeile 1 von U: x₁ + 2x₂ + x₄ = 0, also x₁ = −1.\n\nAlso ist x = (−1, 0, −2, 1) in N(A). Das heißt −Spalte1 − 2·Spalte3 + Spalte4 = 0, also\n\nSpalte 4 = 1·Spalte 1 + 2·Spalte 3.\n\nProbe: (1,2,3) + 2·(0,1,1) = (1,4,5). Das ist Spalte 4 ✓.\n\n**c)** Ja. Spalte 2 = (2,4,6) und Spalte 4 = (1,4,5) liegen beide in C(A), und es sind genau 2 Vektoren bei dim C(A) = 2. Es reicht also, die Unabhängigkeit zu prüfen. Sie sind keine Vielfachen voneinander: Spalte 2 ist 2·Spalte 1, und 2·(1,4,5) = (2,8,10) ≠ (2,4,6). Zwei Vektoren, die nicht Vielfache voneinander sind, sind unabhängig. Also bilden sie eine Basis von C(A).\n\nWichtig: Spalte 2 ist keine Pivotspalte, trotzdem geht es hier. Die Pivotspalten sind nur *eine* mögliche Basis.\n\n**d)** Die 3×2-Nullmatrix hat Rang 0, also keine Pivots. Ihr Spaltenraum ist {0}, und die Dimension ist 0. Die Basis ist die leere Menge, denn der Nullvektor allein wäre linear abhängig.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Wieder alles richtig, und zwar fehlerlos:\n\n- **a)** Die Elimination ist korrekt. Du hast die Pivots in den Spalten 1 und 3 gefunden und die Basisvektoren (1, 2, 3) und (0, 1, 1) richtig **aus A** genommen. Damit ist dim C(A) = r = 2.\n- **b)** Du hast die Basislösung (−1, 0, −2, 1) sauber durch Rückwärtseinsetzen bestimmt und daraus Spalte 4 = Spalte 1 + 2 · Spalte 3 gewonnen, mit Probe.\n- **c)** Das Dimensionsargument hast du genau richtig eingesetzt: zwei unabhängige Vektoren in einem 2-dimensionalen Raum. Auch dein Hinweis, dass die Pivotspalten nur *eine* mögliche Basis sind, ist ein wichtiger Punkt.\n- **d)** Rang 0, Spaltenraum {0}, Basis ist die leere Menge. ✓\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Eine Basis und die Dimension des Spaltenraums bestimmen“**. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes steht die **„Abschlussaufgabe · Lineare Unabhängigkeit, Basis und Dimension“** an. Diese Prüfung fasst die ganze Einheit zusammen: lineare Unabhängigkeit mit einem Parameter, Basen bilden und auswählen, Dimension und Basen von Spaltenräumen. Sie läuft wie ein schriftlicher Test, du bearbeitest sie also allein und gibst sie dann komplett ab.\n\nMöchtest du mit der Abschlussaufgabe weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "ec7fa52b-ea83-5d14-a19b-002887c2d941"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 10.9,
+        "learner": 10.9
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das hat mir sehr geholfen! Ja, ich möchte gern mit der Abschlussaufgabe weitermachen.",
+      "coach": [
+        "Prima! Bevor du mit der Abschlussaufgabe anfängst: Aus dieser Einheit ist noch **1 Lernkarte** fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSchreib mir, wenn du fertig bist. Dann bekommst du die Abschlussaufgabe."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "e96ffbb9-7d54-5276-b036-addc69c6d974",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 6,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Ich bin bereit für die Abschlussaufgabe „Lineare Unabhängigkeit, Basis und Dimension“.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Lineare Unabhängigkeit, Basis und Dimension\n\nDie Abschlussaufgabe läuft wie ein schriftlicher Test. Du bearbeitest alle Teile allein und gibst sie dann **einmal komplett** ab. Vor der Abgabe prüfe oder kommentiere ich nichts. Es gibt keine Zeitvorgabe, und du kannst insgesamt **höchstens 20 Punkte** erreichen.\n\n---\n\nEin Positioniertisch hat drei Antriebe. Bei Einstellung $1$ verschieben sie ihn jeweils um $\\mathbf{u}_1 = (1, -1, 2)$, $\\mathbf{u}_2 = (2, 1, 1)$ und $\\mathbf{u}_3 = (0, 3, k)$. Die Gesamtverschiebung ist die Linearkombination dieser Vektoren mit den frei wählbaren reellen Einstellungen als Koeffizienten. Der Geräteparameter $k$ ist bekannt.\n\n**1.** Für welche $k$ bestimmt die gemessene Gesamtverschiebung die Einstellungen immer eindeutig? Begründe beide Fälle. Schreibe die drei Vektoren als Spalten einer Matrix und eliminiere mit Zeilenumformungen oder durch Einsetzen in den Komponentengleichungen. Bestimme im Ausnahmefall mithilfe der freien Variablen drei Einstellungen ungleich null, die zusammen die Verschiebung $\\mathbf{0}$ ergeben. Prüfe sie.\nWarum sind die drei Vektoren zusammen mit jedem vierten Vektor aus $\\mathbf{R}^3$ linear abhängig? Nutze allein das Matrixformat. Belege die Abhängigkeit von $\\mathbf{u}_1$, $\\mathbf{u}_2$ und $\\mathbf{0}$ durch eine Linearkombination. Gib auch drei linear abhängige Vektoren ungleich null aus $\\mathbf{R}^3$ an, von denen keine zwei auf einer Geraden durch $\\mathbf{0}$ liegen. Zeige die zugehörige Linearkombination.\n\n**2.** Die ersten beiden Antriebe erreichen zusammen genau die Ebene $\\mathbf{P}$ durch $\\mathbf{0}$. Bilden $\\mathbf{u}_1$ und $\\mathbf{u}_2$ eine Basis von $\\mathbf{P}$? Betrachte jetzt dasselbe Paar im gesamten Raum $\\mathbf{R}^3$. Welche der beiden Basiseigenschaften gilt dort, welche scheitert? Zeige das Scheitern an einem konkreten Vektor.\nFür den dritten Antrieb gibt es waagerechte Ersatzantriebe mit Verschiebungsvektor $\\mathbf{w}=(a,b,0)$. Der Einbau verlangt $a,b>0$ und $a+b=4$. Wähle $\\mathbf{w}$ so, dass $\\mathbf{u}_1$, $\\mathbf{u}_2$, $\\mathbf{w}$ eine Basis von $\\mathbf{R}^3$ bilden. Prüfe das an der Spaltenmatrix. Du darfst denselben Vektor auch als Beleg beim ersten Paar verwenden. Prüfe beide Basiseigenschaften in $\\mathbf{R}^3$ erneut für die vier Vektoren, wenn ein vierter Antrieb mit Verschiebungsvektor $\\mathbf{u}_1+\\mathbf{w}$ hinzukommt.\nZurück zum ursprünglichen Gerät im Ausnahmefall aus Teilaufgabe 1. Nenne zwei verschiedene Basen von $\\mathbf{P}$ aus $\\mathbf{u}_1$, $\\mathbf{u}_2$ und $\\mathbf{u}_3$. Das erste Paar darf dabei sein. Begründe, warum jede dieser Basen die Ebene aufspannt und alle drei Vektoren zusammen keine Basis bilden.\n\n**3.** Welche Dimension hat $\\mathbf{P}$, und warum? In einem Test laufen nur die ersten beiden Antriebe, jeder wahlweise mit Einstellung $1$ oder $-1$. Wähle zwei Testläufe, deren Verschiebungen eine Basis von $\\mathbf{P}$ bilden. Begründe dies mit der Dimension und ohne Gleichungssystem. Zeige am gewählten Paar, dass die Voraussetzung für deinen Dimensionsschluss erfüllt ist. Können drei Vektoren aus $\\mathbf{P}$ linear unabhängig sein?\nWelche Dimension hat der von $\\mathbf{u}_1$, $\\mathbf{u}_2$ und $\\mathbf{u}_3$ aufgespannte Raum im Ausnahmefall aus Teilaufgabe 1 und für alle übrigen $k$? Ein Unterraum $\\mathbf{V}$ von $\\mathbf{R}^5$ hat eine Basis aus drei Vektoren. Welche Dimension hat er? Können zwei Vektoren $\\mathbf{V}$ aufspannen? Können vier Vektoren aus $\\mathbf{V}$ linear unabhängig sein?\n\n**4.** Ein zweiter Tisch hat vier Antriebe. Ihre Verschiebungsvektoren sind die Spalten von\n\n$$\nB = \\begin{bmatrix} 1 & -1 & 2 & 3 \\\\ 2 & -2 & 4 & 1 \\\\ -1 & 1 & -2 & 2 \\end{bmatrix}\n$$\n\nEliminiere $B$ und nenne die Pivotspalten. Wie groß ist $\\dim C(B)$? Beschreibe geometrisch, welche Verschiebungen der Tisch erreicht. Eine Gleichung ist nicht verlangt.\nAntrieb 1 wird gewartet. Wähle möglichst wenige der übrigen Antriebe so aus, dass alle bisherigen Verschiebungen möglich bleiben. Zeige für deine Auswahl, dass die zugehörigen Originalspalten unabhängig sind und ganz $C(B)$ aufspannen. Ein gemeinsamer Nachweis genügt. Warum reichen weniger Antriebe nicht?\nWarum bilden die Pivotspalten deiner Zeilenstufenform keine Basis von $C(B)$? Zeige es an einer von ihnen. Nach der Wartung stehen alle vier Antriebe zur Verfügung. Welche anderen Auswahlen derselben Mindestgröße bilden eine Basis von $C(B)$? Begründe auch die Ausschlüsse.\nErsetze zum Schluss den Eintrag $-2$ in Zeile 3, Spalte 3 von $B$ durch $t$. Für welche $t$ ist der Spaltenraum der geänderten Matrix ganz $\\mathbf{R}^3$? Gib für diese Werte seine Dimension und eine Basis aus den Spalten der geänderten Matrix an.\n\nBegründe deine Antworten, indem du die Vektoren, Zeilen, Spalten oder Formate der Aufgabe verwendest. Schreib deinen Rechenweg auf.\n\nGleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 22,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abgabe: Lineare Unabhängigkeit, Basis und Dimension\n\n## Teilaufgabe 1\n\nIch schreibe die Vektoren als Spalten: A = [[1,2,0],[−1,1,3],[2,1,k]].\n- Z2 + Z1 ergibt (0,3,3).\n- Z3 − 2·Z1 ergibt (0,−3,k).\n- Dann Z3 + Z2 ergibt (0,0,k+3).\n\nStufenform: [[1,2,0],[0,3,3],[0,0,k+3]].\n\n**Fall k ≠ −3:** Es gibt 3 Pivots und keine freie Variable. Also ist N(A) = {0}, die Vektoren sind unabhängig, und die Einstellungen sind eindeutig bestimmt. Gilt Ac = Ac′, dann ist A(c − c′) = 0 und damit c = c′.\n\n**Fall k = −3:** Spalte 3 hat keinen Pivot, also ist c₃ frei. Ich setze c₃ = 1.\n- Zeile 2: 3c₂ + 3c₃ = 0, also c₂ = −1.\n- Zeile 1: c₁ + 2c₂ = 0, also c₁ = 2.\n\nDas ergibt c = (2, −1, 1), alle Einträge ungleich 0.\n\nProbe mit u₃ = (0,3,−3): 2u₁ − u₂ + u₃ = (2,−2,4) + (−2,−1,−1) + (0,3,−3) = (0,0,0) ✓.\n\nDie Einstellungen sind dann nicht eindeutig, weil man ein Vielfaches von c addieren kann.\n\n**Vier Vektoren im ℝ³:** Als Matrix hat diese 3 Zeilen und 4 Spalten, also höchstens 3 Pivots. Es bleibt mindestens eine freie Variable, daher gibt es eine nichttriviale Lösung von Ac = 0. Die Vektoren sind also abhängig.\n\n**u₁, u₂, 0:** 0·u₁ + 0·u₂ + 1·0 = 0 ist nichttrivial, also sind sie abhängig.\n\n**Drei abhängige Vektoren ungleich 0, keine zwei auf einer Geraden:** e₁ = (1,0,0), e₂ = (0,1,0), e₁+e₂ = (1,1,0). Es gilt 1·e₁ + 1·e₂ − 1·(e₁+e₂) = (0,0,0). Keine zwei sind Vielfache voneinander.\n\n## Teilaufgabe 2\n\n**u₁, u₂ als Basis von P:** Sie spannen P nach Definition auf. Sie sind unabhängig: c₁u₁ + c₂u₂ = 0 ergibt in Zeile 1 c₁ + 2c₂ = 0 und in Zeile 2 −c₁ + c₂ = 0. Daraus folgt c₂ = 0 und c₁ = 0. Also ist (u₁, u₂) eine Basis von P.\n\n**Im ℝ³:** Die Unabhängigkeit gilt weiterhin, das Aufspannen scheitert. Ich prüfe e₁ = (1,0,0): c₁u₁ + c₂u₂ = (1,0,0) liefert\n- Zeile 3: 2c₁ + c₂ = 0\n- Zeile 2: −c₁ + c₂ = 0\n\nDaraus folgt c₁ = c₂ = 0. Dann ist die linke Seite 0, aber Zeile 1 verlangt 1. Das ist ein Widerspruch, also liegt e₁ nicht in P.\n\n**Ersatzantrieb w = (a,b,0), a + b = 4:** Spaltenmatrix [[1,2,a],[−1,1,b],[2,1,0]].\n- Z2 + Z1 ergibt (0,3,a+b) = (0,3,4).\n- Z3 − 2Z1 ergibt (0,−3,−2a).\n- Dann Z3 + Z2 ergibt (0,0,4−2a).\n\nEs gibt 3 Pivots genau dann, wenn a ≠ 2. Ich wähle **a = 1, b = 3, also w = (1,3,0)**. Dann ist der dritte Pivot 4 − 2 = 2 ≠ 0, A ist invertierbar, und (u₁, u₂, w) ist eine Basis des ℝ³. (a = 2 wäre ausgeschlossen, denn w = (2,2,0) liegt in P.)\n\nDieses w liegt nicht in P, also ist es auch ein Beleg beim ersten Paar. Es zeigt, dass u₁, u₂ den ℝ³ nicht aufspannen.\n\n**Vier Vektoren u₁, u₂, w, u₁+w:**\n- Aufspannen: gilt, denn u₁, u₂, w spannen schon den ℝ³ auf.\n- Unabhängigkeit: scheitert, denn 1·u₁ + 0·u₂ + 1·w − 1·(u₁+w) = 0 ist nichttrivial.\n\nEs ist also keine Basis.\n\n**Ausnahmefall k = −3, zwei Basen von P:** Aus 2u₁ − u₂ + u₃ = 0 folgt u₃ = u₂ − 2u₁ und u₂ = 2u₁ + u₃. Alle drei Vektoren liegen in P.\n- **Basis 1: (u₁, u₂)** (oben gezeigt).\n- **Basis 2: (u₁, u₃)**. Sie sind unabhängig, denn (0,3,−3) ist kein Vielfaches von (1,−1,2). Sie spannen P auf, denn u₂ = 2u₁ + u₃ liegt im Spann. Damit liegt der ganze Spann von u₁, u₂ in span(u₁, u₃). Umgekehrt liegt u₃ in P.\n\nAlle drei Vektoren zusammen sind keine Basis, denn 2u₁ − u₂ + u₃ = 0 ist nichttrivial. Sie sind also abhängig.\n\n## Teilaufgabe 3\n\n**dim P = 2**, denn (u₁, u₂) ist eine Basis mit 2 Vektoren, und alle Basen haben gleich viele Vektoren.\n\n**Testläufe:** Ich wähle (1,1) und (1,−1).\n- u₁ + u₂ = (3,0,3)\n- u₁ − u₂ = (−1,−2,1)\n\nDimensionsschluss: In einem 2-dimensionalen Raum bilden 2 unabhängige Vektoren aus P automatisch eine Basis. Die Voraussetzungen sind erfüllt:\n- Beide Vektoren sind Linearkombinationen von u₁, u₂, liegen also in P.\n- Sie sind unabhängig: (3,0,3) und (−1,−2,1) sind keine Vielfachen voneinander, denn die zweite Komponente ist 0 gegenüber −2, die erste 3 gegenüber −1.\n\n**Drei Vektoren aus P:** Nein, sie sind nie unabhängig. Wegen dim P = 2 gibt es höchstens 2 unabhängige Vektoren.\n\n**Dimension von span(u₁, u₂, u₃):**\n- k = −3: dim = 2 (Rang 2, also 2 Pivots).\n- k ≠ −3: dim = 3 (3 Pivots, der Raum ist ganz ℝ³).\n\n**Unterraum V ⊂ ℝ⁵ mit Basis aus 3 Vektoren:** dim V = 3.\n- Zwei Vektoren können V nicht aufspannen, denn ein Spann von 2 Vektoren hat Dimension ≤ 2.\n- Vier Vektoren aus V sind nie unabhängig, denn in einem 3-dimensionalen Raum gibt es höchstens 3 unabhängige Vektoren (n > dim).\n\n## Teilaufgabe 4\n\nB = [[1,−1,2,3],[2,−2,4,1],[−1,1,−2,2]].\n- Z2 − 2Z1 ergibt (0,0,0,−5).\n- Z3 + Z1 ergibt (0,0,0,5).\n- Z3 + Z2 ergibt (0,0,0,0).\n\nU = [[1,−1,2,3],[0,0,0,−5],[0,0,0,0]]\n\n**Pivotspalten: 1 und 4.** Also gilt dim C(B) = 2.\n\n**Geometrie:** C(B) ist eine Ebene durch 0 im ℝ³, aufgespannt von (1,2,−1) und (3,1,2). Spalte 2 = −Spalte 1 und Spalte 3 = 2·Spalte 1. Die Ebene ist x − y − z = 0, denn die Normale (1,−1,−1) steht senkrecht auf beiden Vektoren.\n\n**Antrieb 1 in Wartung:** Ich wähle **Antrieb 2 und Antrieb 4**, also die Spalten (−1,−2,1) und (3,1,2).\n- Unabhängig: c₁(−1,−2,1) + c₂(3,1,2) = 0. Zeile 2 gibt c₂ = 2c₁, Zeile 1 gibt −c₁ + 6c₁ = 5c₁ = 0. Also c₁ = c₂ = 0.\n- Spannen auf: Beide Vektoren liegen in C(B), es sind genau 2 = dim C(B) unabhängige Vektoren, also bilden sie eine Basis von C(B). Auch Spalte 1 = −Spalte 2 ist erreichbar, es geht also nichts verloren.\n\n**Weniger reichen nicht:** Ein einzelner Vektor spannt höchstens eine Gerade auf, aber dim C(B) = 2.\n\n**Pivotspalten von U:** (1,0,0) und (3,−5,0) sind keine Basis von C(B), denn U verändert den Spaltenraum. Zum Beispiel liegt (1,0,0) nicht in der Ebene x − y − z = 0, weil 1 − 0 − 0 = 1 ≠ 0. Man muss die Pivotspalten 1 und 4 aus B nehmen.\n\n**Alle Auswahlen von 2 Antrieben aus 4:**\n- {1,4}, {2,4}, {3,4} sind Basen. Spalte 4 ist kein Vielfaches der anderen, und es sind 2 unabhängige Vektoren in einem 2-dimensionalen Raum.\n- {1,2}, {1,3}, {2,3} sind keine Basen. Die Spalten 1, 2, 3 sind alle Vielfache von Spalte 1 und liegen auf einer Geraden, sind also abhängig und spannen nur eine Gerade auf.\n\n**Eintrag −2 durch t ersetzen:** Spalte 3 wird (2,4,t).\n- Z2 − 2Z1 ergibt (0,0,0,−5).\n- Z3 + Z1 ergibt (0,0,t+2,5).\n- Zeilentausch Z2 ↔ Z3 ergibt [[1,−1,2,3],[0,0,t+2,5],[0,0,0,−5]].\n\nFür t ≠ −2 gibt es 3 Pivots (Spalten 1, 3, 4), also C = ℝ³. Für t = −2 gibt es nur 2 Pivots (Rang 2), das ist die Ebene von oben.\n\n**Ergebnis:** Der Spaltenraum ist ℝ³ für alle **t ≠ −2**. Dann ist dim = 3 und eine Basis aus den Spalten der geänderten Matrix ist (1,2,−1), (2,4,t), (3,1,2).\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Du hast **20 von 20 Punkten** erreicht und die Abschlussaufgabe **bestanden**. 🎉 Nach meiner Einschätzung beherrschst du die **„Abschlussaufgabe · Lineare Unabhängigkeit, Basis und Dimension“**. Sie ist als gemeistert gespeichert.\n\n## Bewertung im Einzelnen\n\n**Teilaufgabe 1 (3,5 / 3,5)**\n- Ausnahmefall k = −3 (1,5 / 1,5): Spaltenmatrix, Elimination bis k + 3, Relation (2, −1, 1) aus der freien Variablen hergeleitet und geprüft.\n- Regelfall k ≠ −3 (1 / 1): Drei Pivots ergeben N(A) = {0}. Auch die Deutung als Eindeutigkeit über A(c − c′) = 0 ist richtig.\n- Vier Vektoren (0,25 / 0,25): Das Argument mit dem 3×4-Format ist korrekt.\n- u₁, u₂, 0 (0,25 / 0,25): Die Linearkombination 0·u₁ + 0·u₂ + 1·0 = 0 belegt die Abhängigkeit.\n- Drei abhängige Vektoren (0,5 / 0,5): e₁, e₂, e₁ + e₂ sind ein gültiges Beispiel mit Relation.\n\n**Teilaufgabe 2 (4 / 4)**\n- Basis von P (0,25 / 0,25): beide Eigenschaften begründet.\n- Unterscheidung in ℝ³ mit konkretem Vektor (1,75 / 1,75): Mit e₁ ist der Widerspruch sauber hergeleitet.\n- Ersatzantrieb w = (1, 3, 0) (0,25 / 0,25): Der dritte Pivot 4 − 2a = 2 ≠ 0 stimmt. Richtig ist auch, dass a = 2 ausgeschlossen ist.\n- Vier Vektoren (1,5 / 1,5): Sie spannen ℝ³ auf, sind aber abhängig. Beide Eigenschaften sind klar getrennt begründet.\n- Zwei Basen bei k = −3 (0,25 / 0,25): (u₁, u₂) und (u₁, u₃) mit u₂ = 2u₁ + u₃.\n\n**Teilaufgabe 3 (4,25 / 4,25)**\n- dim P = 2 (0,25 / 0,25): richtig begründet.\n- Testläufe (3,25 / 3,25): (3, 0, 3) und (−1, −2, 1) liegen in P, sind über den Komponentenvergleich als nicht proportional belegt, und der Dimensionsschluss ist korrekt, ohne Gleichungssystem.\n- Drei Vektoren in P (0,25 / 0,25), Dimension 2 bzw. 3 je nach k (0,25 / 0,25) und der Unterraum V (0,25 / 0,25): alles richtig.\n\n**Teilaufgabe 4 (8,25 / 8,25)**\n- Elimination, Pivots in den Spalten 1 und 4 (0,25 / 0,25).\n- Auswahl der Antriebe 2 und 4 (3,5 + 3,5): Die Unabhängigkeit ist nachgerechnet, und mit dim C(B) = 2 folgt die Basis. Das ist genau der gemeinsame Nachweis, den die Aufgabe zulässt.\n- Dimension und Ebene (0,25 / 0,25): Deine Gleichung x − y − z = 0 ist ein schöner Zusatz.\n- Pivotspalte (1, 0, 0) aus U liegt nicht in C(B) (0,25 / 0,25).\n- Alle sechs Paare richtig eingeordnet (0,25 / 0,25): Genau die Paare mit Spalte 4 sind Basen.\n- Parameter t: Für t ≠ −2 ist der Spaltenraum ℝ³, eine Basis bilden die Spalten 1, 3 und 4 (0,25 / 0,25).\n\n## Vergleich mit der Musterlösung\n\nDeine Wege stimmen im Wesentlichen mit der Musterlösung überein. Zwei kleine Unterschiede sind interessant:\n- Die Musterlösung findet den Außenvektor über eine Beobachtung: Bei u₁ und u₂ ist der erste Eintrag jeweils die Summe der beiden anderen. Die Ebene erfüllt also x − y − z = 0. Du hast diese Gleichung erst in Teil 4 benutzt. Sie hätte dir in Teil 2 den Komponentenvergleich erspart, dein Weg ist aber genauso gültig.\n- In Teil 4 wählt die Musterlösung die Antriebe 3 und 4 und zeigt das Aufspannen direkt über c₁ = c₃/2 und c₂ = −c₃/2. Dein Weg über zwei unabhängige Vektoren plus Dimension 2 ist gleichwertig und sogar etwas kürzer.\n\nDamit ist diese Einheit abgeschlossen. Alle fünf Ziele sind gemeistert. Gerade schlägt mir das System kein automatisches nächstes Ziel vor. Wenn du weitermachen möchtest, kann ich dir die verfügbaren nächsten Lernbereiche zeigen. Du kannst aber auch hier eine Pause machen oder mir noch Fragen zur Aufgabe stellen. Was möchtest du?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+            "expectedStateVersion": 11,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 35.8,
+        "learner": 41.4
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung, das hat mir sehr geholfen! Eine Frage habe ich noch: Bei Teil 2 hast du erwähnt, dass man die Ebene x − y − z = 0 früher hätte nutzen können. Kann ich dann in so einem Fall allgemein jeden Vektor einfach durch Einsetzen in die Ebenengleichung auf Zugehörigkeit zu P prüfen, und wie komme ich auf so eine Gleichung, wenn ich nur zwei Spannvektoren habe?\n\nDanach möchte ich gern weiterlernen und mir die verfügbaren nächsten Lernbereiche anzeigen lassen.",
+      "coach": [
+        "## Zu deiner Frage\n\n**Ja, das Prüfen durch Einsetzen funktioniert immer**, sobald du die richtige Gleichung hast. Für eine Ebene P durch 0 im ℝ³ gilt: Ein Vektor x liegt genau dann in P, wenn er die Gleichung erfüllt.\n\nDas folgt sogar aus dem, was du gerade gelernt hast. Die Lösungsmenge von x − y − z = 0 ist der Nullraum der 1×3-Matrix [1 −1 −1]. Diese Matrix hat einen Pivot und zwei freie Variablen, die Lösungsmenge ist also eine Ebene der Dimension 2. Sie enthält u₁ und u₂, also auch ganz P. Weil P selbst Dimension 2 hat und in dieser Ebene liegt, sind beide Ebenen gleich. In der Lösungsmenge liegt also nichts, was nicht auch in P liegt.\n\n**So kommst du von zwei Spannvektoren p, q auf die Gleichung:** Du suchst einen Normalenvektor n = (a, b, c) mit n · p = 0 und n · q = 0. Die Ebene ist dann n · x = 0.\n\nAm Beispiel u₁ = (1, −1, 2) und u₂ = (2, 1, 1):\n- a − b + 2c = 0\n- 2a + b + c = 0\n\nDas sind zwei Gleichungen mit drei Unbekannten, also gibt es eine freie Variable. Addierst du beide Gleichungen, erhältst du 3a + 3c = 0, also a = −c. Mit c = −1 folgt a = 1, und aus der ersten Gleichung b = a + 2c = −1. Das ergibt n = (1, −1, −1), also **x − y − z = 0**. ✓\n\nZwei Abkürzungen dazu:\n- Im ℝ³ liefert das **Kreuzprodukt** p × q direkt einen Normalenvektor. Hier ist u₁ × u₂ = (−3, 3, 3), ein Vielfaches von (1, −1, −1).\n- Manchmal sieht man eine Beziehung zwischen den Komponenten direkt, wie in der Musterlösung: Der erste Eintrag ist die Summe der beiden anderen.\n\n**Eine Einschränkung:** Eine einzige Gleichung reicht nur für eine Ebene im ℝ³, also für einen Unterraum mit einer Dimension weniger als der ganze Raum. Eine Gerade im ℝ³ braucht zwei Gleichungen, eine Ebene im ℝ⁵ drei. Allgemein beschreiben n − d Gleichungen einen d-dimensionalen Unterraum des ℝⁿ. Das kommt später beim Thema „Die vier Unterräume“ wieder.\n\n---\n\n## Verfügbare Lernbereiche\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Auffrischung: Rechnen mit Vektoren\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als A = LU\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und R\n- Die allgemeine Lösung und der Rang\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- AᵀA und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und A = QR\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- du/dt = Au lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, QΛQᵀ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und AᵀA\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nDu kannst auch einen ganzen Teil auswählen, zum Beispiel „Teil I“, oder den gesamten Kurs „Lineare Algebra“.\n\nThematisch passt jetzt besonders **„Die allgemeine Lösung und der Rang“** oder **„Die vier Unterräume“**, weil beide direkt auf Basis und Dimension aufbauen. Welchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 20.8,
+        "learner": 4.9
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, das ist jetzt klar: Den Normalenvektor bekomme ich aus n · p = 0 und n · q = 0, und dann kann ich jeden Vektor durch Einsetzen prüfen.\n\nIch möchte gern weiterlernen. Du empfiehlst „Die allgemeine Lösung und der Rang“, also nehme ich diesen Bereich.",
+      "coach": [
+        "Dein aktives Lernziel: Die allgemeine Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$ angeben\n\nBisher hast du vor allem mit **Ax = 0** gearbeitet, also mit Nullraum und Basislösungen. Jetzt kommt eine rechte Seite **b ≠ 0** dazu. Dabei geht es um zwei Fragen:\n1. **Für welche b ist Ax = b überhaupt lösbar?**\n2. **Wie sehen dann *alle* Lösungen aus?**\n\n**Das Vorgehen:**\n- Eliminiere in der erweiterten Matrix [A | b] und wende jede Zeilenumformung auch auf b an.\n- Jede Nullzeile links liefert eine **Bedingung an b**: Rechts muss dort ebenfalls 0 stehen.\n- Ist die Bedingung erfüllt, setzt du alle freien Variablen gleich 0 und löst nach den Pivotvariablen auf. Das ergibt eine **partikuläre Lösung xₚ**.\n- Die allgemeine Lösung ist dann **x = xₚ + xₙ**, wobei xₙ alle Vektoren des Nullraums durchläuft.\n\nWarum das so ist: Es gilt A(xₚ + xₙ) = b + 0 = b. Umgekehrt ist für jede Lösung x die Differenz x − xₚ im Nullraum, denn A(x − xₚ) = b − b = 0.\n\n**Kleines Beispiel:** x + y = 1 und 2x + 2y = 2.\n- Zeile 2 − 2·Zeile 1 ergibt links 0 und rechts 2 − 2·1 = 0. Die Bedingung ist also erfüllt.\n- Freie Variable y = 0, damit x = 1, also xₚ = (1, 0).\n- Der Nullraum von x + y = 0 hat die Basislösung (−1, 1).\n- Allgemeine Lösung: **x = (1, 0) + c·(−1, 1)**.\n\nGeometrisch ist die Lösungsmenge die Nullraumgerade x + y = 0, **verschoben** um xₚ, also die parallele Gerade x + y = 1.\n\n**Zum Einstieg zwei Fragen an dich:**\n\n1. Für die Matrix mit den Zeilen (1, 1) und (2, 2) und eine allgemeine rechte Seite **b = (b₁, b₂)**: Welche Bedingung muss b erfüllen, damit das System lösbar ist? Was passiert zum Beispiel bei b = (1, 3)?\n2. Ist die Lösungsmenge von Ax = b (mit b ≠ 0) ein Unterraum? Begründe kurz. Tipp: Denk an den Nullvektor.\n\nWenn du lieber erst eine ausführlichere Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "b79acd45-f20f-5935-a312-8f10a2113a02"
+            ],
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 17.5,
+        "learner": 5.2
+      }
+    }
+  ]
+}

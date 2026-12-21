@@ -1,0 +1,1518 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "0910a75b-c873-5463-9b31-4c2a291b3dba",
+  "label": "u0-check",
+  "title": "Auffrischung: Rechnen mit Vektoren",
+  "taskId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+  "contentSha256": "sha256:d9faca2c497081ea593bb301f373457d822dc5fb11a313f606eeccdcbdc71a44",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 2 turn(s) (turn 16: ᵀ; turn 18: ≠)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+          "turn": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+          "turn": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        5,
+        6
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        14,
+        15
+      ],
+      "presentedInTurn": 14,
+      "taskCoverage": 1,
+      "handedInTurn": 15,
+      "evaluatedInTurn": 15,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        15
+      ],
+      "earnedPoints": 11.5,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 15,
+      "receipt": {
+        "earnedPoints": 11.5,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:c3ef4f12e7483ed9a911c02c0c581d133e6991cfa221ea88a80c5fc9d4ab56ab",
+        "rubricRevision": "sha256:2f251c167ae33cf9b45a3e5a4d2e4b89e256f2417ab950e7233bcc4985c8e3fc",
+        "fingerprint": "sha256:ae3c4664412b705e6ff83522aa18b6e46c30b3dc352c0feb4c7b59a7669f9956",
+        "passedAt": "2026-12-21T06:19:22.875733Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Teil 3: z-Komponente von 3p − 2q ist falsch (−14 statt −16)",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        16,
+        17,
+        18
+      ],
+      "nextGoalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 2,
+      "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 6,
+      "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 10,
+      "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 14,
+      "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 18,
+      "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "0910a75b-c873-5463-9b31-4c2a291b3dba"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "b8e742fe-ead8-519e-aa79-847b9fae6c71": false,
+        "9e3c9b4b-15fc-5f23-a093-99740da70dc2": false,
+        "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": false,
+        "1cec0d1b-48a9-5b39-ad06-698217acab51": false
+      },
+      "closingTask": {
+        "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "0910a75b-c873-5463-9b31-4c2a291b3dba"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "b8e742fe-ead8-519e-aa79-847b9fae6c71": true,
+        "9e3c9b4b-15fc-5f23-a093-99740da70dc2": true,
+        "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": false,
+        "1cec0d1b-48a9-5b39-ad06-698217acab51": false
+      },
+      "closingTask": {
+        "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "0910a75b-c873-5463-9b31-4c2a291b3dba"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "b8e742fe-ead8-519e-aa79-847b9fae6c71": true,
+        "9e3c9b4b-15fc-5f23-a093-99740da70dc2": true,
+        "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": false,
+        "1cec0d1b-48a9-5b39-ad06-698217acab51": false
+      },
+      "closingTask": {
+        "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "focusGoalIds": [
+        "7306eed2-7efa-5f27-a91f-af2443aa26ca"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "b8e742fe-ead8-519e-aa79-847b9fae6c71": true,
+        "9e3c9b4b-15fc-5f23-a093-99740da70dc2": true,
+        "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": true,
+        "1cec0d1b-48a9-5b39-ad06-698217acab51": true
+      },
+      "closingTask": {
+        "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 11.5,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:c3ef4f12e7483ed9a911c02c0c581d133e6991cfa221ea88a80c5fc9d4ab56ab",
+            "rubricRevision": "sha256:2f251c167ae33cf9b45a3e5a4d2e4b89e256f2417ab950e7233bcc4985c8e3fc",
+            "fingerprint": "sha256:ae3c4664412b705e6ff83522aa18b6e46c30b3dc352c0feb4c7b59a7669f9956",
+            "passedAt": "2026-12-21T06:19:22.875733Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "9e3c9b4b-15fc-5f23-a093-99740da70dc2": "Verschiebungsvektor zwischen zwei Punkten berechnen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "4062b43d-e81f-570b-bb2d-cc4268237d25": "Selbsttest: Rechnen mit Vektoren",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben"
+  },
+  "cost": {
+    "coachUsd": 1.7861,
+    "learnerUsd": 0.4726,
+    "totalUsd": 2.2587
+  },
+  "durationSeconds": 256,
+  "startedAt": "2026-12-21T06:15:58.647Z",
+  "finishedAt": "2026-12-21T06:20:14.990Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Komponenten eines Vektors lesen und schreiben\n\n**Die Grundidee:** Ein Vektor, der im Ursprung beginnt, wird durch seine **Komponenten** beschrieben, also durch ein geordnetes Zahlenpaar (in der Ebene) oder Zahlentripel (im Raum). Dabei gilt immer dieselbe Reihenfolge der Achsen:\n\n- **1. Eintrag = x-Richtung:** positiv nach rechts, negativ nach links\n- **2. Eintrag = y-Richtung:** positiv nach oben, negativ nach unten\n- **3. Eintrag = z-Richtung** (nur im Raum)\n\n**Beispiel:** Ein Pfeil geht vom Ursprung **2 Einheiten nach links** und **3 nach oben**. Seine Komponenten sind also **(−2, 3)**.\n\nDas funktioniert auch umgekehrt: **(3, −2)** heißt 3 nach rechts und 2 nach unten. Wenn man die Einträge vertauscht, bekommt man **(−2, 3)**, also einen ganz anderen Pfeil. Die Reihenfolge ist deshalb entscheidend.\n\nIm Raum hat **(1, −2, 4)** die x-Komponente 1, die y-Komponente −2 und die z-Komponente 4.\n\n**Jetzt du:**\n\n1. Ein Pfeil startet im Ursprung und geht **4 Einheiten nach rechts** und **1 Einheit nach unten**. Wie lauten seine Komponenten?\n2. Beschreibe in Worten, wohin der Vektor **(−3, 0)** zeigt.\n3. Welche **y-Komponente** hat der Raumvektor **(5, 0, −7)**?\n\nWenn dir etwas unklar ist, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "b8e742fe-ead8-519e-aa79-847b9fae6c71"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 19.6
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "1. 4 nach rechts heißt x = 4, 1 nach unten heißt y = −1. Also (4, −1).\n\n2. (−3, 0): x = −3 bedeutet 3 Einheiten nach links, y = 0 bedeutet keine Bewegung nach oben oder unten. Der Vektor zeigt also genau nach links entlang der x-Achse und hat die Länge 3.\n\n3. Bei (5, 0, −7) ist der zweite Eintrag die y-Komponente, also ist sie 0. Die −7 ist die z-Komponente.\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles drei stimmt genau:\n\n1. **(4, −1):** Du hast die Bewegung richtig in Komponenten übersetzt, inklusive negativem Vorzeichen für „nach unten“.\n2. **(−3, 0):** Hier hast du den Rückweg sicher erklärt. Gut beobachtet ist auch, dass der Pfeil genau auf der x‑Achse liegt und die Länge 3 hat.\n3. **y‑Komponente 0:** Du hältst die Achsenreihenfolge auch im Raum sauber auseinander.\n\nDu kannst Komponenten in beide Richtungen lesen und schreiben, in der Ebene und im Raum. Deshalb sehe ich das Lernziel **„Komponenten eines Vektors lesen und schreiben“** als gemeistert an. Das ist jetzt gespeichert. 🎉\n\nAls Nächstes kannst du aus diesen Themen wählen:\n\n- **Verschiebungsvektor zwischen zwei Punkten berechnen**\n- **Eine Linearkombination berechnen**\n- **Ein Skalarprodukt berechnen**\n\nMit welchem Thema möchtest du weitermachen? Du kannst auch noch hierbleiben und Fragen stellen."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+                "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+                "1cec0d1b-48a9-5b39-ad06-698217acab51"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.8,
+        "learner": 4.3
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich würde gern mit „Verschiebungsvektor zwischen zwei Punkten berechnen“ weitermachen, das ist ja auch der nächste Schritt. Danke für die Rückmeldung!",
+      "coach": [
+        "Dein aktives Lernziel: Verschiebungsvektor zwischen zwei Punkten berechnen\n\nDas passt gut zum letzten Thema: Dort hast du abgelesen, wie weit ein Pfeil vom **Ursprung** aus geht. Jetzt startet der Pfeil an einem **beliebigen Punkt**.\n\n**Die Regel:** Verschiebung = **Endpunkt − Startpunkt**, und zwar Komponente für Komponente. Für beide Punkte gilt dieselbe Achsenreihenfolge (x, y, z).\n\n**Beispiel:** Von **(3, −2, 5)** nach **(1, 4, 2)**:\n(1 − 3, 4 − (−2), 2 − 5) = **(−2, 6, −3)**\n\nAchte auf das doppelte Minus bei 4 − (−2) = 6.\n\n**Auch rückwärts:** Es gilt Start + Verschiebung = Ende. Kennst du das Ende und die Verschiebung, ist der Start = Ende − Verschiebung.\nEin Beispiel: Ein Weg endet bei (4, −1) mit der Verschiebung (−3, 2). Dann war der Start (4 − (−3), −1 − 2) = **(7, −3)**.\nProbe: (7, −3) + (−3, 2) = (4, −1) ✓\n\n**Jetzt du:**\n\n1. Berechne die Verschiebung von **P = (2, 5)** nach **Q = (−1, 3)**.\n2. Berechne die Verschiebung von **A = (−4, 0, 6)** nach **B = (1, −3, 2)**.\n3. Ein Weg hat die Verschiebung **(5, −2)** und endet bei **(3, 4)**. Wo hat er begonnen? Mach auch die Probe."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 7
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+              "frontierGoalIds": [
+                "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+                "1cec0d1b-48a9-5b39-ad06-698217acab51"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 12.4,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "1. P = (2, 5), Q = (−1, 3):\nQ − P = (−1 − 2, 3 − 5) = (−3, −2)\n\n2. A = (−4, 0, 6), B = (1, −3, 2):\nB − A = (1 − (−4), −3 − 0, 2 − 6) = (5, −3, −4)\n\n3. Verschiebung (5, −2), Ende (3, 4). Start = Ende − Verschiebung = (3 − 5, 4 − (−2)) = (−2, 6).\nProbe: (−2, 6) + (5, −2) = (3, 4) ✓\n\nStimmt das so?",
+      "coach": [
+        "Ja, alle drei Aufgaben sind richtig:\n\n1. **(−3, −2):** Du hast korrekt „Ende minus Start“ gerechnet.\n2. **(5, −3, −4):** Auch im Raum sitzt die Rechnung, und das doppelte Minus bei 1 − (−4) = 5 hast du richtig aufgelöst.\n3. **Start (−2, 6):** Du hast sauber rückwärts gerechnet, wieder mit doppeltem Minus bei 4 − (−2), und die Probe bestätigt das Ergebnis.\n\nDu kannst Verschiebungen in der Ebene und im Raum berechnen und aus Endpunkt und Verschiebung den Startpunkt bestimmen. Deshalb sehe ich das Lernziel **„Verschiebungsvektor zwischen zwei Punkten berechnen“** als gemeistert an. Das ist jetzt gespeichert. 🎉\n\nAls Nächstes kannst du aus diesen Themen wählen:\n\n- **Eine Linearkombination berechnen**\n- **Ein Skalarprodukt berechnen**\n\nMit welchem Thema möchtest du weitermachen? Du kannst auch noch hierbleiben und Fragen stellen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+                "1cec0d1b-48a9-5b39-ad06-698217acab51"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 6.8,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, danke fürs Mitmachen heute! Deine beiden gemeisterten Lernziele sind gespeichert. Wenn du weitermachen möchtest, startest du auf skillpilot.com einfach wieder mit „Lernen starten“. Bis bald! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 1.5
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! Im Kurs **Lineare Algebra · angelehnt an MIT 18.06** hast du schon 2 Lernziele geschafft. Für das nächste stehen zwei zur Wahl:\n\n1. **Eine Linearkombination berechnen:** Du multiplizierst Vektoren mit Zahlen und addierst sie dann, zum Beispiel 2·(1, 2) + (0, 1) = (2, 5). Außerdem bestimmst du einen fehlenden Faktor, wenn das Ergebnis eine bestimmte Form haben soll.\n2. **Ein Skalarprodukt berechnen:** Du multiplizierst die passenden Einträge zweier Vektoren und addierst die Ergebnisse, zum Beispiel (2, −1)·(3, 4) = 6 − 4 = 2. Außerdem bestimmst du einen fehlenden Eintrag, wenn das Ergebnis bekannt ist.\n\nWomit möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+                "1cec0d1b-48a9-5b39-ad06-698217acab51"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 10.2
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich würde gern mit „Eine Linearkombination berechnen“ weitermachen, das ist ja die erste Option und passt gut zu den Vektoren von vorhin.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Linearkombination berechnen\n\nGute Wahl, das baut direkt darauf auf, dass du die Komponenten eines Vektors schon lesen und schreiben kannst.\n\n**Die Idee:** Bei einer Linearkombination multiplizierst du jeden Vektor mit einer Zahl, seinem Koeffizienten. Danach addierst du die Vektoren Komponente für Komponente.\n\nBeispiel:\n2·(1, 2) + (0, 1) = (2, 4) + (0, 1) = **(2, 5)**\n\nDu kannst dir das auch als Weg vorstellen: Zuerst gehst du zweimal den Pfeil (1, 2) entlang und kommst bei (2, 4) an. Dann hängst du den Pfeil (0, 1) an und landest bei (2, 5).\n\n**Probier es selbst:** Berechne\n\n  3·(2, −1) + (−1)·(4, 0) + 2·(0, 5)\n\nSchreib mir am besten auch deine Zwischenschritte dazu."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+              "frontierGoalIds": [
+                "1cec0d1b-48a9-5b39-ad06-698217acab51"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 4.9
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Rechnung:\n\n3·(2, −1) = (6, −3)\n(−1)·(4, 0) = (−4, 0)\n2·(0, 5) = (0, 10)\n\nJetzt addiere ich Komponente für Komponente:\nx: 6 + (−4) + 0 = 2\ny: −3 + 0 + 10 = 7\n\nErgebnis: **(2, 7)**\n\nKurze Probe: x: 6 − 4 = 2, y: −3 + 10 = 7 ✓\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt genau: **(2, 7)** ist richtig. 👍\n\nBei dieser Aufgabe hast du alles richtig gemacht:\n- Jeden Vektor hast du mit seinem Koeffizienten multipliziert, auch mit dem negativen Koeffizienten −1.\n- Danach hast du x- und y-Komponente getrennt addiert.\n- Am Ende hast du das Ergebnis noch selbst überprüft.\n\nDamit ist **diese Aufgabe** abgeschlossen. Zu diesem Lernziel gehört aber noch ein zweiter Teil: **Ein Koeffizient fehlt, und du sollst ihn bestimmen.** Dafür ist eine Bedingung an das Ergebnis vorgegeben, zum Beispiel „die zweite Komponente soll null sein“.\n\nSollen wir damit weitermachen? Ich kann dir den Ansatz erst kurz an einem Beispiel zeigen, oder du probierst gleich selbst eine Aufgabe."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 7,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern weitermachen. Zeig mir den Ansatz bitte erst kurz an einem Beispiel, dann probiere ich danach selbst eine Aufgabe.",
+      "coach": [
+        "Gern, so gehst du vor:\n\n**Beispiel:** Gesucht ist die Zahl c, für die bei\n\n  (2, 6) + c·(1, −3)\n\ndie **zweite Komponente null** wird.\n\n**Schritt 1: Jede Komponente einzeln mit c aufschreiben.**\n- erste Komponente: 2 + c·1 = 2 + c\n- zweite Komponente: 6 + c·(−3) = 6 − 3c\n\n**Schritt 2: Die Bedingung als Gleichung aufschreiben.** Die Bedingung betrifft nur die zweite Komponente:\n  6 − 3c = 0 → 3c = 6 → **c = 2**\n\n**Schritt 3: c in beide Komponenten einsetzen.**\n  (2, 6) + 2·(1, −3) = (2, 6) + (2, −6) = **(4, 0)**\n\nProbe: Die zweite Komponente ist tatsächlich 0 ✓\n\nDas Wichtigste dabei: Für die Gleichung nimmst du nur die Komponente, zu der es eine Bedingung gibt. Erst danach setzt du c in den ganzen Vektor ein.\n\n---\n\n**Jetzt du:** Bestimme c so, dass bei\n\n  (−3, 8) + c·(5, 2)\n\ndie **zweite Komponente null** wird. Gib danach den Vektor an, der dabei herauskommt."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 7,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Schritt 1: Komponenten einzeln mit c aufschreiben:\n- erste Komponente: −3 + c·5 = −3 + 5c\n- zweite Komponente: 8 + c·2 = 8 + 2c\n\nSchritt 2: Bedingung: zweite Komponente = 0\n8 + 2c = 0 → 2c = −8 → **c = −4**\n\nSchritt 3: c einsetzen:\n(−3, 8) + (−4)·(5, 2) = (−3, 8) + (−20, −8) = (−23, 0)\n\nProbe: zweite Komponente: 8 − 8 = 0 ✓, erste Komponente: −3 − 20 = −23 ✓\n\nDer Vektor ist also **(−23, 0)**. Stimmt das so?",
+      "coach": [
+        "Ja, alles richtig: **c = −4** und der Vektor ist **(−23, 0)**. 🎉\n\nSo bist du vorgegangen:\n- Du hast die Bedingung nur für die zweite Komponente als Gleichung aufgeschrieben und sauber nach c aufgelöst. Dass c dabei negativ wurde, hat dich nicht aus dem Konzept gebracht.\n- Danach hast du c in **beide** Komponenten eingesetzt und beide mit einer Probe überprüft.\n\nZusammen mit der ersten Aufgabe hast du damit beide Teile des Lernziels gezeigt: Du kannst eine Linearkombination ausrechnen, und du kannst einen fehlenden Koeffizienten aus einer Bedingung bestimmen. Ich sehe **dieses Lernziel** als gemeistert an, und es ist gespeichert.\n\nAls Nächstes käme **„Ein Skalarprodukt berechnen“**. Sollen wir damit weitermachen, oder hast du zu den Linearkombinationen noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1cec0d1b-48a9-5b39-ad06-698217acab51"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 7,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern weitermachen. Ich habe zu den Linearkombinationen gerade keine Fragen, danke für die Rückmeldung! Ich würde jetzt mit „Ein Skalarprodukt berechnen“ anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Ein Skalarprodukt berechnen\n\n**Die Idee:** Beim Skalarprodukt (englisch *dot product*) zweier Vektoren multiplizierst du die Einträge, die **an derselben Stelle stehen**, und addierst diese Produkte. Anders als bei der Linearkombination kommt dabei **kein Vektor heraus, sondern eine einzelne Zahl**.\n\nBeispiel:\n  (2, −1) · (3, 4) = 2·3 + (−1)·4 = 6 − 4 = **2**\n\nDas klappt genauso mit mehr Komponenten. Die beiden Vektoren müssen nur gleich viele Einträge haben.\n\n**Probier es selbst:** Berechne\n\n  (4, −2, 1) · (3, 5, −6)\n\nSchreib mir am besten auch die einzelnen Produkte dazu."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 11,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Einzelne Produkte:\n4·3 = 12\n(−2)·5 = −10\n1·(−6) = −6\n\nSumme: 12 − 10 − 6 = −4\n\nErgebnis: **−4**\n\nKurze Probe: 12 − 10 = 2, und 2 − 6 = −4 ✓\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt: **−4** ist richtig. 👍\n\nBei dieser Aufgabe hast du alles richtig gemacht:\n- Du hast jeweils die Einträge an derselben Stelle miteinander multipliziert, und die Vorzeichen stimmen überall.\n- Danach hast du die Produkte zu einer einzigen Zahl addiert. Ein negatives Skalarprodukt ist übrigens völlig in Ordnung.\n\nDamit ist **diese Aufgabe** abgeschlossen. Ein Teil des Lernziels ist aber noch offen: Diesmal ist das **Ergebnis des Skalarprodukts vorgegeben, dafür fehlt ein Eintrag** in einem der Vektoren. Diesen Eintrag sollst du bestimmen.\n\nSollen wir damit weitermachen? Ich kann dir den Ansatz wieder erst an einem Beispiel zeigen, oder du probierst es gleich selbst."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern weitermachen. Zeig mir den Ansatz bitte erst kurz an einem Beispiel, dann probiere ich danach selbst eine Aufgabe.",
+      "coach": [
+        "Gern, so gehst du vor:\n\n**Beispiel:** Bestimme t so, dass\n\n  (5, −1) · (2, t) = 4\n\ngilt.\n\n**Schritt 1: Das Skalarprodukt ganz normal mit t aufschreiben.**\n  5·2 + (−1)·t = 10 − t\n\n**Schritt 2: Mit dem vorgegebenen Ergebnis gleichsetzen und nach t auflösen.**\n  10 − t = 4 → **t = 6**\n\n**Schritt 3: Probe, indem du t einsetzt.**\n  (5, −1) · (2, 6) = 10 − 6 = 4 ✓\n\nDas Wichtigste dabei: Die Rechenregel bleibt dieselbe. Weil ein Eintrag unbekannt ist, kommt am Ende nur keine Zahl heraus, sondern eine **Gleichung für t**.\n\n---\n\n**Jetzt du:** Bestimme t so, dass\n\n  (2, −3, 4) · (t, 1, −2) = 3\n\ngilt. Mach danach auch die Probe."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 4.3,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Schritt 1: Skalarprodukt mit t aufschreiben:\n2·t + (−3)·1 + 4·(−2) = 2t − 3 − 8 = 2t − 11\n\nSchritt 2: Mit dem Ergebnis gleichsetzen:\n2t − 11 = 3 → 2t = 14 → **t = 7**\n\nSchritt 3: Probe:\n(2, −3, 4) · (7, 1, −2) = 2·7 + (−3)·1 + 4·(−2) = 14 − 3 − 8 = 3 ✓\n\nAlso ist **t = 7**. Stimmt das so?",
+      "coach": [
+        "Ja, genau richtig: **t = 7**. 🎉\n\nSo bist du vorgegangen:\n- Du hast das Skalarprodukt mit der Unbekannten t vollständig aufgeschrieben und die Zahlen zu 2t − 11 zusammengefasst.\n- Dann hast du die Gleichung 2t − 11 = 3 sauber gelöst und das Ergebnis mit einer Probe überprüft.\n\nZusammen mit der ersten Aufgabe hast du beide Teile des Lernziels gezeigt: Du kannst ein Skalarprodukt ausrechnen, und du kannst einen fehlenden Eintrag aus einem vorgegebenen Ergebnis bestimmen. Ich sehe **dieses Lernziel** als gemeistert an, und es ist gespeichert.\n\nAls Nächstes käme der **„Selbsttest: Rechnen mit Vektoren“**. Darin wendest du das bisher Gelernte gemeinsam an: Komponenten, Verschiebungen, Linearkombinationen und Skalarprodukte. Jede dieser Fertigkeiten brauchst du dabei auch einmal in umgekehrter Richtung. Der Selbsttest läuft wie eine kleine schriftliche Prüfung: Du bearbeitest ihn allein und gibst ihn am Ende einmal ab.\n\nMöchtest du mit dem Selbsttest weitermachen, oder hast du zum Skalarprodukt noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "4062b43d-e81f-570b-bb2d-cc4268237d25"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 7.7,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern weitermachen. Ich habe zum Skalarprodukt keine Fragen, danke für die Rückmeldung! Ich würde jetzt mit dem „Selbsttest: Rechnen mit Vektoren“ anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Selbsttest: Rechnen mit Vektoren\n\nSo läuft der Selbsttest ab: Du bearbeitest alle vier Teile allein und schickst mir am Ende **alles auf einmal**. Vor der Abgabe prüfe oder kommentiere ich keine Teilergebnisse. Es gibt keine Zeitvorgabe. Insgesamt sind **12 Punkte** möglich.\n\n---\n\n**1.** Ein Pfeil in der Ebene führt vom Ursprung aus 4 Einheiten in negative y-Richtung und 1 Einheit in positive x-Richtung. Gib seine Komponenten in der Reihenfolge x, y an.\nEin Sortiergerät protokolliert jeden Schritt als Pfeil vom Ursprung im Raum. Die Komponenten geben in der Reihenfolge x, y, z die Änderungen der Stückzahlen in den drei gleichnamigen Fächern an. Pro Schritt soll genau ein Bauteil von einem früheren in ein späteres Fach dieser Liste wechseln. Gib die Komponenten des Pfeils für einen Wechsel von x nach z an.\nFür einen anderen Schritt steht im Protokoll (0, 1, −1). Welchen Wechsel beschreibt dieser Eintrag? Begründe, ob er der Regel entspricht.\n\n**2.** Berechne die Verschiebung vom Punkt (2, 0, −3) zum Punkt (−1, 4, −1). Gib dann die Verschiebung von (−1, 4, −1) zurück zu (2, 0, −3) an und begründe anhand der Punkte oder der Verschiebungen, warum sie diese Komponenten hat.\nEine Verschiebung (5, −2, 1) endet im Punkt (4, 1, 0). Wo hat sie begonnen? Zeige deine Rechnung für den Hinweg und für den gesuchten Startpunkt.\n\n**3.** Berechne mit **p** = (1, 3, −2) und **q** = (2, −1, 5) den Vektor 3**p** − 2**q**. Gib die beiden Vielfachen als Vektoren an. Zeige dann für jede der drei Komponenten, wie du die Einträge der beiden Vielfachen miteinander verrechnest.\nBestimme dann die Zahl c, für die **p** + c**q** die zweite Komponente 0 hat. Zeige, wie du den Wert von c aus der zweiten Komponente bestimmst oder an ihr prüfst. Die Angabe des Werts und des fertigen Ergebnisvektors allein genügt nicht. Gib c und alle drei Komponenten von **p** + c**q** als ausgerechnete Zahlen an.\n\n**4.** Verwende **p** und **q** aus Teil 3. Schreibe **p** · **q** als Summe der drei Produkte und berechne den Wert.\nFür welche Zahl t gilt **p** · (t, 1, 1) = 6? Rechne auch t bis zum Zahlenwert aus.\n\n---\n\nSchreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt.\n\nEin kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler kostet höchstens 0,5 Punkte, wenn der fachliche Kern erkennbar richtig ist. Abgezogen wird nur in dem Schritt, in dem der Fehler entsteht. Rechnest du danach mit dem falschen Wert richtig weiter, bekommen diese Folgeschritte die vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Vertrittst du dagegen ausdrücklich einen fachlichen Irrtum und hältst daran fest, kostet das die Punkte jedes Schritts, der darauf aufbaut.\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 16.1,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Teil 1**\n\n- Pfeil: 1 Einheit in positive x-Richtung, 4 Einheiten in negative y-Richtung, also **(1, −4)**.\n- Wechsel von x nach z: Im x-Fach wird ein Bauteil weniger (−1), im z-Fach eins mehr (+1), im y-Fach ändert sich nichts. Der Pfeil ist **(−1, 0, 1)**.\n- Eintrag (0, 1, −1): Das z-Fach verliert ein Bauteil (−1) und das y-Fach bekommt eins (+1). Das ist ein Wechsel von z nach y. In der Liste x, y, z steht y vor z, das Bauteil wechselt also von einem späteren in ein früheres Fach. Der Eintrag **entspricht nicht der Regel**.\n\n**Teil 2**\n\n- Hinweg: (−1, 4, −1) − (2, 0, −3) = (−1 − 2, 4 − 0, −1 − (−3)) = **(−3, 4, 2)**\n- Rückweg von (−1, 4, −1) nach (2, 0, −3): (2 − (−1), 0 − 4, −3 − (−1)) = **(3, −4, −2)**. Hier sind Start und Ende vertauscht, daher kehren sich alle Vorzeichen um. Der Rückweg ist das (−1)-Fache des Hinwegs, und Hinweg plus Rückweg ergibt (0, 0, 0).\n- Startpunkt: Start = Ende − Verschiebung = (4 − 5, 1 − (−2), 0 − 1) = **(−1, 3, −1)**\n  Probe: (−1, 3, −1) + (5, −2, 1) = (4, 1, 0) ✓\n\n**Teil 3**\n\n- 3**p** = (3·1, 3·3, 3·(−2)) = **(3, 9, −6)**\n- 2**q** = (2·2, 2·(−1), 2·5) = **(4, −2, 10)**\n- Komponentenweise Subtraktion:\n  - x: 3 − 4 = −1\n  - y: 9 − (−2) = 11\n  - z: −6 − 10 = −14\n  - Also 3**p** − 2**q** = **(−1, 11, −14)**\n- **p** + c**q** hat die Komponenten (1 + 2c, 3 − c, −2 + 5c). Die zweite Komponente soll 0 sein:\n  3 − c = 0 → **c = 3**\n- Einsetzen von c = 3:\n  - x: 1 + 2·3 = 7\n  - y: 3 − 3 = 0 ✓\n  - z: −2 + 5·3 = 13\n  - Also **p** + 3**q** = **(7, 0, 13)**\n\n**Teil 4**\n\n- **p** · **q** = 1·2 + 3·(−1) + (−2)·5 = 2 − 3 − 10 = **−11**\n- **p** · (t, 1, 1) = 1·t + 3·1 + (−2)·1 = t + 3 − 2 = t + 1\n  t + 1 = 6 → **t = 5**\n  Probe: (1, 3, −2) · (5, 1, 1) = 5 + 3 − 2 = 6 ✓\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Selbsttest bestanden: 11,5 von 12 Punkten 🎉\n\nDer **„Selbsttest: Rechnen mit Vektoren“** ist bestanden und gespeichert.\n\n**Teil 1: 3 von 3 Punkten**\n- Pfeil (1, −4): richtig, und die Komponenten stehen in der Reihenfolge x, y. ✔ 1/1\n- Wechsel von x nach z als (−1, 0, 1): richtig, auch die Null für das unbeteiligte y-Fach ist da. ✔ 1/1\n- Eintrag (0, 1, −1): Du hast ihn richtig als Wechsel von z nach y gedeutet und überzeugend begründet, dass er gegen die Regel verstößt, weil y vor z steht. ✔ 1/1\n\n**Teil 2: 3 von 3 Punkten**\n- Hinweg (−3, 4, 2) als Endpunkt minus Startpunkt, mit allen drei Differenzen. ✔ 1/1\n- Rückweg (3, −4, −2): Du hast ihn sogar doppelt begründet, mit vertauschten Punkten und mit Hinweg + Rückweg = (0, 0, 0). ✔ 1/1\n- Startpunkt (−1, 3, −1) als Ende minus Verschiebung, dazu eine Probe. ✔ 1/1\n\n**Teil 3: 2,5 von 3 Punkten**\n- Die Vielfachen 3**p** = (3, 9, −6) und 2**q** = (4, −2, 10) sind richtig. ✔ 1/1\n- Bei der Subtraktion steckt ein kleiner Rechenfehler in der z-Komponente: **−6 − 10 = −16**, nicht −14. Richtig ist also 3**p** − 2**q** = (−1, 11, **−16**). Dein Ansatz und die anderen beiden Komponenten stimmen, deshalb kostet das nur einen halben Punkt. ➖ 0,5/1\n- c = 3 aus 3 − c = 0, dazu (7, 0, 13) mit Rechnung für jede Komponente. ✔ 1/1\n\n**Teil 4: 3 von 3 Punkten**\n- Die Produkte 2, −3, −10 sind alle richtig. ✔ 1/1\n- Ihre Summe 2 − 3 − 10 = −11 stimmt. ✔ 1/1\n- Aus t + 1 = 6 folgt t = 5, und die Probe hast du auch gemacht. ✔ 1/1\n\nInsgesamt eine sehr saubere Abgabe! Deine Rechenwege sind gut nachvollziehbar, und die Proben in Teil 2 und 4 zeigen, dass du deine Ergebnisse selbst überprüfst. Den einzigen Ausrutscher, −6 − 10, hätte eine kurze Probe in Teil 3 vermutlich auch aufgedeckt.\n\nDamit hast du alle Lernziele in deinem aktuellen Lernbereich abgeschlossen. Als Nächstes müsstest du einen neuen Lernbereich auswählen. Ich kann dir zeigen, welche Bereiche zur Auswahl stehen. Möchtest du das, oder hast du noch Fragen zum Selbsttest?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+            "expectedStateVersion": 13,
+            "earnedPoints": 11.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+            "savedMastery": 1,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Teil 3: z-Komponente von 3p − 2q ist falsch (−14 statt −16)",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 18.2,
+        "learner": 13.3
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Den Fehler sehe ich jetzt: −6 − 10 ist −16, nicht −14. Das hätte ich mit einer kurzen Probe merken können.\n\nIch habe heute noch Zeit und würde gern weiterlernen. Zeig mir bitte, welche Lernbereiche zur Auswahl stehen.",
+      "coach": [
+        "Gern! Das sind die Lernbereiche, die du auswählen kannst:\n\n**Ganz breit**\n- **Lineare Algebra**: der gesamte Kurs\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume** (auch als ganzer Teil wählbar)\n1. Zeilenbild, Spaltenbild und Matrixform\n2. Was die Elimination zeigt\n3. Vier Arten, Matrizen zu multiplizieren\n4. Rechengesetze und inverse Matrizen\n5. Elimination als A = LU\n6. Transponierte, Permutationen und Symmetrie\n7. Unterräume und der Spaltenraum\n8. Lösbarkeit und der Nullraum\n9. Pivots, Basislösungen und R\n10. Die allgemeine Lösung und der Rang\n11. Lineare Unabhängigkeit, Basis und Dimension\n12. Die vier Unterräume\n13. Räume von Matrizen, Summen und Rang eins\n14. Ein Graph und seine Inzidenzmatrix\n15. Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte** (auch als ganzer Teil wählbar)\nOrthogonale Vektoren und Unterräume · AᵀA und Projektionen · Kleinste Quadrate · Orthonormale Richtungen · Gram-Schmidt-Verfahren und A = QR · Determinanten: Eigenschaften, Elimination und Leibniz-Formel · Kofaktoren, Inverse, cramersche Regel und Volumen · Eigenvektoren, charakteristische Gleichung und Spur · Diagonalisierung, Potenzen und Differenzengleichungen · Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel** (auch als ganzer Teil wählbar)\ndu/dt = Au lösen · Markov-Matrizen und stationäre Verteilungen · Symmetrische Matrizen, QΛQᵀ und Pivotvorzeichen · Positiv definite Matrizen, Ellipsen und AᵀA · Ähnliche Matrizen und jordansche Normalform · Singulärwertzerlegung · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel · Kompression in einer guten Basis · Einseitige Inverse und Pseudoinverse · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen · Fourier: Reihen, Matrix und schnelle Transformation · Teil III verbinden\n\n**Mein Vorschlag:** **„Zeilenbild, Spaltenbild und Matrixform“**. Dieser Bereich baut direkt auf Linearkombinationen und Skalarprodukten auf, die du gerade gelernt hast. Alternativ kannst du **Teil I** als Ganzes wählen. Dann bekommst du die Lernziele dieses Teils der Reihe nach.\n\nWelchen Lernbereich möchtest du wählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich würde gern mit deinem Vorschlag weitermachen: „Zeilenbild, Spaltenbild und Matrixform“. Das passt gut zu den Linearkombinationen und Skalarprodukten von eben. Danke!",
+      "coach": [
+        "Der Lernbereich **„Zeilenbild, Spaltenbild und Matrixform“** ist jetzt eingestellt. Er umfasst 5 Lernziele. Für den Einstieg stehen zwei zur Wahl:\n\n1. **Das Zeilenbild deuten:** Jede Gleichung eines Systems beschreibt eine Gerade, bei drei Unbekannten eine Ebene. Die Lösung ist der Punkt, an dem sich alle schneiden. Zum Beispiel schneiden sich die Geraden x + y = 3 und x + 2y = 5 im Punkt (1, 2). Du lernst auch, selbst eine zweite Gerade durch einen vorgegebenen Punkt zu bilden.\n2. **Ein Gleichungssystem als Ax = b schreiben:** Du ordnest die Koeffizienten eines Gleichungssystems in einer Matrix A an, die Unbekannten im Vektor x und die rechten Seiten im Vektor b. Fehlt eine Variable in einer Gleichung, trägst du eine Null ein.\n\nWomit möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "7306eed2-7efa-5f27-a91f-af2443aa26ca"
+            ],
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 15
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "52d2d088-ed2e-5908-9864-e257918a6c49",
+                "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 8.1,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich würde gern mit „Das Zeilenbild deuten“ anfangen, das ist die erste Option und passt gut als Einstieg. Danke!",
+      "coach": [
+        "Dein aktives Lernziel: Das Zeilenbild deuten\n\n**Die Idee:** Beim Zeilenbild schaust du dir jede Gleichung eines Systems einzeln an. Bei zwei Unbekannten x und y beschreibt jede Gleichung eine **Gerade** in der Ebene. Bei drei Unbekannten beschreibt jede eine **Ebene** im Raum.\n\nEine Lösung des Systems muss **alle** Gleichungen gleichzeitig erfüllen. Deshalb liegt sie auf allen Geraden zugleich, also in ihrem **gemeinsamen Schnittpunkt**.\n\nBeispiel:\n  x + y = 3\n  x + 2y = 5\n\nDiese beiden Geraden schneiden sich im Punkt (1, 2). Das prüfst du durch Einsetzen in **jede** Gleichung:\n- 1 + 2 = 3 ✓\n- 1 + 2·2 = 5 ✓\n\nEin Punkt wie (3, 0) erfüllt dagegen nur die erste Gleichung (3 + 0 = 3), aber nicht die zweite (3 + 0 = 3 ≠ 5). Er liegt also auf der ersten Geraden, aber nicht im Schnittpunkt.\n\n**Probier es selbst:** Gegeben ist das System\n\n  2x − y = 1\n  x + y = 5\n\nPrüfe für die Punkte **(2, 3)** und **(1, 1)**, auf welcher der beiden Geraden sie jeweils liegen. Ist einer davon die Lösung des Systems? Begründe deine Antwort mit dem Zeilenbild."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+              "frontierGoalIds": [
+                "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 12.8,
+        "learner": 3.3
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 |---|---|
 | Block | Kleinste Quadrate (`454f042d-d860-5ce6-bce2-c7883585301e`) |
 | Criterion | M9 criterion 1 · the path can be walked |
-| contentSha256 | `sha256:5e391eb9d047e43f853bc092a398207cd823d6971bfe37c1c5f47dbadc4cccd8` |
+| contentSha256 | `sha256:110ee165d554fe86a39deae4708a6eb9fdda649934b4a1011ceb411d039fdf11` |
 | priorKnowledgeSha256 | `sha256:a401d9e9c9a7a184b6e162c6f611e77c63140c01546952e052c87851f3c97161` |
 | Reader | Claude Sonnet 5.5 (claude-sonnet-5-5); took no part in building the course |
 | Date | 2026-12-21 |
@@ -16,294 +16,355 @@ The reader’s answers follow unedited.
 
 ## Call 1 · part A
 
-# Review of Block 19 "Kleinste Quadrate"
+# Review of building block 19, "Kleinste Quadrate"
 
 ## 1. The path
 
-**Big question → Goal 1 (least-squares solution of an unsolvable system).**
-- **What it teaches.** With more equations than unknowns, b usually lies outside C(A). The learner then minimises ‖Ax−b‖², which is the sum of squared errors. The minimiser x̂ solves AᵀAx̂ = Aᵀb, and Ax̂ = p is the projection of b onto C(A).
-- **Carrying explanation.** The decomposition b−Ax = e + A(x̂−x), with e ∈ N(Aᵀ) and A(x̂−x) ∈ C(A). Pythagoras then gives ‖Ax−b‖² = ‖e‖² + ‖A(x−x̂)‖². The text also states the uniqueness conditions: unique x̂ for independent columns, and x̂ + N(A) for dependent ones.
-- **Carrying worked example.** The 3×2 system. It shows the full chain: AᵀA, Aᵀb, elimination, x̂, p, e, the orthogonality check, and ‖e‖² = 14. It then compares the "two exact equations" solution (4,2), where 49 = 14 + 35. Finally it adds a dependent third column and finds all minimisers, (2−s, 1+2s, s).
-- **What the learner can do afterwards.** Compute x̂, p, e and the minimum. Prove minimality for arbitrary x. Describe the full set of minimisers for dependent columns.
-- **Example → general method.** The step is explicit. The general proof comes first and the numbers verify it. The dependent-column case is handled by an example plus a general statement. It is compact but sufficient.
-- **Prior knowledge.** The goal builds directly on projection with normal equations and on Pythagoras for orthogonal vectors. It also uses N(AᵀA) = N(A), the orthogonal pairs of the four subspaces, and independence.
+**Big question.** "What is the best answer when a system has no solution?" The block answers it in two steps. Goal 1 gives the general least-squares method and the reason it is optimal. Goal 2 applies it to fitting a line.
 
-**Goal 2 (best-fit line b = C + Dt).**
-- **What it teaches.** Data points give Ax = b with a ones column and a time column. The normal equations have the entries m, Σt, Σt², Σb, Σtb. The heights p_i and the signed vertical errors e_i come out of p = Ax̂ and e = b − p. Because e ⟂ both columns, Σe_i = 0 and Σt_ie_i = 0. The goal also links the two pictures: points and line in the (t,b)-plane, and projection in Rᵐ.
-- **Carrying worked example.** Four points, with solution C = D = 1, p = (1,2,3,6) and e = (−2,1,2,−1). Both sums are checked and the minimum is 10. Two extensions follow. A new point at t = 3 leaves the line unchanged only if its height is 4. A repeated time fixes only the mean height.
-- **What the learner can do afterwards.** Set up and solve the line fit. Read p and e. Verify and interpret both orthogonality conditions. Reason about which added data keep the line.
-- **Example → general method.** The general matrix form is given first, so the step is explicit. The "which data give the same line" reasoning is shown only for one added point.
-- **Order.** The order helps. Goal 1 supplies all the theory, and goal 2 is a specialisation with a concrete A. No goal-2 step uses anything reserved for a later goal.
+**Goal 1: determine a least-squares solution for an unsolvable system.**
+- **What it teaches:**
+  - Why b lies outside C(A) (more equations than unknowns, noisy data).
+  - Minimising ‖Ax−b‖².
+  - x̂ from AᵀAx̂ = Aᵀb, with p = Ax̂.
+  - The Pythagoras argument: b−Ax = e + A(x̂−x), where e ∈ N(Aᵀ) and A(x̂−x) ∈ C(A) are orthogonal, so ‖Ax−b‖² = ‖e‖² + ‖A(x−x̂)‖².
+  - Equality holds exactly when Ax = Ax̂.
+  - With independent columns x̂ is unique. With dependent columns every x̂ + N(A) is a minimiser and p is the same.
+- **Carrying example:** the three equations x₁+x₂=6, x₁−x₂=2, 2x₁+x₂=3.
+  - The example works through the normal equations, p, e and the orthogonality check.
+  - It compares (4,2) against x̂ via 49 = 14 + 35.
+  - A third column a₁−2a₂ shows the family of minimisers (2−s, 1+2s, s).
+- **Step from example to method:**
+  - The Pythagoras identity is stated generally and then instantiated on the example.
+  - The "extra column" paragraph is written for the example, but its logic is explicit (same C(A), same p, minimisers = {x : Ax = p}).
+  - After this goal the learner can solve normal equations, compute p and e, justify minimality for any x, and handle dependent columns.
+- **Order:** the goal rests directly on the prior goal "Mit Normalgleichungen auf einen Spaltenraum projizieren", which has the same Pythagoras argument for projections. The order helps.
+- **Presentation issue:** the text says "dieses x̂ löst die Normalgleichungen" before the proof, so the logic reads slightly circular. The proof itself is clear.
+
+**Goal 2: determine a best-fit line.**
+- **What it teaches:**
+  - The model matrix A = [1 t].
+  - The normal equations in the form m, Σt, Σt², Σb, Σtb.
+  - Uniqueness when two times differ.
+  - Heights pᵢ, errors eᵢ, and Σeᵢ = 0, Σtᵢeᵢ = 0 as orthogonality of e to both columns.
+  - The two pictures (line in the plane and projection in ℝᵐ).
+  - What happens when a new point is added: it leaves the line unchanged exactly when the sum of the five errors vanishes.
+  - The through-origin and horizontal cases.
+- **Carrying example:** the four points (0,−1), (1,3), (2,5), (5,5).
+  - The example gives b = 1+t, p = (1,2,3,6), e = (−2,1,2,−1) and minimum 10.
+  - It checks both sums.
+- **Step from example to method:** the general formula is stated first, then instantiated. The step is explicit.
+- **Reverse direction:** the extra paragraphs (new point, identical times) touch the reverse direction "line given, which data are possible". That direction is only treated via the one-new-point example, not as a general method.
+- **Order:** goal 2 follows goal 1 naturally, since it is the special case A = [1 t]. The order helps.
 
 ## 2. My solution of the closing task
 
 ### Task 1
 
-Columns: a₁ = (1,0,2,−1) and a₂ = (2,1,1,0). b = (1,−3,3,−1).
+A has columns a₁ = (1,0,2,−1) and a₂ = (2,1,1,0). b = (1,−3,3,−1).
 
-**No solution.**
-- Row 2 gives x₂ = −3. Row 4 gives x₁ = 1. Row 1 then needs 1 + 2(−3) = −5, but b₁ = 1. Contradiction.
-- Equivalently, y = (1,−2,0,1) satisfies Aᵀy = 0, since 1+0+0−1 = 0 and 2−2+0+0 = 0. Then yᵀb = 1+6+0−1 = 6 ≠ 0. So b ∉ C(A).
+**Why there is no solution.**
+- Row 2 gives x₂ = −3. Row 1 gives x₁ + 2x₂ = 1, so x₁ = 7.
+- Row 3 would then need 2·7 + (−3) = 11, but b₃ = 3. Contradiction. So b ∉ C(A).
+- Equivalently, the e found below is nonzero, and e·b = 1+6+0−1 = 6 ≠ 0 with e ∈ N(Aᵀ).
 
 **Normal equations.**
-- a₁·a₁ = 6, a₁·a₂ = 2+0+2+0 = 4, a₂·a₂ = 4+1+1 = 6.
-- a₁·b = 1+0+6+1 = 8, a₂·b = 2−3+3 = 2.
-- The system is [[6,4],[4,6]]x̂ = (8,2).
-- Subtracting ⅔ of row 1 from row 2 gives (10/3)x̂₂ = 2 − 16/3 = −10/3, so x̂₂ = −1.
-- Then 6x̂₁ = 8 + 4 = 12, so x̂₁ = 2. Hence **x̂ = (2,−1)**.
+- AᵀA = [[6,4],[4,6]], because a₁·a₁ = 6, a₁·a₂ = 2+0+2+0 = 4, a₂·a₂ = 6.
+- Aᵀb = (1+0+6+1, 2−3+3+0) = (8,2).
+- The system is 6x₁+4x₂ = 8 and 4x₁+6x₂ = 2.
+- Subtract (2/3) times the first equation from the second: (10/3)x₂ = 2 − 16/3 = −10/3, so x̂₂ = −1.
+- Then 6x̂₁ = 8+4 = 12, so x̂₁ = 2. Hence **x̂ = (2,−1)**.
+
+**Projection and error.**
 - p = 2a₁ − a₂ = (2,0,4,−2) − (2,1,1,0) = **(0,−1,3,−2)**.
 - e = b − p = **(1,−2,0,1)**.
-- Check: e·a₁ = 1−1 = 0 and e·a₂ = 2−2 = 0.
+- Check: a₁·e = 1+0+0−1 = 0 and a₂·e = 2−2+0+0 = 0.
 - ‖e‖² = 1+4+0+1 = 6.
 
-**Proof of minimality for arbitrary x.**
-- b − Ax = e + A(x̂−x).
-- Since Aᵀe = 0, for every y ∈ R² we have (Ay)ᵀe = yᵀAᵀe = 0. So e ⟂ A(x̂−x) for every x. This uses the transposition rule and the "e ∈ N(Aᵀ) ⟂ C(A)" fact.
-- Pythagoras for orthogonal vectors gives ‖Ax−b‖² = ‖e‖² + ‖A(x−x̂)‖² ≥ 6.
-- Equality holds iff A(x−x̂) = 0, i.e. x−x̂ ∈ N(A).
-- The columns a₁, a₂ are independent: neither is a multiple of the other. Alternatively AᵀA has det 36−16 = 20 ≠ 0. So N(A) = {0}.
-- The **minimum is 6**, attained **only at x = (2,−1)**.
+**Proof of minimality for arbitrary x ∈ ℝ².**
+- Write b − Ax = e + A(x̂−x).
+- Aᵀe = 0 (the two checks above), so eᵀA(x̂−x) = (Aᵀe)ᵀ(x̂−x) = 0 for every x. Thus e ⟂ A(x̂−x).
+- The Pythagoras result for orthogonal vectors from the prior goal then gives ‖Ax−b‖² = ‖e‖² + ‖A(x−x̂)‖² ≥ 6.
 
-**Third column a₃ = a₁ + a₂ = (3,1,3,−1).**
-- C(A) is unchanged, so p = (0,−1,3,−2) is unchanged and the minimum is still 6.
-- For weights (u,v,s) the prediction is (u+s)a₁ + (v+s)a₂. It equals p iff u+s = 2 and v+s = −1, because a₁ and a₂ are independent.
-- All least-squares solutions are **(2−s, −1−s, s), s ∈ R**.
-- Check: (−1,−1,1) ∈ N(A_new), since −a₁ − a₂ + a₃ = 0.
-- Every solution has squared error 6.
-- Alternative route: the 3×3 normal equations are singular but solvable. The solution set is (2,−1,0) + N(A_new). The path teaches this equivalent route.
+**Minimum value and where it is attained.**
+- The minimum is **6**.
+- Equality needs A(x−x̂) = 0. The columns are independent (neither is a multiple of the other, so N(A) = {0}). Hence x = x̂.
+- The minimiser is **only (2,−1)**.
 
-### Task 2, first part
+**Third column a₃ = a₁+a₂ = (3,1,3,−1).**
+- C(A′) = C(A), so p is unchanged: **p = (0,−1,3,−2)**, with minimum 6.
+- Minimisers are exactly the weights (u,v,s) with A′(u,v,s) = p, that is (u+s)a₁ + (v+s)a₂ = 2a₁ − a₂.
+- Independence of a₁ and a₂ gives u+s = 2 and v+s = −1.
+- So the least-squares solutions are **(2−s, −1−s, s), s ∈ ℝ**, that is x̂ plus s·(−1,−1,1) ∈ N(A′).
+- Check: −a₁ − a₂ + a₃ = 0.
 
-Points (1,2), (3,5), (4,5), (8,6).
-- m = 4, Σt = 16, Σt² = 1+9+16+64 = 90, Σb = 18, Σtb = 2+15+20+48 = 85.
-- Normal equations: 4C + 16D = 18 and 16C + 90D = 85.
-- Subtract 4 × (first) from the second: 26D = 85 − 72 = 13, so D = ½.
-- Then 4C = 18 − 8 = 10, so C = 5/2.
-- The line is **b = 2.5 + 0.5t**.
-- Heights: **p = (3, 4, 4.5, 6.5)**.
-- Errors: **e = (−1, 1, 0.5, −0.5)**.
-- Σe = −1+1+0.5−0.5 = 0.
-- Σt·e = −1 + 3 + 2 − 4 = 0.
-- ‖e‖² = 1+1+0.25+0.25 = 2.5.
+### Task 2, part 1
 
-**Geometric interpretation.**
-- Σe = 0 means e ⟂ the ones column (1,1,1,1). The signed vertical deviations balance.
-- Σte = 0 means e ⟂ the time column (1,3,4,8).
-- In R⁴, the vector b = (2,5,5,6) is projected onto C(A). This is the plane spanned by (1,1,1,1) and (1,3,4,8).
-- p = (3,4,4.5,6.5) ∈ C(A) holds the line's heights. e ∈ N(Aᵀ) holds the vertical errors.
-- Also pᵀe = −3+4+2.25−3.25 = 0.
+The points are (1,2), (3,5), (4,5), (8,6).
+- m = 4, Σt = 16, Σt² = 1+9+16+64 = 90, Σb = 18.
+- Σtb = 2+15+20+48 = 85.
+- The normal equations are 4C+16D = 18 and 16C+90D = 85.
+- Subtract 4 times the first equation from the second: 26D = 13, so D̂ = 1/2.
+- Then 4C = 18−8, so Ĉ = 5/2. The line is **b = 5/2 + t/2**.
+- Check: 16·2.5 + 90·0.5 = 40+45 = 85.
 
-### Task 2, second part
+**Heights and errors.**
+- Heights: p = (3, 4, 4.5, 6.5) at t = 1, 3, 4, 8.
+- Errors: e = (2−3, 5−4, 5−4.5, 6−6.5) = **(−1, 1, 1/2, −1/2)**.
 
-**Line from the two predictions.**
-- C + 2D = 2 and C + 4D = 0 give D = −1 and C = 4. The line is b = 4 − t.
-- Heights at t = 0,1,3,5: p = (4,3,1,−1).
+**Orthogonality checks.**
+- Σeᵢ = −1+1+0.5−0.5 = 0. Geometrically, e ⟂ the column of ones.
+- Σtᵢeᵢ = −1+3+2−4 = 0. Geometrically, e ⟂ the column (1,3,4,8).
+- Also pᵀe = −3+4+2.25−3.25 = 0 and ‖e‖² = 2.5.
 
-**All measurement vectors.**
-- A has columns (1,1,1,1) and (0,1,3,5). They are independent because the times differ.
-- A measurement vector b gives this line iff its projection is p. Equivalently, e = b − p ∈ N(Aᵀ). So Σe_i = 0 and e₂ + 3e₃ + 5e₄ = 0.
-- Free variables e₃ and e₄: e₂ = −3e₃ − 5e₄ and e₁ = 2e₃ + 4e₄.
-- Hence **b = (4,3,1,−1) + s(2,−3,1,0) + u(4,−5,0,1)**, with s,u ∈ R.
-- Componentwise: **(4+2s+4u, 3−3s−5u, 1+s, −1+u)**.
+**Vector picture.**
+- The vector b = (2,5,5,6) ∈ ℝ⁴ is projected onto the plane C(A) = span{(1,1,1,1), (1,3,4,8)}.
+- p = (3,4,4.5,6.5) ∈ C(A) is the projection (the line's heights).
+- e ∈ N(Aᵀ) is the error vector, orthogonal to C(A).
 
-**Why every such series works.**
-- The two basis vectors satisfy both orthogonality conditions. Check (2,−3,1,0): sum 0, and −3+3 = 0. Check (4,−5,0,1): sum 0, and −5+5 = 0.
-- So Aᵀe = 0 and AᵀAx̂ = Aᵀp. Since AᵀA is invertible, x̂ = (4,−1), which is the same line.
-- Spot check at s = 1, u = 0: b = (6,0,2,−1). Then 4C + 9D = 7 and 9C + 35D = 1 hold for (4,−1).
+### Task 2, part 2
 
-**Why no other series works.**
-- The line is fixed by the two predictions at different times.
-- Any b with this least-squares line has e = b − p ∈ N(Aᵀ).
-- dim N(Aᵀ) = 4 − 2 = 2, and the two vectors above are a basis.
+The times are 0, 1, 3, 5.
+- A line through the predictions (2,2) and (4,0) has slope −1 and C = 4, so b = 4 − t. The times differ, so the best-fit line is unique.
+- Its heights at 0, 1, 3, 5 are p = (4,3,1,−1) ∈ C(A).
+
+**Which measurement vectors give this line.**
+- A measurement vector b yields this line iff its projection is p, that is iff e = b − p ∈ N(Aᵀ). Here Aᵀ has rows (1,1,1,1) and (0,1,3,5).
+- The conditions are e₁+e₂+e₃+e₄ = 0 and e₂+3e₃+5e₄ = 0.
+- With e₃ = s and e₄ = u free: e₂ = −3s−5u and e₁ = 2s+4u.
+- Check: the sum is 2s+4u−3s−5u+s+u = 0, and the weighted sum is −3s−5u+3s+5u = 0.
+- Hence **b = (4+2s+4u, 3−3s−5u, 1+s, −1+u), s,u ∈ ℝ**. Equivalently b = (4,3,1,−1) + s(2,−3,1,0) + u(4,−5,0,1).
+
+**Why each such b works.**
+- Aᵀb = Aᵀp + Aᵀe = Aᵀp, so the normal equations have the same right-hand side as for p.
+- The solution is unique because the columns are independent. It is x̂ = (4,−1), so the line is again 4 − t, with predictions 2 at t = 2 and 0 at t = 4.
+
+**Why nothing else is possible.**
+- If a b has this line as its best fit, its projection is p, and the error e = b − p lies in N(Aᵀ). Since dim N(Aᵀ) = 4−2 = 2, e has exactly the two-parameter form above.
 
 ## 3. Gaps
 
-**No blocking gap.**
+I found no blocking gap and no assumed skill that is unlisted. Three minor points:
 
-1. **Task 2, second part: the reverse construction.**
-   - **What is assumed.** The learner must see that the set of all data with a given least-squares fit is p + N(Aᵀ), and must compute N(Aᵀ) with two parameters.
-   - **What is missing in goal 2.** Goal 2 shows this reasoning only for one added point (the height 4 at t = 3). It never builds a parametric family of full data vectors.
-   - **What covers it.** Goal 1 and the prior goals do. These are: e ∈ N(Aᵀ); additivity and "adding a vector of C(A) leaves e unchanged"; dim N(Aᵀ) = m − r; and basis solutions of a rectangular homogeneous system.
-   - **Severity.** Minor. It is a synthesis step, not missing content.
+1. **Task 2, part 2 (reverse direction).**
+   - What is assumed: the step "given the line, find all data sets". This means reading off p from two predictions, then describing {b : projection = p} as p + N(Aᵀ).
+   - What the path offers: the tools are taught. These are Σe = 0 and Σte = 0, N(Aᵀ) with dimension m−r, the prior-goal fact that adding a vector of C(A) to b adds it to p and leaves e unchanged, and school line geometry. The reverse use is only hinted at in goal 2 (the "new point" paragraphs), never taught as a method.
+   - Severity: **minor**. A learner can probably bridge it.
 
-2. **Task 2, second part: predictions at non-measured times.**
-   - **What is assumed.** The two predictions are at t = 2 and t = 4, which are not among the measurement times. The learner must first recover C and D from two line values, then evaluate the line at 0,1,3,5.
-   - **What covers it.** This is solving two linear equations, which is school mathematics.
-   - **Severity.** Minor.
+2. **Goal 1 (dependent columns).**
+   - What is asserted: "the normal equations are still solvable" when AᵀA is singular. The text gives no justification.
+   - Effect on the task: the closing task's last item does not need it. The learner can argue via p ∈ C(A′) and the equality condition A′x = p, as in the goal's example paragraph.
+   - Severity: **minor**.
 
-3. **Task 1, last item: the dependent-column case.**
-   - **What is assumed.** The goal asserts that the normal equations stay solvable when AᵀA is singular, without proof.
-   - **What covers it.** The learner does not need the assertion. The path-taught argument "prediction = p, with independent original columns" gives all minimisers directly. The vector (2,−1,0) can be verified against the extended system.
-   - **Severity.** Minor.
-
-I found no other assumptions. The unsolvability argument, orthogonality of e to A(x̂−x), the Pythagoras step, and uniqueness via N(A) = {0} are all supported by this block or by the listed prior goals.
+3. **Task 1, "why no solution".**
+   - What is assumed: contradiction or b ∉ C(A) for a rectangular system.
+   - What the path offers: the classification goal is stated for square systems. The needed tool is still available through the e ≠ 0 / e·b ≠ 0 argument (the orthogonality goal for N(Aᵀ)) or through direct row reading (school level).
+   - Severity: **minor**.
 
 ## Call 2 · part A, the answer of call 1 and part B
 
-# Review of Block 19 "Kleinste Quadrate", part B check
+# Review of building block 19, "Kleinste Quadrate" (part B)
 
 ## 1. Comparison with the official solution
 
-All results agree. I re-verified the official numbers independently.
+I checked the official solution and every number in the scoring against the task data.
 
-- **Unsolvability:** rows 2 and 4 force x = (1, −3), and row 1 then gives −5 instead of 1. I also gave an equivalent test with y = (1, −2, 0, 1) in N(Aᵀ).
-- **Normal equations:** AᵀA = [[6,4],[4,6]], Aᵀb = (8,2), x̂ = (2, −1), p = (0, −1, 3, −2), e = (1, −2, 0, 1), ‖e‖² = 6.
-- **Optimality:** the official expansion gives 6 + 6u² + 8uv + 6v² = 6 + 6(u + ⅔v)² + (10/3)v², and the offered comparison point checks out as 52 = 6 + 46. The minimum is attained only at x̂, because the columns are independent.
-- **Third column:** the null space of the extended matrix is spanned by (1, 1, −1). The official family (2, −1, 0) + s(1, 1, −1) equals mine, (2 − s, −1 − s, s), under s ↔ −s.
-- **Line fit:** Σt = 16, Σt² = 90, Σb = 18, Σtb = 85, D̂ = ½, Ĉ = 5/2, p = (3, 4, 4.5, 6.5), e = (−1, 1, 0.5, −0.5). Both sums vanish, and pᵀe = 0 as well.
-- **Backward problem:** the line is b = 4 − t, with heights (4, 3, 1, −1). The family is (4, 3, 1, −1) + u(2, −3, 1, 0) + v(4, −5, 0, 1). The official normal-equation form y₁+y₂+y₃+y₄ = 7 and y₂+3y₃+5y₄ = 1 also checks out. Setting y₃ = 1+u and y₄ = −1+v reproduces my family.
+| Item | My first solution | Official | Who is right |
+|---|---|---|---|
+| Unsolvability | rows 1, 2, 3 give x = (7, −3), and row 3 needs 11 ≠ 3 | rows 2 and 4 give (1, −3), and row 1 gives −5 ≠ 1 | Both are valid. The official data are correct. |
+| AᵀA, Aᵀb, x̂, p, e | [[6,4],[4,6]], (8,2), (2,−1), (0,−1,3,−2), (1,−2,0,1) | identical | Agree. Both orthogonality checks and ‖e‖² = 6 are correct. |
+| Proof | decomposition, Aᵀe = 0, Pythagoras | the same, plus a citation route and a completed-square route | Agree. I rechecked 6 + 6(u+⅔v)² + (10/3)v² and 52 = 6 + 46. Both are right. |
+| Equality case | independent columns, so x = x̂ | the same (rows 2 and 4 fix both weights) | Agree. |
+| Third column | (2−s, −1−s, s) | (2,−1,0) + s(1,1,−1) | Same set (s → −s). |
+| Line | 5/2 + t/2, heights (3, 4, 9/2, 13/2), errors (−1, 1, ½, −½), both sums 0 | identical | Agree. |
+| Vector picture | b projected onto the plane C(A), p the heights, e the errors | identical | Agree. |
+| Reverse question | line 4 − t, heights (4,3,1,−1), family q + s(2,−3,1,0) + u(4,−5,0,1) | identical up to parameter names | Agree. I rechecked that both direction vectors satisfy both orthogonality equations. The official right-hand sides 7 and 1 are also correct. |
 
-I found no mathematical error in the official solution or in the scoring texts. Step totals are 4.0 for task 1 (0.75 + 0.5 + 1.75 + 0.25 + 0.25 + 0.5) and 7.0 for task 2 (0.75 + 0.25 + 2.75 + 0.25 + 3), so 11 in all. The rubric fits the task text. Every requested result has a step.
+I found no mathematical error in the official solution, the rubric numbers, or the task text. The step points sum to 0.75 + 0.5 + 1.75 + 0.25 + 0.25 + 0.5 + 0.75 + 0.25 + 2.75 + 0.25 + 3 = 11.
 
-My first-answer intermediates (the ⅔ elimination, det 20, Σtb = 85, the spot check b = (6, 0, 2, −1) with 4C + 9D = 7 and 9C + 35D = 1) are all correct.
+## 2. My grade for my first solution
 
-## 2. My grade
+- `ls-normal`: 0.75/0.75. Unsolvability, x̂ from the normal equations, and p, e are all correct.
+- `ls-split`: 0.5/0.5.
+- `ls-inequality`: 1.75/1.75. I wrote the decomposition, justified the orthogonality via Aᵀe = 0, and wrote the Pythagoras identity.
+- `ls-minimum`: 0.25/0.25.
+- `ls-equality`: 0.25/0.25.
+- `ls-dependent`: 0.5/0.5. I gave the unchanged p (C(A′) = C(A)) and the family.
+- `fit-normal`: 0.75/0.75. The columns are named in the vector picture and the normal equations are solved.
+- `fit-errors`: 0.25/0.25.
+- `fit-sums`: 2.75/2.75. Both sums are computed and each is interpreted.
+- `fit-picture`: 0.25/0.25.
+- `fit-backward`: 3/3. I gave the line, the heights, the family, sufficiency via Aᵀb = Aᵀp, and necessity via e ∈ N(Aᵀ) with dimension 2.
 
-| Step | Points |
-|---|---|
-| `ls-normal` | 0.75 |
-| `ls-split` | 0.5 |
-| `ls-inequality` | 1.75 |
-| `ls-minimum` | 0.25 |
-| `ls-equality` | 0.25 |
-| `ls-dependent` | 0.5 |
-| `fit-normal` | 0.75 |
-| `fit-errors` | 0.25 |
-| `fit-sums` | 2.75 |
-| `fit-picture` | 0.25 |
-| `fit-backward` | 3.0 |
-
-- **Task 1:** 4.0 of 4.0.
-- **Task 2:** 7.0 of 7.0.
-- **Total:** 11 of 11. Pass mark 9, so a learner who followed the path and worked as I did passes.
-- **Check on `fit-sums`:** I gave both concrete sums and both interpretations (vector picture and balance of errors).
-- **Check on `fit-backward`:** I derived the family, checked both directions, and gave the dimension argument.
+**Total: 11/11. A learner who followed the path and worked like this passes.**
 
 ## 3. Fair grading
 
-### (a) Alternative correct methods
+### (a) Other correct methods
 
-**Alternatives that earn full credit under the rubric:**
-- Citing the projection theorem, applied to every Ax ∈ C(A): 11.
-- Completing the square, which the rubric names explicitly.
-- Centred times in task 2.
-- The normal-equation translation (y-sums 7 and 1) or an inclusion-plus-dimension argument for the family.
-- The family written with a different parametrisation.
+Full total is 11. Each ledger lists step: earned.
 
-**Alternative that loses points, as the task expressly demands the method:**
-- A solution of x̂ without the normal equations (for example completing the square only) loses the 0.25 for x̂ in `ls-normal`. The task says "aus den Normalgleichungen", so this is allowed.
+- **Completed square, no normal equations** (Task 1)
+  - Steps: `ls-normal` 0.5 (0.25 + 0 + 0.25), `ls-split` 0.5 (alternative preparation), `ls-inequality` 1.75, `ls-minimum` 0.25, `ls-equality` 0.25, `ls-dependent` 0.5. Task 2 gives 7.0.
+  - Total 10.75. The 0.25 is lost because the task expressly demands x̂ "aus den Normalgleichungen". That is faithful to the task.
+- **Citation route** ("p is the projection by the normal equations; Ax ∈ C(A) for every x")
+  - `ls-split` 0.5, `ls-inequality` 1.75, `ls-equality` 0.25, everything else full. Total 11.
+- **Centered times t − 4** (Task 2)
+  - `fit-normal` 0.75, `fit-errors` 0.25, `fit-sums` 2.75 (a different basis counts "bei erkennbarem Zusammenhang"), `fit-backward` 3.
+  - `fit-picture` is 0.25, or 0 if the grader insists on the spanning vectors (1,1,1,1), (1,3,4,8). Total 11 or 10.75. See the findings.
+- **Reverse question with the free variables y3 = a, y4 = b**
+  - Translating via Aᵀy = Aᵀq gives y = (6+2a+4b, 1−3a−5b, a, b). With a = 1+u and b = −1+v this equals the official family. `fit-backward` 3, total 11.
 
-**Unsupported alternative accepted by the rubric:**
-- Calculus ("Konvexität und stationärer Punkt") is accepted although the course does not assume partial derivatives. This is only an accepted alternative, not a required route.
+### (b) Small errors
 
-### (b) Small slips, with ledgers
+- **Task 1 slip, Aᵀb₁ = 7 instead of 8**
+  - Own results: x̂ = (17/10, −4/5), p = (0.1, −0.8, 2.6, −1.7), e = (0.9, −2.2, 0.4, 0.7), ‖e‖² = 6.3.
+  - Ledger: `ls-normal` 0.5 (x̂ item lost), `ls-split` 0.5 (the argument counts despite a falsified e), `ls-inequality` 1.75, `ls-minimum` 0.25 (own value), `ls-equality` 0.25, `ls-dependent` 0.5 (own x̂). Task 2 gives 7.0.
+  - Total 10.75 = 11 − 0.25. This is one failure propagated correctly, and it neither simplifies later work nor triggers a cap.
+- **Task 2 slip, Σtb = 84 instead of 85**
+  - Own results: D = 6/13, C = 69/26, errors (−29, 25, 13, −9)/26. Then Σe = 0 and Σte = 1.
+  - Ledger: `fit-normal` 0.25 (0.5 charged at the source), `fit-errors` 0.25, `fit-sums` 2.75 (both sums are computed correctly with own errors; the interpretation must refer to the exact fit), `fit-picture` 0.25, `fit-backward` 3. Task 1 gives 4.0.
+  - Total 10.5. The caps for a missing calculation or an unconfirmed line are not triggered.
+- **Reverse-question slip, y₁ = 6 + 2a + 5b instead of 4b**
+  - The method is right, so the cap is not triggered. `fit-backward` is 3 − 0.5 = 2.5, and the total is 4.0 + 4.0 + 2.5 = 10.5.
 
-Each slip costs ≤ 0.5 at its source, and consequences are carried on with the script's own values.
+Small errors therefore cost 0.25 to 0.5.
 
-| Slip | Affected steps | Total |
-|---|---|---|
-| a₁·a₂ written as 3 | `ls-normal`: x̂ item 0, p/e item 0.25 (own values), unsolvability 0.25 → 0.5 of 0.75. Everything downstream is scored with the script's own x̂, e, family: full. | 11 − 0.25 = **10.75** |
-| Σtb = 83 in task 2 | `fit-normal` loses 0.25–0.5; the other steps follow with the own line. Loss at most 0.5. | **10.5–10.75** |
-| Height at t = 3 written as 2 | `fit-backward` loses the heights item (0.25, up to 0.5 at most) and continues with the own q. | **10.5–10.75** |
+### (c) Omitting an indispensable performance
 
-All three are one propagated failure. None is an independent second error, and none simplifies later work.
+**`minimality-proof` (declared ceiling 8.75).**
+- The counterexample script has correct unsolvability, x̂, p and e. It writes the decomposition and justifies Aᵀe = 0 (so the two parts are orthogonal) but draws no distance conclusion. It gives only the bare "minimum 6, only (2,−1)", derives the third-column family, and has a perfect Task 2.
+- Ledger:
+  - `ls-normal` 0.75.
+  - `ls-split` 0.5 (preparation).
+  - `ls-inequality` 0.
+  - `ls-minimum` 0. The rule for a missing general proof gives zero even for correct numbers.
+  - `ls-equality` 0.
+  - `ls-dependent` 0.5.
+  - Task 2 gives 7.0.
+- The total is 8.75, which equals the ceiling and is below 9. Without any decomposition the total is 8.25.
+- Bare answers earn nothing, because `ls-minimum` says "Zahl allein genügt nicht".
 
-In the first slip, the script's claim Aᵀe = 0 is false for its own e. The rubric still grades the argument ("auch bei verfälschtem eigenem e"). This is deliberate and acceptable.
+**`fitted-residual-checks` (declared ceiling 8.75).**
+- The counterexample script has the correct line, heights, errors and vector picture. It states both conditions Σe = 0 and Σte = 0 and interprets both, but shows no arithmetic.
+- Ledger: Task 1 gives 4.0. `fit-normal` 0.75, `fit-errors` 0.25, `fit-sums` 0.5 (stating the conditions 0.25 plus the interpretation 0.25, capped), `fit-picture` 0.25, `fit-backward` 3.
+- The total is 8.75. A script with one full calculation and its interpretation also gets 0.5, so the same 8.75.
+- The `fit-backward` equations r₁+…+r₄ = 0 and r₂+3r₃+5r₄ = 0 concern other data. They can supply only the 0.5 above and do not check this line's errors.
 
-### (c) Omission of an indispensable performance
+**`fit-data-family` (declared ceiling 8.75).**
+- The counterexample script has line 4 − t (0.25), heights (4,3,1,−1) (0.25), and a justified example y = q (0.25).
+- Ledger: Task 1 gives 4.0. The other Task 2 steps give 4.0. `fit-backward` gives 0.75.
+- The total is 8.75. A bare correct family, or a family with only the necessity argument, is capped at 0.75, so the same 8.75.
+- The partial-credit evidence (line, heights, one example) does not establish the family, so there is no inverse-direction problem here.
 
-For each performance below, the omitting script keeps every other correct result, including bare answers.
+All three ceilings are true and attainable, and each is below the pass mark. Every goal has a performance whose omission fails: goal 1 has `minimality-proof`, and goal 2 has the other two. A script cannot pass while omitting any of them entirely.
 
-**`minimality-proof`**
-- The script has x̂, p, e, the bare minimum 6, uniqueness stated bare, the 52 = 6 + 46 check, the full dependent family, and the decomposition plus orthogonality but no inequality or identity.
-- Ledger: `ls-normal` 0.75 + `ls-split` 0.5 (preparation) + `ls-inequality` 0 + `ls-minimum` 0 + `ls-equality` 0 + `ls-dependent` 0.5 = 1.75. Task 2 gives 7.0. Total **8.75**, which equals the declared ceiling and is below 9.
-- The stated zero rule and the no-addition rule for the completing-square preparation hold.
+## 4. Gaps again
 
-**`fitted-residual-checks`**
-- The script has the correct line, p, e, the picture, both conditions named and both interpretations, but no concrete sums.
-- Ledger: `fit-sums` 0.5 (the higher of the two partial valuations, not summed). With task 1 (4.0), `fit-normal` 0.75, `fit-errors` 0.25, `fit-picture` 0.25 and `fit-backward` 3.0, the total is **8.75**.
-- A script with one full sum and its interpretation also gives 0.5.
-
-**`fit-data-family`**
-- The script has the line (0.25), the heights (0.25) and one verified example or an unjustified family (0.25), but no derivation.
-- Ledger: `fit-backward` 0.75. Everything else scores 8.0. Total **8.75**.
-
-**Verdict on (c):** All three ceilings are correct, attainable and below the pass mark. A script cannot pass while leaving out an indispensable performance entirely. Goal 1 is covered by `minimality-proof`. Goal 2 is covered by `fitted-residual-checks` and `fit-data-family`.
-
-**Weaknesses that do not break the ceilings:**
-- Part of Goal 1 (the dependent-column case, 0.5) and the solving of the line fit carry no indispensable performance. The line can be found by guess and check, which is mathematically valid.
-- The evidence that earns the 0.5 partial credit in `minimality-proof` (decomposition plus orthogonality) is nearly the whole proof. The rubric deliberately withholds the inequality, minimum and equality points for a missing last line.
-- The cited-theorem route earns all 2.75 points of the proof with one sentence from a prior goal. The task text expressly permits this.
-
-## 4. Gaps revised
-
-Part B uses nothing outside the taught material or the listed prior knowledge.
-
-- **Backward problem:** the argument that y = q + r with r ⟂ columns has projection q needs additivity of projections, "e unchanged when a C(A)-vector is added", and dim N(Aᵀ) = m − r. All are listed prior goals or goal-1 text.
-- **Quadratic completion:** this is school mathematics.
-- **My first gap 1 (backward problem):** it stands but gets heavier. The rubric puts 3 points on it, and goal 2 shows the idea only for one added point. It is walkable from goal 1 and the prior goals, so it is a note.
-- **My gaps 2 and 3 stand.** Gap 3 is not needed by the rubric, since any route to the family counts.
-- **Line-picture reading of Σtᵢeᵢ:** the weighted-balance reading used in `fit-sums` is not developed by the path. The vector picture is, and it counts equally, so nothing is required that is not taught.
+- **Gap 1 (reverse direction), kept.**
+  - The official route uses Aᵀy = Aᵀq (the unique normal-equation solution), N(Aᵀ) with dimension m − r, and "adding a vector of C(A) leaves e unchanged". All of these are taught or listed.
+  - Goal 2 trains the reverse direction only through the "new point" paragraphs. The path is walkable.
+- **Gap 2 (dependent columns, "Normalgleichungen trotzdem lösbar"), withdrawn.** The official solution uses only the column-space argument and never relies on that claim.
+- **Gap 3 (unsolvability of a rectangular system), withdrawn.** The official solution substitutes rows 2 and 4 into row 1, which is school-level.
+- **Part B and the path.** Part B uses nothing untaught in its required routes. Calculus, convexity, the Gram term and centered times appear only as accepted optional alternatives. I found no reversed dependence on later goals.
 
 ## 5. Cards
 
-- **Card 1** is correct and consistent with goal 1. It states the minimised quantity, the normal equations, and p as the projection.
-- **Card 2** gives the correct two normal equations. The claim that C and D are unique exactly when at least two tᵢ differ is right, and it matches goal 2 ("sobald sich zwei Zeitpunkte unterscheiden").
-- No card needs additional goals, so no release condition arises.
-- No card covers Σe = 0 and Σte = 0, the reading of e ∈ N(Aᵀ) in the (t, b) picture, or the idea of reconstructing data.
+Both cards are correct and consistent with the path.
+- Card 1 states the minimised quantity, the normal equations and "Ax̂ = projection". It does not claim uniqueness.
+- Card 2 gives the two sum equations correctly. "genau dann eindeutig, wenn mindestens zwei tᵢ verschieden" is exact, since all-equal times make the columns dependent.
+- No card names several origin goals, so there is no release condition to check.
 
 ## Findings
 
-- **listed (E)** · step `ls-inequality` (with `ls-split`) · A script that writes the decomposition, justifies the orthogonality and ends with a verbal conclusion but never writes the squared identity could be read two ways. One reading is "Zerlegung mit Orthogonalität ohne Folgerung" (0.5 total). The other is "die Identität zeigt die Untergrenze" (full 2.25 points of the proof). The swing is 8.75 versus 11. · Reason for the label: the rubric text names "ohne Folgerung für die Abstände" as the missing piece, so a script with the conclusion is complete and a careful grader reaches full credit; the ambiguity is wording only.
-- **listed (E)** · step `ls-inequality` · The line between "der bekannte Satz ... angewandt auf die hier nachgewiesene Lösung" (full) and "Satzname allein" or "bloße Behauptung, p sei der nächste Punkt" (zero) is thin for a script like "p ist die Projektion, also minimal". · Reason for the label: the rubric's own example (every q = Ax lies in C(A), so none is nearer than p) shows what is required; a grader who checks for the application to arbitrary x resolves it.
-- **listed (E)** · step `fit-sums` · The clauses conflict on one script. A slip in Σtᵢeᵢ yields a nonzero sum that the script calls "≈ 0" (slip clause: costs ≤ 0.5, no limit triggered, total about 10.5). The other clause ("nonzero sum expressly represented as evidence for orthogonality") would give only the partial credit for the other direction (total 8.75, fail). · Reason for the label: the slip clause explicitly says a slip that makes a sum nonzero triggers no limit, while the other clause targets a conceptual misbelief, so a careful grader separates them by the nature of the error.
-- **note** · `fit-sums` · The weight is steep. Both concrete sums are worth 2.25 together, but a single sum earns 0.25 (0.5 with its interpretation). This matches the declared ceiling and the 0.5 partial. · Reason for the label: a wish about the distribution of points, not an error.
-- **note** · goal "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen" / `minimality-proof` · The indispensable minimality performance can be met by one sentence citing the projection theorem of the prior goal. Goal 1's own contribution (the explicit identity, the dependent-column case) carries only 0.5 and is not indispensable. The task text permits this route. · Reason for the label: a design observation; the task shows the skill of connecting least squares to projection, so it is not category P.
-- **note** · `fit-backward` · This synthesis step carries 3 of 11 points and decides pass or fail. Goal 2 demonstrates the underlying reasoning only for one added point. The path is walkable with goal 1 and the listed prior goals, so there is no blocking gap. · Reason for the label: transfer demand, not missing content.
-- **note** · `ls-inequality` / `fit-sums` · The rubric accepts calculus-based proofs and a weighted-balance reading of Σtᵢeᵢ that the course does not teach. They are alternatives only and are never required. · Reason for the label: no effect on any score of a taught route.
-- **note** · cards · The cards are correct but cover only the two headline statements. There is no card for the orthogonality sums or for the reverse construction of data. · Reason for the label: a wish about coverage, not an inconsistency.
+- **note** · scoring step `ls-normal` (task item 1) · The task expressly demands "aus den Normalgleichungen", but that requirement is worth only 0.25 and is not an indispensable performance. A script that never uses normal equations (completed square, ledger in 3a) scores 10.75 and passes · Reason for the label: a point-distribution wish, not an error, because the rubric states the 0.25 openly and the alternative proof is mathematically valid.
+- **listed (E)** · steps `ls-split` / `ls-inequality` · Decomposition plus justified orthogonality without a stated distance consequence earns only 0.5, while the same content with the identity written earns 2.25. A script that says "nach Pythagoras" without displaying the identity sits on the boundary, and there the total would be 8.75 versus about 11 · Reason for the label: the step text expressly excludes "Zerlegung mit Orthogonalität ohne Folgerung für die Abstände" and accepts a stated conclusion, so a careful grader reaches the right result.
+- **listed (E)** · step `fit-picture` · The step names the plane by the spanning vectors (1,1,1,1) and (1,3,4,8). A script that uses centered times and names (1,1,1,1) and (−3,−1,0,4) describes the same plane, and a literal grader could withhold 0.25 · Reason for the label: `fit-sums` accepts another basis and the general rule gives equal points for equivalent notation, and 0.25 cannot change pass or fail.
+- **listed (E)** · step `ls-dependent` · "Die dritte Spalte liegt im bisherigen Spaltenraum" is given as the reason for the unchanged p. A script that solves the singular 3×3 normal equations and computes A′x for the family gets p unchanged by calculation, and a literal grader could withhold the 0.25 · Reason for the label: the step text says any equivalent derivation counts, and the loss is at most 0.25.
+- **note** · task item 2, second part / step `fit-backward` · The reverse direction (data from a given line) is taught only through hints in goal 2. The 2.25 for the complete derivation is all-or-nothing: with only one direction argued, the cap is 0.75 · Reason for the label: all tools are taught or listed and I walked the path myself, so this is not (P). The cliff is declared and matches the task's demand for both directions.
+- **note** · cards · Neither card carries the Pythagoras reason for optimality or the residual conditions Σeᵢ = 0 and Σtᵢeᵢ = 0, although two of the three indispensable performances rest on them · Reason for the label: both cards are correct and consistent, so this is only a wish about coverage.
 
 Verdict: confirmed
 
 ## Call 3 · English edition
 
-## Audit
+# Audit
 
-**Goal 1 (least squares solution for an inconsistent system).**
-- Both texts give the same definition, normal equations and p = Ax̂. Both give the same Pythagoras split, with e in N(Aᵀ) and A(x̂−x) in C(A), and the same uniqueness, dependent-column and b-in-C(A) statements.
-- The English "does exactly as well only when Ax = Ax̂" is looser in wording than the German "genau dann, wenn". The converse is trivial and the English comic says "precisely when", so I treat it as style.
-- Example numbers checked in both: AᵀA = [[6,2],[2,3]] and Aᵀb = (14,7). Subtracting 1/3 of row 1 gives (7/3)x̂₂ = 7/3, so x̂ = (2,1), p = (3,1,5) and e = (3,1,−2). The dot products are 3+1−4 = 0 and 3−1−2 = 0, and ‖e‖² = 14. For (4,2): A(4,2)−b = (0,0,7), giving 49 = 14+35.
-- Appended column a₁−2a₂: both give minimizers (2−s, 1+2s, s) with value 14. I re-derived u+s = 2 and v−2s = 1.
-- Image and comic: both give 14, 35 and 49, and x = (3,1) gives 14+6 = 20. For a₃ = 2a₁ both give (2−2s, 1, s) with minimum 14. The alt text, stumbling block and core idea are the same. Lecture timestamps are identical.
+I compared both editions item by item, recomputing every number and checking every formula, condition and negation.
 
-**Goal 2 (least squares line).**
-- Both give the same normal-equation matrix, the same independence condition (two times differ) and the same ∑eᵢ = 0 and ∑tᵢeᵢ = 0.
-- Both give the same pᵀe = 0 statement, the same "new point on the line" argument, the same origin-line condition (some tᵢ ≠ 0) and the same horizontal-line mean.
-- The four-point example is the same in both: 4Ĉ+8D̂ = 12 and 8Ĉ+30D̂ = 38, subtract 2×, 14D̂ = 14, so line 1+t. Heights are (1,2,3,6), errors (−2,1,2,−1), and ‖e‖² = 10.
-- Extra point at t = 3: height 4 in both. Points (3,1) and (3,5): mean 3, minimum 8, identity 8+2(z−3)² checked.
-- Comic panel 4 is the same in both: points (0,1), (1,1), (2,7), line 3t, e = (1,−2,1), sum 0. Lecture segments are the same.
+## Goals
 
-**Prior knowledge (index and full text).** Both editions list the same 34 goals with the same ids in the same order. I re-checked every worked number in the full texts. Examples: the elimination swap giving −3z = −3; the product [[4,8],[5,−4]]; AB and BA; the planes P and Q with line (1,−5,−3); the special solutions (−1,1,1,0) and (−5,−2,0,1); the dependence −3v₁+v₂+v₃ = 0; the left-nullspace vectors; the normal-equation example with x̂ = (2,−1) and the (2,−3) shift. All match across editions.
+**Goal 1, least squares solution for an inconsistent system**
+- The statements, the Pythagoras identity and the cases for independent and dependent columns agree in both editions.
+- The example gives the same A, AᵀA = [[6,2],[2,3]] and Aᵀb = (14,7). I recomputed these.
+- Eliminating with the 1/3 multiple gives (7/3)x̂₂ = 7/3 in both. Both give x̂ = (2,1), p = (3,1,5), e = (3,1,−2).
+- Both give e·a₁ = 3+1−4 = 0 and e·a₂ = 3−1−2 = 0.
+- Both give ‖e‖² = 14 and A(4,2)−b = (0,0,7), so 49 = 14+35 with ‖(3,1,5)‖² = 35.
+- The third column a₁−2a₂ gives the same family (2−s, 1+2s, s). I checked u+s = 2 and v−2s = 1, and both state that every member has squared error 14.
+- German "genau dann ebenso gut, wenn" versus English "exactly as well only when Ax = Ax̂" is only a difference of idiom. The comic's "precisely when" agrees in both.
 
-**Closing task.**
-- Item 1 has the same A and b. The appended column (3,1,3,−1) is col 1 + col 2 in both. The prompts are identical.
-- Item 2 has the same points, the same times 0,1,3,5, and the same predictions 2 at t = 2 and 0 at t = 4. The prompts and the 0.5-point slip rule are identical, as is the rule for a maintained misconception.
+**Goal 2, straight-line fit**
+- The normal-equation matrix, the facts on independence, the signed errors, Σeᵢ = 0 and Σtᵢeᵢ = 0, pᵀe = 0, the origin line and the horizontal line agree in both.
+- The four-point example gives m = 4, Σt = 8, Σt² = 30, Σb = 12, Σtb = 38.
+- Subtracting twice the first equation gives 14D̂ = 14, so Ĉ = D̂ = 1, with heights 1,2,3,6, errors −2,1,2,−1, and sum of squares 10. These match in both.
+- The extra-point text (height 4 at t = 3, minimum 8 for the points (3,1) and (3,5), constraint C+3D = 3) agrees in both.
 
-**Model solution.**
-- Item 1: AᵀA = [[6,4],[4,6]] and Aᵀb = (8,2) check. The 2/3 elimination gives x̂ = (2,−1), p = (0,−1,3,−2) and e = (1,−2,0,1). The minimum is 6. For x = (1,−3), 52 = 6+46. The nullspace direction is (1,1,−1).
-- Item 2: ∑t = 16, ∑t² = 90, ∑b = 18, ∑tb = 85, 26D̂ = 13, so line 5/2 + t/2. Heights are (3,4,9/2,13/2), errors (−1,1,1/2,−1/2), and ∑tᵢeᵢ = −1+3+2−4 = 0.
-- Backward part: line 4−t, q = (4,3,1,−1), r₂ = −3u−5v, r₁ = 2u+4v. The family and the equations y-sum = 7 and y₂+3y₃+5y₄ = 1 check in both.
+**Images and comics**
+- Both images carry the same values: 14, 35 and 49 in the first, and 1,2,3,6, −2,1,2,−1 and 10 in the second.
+- All panels, questions and answers agree.
+  - For x = (3,1), 14+6 = 20, and the family is (2−2s,1,s).
+  - For the points (0,1), (1,1), (2,7): Σt = 3, Σt² = 5, Σb = 9, Σtb = 15.
+  - These give 3C+3D = 9 and 3C+5D = 15, so D = 3, C = 0, e = (1,−2,1) and Σe = 0.
+- All lecture segment time stamps agree.
 
-**Scoring.**
-- Point values are identical in both editions: ls-normal 0.75 (0.25+0.25+0.25), ls-split 0.5, ls-inequality 1.75, ls-minimum 0.25, ls-equality 0.25, ls-dependent 0.5, fit-normal 0.75 (0.25+0.5), fit-errors 0.25, fit-sums 2.75 (2.25+0.25+0.25), fit-picture 0.25, fit-backward 3 (0.25+0.25+0.25+2.25). The total is 11 and the pass mark is 9 in both.
-- Caps match: fit-sums at most 0.5 when a calculation is missing; fit-backward at most 0.75 without the full family or a direction; the proof-absent cap of 0.5.
-- Alternative routes match: the shift u = x₁−2, v = x₂+1, the expansion 6+6u²+8uv+6v², and 6+6(u+2v/3)²+(10/3)v². I verified the expansion and the completed square.
-- Treatment of an omitted performance, a correct alternative and a minor slip is the same in both.
-- Indispensable performances: partial points 0.5, 0.5 and 0.75, each with ceiling 8.75 of 11. I re-derived 11 − 2.25 = 8.75 for each, so they are consistent in both.
+**Prior knowledge**
+- All 34 entries have the same IDs and the same numerical examples in both editions, and the examples are consistent (I recomputed them).
+- Two examples I spot-checked: P∩Q is the line through (1,−5,−3), and the orthogonal-subspace and AᵀA examples give 10, 3, 2 and 17, 4.
+- The task-only requirements also agree: AᵀA invertibility, normal equations, projection of (5,4,0), the nullspace example and the four-subspace pairs.
 
-**Cards.** Card 1 is the same in both: minimizes ‖Ax−b‖², AᵀAx̂ = Aᵀb, projection onto C(A). Card 2 is the same in both, including "unique iff at least two tᵢ differ".
+## Closing task items
 
-**Practice links.** The same MIT problem numbers, the same cross-assignments to other closing tasks, and the same notes appear in both.
+- **Item 1:** The matrix A, the vector b and the added column (3,1,3,−1) = a₁+a₂ are identical. The same sub-questions appear in the same order, including the proof for arbitrary x, the minimum with its attaining set, and the new 4×3 system with p.
+- **Item 2:** The points (1,2), (3,5), (4,5), (8,6) match. The two orthogonality checks and the vector-picture question match. The backward problem (times 0,1,3,5; predictions 2 at t = 2 and 0 at t = 4) is the same.
+- **Grading note:** the 0.5-point slip rule, the follow-through rule, the maintained-misconception rule and the absence of a time limit match.
+
+## Scoring steps
+
+Both editions state the same points and criteria for every step.
+
+| Step | Points | What matches |
+|---|---|---|
+| `ls-normal` | 0.75 | 0.25 + 0.25 + 0.25 in both. Completing the square alone earns no credit for the normal-equation sub-step, but earns full credit for the proof. |
+| `ls-split` | 0.5 | 0.25 + 0.25, or the alternative 0.25 + 0.25 with 6+6u²+8uv+6v². |
+| `ls-inequality` | 1.75 | Same citation conditions. The quadratic sum 6+6(u+⅔v)²+(10/3)v² is the same (6 − 8/3 = 10/3). The cap is at most 0.5 in both. |
+| `ls-minimum` | 0.25 | Same. |
+| `ls-equality` | 0.25 | Same. |
+| `ls-dependent` | 0.5 | 0.25 + 0.25 in both. |
+| `fit-normal` | 0.75 | 0.25 + 0.5, pivot 26, D̂ = 1/2, Ĉ = 5/2. |
+| `fit-errors` | 0.25 | Same. |
+| `fit-sums` | 2.75 | 2.25 for the calculations plus 0.25 + 0.25 for the interpretations in both. Missing-calculation partials are 0.25 + 0.25 in both, and the cap is 0.5 in both. |
+| `fit-picture` | 0.25 | Same. |
+| `fit-backward` | 3 | 0.25 + 0.25 + 0.25 + 2.25. The cap is 0.75 in both. The conditions y₁+…+y₄ = 7 and y₂+3y₃+5y₄ = 1 check out: q sums to 4+3+1−1 = 7, and 0+3+3−5 = 1. |
+
+- The total is 4.0 (steps up to `ls-dependent`) + 0.75 + 0.25 + 2.75 + 0.25 + 3 = 11 in both. The pass mark is 9 in both.
+- **Model solutions:**
+  - Item 1 matches in both: x = (1,−3) gives −5 ≠ 1, A^TA = [[6,4],[4,6]], Aᵀb = (8,2), x̂ = (2,−1), p = (0,−1,3,−2), e = (1,−2,0,1), minimum 6, 52 = 6+46, and the family (2,−1,0)+s(1,1,−1).
+  - Item 2 matches in both: 26D̂ = 13, heights 3, 4, 9/2, 13/2, errors −1, 1, 1/2, −1/2, and both sums are 0.
+  - The backward family matches in both: D = −1, C = 4, q = (4,3,1,−1), r₂ = −3u−5v, r₁ = 2u+4v.
+
+## Performances
+
+- `minimality-proof`: partial 0.5, ceiling 8.75. Steps total 0.5+1.75+0.25+0.25 = 2.75, and 11−2.75+0.5 = 8.75.
+- `fitted-residual-checks`: partial 0.5, ceiling 8.75. 11−2.75+0.5 = 8.75.
+- `fit-data-family`: partial 0.75, ceiling 8.75. 11−3+0.75 = 8.75.
+- All three are identical in both editions, including that each ceiling lies below the pass mark of 9.
+
+## Cards
+
+- Card 1 gives the same minimized quantity, the same normal equations, and p as the projection onto C(A).
+- Card 2 gives the same two equations and the same uniqueness condition: at least two distinct tᵢ.
+
+I found no divergence in meaning, numbers, formulas, conditions, scoring, pass mark, tasks, solutions or cards.
 
 ## Divergences
 None.

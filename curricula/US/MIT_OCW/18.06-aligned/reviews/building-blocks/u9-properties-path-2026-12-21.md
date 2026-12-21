@@ -4,7 +4,7 @@
 |---|---|
 | Block | Determinanten: Eigenschaften, Elimination und Leibniz-Formel (`d59125b9-4788-55fd-9835-8b60fa0c25e4`) |
 | Criterion | M9 criterion 1 · the path can be walked |
-| contentSha256 | `sha256:d19ae7d53a2ab60c809527a67800c990dbc1dc39c03a5f7ca0fceb1e7499a3ac` |
+| contentSha256 | `sha256:225475d4e0e6e322c0756823154aaa417cc8fac6cb3ed90b732ebbfc4103b01f` |
 | priorKnowledgeSha256 | `sha256:d1f6a2b958b007ca7f5270771fc1a96c3a0a4c45d76d622e655fb75152fe7726` |
 | Reader | Claude Sonnet 5.5 (claude-sonnet-5-5); took no part in building the course |
 | Date | 2026-12-21 |
@@ -16,240 +16,322 @@ The reader’s answers follow unedited.
 
 ## Call 1 · part A
 
-# Independent review: Block 22, Determinants (properties, elimination, Leibniz formula)
+# Review of building block 22: Determinanten: Eigenschaften, Elimination und Leibniz-Formel
 
 ## 1. The path
 
-**Big question → Goal 1 (three defining properties).**
-- **What it teaches.** The axioms det I = 1, sign change under a row swap, and linearity in one row at a time. Consequences are: equal rows or a zero row give 0; det P = ±1 by parity of swaps; det(tA) = tⁿ det A; and det(A+B) ≠ det A + det B in general.
-- **What carries it.** The symbolic 2×2 derivation of ad − bc by splitting row 1 and then row 2. The numeric A = [[3,1],[2,3]] case follows: tripling, swapping, splitting (3,1) = (1,3)+(2,−2), 2A, and A+I. The 4×4 permutation example is counted with three swaps, and I checked it. The paragraph "u+tv → 5+3t" and "sum of whole matrices doubles row 1" contrasts single-row linearity with whole-matrix addition.
-- **What the learner can do afterwards.**
-  - Combine the scaling and addition parts of the linearity property.
-  - Solve for a parameter that makes a determinant zero.
-  - Count swaps.
-  - Explain why the determinant of a whole-matrix sum is not the sum of determinants.
-- **Example to general method.** The properties are stated generally first, and the 2×2 derivation is symbolic. That makes the method "decompose by linearity, discard repeated or zero rows" explicit. Well-definedness of parity is asserted only, not shown.
-- **Order.** Goal 1 is the natural start, and every later goal uses it.
+**Big question.** How do three simple properties fix a determinant completely? The block answers it in four steps:
+- Goal 1 derives the 2×2 formula from the properties.
+- Goal 2 turns them into an elimination method.
+- Goal 3 uses uniqueness to prove the product rule.
+- Goal 4 derives the n×n sum over permutations.
 
-**Goal 2 (elimination).**
-- **What it teaches.** Rules 4–8. Subtracting a row multiple keeps det. The determinant of a triangular matrix is the product of its diagonal. det A = ± d₁⋯dₙ, with the sign taken from the swap count. det A = 0 exactly when A is singular.
-- **What carries it.** Three 3×3 examples: one with a swap (pivots 3, 2, 4, det −24), one singular (zero row), and one with a parameter h. The parameter example is done twice, once with a swap and once with R₁←R₁+R₂ and no swap. Both give −4(h−2), and I checked this.
-- **What the learner can do afterwards.** Compute det by elimination, state the effect of each step, decide invertibility, and find the parameter value that makes a pivot vanish.
-- **Example to general method.** The formula is stated generally, including the sign rule and the no-swap alternative. The proof of rule 7 for a zero on the diagonal ("a zero row arises") is very terse.
-- **Order.** It rightly follows Goal 1, since rule 5 is derived from linearity plus equal rows.
+**Goal 1: the three properties.**
+- *Taught:*
+  - det I = 1, sign change under a row swap, and linearity in one row at a time.
+  - Consequences: equal rows or a zero row give 0, det P = ±1 by swap parity, det(tA) = tⁿ det A, and det(A+B) ≠ det A + det B in general.
+  - The 2×2 formula ad − bc, derived by splitting both rows.
+- *Carrying examples:* A = [[3,1],[2,3]] with its scaled row, split row, 2A and A+I. Also the 4×4 permutation 2,4,1,3 counted by three swaps. The last paragraph (rows u+tv, zero at t = −5/3, and the sum of two whole matrices giving 2(5+3)) demonstrates exactly the "combine rows linearly" skill.
+- *Learner afterwards:* can apply row linearity with a scalar and a sum, count swaps, and avoid the "linearity of the whole matrix" error.
+- *From example to general method:* explicit. The 2×2 derivation is done with letters, and 3(a)/3(b) are stated abstractly.
+- I checked the packet's arithmetic here (−7, 21, −3+10, 28, 14, 5, 3, 16) and it is correct.
 
-**Goal 3 (product and transpose rules).**
-- **What it teaches.** det AB = det A · det B and det Aᵀ = det A. From these come det A⁻¹ = 1/det A, det Aᵏ = (det A)ᵏ, column rules, (det Q)² = 1 for orthogonal Q, and the existence argument for S² = D.
-- **What carries it.**
-  - Proof sketches for both rules. Rule 9 uses "det(AB)/det B satisfies the three properties", and rule 10 uses PA = LU.
-  - Numeric checks with A, B and the product AB.
-  - Value-only computations such as det(AᵀB⁻¹) and det B³.
+**Goal 2: elimination.**
+- *Taught:* rules 4–8, namely that subtracting a row multiple leaves det unchanged, that det of a triangular matrix is the product of its diagonal, and that det A = 0 exactly when A is singular. The result is det A = ± d₁⋯dₙ.
+- *Carrying examples:*
+  - The 3×3 matrix with one swap, giving −24.
+  - The singular 3×3 matrix.
+  - The matrix (0,2,1),(2,0,1),(0,4,h). It is done once with a swap and once without, via R₁←R₁+R₂. Both give −4(h−2), checked. A remark covers rescaling a row by s.
+- *Learner afterwards:* can eliminate with or without swaps, read off the sign, and decide singularity from a missing pivot.
+- *From example to general method:* explicit, since the ± d₁⋯dₙ formula is stated in general.
+- *Order:* it builds well on goal 1. The h-example mirrors closing-task item 2 very closely, so that item tests transfer only lightly.
+
+**Goal 3: det AB, det Aᵀ.**
+- *Taught:*
+  - det AB = det A · det B. The proof splits into the singular case and the case det B ≠ 0, where det(AB)/det B has the three properties.
+  - det Aᵀ = det A via PA = LU.
+  - det A⁻¹, det Aᵏ, column rules, and (det Q)² = 1 for Q with QᵀQ = I.
+- *Carrying examples:*
+  - The pair A, B with det −14 (checked).
+  - det(AᵀB⁻¹) = −7/2.
   - The rotation matrix with det 1.
-  - The diag(−1,4) and −4I₂ examples.
-- **What the learner can do afterwards.** Compute determinants of products, powers, inverses and transposes from the given determinant values alone. Transfer row rules to columns, and decide by the sign of det whether a square root S exists.
-- **Example to general method.** Explicit. The step "the three properties fix det, so this ratio is det A" silently uses the uniqueness of det. Goals 2 and 4 effectively show this, but no goal states it as a theorem.
-- **Order.** Needs Goal 2 (triangular det) and Goal 1 (det P = ±1). The order fits.
+  - The "no S with S² = D" argument for diag(−1,4), plus S² = −4I₂ with the matrix (0,−2;2,0). That matrix gives −4I₂ (checked).
+- *Learner afterwards:* can evaluate determinants of products, powers, inverses and transposes from given determinants. Can also transfer row rules to columns and decide square-root questions by sign.
+- *From example to general method:* explicit.
+- *Order:* it needs goal 2, because singular ⇔ det = 0 is used in the proof. It also needs the PA = LU prior goal, which is listed.
 
-**Goal 4 (Leibniz formula).**
-- **What it teaches.** det A = Σ det P · a₁α⋯aₙω over n! column orders. It also teaches the 3×3 six-term formula, that the diagonal rule fails for n ≥ 4, and that zeros kill terms.
-- **What carries it.** A sparse 4×4 example where row 2 forces column 1. The two surviving terms are −120 and −6, giving −126, and I checked this. The paragraph with symbolic t separates a term that is a nonzero polynomial from its value after substitution.
-- **What the learner can do afterwards.** List the surviving column orders by forced choices, assign signs by swap count, and sum.
-- **Example to general method.** Explicit: the general formula comes first, then step-by-step selection.
-- **Order.** It depends only on Goal 1, so it could sit earlier. Placing it last is harmless. It also makes the task's ban on elimination meaningful.
+**Goal 4: Leibniz formula.**
+- *Taught:*
+  - Split every row into single-entry rows. Terms with two entries in one column vanish. The rest are n! terms with sign det P.
+  - The explicit 3×3 formula (signs checked) and the warning that the diagonal rule works only for 3×3.
+- *Carrying examples:*
+  - The sparse 4×4 matrix M. Its two surviving terms −120 and −6 give −126, which is correct.
+  - The symbolic example with rows (t,2,0),(3,1,0),(0,0,−2). Terms −2t and +12, det = 12 − 2t, checked. It separates "not identically zero as a polynomial" from "zero after substitution".
+- *Learner afterwards:* can list surviving permutations, count swaps for the sign, and sum.
+- *From example to general method:* explicit, since the general formula is stated and then used on the 4×4.
+- *Order:* goal 4 depends only on goal 1. Placing it last is harmless. It completes the answer to the big question, and the closing-task order follows the goal order.
 
-**Observation on the closing task.** Each item closely mirrors a worked example:
-- Item 1 mirrors the last paragraph of Goal 1.
-- Item 2 mirrors the two-route h example of Goal 2.
-- The S² = −I part of Item 3 is a scalar rescaling of the −4I₂ example.
-- Item 4 mirrors the 4×4 and symbolic-t examples of Goal 4.
+## 2. My solution
 
-The task therefore tests following worked patterns more than transfer.
+### Item 1
 
-## 2. My solution of the closing task
+Let D(v) be det of the matrix with rows r₁, v, r₃. D is linear in v by property 3 (rows 1 and 3 fixed). We have D(r₂) = 4 and D(w) = −3.
 
-**Item 1.** det A = 4 and det W = −3. Write d(·) for the determinant of the matrix with the stated rows. Linearity holds in row 2 only, because rows 1 and 3 are fixed.
+- **Rows r₁, r₂+2w, r₃:** D(r₂) + 2·D(w) = 4 − 6 = **−2**.
+- **Rows r₁, 3r₂−w, r₃:** 3·4 − (−3) = 12 + 3 = **15**.
+- **Rows r₁, r₂+tw, r₃:** 4 − 3t = 0, so **t = 4/3**.
+- **A+W:** its rows are 2r₁, r₂+w, 2r₃.
+  - Pull the factor 2 out of row 1 and out of row 3. This gives 4·D(r₂+w) = 4·(4−3) = **4**.
+  - det A + det W = 4 + (−3) = **1**, so the two values differ.
+  - Reason: linearity holds for one row with the others fixed. In A+W, rows 1 and 3 are also changed, to 2r₁ and 2r₃, so a factor 2·2 enters.
+  - Cross-check by expanding all three rows. Because rows 1 and 3 are equal in A and W, only the middle row differs. The four choices with r₂ give 4 each (16), and the four with w give −3 each (−12). The total is 4. ✓
+- **Rows r₃, r₁, 3r₂:**
+  - Pull out the factor 3 to get 3·det(r₃, r₁, r₂).
+  - Swap rows 1 and 2 to get (r₁, r₃, r₂). Swap rows 2 and 3 to get (r₁, r₂, r₃). That is two swaps, so the sign is +.
+  - The value is 3·4 = **12**.
 
-- d(r₁, r₂+2w, r₃) = det A + 2 det W = 4 − 6 = **−2**.
-- d(r₁, 3r₂−w, r₃) = 3·4 − (−3) = **15**.
-- d(r₁, r₂+tw, r₃) = 4 − 3t = 0, so **t = 4/3**.
-- A+W has rows 2r₁, r₂+w, 2r₃. Pull the factor 2 out of row 1 and out of row 3: det(A+W) = 2·2·d(r₁, r₂+w, r₃) = 4·(4−3) = **4**. Meanwhile det A + det W = 1. The two differ because the sum doubles rows 1 and 3. Linearity holds for one row with the others fixed, so it does not apply to a sum of whole matrices.
-- d(r₃, r₁, 3r₂) = 3·d(r₃, r₁, r₂). Swapping rows 1 and 2 gives (r₁, r₃, r₂). Swapping rows 2 and 3 gives (r₁, r₂, r₃). Two swaps give sign +, so the value is 3·4 = **12**.
+### Item 2
 
-**Item 2.** Row 1 of M starts with 0, so I swap rows.
-- R₁↔R₂ gives [[2,1,0,3],[0,2,1,1],[4,2,3,1],[2,5,q,1]]. The sign flips, so det M = −det(this matrix).
-- R₃−2R₁ gives (0,0,3,−5). det is unchanged.
-- R₄−R₁ gives (0,4,q,−2). det is unchanged.
-- R₄−2R₂ gives (0,0,q−2,−4). det is unchanged.
-- R₄−((q−2)/3)R₃ gives (0,0,0,−4+5(q−2)/3) = (0,0,0,(5q−22)/3). det is unchanged.
-- U = [[2,1,0,3],[0,2,1,1],[0,0,3,−5],[0,0,0,(5q−22)/3]]. The diagonal product is 2·2·3·(5q−22)/3 = 4(5q−22), so det M = −4(5q−22) = **88 − 20q**.
+Start with M = rows (0,2,1,1), (2,1,0,3), (4,2,3,1), (2,5,q,1).
+
+**First elimination (with a swap):**
+1. R₁↔R₂ flips the sign, giving factor −1. The rows are now (2,1,0,3), (0,2,1,1), (4,2,3,1), (2,5,q,1).
+2. R₃−2R₁ gives (0,0,3,−5). Det is unchanged.
+3. R₄−R₁ gives (0,4,q,−2). Det is unchanged.
+4. R₄−2R₂ gives (0,0,q−2,−4). Det is unchanged.
+5. R₄−((q−2)/3)R₃ changes the last entry to −4 + 5(q−2)/3 = (5q−22)/3. Det is unchanged.
+
+U has rows (2,1,0,3), (0,2,1,1), (0,0,3,−5), (0,0,0,(5q−22)/3).
+- Diagonal product: 2·2·3·(5q−22)/3 = 20q − 88.
+- One swap, so **det M = −(20q−88) = 88 − 20q**.
 - det M = 0 exactly when 5q = 22, so **q = 22/5**.
-- At q = 22/5 the last row of U is zero, so there are only 3 pivots. By rule 8 (equivalently, fewer than n pivots), M is singular.
-- Second route, no swap. R₁←R₁+R₂ gives (2,3,1,4), and det is unchanged. Then:
-  - R₂−R₁ = (0,−2,−1,−1)
-  - R₃−2R₁ = (0,−4,1,−7)
-  - R₄−R₁ = (0,2,q−1,−3)
-  - R₃−2R₂ = (0,0,3,−5)
-  - R₄+R₂ = (0,0,q−2,−4)
-  - R₄−((q−2)/3)R₃ = (0,0,0,(5q−22)/3)
-- U′ has diagonal 2, −2, 3, (5q−22)/3. Its product is −4(5q−22) = 88−20q = det M. Every step is of the form Rᵢ − ℓRⱼ with i ≠ j (rule 5), so det is preserved. Nothing was swapped or scaled.
-- Comparison. The product of U's diagonal is 20q−88 and equals −det M, which is the sign − for one swap. The product of U′'s diagonal equals +det M, which is the sign + for no swap. The second diagonal entries differ by sign (2 against −2).
-- Adding 5R₁ to R₄ leaves det M unchanged (rule 5). Swapping rows 2 and 3 flips the sign (rule 2). The new determinant is **−det M = 20q − 88 = 4(5q−22)**.
-- I also verified 88−20q independently by cofactor expansion. That method is not part of this path.
+- Cross-check by cofactor expansion along row 1 (a check only, not a path method): −2(10q−12) + 40 + 24 = 88 − 20q. ✓
 
-**Item 3.** det A = 4 and det B = −2. A is invertible because det A ≠ 0.
+**Why M is singular at q = 22/5.** The fourth diagonal entry of U is 0, so there are only 3 pivots and a zero row appears. By rule 8 (and by the definition of singular via a missing pivot), M is singular.
+
+**Second elimination (no swap):**
+1. R₁←R₁+R₂ gives (2,3,1,4). Adding a multiple of another row leaves det unchanged.
+2. R₂−R₁ gives (0,−2,−1,−1).
+3. R₃−2R₁ gives (0,−4,1,−7).
+4. R₄−R₁ gives (0,2,q−1,−3).
+5. R₃−2R₂ gives (0,0,3,−5).
+6. R₄+R₂ gives (0,0,q−2,−4).
+7. R₄−((q−2)/3)R₃ gives the entry (5q−22)/3.
+
+The diagonal is 2, −2, 3, (5q−22)/3. Its product is −4(5q−22) = 88 − 20q, so **det M = 88 − 20q**.
+
+All steps are of the form "row minus a multiple of another row", which leaves det unchanged by rule 5. No swap and no scaling is used, so det is preserved overall.
+
+**Comparison.**
+- First U: diagonal product 20q−88, and det M = −(product) because of one swap.
+- Second U: diagonal product 88−20q, and det M = +(product) because of zero swaps.
+
+**Modified matrix.** Add 5·R₁ to R₄: det is unchanged. Swap rows 2 and 3: the sign flips. The result is **−(88−20q) = 20q − 88**.
+
+### Item 3
+
+det A = 4 and det B = −2.
 - det AB = 4·(−2) = **−8**.
 - det(AᵀB²) = det A · (det B)² = 4·4 = **16**.
 - det(A⁻¹Bᵀ) = (1/4)·(−2) = **−1/2**.
-- Reversing the columns of A for 3×3 is a single swap of columns 1 and 3. By det Aᵀ = det A the row rules hold for columns, so the value is **−4**. Alternatively, A·P with P the column-reversing permutation matrix has det P = −1 and gives det(AP) = 4·(−1) = −4.
-- If S² = B with S real, then (det S)² = det B = −2. A real number's square is ≥ 0, so no such S exists.
-- For 2×2, det(−I₂) = (−1)²·1 = 1 > 0, which is consistent with (det S)² = 1. The argument therefore gives no contradiction. For example S = [[0,−1],[1,0]]: S² = [[−1,0],[0,−1]] = −I.
-- QᵀQ = I gives (det Q)² = 1, so det Q = ±1. Q = I has det 1. Q = [[0,1,0],[1,0,0],[0,0,1]] is a permutation matrix with one swap, so it is orthogonal and has det −1.
+- **Columns of A reversed:** this is one swap of columns 1 and 3.
+  - Column rules hold by det Aᵀ = det A, so the sign flips once.
+  - Alternatively the result is AP with P the 3×3 permutation matrix swapping 1 and 3, and det P = −1.
+  - Either way the value is **−4**.
+- **No real 3×3 S with S² = B:** det(S²) = (det S)² ≥ 0, but det B = −2 < 0.
+- **Why this does not exclude a 2×2 S with S² = −I:**
+  - det(−I₂) = (−1)²·1 = +1, which is ≥ 0, so there is no contradiction.
+  - Example: S = rows (0,−1), (1,0).
+  - S² has rows (−1, 0), (0, −1), which is −I₂. ✓
+- **Orthogonal 3×3 Q:** from QᵀQ = I we get (det Q)² = 1, so det Q = ±1.
+  - Q = I gives det +1.
+  - Q = the permutation matrix with rows e₂, e₁, e₃ (one swap) gives det −1.
+  - It is orthogonal because PᵀP = I for permutation matrices, which the prior goal "Zeilen mit Permutationsmatrizen umordnen" states.
 
-**Item 4.** In N the nonzero entries are:
-- row 1: columns 1 and 4;
-- row 2: columns 2 and 3;
-- row 3: columns 2 and 3;
-- row 4: columns 1 and 4.
+### Item 4
 
-The surviving column orders are:
-- (1,2,3,4): even, +, 5·3·x·1 = 15x.
-- (1,3,2,4): one swap, −, 5·1·1·1, giving −5.
-- (4,2,3,1): one swap, −, 2·3·x·4, giving −24x.
-- (4,3,2,1): two swaps, +, 2·1·1·4, giving +8.
+N has rows (5,0,0,2), (0,3,1,0), (0,1,x,0), (4,0,0,1).
 
-All four are nonzero polynomials. The other 20 contain a zero entry.
+Rows 1 and 4 can only use columns {1,4}. Rows 2 and 3 can only use columns {2,3}. This gives four terms that are not identically zero as polynomials:
 
-det N = 15x − 5 − 24x + 8 = **3 − 9x**, so det N = 0 for **x = 1/3**.
+| Column order | Swaps | Sign | Product | Term |
+|---|---|---|---|---|
+| (1,2,3,4) | 0 | + | 5·3·x·1 | +15x |
+| (1,3,2,4) | 1 | − | 5·1·1·1 | −5 |
+| (4,2,3,1) | 1 | − | 2·3·x·4 | −24x |
+| (4,3,2,1) | 2 | + | 2·1·1·4 | +8 |
 
-The Leibniz formula for 4×4 has 4! = **24** terms.
+- det N = 15x − 5 − 24x + 8 = **3 − 9x**.
+- It is 0 at **x = 1/3**.
+- Cross-check by blocks: (5−8)·(3x−1) = −9x + 3. ✓
 
-The anti-diagonal product corresponds to column order (4,3,2,1).
-- For 4×4 this takes two swaps (1↔4, 2↔3), so det P = +1: the sign is **+**.
-- For 3×3 the order (3,2,1) takes one swap (1↔3), so det P = −1: the sign is **−**. This matches the term −a₁₃a₂₂a₃₁ in the 3×3 formula.
+**Further questions.**
+- A 4×4 matrix has 4! = **24** terms.
+- **Anti-diagonal product a₁₄a₂₃a₃₂a₄₁ in 4×4:** the column order is (4,3,2,1). It is sorted by swapping 1↔4 and 2↔3, two swaps, so det P = **+1**.
+- **Anti-diagonal product a₁₃a₂₂a₃₁ in 3×3:** the column order is (3,2,1), which needs one swap, so det P = **−1**. This agrees with the −a₁₃a₂₂a₃₁ in the printed 3×3 formula.
+- In both cases the sign is det P, determined by swap parity.
 
 ## 3. Gaps
 
-**No blocking gaps found.** Every item of the closing task can be done with block methods and the listed prior knowledge. The following are minor:
+I find **no blocking gap**. Every item of the closing task can be solved with methods from goals 1–4 and the listed prior knowledge.
 
-1. **Item 2, a symbolic multiplier.** The multiplier (q−2)/3 contains the parameter q. The worked examples (h in Goal 2, s in the prior invertibility goal) only ever have the parameter in the final diagonal entry, never in a multiplier. The learner needs school-level algebra with a letter and a fraction. **Minor**, and borderline.
-2. **Matrix addition and scalar multiples as notation (Goal 1, Item 1).** A+B, A+I, 2A and A+W are used. No listed goal defines matrix addition. The text's examples compute these by rows, and the Linear Combination goal teaches componentwise addition for vectors. **Minor.** The learner can bridge it.
-3. **Uniqueness of det for general n (Goal 3).** The proof of rule 9 says "the three properties fix det". General-n uniqueness is only implicit in Goals 2 and 4, and existence is never discussed. No closing-task item depends on it, so it is not a gap for the task. It is a path-level imprecision.
+Minor points, all bridgeable:
+1. **Item 1, A+W.** The goal-1 example doubles only one row. Here two rows (1 and 3) are doubled while the middle row is summed, so the learner must combine the factor 2 twice with the sum rule. The path supplies the pieces but not this exact combination.
+2. **Item 2, adding versus subtracting.** Rule 5 is worded as "subtract the ℓ-fold". The task asks for adding 5·R₁, and the second elimination uses R₁←R₁+R₂. The goal-2 example shows R₁←R₁+R₂ and the text says "eine geeignete andere Zeile addieren", so only negative ℓ must be seen as covered.
+3. **Item 2, size and parameter.** All elimination examples are 3×3 with integer multipliers. The task is 4×4 with a symbolic multiplier (q−2)/3. This is routine extension.
+4. **Item 3, example S² = −I₂.** The path gives only the analogue for −4I₂, so the learner must adapt it by scaling or recognise a quarter-turn. The prior knowledge on rotation matrices helps but does not give this one.
+5. **Parity of swaps (goals 1 and 4).** The claim that all swap counts for the same permutation have the same parity is asserted, not proved. The task does not require a proof, so I treat it as not a gap for the task.
 
 ## Call 2 · part A, the answer of call 1 and part B
 
-# Independent review of Block 22 (Determinanten) with part B
+# Independent review of Part B for building block 22 (Determinanten: Eigenschaften, Elimination und Leibniz-Formel)
 
 ## 1. Comparison with the official solution
 
-My first solution agrees with the official one on every number, sign and example.
+I recomputed every number of the official solution and rubric and found no mathematical error.
 
-- **Item 1:** −2, 15, t = 4/3, det(A+W) = 4 versus 1, and 12.
-- **Item 2:** U and U₂ are identical, with last diagonal entry (5q−22)/3. det M = 88−20q and q = 22/5. The U product is −det M and the U₂ product is +det M. The final matrix has 20q−88.
-- **Item 3:** −8, 16, −1/2 and −4. There is no S² = B, since (det S)² = −2. S² = −I has an example, and det Q = ±1 with I and a one-swap permutation matrix.
-- **Item 4:** four terms +15x, −5, −24x, +8, so det N = 3−9x and x = 1/3. There are 24 terms, the 4×4 anti-diagonal sign is + and the 3×3 sign is −.
+| Item | Official | My first solution | Verdict |
+|---|---|---|---|
+| 1 | −2, 15, t = 4/3, det(A+W) = 2·2·(4−3) = 4 versus 1, and 12 | Same values. For det(A+W) I added an 8-term expansion as a cross-check (4·4 − 4·3 = 4). | Both right. The official 12 uses the cyclic row order (even), as I did. |
+| 2, first path | One swap, U = diag 2, 2, 3, (5q−22)/3, det M = 88−20q, q = 22/5 | Identical U and result | Both right. |
+| 2, second path | U₂ with diagonal 2, −2, 3, (5q−22)/3, det M = 88−20q | Identical steps and result (R₁←R₁+R₂, and so on) | Both right. |
+| 2, last part | 20q−88 | 20q−88 | Both right. |
+| 3 | −8, 16, −1/2, −4, and the ±1 argument | Same | Both right. |
+| 3, example | S = [[1,−2],[1,−1]] | S = [[0,−1],[1,0]] | Both satisfy S² = −I₂. |
+| 4 | Four terms +15x, −5, −24x, +8, det N = 3−9x, x = 1/3, 24 terms, signs + and − | Identical | Both right. |
 
-I re-derived all of these independently, including the block factorisation (5−8)(3x−1). I found no mathematical error in the official solution, the examples or the cards.
+**Rubric arithmetic**
+- Item totals: 4.5 + 5.0 + 4.75 + 5.75 = 20.
+- Sign counts for the four orders are 0, 1, 1, 2 swaps, or 0, 1, 5, 6 inversions. These are correct.
+- Ceilings recomputed:
+  - `prop-sum`: 20 − 3.5 + 0.25 = 16.75.
+  - `elim-value`: 20 − 3.5 + 0.25 = 16.75.
+  - `prod-product` plus `prod-inverse`: 20 − 3.75 + 0.5 = 16.75.
+  - `big-value` plus `big-backward`: 20 − 4.25 + 0.5 = 16.25.
+  - All four match the declared ceilings.
 
-Differences that do not change any value:
-- I used a cofactor expansion as a private check of 88−20q. It is outside the path and I did not use it for q.
-- The official text adds inversion counting for the signs and a remark about x = 0. These are extras.
-- The official sign remark "Das Minuszeichen im Produkt für U₂ …" states the sign relation only implicitly. The step text makes the intended answer clear.
+**Step texts against the task text**
+- Every asked result has a step.
+- The method requirements in items 2 and 4 are backed by zero rules (`elim-backward`, `big-backward`, `big-value`).
+- I found no mismatch between task and rubric except the scaling point in section 3(a).
 
-Step arithmetic of the rubric: the four blocks sum to 4.5 + 5.0 + 4.75 + 5.75 = 20. The internal splits are consistent: prop-sum 1+1+0.5+1, elim-value 1.25+1.25+1, big-value 4×0.75+0.75.
+## 2. My grade
 
-## 2. My grade (first solution)
-
-| Block | Step ledger | Sum |
+| Step | Points | Remark |
 |---|---|---|
-| Item 1 | prop-split 0.25, prop-combination 0.25, prop-backward 0.25, prop-sum 3.5 (factors 2·2, decomposition 4−3, value 4, explanation), prop-exchange 0.25 | 4.5 |
-| Item 2 | elim-reduce 0.5, elim-value 3.5 (1.25+1.25+1), elim-backward 0.5, elim-second 0.25, elim-ops 0.25 | 5.0 |
-| Item 3 | prod-product 2.25, prod-inverse 1.5, prod-columns 0.25, prod-square 0.5, prod-orthogonal 0.25 | 4.75 |
-| Item 4 | big-terms 0.75, big-signs 0.5, big-value 3.75, big-backward 0.5, big-count 0.25 | 5.75 |
+| `prop-split`, `prop-combination`, `prop-backward` | 0.25 × 3 = 0.75 | |
+| `prop-sum` | 3.5 | Factors 1, decomposition 1, value 0.5, explanation 1. |
+| `prop-exchange` | 0.25 | |
+| `elim-reduce` | 0.5 | |
+| `elim-value` | 3.0 | Two evaluations at 1.25 each. Comparison 0.5 of 1: I gave the signs and products but did not say that only the second diagonal entry differs. A lenient grader gives 1. |
+| `elim-backward` | 0.5 | |
+| `elim-second` | 0.25 | |
+| `elim-ops` | 0.25 | |
+| `prod-product` + `prod-inverse` | 2.25 + 1.5 = 3.75 | |
+| `prod-columns` | 0.25 | |
+| `prod-square` | 0.5 | |
+| `prod-orthogonal` | 0.25 | |
+| `big-terms`, `big-signs` | 0.75 + 0.5 | |
+| `big-value`, `big-backward`, `big-count` | 3.75 + 0.5 + 0.25 | |
 
-The total is 20/20. A strict grader might ask for the multiplication behind S² to be shown, a risk of at most 0.25. A learner who followed the path and worked as I did passes comfortably.
+Sum: item 1 = 4.5, item 2 = 4.5, item 3 = 4.75, item 4 = 5.75, total **19.5 of 20**. A lenient grader gives 20. A learner who followed the path and worked as I did **passes**.
 
 ## 3. Fair grading
 
-**(a) Other correct methods.** All of the following keep full credit under the step texts:
-- multilinear expansion of det(2r₁, r₂+w, 2r₃) (prop-sum);
-- a permutation-and-scaling matrix with det 3 (prop-exchange);
-- another pivot choice in route 1, or another first step in route 2 (elim-reduce, elim-value, elim-second);
-- det Bᵀ / det A for det(A⁻¹Bᵀ), and det(AP) for the column reversal;
-- any 2×2 square root of −I, and −I₃ or diag(1,1,−1) for det −1;
-- inversion counting and the block grouping (5−8)(3x−1), if derived from the four terms.
+### (a) Alternative methods
 
-I found no correct taught route that a literal grader must penalize. The two required methods are expressly in the task text: the diagonal product for q, and the Leibniz formula with no elimination or cofactors. The rubric enforces both consistently.
+**1. Multilinear route for det(A+W).** Expanding all three rows into 8 terms, four with r₂ at 4 each and four with w at −3 each, gives 4.
+- The text accepts "gleichwertige multilineare Entwicklung" and splits the points "entsprechend".
+- Ledger: `prop-sum` 3.5 if the grader maps the four equal terms to the factor-4 point. The total is then 20.
+- How exactly the 1 / 1 / 0.5 / 1 split maps onto this route is not stated. See the finding on `prop-sum`.
 
-**(b) Small errors.** The general rule (at most 0.5, only in the originating step, follow-ups full) works in the probes below. One gap remains, in the comparison point of `elim-value`; see the findings.
+**2. Different pivot choice.**
+- A first path with R₁↔R₃ and a second swap R₂↔R₃ gives diagonal 4, 2, −3/2, (5q−22)/3. The product is 88−20q with two swaps, so the sign is +.
+- Ledger: `elim-reduce` 0.5, `elim-value` 3.5, `elim-backward` 0.5, `elim-second` 0.25, `elim-ops` 0.25 = 5.0, so the script totals 20.
+- The text covers this: "entsprechender Vergleich der eigenen Produkte".
 
-**(c) Performance probes.** For each, I took out the named core and kept everything else maximal.
+**3. Item 3 and item 4 variants.** Computing det(A⁻¹Bᵀ) as det Bᵀ/det A, the product-rule route for the permuted rows, and inversion counting for the signs are all explicitly accepted.
 
-*P1 `row-linearity-sum` (prop-sum 3.5, declared ceiling 16.75).*
-- **Omission:** the script pulls out the factors 2 or writes a bare 4, but never links 4·(det A + det W). Everything else is perfect.
-  - Items 2–4 give 15.5, the four 0.25 steps of item 1 give 1.0, and prop-sum gives at most 0.25. Total 16.75 (16.5 if the cap is not awarded), so it fails.
-- **Different valid method:** 4·4 + 4·(−3) = 4. prop-sum gets 1+1+0.5+1 = 3.5, total 20.
-- **Slip:** det W misread as +3 in the first line costs prop-split 0.25. The follow-ups (10, 9, t = −4/3, 28) are consistent, so the total is 19.75. A slip "2·2·1 = 2" costs 0.5 in the value part, total 19.5.
+**4. Second path with compensated scaling.** This one is a problem.
+- The learner scales a row by s and divides by s at the end.
+- Task item 2 says "mit unveränderter Determinante". `elim-value` mentions "Skalierungsfaktoren" and `elim-second` says "insgesamt erhalten".
+- A grader can read these differently. The swing is at most 0.25 (`elim-second`), with no pass-mark consequence.
 
-*P2 `pivot-determinant` (elim-value 3.5, declared ceiling 16.75).*
-- **Omission:** the script gives U and U₂ with the step effects and reads q from the vanishing last diagonal entry. det M is not computed from either product.
-  - elim-reduce 0.5, elim-backward 0.5 (reading the zero at the only variable factor is allowed), elim-second 0.25, elim-ops 0.25 (a bare 20q−88), elim-value at most 0.25.
-  - Items 1, 3 and 4 give 15.0, so the total is 15.0 + 1.5 + (0 to 0.25) = 16.5 to 16.75. It fails.
-- **Different valid method:** swapping R1↔R4 gives diagonal (2, −4, 3, (22−5q)/6) with product 20q−88, and det M = 88−20q after one swap. Route 2 is the official one. Full 20.
-- **Slip:** R3−2R1 written as (0,0,3,−4) in route 1 gives the last entry (4q−20)/3, own det M = 80−16q and q = 5.
-  - elim-reduce loses at most 0.5. elim-value (1.25 + 1.25), elim-backward, elim-second and elim-ops stay full on own values.
-  - The comparison point (1) is unclear, because route 2 gives 88−20q (see the findings). The total is 18.5 to 19.5, a pass.
+### (b) Small errors
 
-*P3 `product-and-transpose-rules` (3.75, declared ceiling 16.75).*
-- **Omission:** bare −8, 16 and −1/2, with only det AB = 4·(−2) and an isolated det A⁻¹ = 1/4.
-  - prod-product 0.25 and prod-inverse 0.25 fall under the shared cap of 0.5. prod-columns 0.25, prod-square 0.5 and prod-orthogonal 0.25 are full.
-  - Items 1, 2 and 4 give 15.25, so the total is 15.25 + 1.0 + 0.5 = 16.75. It fails. The Q computation cannot substitute, as stated in the step.
-- **Different valid method:** det(AᵀB²) = det A·det B·det B and det Bᵀ/det A. Full 20.
-- **Slip:** (−2)² written as −4 costs 0.5 in prod-product, total 19.5.
-  - The misconception det A⁻¹ = det A triggers the cap: 20 − 3.75 + 0.5 = 16.75, a fail.
+A single slip costs ≤ 0.5 in its own step, and consequences are carried at full value.
 
-*P4 `signed-leibniz-expansion` (big-value 3.75 + big-backward 0.5, declared ceiling 16.25).*
-- **Omission:** all four terms listed as candidates with orders and signs, and no sum or x.
-  - big-terms 0.75, big-signs 0.5, big-value exactly 0.5, big-backward 0, big-count 0.25.
-  - Items 1–3 give 14.25, so the total is 14.25 + 2.0 = 16.25. It fails and the ceiling is attainable.
-- **Block route:** a block route without derivation gives big-value at most 0.5 and big-backward 0, so the total is at most 15.0.
-- **Different valid method:** a derived grouping (5−8)(3x−1) gets 20.
-- **Slip:** the sign of the (4,2,3,1) term taken as + costs big-signs at most 0.5. The sum 39x+3 and x = −1/13 are credited as own values, so the total is 19.5.
+| Slip | Ledger | Total |
+|---|---|---|
+| `prop-sum`: "2·2·1 = 2" | `prop-sum` value step 0.5 → 0; all else full | 19.5 |
+| First path: R₃−2R₁ written as (0,0,3,−4) | `elim-value` −0.5, so first det M = 80−16q. `elim-backward` (q = 5) and `elim-ops` take the own value and stay full. The sign comparison is still possible on own products. | 19.5 |
+| `prod-product`: (−2)² = −4, giving −16 | −0.5 | 19.5 |
+| `big-value`: 2·3·x·4 = 20x | That term loses 0.5. Grouping gives 3−5x at full value, and x = 3/5 at full value. | 19.5 |
 
-**Pass without an indispensable performance?** No. All four ceilings are arithmetically correct (20 − steps + partial points) and lie below 17. Each of the four goals has one performance whose omission fails, and the declared ceilings are reachable. Only 0.25 separates three ceilings from the pass mark. That is acceptable only because the caps are explicit; see the findings for the 0.25.
+**Large swing.** A wrong det(A⁻¹Bᵀ) = 4·(−2) = −8 with no reciprocal anywhere is the rubric's own example of a "fachlicher Irrtum".
+- The shared cap then applies. `prod-product` ≤ 0.25 and `prod-inverse` ≤ 0.25, so the group gets 0.5.
+- That also strips the correct det(AᵀB²), which is worth 2.
+- The total is 20 − 3.75 + 0.5 = 16.75, which fails.
+- The same surface error as a true slip, where the reciprocal 1/4 is stated elsewhere, would cost ≤ 0.5 and pass at 19.5. See the finding on `prod-inverse`.
 
-**Distribution of points.** A script can skip the S² question, the det Q question, the column reversal and the anti-diagonal signs (1.25 points in total) and still pass at 18.75. Goal 3 is therefore protected only by the mixed-product evaluations.
+### (c) Omission of an indispensable performance
+
+**`row-linearity-sum`**
+- Script X1 writes the bare value 4, "4 ≠ 1" and a general sentence about one-row linearity. It has no factor-4 link.
+- Ledger: `prop-sum` 0.25 (the cap), the other four item-1 steps 1.0, item 2 = 5.0, item 3 = 4.75, item 4 = 5.75. Total 1.25 + 15.5 = **16.75**, which equals the declared ceiling.
+- The cited evidence does not establish the core, because the cap names the isolated factor-pulling and the bare value.
+- Which isolated piece actually earns the 0.25 is not stated.
+
+**`pivot-determinant`**
+- Script X2 has the first path fully evaluated and U₂ shown with its justification, but no evaluation and no comparison.
+- Ledger: `elim-reduce` 0.5, `elim-value` 0.25 (the single-path cap), `elim-backward` 0.5, `elim-second` 0.25, `elim-ops` 0.25 = 1.75. Total 1.75 + 15 = **16.75**, which equals the declared ceiling.
+- A script with no second path at all gets 16.5.
+- A script with no evaluation at all can still earn `elim-backward` by reading the zero off the last diagonal entry, and a bare 20q−88 earns `elim-ops`, so it also stays ≤ 16.75.
+
+**`product-and-transpose-rules`**
+- Script X3 has det AB = −8 (0.25), the isolated det A⁻¹ = 1/4 (0.25), and bare 16 and −1/2. The "det Aᵀ = det A" mentioned under `prod-columns` and the Q computation do not lift the cap.
+- Ledger: group 0.5, plus 0.25 + 0.5 + 0.25 from the other item-3 steps (`prod-columns`, `prod-square`, `prod-orthogonal`). Item 3 = 1.5, and the total is 4.5 + 5 + 1.5 + 5.75 = **16.75**, which equals the declared ceiling.
+
+**`signed-leibniz-expansion`**
+- Script X4 has the table of four orders, signs and products, but no det N and no x.
+- Ledger: `big-terms` 0.75, `big-signs` 0.5, `big-count` 0.25, `big-value` 0.5 (list only), `big-backward` 0 = 2.0. Total 14.25 + 2.0 = **16.25**, which equals the declared ceiling.
+- Adding the bare result turns the same table into full credit, because the text accepts a table with signs plus the result. The cited partial evidence therefore sits close to the omitted core. The omitted piece is the final summation and solving step.
+
+**Does every goal have an indispensable performance?** Yes, one for each of the four goals. All four ceilings are correct and attainable, with no overstatement.
+
+**Passing around other omissions.** A script can pass while omitting the whole second half of item 3 (up to 1.0 point), or the column orders, sign parity and count of item 4 (1.5 points).
 
 ## 4. Gaps again
 
-Part B does not create a blocking gap.
-- **Inversion counting:** it appears as an accepted alternative in big-signs and big-count and in the model solution. Goal 4 teaches only swap counting, so this is untaught but optional.
-- **Parameter in a multiplier:** the official U needs (q−2)/3, which my gap 1 anticipated. It stays minor.
-- **Matrix addition (A+W):** still minor.
-- **Uniqueness and existence of the determinant:** still an imprecision in goal 3 that no task item uses.
-- **Elimination matrices have det 1:** the Zeilenoperationen alternative in elim-ops uses this. It follows from rule 7, so it is covered.
+- My first gap list stands, and the rubric accepts exactly those bridgings.
+  - Doubling two rows in A+W: `prop-sum` states it explicitly.
+  - Adding versus subtracting a row multiple: covered by `elim-ops`.
+  - A symbolic multiplier (q−2)/3: used in the model solution.
+  - The −I₂ analogue: `prod-square` accepts any S.
+- New from Part B: the **inversion count** ("falsch geordnete Spaltenpaare") appears in the model solution, `big-signs` and `big-count`. The path teaches parity only through swap counts.
+  - It is only an accepted alternative. The taught swap count is sufficient, so there is no blocking gap.
+- `prod-columns` also accepts a Leibniz-sign argument. The path does not teach that composing a permutation with a transposition flips parity. This is again an alternative only.
+- Nothing in the rubric needs the cofactor goal, since cofactors are excluded.
+- Everything else (rule 8, orthogonal Q via permutation matrices, product rule) is in the goals or the prior-knowledge list. The "closing task only" goals are needed only for the permutation-matrix orthogonality in item 3, which the listed goal on permutation matrices already supports.
 
 ## 5. Cards
 
-The three block cards are correct and consistent with the path.
-- **Card 1:** the three properties, as in goal 1.
-- **Card 2:** the pivot product with sign −1 per swap, the zero row, the singular criterion, and division by s after scaling all match goal 2.
-- **Card 3:** (det A)(det B), 1/det A and det A, with invertibility stated as a condition. This matches goal 3.
-
-The shared Leibniz and cofactor card has correct content: n! products with the sign of the permutation matrix, and C_ij = (−1)^{i+j} det M_ij. Its release needs both "Eine Determinante mit der Leibniz-Formel entwickeln" and the additional cofactor goal, so it is not shown early. The block itself has no card for goal 4 until that later goal is passed.
+- **Card 1** is correct and consistent with the path.
+- **Card 2** is correct. The scaling sentence matches the goal text.
+- **Card 3** is correct, and its front states the invertibility condition.
+- **Shared Leibniz and cofactor card**
+  - The content is correct. The n! products, the permutation-matrix signs and the formula C_ij = (−1)^{i+j} det M_ij are all right.
+  - The release condition (pass on both the Leibniz goal of this block and the additional cofactor goal) is stated, and the card is not shown early.
+  - The consequence is that no in-block card is available for goal 4. See the card finding.
 
 ## Findings
 
-- **listed (E)** · step `big-value` · The boundary between "als Summanden von det N ausgewiesen" (3 points) and "nur als Kandidaten aufgelistet" (exactly 0.5) is not defined. The task itself calls the items to list "Summanden". A script that lists the four signed terms under that name, with no det N and no x, would give 18.75 (a pass) under the generous reading and 16.25 (a fail) under the strict one. · Reason for the label: the cap on the whole step ("Ohne erkennbare Summe … 0,5", which has priority) and the "Kandidaten" sentence describe exactly this script, so a careful grader reaches 0.5; no wrong result for a careful reading.
-- **listed (E)** · step `prop-sum` · The cap "höchstens 0,25" names fragments (a bare factor, a bare value, an isolated decomposition) but not which earns the 0.25. The declared ceiling of 16.75 assumes it is awarded; the true ceiling is 16.5 or 16.75. · Reason for the label: both values are below 17, so no pass/fail result changes.
-- **listed (E)** · step `elim-value` · The declared partial 0.25 is earned only by a complete single route with its signed diagonal product. That evidence already shows the core method on one form. A script with no diagonal-product evaluation at all tops at 16.5, so the ceiling of 16.75 is 0.25 above that case. · Reason for the label: it is an imprecision of the ceiling, not a wrong grade; the script fails under both readings.
-- **listed (E)** · step `elim-value` · The comparison point (1 P) is not defined when a slip in one route makes the two own det M values disagree. In the slip script above, a grader may give 0 or 1 for the comparison. · Reason for the label: the total is between 18.5 and 19.5, so the pass is unaffected.
-- **listed (E)** · step `big-terms` · The sentence "Bei x=0 verschwinden die zwei Produkte …" sits inside the step text although the task does not ask for it. It is unclear whether it is required. · Reason for the label: the step opens with "Listet die vier … auf", and a careful grader gives full points for the correct list.
-- **note** · steps `big-signs` and `big-count` · The model solution and rubric accept inversion counting (0, 1, 5, 6 and 6 versus 3), which no goal teaches. The swap route is taught and sufficient. · Reason for the label: it only widens credit and blocks no path.
-- **note** · steps `elim-value`, `prod-product` and `prod-inverse` · The group caps are all-or-nothing. Omitting only the mechanical second diagonal product costs 3.25 points, and a bare second mixed expression leaves 0.5 of 3.75. With a pass mark of 17 of 20, any such script fails. · Reason for the label: this is a distribution-of-points wish; the task text demands both parts and the caps are explicit.
-- **note** · task items `S²=B`, det Q and column reversal · Together with big-count, these Goal 3 and Goal 4 applications carry only 1.25 points, so a script can skip all of them and still pass. · Reason for the label: it concerns point weighting only; each goal has an indispensable performance.
-- **note** · general · The closing task closely mirrors the worked examples: Item 1 mirrors the last paragraph of Goal 1, Item 2 mirrors the two-route h example, and Item 4 mirrors the sparse 4×4 and symbolic-t examples. It therefore tests following taught patterns more than transfer. · Reason for the label: all required skills are taught and tested, so this is a wish about demand.
-- **note** · task item 2 (gap) · The elimination multiplier (q−2)/3 contains the parameter. The examples only carry the parameter in the last pivot. · Reason for the label: school algebra bridges it.
-- **note** · cards · Goal 4 has no card of its own in this block. Its shared card is correct but is released only after the later cofactor goal is passed. · Reason for the label: no error; the release condition is respected.
+- **listed (E)** · step `prop-sum` · For a multilinear 8-term expansion the split 1 / 1 / 0.5 / 1 is only said to apply "entsprechend", and the cap says "höchstens 0,25" without naming which isolated piece earns it. · Reason for the label: a careful grader maps the four equal terms to the factor-4 point and gives the full 3.5, so no wrong result follows. The only open question is a 0.25 allocation, which cannot move any script across 17.
+- **listed (E)** · steps `elim-second` and `elim-value` against task item 2 · The task demands a second triangular form "mit unveränderter Determinante", while the step texts allow "Skalierungsfaktoren" and say "insgesamt erhalten". A second path with compensated scaling could be graded 0 or 0.25 on `elim-second`. · Reason for the label: the difference is at most 0.25, and everything else on the script is credited the same way under either reading, so the pass decision is unaffected.
+- **listed (E)** · steps `prod-product` and `prod-inverse` (shared cap) · "Irrtum" versus slip is decided only by the phrase "fachlicher Irrtum". A script that writes det(A⁻¹Bᵀ) = 4·(−2) = −8 but states det A⁻¹ = 1/4 elsewhere would be 19.5 under the slip rule and 16.75 under the cap, and the cap also removes the correct det(AᵀB²) (2 points). · Reason for the label: the general principle "erkennbar richtiger fachlicher Kern" lets a careful grader separate the two cases by looking for the reciprocal, so the text does not force a wrong result. The collateral loss is explicit and deliberate.
+- **note** · steps `big-terms`, `big-signs`, `big-count` · The Leibniz-specific work (column orders, swap parity, the sign questions of item 4) carries only 1.5 of 20 points. The performance guards only the summation and solving. A script with the correct signed four-term sum but no orders and no parity reasoning scores about 18.5–19 and passes. · Reason for the label: this concerns weighting and not a wrong result, because correct signed products are themselves evidence of the identification.
+- **note** · steps `big-signs`, `big-count`, `prod-columns` · Inversion counting and the Leibniz-based column-swap argument are used in the model solution and rubric but are not taught in the path. · Reason for the label: they are accepted alternatives only. The taught swap count suffices for full credit.
+- **note** · cards · Goal 4 (Leibniz) has no card in the block, because its only card is the deferred shared card. The central goal-1 stumbling block (det(tA) = tⁿ det A, non-additivity of det) is on no card. · Reason for the label: a coverage wish. The three cards that exist are correct and consistent.
 
 Verdict: confirmed
 
@@ -257,87 +339,97 @@ Verdict: confirmed
 
 # Audit
 
-Each item was read in both editions and the arithmetic recomputed independently. Every number, sign, list item, negation, condition and cap matched. The English edition also reads coherently on its own.
+## Learning goals and goal-linked material
 
-## Learning goals
+**Goal 1 (three defining properties).**
+- The three properties, the consequences (equal rows, zero row, ±1 for permutations, the $t^n$ rule) and the $2\times2$ derivation to $ad-bc$ match.
+- Example numbers match: $\det A=7$, row exchange $-7$, tripled row $21$, split $-3+10=7$, $\det 2A=28$, $\det(A+I)=14$.
+- The permutation (2,4,1,3) is sorted by 3 exchanges in both editions, so $\det=-1$.
+- The extra worked example matches. With first row $(2,-1)$, the determinants are 5 and 3, $u+tv$ gives $5+3t$ with root $-5/3$, and the sum matrix gives $2(5+3)=16$. I recomputed 16 directly.
+- Image, comic panels, quick test ($\det 3M=72$, $\det P=-1$) and lecture segments agree.
 
-**Goal 1, three defining properties**
-- The property list 1, 2, 3(a), 3(b) is identical, as are the consequences (equal rows → 0, zero row → 0, det P = ±1, det(tA) = tⁿ det A, det(A+B) ≠ det A + det B).
-- The 2×2 four-term split gives ad − bc in both.
-- Recomputed values agree in both editions:
-  - A = [[3,1],[2,3]] has det 7.
-  - The exchange gives −7 (2·1 − 3·3), tripling row 1 gives 21, and the split gives −3 + 10 = 7.
-  - det 2A = 28, not 14. det(A+I) = 14, not 8.
-  - The rows-(2,4,1,3) permutation is a 4-cycle, reached by three exchanges, so its det is −1.
-- Same first row, second rows u and v: determinants 5 and 3 → 5+3t, zero at t = −5/3; the sum has det 2(5+3) = 16 (checked as [[4,−2],[2,3]] = 16).
-- The goal image and all four comic panels match, including M = [[5,2],[1,2]] with det 8, det 3M = 9·8 = 72, and det P = −1.
+**Goal 2 (elimination).**
+- Rules 4–8 and the $\pm d_1\cdots d_n$ statement match, including the no-exchange route and the scaling note (divide by $s$).
+- The worked examples match: $-24$ with pivots 3, 2, 4, and the singular $3\times3$ example with the zero row.
+- Rows $(0,2,1),(2,0,1),(0,4,h)$: with a swap the diagonal is $2,2,h-2$, so $-4(h-2)$. Without a swap it is $2,-2,h-2$, giving the same value. I recomputed both, and both editions agree.
+- Comic quick check: pivots 2, 3, 3 and $\det B=18$ in both editions.
 
-**Goal 2, elimination**
-- Rules 4–8 match. det A = ±d₁⋯dₙ has the same sign rule in both editions, and the "no exchange by adding a row" remark is the same.
-- Recomputed:
-  - [[0,2,1],[3,1,0],[6,4,5]] has pivots 3, 2, 4, so det = −24.
-  - [[1,2,3],[2,5,4],[1,3,1]] has row (0,1,−2) twice, so det = 0.
-  - Rows (0,2,1),(2,0,1),(0,4,h): swap route gives diagonal 2, 2, h−2 and det = −4(h−2); no-swap route gives 2, −2, h−2, the same value; the third pivot is missing at h = 2.
-  - B = [[2,1,0],[4,5,1],[0,3,4]] gives pivots 2, 3, 3 and det 18.
-- The scaling-by-s remark ("divide by s") matches.
-- The goal image and comic panels and sentences match.
+**Goal 3 (product and transpose).**
+- The proofs of rules 9 and 10 match.
+- Example numbers match: $AB=\begin{bmatrix}6&4\\11&5\end{bmatrix}$, $-14$, $-7/2$, $-8$, and $\det Q=1$ for the rotation matrix.
+- The $S^2=D$ discussion matches: $\det D=-4$ rules it out, and the $-4I_2$ example with rows $(0,-2),(2,0)$ works.
+- Comic numbers match: $AC$ with $\det=-21$, $\det C^3=-27$, and $5\cdot9=45$.
 
-**Goal 3, product and transpose rules**
-- Rules 9 and 10, the singular-B case, the det(AB)/det B argument, and the PA = LU transpose argument match.
-- Recomputed: AB = [[6,4],[11,5]] gives 30 − 44 = −14 = 7·(−2); det(AᵀB⁻¹) = −7/2; det B³ = −8; (25+144)/169 = 1; AC = [[11,4],[19,5]] gives −21 = 7·(−3).
-- The S² = D paragraph matches. det diag(−1,4) = −4 against (det S)² ≥ 0. The matrix with rows (0,−2),(2,0) squares to −4I₂.
-- Panel 4 (5, −3 → −15, 1/5, 45) matches.
+**Goal 4 (big formula).**
+- The formula and the six $3\times3$ terms match.
+- Matrix $M$ gives $-120$, $-6$ and $-126$, with 22 vanishing terms, in both editions.
+- Symbolic example: with rows $(t,2,0),(3,1,0),(0,0,-2)$ the contributions are $-2t$ and $+12$. They cancel at $t=6$ and the first vanishes at $t=0$, in both editions.
+- Comic example $B$: $-6+40=34$. I recomputed it, and both editions agree.
 
-**Goal 4, Leibniz formula**
-- The n! sum, the half-and-half signs for n ≥ 2, the six-term 3×3 formula and the "diagonal rule only for 3×3" remark match.
-- M: orders (2,1,3,4) → −120 and (4,1,2,3) (3 inversions) → −6; the other 22 terms vanish; det = −126. Both editions agree.
-- The symbolic-contribution paragraph checks out in both: rows (t,2,0),(3,1,0),(0,0,−2) give −2t and +12, the first term vanishes at t = 0, and the two cancel at t = 6.
-- Panel 4: B gives −6 + 40 = 34, which equals −2·det[[3,4],[5,1]] = 34.
+**Big question, images, comics, lecture links.** The meaning and the timestamps are identical.
 
-**Lecture links, practice links, prior-knowledge index**
-- All time ranges and caption notes match. The practice links name the same problem-set, exam and final-exam problems with the same scope notes.
-- The 20 prior goals and 12 task-only goals have identical titles in order and identical IDs. I recomputed every numeric example in the prior texts, including the null-space, rank, special-solution, independence, basis, orthogonality, orthonormal and LU examples. All agree and are correct in both editions.
+## Prior knowledge (full texts)
 
-## Closing task
+I compared all 20 goals plus the 12 task-only goals, including the numeric side examples:
+- $c=2$ and $(7,0)$; $t=4$.
+- $s=-2$; $(-12,13)$.
+- Product $AB$ and $BA$ matrices; $-7$ in $E$; $U_1$.
+- $PB=LU$ check (recomputed).
+- Intersection direction $(1,-5,-3)$ and the sum $(2,2,2)$.
+- $h=3$ and the lengths 6, 45, 51.
+- $(-2,2,1)/3$ completion, where $9z^2=1$.
+- $a=0$ subspace; $h=-1$ dependence; $t=-1/2$ basis extension; $h=6$ rank.
 
-- **Item 1:** the data are the same (det A = 4, det W = −3) and the same six requests are made. Recomputed: −2, 15, t = 4/3, det(A+W) = 4·(4−3) = 4 against 1, and 3·4 = 12 (two exchanges).
-- **Item 2:** M is identical entry by entry. Recomputed: U has last diagonal entry (5q−22)/3, det U = 20q − 88, det M = 88 − 20q, zero at q = 22/5. U₂ has diagonal 2, −2, 3, (5q−22)/3 and gives the same det M. The final matrix (add 5·R1 to R4, swap R2/R3) has det 20q − 88. Both editions ask for the same comparison of signs and forbid a new elimination.
-- **Item 3:** det AB = −8, det(AᵀB²) = 16, det(A⁻¹Bᵀ) = −1/2, reversed columns → −4, (det S)² = −2 impossible, S = [[1,−2],[1,−1]] squares to −I (verified), det Q = ±1 with I and a one-exchange permutation matrix.
-- **Item 4:** N is identical. The four surviving orders (1234, 1324, 4231, 4321) give +15x, −5, −24x, +8, so det N = 3 − 9x and x = 1/3. Inversion counts 0, 1, 5, 6 match. There are 24 terms, the 4×4 anti-diagonal sign is +, and the 3×3 sign is −.
-- The closing paragraph (justify with data, equivalent methods, ≤ 0.5 slip cost only in its own step, follow-through, maintained misconception, no time limit) is the same.
+All match. Each goal's text is identical in content, and the task-only requirements are separately scoped in both editions.
 
-## Scoring rules (all 20 steps)
+## Closing task items
 
-- The point values match in every step. Totals: 4.5 + 5.0 + 4.75 + 5.75 = 20, pass mark 17 in both.
-- Internal splits match:
-  - `prop-sum`: 1 + 1 + 0.5 + 1 = 3.5, with the 0.25 cap when the link is missing.
-  - `elim-value`: 1.25 + 1.25 + 1 = 3.5, with the 0.25 cap when a route or its evaluation is missing.
-  - `prod-product` is 0.25 + 2, and `prod-inverse` is 1.5. They share the cap: ≤ 0.5 in total, ≤ 0.25 each, when a mixed expression is unevaluated or rests on a misconception such as det A⁻¹ = det A.
-  - `big-value`: 4 × 0.75 + 0.75 = 3.75, with 3 for four signed terms without collecting, 0.5 for candidates only, and no credit for elimination or cofactors.
-  - `big-backward` is zero without the learner's own Leibniz sum.
-- Omitted performance, correct alternative, minor slip:
-  - An omitted performance gives the same ceiling in both editions.
-  - Alternative pivot choices, alternative groupings such as (5−8)(3x−1), and the product-rule routes (including a determinant-3 matrix for `prop-exchange`) are accepted in both.
-  - A slip costs ≤ 0.5 points in its own step in both editions, with the same follow-through rule.
-  - The requirement that det M and q come from a diagonal product (`elim-backward`) is the same.
-- The general grading paragraph (maintained misconception, independent work, caps taking precedence, group caps) is the same.
+- **Item 1:** the same rows, $\det A=4$ and $\det W=-3$, and the same five sub-questions.
+- **Item 2:** the same $M$ with parameter $q$, the same two elimination routes, the sign comparison, and the final $5\times$ row-4 and swap question.
+- **Item 3:** the same asks: $\det AB$, $\det(A^{\mathrm T}B^2)$, $\det(A^{-1}B^{\mathrm T})$, the column reversal, $S^2=B$ versus $S^2=-I$ with an example, and $\det Q$ with one $Q$ per value.
+- **Item 4:** the same $N$ with $x$, the Leibniz-only restriction, the block-rearrangement condition, the term list, the count, and the two corner signs.
+- Grading paragraph: 0.5-point slip cap, follow-through rule and explicit-misconception rule all match.
+- Practice links match (Section 5.1 problems 10, 18, 31, 32; Exam 2 Problem 3(a); Final Problem 7(a),(c)).
 
-## Indispensable performances
+## Model solution and scoring (checked numerically)
 
-Ceiling arithmetic is identical in both editions:
-- `row-linearity-sum`: 20 − 3.5 + 0.25 = 16.75.
-- `pivot-determinant`: 20 − 3.5 + 0.25 = 16.75.
-- `product-and-transpose-rules`: 20 − (2.25 + 1.5) + 0.5 = 16.75.
-- `signed-leibniz-expansion`: 20 − (3.75 + 0.5) + 0.5 = 16.25.
+- **Model solution:** values $-2$, $15$, $4-3t$, $t=4/3$, $4$ vs $1$, $12$, $-8$, $16$, $-1/2$, $-4$, $15x-5-24x+8=3-9x$, $x=1/3$, 24 terms, $+$ for $4\times4$, $-$ for $3\times3$ all match. I recomputed $U$ (last diagonal $(5q-22)/3$), $U_2$, $\det M=88-20q$ and $q=22/5$. Inversion counts 0, 1, 5, 6 are correct in both.
+- **Scoring points** (the same in both editions):
+  - prop-split, prop-combination, prop-backward: 0.25 each.
+  - prop-sum: 3.5, split 1+1+0.5+1; 0.25 cap without the link.
+  - prop-exchange: 0.25.
+  - elim-reduce: 0.5.
+  - elim-value: 3.5, split 1.25+1.25+1; 0.25 cap when a route is missing.
+  - elim-backward: 0.5.
+  - elim-second: 0.25.
+  - elim-ops: 0.25.
+  - prod-product: 2.25 (0.25+2).
+  - prod-inverse: 1.5.
+  - Shared cap: 0.5 in total, 0.25 per step.
+  - prod-columns: 0.25.
+  - prod-square: 0.5.
+  - prod-orthogonal: 0.25.
+  - big-terms: 0.75.
+  - big-signs: 0.5.
+  - big-value: 3.75 (4×0.75+0.75); 3 for the uncollected sum; 0.5 cap without a sum.
+  - big-backward: 0.5, zero without the Leibniz sum.
+  - big-count: 0.25.
+- **Total:** the points sum to 20 in both editions: 4.5+5.0+4.75+5.75. The pass mark is 17 in both.
+- **Partial-credit ceilings:**
+  - Omitting prop-sum leaves 20−3.5+0.25=16.75.
+  - Omitting elim-value leaves 16.75.
+  - Omitting the product steps leaves 20−3.75+0.5=16.75.
+  - Omitting big-value and big-backward leaves 20−4.25+0.5=16.25.
+  - All four match in both editions.
+- **Omitted performance, correct alternative, minor slip:** the treatment is the same in both editions. The 0.5 slip cap applies per step, equivalent routes earn the same credit, and the elim-backward and big-value restrictions on method are identical.
 
-All four fall below 17 in both editions.
+## Indispensable performances and cards
 
-## Cards
+- All four performances list the same steps, partial points and ceilings in both editions.
+- The three block cards (properties, elimination with the scaling note, $\det AB$ / $\det A^{-1}$ / $\det A^{\mathrm T}$ with $A$ invertible) match in content.
+- The shared cofactor card matches, including $C_{ij}=(-1)^{i+j}\det M_{ij}$ and the required goals.
 
-- The three block cards (three properties; elimination and det = 0 with the "divide by s" clause; det AB, A⁻¹, Aᵀ with A invertible for A⁻¹) are identical.
-- The shared Leibniz/cofactor card has the same text, shared-card ID and required goals, including the additional cofactor goal.
-
-# Result
+No difference in meaning, number, formula, condition, scoring, or card content was found.
 
 ## Divergences
 None.

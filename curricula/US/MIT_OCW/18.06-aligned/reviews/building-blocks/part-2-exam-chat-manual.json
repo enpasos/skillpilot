@@ -1,0 +1,1761 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "8e630992-f976-5d0e-9b9a-25a1b98e60a8",
+  "label": "part-2-exam",
+  "title": "Teil II verbinden",
+  "taskId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+  "contentSha256": "sha256:eb644a644ee29678c0ba9febb93d83955c63f6620aa4eb0c4e16394f90b2fdcb",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "96f30cd1-5100-538d-8afb-34ce59bd8221",
+      "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "c2835cd9-1fa9-572f-b063-16375517c62b",
+      "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+      "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "aafe5810-dc5f-502d-8532-bf36bca29308"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0,
+        1
+      ],
+      "firstGoalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+      "chosenBy": "learner in chat"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+          "turn": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+          "turn": 16,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        10
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        11,
+        12,
+        13
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        18,
+        19
+      ],
+      "presentedInTurn": 18,
+      "taskCoverage": 1,
+      "handedInTurn": 19,
+      "evaluatedInTurn": 19,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.018,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        19
+      ],
+      "earnedPoints": 19.75,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 19,
+      "receipt": {
+        "earnedPoints": 19.75,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:d1bcd0eece8fad4aceaba2598b6d72762e146325a70e8c4e92eed5a7420f0c80",
+        "rubricRevision": "sha256:af94fdd24ecc5294b5df7386ef6b61000b9d12bbf2941f410fafb9c92a562dec",
+        "fingerprint": "sha256:c094cdac5de5c8141ad8519620a080b8d8e2b86ca3a8a1f4d7b99a0e09b1caa0",
+        "passedAt": "2026-12-21T05:32:27.952127Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Bei Aufgabe 3 ist z = ±√34 falsch (5z² = 170 statt 180); richtig wäre z = ±6.",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        20,
+        21
+      ],
+      "nextGoalId": "40278126-380a-503d-b33d-69461ef8415b",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 1,
+      "goalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 7,
+      "goalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 13,
+      "goalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 18,
+      "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 21,
+      "goalId": "40278126-380a-503d-b33d-69461ef8415b",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "8e630992-f976-5d0e-9b9a-25a1b98e60a8"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "8a01847e-f45a-511a-941d-0f4b0845a062": false,
+        "b0ec5a72-7a25-5d9f-892f-57c9499ec60a": false,
+        "04845c0d-90f1-5270-bc21-0f587ff2a5e8": false
+      },
+      "closingTask": {
+        "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "8e630992-f976-5d0e-9b9a-25a1b98e60a8"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "8a01847e-f45a-511a-941d-0f4b0845a062": true,
+        "b0ec5a72-7a25-5d9f-892f-57c9499ec60a": true,
+        "04845c0d-90f1-5270-bc21-0f587ff2a5e8": false
+      },
+      "closingTask": {
+        "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "8e630992-f976-5d0e-9b9a-25a1b98e60a8"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "8a01847e-f45a-511a-941d-0f4b0845a062": true,
+        "b0ec5a72-7a25-5d9f-892f-57c9499ec60a": true,
+        "04845c0d-90f1-5270-bc21-0f587ff2a5e8": false
+      },
+      "closingTask": {
+        "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "40278126-380a-503d-b33d-69461ef8415b",
+      "focusGoalIds": [
+        "f0d40ccb-0e54-5b26-8282-23dc7a567e83"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "8a01847e-f45a-511a-941d-0f4b0845a062": true,
+        "b0ec5a72-7a25-5d9f-892f-57c9499ec60a": true,
+        "04845c0d-90f1-5270-bc21-0f587ff2a5e8": true
+      },
+      "closingTask": {
+        "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.75,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:d1bcd0eece8fad4aceaba2598b6d72762e146325a70e8c4e92eed5a7420f0c80",
+            "rubricRevision": "sha256:af94fdd24ecc5294b5df7386ef6b61000b9d12bbf2941f410fafb9c92a562dec",
+            "fingerprint": "sha256:c094cdac5de5c8141ad8519620a080b8d8e2b86ca3a8a1f4d7b99a0e09b1caa0",
+            "passedAt": "2026-12-21T05:32:27.952127Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "8a01847e-f45a-511a-941d-0f4b0845a062": "Eigenwerte von Projektionen und Spiegelungen aus $P^2 = P$ bestimmen",
+    "b0ec5a72-7a25-5d9f-892f-57c9499ec60a": "Determinanten einer Matrizenfamilie durch Rekursion und Eigenwerte bestimmen",
+    "04845c0d-90f1-5270-bc21-0f587ff2a5e8": "Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen",
+    "c3df8826-ed1e-536f-8acb-f8ec6edba79b": "Prüfung zu Teil II",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "00c5180c-f41a-5a3e-84fa-65035cc042df": "Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1e83de1e-9574-5e17-8e49-45a9adb7225a": "Flächeninhalte und Volumina mit Determinanten berechnen",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "7c59107d-6dfb-596a-9d7c-9532891b36ed": "Das Ergebnis des Gram-Schmidt-Verfahrens als $A = QR$ schreiben",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "96f30cd1-5100-538d-8afb-34ce59bd8221": "Die Projektionsmatrix für einen Spaltenraum aufstellen",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "c2835cd9-1fa9-572f-b063-16375517c62b": "Matrixpotenzen durch Diagonalisierung berechnen",
+    "c2fc0019-59a7-5882-872b-7ecb5c5ee124": "Eigenwerte durch $cI$ verschieben und allgemeine Matrixsummen untersuchen",
+    "c4be0896-3ff0-5d8e-b851-c8146ff8435c": "Differenzengleichungen $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ lösen",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 2.9963,
+    "learnerUsd": 1.2175,
+    "totalUsd": 4.2138
+  },
+  "durationSeconds": 452,
+  "startedAt": "2026-12-21T05:25:44.263Z",
+  "finishedAt": "2026-12-21T05:33:16.016Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Gern, machen wir weiter mit Lineare Algebra (angelehnt an MIT 18.06). Im Moment ist kein Lernziel aktiv. Diese drei Themen kannst du jetzt beginnen:\n\n1. **Eigenwerte von Projektionen und Spiegelungen aus \\(P^2 = P\\) bestimmen.** Du zeigst ohne charakteristisches Polynom, dass jeder Eigenwert einer Projektion 0 oder 1 ist. Danach bestimmst du daraus Spur, Determinante, Potenzen und Inverse, zum Beispiel von der Spiegelung \\(2P - I\\).\n2. **Determinanten einer Matrizenfamilie durch Rekursion und Eigenwerte bestimmen.** Bei Tridiagonalmatrizen leitest du eine Rekursion für \\(D_n\\) her und schreibst sie als \\(\\mathbf{u}_{n+1} = A\\mathbf{u}_n\\). Aus den Eigenwerten von \\(A\\) bekommst du dann eine geschlossene Formel und siehst, wie schnell \\(D_n\\) wächst.\n3. **Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen.** Du deutest die Längen der Gram-Schmidt-Vektoren als Höhen. Damit verbindest du Flächen und Volumina mit \\(|\\det A|\\) und \\(\\det(A^{\\mathrm T}A)\\).\n\nWelches Thema möchtest du nehmen? Wenn du dich bei einem davon schon sicher fühlst, kannst du das auch gleich zeigen."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "8a01847e-f45a-511a-941d-0f4b0845a062",
+                "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 10.7
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": false,
+      "learner": "Ich nehme das erste Thema: **Eigenwerte von Projektionen und Spiegelungen aus \\(P^2 = P\\) bestimmen.** Das Coach hat keine Empfehlung genannt, deshalb wähle ich das zuerst genannte. Ich fange gern damit an.",
+      "coach": [
+        "Dein aktives Lernziel: Eigenwerte von Projektionen und Spiegelungen aus $P^2 = P$ bestimmen\n\nDu kannst schon Projektionsmatrizen aufstellen und Eigenwerte verschieben. Heute zeigen wir, dass man die Eigenwerte einer Projektion fast ohne Rechnung bekommt. Man braucht dafür nur die Gleichung \\(P^2 = P\\), also die Tatsache, dass zweimal Projizieren dasselbe ergibt wie einmal.\n\n**Zum Einstieg eine Frage an dich:**\n\nAngenommen, \\(P\\mathbf{x} = \\lambda\\mathbf{x}\\) für einen Vektor \\(\\mathbf{x} \\neq \\mathbf{0}\\), und es gilt \\(P^2 = P\\).\n\n1. Welche Werte kann \\(\\lambda\\) dann haben, und warum? Versuch, das allein aus \\(P^2 = P\\) herzuleiten. Ein Beispiel reicht als Begründung nicht.\n2. Jetzt sei \\(P\\) die orthogonale Projektion im \\(\\mathbf{R}^3\\) auf eine Ebene \\(\\mathbf{S}\\). Welche Vektoren sind Eigenvektoren zu welchem Eigenwert? Was ergibt sich daraus für Spur und Determinante von \\(P\\)?\n\nSchreib einfach deine Ideen auf, auch wenn sie noch unfertig sind. Oder sag Bescheid, wenn ich es dir zuerst an einem konkreten Beispiel erklären soll."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+              "frontierGoalIds": [
+                "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 12.6,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Mögliche Werte von λ**\n\nSei \\(P\\mathbf{x} = \\lambda\\mathbf{x}\\) mit \\(\\mathbf{x} \\neq \\mathbf{0}\\). Dann gilt:\n\n\\(P^2\\mathbf{x} = P(P\\mathbf{x}) = P(\\lambda\\mathbf{x}) = \\lambda P\\mathbf{x} = \\lambda^2\\mathbf{x}\\).\n\nWegen \\(P^2 = P\\) ist aber auch \\(P^2\\mathbf{x} = P\\mathbf{x} = \\lambda\\mathbf{x}\\).\n\nAlso ist \\(\\lambda^2\\mathbf{x} = \\lambda\\mathbf{x}\\), d. h. \\((\\lambda^2 - \\lambda)\\mathbf{x} = \\mathbf{0}\\). Da \\(\\mathbf{x} \\neq \\mathbf{0}\\), folgt \\(\\lambda^2 - \\lambda = 0\\), also \\(\\lambda(\\lambda - 1) = 0\\). Damit ist \\(\\lambda = 0\\) oder \\(\\lambda = 1\\).\n\n**2. Projektion auf eine Ebene \\(\\mathbf{S}\\) im \\(\\mathbf{R}^3\\)**\n\n- Jeder Vektor \\(\\mathbf{x}\\) in der Ebene \\(\\mathbf{S}\\) bleibt unverändert: \\(P\\mathbf{x} = \\mathbf{x}\\). Das sind Eigenvektoren zum Eigenwert 1. Die Ebene ist zweidimensional, also gibt es zwei unabhängige Eigenvektoren zu 1.\n- Jeder Vektor \\(\\mathbf{n}\\) senkrecht zur Ebene (also auf der Normalengeraden) wird auf \\(\\mathbf{0}\\) projiziert: \\(P\\mathbf{n} = \\mathbf{0} = 0\\cdot\\mathbf{n}\\). Das sind Eigenvektoren zum Eigenwert 0, eine unabhängige Richtung.\n- Andere Vektoren sind keine Eigenvektoren, denn sie werden in die Ebene projiziert und ändern dabei ihre Richtung. Zum Beispiel ist \\(P\\mathbf{x}\\) in \\(\\mathbf{S}\\), aber \\(\\mathbf{x}\\) nicht, also ist \\(P\\mathbf{x}\\) kein Vielfaches von \\(\\mathbf{x}\\), sofern \\(P\\mathbf{x} \\neq \\mathbf{0}\\).\n\nDie Eigenwerte sind also \\(1, 1, 0\\).\n\n- Spur: \\(1 + 1 + 0 = 2\\)\n- Determinante: \\(1 \\cdot 1 \\cdot 0 = 0\\). Das passt dazu, dass \\(P\\) nicht invertierbar ist, weil die Normalenrichtung auf \\(\\mathbf{0}\\) geht.\n\nKurze Kontrolle: Die Spur 2 entspricht dem Rang bzw. der Dimension der Ebene, das wirkt stimmig.\n\nIst das als Begründung so vollständig, oder fehlt noch etwas, zum Beispiel dass wirklich beide Werte 0 und 1 auftreten müssen?",
+      "coach": [
+        "Das ist sauber gelöst.\n\n**Zu Teil 1:** Die Herleitung ist vollständig und gilt allgemein für jede Matrix mit \\(P^2 = P\\), weil du nur diese Gleichung benutzt hast. Wichtig war der Schritt „\\(\\mathbf{x} \\neq \\mathbf{0}\\), also \\(\\lambda^2 - \\lambda = 0\\)“, und den hast du gemacht.\n\n**Zu deiner Frage:** Nein, es müssen nicht beide Werte vorkommen. Aus \\(P^2 = P\\) folgt nur, dass *jeder* Eigenwert 0 oder 1 ist. Zwei Randfälle:\n- \\(P = 0\\) (Projektion auf \\(\\{\\mathbf{0}\\}\\), also \\(k = 0\\)) hat nur den Eigenwert 0.\n- \\(P = I\\) (Projektion auf ganz \\(\\mathbf{R}^n\\), also \\(k = n\\)) hat nur den Eigenwert 1.\n\nWie oft 0 und 1 vorkommen, legt \\(P^2 = P\\) allein nicht fest. Das hängt vom Raum \\(\\mathbf{S}\\) ab: \\(k\\)-mal die 1 und \\((n-k)\\)-mal die 0.\n\n**Zu Teil 2:** Auch das stimmt. Ein Punkt macht die Liste \\(1, 1, 0\\) endgültig sicher, und du hast ihn schon fast genannt: Zwei unabhängige Vektoren aus \\(\\mathbf{S}\\) und ein Normalenvektor sind zusammen **drei linear unabhängige** Eigenvektoren. Also ist \\(P = S\\Lambda S^{-1}\\) mit \\(\\Lambda = \\operatorname{diag}(1,1,0)\\). Daraus folgen Spur 2 und Determinante 0. Dass die Spur gleich Rang und Dimension von \\(\\mathbf{S}\\) ist, hast du richtig erkannt.\n\nDamit ist **diese Aufgabe** abgeschlossen. Zum Lernziel gehört noch ein zweiter Teil: Matrizen, die aus \\(P\\) gebaut sind, zum Beispiel die Spiegelung \\(H = 2P - I\\) oder \\(I + P\\). Bei ihnen geht es um Eigenwerte, Determinante, Potenzen und Inverse, wieder ohne charakteristisches Polynom.\n\nMöchtest du dazu eine Aufgabe? Oder soll ich zuerst kurz erklären, wie man das angeht?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 12.3,
+        "learner": 9.1
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das hilft mir. Ja, gib mir bitte eine Aufgabe zu \\(H = 2P - I\\) und \\(I + P\\). Ich versuche es zuerst allein.",
+      "coach": [
+        "Gut, hier ist deine Aufgabe.\n\n**Situation:** Im \\(\\mathbf{R}^4\\) sei \\(P\\) die orthogonale Projektion auf die Gerade \\(\\mathbf{S}\\) durch \\(\\mathbf{a} = (1, 1, 1, 1)\\), also \\(P = \\dfrac{\\mathbf{a}\\mathbf{a}^{\\mathrm T}}{\\mathbf{a}^{\\mathrm T}\\mathbf{a}}\\). Du brauchst \\(P\\) nicht auszuschreiben. Arbeite möglichst mit \\(P^2 = P\\) und den Eigenräumen, ohne charakteristisches Polynom.\n\n**a) Spiegelung \\(H = 2P - I\\)**\n1. Gib alle Eigenwerte von \\(H\\) mit Vielfachheit an, mit je einem konkreten Eigenvektor zu jedem Eigenwert.\n2. Bestimme \\(\\operatorname{tr} H\\) und \\(\\det H\\).\n3. Berechne \\(H^2\\) mithilfe von \\(P^2 = P\\). Was sind dann \\(H^{101}\\) und \\(H^{-1}\\)?\n\n**b) Die Matrix \\(I + P\\)**\n1. Eigenwerte mit Vielfachheit und \\(\\det(I + P)\\).\n2. Schreibe \\((I + P)^m\\) in der Form \\(\\alpha P + \\beta I\\).\n3. Bestimme \\((I + P)^{-1}\\) in der Form \\(cP + dI\\) und mach die Probe.\n\n**c) Kurze Verallgemeinerung**\nJetzt sei \\(P\\) die orthogonale Projektion im \\(\\mathbf{R}^4\\) auf einen Unterraum der Dimension \\(k\\) mit \\(0 \\le k \\le 4\\). Für welche \\(k\\) gilt \\(\\det(2P - I) = -1\\)? Begründe kurz.\n\nLass dir Zeit. Schick mir deine Lösung, wenn du fertig bist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Vorbemerkung:** \\(P\\) projiziert im \\(\\mathbf{R}^4\\) auf eine Gerade, also \\(k = 1\\). Eigenwerte von \\(P\\): 1 (einmal) und 0 (dreimal).\n\n**a) \\(H = 2P - I\\)**\n\n1. Eigenvektor \\(\\mathbf{x}\\) von \\(P\\) zum Eigenwert \\(\\lambda\\) ist auch Eigenvektor von \\(H\\), denn \\(H\\mathbf{x} = 2\\lambda\\mathbf{x} - \\mathbf{x} = (2\\lambda - 1)\\mathbf{x}\\).\n   - \\(\\lambda = 1\\): \\(H\\)-Eigenwert \\(2 - 1 = 1\\), einfach. Eigenvektor \\((1,1,1,1)\\).\n   - \\(\\lambda = 0\\): \\(H\\)-Eigenwert \\(-1\\), dreifach. Eigenvektoren senkrecht zu \\(\\mathbf{a}\\): \\((1,-1,0,0)\\), \\((0,1,-1,0)\\), \\((0,0,1,-1)\\).\n2. \\(\\operatorname{tr} H = 1 - 3 = -2\\). Kontrolle: \\(2\\operatorname{tr}P - 4 = 2 - 4 = -2\\). ✓\n   \\(\\det H = 1\\cdot(-1)^3 = -1\\).\n3. \\(H^2 = (2P - I)^2 = 4P^2 - 4P + I = 4P - 4P + I = I\\).\n   Also \\(H^{101} = H^{100}\\cdot H = (H^2)^{50} H = H\\), und \\(H^{-1} = H\\).\n   Kontrolle mit Eigenwerten: \\(1^2 = 1\\), \\((-1)^2 = 1\\). ✓\n\n**b) \\(I + P\\)**\n\n1. Eigenwerte: \\(1 + 1 = 2\\) (einfach), \\(1 + 0 = 1\\) (dreifach). \\(\\det(I+P) = 2\\cdot 1^3 = 2\\).\n2. Es gilt \\((I+P)^m = I + (2^m - 1)P\\). Begründung: Wegen \\(P^2 = P\\) ist \\(P^j = P\\) für \\(j \\ge 1\\). Binomisch (\\(I\\) und \\(P\\) vertauschen): \\((I+P)^m = I + \\sum_{j=1}^{m}\\binom{m}{j}P^j = I + (2^m - 1)P\\).\n   Also \\(\\alpha = 2^m - 1\\), \\(\\beta = 1\\).\n   Kontrolle auf \\(\\mathbf{a}\\): \\(2^m\\) ✓; senkrecht zu \\(\\mathbf{a}\\): \\(1\\) ✓.\n3. Ansatz \\((I+P)^{-1} = cP + dI\\):\n   \\((I+P)(cP + dI) = cP + dI + cP^2 + dP = (2c + d)P + dI\\).\n   Das soll \\(I\\) sein: \\(d = 1\\), \\(2c + d = 0\\), also \\(c = -\\tfrac12\\).\n   \\((I+P)^{-1} = I - \\tfrac12 P\\).\n   Probe: \\((I+P)(I - \\tfrac12 P) = I - \\tfrac12 P + P - \\tfrac12 P^2 = I + \\tfrac12 P - \\tfrac12 P = I\\). ✓\n   Eigenwerte: \\(1/2\\) und \\(1\\), passt zu \\(1 - \\tfrac12 = \\tfrac12\\) auf \\(\\mathbf{a}\\). ✓\n\n**c) Verallgemeinerung**\n\n\\(P\\) hat \\(k\\)-mal den Eigenwert 1 und \\((4-k)\\)-mal den Eigenwert 0. Dann hat \\(2P - I\\) den Eigenwert 1 (\\(k\\)-mal) und \\(-1\\) (\\((4-k)\\)-mal), also\n\\(\\det(2P - I) = (-1)^{4-k}\\).\nDas ist \\(-1\\), wenn \\(4 - k\\) ungerade ist, also für \\(k = 1\\) und \\(k = 3\\).\nKontrolle: \\(k=1\\) ergibt \\((-1)^3 = -1\\), passt zu a). ✓\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Deine Abgabe ist vollständig richtig, und du hast überall selbst Proben gemacht.\n\n- **a)** Du hast gezeigt, warum Eigenvektoren von \\(P\\) auch Eigenvektoren von \\(H\\) bleiben: \\(H\\mathbf{x} = (2\\lambda - 1)\\mathbf{x}\\). Deine drei Vektoren senkrecht zu \\(\\mathbf{a}\\) sind linear unabhängig. Spur \\(-2\\) und Determinante \\(-1\\) stimmen. \\(H^2 = I\\) hast du sauber mit \\(P^2 = P\\) hergeleitet, daraus folgen \\(H^{101} = H\\) und \\(H^{-1} = H\\).\n- **b)** Die binomische Herleitung von \\((I+P)^m = I + (2^m - 1)P\\) ist elegant. Die Kontrolle über die beiden Eigenräume bestätigt sie. Den Ansatz \\(cP + dI\\) für die Inverse hast du mit Koeffizientenvergleich gelöst, und die Probe stimmt.\n- **c)** Richtig verallgemeinert: \\(\\det(2P - I) = (-1)^{n-k}\\). Im \\(\\mathbf{R}^4\\) ist das genau für \\(k = 1\\) und \\(k = 3\\) gleich \\(-1\\).\n\nZusammen mit deiner allgemeinen Herleitung „Eigenwerte nur 0 oder 1“ aus der ersten Aufgabe hast du alle Teile des Lernziels selbstständig gezeigt. **Dieses Lernziel** ist damit aus meiner Sicht gemeistert und gespeichert.\n\nMöchtest du weitermachen, oder hast du zu Projektionen und Spiegelungen noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 10.2
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung, das hat mir sehr geholfen. Ich habe zu Projektionen und Spiegelungen keine offene Frage mehr und möchte gern weiterlernen. Wir können mit dem nächsten Thema anfangen.",
+      "coach": [
+        "Gern! Bevor es weitergeht: In dieser Einheit sind gerade **2 Karteikarten** fällig. Du kannst sie zuerst wiederholen, wenn du möchtest.\n\nDiese beiden Themen kannst du als Nächstes beginnen:\n\n1. **Determinanten einer Matrizenfamilie durch Rekursion und Eigenwerte bestimmen.** Bei Tridiagonalmatrizen leitest du eine Rekursion für \\(D_n\\) her und schreibst sie als \\(\\mathbf{u}_{n+1} = A\\mathbf{u}_n\\). Aus den Eigenwerten von \\(A\\) bekommst du dann eine geschlossene Formel und siehst, wie schnell \\(D_n\\) wächst.\n2. **Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen.** Du deutest die Längen der Gram-Schmidt-Vektoren als Höhen. Damit verbindest du Flächen und Volumina mit \\(|\\det A|\\) und \\(\\det(A^{\\mathrm T}A)\\).\n\nWillst du zuerst die Karteikarten machen oder direkt mit einem der beiden Themen anfangen? Wenn mit einem Thema, dann mit welchem?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 5.4,
+        "learner": 3
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich mache zuerst die beiden Karteikarten und fange danach mit dem ersten Thema an: **Determinanten einer Matrizenfamilie durch Rekursion und Eigenwerte bestimmen.** Das ist das Thema, das du als Erstes genannt hast, und du hast keins ausdrücklich empfohlen.",
+      "coach": [
+        "Die Karteikarten-Übung („Lernkarten · Teil II verbinden“) ist bereit. Die 2 fälligen Karten bearbeitest und bewertest du direkt in der Kartenansicht.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit **Determinanten einer Matrizenfamilie durch Rekursion und Eigenwerte bestimmen**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "8e630992-f976-5d0e-9b9a-25a1b98e60a8",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 5.2,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die beiden Karteikarten sind fertig. Ich möchte jetzt mit dem Thema **Determinanten einer Matrizenfamilie durch Rekursion und Eigenwerte bestimmen** anfangen. Gib mir gern eine erste Frage oder Aufgabe dazu.",
+      "coach": [
+        "Dein aktives Lernziel: Determinanten einer Matrizenfamilie durch Rekursion und Eigenwerte bestimmen\n\nDie Differenzengleichungen \\(\\mathbf{u}_{k+1} = A\\mathbf{u}_k\\) kannst du schon lösen. Hier verwenden wir sie für ein neues Problem. Für eine ganze Familie von \\(n \\times n\\)-Matrizen sollen alle Determinanten auf einmal bestimmt werden, also für jedes \\(n\\). Dazu leiten wir eine Rekursion her, schreiben sie als Matrixsystem und bekommen dann aus den Eigenwerten eine Formel für \\(D_n\\).\n\n**Erste Aufgabe: die Rekursion herleiten**\n\nBetrachte die \\(n \\times n\\)-Tridiagonalmatrizen mit\n- \\(5\\) auf der Hauptdiagonalen,\n- \\(2\\) direkt oberhalb der Diagonalen,\n- \\(3\\) direkt unterhalb der Diagonalen,\n- \\(0\\) überall sonst.\n\nFür \\(n = 3\\) ist das zum Beispiel\n\\[\n\\begin{bmatrix} 5 & 2 & 0 \\\\ 3 & 5 & 2 \\\\ 0 & 3 & 5 \\end{bmatrix}.\n\\]\n\nSei \\(D_n\\) die Determinante der \\(n \\times n\\)-Matrix.\n\n1. Berechne \\(D_1\\) und \\(D_2\\).\n2. Entwickle \\(D_n\\) für allgemeines \\(n \\ge 3\\) nach der ersten Zeile. Begründe, welche Kofaktoren entstehen, und leite daraus eine Rekursion der Form \\(D_n = \\_\\,D_{n-1} + \\_\\,D_{n-2}\\) her. Achte besonders darauf, was beim Kofaktor des Eintrags \\(2\\) an der Stelle \\((1,2)\\) passiert.\n3. Prüfe deine Rekursion, indem du \\(D_3\\) einmal mit ihr und einmal direkt berechnest.\n\nWenn du beim Kofaktor zu \\((1,2)\\) hängenbleibst, frag einfach nach. Dann erkläre ich den Schritt."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+              "frontierGoalIds": [
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 17.3,
+        "learner": 3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. D₁ und D₂**\n\nD₁ = 5.\nD₂ = 5·5 − 2·3 = 25 − 6 = 19.\n\n**2. Entwicklung nach der ersten Zeile (n ≥ 3)**\n\nDie erste Zeile ist (5, 2, 0, …, 0). Nur die ersten beiden Einträge sind ungleich null:\n\nD_n = 5·C₁₁ + 2·C₁₂.\n\n- Streiche ich Zeile 1 und Spalte 1, bleibt genau die gleiche Matrixform übrig, nur mit Größe n−1. Also ist M₁₁ = D_{n−1} und C₁₁ = (+1)·D_{n−1}.\n- Streiche ich Zeile 1 und Spalte 2, hat die verbleibende Matrix in der ersten Spalte die Einträge (3, 0, 0, …, 0)ᵀ, denn die 3 steht in Zeile 2 und die anderen Einträge der Spalte 1 sind 0. Entwickle ich diese Matrix nach der ersten Spalte, ist nur die 3 oben übrig, und der Rest (Zeile 2 und Spalte 1 gestrichen) ist wieder die Matrix der Größe n−2. Also ist M₁₂ = 3·D_{n−2}.\n- Das Vorzeichen für (1,2) ist (−1)^{1+2} = −1, also C₁₂ = −3·D_{n−2}.\n\nDamit: D_n = 5·D_{n−1} + 2·(−3·D_{n−2}) = 5·D_{n−1} − 6·D_{n−2}.\n\n**3. Probe mit D₃**\n\nMit der Rekursion: D₃ = 5·19 − 6·5 = 95 − 30 = 65.\n\nDirekt, Entwicklung nach der ersten Zeile:\nD₃ = 5·(5·5 − 2·3) − 2·(3·5 − 2·0) + 0 = 5·19 − 2·15 = 95 − 30 = 65. ✓\n\nBeide Wege ergeben 65. Außerdem passt die Rekursion auch für n = 2, wenn man D₀ = 1 setzt: 5·5 − 6·1 = 19. ✓\n\nIch habe beim Kofaktor zu (1,2) nichts offen. Magst du mir als Nächstes zeigen, wie ich die Rekursion als u_{n+1} = A·u_n schreibe?",
+      "coach": [
+        "Das stimmt alles. Den Kofaktor zu \\((1,2)\\) hast du sauber begründet: In der ersten Spalte von \\(M_{12}\\) steht nur oben die \\(3\\), deshalb ist \\(\\det M_{12} = 3D_{n-2}\\), und das Vorzeichen \\(-1\\) liefert das \\(-6\\). Wichtig ist, dass du die Rekursion **für jedes** \\(n \\ge 3\\) über die Entwicklung bewiesen hast und nicht nur an Beispielen nachgerechnet. Die Probe mit \\(D_3 = 65\\) und die Konvention \\(D_0 = 1\\) passen ebenfalls. Damit ist **diese Aufgabe** abgeschlossen.\n\n**Wie wird daraus \\(\\mathbf{u}_{n+1} = A\\mathbf{u}_n\\)?**\n\nDie Rekursion hat die Ordnung 2: Jeder neue Wert hängt von den **zwei** vorherigen ab. Deshalb fasst man zwei aufeinanderfolgende Werte zu einem Vektor zusammen:\n\\[\n\\mathbf{u}_n = \\begin{bmatrix} D_{n+1} \\\\ D_n \\end{bmatrix}.\n\\]\nIm nächsten Schritt braucht man \\(\\mathbf{u}_{n+1} = (D_{n+2}, D_{n+1})\\):\n- Die erste Komponente liefert die Rekursion: \\(D_{n+2} = 5D_{n+1} - 6D_n\\).\n- Die zweite Komponente ist nur der alte erste Eintrag: \\(D_{n+1} = 1\\cdot D_{n+1} + 0\\cdot D_n\\).\n\nZusammen ergibt das\n\\[\n\\mathbf{u}_{n+1} = \\begin{bmatrix} 5 & -6 \\\\ 1 & 0 \\end{bmatrix}\\mathbf{u}_n, \\qquad \\mathbf{u}_1 = \\begin{bmatrix} D_2 \\\\ D_1 \\end{bmatrix} = \\begin{bmatrix} 19 \\\\ 5 \\end{bmatrix}.\n\\]\nDie obere Zeile enthält die Rekursionskoeffizienten, die untere Zeile \\((1, 0)\\) verschiebt nur. Damit gilt \\(\\mathbf{u}_n = A^{n-1}\\mathbf{u}_1\\), und das kannst du schon wie eine Differenzengleichung lösen.\n\n**Nächste Aufgabe**\n\n1. Bestimme die Eigenwerte von \\(A\\) und je einen Eigenvektor. Tipp: Prüfe, ob Vektoren der Form \\((\\lambda, 1)\\) funktionieren, und begründe es.\n2. Zerlege \\(\\mathbf{u}_1 = (19, 5)\\) in die Eigenrichtungen und leite eine geschlossene Formel für \\(D_n\\) her. Prüfe sie an \\(D_3 = 65\\).\n3. Gegen welchen Wert strebt \\(D_{n+1}/D_n\\) für große \\(n\\)? Begründe kurz.\n4. **Transfer:** Jetzt ersetzt du **nur** den Eintrag links oben, die \\(5\\) an der Stelle \\((1,1)\\), durch eine Zahl \\(t\\). Alles andere bleibt gleich. Begründe, warum für \\(n \\ge 3\\) dieselbe Rekursion gilt. Tipp: Entwickle nach der *letzten* Zeile. Bestimme dann alle \\(t\\), für die \\(D_n\\) eine reine Potenz ist, also \\(D_n = \\mu^n\\) für ein festes \\(\\mu\\). Gib jeweils \\(\\mu\\) an.\n\nSchick mir deine Lösung, wenn du fertig bist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 14.7,
+        "learner": 7.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Eigenwerte und Eigenvektoren von A = [[5, −6], [1, 0]]**\n\nIch teste Vektoren (λ, 1): A(λ, 1)ᵀ = (5λ − 6, λ)ᵀ. Das soll gleich λ·(λ, 1)ᵀ = (λ², λ)ᵀ sein. Die zweite Komponente passt immer. Die erste liefert λ² = 5λ − 6, also λ² − 5λ + 6 = 0, d. h. (λ − 2)(λ − 3) = 0.\n\n- λ₁ = 3 mit Eigenvektor (3, 1)\n- λ₂ = 2 mit Eigenvektor (2, 1)\n\nKontrolle: Spur 5 = 3 + 2 und Determinante 6 = 3·2. ✓\n\n**2. Geschlossene Formel**\n\nAnsatz: (19, 5) = c₁(3, 1) + c₂(2, 1).\nAus c₁ + c₂ = 5 und 3c₁ + 2c₂ = 19 folgt c₁ = 9 und c₂ = −4.\n\nDann ist uₙ = Aⁿ⁻¹u₁ = 9·3ⁿ⁻¹(3, 1) − 4·2ⁿ⁻¹(2, 1). Die zweite Komponente ist Dₙ:\n\nDₙ = 9·3ⁿ⁻¹ − 4·2ⁿ⁻¹ = 3ⁿ⁺¹ − 2ⁿ⁺¹.\n\nProbe: D₁ = 9 − 4 = 5 ✓, D₂ = 27 − 8 = 19 ✓, D₃ = 81 − 16 = 65 ✓. Auch D₀ = 3 − 2 = 1 passt.\n\n**3. Verhältnis**\n\nDₙ₊₁/Dₙ = (3ⁿ⁺² − 2ⁿ⁺²)/(3ⁿ⁺¹ − 2ⁿ⁺¹). Ich kürze mit 3ⁿ⁺¹:\n\n= (3 − 2·(2/3)ⁿ⁺¹)/(1 − (2/3)ⁿ⁺¹) → 3, weil (2/3)ⁿ → 0.\n\nDer größte Eigenwert 3 dominiert, und Dₙ wächst ungefähr wie 3ⁿ⁺¹.\n\n**4. Transfer: links oben t statt 5**\n\nIch entwickle nach der letzten Zeile (0, …, 0, 3, 5):\n\n- Der Eintrag 5 an der Stelle (n, n) hat das Vorzeichen +. Streiche ich Zeile n und Spalte n, bleibt dieselbe Familie mit t links oben in der Größe n−1. Der Beitrag ist also 5·Dₙ₋₁.\n- Der Eintrag 3 an der Stelle (n, n−1) hat das Vorzeichen (−1)²ⁿ⁻¹ = −1. Streiche ich Zeile n und Spalte n−1, steht in der letzten Spalte der Restmatrix nur unten die 2 (die anderen Einträge sind 0). Entwickle ich danach, bleibt 2·Dₙ₋₂. Der Beitrag ist also −3·2·Dₙ₋₂ = −6Dₙ₋₂.\n\nAlso gilt Dₙ = 5Dₙ₋₁ − 6Dₙ₋₂ für n ≥ 3, mit D₁ = t und D₂ = 5t − 6. Für n = 3 ist der Minor der Größe 1 gerade t, das passt.\n\nWann ist Dₙ = μⁿ?\n\n- Aus n = 1 folgt μ = t.\n- Aus n = 2 folgt μ² = 5t − 6, also t² − 5t + 6 = 0 und damit t = 2 oder t = 3.\n\nUmgekehrt erfüllen 2ⁿ und 3ⁿ beide die Rekursion, da 2 und 3 die Nullstellen von λ² − 5λ + 6 sind. Die Folge ist durch D₁ und D₂ eindeutig bestimmt. Also gilt:\n\n- t = 2: D₁ = 2, D₂ = 4, D₃ = 20 − 12 = 8, d. h. Dₙ = 2ⁿ mit μ = 2.\n- t = 3: D₁ = 3, D₂ = 9, D₃ = 45 − 18 = 27, d. h. Dₙ = 3ⁿ mit μ = 3.\n\nAndere t gibt es nicht. Das heißt auch: (D₂, D₁) = (5t − 6, t) muss ein Eigenvektor von A sein.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Deine Abgabe ist vollständig richtig. Du hast den ganzen Weg selbstständig geschafft:\n\n- **Eigenwerte:** Mit dem Ansatz \\((\\lambda, 1)\\) hast du gezeigt, dass das die Eigenvektoren sind und dass dabei automatisch die charakteristische Gleichung \\(\\lambda^2 - 5\\lambda + 6 = 0\\) entsteht. Die Kontrolle über Spur und Determinante sitzt.\n- **Formel:** Die Zerlegung \\((19, 5) = 9(3,1) - 4(2,1)\\) ist richtig. Daraus folgt \\(D_n = 3^{n+1} - 2^{n+1}\\), und du hast sie an \\(D_0\\) bis \\(D_3\\) geprüft.\n- **Wachstum:** Das Kürzen mit \\(3^{n+1}\\) begründet sauber, warum der größere Eigenwert 3 dominiert. Sein Koeffizient ist ungleich 0.\n- **Transfer:** Die Entwicklung nach der letzten Zeile mit dem Vorzeichen \\(-1\\) und dem Faktor \\(2\\) aus der letzten Spalte war genau richtig. Bei der Frage „reine Potenz“ hast du beide Richtungen gezeigt: Notwendig ist \\(t \\in \\{2, 3\\}\\), und hinreichend, weil \\(2^n\\) und \\(3^n\\) die Rekursion lösen und die Folge durch die Startwerte eindeutig festgelegt ist. Deine Deutung „\\((D_2, D_1)\\) muss ein Eigenvektor sein“ ist genau der Kern der Sache.\n\n**Dieses Lernziel** ist damit aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes käme das Thema **Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen**. Möchtest du damit weitermachen, oder hast du zu den Determinanten-Rekursionen noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 10.9,
+        "learner": 19.7
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Pause! Heute hast du zwei Lernziele gemeistert, und beide sind gespeichert. Wenn du weitermachen möchtest, starte einfach auf skillpilot.com über „Lernen starten“ eine neue Sitzung. Bis zum nächsten Mal!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 1.4
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! In deiner Lineare-Algebra-Einheit sind gerade **2 Lernkarten fällig**. Willst du die zuerst wiederholen?\n\nDanach, oder direkt, wenn du lieber gleich weitermachst, wäre dein nächstes Lernziel dran:\n\n**Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen**\n\nDarin geht es darum, wie die Längen der Gram-Schmidt-Vektoren $\\|\\mathbf{A}\\|, \\|\\mathbf{B}\\|, \\|\\mathbf{C}\\|$ den Flächeninhalt eines Parallelogramms und das Volumen eines Spats ergeben. Außerdem siehst du, warum diese Längen auf der Diagonalen von $R$ in $A = QR$ stehen und wie $\\det(A^{\\mathrm T}A)$ die Fläche auch im $\\mathbf{R}^3$ liefert.\n\nWas möchtest du machen: zuerst **die Karten** oder gleich **das neue Thema**?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 10.1
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich wiederhole zuerst die beiden Lernkarten und mache danach mit dem Thema **Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen** weiter.",
+      "coach": [
+        "Deine Lernkarten-Übung **„Lernkarten · Teil II verbinden“** ist bereit. Die beiden fälligen Karten bearbeitest und bewertest du direkt im Karten-Fenster.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann starten wir mit **Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "8e630992-f976-5d0e-9b9a-25a1b98e60a8",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 4.3,
+        "learner": 5.1
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Die beiden Lernkarten sind fertig. Ich möchte jetzt mit dem Thema **Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen** anfangen. Gib mir gern eine erste Frage oder Aufgabe dazu.",
+      "coach": [
+        "Dein aktives Lernziel: Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen\n\nDu kennst schon zwei Bausteine: Gram-Schmidt als $A = QR$ und Flächen bzw. Volumen über Determinanten. In diesem Thema verbindest du beides. Die Kernidee: Gram-Schmidt zieht von jeder neuen Kante den Anteil ab, der in Richtung der bisherigen Kanten liegt. Der **senkrechte Rest**, der übrig bleibt, ist genau die **Höhe** in der Formel „Grundseite mal Höhe“.\n\n**Erste Aufgabe:**\n\nGegeben sind die Kanten eines Parallelogramms im $\\mathbf{R}^3$:\n$$\\mathbf{a} = (2, 1, 2), \\qquad \\mathbf{b} = (3, 1, 1).$$\n\n1. Bestimme mit Gram-Schmidt den senkrechten Rest $\\mathbf{B}$, also $\\mathbf{b}$ minus seine Projektion auf $\\mathbf{a}$. Berechne daraus den Flächeninhalt $\\|\\mathbf{A}\\|\\,\\|\\mathbf{B}\\|$.\n2. Prüfe dein Ergebnis auf einem zweiten Weg: Stelle die $3 \\times 2$-Matrix $A$ mit den Spalten $\\mathbf{a}$ und $\\mathbf{b}$ auf und berechne $\\det(A^{\\mathrm T}A)$. Welcher Zusammenhang zu Teil 1 sollte herauskommen und warum?\n\nSchreib mir deine Rechnung und deine Begründung. Wenn du irgendwo hängst, frag einfach, dann erkläre ich den Schritt."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 17.2,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Gram-Schmidt**\n\nA = a = (2, 1, 2), also ‖A‖² = 4 + 1 + 4 = 9 und ‖A‖ = 3.\n\naᵀb = 2·3 + 1·1 + 2·1 = 6 + 1 + 2 = 9.\n\nProjektion von b auf a: (aᵀb / aᵀa)·a = (9/9)·a = a = (2, 1, 2).\n\nB = b − a = (3, 1, 1) − (2, 1, 2) = (1, 0, −1).\n\nKontrolle: AᵀB = 2·1 + 1·0 + 2·(−1) = 0 ✓.\n\n‖B‖² = 1 + 0 + 1 = 2, also ‖B‖ = √2.\n\nFläche = ‖A‖·‖B‖ = 3·√2 = 3√2 ≈ 4,24.\n\n**2. Zweiter Weg mit det(AᵀA)**\n\nA = [[2, 3], [1, 1], [2, 1]].\n\nAᵀA = [[aᵀa, aᵀb], [bᵀa, bᵀb]].\nbᵀb = 9 + 1 + 1 = 11.\n\nAᵀA = [[9, 9], [9, 11]].\n\ndet(AᵀA) = 9·11 − 9·9 = 99 − 81 = 18.\n\nZusammenhang: det(AᵀA) = (Fläche)². Es ist (3√2)² = 9·2 = 18 ✓.\n\nBegründung: Mit A = QR ist AᵀA = RᵀQᵀQR = RᵀR, weil Q orthonormale Spalten hat (QᵀQ = I). R ist 2×2 und oben dreieckig mit ‖A‖ und ‖B‖ auf der Diagonalen. Also ist det(AᵀA) = det(Rᵀ)·det(R) = (‖A‖‖B‖)². Die Fläche ist deshalb √det(AᵀA) = √18 = 3√2.\n\nDas ist meine Lösung zu beiden Teilen. Passt die Begründung so, oder fehlt noch etwas, zum Beispiel warum R wirklich ‖A‖ und ‖B‖ auf der Diagonalen hat?",
+      "coach": [
+        "Diese Aufgabe hast du vollständig und sauber gelöst. Beide Rechnungen stimmen: $\\mathbf{B} = (1, 0, -1)$, Fläche $3\\sqrt{2}$ und $\\det(A^{\\mathrm T}A) = 18 = (3\\sqrt{2})^2$. Gut ist auch, dass du die Orthogonalität von $\\mathbf{B}$ kontrolliert hast. Deine Begründung über $A^{\\mathrm T}A = R^{\\mathrm T}Q^{\\mathrm T}QR = R^{\\mathrm T}R$ ist genau der Kern der Sache.\n\n**Zu deiner Frage, warum $R$ wirklich $\\|\\mathbf{A}\\|$ und $\\|\\mathbf{B}\\|$ auf der Diagonalen hat:** Das ist eine berechtigte Lücke. Man sieht es direkt, wenn man jede Kante aus den $\\mathbf{q}$'s zusammensetzt:\n\n- $\\mathbf{q}_1 = \\mathbf{A}/\\|\\mathbf{A}\\|$, also ist $\\mathbf{a} = \\|\\mathbf{A}\\|\\,\\mathbf{q}_1$. Damit ist $r_{11} = \\|\\mathbf{A}\\|$.\n- $\\mathbf{b}$ = Projektion auf $\\mathbf{a}$ + senkrechter Rest $= (\\mathbf{q}_1^{\\mathrm T}\\mathbf{b})\\,\\mathbf{q}_1 + \\mathbf{B}$. Mit $\\mathbf{q}_2 = \\mathbf{B}/\\|\\mathbf{B}\\|$ wird daraus $\\mathbf{b} = (\\mathbf{q}_1^{\\mathrm T}\\mathbf{b})\\,\\mathbf{q}_1 + \\|\\mathbf{B}\\|\\,\\mathbf{q}_2$. Also ist $r_{12} = \\mathbf{q}_1^{\\mathrm T}\\mathbf{b}$ und $r_{22} = \\|\\mathbf{B}\\|$.\n\nDer Diagonaleintrag ist also immer die Länge des **neuen, senkrechten Anteils**. Das ist genau die Höhe. Bei deinen Zahlen ist $r_{12} = 9/3 = 3$, also\n$$R = \\begin{bmatrix} 3 & 3 \\\\ 0 & \\sqrt{2} \\end{bmatrix}, \\qquad R^{\\mathrm T}R = \\begin{bmatrix} 9 & 9 \\\\ 9 & 11 \\end{bmatrix} = A^{\\mathrm T}A \\;✓$$\n\n**Was noch offen ist:** Gezeigt hast du bisher den Fall mit zwei Kanten, also das Parallelogramm. Zum Lernziel gehören noch der **Spat mit drei Kanten**, also Volumen $= \\|\\mathbf{A}\\|\\,\\|\\mathbf{B}\\|\\,\\|\\mathbf{C}\\|$, und der Zusammenhang mit $|\\det A|$ für eine quadratische Matrix über $A = QR$.\n\nSoll ich dir dazu eine Aufgabe geben, in der du dein Parallelogramm um eine dritte Kante zum Spat erweiterst?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 15,
+        "learner": 7.2
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, die Erklärung zu \\(R\\) ist jetzt klar: Der Diagonaleintrag ist die Länge des neuen senkrechten Anteils, also die Höhe. Ja, gib mir bitte die Aufgabe zum Spat mit drei Kanten. Ich versuche es zuerst allein.",
+      "coach": [
+        "Gern! Hier ist die Aufgabe. Du hast dein Parallelogramm schon, jetzt kommt eine dritte Kante dazu:\n$$\\mathbf{a} = (2, 1, 2), \\qquad \\mathbf{b} = (3, 1, 1), \\qquad \\mathbf{c} = (2, 5, 0).$$\n\nAus der letzten Aufgabe weißt du bereits: $\\mathbf{A} = (2, 1, 2)$ mit $\\|\\mathbf{A}\\| = 3$ und $\\mathbf{B} = (1, 0, -1)$ mit $\\|\\mathbf{B}\\| = \\sqrt{2}$.\n\n1. Bestimme mit Gram-Schmidt den senkrechten Rest $\\mathbf{C}$. Ziehe dazu von $\\mathbf{c}$ die Anteile in Richtung $\\mathbf{A}$ und in Richtung $\\mathbf{B}$ ab. Berechne $\\|\\mathbf{C}\\|$ und daraus das Volumen des Spats.\n2. Stelle die $3 \\times 3$-Matrix $A$ mit den Spalten $\\mathbf{a}$, $\\mathbf{b}$, $\\mathbf{c}$ auf und berechne $\\det A$ direkt.\n3. Erkläre mit $A = QR$, warum $|\\det A|$ mit deinem Volumen aus Teil 1 übereinstimmen muss.\n\nViel Erfolg! Schick mir einfach deine Rechnung, wenn du fertig bist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 9.1,
+        "learner": 3
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Gram-Schmidt für C**\n\nBekannt sind A = (2, 1, 2) mit AᵀA = 9 und B = (1, 0, −1) mit BᵀB = 2.\n\n- cᵀA = 2·2 + 5·1 + 0·2 = 9, also ist die Projektion auf A gleich (9/9)·A = (2, 1, 2).\n- cᵀB = 2·1 + 5·0 + 0·(−1) = 2, also ist die Projektion auf B gleich (2/2)·B = (1, 0, −1).\n\nC = c − A − B = (2 − 2 − 1, 5 − 1 − 0, 0 − 2 + 1) = (−1, 4, −1).\n\nKontrolle: CᵀA = −2 + 4 − 2 = 0 ✓ und CᵀB = −1 + 0 + 1 = 0 ✓.\n\n‖C‖² = 1 + 16 + 1 = 18, also ‖C‖ = 3√2.\n\nVolumen = ‖A‖·‖B‖·‖C‖ = 3 · √2 · 3√2 = 9 · 2 = 18.\n\n**2. Determinante direkt**\n\nA = [[2, 3, 2], [1, 1, 5], [2, 1, 0]]\n\nEntwicklung nach der ersten Zeile:\ndet A = 2·(1·0 − 5·1) − 3·(1·0 − 5·2) + 2·(1·1 − 1·2)\n= 2·(−5) − 3·(−10) + 2·(−1)\n= −10 + 30 − 2 = 18.\n\nDas passt zum Volumen aus Teil 1. Zusätzlich ist det A = +18 > 0.\n\n**3. Begründung mit A = QR**\n\nEs ist A = QR mit quadratischem Q (orthonormale Spalten, also QᵀQ = I) und oberer Dreiecksmatrix R. Die Einträge von R sind:\n- r₁₁ = ‖A‖ = 3\n- r₂₂ = ‖B‖ = √2\n- r₃₃ = ‖C‖ = 3√2\n- r₁₂ = 3, r₁₃ = q₁ᵀc = 9/3 = 3 und r₂₃ = q₂ᵀc = 2/√2 = √2\n\nAus QᵀQ = I folgt (det Q)² = 1, also det Q = ±1. Die Determinante einer Dreiecksmatrix ist das Produkt der Diagonale: det R = 3 · √2 · 3√2 = 18.\n\nDamit gilt det A = det Q · det R = ±18, also |det A| = ‖A‖·‖B‖·‖C‖. Das ist das Volumen. Allgemein ist |det A| das Produkt der Höhen, weil auf der Diagonale von R die Längen der senkrechten Reste stehen. Das Vorzeichen kommt nur von det Q. Hier ist det Q = +1, weil det A = +18.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Hervorragend, deine Abgabe ist vollständig richtig:\n\n- **Teil 1:** Beide Projektionskoeffizienten stimmen ($9/9 = 1$ und $2/2 = 1$). Mit $\\mathbf{C} = (-1, 4, -1)$ hast du richtig gerechnet und die Orthogonalität zu $\\mathbf{A}$ und $\\mathbf{B}$ sauber geprüft. Das Volumen ist $3 \\cdot \\sqrt{2} \\cdot 3\\sqrt{2} = 18$ ✓\n- **Teil 2:** Die Entwicklung nach der ersten Zeile ist fehlerfrei, $\\det A = 18$ ✓\n- **Teil 3:** Die Begründung ist vollständig: $\\det Q = \\pm 1$ wegen $Q^{\\mathrm T}Q = I$, $\\det R$ als Produkt der Diagonale und die Diagonaleinträge als Längen der senkrechten Reste. Auch die Nebendiagonale von $R$ ist korrekt ($r_{13} = 3$, $r_{23} = \\sqrt{2}$). Deine Beobachtung, dass das Vorzeichen allein von $\\det Q$ kommt, ist ein schöner Zusatz.\n\nZusammen mit der Parallelogramm-Aufgabe hast du alle Teile dieses Themas eigenständig gezeigt: Fläche und Volumen über Gram-Schmidt, $\\det(A^{\\mathrm T}A)$ im $\\mathbf{R}^3$ und den Zusammenhang $|\\det A| = r_{11}r_{22}r_{33}$ über $A = QR$. Damit hast du das Lernziel **Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen** aus meiner Sicht gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes wäre die **Prüfung zu Teil II** dran. Außerdem sind gerade wieder **2 Lernkarten** fällig.\n\nMöchtest du weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+            "savedMastery": 1,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c3df8826-ed1e-536f-8acb-f8ec6edba79b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 11.8,
+        "learner": 11.1
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung, das hat mir sehr geholfen. Ich habe zu diesem Thema keine offene Frage mehr und möchte gern weiterlernen. Ich mache zuerst die beiden fälligen Lernkarten und fange danach mit der **Prüfung zu Teil II** an.",
+      "coach": [
+        "Die Übung **„Lernkarten · Teil II verbinden“** ist wieder bereit. Die beiden fälligen Karten bearbeitest und bewertest du im Karten-Fenster.\n\nSag mir Bescheid, wenn du fertig bist. Danach starten wir die **Prüfung zu Teil II**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "8e630992-f976-5d0e-9b9a-25a1b98e60a8",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 14,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 4.2,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die beiden Lernkarten sind fertig. Ich möchte jetzt mit der **Prüfung zu Teil II** anfangen. Gib mir gern die Aufgaben dazu.",
+      "coach": [
+        "Dein aktives Lernziel: Prüfung zu Teil II\n\nDiese Prüfung funktioniert wie ein schriftlicher Test. Du bearbeitest alle Teile allein und gibst sie **einmal komplett** ab. Vorher kann ich keine Teile prüfen, bestätigen oder Hinweise geben. Es gibt keine Zeitvorgabe. Erreichbar sind **maximal 20 Punkte**.\n\n---\n\nIn dieser Prüfung verknüpfst du die Bausteine von Teil II. Ist eine Zahl, ein Vektor oder eine Matrix mit einer bestimmten Eigenschaft gesucht, gehe von dieser Eigenschaft aus. Begründe deine Antworten anhand der betreffenden Vektoren, Matrizen, Unterräume oder Determinanten. Zeige deinen Rechenweg.\n\nGleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt.\n\nEin kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n**1.** Die Ebene $\\mathbf{S}$ in $\\mathbf{R}^4$ wird von $\\mathbf{s}_1 = (1, 0, 1, 1)$ und $\\mathbf{s}_2 = (0, 1, 2, -1)$ aufgespannt. Die Matrix $P$ vom Format $4 \\times 4$ beschreibt die orthogonale Projektion auf $\\mathbf{S}$. Löse diesen Aufgabenteil, ohne die Einträge von $P$ auszurechnen.\n\nWelche Eigenwerte sind für eine quadratische Matrix mit $P^2 = P$ möglich? Leite sie allein aus $P^2 = P$ her. Erkläre dann, wie diese Werte im gegebenen Beispiel mit der Wirkung auf die Ebene und auf ihr orthogonales Komplement zusammenhängen. Gib für die hier gegebene Matrix $P$ vier linear unabhängige Eigenvektoren samt Eigenwerten an und begründe, warum jeder ihrer Eigenwerte genau zweimal auftritt. Bestimme Spur und Determinante von $P$. Warum hat jede orthogonale Projektionsmatrix außer $I$ die Determinante $0$?\n\nFür reelle Zahlen $a$ und $b$ sei $M = aP + bI$. Für welche Paare $(a, b)$ ist $M$ invertierbar? Schreibe für diese Paare $M^{-1}$ als Linearkombination von $P$ und $I$ und prüfe sie mit $P^2 = P$. Für welche Paare $(a, b)$ mit $a \\neq 0$ ist $M$ orthogonal? Begründe, warum genau diese Paare infrage kommen. Welche Vektoren lässt die Matrix mit $a > 0$ unverändert, welche kehrt sie um, und welche Determinante hat sie? Verwende das Paar $(a, b)$ mit $a>0$, diesmal für die orthogonale Projektion auf einen Unterraum von $\\mathbf{R}^4$ der Dimension $k$. Für welche $k$ hat die entstehende Matrix die Determinante $-1$? Begründe.\n\n**2.** Für $n \\geq 1$ sei $T_n$ die $n \\times n$-Matrix mit $4$ auf der Hauptdiagonalen, $1$ unmittelbar darüber, $3$ unmittelbar darunter und $0$ an allen übrigen Stellen. Es sei $D_n = \\det T_n$. Leite jede Rekursion in dieser Aufgabe durch eine Kofaktorentwicklung her, die für jedes $n \\geq 3$ gilt. Einzelne ausgerechnete Determinanten genügen dafür nicht. Eine allgemeine Entwicklung darfst du in einem späteren Fall spezialisieren, wenn die verbleibenden Untermatrizen dieselbe Form haben.\n\nEntwickle $D_n$ nach der ersten Zeile und leite eine Rekursion her, mit der du $D_n$ aus $D_{n-1}$ und $D_{n-2}$ erhältst. Gib für die Kofaktoren der beiden von null verschiedenen Einträge jeweils die zugehörige Untermatrix an. Begründe, warum der Kofaktor zum Eintrag $1$ auf $D_{n-2}$ führt. Gib $D_1$ und $D_2$ an. Schreibe die Rekursion als System erster Ordnung $\\mathbf{u}_{n+1} = A\\mathbf{u}_n$, mit zwei Determinanten im Vektor $\\mathbf{u}_n$ und einer $2 \\times 2$-Matrix $A$. Bestimme mithilfe der Eigenwerte und Eigenvektoren von $A$ eine Formel für $D_n$ für alle $n$. Prüfe sie für $n = 3$ und $n = 4$. Um welchen Faktor wächst $D_n$ für große $n$ ungefähr von Schritt zu Schritt? Begründe dies mit den Eigenwerten.\n\nBehalte $4$ auf der Hauptdiagonalen und $1$ auf der Diagonalen unmittelbar darüber bei. Setze jetzt auf die Diagonale unmittelbar darunter die Zahl $c$ und an alle übrigen Stellen $0$. Bezeichne die Determinanten dieser Familie mit $E_n$. Welche Rekursion und welche Matrix $A_c$ ergeben sich aus der Kofaktorentwicklung? Betrachte alle Zahlen $c$, für die $A_c$ zwei verschiedene reelle Eigenwerte hat. Bestimme anhand der Eigenwerte von $A_c$, für welche dieser Zahlen die Determinanten von Schritt zu Schritt ungefähr um den Faktor $5$ wachsen, wenn $n$ groß ist. Begründe, warum kein anderes $c$ infrage kommt. Prüfe, dass der Koeffizient des wachsenden Anteils von $0$ verschieden ist.\n\nKehre zu $c = 3$ zurück und ersetze nur den Eintrag $4$ links oben in $T_n$ durch eine Zahl $x$. Bezeichne die neuen Determinanten mit $U_n$. Dann gilt $U_1 = x$. Leite zuerst durch Kofaktorentwicklung nach der letzten Zeile eine Rekursion für $U_n$ her und gib $U_2$ an. Leite anschließend für alle $n$ und alle $x$ eine geschlossene Formel für $U_n$ her. Zeige dabei, wie sich aus den beiden Eigenmoden und dem Eckeintrag $x$ die beiden von $x$ abhängigen Koeffizienten ergeben. Löse dazu die Rekursion mit ihren Anfangswerten spektral oder führe $U_n$ durch Kofaktorentwicklung auf die bereits spektral hergeleitete Formel für $D_n$ zurück. Beide Wege zählen gleich. Eine gemeinsame Herleitung genügt, wenn du zeigst, wie sie die geänderte Ecke berücksichtigt. Lies aus deiner Formel ab, für welche $x$ die Determinanten $U_n$ bei wachsendem $n$ beschränkt bleiben. Welche Werte nehmen sie dann an? Um welchen Faktor wachsen ihre Beträge für jedes andere $x$ ungefähr von Schritt zu Schritt, und warum?\n\n**3.** Gegeben sind $\\mathbf{a} = (1, 2, 0)$ und $\\mathbf{b} = (3, 1, 6)$. Die Matrix $G$ vom Format $3 \\times 2$ hat die Spalten $\\mathbf{a}$ und $\\mathbf{b}$.\n\nFühre für $\\mathbf{a}$ und $\\mathbf{b}$ den Orthogonalisierungsschritt nach Gram-Schmidt aus. Bestimme den Vektor $\\mathbf{B}$, der senkrecht auf $\\mathbf{a}$ steht und aus $\\mathbf{b}$ entsteht, sowie seine Länge. Ermittle mit $\\mathbf{a}$ und $\\mathbf{B}$ den Flächeninhalt des Parallelogramms mit den Kanten $\\mathbf{a}$ und $\\mathbf{b}$. Begründe deine Rechnung geometrisch. Berechne $\\det(G^{\\mathrm T}G)$ und leite aus $G = QR$ ab, welche Größe des Parallelogramms du so bestimmst, obwohl $G$ selbst keine Determinante hat. Für welche Zahlen $z$ hat das Parallelogramm mit den Kanten $\\mathbf{a}$ und $(3, 1, z)$ denselben Flächeninhalt wie das mit den Kanten $\\mathbf{a}$ und $\\mathbf{b}$? Gib beide Zahlen an und begründe.\n\nNimm nun $\\mathbf{c} = (0, 0, 1)$ als dritte Kante hinzu. Setze das Gram-Schmidt-Verfahren fort und bestimme den Vektor $\\mathbf{C}$, der aus $\\mathbf{c}$ entsteht. Berechne mit den orthogonalen Vektoren das Volumen des von $\\mathbf{a}$, $\\mathbf{b}$ und $\\mathbf{c}$ aufgespannten Spats. Begründe deine Rechnung geometrisch. Prüfe das Volumen mit der Determinante der $3 \\times 3$-Matrix $K$ mit den Spalten $\\mathbf{a}$, $\\mathbf{b}$ und $\\mathbf{c}$. Zeige an den drei konkreten orthogonalen Längen in $K = QR$, warum ihr Produkt mit $|\\det K|$ übereinstimmt. Du darfst die dritte orthogonale Komponente auch durch ihre geometrischen Bedingungen bestimmen.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist. Du kannst sie auch in mehreren Nachrichten schicken. Sag mir dann einfach am Ende, dass das alles ist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c3df8826-ed1e-536f-8acb-f8ec6edba79b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 17
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 31.6,
+        "learner": 3
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n*Mögliche Eigenwerte.* Sei Px = λx mit x ≠ 0. Dann ist P²x = P(λx) = λPx = λ²x. Wegen P² = P ist aber auch P²x = Px = λx. Also gilt (λ² − λ)x = 0, und weil x ≠ 0 ist, folgt λ(λ − 1) = 0. Damit ist λ = 0 oder λ = 1.\n\n*Wirkung von P.* Vektoren x in S bleiben unverändert (Px = x), sie gehören also zum Eigenwert 1. Vektoren in S⊥ gehen auf 0 (Px = 0·x), sie gehören also zum Eigenwert 0. Es gilt: Px = x genau dann, wenn x in S liegt, und Px = 0 genau dann, wenn x in S⊥ liegt.\n\n*Vier Eigenvektoren.*\n- s₁ = (1,0,1,1) und s₂ = (0,1,2,−1) gehören zum Eigenwert 1.\n- Für S⊥ löse ich x₁ + x₃ + x₄ = 0 und x₂ + 2x₃ − x₄ = 0.\n  - Mit x₃ = 1, x₄ = 0 erhalte ich w₁ = (−1,−2,1,0).\n  - Mit x₃ = 0, x₄ = 1 erhalte ich w₂ = (−1,1,0,1).\n  - Beide gehören zum Eigenwert 0.\n\ns₁, s₂ sind unabhängig, also ist dim S = 2 und dim S⊥ = 4 − 2 = 2. Die vier Vektoren sind unabhängig, weil sie Basen von S und S⊥ sind und R⁴ = S ⊕ S⊥ gilt. Jeder Eigenvektor zu 1 liegt in S und jeder zu 0 in S⊥. Deshalb tritt jeder Eigenwert genau zweimal auf.\n\n*Spur und Determinante.* Die Eigenwerte sind 1, 1, 0, 0. Also ist tr P = 2 und det P = 1·1·0·0 = 0.\n\n*Warum det P = 0 für P ≠ I?* Ist P ≠ I, dann ist S ≠ Rⁿ. Also ist S⊥ ≠ {0}, und jeder Vektor in S⊥ liegt im Kern von P. P ist dann singulär und hat den Eigenwert 0, also det P = 0.\n\n*M = aP + bI.* Auf S hat M den Eigenwert a + b (zweimal), auf S⊥ den Eigenwert b (zweimal). Also ist det M = (a+b)²b².\n\nM ist invertierbar genau dann, wenn b ≠ 0 und a + b ≠ 0.\n\nFür die Inverse mache ich den Ansatz M⁻¹ = cP + dI:\n(aP + bI)(cP + dI) = (ac + ad + bc)P + bd·I.\n\nDas soll I sein. Daraus folgt bd = 1, also d = 1/b, und c(a+b) + ad = 0, also c = −a/(b(a+b)).\n\nM⁻¹ = (1/b)·I − a/(b(a+b))·P.\n\nProbe: ac + ad + bc = c(a+b) + a/b = −a/b + a/b = 0 ✓. Dabei habe ich P² = P benutzt.\n\n*Orthogonal?* M ist symmetrisch, also ist MᵀM = M². Orthogonal heißt M² = I.\nM² = (a² + 2ab)P + b²I. Das soll I sein.\n\nWeil P kein Vielfaches von I ist, folgt b² = 1 und a(a + 2b) = 0. Mit a ≠ 0 ist a = −2b. Die Paare sind (a,b) = (2,−1) und (−2,1). Das sind die Spiegelungen 2P − I und I − 2P. Nur diese Paare kommen infrage, weil die Eigenwerte ±1 sein müssen.\n\nFür a > 0, also (2,−1), ist H = 2P − I:\n- H lässt alle Vektoren in S unverändert (Eigenwert 1).\n- H kehrt alle Vektoren in S⊥ um (Eigenwert −1).\n- det H = 1·1·(−1)·(−1) = 1.\n\n*Dimension k.* Bei einer Projektion auf einen k-dimensionalen Unterraum hat 2P − I den Eigenwert 1 (k-mal) und −1 ((4−k)-mal). Also ist det = (−1)^(4−k). Das ist −1 genau dann, wenn 4 − k ungerade ist, also für k = 1 und k = 3.\n\n**Aufgabe 2**\n\n*Rekursion für Dₙ.* Entwicklung nach der ersten Zeile (4, 1, 0, …, 0): Dₙ = 4·C₁₁ + 1·C₁₂.\n- Eintrag 4: Streiche ich Zeile 1 und Spalte 1, bleibt die Matrix Tₙ₋₁. Also ist C₁₁ = +Dₙ₋₁.\n- Eintrag 1: Streiche ich Zeile 1 und Spalte 2, steht in der ersten Spalte der Untermatrix nur oben die 3 und sonst 0. Entwickle ich nach dieser Spalte, bleibt nach Streichen von Zeile 2 und Spalte 1 wieder die Matrix Tₙ₋₂. Der Minor ist also 3·Dₙ₋₂. Das Vorzeichen ist (−1)^(1+2) = −1, also C₁₂ = −3Dₙ₋₂.\n\nDamit gilt Dₙ = 4Dₙ₋₁ − 3Dₙ₋₂ für n ≥ 3. Die Startwerte sind D₁ = 4 und D₂ = 16 − 3 = 13. Mit D₀ = 1 gilt die Rekursion auch für n = 2.\n\n*System erster Ordnung.* Mit uₙ = (Dₙ₊₁, Dₙ)ᵀ gilt uₙ₊₁ = A uₙ mit A = [[4, −3],[1, 0]] und u₁ = (13, 4)ᵀ.\n\n*Eigenwerte.* Für Vektoren (λ,1) ergibt sich λ² = 4λ − 3, also (λ−1)(λ−3) = 0.\n- λ = 3 mit Eigenvektor (3,1)\n- λ = 1 mit Eigenvektor (1,1)\n\nZerlegung: (13,4) = c₁(3,1) + c₂(1,1) mit c₁ + c₂ = 4 und 3c₁ + c₂ = 13. Daraus folgt c₁ = 9/2 und c₂ = −1/2. Die zweite Komponente von uₙ = Aⁿ⁻¹u₁ ist\nDₙ = (9/2)·3ⁿ⁻¹ − 1/2 = (3ⁿ⁺¹ − 1)/2.\n\nPrüfung: D₁ = 4 ✓, D₂ = 13 ✓, D₃ = (81−1)/2 = 40 ✓. Mit der Rekursion: 4·13 − 3·4 = 40 ✓. D₄ = (243−1)/2 = 121 ✓. Mit der Rekursion: 4·40 − 3·13 = 121 ✓.\n\n*Wachstum.* Dₙ₊₁/Dₙ = (3ⁿ⁺² − 1)/(3ⁿ⁺¹ − 1) → 3. Der größte Eigenwert 3 dominiert, und sein Koeffizient 9/2 ist ungleich 0. Dₙ wächst also ungefähr um den Faktor 3 pro Schritt.\n\n*Familie Eₙ (Diagonale unten c).* Dieselbe Entwicklung gibt Eₙ = 4Eₙ₋₁ − c·Eₙ₋₂ mit A_c = [[4, −c],[1, 0]].\n\nDie Eigenwerte erfüllen λ² − 4λ + c = 0, also λ = 2 ± √(4−c). Zwei verschiedene reelle Eigenwerte gibt es für c < 4. Sei s = √(4−c) > 0. Dann ist |2 − s| < 2 + s, also dominiert 2 + s.\n\nDer Faktor 5 verlangt 2 + s = 5, also s = 3 und c = −5. Die Eigenwerte sind dann 5 und −1.\n\nEin anderes c geht nicht. Der kleinere Eigenwert 2 − s kann nicht der dominante sein. Und 2 + s = 5 hat nur die Lösung s = 3.\n\nKoeffizient: Mit E₀ = 1 und E₁ = 4 ist Eₙ = α5ⁿ + β(−1)ⁿ, wobei α + β = 1 und 5α − β = 4 gelten. Also α = 5/6 ≠ 0 und β = 1/6. Es ist Eₙ = (5ⁿ⁺¹ + (−1)ⁿ)/6. Prüfung: E₁ = 24/6 = 4 ✓ und E₂ = 126/6 = 21 = 4·4 + 5·1 ✓.\n\n*Familie Uₙ (c = 3, links oben x).* Entwicklung nach der letzten Zeile (0, …, 0, 3, 4):\n- Eintrag 4 an (n,n): Vorzeichen +, die Untermatrix hat dieselbe Form in Größe n−1. Der Beitrag ist 4Uₙ₋₁.\n- Eintrag 3 an (n,n−1): Vorzeichen (−1)^(2n−1) = −1. Nach dem Streichen von Zeile n und Spalte n−1 steht in der letzten Spalte nur unten die 1. Es bleibt die Form der Größe n−2. Der Beitrag ist −3Uₙ₋₂.\n\nAlso gilt Uₙ = 4Uₙ₋₁ − 3Uₙ₋₂ für n ≥ 3, mit U₁ = x und U₂ = 4x − 3. Die Rekursion gilt auch für n = 2 mit U₀ = 1.\n\nEs ist uₙ = (Uₙ₊₁, Uₙ)ᵀ mit derselben Matrix A wie bei Dₙ und u₁ = (4x−3, x)ᵀ. Zerlegung: (4x−3, x) = c₁(3,1) + c₂(1,1). Dann ist c₁ = (3x−3)/2 und c₂ = (3−x)/2. Die Ecke x geht also nur über die Startwerte in c₁ und c₂ ein. Damit ist\n\nUₙ = c₁·3ⁿ⁻¹ + c₂ = ((x−1)·3ⁿ + 3 − x)/2.\n\nPrüfung: n = 1 ergibt x ✓. n = 2 ergibt (9x − 9 + 3 − x)/2 = 4x − 3 ✓. Für x = 4 erhalte ich Dₙ ✓.\n\n*Beschränktheit.* Uₙ bleibt beschränkt genau für x = 1. Dann ist Uₙ = 1 für alle n. Für jedes andere x ist der Koeffizient (x−1)/2 ≠ 0. Der Eigenwert 3 dominiert, also wachsen die Beträge ungefähr um den Faktor 3 pro Schritt.\n\n**Aufgabe 3**\n\n*Parallelogramm.* aᵀa = 5 und aᵀb = 3 + 2 + 0 = 5. Die Projektion von b auf a ist (5/5)a = a. Also ist B = b − a = (2, −1, 6). Kontrolle: aᵀB = 2 − 2 + 0 = 0 ✓.\n\n‖B‖² = 4 + 1 + 36 = 41, also ‖B‖ = √41. Wegen ‖a‖ = √5 ist die Fläche √5·√41 = √205.\n\nGeometrisch ist B der senkrechte Rest von b und damit die Höhe auf der Grundseite a. Die Fläche ist Grundseite mal Höhe.\n\n*det(GᵀG).* GᵀG = [[5, 5],[5, 46]], denn bᵀb = 9 + 1 + 36 = 46. Also det(GᵀG) = 230 − 25 = 205.\n\nAus G = QR folgt GᵀG = RᵀR, also det(GᵀG) = (r₁₁r₂₂)² = (‖a‖‖B‖)². Man erhält so das Quadrat der Fläche, obwohl G keine Determinante hat. Es ist √205 = √5·√41 ✓.\n\n*Zahl z.* Für die Kanten a und (3,1,z) ist aᵀb' = 5 und b'ᵀb' = 10 + z². Die Fläche zum Quadrat ist 5(10 + z²) − 25 = 25 + 5z². Das soll 205 sein. Also 5z² = 170 und z² = 34. Damit ist z = √34 oder z = −√34. Das Vorzeichen spielt keine Rolle, weil nur z² eingeht.\n\n*Spat.* c = (0,0,1). aᵀc = 0 und Bᵀc = 6. Also ist\nC = c − 0·a − (6/41)B = (0,0,1) − (12/41, −6/41, 36/41) = (−12/41, 6/41, 5/41).\n\nKontrolle: Cᵀa = −12/41 + 12/41 = 0 ✓. CᵀB = (−24 − 6 + 30)/41 = 0 ✓.\n\n‖C‖² = (144 + 36 + 25)/41² = 205/1681 = 5/41, also ‖C‖ = √(5/41).\n\nVolumen = √5·√41·√(5/41) = 5. Geometrisch ist ‖C‖ die Höhe über dem Parallelogramm aus a und b. Das Volumen ist also Grundfläche mal Höhe.\n\n*Determinante.* K = [[1,3,0],[2,1,0],[0,6,1]]. Entwicklung nach der dritten Spalte: det K = 1·(1·1 − 3·2) = −5. Also ist |det K| = 5 ✓.\n\n*Über K = QR.* Die Diagonale von R besteht aus r₁₁ = √5, r₂₂ = √41 und r₃₃ = √(5/41). Es ist det R = √5·√41·√(5/41) = 5. Weil QᵀQ = I gilt, ist det Q = ±1. Also ist |det K| = |det Q|·det R = 5. Hier ist det Q = −1, weil det K = −5 ist.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: Prüfung zu Teil II, **19,75 von 20 Punkten, bestanden** 🎉\n\nDie Prüfung ist gespeichert, und nach meiner Bewertung beherrschst du dieses Lernziel. Hier die Bewertung im Einzelnen:\n\n**Aufgabe 1: Projektion und $M = aP + bI$ (alles voll)**\n- **Eigenwerte (3,5/3,5):** Du hast $\\lambda^2 = \\lambda$ sauber aus $P^2 = P$ hergeleitet. Die Zuordnung ist korrekt: Eigenwert 1 auf $\\mathbf{S}$, Eigenwert 0 auf $\\mathbf{S}^\\perp$.\n- **Eigenvektoren, Vielfachheit, Spur/Determinante (0,75/0,75):** $\\mathbf{w}_1, \\mathbf{w}_2$ stimmen. Die Unabhängigkeit hast du über $\\mathbf{R}^4 = \\mathbf{S} \\oplus \\mathbf{S}^\\perp$ begründet. Auch dein allgemeines Argument für $\\det P = 0$ ist korrekt.\n- **Inverse, Orthogonalität, Spiegelung (3,5/3,5):** Der Koeffizientenvergleich ist sauber. Den Ausschluss aller anderen Paare hast du richtig damit begründet, dass $P$ kein Vielfaches von $I$ ist. Auch $(-1)^{4-k}$ mit $k = 1, 3$ ist korrekt.\n\n**Aufgabe 2: Tridiagonale Determinanten (alles voll)**\n- Kofaktorentwicklung, Untermatrizen, $D_n = (3^{n+1}-1)/2$ und das Wachstum um den Faktor 3 sind vollständig.\n- **Familie $E_n$:** $c = -5$ ist richtig. Den Ausschluss hast du über die dominante Mode $2 + s$ begründet, und $\\alpha = 5/6 \\neq 0$ hast du nachgewiesen.\n- **Eckfamilie $U_n$:** Die Entwicklung nach der letzten Zeile ist korrekt. Die Modenkoeffizienten $\\frac{3(x-1)}{2}$ und $\\frac{3-x}{2}$ hängen sauber vom Eckeintrag ab. Richtig ist auch: Für $x = 1$ gilt $U_n = 1$, sonst wächst der Betrag um den Faktor 3.\n\n**Aufgabe 3: Gram-Schmidt, Fläche und Volumen (5,75/6)**\n- $\\mathbf{B}$, die Fläche $\\sqrt{205}$, $\\det(G^{\\mathrm T}G) = 205$ und die QR-Begründung sind voll korrekt.\n- **Einziger Abzug, $z$-Werte (0/0,25):** Dein Ansatz $25 + 5z^2 = 205$ ist richtig. Dann ist dir aber ein Rechenfehler passiert: $205 - 25 = 180$, nicht 170. Also gilt $5z^2 = 180$, $z^2 = 36$ und **$z = \\pm 6$**. Einfacher sieht man es direkt mit Gram-Schmidt: Wegen $\\mathbf{a}^{\\mathrm T}(3,1,z) = 5 = \\mathbf{a}^{\\mathrm T}\\mathbf{a}$ ist der senkrechte Rest $(2, -1, z)$. Die gleiche Fläche erfordert $\\|(2,-1,z)\\| = \\|\\mathbf{B}\\| = \\sqrt{41}$, also $z^2 = 36$. Am Ende wird einfach $6$ durch $-6$ gespiegelt.\n- $\\mathbf{C} = \\frac{1}{41}(-12, 6, 5)$, das Volumen 5, $\\det K = -5$ und der Abgleich über $K = QR$ sind alle voll korrekt.\n\nEine wirklich starke Abgabe: sauber begründet und mit Proben an den richtigen Stellen.\n\nDamit hast du alle Lernziele in deinem aktuellen Lernbereich abgeschlossen. Möchtest du als Nächstes einen neuen Bereich auswählen, oder hast du noch Fragen zur Prüfung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+            "expectedStateVersion": 17,
+            "earnedPoints": 19.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+            "savedMastery": 1,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Bei Aufgabe 3 ist z = ±√34 falsch (5z² = 170 statt 180); richtig wäre z = ±6.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 32.3,
+        "learner": 64.9
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung. Den Rechenfehler sehe ich jetzt: 205 − 25 = 180, also 5z² = 180, z² = 36 und z = ±6. Die Probe mit dem senkrechten Rest (2, −1, 6) passt, denn seine Länge ist √41.\n\nIch habe zur Bewertung keine offene Frage mehr und möchte heute gern weiterlernen. Bitte zeig mir, welche neuen Bereiche ich als Nächstes auswählen kann.",
+      "coach": [
+        "Super, dann such dir einen neuen Bereich aus. Du kannst einen ganzen Teil wählen oder gezielt eine einzelne Einheit:\n\n**Übergreifend**\n- Lineare Algebra (der ganze Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nDu hast gerade Teil II abgeschlossen. Da würde **Teil III · Eigenwerte, Singulärwerte und Basiswechsel** gut anschließen. Du kannst aber jeden Bereich frei wählen.\n\nWelchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 9.6,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 21,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Auskunft. Ich nehme den Bereich, den du empfohlen hast: **Teil III · Eigenwerte, Singulärwerte und Basiswechsel**. Ich möchte gern damit weiterlernen.",
+      "coach": [
+        "Dein aktives Lernziel: Einstieg in Teil III\n\nTeil III dreht sich um eine Leitfrage: **Mit welcher Basis lässt sich ein Vorgang einfach beschreiben?**\n\nEin paar Ideen dafür kennst du schon aus Teil II: Eigenvektoren, Diagonalisierung und Differenzengleichungen wie bei deinen Determinanten $D_n$. Dort hat die Eigenbasis die Rekursion in zwei einfache Moden zerlegt. Teil III baut genau diesen Gedanken aus:\n\n- **Zustände in der Zeit vorhersagen:** Wie entwickelt sich ein System, etwa über $d\\mathbf{u}/dt = A\\mathbf{u}$ oder bei Markov-Prozessen mit stationären Verteilungen?\n- **Symmetrische Matrizen untersuchen:** Sie haben besonders schöne Eigenbasen. Damit kommst du zu positiv definiten Matrizen und Ellipsen.\n- **Jede Matrix zerlegen:** Mit der **Singulärwertzerlegung** bekommst du eine gute Basis sogar für Matrizen, die man nicht diagonalisieren kann.\n- **Basen wechseln und Signale komprimieren:** Du lernst, wie man in einer passenden Basis Wichtiges von Unwichtigem trennt.\n- **Mit komplexen Zahlen rechnen:** Das führt bis zur **schnellen Fourier-Transformation**.\n\nAm Ende verbindet ein letzter Baustein Eigenwerte, Singulärwerte und die Wahl einer guten Basis. Teil III schließt dann mit der **Prüfung zu Teil III** ab.\n\nWas spricht dich davon am meisten an, oder worauf bist du besonders gespannt? Es gibt keine falsche Antwort, mich interessiert einfach dein erster Eindruck."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "f0d40ccb-0e54-5b26-8282-23dc7a567e83"
+            ],
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 19
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 19,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "40278126-380a-503d-b33d-69461ef8415b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "40278126-380a-503d-b33d-69461ef8415b",
+            "expectedStateVersion": 19,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 20
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 20,
+            "offer": {
+              "requiredAction": "orientActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "40278126-380a-503d-b33d-69461ef8415b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "40278126-380a-503d-b33d-69461ef8415b",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 20
+      },
+      "seconds": {
+        "coach": 16.1,
+        "learner": 4.5
+      }
+    }
+  ]
+}

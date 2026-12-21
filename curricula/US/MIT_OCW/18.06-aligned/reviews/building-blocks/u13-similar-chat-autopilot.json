@@ -1,0 +1,1257 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "37a275b6-7e31-5396-9e53-fe45ab88edc7",
+  "label": "u13-similar",
+  "title": "Ähnliche Matrizen und jordansche Normalform",
+  "taskId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+  "contentSha256": "sha256:3a80203585c7500668bd157f99342602b3ccec81735f9ffc2c912de03387bcb4",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "7ce31488f7177df89b08b4dafe24f559f44c2232",
+    "backendBuild": "7ce31488f7177df89b08b4dafe24f559f44c2232",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:808169c996bf79d497cca38b5d27271196f514de057c1f32f16aa12602dc0128",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+          "turn": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        13,
+        14
+      ],
+      "presentedInTurn": 13,
+      "taskCoverage": 1,
+      "handedInTurn": 14,
+      "evaluatedInTurn": 14,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.061,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        14
+      ],
+      "earnedPoints": 15,
+      "maxPoints": 15,
+      "passingPoints": 12,
+      "passed": true,
+      "savedInTurn": 14,
+      "receipt": {
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "taskRevision": "sha256:651705b226df6bf45b3c484bcc4a7a0ea8b8050e510b5936f5ff1e415b691326",
+        "rubricRevision": "sha256:2ae4d129420dc98ea48a90d85442b99600f632d62d35b702a012744ef91a2244",
+        "fingerprint": "sha256:1ce3aefb15724539ce4581dab7d03d4c333848c6c25a8ac594726b4ac7964bc5",
+        "passedAt": "2026-12-21T07:31:27.011511Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        15,
+        16
+      ],
+      "nextGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 5,
+      "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 12,
+      "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 16,
+      "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+      "focusGoalIds": [
+        "37a275b6-7e31-5396-9e53-fe45ab88edc7"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15": false,
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b": false
+      },
+      "closingTask": {
+        "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+      "focusGoalIds": [
+        "37a275b6-7e31-5396-9e53-fe45ab88edc7"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15": true,
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b": false
+      },
+      "closingTask": {
+        "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+      "focusGoalIds": [
+        "37a275b6-7e31-5396-9e53-fe45ab88edc7"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15": true,
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b": false
+      },
+      "closingTask": {
+        "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "focusGoalIds": [
+        "b2960393-9679-56e7-8803-3d3056010a51"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15": true,
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b": true
+      },
+      "closingTask": {
+        "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 15,
+            "maxPoints": 15,
+            "passingPoints": 12,
+            "taskRevision": "sha256:651705b226df6bf45b3c484bcc4a7a0ea8b8050e510b5936f5ff1e415b691326",
+            "rubricRevision": "sha256:2ae4d129420dc98ea48a90d85442b99600f632d62d35b702a012744ef91a2244",
+            "fingerprint": "sha256:1ce3aefb15724539ce4581dab7d03d4c333848c6c25a8ac594726b4ac7964bc5",
+            "passedAt": "2026-12-21T07:31:27.011511Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "f68f1b8d-60e7-555a-bb34-580c7b49fd15": "Entscheiden, ob zwei Matrizen ähnlich sind, und sie verbinden",
+    "9e355811-8844-5b31-a4a7-f79d88dadf5b": "Die jordansche Normalform einer kleinen Matrix bestimmen",
+    "273e31a9-c8e3-529c-b9c7-52e720e8de22": "Abschlussaufgabe · Ähnliche Matrizen und jordansche Normalform",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 2.0464,
+    "learnerUsd": 0.8559,
+    "totalUsd": 2.9023
+  },
+  "durationSeconds": 411,
+  "startedAt": "2026-12-21T07:25:39.865Z",
+  "finishedAt": "2026-12-21T07:32:30.790Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Entscheiden, ob zwei Matrizen ähnlich sind, und sie verbinden\n\n**Worum es geht:** Zwei Matrizen $A$ und $B$ sind *ähnlich*, wenn $B = M^{-1}AM$ für eine invertierbare Matrix $M$ gilt. Anschaulich beschreiben beide dieselbe lineare Abbildung, nur in verschiedenen Basen. $M$ ist der Basiswechsel. Dafür brauchst du die Diagonalisierung $A = S\\Lambda S^{-1}$, die du schon kannst.\n\nDrei Werkzeuge stehen im Mittelpunkt:\n1. **Verbinden:** Ein vorgeschlagenes $M$ prüfst du ohne Inverse über $AM = MB$ und $\\det M \\neq 0$.\n2. **Eigenvektoren übertragen:** Ist $A\\mathbf{x} = \\lambda\\mathbf{x}$, dann ist $M^{-1}\\mathbf{x}$ ein Eigenvektor von $B$ zum selben $\\lambda$. Umgekehrt ist $M\\mathbf{y}$ ein Eigenvektor von $A$, wenn $\\mathbf{y}$ einer von $B$ ist.\n3. **Ausschließen:** Ähnliche Matrizen haben dieselbe Spur, Determinante, Eigenwerte (mit Vielfachheit), denselben Rang und gleich viele unabhängige Eigenvektoren pro Eigenwert. Unterscheidet sich etwas davon, sind die Matrizen nicht ähnlich.\n\n**Zum Einstieg eine Frage:** Was denkst du, sind\n$$A = \\begin{bmatrix} 3 & 1 \\\\ 0 & 3 \\end{bmatrix} \\quad\\text{und}\\quad B = \\begin{bmatrix} 3 & 0 \\\\ 0 & 3 \\end{bmatrix}$$\nähnlich? Beide haben die Spur 6, die Determinante 9 und den doppelten Eigenwert 3. Begründe deine Antwort kurz.\n\nTipp: Überleg dir, was $M^{-1}BM$ ergibt, wenn $B = 3I$ ist.\n\nWenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid. Dann erkläre ich es dir."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 23
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich glaube, sie sind nicht ähnlich.\n\nMein Rechenweg: Wenn $B = 3I$ ist, dann gilt für jede invertierbare Matrix $M$:\n$M^{-1}BM = M^{-1}(3I)M = 3\\,M^{-1}M = 3I = B$.\nAlso ist $B$ nur zu sich selbst ähnlich. Da $A \\neq 3I$ ist, kann $A$ nicht zu $B$ ähnlich sein.\n\nZur Kontrolle mit den Eigenvektoren: Bei $B$ ist jeder Vektor im $\\mathbb{R}^2$ ein Eigenvektor zu 3, also gibt es zwei unabhängige Eigenvektoren. Bei $A$ löse ich $(A-3I)\\mathbf{x}=0$ mit $A-3I = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$. Das ergibt $x_2 = 0$, also nur den Eigenvektor $(1,0)$ und damit nur einen unabhängigen Eigenvektor. Die Anzahl unterscheidet sich, also sind $A$ und $B$ nicht ähnlich, obwohl Spur, Determinante und Eigenwerte gleich sind.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt genau so. Beide Begründungen sind richtig und vollständig:\n\n- **Über die Definition:** $3I$ vertauscht mit jedem $M$. Deshalb ist $M^{-1}(3I)M = 3I$, und $3I$ ist nur zu sich selbst ähnlich. Da $A \\neq 3I$ ist, scheidet $A$ aus.\n- **Über die Invariante:** $B$ hat zwei unabhängige Eigenvektoren zum Eigenwert 3. Bei $A$ ist $N(A-3I)$ nur eindimensional, mit der Basis $(1,0)$. Diese Dimension müsste bei ähnlichen Matrizen gleich sein.\n\nGut ist auch, dass du ausdrücklich festhältst: Spur, Determinante und Eigenwerte stimmen überein, und trotzdem sind die Matrizen nicht ähnlich. Genau das ist hier der entscheidende Punkt.\n\nDamit hast du bei **dieser Aufgabe** gezeigt, wie man eine Ähnlichkeit mit einer Invariante **ausschließt**. Für das Lernziel fehlt noch die andere Richtung:\n- eine Ähnlichkeit **nachweisen**, indem du ein passendes invertierbares $M$ findest und mit $AM = MB$ prüfst,\n- Eigenvektoren mit $M^{-1}$ bzw. $M$ **in beide Richtungen übertragen**.\n\nSoll ich dir dazu die nächste Aufgabe geben?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 8.3,
+        "learner": 5.8
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, bitte gib mir die nächste Aufgabe. Ich möchte üben, eine Ähnlichkeit nachzuweisen, also ein passendes $M$ zu finden und mit $AM = MB$ zu prüfen. Auch das Übertragen der Eigenvektoren in beide Richtungen möchte ich üben.",
+      "coach": [
+        "Gern, hier ist die Aufgabe:\n\n$$A = \\begin{bmatrix} 4 & 1 \\\\ 2 & 3 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 5 & 0 \\\\ 3 & 2 \\end{bmatrix}$$\n\n**(a)** Begründe, warum $A$ und $B$ ähnlich sind. Bestimme dann eine invertierbare Matrix $M$ mit $B = M^{-1}AM$. Prüfe dein $M$ ohne Inverse, also mit $AM = MB$ und $\\det M \\neq 0$.\n\n**(b) Von A nach B:** Bestimme einen Eigenvektor $\\mathbf{x}$ von $A$ zum Eigenwert $2$. Übertrage ihn mit deinem $M$ in einen Eigenvektor von $B$ und rechne nach, dass er wirklich einer ist.\n\n**(c) Von B nach A:** Bestimme einen Eigenvektor $\\mathbf{y}$ von $B$ zum Eigenwert $5$. Übertrage ihn mit deinem $M$ in einen Eigenvektor von $A$ und rechne auch hier nach.\n\nSchreib deinen Rechenweg mit auf. Wenn du irgendwo hängen bleibst, frag einfach."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 12.7,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Zu (a):** Spur und Determinante sind bei beiden gleich: $A$ hat Spur 7 und det 10, $B$ ebenso. Das charakteristische Polynom ist $\\lambda^2-7\\lambda+10=(\\lambda-5)(\\lambda-2)$, die Eigenwerte sind also 5 und 2. Beide Matrizen haben zwei verschiedene Eigenwerte und sind damit diagonalisierbar zu $\\Lambda=\\mathrm{diag}(5,2)$. Also gilt $A=S\\Lambda S^{-1}$ und $B=T\\Lambda T^{-1}$, und beide sind ähnlich.\n\nEigenvektoren von $A$:\n- Zu 5: $A-5I=\\begin{bmatrix}-1&1\\\\2&-2\\end{bmatrix}$, also $(1,1)$.\n- Zu 2: $A-2I=\\begin{bmatrix}2&1\\\\2&1\\end{bmatrix}$, also $(1,-2)$.\n\nEigenvektoren von $B$:\n- Zu 5: $B-5I=\\begin{bmatrix}0&0\\\\3&-3\\end{bmatrix}$, also $(1,1)$.\n- Zu 2: $B-2I=\\begin{bmatrix}3&0\\\\3&0\\end{bmatrix}$, also $(0,1)$.\n\nDamit ist $S=\\begin{bmatrix}1&1\\\\1&-2\\end{bmatrix}$ und $T=\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix}$. Aus $A=S\\Lambda S^{-1}$ und $B=T\\Lambda T^{-1}$ folgt $B=(TS^{-1})A(ST^{-1})$, also $M=ST^{-1}$.\n\nMit $T^{-1}=\\begin{bmatrix}1&0\\\\-1&1\\end{bmatrix}$ ergibt das\n$$M=\\begin{bmatrix}1&1\\\\1&-2\\end{bmatrix}\\begin{bmatrix}1&0\\\\-1&1\\end{bmatrix}=\\begin{bmatrix}0&1\\\\3&-2\\end{bmatrix}.$$\n\nProbe:\n$AM=\\begin{bmatrix}4\\cdot0+1\\cdot3 & 4\\cdot1+1\\cdot(-2)\\\\ 2\\cdot0+3\\cdot3 & 2\\cdot1+3\\cdot(-2)\\end{bmatrix}=\\begin{bmatrix}3&2\\\\9&-4\\end{bmatrix}$\n\n$MB=\\begin{bmatrix}0\\cdot5+1\\cdot3 & 0\\cdot0+1\\cdot2\\\\ 3\\cdot5-2\\cdot3 & 3\\cdot0-2\\cdot2\\end{bmatrix}=\\begin{bmatrix}3&2\\\\9&-4\\end{bmatrix}$\n\nEs gilt also $AM=MB$, und $\\det M=0\\cdot(-2)-1\\cdot3=-3\\neq0$. Damit ist $M$ invertierbar und $B=M^{-1}AM$.\n\n**Zu (b):** Ein Eigenvektor von $A$ zum Eigenwert 2 ist $\\mathbf{x}=(1,-2)$. Es ist $M^{-1}=\\frac{1}{-3}\\begin{bmatrix}-2&-1\\\\-3&0\\end{bmatrix}=\\begin{bmatrix}2/3&1/3\\\\1&0\\end{bmatrix}$. Daraus folgt\n$$M^{-1}\\mathbf{x}=\\left(\\tfrac23-\\tfrac23,\\ 1\\right)=(0,1).$$\nNachrechnen: $B(0,1)=(0\\cdot5+0,\\ 0\\cdot3+1\\cdot2)=(0,2)=2\\cdot(0,1)$. Das ist ein Eigenvektor von $B$ zum Eigenwert 2.\n\n**Zu (c):** Ein Eigenvektor von $B$ zum Eigenwert 5 ist $\\mathbf{y}=(1,1)$, denn $B(1,1)=(5,\\,3+2)=(5,5)$. Übertragen:\n$$M\\mathbf{y}=(0+1,\\ 3-2)=(1,1).$$\nNachrechnen: $A(1,1)=(4+1,\\ 2+3)=(5,5)=5\\cdot(1,1)$. Das ist ein Eigenvektor von $A$ zum Eigenwert 5.\n\nPasst das so?",
+      "coach": [
+        "Ja, das passt alles, sauber durchgerechnet:\n\n- **(a)** Die Begründung ist richtig: zwei verschiedene Eigenwerte 5 und 2, also sind beide zu $\\Lambda=\\mathrm{diag}(5,2)$ ähnlich und damit zueinander. Die Eigenvektoren hast du **in derselben Reihenfolge** in $S$ und $T$ eingetragen. Genau darauf kommt es an. $M=ST^{-1}=\\begin{bmatrix}0&1\\\\3&-2\\end{bmatrix}$ ist korrekt, und die Probe mit $AM=MB=\\begin{bmatrix}3&2\\\\9&-4\\end{bmatrix}$ und $\\det M=-3$ ist vollständig.\n- **(b)** $M^{-1}(1,-2)=(0,1)$ ist ein Eigenvektor von $B$ zu 2. Richtig, und du hast es nachgerechnet.\n- **(c)** $M(1,1)=(1,1)$ ist ein Eigenvektor von $A$ zu 5. Auch richtig nachgerechnet. Dass hier derselbe Vektor herauskommt, liegt einfach daran, dass $A$ und $B$ zufällig denselben Eigenvektor zu 5 haben.\n\nDamit ist **diese Aufgabe** vollständig gelöst. Du kannst jetzt eine Ähnlichkeit über die Eigenbasen nachweisen und Eigenvektoren in beide Richtungen übertragen.\n\nFür das Lernziel fehlen noch zwei Punkte:\n- **Ausschließen mit anderen Invarianten:** Bisher hast du die Anzahl der Eigenvektoren benutzt. Spur, Determinante oder Rang hast du noch nicht als Ausschlussgrund verwendet.\n- **Alle möglichen Basiswechsel bestimmen:** Dabei setzt du $M=\\begin{bmatrix}p&q\\\\r&s\\end{bmatrix}$ mit Unbekannten in $AM=MB$ ein, ohne die Eigenbasen zu benutzen.\n\nSoll ich dir dazu eine letzte Aufgabe geben?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 11.4,
+        "learner": 16.5
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, bitte gib mir die letzte Aufgabe. Ich möchte gern üben, andere Invarianten wie Spur, Determinante und Rang zum Ausschließen zu benutzen, und auch alle möglichen Basiswechsel $M$ mit den Unbekannten $p, q, r, s$ in $AM = MB$ bestimmen.",
+      "coach": [
+        "Gern, hier ist die letzte Aufgabe in zwei Teilen.\n\n**Teil 1: Ausschließen mit Invarianten**\n\nEntscheide bei jedem Paar, ob die beiden Matrizen ähnlich sein können. Nenne dazu jeweils eine Invariante, die sich unterscheidet, und rechne sie für beide Matrizen aus.\n\n**(i)** $A_1 = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}, \\quad B_1 = \\begin{bmatrix} 2 & 0 \\\\ 1 & 2 \\end{bmatrix}$\n\n**(ii)** $A_2 = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}, \\quad B_2 = \\begin{bmatrix} 1 & 3 \\\\ 1 & 3 \\end{bmatrix}$ — hier sind die Spuren gleich.\n\n**(iii)** $A_3 = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix}, \\quad B_3 = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$ — hier sind Spur, Determinante und Eigenwerte gleich.\n\n**Teil 2: Alle Basiswechsel bestimmen**\n\n$$A = \\begin{bmatrix} 3 & 0 \\\\ 0 & 1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 3 & 4 \\\\ 0 & 1 \\end{bmatrix}$$\n\n**(a)** Setze $M = \\begin{bmatrix} p & q \\\\ r & s \\end{bmatrix}$ in $AM = MB$ ein. Bestimme alle Matrizen $M$, die diese Gleichung erfüllen.\n\n**(b)** Für welche Werte der Parameter ist $M$ ein echter Basiswechsel, also invertierbar? Gib ein konkretes Beispiel an.\n\n**(c)** Bestimme einen Eigenvektor $\\mathbf{y}$ von $B$ zum Eigenwert $1$. Übertrage ihn mit deinem konkreten $M$ in einen Eigenvektor von $A$ und rechne nach.\n\nSchreib wieder deinen Rechenweg mit auf."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 12.4,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Teil 1: Ausschließen mit Invarianten**\n\n**(i)** Für $A_1$ ist die Spur $1+4=5$ und $\\det A_1 = 4-6=-2$. Für $B_1$ ist die Spur $2+2=4$ und $\\det B_1 = 4-0=4$. Die Spuren (5 ≠ 4) und die Determinanten (−2 ≠ 4) unterscheiden sich, also sind die Matrizen **nicht ähnlich**.\n\n**(ii)** Beide Spuren sind 4. Für $A_2$ ist $\\det A_2 = 4-1=3$, für $B_2$ ist $\\det B_2 = 1\\cdot3-3\\cdot1=0$. Die Determinanten unterscheiden sich (3 ≠ 0), also sind die Matrizen **nicht ähnlich**.\nZur Kontrolle: $A_2$ hat Rang 2, $B_2$ hat Rang 1, da die Zeilen gleich sind. Die Eigenwerte von $A_2$ sind 1 und 3, die von $B_2$ sind 0 und 4.\n\n**(iii)** $A_3$ hat Rang 2, weil die ersten beiden Zeilen unabhängig sind. $B_3$ hat Rang 1, weil nur eine Zeile ungleich 0 ist. Die Ränge unterscheiden sich, also sind die Matrizen **nicht ähnlich**.\nZur Kontrolle: Beide sind nilpotent mit Eigenwert 0 (dreifach). $N(A_3)$ ist aber eindimensional, nämlich $(1,0,0)$, und $N(B_3)$ ist zweidimensional. Das bestätigt es.\n\n**Teil 2: Alle Basiswechsel bestimmen**\n\n**(a)** Mit $M=\\begin{bmatrix}p&q\\\\r&s\\end{bmatrix}$ gilt\n$$AM=\\begin{bmatrix}3p&3q\\\\r&s\\end{bmatrix},\\qquad MB=\\begin{bmatrix}3p&4p+q\\\\3r&4r+s\\end{bmatrix}.$$\nIch vergleiche die Einträge:\n- Oben links: $3p=3p$, das ist immer erfüllt.\n- Oben rechts: $3q=4p+q$, also $q=2p$.\n- Unten links: $r=3r$, also $r=0$.\n- Unten rechts: $s=4r+s$, also $r=0$, was dasselbe ergibt.\n\nAlle Lösungen sind also\n$$M=\\begin{bmatrix}p&2p\\\\0&s\\end{bmatrix}\\quad\\text{mit beliebigen }p,s.$$\n\n**(b)** Es ist $\\det M=ps-0=ps$. $M$ ist also genau dann invertierbar, wenn $p\\neq0$ und $s\\neq0$ gilt.\nBeispiel: $p=1$, $s=1$ ergibt $M=\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$ mit $\\det M=1$.\nProbe: $AM=\\begin{bmatrix}3&6\\\\0&1\\end{bmatrix}$ und $MB=\\begin{bmatrix}3&4+2\\\\0&1\\end{bmatrix}=\\begin{bmatrix}3&6\\\\0&1\\end{bmatrix}$. Das stimmt.\n\n**(c)** Für $B$ ist $B-I=\\begin{bmatrix}2&4\\\\0&0\\end{bmatrix}$. Aus $2y_1+4y_2=0$ folgt $y_1=-2y_2$, also $\\mathbf{y}=(-2,1)$.\nProbe: $B\\mathbf{y}=(3\\cdot(-2)+4\\cdot1,\\ 1)=(-2,1)=1\\cdot\\mathbf{y}$.\nÜbertragen: $M\\mathbf{y}=\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}\\begin{bmatrix}-2\\\\1\\end{bmatrix}=(-2+2,\\ 1)=(0,1)$.\nNachrechnen: $A(0,1)=(0,1)=1\\cdot(0,1)$. Das ist ein Eigenvektor von $A$ zum Eigenwert 1.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Deine Abgabe ist vollständig und durchgehend richtig. Dieses Lernziel hast du aus meiner Sicht gemeistert, und es ist **gespeichert** ✅\n\n**Was du in dieser letzten Aufgabe gezeigt hast:**\n- **Teil 1:** Du hast drei verschiedene Invarianten sicher zum Ausschließen benutzt. In (i) unterscheiden sich Spur und Determinante, in (ii) die Determinante bei gleicher Spur, in (iii) der Rang, obwohl Spur, Determinante und Eigenwerte gleich sind. Deine Kontrollen sind ebenfalls korrekt: die Eigenwerte 1, 3 bzw. 0, 4 in (ii) und die Kerndimensionen 1 und 2 in (iii).\n- **Teil 2:** Den Koeffizientenvergleich hast du sauber durchgeführt. Die Lösungsmenge $M=\\begin{bmatrix}p&2p\\\\0&s\\end{bmatrix}$ stimmt, und der Basiswechsel ist genau für $ps\\neq0$ invertierbar. Probe und Übertragung $M(-2,1)=(0,1)$ sind korrekt.\n\nZusammen mit den ersten beiden Aufgaben hast du alles gezeigt, was zu diesem Lernziel gehört: Ähnlichkeit nachweisen, alle Basiswechsel bestimmen, Eigenvektoren in beide Richtungen übertragen und Ähnlichkeit mit verschiedenen Invarianten ausschließen.\n\n**Wie es weitergeht:** Als Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Die würde ich dir zuerst anbieten. Danach folgt das nächste Thema, die jordansche Normalform. Dort geht es um genau die Situation aus deiner allerersten Aufgabe: Was passiert, wenn es zu wenige Eigenvektoren gibt?\n\nIst das Weitermachen für dich in Ordnung, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 10.8,
+        "learner": 14.1
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! 👋 Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder „Lernen starten“."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 1.2
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Willkommen zurück! In dieser Einheit sind gerade 2 Lernkarten fällig. Du kannst sie jetzt in der Karten-Ansicht durchgehen.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann machen wir mit deinem aktuellen Lernziel weiter: der jordanschen Normalform kleiner Matrizen."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "37a275b6-7e31-5396-9e53-fe45ab88edc7",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 12.8
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Die jordansche Normalform einer kleinen Matrix bestimmen\n\n**Worum es geht:** Manche Matrizen lassen sich nicht diagonalisieren, weil ein mehrfacher Eigenwert zu wenige unabhängige Eigenvektoren hat. Die „nächstbeste“ Form ist dann die **Jordan-Matrix** $J$. Sie besteht aus Jordan-Blöcken wie\n\n$$J_2(\\lambda)=\\begin{bmatrix}\\lambda&1\\\\0&\\lambda\\end{bmatrix},\\qquad J_3(\\lambda)=\\begin{bmatrix}\\lambda&1&0\\\\0&\\lambda&1\\\\0&0&\\lambda\\end{bmatrix}.$$\n\nDie zentrale Regel für kleine Matrizen:\n\n- **Anzahl der Blöcke zu $\\lambda$** = Anzahl unabhängiger Eigenvektoren $= n - \\operatorname{Rang}(A-\\lambda I)$\n- **Summe der Blockgrößen** = Vielfachheit von $\\lambda$ als Nullstelle des charakteristischen Polynoms\n\nZwei Matrizen mit reellen Eigenwerten sind genau dann ähnlich, wenn sie (bis auf die Reihenfolge der Blöcke) dieselbe Jordan-Matrix haben.\n\nBei einer $2\\times 2$-Matrix mit doppeltem Eigenwert $\\lambda$ und $A\\neq\\lambda I$ setzt du $N=A-\\lambda I$ und wählst ein $\\mathbf{x}_2$ mit $N\\mathbf{x}_2\\neq\\mathbf 0$. Dann setzt du $\\mathbf{x}_1=N\\mathbf{x}_2$ und $M=[\\mathbf{x}_1\\ \\mathbf{x}_2]$. Damit gilt $M^{-1}AM=J_2(\\lambda)$.\n\n---\n\n**Erste Aufgabe:** Gegeben ist\n\n$$A=\\begin{bmatrix}3&1\\\\-1&1\\end{bmatrix}.$$\n\n1. Bestimme die Eigenwerte von $A$, zum Beispiel über Spur und Determinante.\n2. Bestimme den Rang von $A-\\lambda I$ und daraus die Jordan-Matrix $J$.\n3. Stelle eine Matrix $M$ auf, für die $M^{-1}AM=J$ gilt, und prüfe dein Ergebnis mit $AM=MJ$.\n\nSchreib mir deinen Lösungsweg. Wenn du bei einem Schritt hängst, frag einfach nach, dann erkläre ich ihn genauer."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 13.7,
+        "learner": 3
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Eigenwerte:** Spur = 3+1 = 4, det = 3·1 − 1·(−1) = 3+1 = 4. Das charakteristische Polynom ist $\\lambda^2-4\\lambda+4=(\\lambda-2)^2$. Also ist $\\lambda=2$ ein doppelter Eigenwert.\n\n**2. Rang und Jordan-Matrix:**\n$N=A-2I=\\begin{bmatrix}1&1\\\\-1&-1\\end{bmatrix}$. Die zweite Zeile ist das (−1)-fache der ersten, also Rang 1. Damit gibt es $2-1=1$ unabhängigen Eigenvektor, also einen Block der Größe 2:\n$$J=\\begin{bmatrix}2&1\\\\0&2\\end{bmatrix}.$$\n\n**3. Matrix M:**\nIch wähle $\\mathbf{x}_2=(1,0)$. Dann ist $N\\mathbf{x}_2=(1,-1)\\neq\\mathbf 0$. Also $\\mathbf{x}_1=(1,-1)$ und\n$$M=\\begin{bmatrix}1&1\\\\-1&0\\end{bmatrix}.$$\n$\\det M=1\\cdot0-1\\cdot(-1)=1\\neq0$, also ist $M$ invertierbar.\n\nProbe mit $AM=MJ$:\n$AM=\\begin{bmatrix}3\\cdot1+1\\cdot(-1)&3\\cdot1+1\\cdot0\\\\-1\\cdot1+1\\cdot(-1)&-1\\cdot1+1\\cdot0\\end{bmatrix}=\\begin{bmatrix}2&3\\\\-2&-1\\end{bmatrix}$\n\n$MJ=\\begin{bmatrix}1\\cdot2+1\\cdot0&1\\cdot1+1\\cdot2\\\\-1\\cdot2+0&-1\\cdot1+0\\cdot2\\end{bmatrix}=\\begin{bmatrix}2&3\\\\-2&-1\\end{bmatrix}$\n\nBeide Seiten sind gleich, also gilt $AM=MJ$ und damit $M^{-1}AM=J$.\n\nZusätzlich prüfe ich: $\\mathbf{x}_1=(1,-1)$ ist ein Eigenvektor, denn $A\\mathbf{x}_1=(3-1,\\,-1-1)=(2,-2)=2\\mathbf{x}_1$. Das passt.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles. Saubere Arbeit:\n\n- **Eigenwerte:** Spur 4 und Determinante 4 ergeben $(\\lambda-2)^2$, also den doppelten Eigenwert $2$. ✔\n- **Rang:** $N=A-2I$ hat Rang 1. Daraus folgt: nur ein unabhängiger Eigenvektor, also ein einziger Block $J_2(2)$. ✔\n- **Matrix $M$:** $\\mathbf{x}_2=(1,0)$ ist eine gültige Wahl, weil $N\\mathbf{x}_2\\neq\\mathbf 0$. Dann ist $\\mathbf{x}_1=N\\mathbf{x}_2=(1,-1)$, und $M$ ist invertierbar. ✔\n- **Probe:** $AM=MJ=\\begin{bmatrix}2&3\\\\-2&-1\\end{bmatrix}$ hast du richtig gerechnet. ✔ Die Zusatzprobe, dass $\\mathbf{x}_1$ ein Eigenvektor ist, war ein guter Gedanke.\n\nDamit ist **diese Aufgabe** erledigt. Du hast gezeigt, dass du für eine $2\\times2$-Matrix mit doppeltem Eigenwert die Jordan-Matrix bestimmen und $M$ aufstellen kannst.\n\nFür das ganze Lernziel fehlen noch zwei Dinge:\n- die Jordan-Matrix einer **$3\\times3$-Matrix** mit dreifachem Eigenwert bestimmen, wo es mehrere mögliche Blockaufteilungen gibt\n- **entscheiden, ob zwei Matrizen ähnlich sind**\n\nSollen wir mit einer Aufgabe dazu weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 8.2,
+        "learner": 6.9
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, bitte gib mir die nächste Aufgabe. Ich möchte gern üben, die Jordan-Matrix einer 3×3-Matrix mit dreifachem Eigenwert zu bestimmen, also die möglichen Blockaufteilungen zu unterscheiden, und danach entscheiden, ob zwei Matrizen ähnlich sind.",
+      "coach": [
+        "Gern. Hier ist eine Aufgabe, die beides verbindet:\n\n$$B=\\begin{bmatrix}2&1&3\\\\0&2&0\\\\0&0&2\\end{bmatrix},\\qquad C=\\begin{bmatrix}2&1&3\\\\0&2&1\\\\0&0&2\\end{bmatrix},\\qquad D=\\begin{bmatrix}3&0&1\\\\1&2&1\\\\-1&0&1\\end{bmatrix}.$$\n\n1. **Mögliche Blockaufteilungen:** Welche Jordan-Matrizen sind für eine $3\\times3$-Matrix mit dreifachem Eigenwert $2$ überhaupt möglich? Gib für jede Möglichkeit an, welchen Rang $A-2I$ dann hat.\n2. **$B$ und $C$:** Bestimme die Eigenwerte, den Rang von $B-2I$ bzw. $C-2I$ und jeweils die Jordan-Matrix.\n3. **$D$:** Bestimme das charakteristische Polynom von $D$, den Rang von $D-2I$ und die Jordan-Matrix von $D$.\n4. **Ähnlichkeit:** Welche der drei Matrizen $B$, $C$, $D$ sind zueinander ähnlich und welche nicht? Begründe deine Antwort.\n\nTipp zur Rechnung: Bei $D$ lohnt sich ein Blick auf die zweite Spalte, bevor du die Determinante entwickelst."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Mögliche Blockaufteilungen (dreifacher Eigenwert 2)**\n\nDie Blockgrößen müssen sich zu 3 addieren, und die Anzahl der Blöcke ist $3-\\operatorname{Rang}(A-2I)$:\n- 1+1+1: $J=2I$, drei Blöcke, also $\\operatorname{Rang}(A-2I)=0$.\n- 2+1: $J_2(2)\\oplus J_1(2)$, zwei Blöcke, also $\\operatorname{Rang}(A-2I)=1$.\n- 3: $J_3(2)$, ein Block, also $\\operatorname{Rang}(A-2I)=2$.\n\n**2. B und C**\n\n$B$ und $C$ sind obere Dreiecksmatrizen. Auf der Diagonale steht dreimal die 2, also ist 2 dreifacher Eigenwert.\n\n$B-2I=\\begin{bmatrix}0&1&3\\\\0&0&0\\\\0&0&0\\end{bmatrix}$ hat Rang 1. Es gibt $3-1=2$ unabhängige Eigenvektoren, also zwei Blöcke der Größen 2 und 1:\n$$J_B=\\begin{bmatrix}2&1&0\\\\0&2&0\\\\0&0&2\\end{bmatrix}.$$\n\n$C-2I=\\begin{bmatrix}0&1&3\\\\0&0&1\\\\0&0&0\\end{bmatrix}$ hat Rang 2, weil die ersten beiden Zeilen unabhängig sind. Es gibt $3-2=1$ Eigenvektor, also einen Block der Größe 3:\n$$J_C=\\begin{bmatrix}2&1&0\\\\0&2&1\\\\0&0&2\\end{bmatrix}.$$\n\n**3. D**\n\nDie zweite Spalte von $D-\\lambda I$ ist $(0,\\,2-\\lambda,\\,0)$. Ich entwickle danach:\n$$\\det(D-\\lambda I)=(2-\\lambda)\\det\\begin{bmatrix}3-\\lambda&1\\\\-1&1-\\lambda\\end{bmatrix}=(2-\\lambda)\\big((3-\\lambda)(1-\\lambda)+1\\big).$$\nEs ist $(3-\\lambda)(1-\\lambda)+1=\\lambda^2-4\\lambda+4=(\\lambda-2)^2$. Also ist das charakteristische Polynom $(2-\\lambda)^3$, und 2 ist dreifacher Eigenwert. Zur Kontrolle: Die Spur ist $3+2+1=6=3\\cdot2$.\n\n$D-2I=\\begin{bmatrix}1&0&1\\\\1&0&1\\\\-1&0&-1\\end{bmatrix}$. Alle Zeilen sind Vielfache von $(1,0,1)$, also Rang 1. Es gibt $3-1=2$ unabhängige Eigenvektoren, zum Beispiel $(0,1,0)$ und $(1,0,-1)$. Die Jordan-Matrix ist\n$$J_D=\\begin{bmatrix}2&1&0\\\\0&2&0\\\\0&0&2\\end{bmatrix}.$$\n\n**4. Ähnlichkeit**\n\nAlle drei Matrizen haben nur den Eigenwert 2 mit Vielfachheit 3. Entscheidend ist also die Jordan-Matrix:\n- $J_B=J_D$ (Blöcke 2+1), also sind **$B$ und $D$ ähnlich**.\n- $J_C$ hat einen einzigen Block der Größe 3, also sind **$C$ und $B$ nicht ähnlich** und **$C$ und $D$ ebenfalls nicht**.\n\nBegründung über Invarianten: $B$ und $D$ haben zwei unabhängige Eigenvektoren, $C$ nur einen. Ebenso gilt $\\operatorname{Rang}(B-2I)=\\operatorname{Rang}(D-2I)=1\\neq2=\\operatorname{Rang}(C-2I)$. Spur, Determinante und Eigenwerte sind bei allen dreien gleich und helfen deshalb nicht.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Deine Abgabe ist vollständig richtig. Ein paar Punkte, die besonders gut waren:\n\n- **Teil 1:** Du hast alle drei Blockaufteilungen (1+1+1, 2+1, 3) richtig dem Rang von $A-2I$ zugeordnet (0, 1 und 2).\n- **Teil 2:** Bei $B$ und $C$ hast du die Eigenwerte an der Diagonale abgelesen und die Ränge richtig bestimmt: $J_B$ hat die Blöcke 2+1, $J_C$ ist ein einziger Block $J_3(2)$.\n- **Teil 3:** Die Entwicklung nach der zweiten Spalte war genau der richtige Weg und ergibt $(2-\\lambda)^3$. Rang 1 und die beiden Eigenvektoren $(0,1,0)$ und $(1,0,-1)$ stimmen. Die Kontrolle über die Spur war eine gute Absicherung.\n- **Teil 4:** Deine Aussage zur Ähnlichkeit ist richtig und gut begründet. Besonders gut war der Hinweis, dass Spur, Determinante und Eigenwerte hier nicht weiterhelfen und erst der Rang von $A-2I$ die Matrizen unterscheidet.\n\nZusammen mit der ersten Aufgabe hast du alles gezeigt, was zu diesem Lernziel gehört. Nach meiner Einschätzung beherrschst du **dieses Lernziel** („Die jordansche Normalform einer kleinen Matrix bestimmen“), und es ist jetzt als gemeistert gespeichert. 🎉\n\nAls Nächstes sind 2 Lernkarten aus dieser Einheit fällig. Danach kommt die **Abschlussaufgabe · Ähnliche Matrizen und jordansche Normalform**.\n\nMöchtest du so weitermachen, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "273e31a9-c8e3-529c-b9c7-52e720e8de22"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 11.3,
+        "learner": 13.4
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, ich möchte so weitermachen. Ich habe keine offene Frage zu dieser Aufgabe. Ich gehe zuerst die 2 Lernkarten durch, danach können wir mit der Abschlussaufgabe zu ähnlichen Matrizen und jordanscher Normalform weitermachen.",
+      "coach": [
+        "Die 2 fälligen Lernkarten dieser Einheit sind bereit. Du kannst sie jetzt in der Karten-Ansicht durchgehen.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann machen wir mit der Abschlussaufgabe zu ähnlichen Matrizen und jordanscher Normalform weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "37a275b6-7e31-5396-9e53-fe45ab88edc7",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 4,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Ähnliche Matrizen und jordansche Normalform\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst am Ende einmal vollständig ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder Hinweise geben. Erreichbar sind **höchstens 15 Punkte**. Es gibt keine Zeitvorgabe.\n\n---\n\n**1.** Gegeben seien\n\n$$P = \\begin{bmatrix} 1 & -2 \\\\ 10 & 10 \\end{bmatrix}, \\qquad R = \\begin{bmatrix} 6 & 5 \\\\ 0 & 5 \\end{bmatrix}, \\qquad W = \\begin{bmatrix} 1 & -1 \\\\ -3 & 4 \\end{bmatrix}$$\n\nKonstruiere eine konkrete Matrix $M$, die $P$ und $R$ im Sinne der Ähnlichkeitsdefinition verbindet. Wähle die Richtung selbst. Zeige, wie sich aus den Daten und deinen Entscheidungen eine bestimmte Matrix mit beiden Spalten ergibt. Ein hergeleitetes Produkt aus vollständig bestimmten Matrizen genügt dafür auch ohne Ausmultiplizieren. Du musst die Spalten dann nicht einzeln angeben.\nBegründe die Invertierbarkeit und prüfe die Produktgleichung, die sich für deine Richtung aus der Definition der Ähnlichkeit ergibt. Bei der Konstruktion darfst du eine Inverse verwenden. Die Probe muss ohne Inverse auskommen und darf Teil der Herleitung sein. Eine nachträgliche Probe an einem unbegründet gewählten Kandidaten allein genügt nicht.\nGib die Eigenwerte von $W^{-1}PW$ und zu jedem einen Eigenvektor an, ohne diese Matrix zu berechnen. Welche der Matrizen $T_1 = \\begin{bmatrix} 8 & -2 \\\\ 2 & 3 \\end{bmatrix}$ und $T_2 = \\begin{bmatrix} 8 & 6 \\\\ -1 & 3 \\end{bmatrix}$ sind zu $P$ ähnlich? Bestimme alle reellen $c$, für die $C_c = \\begin{bmatrix} c & 2 \\\\ -3 & 11-c \\end{bmatrix}$ zu $P$ ähnlich ist. Warum liefern die gefundenen Werte tatsächlich Ähnlichkeit?\n\n**2.** Wie verändert sich die Jordanform innerhalb dieser beiden Familien?\n\n$$K_s=\\begin{bmatrix}2s+2&3s-5&s-2\\\\1-s&6-s&0\\\\1&3-s&7-s\\end{bmatrix},\\qquad L_t=\\begin{bmatrix}4&2&t\\\\-3&9&6\\\\0&0&6\\end{bmatrix}$$\n\nBestimme für jedes reelle $s$ die Jordanform von $K_s$ und eine Basis jedes Eigenraums. Begründe für jede Matrix die algebraischen Vielfachheiten und die Dimension jedes Eigenraums. Zeige, warum deine Basis jeweils den ganzen Eigenraum aufspannt. Das muss insbesondere für $K_1,K_2,K_3$ aus deiner Rechnung hervorgehen. Ein gemeinsamer Nachweis für mehrere Parameterwerte genügt. Wenn du dazu das charakteristische Polynom berechnest, zeige an den Matrixeinträgen mindestens einen nachprüfbaren Zwischenschritt, aus dem sich das Polynom ergibt. Die Angabe einer Entwicklungszeile oder -spalte und des Endpolynoms allein genügt nicht.\nFür welche reellen $r,s$ sind $K_r$ und $K_s$ ähnlich? Gib insbesondere die Entscheidung für jedes Paar unter $K_1,K_2,K_3$ an.\nFür welche reellen $t$ lässt sich $L_t$ diagonalisieren? Bestimme auch für alle übrigen $t$ die Jordanform.\n\n**3.** Wie viel Freiheit bleibt bei der Wahl einer Jordanbasis? Bestimme die Jordanform $J$ von $G=\\begin{bmatrix}2&-1\\\\25&-8\\end{bmatrix}$ und alle Matrizen $M_G$ mit $M_G^{-1}GM_G=J$. Leite ein konkretes Beispiel her, begründe seine Invertierbarkeit und prüfe die Produktgleichung ohne Inverse. Auch hier darf die Probe Teil der Herleitung sein.\nLeite allgemein zu $M^{-1}AM=B$ die Produktgleichung ohne Inverse her. Bilden bei beliebigen festen reellen $n\\times n$-Matrizen $A,B$ alle Lösungen der Produktgleichung, einschließlich der singulären, einen Unterraum? Bestimme im Fall $A=G$ und $B=J$ eine Basis, sofern ein Unterraum vorliegt.\nKonstruiere schließlich eine $2\\times2$-Matrix ohne Nulleintrag, die zu $\\begin{bmatrix}7&1\\\\0&7\\end{bmatrix}$ ähnlich ist. Begründe die Ähnlichkeit.\n\nBegründe deine Antworten anhand der konkreten Vektoren, Matrizen, Einträge oder Zahlen der Aufgabe. Ein Nachweis darf an jeder Stelle deiner Abgabe stehen. Zeige deinen Rechenweg. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nWenn du fertig bist, schick mir deine vollständige Abgabe mit allen drei Teilen. Viel Erfolg!"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 18.7,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abgabe Abschlussaufgabe\n\n## Aufgabe 1\n\n**Eigenwerte und Eigenvektoren.**\n- $P$: Spur 11, det $=10+20=30$, also $\\lambda^2-11\\lambda+30=(\\lambda-6)(\\lambda-5)$.\n  - Zu 6: $P-6I=\\begin{bmatrix}-5&-2\\\\10&4\\end{bmatrix}$, also $\\mathbf s_1=(2,-5)$.\n  - Zu 5: $P-5I=\\begin{bmatrix}-4&-2\\\\10&5\\end{bmatrix}$, also $\\mathbf s_2=(1,-2)$.\n  - Probe: $P(2,-5)=(12,-30)=6(2,-5)$ und $P(1,-2)=(5,-10)=5(1,-2)$.\n- $R$: Dreiecksmatrix mit Eigenwerten 6 und 5.\n  - Zu 6: $\\mathbf t_1=(1,0)$.\n  - Zu 5: $R-5I=\\begin{bmatrix}1&5\\\\0&0\\end{bmatrix}$, also $\\mathbf t_2=(-5,1)$.\n  - Probe: $R(-5,1)=(-25,5)=5(-5,1)$.\n\n**Konstruktion.** Ich wähle die Richtung $M^{-1}PM=R$, also $PM=MR$. Mit $\\Lambda=\\mathrm{diag}(6,5)$ sei $S=[\\mathbf s_1\\ \\mathbf s_2]=\\begin{bmatrix}2&1\\\\-5&-2\\end{bmatrix}$ und $T=[\\mathbf t_1\\ \\mathbf t_2]=\\begin{bmatrix}1&-5\\\\0&1\\end{bmatrix}$, beide in derselben Reihenfolge. Dann gilt $PS=S\\Lambda$ und $R=T\\Lambda T^{-1}$, also $\\Lambda T^{-1}=T^{-1}R$. Daraus folgt\n$$P(ST^{-1})=S\\Lambda T^{-1}=(ST^{-1})R,\\qquad\\text{also } M=ST^{-1}.$$\nMit $T^{-1}=\\begin{bmatrix}1&5\\\\0&1\\end{bmatrix}$ ergibt sich\n$$M=\\begin{bmatrix}2&1\\\\-5&-2\\end{bmatrix}\\begin{bmatrix}1&5\\\\0&1\\end{bmatrix}=\\begin{bmatrix}2&11\\\\-5&-27\\end{bmatrix}.$$\n\n**Invertierbarkeit.** $\\det S=-4+5=1$ und $\\det T=1$, also $\\det M=1$. Direkt gerechnet: $2\\cdot(-27)-11\\cdot(-5)=-54+55=1\\neq0$.\n\n**Probe ohne Inverse.**\n- $PM=\\begin{bmatrix}1&-2\\\\10&10\\end{bmatrix}\\begin{bmatrix}2&11\\\\-5&-27\\end{bmatrix}=\\begin{bmatrix}12&65\\\\-30&-160\\end{bmatrix}$\n- $MR=\\begin{bmatrix}2&11\\\\-5&-27\\end{bmatrix}\\begin{bmatrix}6&5\\\\0&5\\end{bmatrix}=\\begin{bmatrix}12&65\\\\-30&-160\\end{bmatrix}$\n\nBeide Produkte sind gleich, also gilt $PM=MR$.\n\n**Eigenwerte von $W^{-1}PW$.** Diese Matrix ist zu $P$ ähnlich, hat also die Eigenwerte 6 und 5. Ist $P\\mathbf x=\\lambda\\mathbf x$, dann ist $W^{-1}\\mathbf x$ ein Eigenvektor von $W^{-1}PW$. Es ist $\\det W=4-3=1$ und $W^{-1}=\\begin{bmatrix}4&1\\\\3&1\\end{bmatrix}$.\n- Zu 6: $W^{-1}(2,-5)=(8-5,\\,6-5)=(3,1)$. Probe: $W(3,1)=(2,-5)$.\n- Zu 5: $W^{-1}(1,-2)=(4-2,\\,3-2)=(2,1)$. Probe: $W(2,1)=(1,-2)$.\n\n**$T_1$ und $T_2$.** Beide haben Spur 11, wie $P$.\n- $\\det T_1=24+4=28\\neq30$. $T_1$ ist **nicht** ähnlich zu $P$.\n- $\\det T_2=24+6=30$. Das charakteristische Polynom ist $\\lambda^2-11\\lambda+30$, die Eigenwerte 5 und 6 sind verschieden. Damit ist $T_2$ zu $\\mathrm{diag}(6,5)$ ähnlich und also **ähnlich** zu $P$.\n\n**$C_c$.** Die Spur ist $c+11-c=11$. Die Determinante ist $c(11-c)+6$. Aus $c(11-c)+6=30$ folgt $c^2-11c+24=0$, also $c=\\frac{11\\pm5}{2}$, d. h. $c=8$ oder $c=3$. Für diese $c$ gilt $\\lambda^2-11\\lambda+30=(\\lambda-6)(\\lambda-5)$, also zwei verschiedene Eigenwerte 5 und 6. Dann ist $C_c$ diagonalisierbar zu $\\mathrm{diag}(6,5)$, ebenso wie $P$. Beide sind ähnlich zu derselben Diagonalmatrix und damit zueinander. Für alle anderen $c$ ist $\\det C_c\\neq30$, also keine Ähnlichkeit.\n\n## Aufgabe 2\n\n**Charakteristisches Polynom von $K_s$.** Entwicklung von $K_s-\\lambda I$ nach der dritten Spalte (Einträge $s-2,\\ 0,\\ 7-s-\\lambda$):\n- Kofaktor zu $(s-2)$: $(1-s)(3-s)-(6-s-\\lambda)\\cdot1=\\lambda+s^2-3s-3$.\n- Kofaktor zu $(7-s-\\lambda)$: $(2s+2-\\lambda)(6-s-\\lambda)-(3s-5)(1-s)=\\lambda^2-(s+8)\\lambda+(s^2+2s+17)$.\n\nDaraus folgt:\n$$\\det=(s-2)(\\lambda+s^2-3s-3)+(7-s-\\lambda)\\big(\\lambda^2-(s+8)\\lambda+s^2+2s+17\\big)$$\n- Erster Summand: $(s-2)\\lambda+s^3-5s^2+3s+6$.\n- Zweiter Summand: $-\\lambda^3+15\\lambda^2-(s+73)\\lambda-s^3+5s^2-3s+119$.\n\nDie Summe ist $-\\lambda^3+15\\lambda^2-75\\lambda+125=-(\\lambda-5)^3$. Der Eigenwert 5 hat also für jedes $s$ die algebraische Vielfachheit 3. Kontrolle: Die Spur ist $(2s+2)+(6-s)+(7-s)=15$.\n\n**Eigenraum.** $N_s=K_s-5I=\\begin{bmatrix}2s-3&3s-5&s-2\\\\1-s&1-s&0\\\\1&3-s&2-s\\end{bmatrix}$.\n- $N_s\\neq0$ und $N_s$ ist nilpotent, also $\\operatorname{Rang}\\le2$.\n- Die Zeilen 2 und 3, Spalten 1 und 3, ergeben die Unterdeterminante $(1-s)(2-s)-0$. Sie ist ungleich 0 für $s\\notin\\{1,2\\}$. Dort ist der Rang also 2.\n- $s=1$: $N_1=\\begin{bmatrix}-1&-2&-1\\\\0&0&0\\\\1&2&1\\end{bmatrix}$ hat Rang 1.\n- $s=2$: $N_2=\\begin{bmatrix}1&1&0\\\\-1&-1&0\\\\1&1&0\\end{bmatrix}$ hat Rang 1.\n\n**Jordanformen und Eigenraumbasen.**\n- **$s=1$ und $s=2$:** Rang 1, also $3-1=2$ Eigenvektoren, zwei Blöcke der Größen 2 und 1:\n  $$J=\\begin{bmatrix}5&1&0\\\\0&5&0\\\\0&0&5\\end{bmatrix}.$$\n  - $s=1$: Die Gleichung ist $x+2y+z=0$. Basis: $(-2,1,0)$ und $(-1,0,1)$. Sie sind unabhängig und liegen im Kern. Der Kern hat Dimension $3-1=2$, also spannen sie ihn auf.\n  - $s=2$: Die Gleichung ist $x+y=0$. Basis: $(1,-1,0)$ und $(0,0,1)$. Auch hier ist die Dimension 2, die Basis spannt den ganzen Eigenraum auf.\n- **alle $s\\notin\\{1,2\\}$, insbesondere $s=3$:** Rang 2, also $3-2=1$ Eigenvektor, ein Block:\n  $$J=\\begin{bmatrix}5&1&0\\\\0&5&1\\\\0&0&5\\end{bmatrix}.$$\n  - Zeile 2 ergibt $(1-s)(x+y)=0$, also $y=-x$.\n  - Zeile 3 ergibt $x-(3-s)x+(2-s)z=(s-2)(x-z)=0$, also $z=x$.\n  - Eigenvektor: $(1,-1,1)$. Probe in Zeile 1: $(2s-3)-(3s-5)+(s-2)=0$.\n  - Der Eigenraum hat Dimension $3-2=1$, also spannt $(1,-1,1)$ ihn auf. Für $s=3$ gilt konkret $N_3=\\begin{bmatrix}3&4&1\\\\-2&-2&0\\\\1&0&-1\\end{bmatrix}$ mit Rang 2 und $N_3(1,-1,1)=(3-4+1,\\,-2+2,\\,1-1)=\\mathbf 0$.\n\n**Ähnlichkeit.** Alle $K_s$ haben nur den Eigenwert 5 (dreifach), also entscheidet die Jordanform. $K_r$ und $K_s$ sind genau dann ähnlich, wenn $r=s$ gilt, oder wenn $r,s\\in\\{1,2\\}$, oder wenn $r,s\\notin\\{1,2\\}$. Für die Paare:\n- $K_1\\sim K_2$ (beide $J_2\\oplus J_1$).\n- $K_1\\not\\sim K_3$ (Rang von $N$: 1 gegen 2).\n- $K_2\\not\\sim K_3$ (Rang von $N$: 1 gegen 2).\n\n**$L_t$.** Entwicklung nach der dritten Zeile liefert $\\det(L_t-\\lambda I)=(6-\\lambda)\\det\\begin{bmatrix}4-\\lambda&2\\\\-3&9-\\lambda\\end{bmatrix}=(6-\\lambda)(\\lambda^2-13\\lambda+42)=(6-\\lambda)(\\lambda-6)(\\lambda-7)$.\n\nDer Eigenwert 6 ist also doppelt, der Eigenwert 7 einfach. Es ist $L_t-6I=\\begin{bmatrix}-2&2&t\\\\-3&3&6\\\\0&0&0\\end{bmatrix}$. Die beiden Zeilen sind proportional, wenn $6=\\tfrac32 t$ gilt, also $t=4$.\n- **$t=4$:** Rang 1, der Eigenraum zu 6 hat Dimension 2. Damit ist $L_4$ diagonalisierbar mit $\\mathrm{diag}(6,6,7)$.\n- **$t\\neq4$:** Rang 2, der Eigenraum zu 6 hat nur Dimension 1. $L_t$ ist nicht diagonalisierbar, mit der Jordanform\n  $$J=\\begin{bmatrix}6&1&0\\\\0&6&0\\\\0&0&7\\end{bmatrix}.$$\n\n## Aufgabe 3\n\n**Jordanform von $G$.** Spur $-6$, det $=-16+25=9$, also $(\\lambda+3)^2$. Es ist $G+3I=\\begin{bmatrix}5&-1\\\\25&-5\\end{bmatrix}$ mit Rang 1 (Zeile 2 ist 5-mal Zeile 1). Damit gibt es einen Block:\n$$J=\\begin{bmatrix}-3&1\\\\0&-3\\end{bmatrix}.$$\n\n**Alle $M_G$.** Mit $M=\\begin{bmatrix}p&q\\\\r&s\\end{bmatrix}$ ist $GM=\\begin{bmatrix}2p-r&2q-s\\\\25p-8r&25q-8s\\end{bmatrix}$ und $MJ=\\begin{bmatrix}-3p&p-3q\\\\-3r&r-3s\\end{bmatrix}$. Der Vergleich der Einträge liefert:\n- $2p-r=-3p$, also $r=5p$.\n- $2q-s=p-3q$, also $s=5q-p$.\n- Die beiden unteren Gleichungen ergeben dasselbe.\n\nAlso\n$$M=\\begin{bmatrix}p&q\\\\5p&5q-p\\end{bmatrix},\\qquad \\det M=p(5q-p)-5pq=-p^2.$$\n$M$ ist genau dann invertierbar, wenn $p\\neq0$ gilt. $q$ ist beliebig.\n\n**Konkretes Beispiel (Jordankette).** Mit $N=G+3I$ wähle ich $\\mathbf x_2=(0,-1)$. Dann ist $\\mathbf x_1=N\\mathbf x_2=(1,5)\\neq\\mathbf 0$ und $M=\\begin{bmatrix}1&0\\\\5&-1\\end{bmatrix}$. Das entspricht $p=1,\\ q=0$. Es ist $\\det M=-1\\neq0$.\n\nProbe ohne Inverse:\n- $GM=\\begin{bmatrix}2-5&1\\\\25-40&8\\end{bmatrix}=\\begin{bmatrix}-3&1\\\\-15&8\\end{bmatrix}$\n- $MJ=\\begin{bmatrix}-3&1\\\\-15&5+3\\end{bmatrix}=\\begin{bmatrix}-3&1\\\\-15&8\\end{bmatrix}$\n\n**Allgemein.** Aus $M^{-1}AM=B$ folgt durch Multiplikation von links mit $M$ die Gleichung $AM=MB$. Ist umgekehrt $M$ invertierbar und gilt $AM=MB$, dann folgt $M^{-1}AM=B$.\n\n**Unterraum.** Die Abbildung $\\Phi(M)=AM-MB$ ist linear auf $\\mathbb R^{n\\times n}$. Die Lösungsmenge $\\{M:\\ AM=MB\\}$ ist ihr Kern, also **ein Unterraum**. Er enthält auch $0$ und alle singulären Lösungen. Die invertierbaren Lösungen allein bilden keinen Unterraum, denn $0$ fehlt.\n\nFür $A=G$, $B=J$ gilt $M=p\\begin{bmatrix}1&0\\\\5&-1\\end{bmatrix}+q\\begin{bmatrix}0&1\\\\0&5\\end{bmatrix}$. Eine Basis ist\n$$E_1=\\begin{bmatrix}1&0\\\\5&-1\\end{bmatrix},\\qquad E_2=\\begin{bmatrix}0&1\\\\0&5\\end{bmatrix},$$\ndie Dimension ist 2. Kontrolle für $E_2$: $GE_2=\\begin{bmatrix}0&-3\\\\0&-15\\end{bmatrix}=E_2J$.\n\n**Matrix ohne Nulleintrag, ähnlich zu $\\begin{bmatrix}7&1\\\\0&7\\end{bmatrix}$.** Ich nehme $N=\\begin{bmatrix}1&1\\\\-1&-1\\end{bmatrix}$ mit $N^2=\\mathbf 0$ und $N\\neq0$ und setze\n$$A=7I+N=\\begin{bmatrix}8&1\\\\-1&6\\end{bmatrix}.$$\nSpur 14, det $=48+1=49$, also $(\\lambda-7)^2$. Es ist $A-7I=N$ mit Rang 1, also gibt es einen Block $J_2(7)$. Explizit: Mit $\\mathbf x_2=(1,0)$ ist $\\mathbf x_1=N\\mathbf x_2=(1,-1)$ und $M=\\begin{bmatrix}1&1\\\\-1&0\\end{bmatrix}$ mit $\\det M=1$. Probe:\n- $AM=\\begin{bmatrix}7&8\\\\-7&-1\\end{bmatrix}$\n- $M\\begin{bmatrix}7&1\\\\0&7\\end{bmatrix}=\\begin{bmatrix}7&8\\\\-7&-1\\end{bmatrix}$\n\nAlso $AM=MJ$ und damit $M^{-1}AM=\\begin{bmatrix}7&1\\\\0&7\\end{bmatrix}$.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 15 von 15 Punkten, bestanden 🎉\n\nNach meiner Einschätzung hast du die **Abschlussaufgabe · Ähnliche Matrizen und jordansche Normalform** bestanden. Sie ist als gemeistert gespeichert. Ich habe alle Rechnungen nachgeprüft und keinen Fehler gefunden.\n\n**Aufgabe 1 (6 von 6 Punkten)**\n- **Matrix $M$ herleiten (2 von 2):** Du hast die Eigenvektoren von $P$ und $R$ belegt und beide Basen gleich geordnet. Aus $PS=S\\Lambda$ und $\\Lambda T^{-1}=T^{-1}R$ hast du $M=ST^{-1}$ sauber hergeleitet.\n- **Invertierbarkeit und Probe (1,75 von 1,75):** $\\det M=1$, und $PM=MR=\\begin{bmatrix}12&65\\\\-30&-160\\end{bmatrix}$ stimmt.\n- **$W^{-1}PW$ (0,25 + 0,5):** Du hast die Eigenwerte über die Ähnlichkeit begründet und die Eigenvektoren $(3,1)$ und $(2,1)$ mit $W^{-1}\\mathbf x$ übertragen, ohne die Matrix selbst zu berechnen.\n- **$T_1$, $T_2$ und $C_c$ (0,5 + 0,5 + 0,25 + 0,25):** $T_1$ hast du über die Determinante 28 ausgeschlossen. Bei $T_2$ hast du mit zwei verschiedenen Eigenwerten argumentiert und daraus die Diagonalisierbarkeit gefolgert. Für $C_c$ hast du $c=3$ und $c=8$ gefunden und beide Richtungen begründet.\n\n**Aufgabe 2 (4,25 von 4,25 Punkten)**\n- **Jordanformen von $K_s$ (3,5 von 3,5):** Deine Entwicklung nach der dritten Spalte ist mit allen Zwischenschritten nachprüfbar richtig und ergibt $-(\\lambda-5)^3$. Den Rang hast du über den Minor $(1-s)(2-s)$ bestimmt. Für $s=1,2$ hast du die Eigenraumbasen angegeben. Für alle übrigen $s$ hast du die Kerngleichungen vollständig gelöst, sodass klar ist, dass der Kern nur die Gerade durch $(1,-1,1)$ ist.\n- **Ähnlichkeit in der Familie (0,25):** Du hast ein allgemeines Kriterium angegeben (Parameter in $\\{1,2\\}$ oder außerhalb) und daraus die Paare richtig entschieden.\n- **$L_t$ (0,25 + 0,25):** Diagonalisierbar genau für $t=4$. Für $t\\neq4$ ist die Jordanform $J_2(6)\\oplus J_1(7)$. Beides ist richtig begründet.\n\n**Aufgabe 3 (4,75 von 4,75 Punkten)**\n- **Jordanform, Kette und alle Basiswechsel (2,25 von 2,25):** $J=J_2(-3)$ stimmt. Durch den Koeffizientenvergleich hast du die vollständige Lösungsfamilie bestimmt, mit $\\det M=-p^2$, also invertierbar genau für $p\\neq0$. Dazu kommt eine konkrete Kette.\n- **Probe, Unterraum und Basis (1,5 von 1,5):** Die Probe $GM=MJ$ stimmt. Den Unterraum hast du elegant als Kern der linearen Abbildung $M\\mapsto AM-MB$ begründet. Die Basis $E_1,E_2$ spannt den ganzen Lösungsraum auf.\n- **Matrix ohne Nulleintrag (1 von 1):** $\\begin{bmatrix}8&1\\\\-1&6\\end{bmatrix}$ hast du mit einer expliziten Verbindungsmatrix und Probe nachgewiesen.\n\n**Vergleich mit der Musterlösung:**\n- **Aufgabe 1:** Die Musterlösung ordnet die Eigenvektoren von $R$ anders. Sie verwendet $(5,-1)$ statt $(-5,1)$ und erhält deshalb $M=\\begin{bmatrix}2&9\\\\-5&-23\\end{bmatrix}$. Das zeigt schön, dass $M$ nicht eindeutig ist. Beide Lösungen sind richtig.\n- **$\\det(K_s-\\lambda I)$:** Die Musterlösung kommt ohne lange Ausmultiplikation aus. Sie addiert zur dritten Zeile die erste und das Doppelte der zweiten. Die neue Zeile ist dann $(5-\\lambda)(1,2,1)$, und durch passende Spaltenoperationen entsteht direkt $d^3$ mit $d=5-\\lambda$. Dein Weg ist genauso gültig, nur rechenintensiver.\n- **Aufgabe 3:** Die Musterlösung parametrisiert über die zweite Spalte $z=(p,q)$. Die invertierbaren Lösungen sind dort genau die mit $q\\neq5p$. Deine Parametrisierung über die erste Spalte beschreibt dieselbe Lösungsmenge.\n\nMit dieser Abschlussaufgabe sind alle Lernziele der Einheit erledigt. Gerade sind keine Lernkarten fällig, und es ist noch kein nächstes Lernziel ausgewählt. Wenn du weitermachen möchtest, kann ich dir die verfügbaren Themen zeigen.\n\nMöchtest du mit einem neuen Thema weitermachen, oder hast du noch Fragen zur Aufgabe oder zur Musterlösung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+            "expectedStateVersion": 9,
+            "earnedPoints": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 49.8,
+        "learner": 72.5
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Vielen Dank für die ausführliche Bewertung, das hilft mir sehr. Ich habe noch eine Frage zur Musterlösung bei Aufgabe 1: Bei $R$ verwendet sie $(5,-1)$ statt $(-5,1)$ als Eigenvektor zu 5. Ändert sich dadurch nur die Skalierung von $\\mathbf t_2$, sodass $M$ sich in der zweiten Spalte ändert, aber trotzdem eine gültige Verbindungsmatrix bleibt?\n\nDanach möchte ich gern mit dem nächsten Thema weiterlernen. Ich habe heute noch Zeit.",
+      "coach": [
+        "Ja, genau so ist es.\n\n**Warum sich nur die zweite Spalte ändert:** $M$ ist durch $M\\mathbf t_1=\\mathbf s_1$ und $M\\mathbf t_2=\\mathbf s_2$ festgelegt.\n\n- Weil $\\mathbf t_1=(1,0)=\\mathbf e_1$ ist, ist die erste Spalte von $M$ in beiden Fällen $\\mathbf s_1=(2,-5)$.\n- Für die zweite Spalte schreibst du $\\mathbf e_2$ mit $\\mathbf t_1$ und $\\mathbf t_2$:\n  - Mit deinem $\\mathbf t_2=(-5,1)$ ist $\\mathbf e_2=\\mathbf t_2+5\\mathbf t_1$, also $M\\mathbf e_2=\\mathbf s_2+5\\mathbf s_1=(11,-27)$.\n  - Mit $\\mathbf t_2'=(5,-1)$ ist $\\mathbf e_2=-\\mathbf t_2'+5\\mathbf t_1$, also $M'\\mathbf e_2=-\\mathbf s_2+5\\mathbf s_1=(9,-23)$.\n\nSo entstehen $M=\\begin{bmatrix}2&11\\\\-5&-27\\end{bmatrix}$ und $M'=\\begin{bmatrix}2&9\\\\-5&-23\\end{bmatrix}$ mit $\\det M'=-1\\neq0$.\n\n**Warum $M'$ trotzdem gültig ist:** Die Umskalierung bedeutet $T'=T\\,D$ mit $D=\\operatorname{diag}(1,-1)$. Damit ist $M'=S\\,D\\,T^{-1}$. Eine Diagonalmatrix $D$ vertauscht mit $\\Lambda$. Deshalb bleibt $P M'=M'R$ erhalten. Allgemein gilt: Weil die Eigenwerte 6 und 5 verschieden sind, sind die Verbindungsmatrizen genau die Matrizen $S\\,D\\,T^{-1}$ mit invertierbarer Diagonalmatrix $D$. Jede Eigenrichtung darf also unabhängig skaliert werden, und genau diese Freiheit hast du gesehen. Das ist dasselbe Prinzip wie in Aufgabe 3: Die Lösungen von $AM=MB$ bilden einen Unterraum, und die gültigen Basiswechsel sind seine invertierbaren Elemente.\n\n---\n\n**Nächstes Thema:** Für deine Einheit ist gerade kein Nachfolger automatisch ausgewählt. Du kannst dir also ein Thema aussuchen. Diese würden inhaltlich gut an die Jordanform und Teil III anschließen:\n\n- **Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen**\n- **Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$**\n- **Singulärwertzerlegung**\n- **Lineare Abbildungen, ihre Matrizen und ein Basiswechsel**\n- **Teil III verbinden**\n\nDu kannst auch einen größeren Bereich wählen, zum Beispiel **Teil III · Eigenwerte, Singulärwerte und Basiswechsel** oder gleich das ganze Fach **Lineare Algebra**. Oder du nimmst ein Thema aus Teil I oder II, etwa **Kleinste Quadrate** oder **Markov-Matrizen und stationäre Verteilungen**.\n\nWomit möchtest du weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 18.4,
+        "learner": 4.2
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, das ist verständlich: Jede Eigenrichtung darf unabhängig skaliert werden, deshalb ändert sich nur die zweite Spalte von $M$, und $M'=S\\,D\\,T^{-1}$ bleibt eine gültige Verbindungsmatrix.\n\nIch möchte gern weiterlernen. Der Coach hat keine Empfehlung genannt, deshalb wähle ich das zuerst genannte Thema: **Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen**.",
+      "coach": [
+        "Dein aktives Lernziel: Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen\n\n**Worum es geht:** Eine reelle Matrix heißt **symmetrisch**, wenn $A^{\\mathrm T}=A$ gilt. Solche Matrizen haben zwei besonders angenehme Eigenschaften:\n\n1. **Alle Eigenwerte sind reell.** Eine Drehung ohne reelle Eigenwerte kann also nie eine symmetrische Matrix haben.\n2. **Eigenvektoren zu verschiedenen Eigenwerten stehen senkrecht aufeinander.** Bei einem mehrfachen Eigenwert kannst du innerhalb seines Eigenraums orthogonale Eigenvektoren *wählen*.\n\nZusammen ergibt das eine Eigenbasis aus zueinander senkrechten Einheitsvektoren. Darauf baut später die Zerlegung $A=Q\\Lambda Q^{\\mathrm T}$ auf.\n\nBei deiner Abschlussaufgabe musstest du die Eigenvektoren von $P$ und $R$ mühsam einzeln bestimmen, und sie standen nicht senkrecht aufeinander, weil $P$ und $R$ nicht symmetrisch sind. Bei symmetrischen Matrizen ist das anders.\n\n---\n\n**Erste Aufgabe:**\n\n**(a)** Für eine allgemeine symmetrische Matrix $A=\\begin{bmatrix}a&b\\\\b&c\\end{bmatrix}$:\n- Stelle die charakteristische Gleichung auf.\n- Zeige, dass beide Nullstellen reell sind.\n- Für welche Matrizen fallen die beiden Eigenwerte zusammen?\n\n*Ansatz:* Bringe die Gleichung durch quadratische Ergänzung auf die Form $\\left(\\lambda-\\tfrac{a+c}{2}\\right)^2=\\dots$ und schau dir die rechte Seite genau an.\n\n**(b)** Bestimme für $A=\\begin{bmatrix}5&2\\\\2&2\\end{bmatrix}$ die Eigenwerte und zu jedem einen Eigenvektor. Prüfe, ob die beiden Eigenvektoren senkrecht aufeinander stehen.\n\n**(c)** Zeige allgemein: Gilt $A^{\\mathrm T}=A$, $A\\mathbf x=\\lambda_1\\mathbf x$ und $A\\mathbf y=\\lambda_2\\mathbf y$ mit $\\lambda_1\\neq\\lambda_2$, dann ist $\\mathbf x^{\\mathrm T}\\mathbf y=0$. Gib dabei an, an welcher Stelle du die Symmetrie brauchst.\n\n*Ansatz:* Berechne $(A\\mathbf x)^{\\mathrm T}\\mathbf y$ auf zwei verschiedene Arten.\n\nDu kannst die Teile in beliebiger Reihenfolge bearbeiten. Wenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "b2960393-9679-56e7-8803-3d3056010a51"
+            ],
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 19.8,
+        "learner": 3.7
+      }
+    }
+  ]
+}

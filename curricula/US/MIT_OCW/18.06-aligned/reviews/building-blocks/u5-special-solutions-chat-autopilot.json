@@ -1,0 +1,1268 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "c4de9da1-bca0-535c-b913-8aa95bbe4f3c",
+  "label": "u5-special-solutions",
+  "title": "Pivots, Basislösungen und $R$",
+  "taskId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+  "contentSha256": "sha256:b79a6cabc37a7eaeb6f855cb00a7c1abd14f2ae3d05cd838661533e45aac8e45",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendBuild": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        12,
+        13
+      ],
+      "presentedInTurn": 12,
+      "taskCoverage": 1,
+      "handedInTurn": 13,
+      "evaluatedInTurn": 13,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        13
+      ],
+      "earnedPoints": 14.75,
+      "maxPoints": 15,
+      "passingPoints": 12,
+      "passed": true,
+      "savedInTurn": 13,
+      "receipt": {
+        "earnedPoints": 14.75,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "taskRevision": "sha256:8845ccd98e04bbdefba85d6700cbc0dcbfec49f496cba5b1efc4c0f8e0755b2c",
+        "rubricRevision": "sha256:519851f12f9c128668e6a4114961dc584c3d7c69e7d3ed2a04c0def8979477d5",
+        "fingerprint": "sha256:7212b0dbf3b4957fbf5a9156981d91572185e9687276847461a0eff63b1393c8",
+        "passedAt": "2026-12-21T08:49:32.976349Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        14,
+        15
+      ],
+      "nextGoalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 5,
+      "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 11,
+      "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 15,
+      "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "focusGoalIds": [
+        "c4de9da1-bca0-535c-b913-8aa95bbe4f3c"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "a3faa9ea-7ee2-59cb-9071-8ce11758795a": false,
+        "6cd0f3be-960f-57c8-9385-676b2cae65e9": false,
+        "4e361263-14a5-5100-a819-7607d88a0f1f": false
+      },
+      "closingTask": {
+        "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+      "focusGoalIds": [
+        "c4de9da1-bca0-535c-b913-8aa95bbe4f3c"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "a3faa9ea-7ee2-59cb-9071-8ce11758795a": true,
+        "6cd0f3be-960f-57c8-9385-676b2cae65e9": true,
+        "4e361263-14a5-5100-a819-7607d88a0f1f": false
+      },
+      "closingTask": {
+        "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+      "focusGoalIds": [
+        "c4de9da1-bca0-535c-b913-8aa95bbe4f3c"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "a3faa9ea-7ee2-59cb-9071-8ce11758795a": true,
+        "6cd0f3be-960f-57c8-9385-676b2cae65e9": true,
+        "4e361263-14a5-5100-a819-7607d88a0f1f": false
+      },
+      "closingTask": {
+        "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+      "focusGoalIds": [
+        "b79acd45-f20f-5935-a312-8f10a2113a02"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "a3faa9ea-7ee2-59cb-9071-8ce11758795a": true,
+        "6cd0f3be-960f-57c8-9385-676b2cae65e9": true,
+        "4e361263-14a5-5100-a819-7607d88a0f1f": true
+      },
+      "closingTask": {
+        "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 14.75,
+            "maxPoints": 15,
+            "passingPoints": 12,
+            "taskRevision": "sha256:8845ccd98e04bbdefba85d6700cbc0dcbfec49f496cba5b1efc4c0f8e0755b2c",
+            "rubricRevision": "sha256:519851f12f9c128668e6a4114961dc584c3d7c69e7d3ed2a04c0def8979477d5",
+            "fingerprint": "sha256:7212b0dbf3b4957fbf5a9156981d91572185e9687276847461a0eff63b1393c8",
+            "passedAt": "2026-12-21T08:49:32.976349Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "4e361263-14a5-5100-a819-7607d88a0f1f": "Eine Matrix auf $R$ reduzieren und die Basislösungen ablesen",
+    "5667e9bb-18d3-5cb6-9c98-ae57d63ff072": "Abschlussaufgabe · Pivots, Basislösungen und $R$",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "Die allgemeine Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$ angeben",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 1.8605,
+    "learnerUsd": 0.6804,
+    "totalUsd": 2.5409
+  },
+  "durationSeconds": 332,
+  "startedAt": "2026-12-21T08:45:08.013Z",
+  "finishedAt": "2026-12-21T08:50:40.254Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die Pivots und den Rang einer rechteckigen Matrix bestimmen\n\nDen Nullraum kennst du schon. Jetzt geht es um das Werkzeug, mit dem man ihn findet: Du bringst eine rechteckige Matrix $A$ durch Elimination auf die **Zeilenstufenform** $U$ und liest daraus Folgendes ab:\n\n- **Pivots:** der erste Eintrag ungleich null in jeder Zeile von $U$\n- **Pivotspalten** (mit Pivot) und **freie Spalten** (ohne Pivot)\n- **Rang** $r$ = Anzahl der Pivots\n\nNeu ist gegenüber quadratischen Matrizen: Findest du in einer Spalte ab der aktuellen Zeile abwärts keinen Eintrag ungleich null, bekommt diese Spalte **kein** Pivot. Du gehst dann zur nächsten Spalte, bleibst aber **in derselben Zeile**.\n\n**Ein Beispiel zum Einstieg:**\n\n$$\nA = \\begin{bmatrix} 1 & 2 & 2 & 2 \\\\ 2 & 4 & 6 & 8 \\\\ 3 & 6 & 8 & 10 \\end{bmatrix}\n$$\n\nProbier es einmal selbst:\n1. Bring $A$ auf Zeilenstufenform $U$ und schreib die Schritte dazu.\n2. Welche Spalten sind Pivotspalten, welche frei? Wie groß ist der Rang?\n\nWenn du lieber erst eine ausführliche Erklärung mit einem durchgerechneten Beispiel möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 13.3
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Schritte:**\n- Zeile 2 minus 2·Zeile 1: (0, 0, 2, 4)\n- Zeile 3 minus 3·Zeile 1: (0, 0, 2, 4)\n- Jetzt hat Spalte 2 ab Zeile 2 nur Nullen. Also kein Pivot, ich gehe zu Spalte 3 und bleibe in Zeile 2.\n- Zeile 3 minus Zeile 2: (0, 0, 0, 0)\n\n$$\nU = \\begin{bmatrix} 1 & 2 & 2 & 2 \\\\ 0 & 0 & 2 & 4 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}\n$$\n\n**Pivots:** 1 (Spalte 1) und 2 (Spalte 3).\n**Pivotspalten:** Spalte 1 und 3. **Freie Spalten:** Spalte 2 und 4.\n**Rang:** $r = 2$.\n\n**Kurzer Check:** In $A$ ist Spalte 2 = 2·Spalte 1, das passt zur freien Spalte 2. Spalte 4 = −2·Spalte 1 + 2·Spalte 3 (erste Komponente: −2 + 4 = 2, zweite: −4 + 12 = 8, dritte: −6 + 16 = 10). Das passt zur freien Spalte 4.\n\nHabe ich das richtig verstanden, dass die Nullzeile in $U$ nicht zum Rang zählt, weil sie keinen Pivot hat?",
+      "coach": [
+        "Alles richtig gerechnet, und die Begründung beim Überspringen stimmt genau: Spalte 2 hat ab Zeile 2 nur Nullen, also gibt es dort kein Pivot, und du bleibst in Zeile 2 für Spalte 3. Dein Spaltencheck passt auch, freie Spalten sind Kombinationen der Pivotspalten davor.\n\n**Zu deiner Frage:** Ja. Der Rang ist die Anzahl der Pivots, und eine Nullzeile hat keins. Die Nullzeile sagt dir außerdem etwas: Eine Zeile von $A$ war eine Linearkombination anderer Zeilen, und die Elimination hat genau diese Kombination abgezogen. In deinem Beispiel hast du gerechnet: (Zeile 3 − 3·Zeile 1) − (Zeile 2 − 2·Zeile 1) = 0. Daraus folgt: **Zeile 3 = Zeile 1 + Zeile 2** von $A$. Prüf es kurz nach: $(1,2,2,2) + (2,4,6,8) = (3,6,8,10)$ ✓.\n\nDiese Aufgabe hast du sicher gelöst. Für das ganze Lernziel fehlen noch drei Dinge: eine Elimination mit **Zeilenvertauschung**, das Ablesen der Zeilenkombination aus einer Nullzeile und die Frage, was Zeilenumformungen erhalten und was nicht. Dazu eine neue Aufgabe:\n\n$$\nB = \\begin{bmatrix} 0 & 0 & 1 & 2 \\\\ 1 & 3 & 1 & 1 \\\\ 2 & 6 & 3 & 4 \\end{bmatrix}\n$$\n\n1. Bring $B$ auf Zeilenstufenform $U$ und schreib die Schritte dazu.\n2. Nenne die Pivots, die Pivotspalten, die freien Spalten und den Rang.\n3. Falls eine Nullzeile entsteht: Welche Zeile von $B$ ist welche Kombination der anderen Zeilen?\n4. Haben $B$ und $U$ denselben Nullraum? Haben sie denselben Spaltenraum? Begründe beides kurz, beim Spaltenraum gern mit einem konkreten Vektor."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 15.2,
+        "learner": 7.2
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe B**\n\n**1. Schritte:**\n- Zeile 1 ↔ Zeile 2 tauschen, weil der Eintrag oben links 0 ist. Es entsteht (1, 3, 1, 1), (0, 0, 1, 2), (2, 6, 3, 4).\n- Zeile 3 − 2·Zeile 1: (0, 0, 1, 2)\n- Spalte 2 hat ab Zeile 2 nur Nullen, also kein Pivot. Ich gehe zu Spalte 3 und bleibe in Zeile 2.\n- Zeile 3 − Zeile 2: (0, 0, 0, 0)\n\n$$\nU = \\begin{bmatrix} 1 & 3 & 1 & 1 \\\\ 0 & 0 & 1 & 2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}\n$$\n\n**2.** Die Pivots sind 1 (Spalte 1) und 1 (Spalte 3). Die Pivotspalten sind Spalte 1 und 3, die freien Spalten Spalte 2 und 4. Der Rang ist $r = 2$.\n\n**3. Zeilenkombination:** Nach dem Tausch war Zeile 1 die alte Zeile 2 von $B$ und Zeile 2 die alte Zeile 1 von $B$. Gerechnet habe ich:\n(B₃ − 2·B₂) − B₁ = 0.\nAlso gilt **B₃ = 2·B₂ + B₁**.\nCheck: (0,0,1,2) + (2,6,2,2) = (2,6,3,4) ✓\n\n**4. Nullraum:** Ja, derselbe. Jede Zeilenumformung ist umkehrbar, also gilt $Bx = 0$ genau dann, wenn $Ux = 0$. Die Lösungen bleiben gleich.\nCheck mit den speziellen Lösungen aus $U$:\n- Für $x_2 = 1$, $x_4 = 0$ ist $x_3 = 0$ und $x_1 = -3$, also $(-3, 1, 0, 0)$. In $B$: Zeile 2 ergibt −3 + 3 = 0, Zeile 3 ergibt −6 + 6 = 0, Zeile 1 ergibt 0 ✓\n- Für $x_2 = 0$, $x_4 = 1$ ist $x_3 = -2$ und $x_1 = 1$, also $(1, 0, -2, 1)$. In $B$: Zeile 1 ergibt −2 + 2 = 0, Zeile 2 ergibt 1 − 2 + 1 = 0, Zeile 3 ergibt 2 − 6 + 4 = 0 ✓\n\n**Spaltenraum:** Nein, nicht derselbe. Die Zeilenumformungen mischen die Einträge innerhalb der Spalten.\nKonkret: Spalte 1 von $B$ ist $(0, 1, 2)^T$ und liegt im Spaltenraum von $B$. Jede Spalte von $U$ hat als dritte Komponente 0, also hat jede Kombination der Spalten von $U$ dritte Komponente 0. Der Vektor $(0,1,2)^T$ hat dritte Komponente 2 und liegt deshalb nicht im Spaltenraum von $U$.\nDie Dimension ist bei beiden 2, aber es sind verschiedene Ebenen.\n\nPasst das so? Insbesondere: Bleibt der Zeilenraum bei Zeilenumformungen erhalten, weil die Zeilen von $U$ nur Kombinationen der Zeilen von $B$ sind und man das umkehren kann?",
+      "coach": [
+        "Das passt alles:\n\n- **Elimination mit Zeilentausch** ist korrekt, und du hast richtig begründet, warum der Tausch nötig war.\n- **Spalte überspringen:** Du hast alle verfügbaren Zeilen geprüft, bevor du weitergegangen bist.\n- **Pivots, Pivotspalten, freie Spalten und Rang** stimmen.\n- **Zeilenkombination:** Du hast den Tausch beim Zurückrechnen sauber mitgeführt. $B_3 = B_1 + 2B_2$ ist richtig, und dein Check bestätigt es.\n- **Nullraum gleich, Spaltenraum verschieden:** Beides ist richtig begründet. Der Vektor $(0,1,2)^T$ ist ein treffendes Gegenbeispiel. Dass es zwei verschiedene Ebenen gleicher Dimension sind, ist eine gute Beobachtung.\n\n**Zu deiner Frage:** Ja, genau so. Jede Zeile von $U$ ist eine Linearkombination der Zeilen von $B$, also liegt $C(U^T)$ in $C(B^T)$. Weil jede Zeilenumformung umkehrbar ist, sind die Zeilen von $B$ umgekehrt auch Kombinationen der Zeilen von $U$. Damit sind beide Zeilenräume gleich. Praktisch heißt das: Die Nicht-Null-Zeilen von $U$, hier $(1,3,1,1)$ und $(0,0,1,2)$, bilden eine Basis des Zeilenraums von $B$. Die Pivotzeilen sind also eine Basis des Zeilenraums. Für den Spaltenraum gilt das nicht, dort nimmst du die Pivotspalten der ursprünglichen Matrix $B$.\n\nNach meiner Einschätzung beherrschst du damit **dieses Lernziel** („Die Pivots und den Rang einer rechteckigen Matrix bestimmen“), und es ist gespeichert. 🎉\n\nAls Nächstes ist 1 Lernkarte aus dieser Einheit fällig. Danach geht es mit den **Basislösungen von $A\\mathbf{x} = \\mathbf{0}$** weiter, und da kannst du direkt an deine Arbeit mit den freien Variablen anknüpfen. Sollen wir weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 12.4,
+        "learner": 13.3
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das war hilfreich, vor allem die Erklärung zum Zeilenraum und dass man für den Spaltenraum die Pivotspalten aus der ursprünglichen Matrix nimmt. Ja, lass uns weitermachen: Ich mache gern die fällige Lernkarte und danach mit den Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ weiter.",
+      "coach": [
+        "Gern. Aus dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben und dort auch bewerten.\n\nSchreib mir einfach, wenn du fertig bist. Dann geht es mit den Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "c4de9da1-bca0-535c-b913-8aa95bbe4f3c",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 5.3,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Lass uns jetzt mit den Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ weitermachen. Ich kenne schon die freien Variablen aus der Zeilenstufenform, und ich bin gespannt, wie ich daraus systematisch die Basislösungen bekomme.",
+      "coach": [
+        "Dein aktives Lernziel: Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen\n\nDas Wichtigste hast du in Aufgabe 4 schon gemacht, ohne den Namen zu kennen: Du hast eine freie Variable auf 1 gesetzt, die andere auf 0, und dann nach den Pivotvariablen aufgelöst. Die beiden Vektoren $(-3,1,0,0)$ und $(1,0,-2,1)$ waren die **Basislösungen** von $B$.\n\n**Das Verfahren:**\n1. Bring $A$ auf Zeilenstufenform $U$. Die Variablen zu Pivotspalten heißen **Pivotvariablen**, die übrigen **freie Variablen**.\n2. Für jede freie Variable: Setz sie auf **1** und alle anderen freien Variablen auf **0**. Dann löst du $U\\mathbf{x}=\\mathbf{0}$ durch Rückwärtseinsetzen nach den Pivotvariablen auf.\n3. So bekommst du genau **$n - r$** Basislösungen, eine pro freier Variable.\n\n**Warum das den ganzen Nullraum beschreibt:** Jeder Vektor in $N(A)$ ist eine Kombination $c_1\\mathbf{s}_1 + c_2\\mathbf{s}_2 + \\dots$ der Basislösungen. Die Koeffizienten musst du nicht ausrechnen, du liest sie direkt ab: Es sind die Werte, die der Vektor in seinen freien Positionen hat. Der Grund: Sind die freien Einträge festgelegt, dann legt das Rückwärtseinsetzen auch die Pivotvariablen eindeutig fest.\n\nBeispiel mit deinem $B$: Der Vektor $2\\cdot(-3,1,0,0) + 1\\cdot(1,0,-2,1) = (-5,2,-2,1)$ liegt im Nullraum. Seine freien Einträge sind $x_2 = 2$ und $x_4 = 1$, also genau die Koeffizienten. Er ist selbst aber keine Basislösung, weil er nicht das Muster „eine freie Variable 1, alle anderen 0“ hat.\n\n**Jetzt du:**\n\n$$\nU = \\begin{bmatrix} 1 & 2 & 2 & 4 & 1 \\\\ 0 & 0 & 1 & 3 & 2 \\end{bmatrix}\n$$\n\n1. Welche Variablen sind Pivotvariablen, welche frei? Wie viele Basislösungen erwartest du?\n2. Bestimme alle Basislösungen und schreib den Nullraum als Menge ihrer Linearkombinationen.\n3. Der Vektor $\\mathbf{v} = (-3, 2, 1, -1, 1)$ liegt im Nullraum. Schreib ihn als Kombination deiner Basislösungen, ohne ein Gleichungssystem zu lösen. Ist $\\mathbf{v}$ selbst eine Basislösung?\n4. Welche Basislösungen hat $A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\\\ 5 & 6 \\end{bmatrix}$, und wie sieht $N(A)$ aus?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 21.1,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1:** Die Pivotspalten von $U$ sind Spalte 1 und 3. Pivotvariablen sind also $x_1, x_3$, frei sind $x_2, x_4, x_5$. Mit $n=5$ und $r=2$ erwarte ich $n-r=3$ Basislösungen.\n\n**Aufgabe 2:** Die Gleichungen aus $U\\mathbf{x}=\\mathbf{0}$ lauten:\n- $x_1 + 2x_2 + 2x_3 + 4x_4 + x_5 = 0$\n- $x_3 + 3x_4 + 2x_5 = 0$\n\nDaraus folgt $x_3 = -3x_4 - 2x_5$ und $x_1 = -2x_2 - 2x_3 - 4x_4 - x_5$.\n\n- $x_2=1, x_4=0, x_5=0$: $x_3=0$, $x_1=-2$, also $\\mathbf{s}_1=(-2,1,0,0,0)$.\n- $x_2=0, x_4=1, x_5=0$: $x_3=-3$, $x_1=6-4=2$, also $\\mathbf{s}_2=(2,0,-3,1,0)$.\n- $x_2=0, x_4=0, x_5=1$: $x_3=-2$, $x_1=4-1=3$, also $\\mathbf{s}_3=(3,0,-2,0,1)$.\n\nCheck für $\\mathbf{s}_2$: Zeile 1 ergibt $2-6+4=0$, Zeile 2 ergibt $-3+3=0$ ✓. Check für $\\mathbf{s}_3$: Zeile 1 ergibt $3-4+1=0$, Zeile 2 ergibt $-2+2=0$ ✓. Check für $\\mathbf{s}_1$: Zeile 1 ergibt $-2+2=0$, Zeile 2 ergibt $0$ ✓.\n\n$N(A)=\\{c_1\\mathbf{s}_1+c_2\\mathbf{s}_2+c_3\\mathbf{s}_3 \\mid c_1,c_2,c_3\\in\\mathbb{R}\\}$\n\n**Aufgabe 3:** Die freien Einträge von $\\mathbf{v}=(-3,2,1,-1,1)$ sind $x_2=2$, $x_4=-1$ und $x_5=1$. Das sind die Koeffizienten, also $\\mathbf{v}=2\\mathbf{s}_1-\\mathbf{s}_2+\\mathbf{s}_3$.\n\nCheck: $(-4,2,0,0,0)+(-2,0,3,-1,0)+(3,0,-2,0,1)=(-3,2,1,-1,1)$ ✓\n\n$\\mathbf{v}$ ist keine Basislösung, denn seine freien Einträge sind $(2,-1,1)$ und nicht eine 1 mit lauter Nullen.\n\n**Aufgabe 4:** Elimination bei $A$:\n- Zeile 2 − 3·Zeile 1: $(0,-2)$\n- Zeile 3 − 5·Zeile 1: $(0,-4)$\n- Zeile 3 − 2·Zeile 2: $(0,0)$\n\n$U=\\begin{bmatrix}1&2\\\\0&-2\\\\0&0\\end{bmatrix}$ hat zwei Pivots, also ist $r=2$. Beide Spalten sind Pivotspalten und es gibt keine freie Variable. Wegen $n-r=0$ gibt es keine Basislösungen, und $N(A)=\\{\\mathbf{0}\\}$ enthält nur den Nullvektor. Das passt dazu, dass die beiden Spalten $(1,3,5)^T$ und $(2,4,6)^T$ keine Vielfachen voneinander sind.\n\nStimmt es, dass der Nullraum immer nur $\\{\\mathbf{0}\\}$ ist, wenn der Rang gleich der Spaltenzahl ist?",
+      "coach": [
+        "Alles richtig, und sauber gegengeprüft:\n\n- **Pivot- und freie Variablen** sowie die erwartete Anzahl $n-r=3$ stimmen.\n- **Basislösungen:** Alle drei sind korrekt, und du hast jede an $U$ geprüft. Der Nullraum ist richtig als Menge aller Linearkombinationen beschrieben.\n- **Koeffizienten ablesen:** Du hast $\\mathbf{v} = 2\\mathbf{s}_1 - \\mathbf{s}_2 + \\mathbf{s}_3$ direkt aus den freien Einträgen gewonnen und richtig begründet, warum $\\mathbf{v}$ keine Basislösung ist.\n- **Fall ohne freie Variablen:** Du hast richtig geschlossen, dass es keine Basislösungen gibt und $N(A) = \\{\\mathbf{0}\\}$ ist.\n\n**Zu deiner Frage:** Ja. Ist $r = n$, dann hat jede Spalte ein Pivot, und es gibt keine freie Variable. Rückwärtseinsetzen erzwingt dann $x_n = 0$, danach $x_{n-1} = 0$ und so weiter bis $x_1 = 0$. Es gilt auch die Umkehrung: Ist $N(A) = \\{\\mathbf{0}\\}$, dann gibt es keine freie Variable, denn jede freie Variable würde eine Basislösung ungleich null liefern. Also gilt **$N(A) = \\{\\mathbf{0}\\} \\iff r = n$**, das heißt, die Spalten sind linear unabhängig. Bei deinem $3\\times 2$-Beispiel ist genau das der Fall.\n\nNach meiner Einschätzung beherrschst du damit **dieses Lernziel** („Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen“), und es ist gespeichert. 🎉\n\nAls Nächstes ist wieder 1 Lernkarte aus dieser Einheit fällig. Danach geht es mit der **reduzierten Zeilenstufenform $R$** weiter: Dort liest du die Basislösungen ganz ohne Rückwärtseinsetzen ab. Machen wir weiter, oder möchtest du vorher noch etwas fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.7,
+        "learner": 12.6
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! Deine Fortschritte sind gespeichert. Wenn du weitermachen möchtest, starte einfach auf skillpilot.com wieder mit „Lernen starten“. Bis bald! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.4
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Bevor wir weitermachen: In dieser Einheit ist **1 Lernkarte** fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann geht es mit deinem aktiven Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "c4de9da1-bca0-535c-b913-8aa95bbe4f3c",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "4e361263-14a5-5100-a819-7607d88a0f1f",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.1
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Lass uns jetzt mit meinem aktiven Lernziel weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Matrix auf $R$ reduzieren und die Basislösungen ablesen\n\n**Worum es geht:** Du kannst Basislösungen von $A\\mathbf{x}=\\mathbf{0}$ schon durch Rückwärtseinsetzen bestimmen. Jetzt machst du die Matrix so sauber, dass du die Basislösungen direkt ablesen kannst, ganz ohne Einsetzen.\n\n**Von $U$ nach $R$:** Du brauchst nur zwei Arten von Zeilenoperationen:\n1. **Normieren:** Jede Pivotzeile durch ihr Pivot teilen, damit das Pivot $1$ wird.\n2. **Bereinigen:** Mit der Pivotzeile die Einträge **über** dem Pivot zu $0$ machen. Darunter stehen in $U$ schon Nullen.\n\n**Beispiel:**\n$$\nU = \\begin{bmatrix} 1 & -1 & 2 & 3 \\\\ 0 & -3 & 3 & -6 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}\n$$\nTeile Zeile 2 durch $-3$. Das ergibt $(0,1,-1,2)$. Addiere diese neue Zeile 2 zu Zeile 1:\n$$\nR = \\begin{bmatrix} 1 & 0 & 1 & 5 \\\\ 0 & 1 & -1 & 2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}\n= \\begin{bmatrix} I & F \\\\ 0 & 0 \\end{bmatrix},\\quad F = \\begin{bmatrix} 1 & 5 \\\\ -1 & 2 \\end{bmatrix}\n$$\n\n**Ablesen:** $R\\mathbf{x}=\\mathbf{0}$ bedeutet: Pivotvariablen $= -F\\cdot$ freie Variablen. Die Basislösungen sind deshalb die Spalten von\n$$\nN = \\begin{bmatrix} -F \\\\ I \\end{bmatrix} = \\begin{bmatrix} -1 & -5 \\\\ 1 & -2 \\\\ 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\n$$\nDie Nullzeile trägt nichts bei.\n\n**Wenn die Pivotspalten nicht vorne stehen:** Die Regel gilt trotzdem. In jeder Basislösung steht bei der zugehörigen freien Variable eine $1$, bei den anderen freien Variablen eine $0$. Bei den Pivotvariablen stehen die **negierten** Einträge dieser freien Spalte von $R$.\n\n---\n\n**Deine Aufgabe:**\n$$\nU = \\begin{bmatrix} 2 & 6 & 4 & 2 \\\\ 0 & 0 & -1 & 3 \\end{bmatrix}\n$$\na) Bring $U$ auf die reduzierte Zeilenstufenform $R$ und gib deine Schritte an.\nb) Welche Variablen sind Pivotvariablen, welche sind frei?\nc) Lies die Basislösungen direkt an $R$ ab und prüfe sie, indem du $R$ mit jeder davon multiplizierst.\n\nWenn du irgendwo hängst oder eine Frage hast, melde dich einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 17.5,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Schritte:**\n- Zeile 1 durch 2 teilen: (1, 3, 2, 1)\n- Zeile 2 durch −1 teilen: (0, 0, 1, −3)\n- Zeile 1 − 2·Zeile 2, um über dem Pivot in Spalte 3 eine 0 zu bekommen: (1, 3, 2, 1) − (0, 0, 2, −6) = (1, 3, 0, 7)\n\n$$\nR = \\begin{bmatrix} 1 & 3 & 0 & 7 \\\\ 0 & 0 & 1 & -3 \\end{bmatrix}\n$$\n\n**b)** Die Pivotspalten sind Spalte 1 und 3, also sind $x_1, x_3$ Pivotvariablen. Frei sind $x_2$ und $x_4$. Mit $n=4$ und $r=2$ erwarte ich $n-r=2$ Basislösungen.\n\n**c) Ablesen:** Aus $R\\mathbf{x}=\\mathbf{0}$ folgt $x_1 = -3x_2 - 7x_4$ und $x_3 = 3x_4$. Die Pivotvariablen sind also die negierten Einträge der freien Spalten von $R$.\n\n- Für $x_2=1, x_4=0$: $x_1=-3$, $x_3=0$, also $\\mathbf{s}_1=(-3,1,0,0)$.\n- Für $x_2=0, x_4=1$: $x_1=-7$, $x_3=3$, also $\\mathbf{s}_2=(-7,0,3,1)$.\n\n**Probe mit $R$:**\n- $R\\mathbf{s}_1$: Zeile 1: $-3+3=0$, Zeile 2: $0$ ✓\n- $R\\mathbf{s}_2$: Zeile 1: $-7+0+0+7=0$, Zeile 2: $3-3=0$ ✓\n\nZur Sicherheit auch mit dem ursprünglichen $U$: $U\\mathbf{s}_2$ ergibt in Zeile 1 $2\\cdot(-7)+0+4\\cdot3+2=-14+12+2=0$ und in Zeile 2 $-3+3=0$ ✓.\n\nHabe ich das richtig verstanden, dass die Pivotspalten hier nicht die Einheitsmatrix $I$ vorne bilden, ich aber trotzdem die Regel „negierte freie Spalte bei den Pivotpositionen\" benutzen darf?",
+      "coach": [
+        "**Diese Aufgabe hast du vollständig richtig gelöst.**\n\n- **a)** Die Schritte stimmen. Du hast zuerst beide Pivotzeilen normiert und dann mit Zeile 2 die $2$ über dem Pivot in Spalte 3 entfernt. Die Reihenfolge ist anders als in meinem Beispiel, aber genauso gültig. $R$ ist korrekt.\n- **b)** Pivotvariablen $x_1, x_3$, freie Variablen $x_2, x_4$. Auch die Erwartung $n-r=2$ ist richtig.\n- **c)** $\\mathbf{s}_1=(-3,1,0,0)$ und $\\mathbf{s}_2=(-7,0,3,1)$ sind richtig. Die Proben mit $R$ und zusätzlich mit $U$ sind sauber.\n\n**Zu deiner Frage:** Ja, genau so ist es. Die Einheitsmatrix $I$ steckt trotzdem in $R$, nur verteilt auf die Pivotspalten 1 und 3. Dort steht $\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$. Würdest du die Spalten so umsortieren, dass die Pivotspalten vorne stehen, hättest du genau $\\begin{bmatrix} I & F\\end{bmatrix}$ mit $F=\\begin{bmatrix}3&7\\\\0&-3\\end{bmatrix}$. Die Regel „negierte freie Spalte an den Pivotpositionen, $1$ und $0$ an den freien Positionen“ ist genau diese Blockregel, nur ohne Umsortieren. Wichtig ist, die negierten Einträge an die richtigen Stellen zu setzen: Den Eintrag aus Pivotzeile 1 bekommt $x_1$, den aus Pivotzeile 2 bekommt $x_3$. Das hast du richtig gemacht.\n\n**Was für dieses Lernziel noch fehlt:** der Fall, in dem die Pivotspalten **vorne** stehen und $R$ eine **Nullzeile** hat. Dort liest du die Basislösungen über die Blockform $R=\\begin{bmatrix} I & F \\\\ 0 & 0\\end{bmatrix}$ und $N=\\begin{bmatrix} -F \\\\ I\\end{bmatrix}$ ab.\n\n---\n\n**Nächste Aufgabe:**\n$$\nU = \\begin{bmatrix} 2 & 4 & 6 & 2 \\\\ 0 & 3 & -3 & 6 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}\n$$\na) Bring $U$ auf $R$ und gib deine Schritte an.\nb) Schreib $R$ in der Blockform $\\begin{bmatrix} I & F \\\\ 0 & 0 \\end{bmatrix}$: Gib $I$ und $F$ konkret an und sag, wofür der untere Nullblock steht.\nc) Stell die Nullraummatrix $N$ auf und prüfe, dass $RN$ die Nullmatrix ist."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 16.1,
+        "learner": 6.9
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Schritte:**\n- Zeile 1 durch 2 teilen: (1, 2, 3, 1)\n- Zeile 2 durch 3 teilen: (0, 1, −1, 2)\n- Zeile 1 − 2·Zeile 2, um über dem Pivot in Spalte 2 eine 0 zu bekommen: (1, 2, 3, 1) − (0, 2, −2, 4) = (1, 0, 5, −3)\n- Zeile 3 bleibt (0, 0, 0, 0)\n\n$$\nR = \\begin{bmatrix} 1 & 0 & 5 & -3 \\\\ 0 & 1 & -1 & 2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}\n$$\n\n**b) Blockform:** Die Pivotspalten sind Spalte 1 und 2, sie stehen vorne. Also ist $R=\\begin{bmatrix} I & F \\\\ 0 & 0 \\end{bmatrix}$ mit\n\n$$\nI = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix},\\quad F = \\begin{bmatrix} 5 & -3 \\\\ -1 & 2 \\end{bmatrix}\n$$\n\nDer untere Nullblock ist die Nullzeile. Sie steht für die Gleichung $0=0$, also für keine Bedingung an $\\mathbf{x}$. Sie bedeutet, dass eine Zeile von $A$ eine Kombination der anderen war. Der Rang ist $r=2$.\n\n**c) Nullraummatrix:** Die Pivotvariablen sind $x_1, x_2$, frei sind $x_3, x_4$. Mit $-F=\\begin{bmatrix} -5 & 3 \\\\ 1 & -2 \\end{bmatrix}$ ist\n\n$$\nN = \\begin{bmatrix} -F \\\\ I \\end{bmatrix} = \\begin{bmatrix} -5 & 3 \\\\ 1 & -2 \\\\ 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\n$$\n\nDie Basislösungen sind $\\mathbf{s}_1=(-5,1,1,0)$ und $\\mathbf{s}_2=(3,-2,0,1)$.\n\n**Probe $RN$:**\n- $R\\mathbf{s}_1$: Zeile 1: $-5+0+5+0=0$, Zeile 2: $1-1+0=0$, Zeile 3: $0$ ✓\n- $R\\mathbf{s}_2$: Zeile 1: $3+0+0-3=0$, Zeile 2: $-2+0+2=0$, Zeile 3: $0$ ✓\n\nAlso ist $RN=0$. Zur Sicherheit auch mit dem ursprünglichen $U$:\n- $U\\mathbf{s}_1$: Zeile 1: $-10+4+6+0=0$, Zeile 2: $3-3=0$ ✓\n- $U\\mathbf{s}_2$: Zeile 1: $6-8+0+2=0$, Zeile 2: $-6+0+6=0$ ✓\n\nPasst es, dass $RN=0$ im Blockformat so herauskommt, weil $I\\cdot(-F)+F\\cdot I=-F+F=0$ gilt?",
+      "coach": [
+        "**Diese Aufgabe ist komplett richtig.**\n\n- **a)** Die Schritte und $R$ stimmen. Du hast normiert, dann über dem Pivot in Spalte 2 bereinigt, und die Nullzeile bleibt am Ende stehen.\n- **b)** $I$ und $F$ sind richtig benannt. Auch die Deutung der Nullzeile ist richtig: Sie entspricht $0=0$, also keiner Bedingung an $\\mathbf{x}$. Sie zeigt, dass eine Zeile von dem abhing, was die anderen schon geliefert haben.\n- **c)** $N=\\begin{bmatrix}-F\\\\ I\\end{bmatrix}$ ist korrekt. Deine Proben mit $R$ und mit $U$ gehen sauber auf.\n\n**Zu deiner Frage:** Ja, genau das ist der Grund. Wenn du $R$ und $N$ als Blöcke multiplizierst, ergibt sich\n$$\nRN=\\begin{bmatrix} I & F \\\\ 0 & 0\\end{bmatrix}\\begin{bmatrix}-F\\\\ I\\end{bmatrix}=\\begin{bmatrix} I(-F)+F\\,I \\\\ 0\\cdot(-F)+0\\cdot I\\end{bmatrix}=\\begin{bmatrix}-F+F\\\\0\\end{bmatrix}=\\begin{bmatrix}0\\\\0\\end{bmatrix}\n$$\nDaran sieht man, warum $N$ immer funktioniert, ohne dass man nachrechnen muss. Die Nullzeile liefert in der Blockrechnung automatisch $0$, also trägt sie nichts bei.\n\nDu hast beide Fälle selbstständig gelöst: Pivotspalten verteilt und Pivotspalten vorne mit Nullzeile. Du hast sauber reduziert und die Basislösungen richtig abgelesen. Nach meiner Einschätzung beherrschst du damit **dieses Lernziel**, und es ist **gespeichert**. 🎉\n\n**Als Nächstes:** Zuerst ist wieder **1 Lernkarte** dieser Einheit fällig. Danach folgt die **Abschlussaufgabe · Pivots, Basislösungen und $R$**.\n\nWollen wir weitermachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "5667e9bb-18d3-5cb6-9c98-ae57d63ff072"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 11.3,
+        "learner": 10.1
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das war hilfreich, besonders die Blockrechnung, die zeigt, warum $RN=0$ immer gilt. Ja, lass uns weitermachen: Ich mache gern zuerst die fällige Lernkarte und danach die Abschlussaufgabe zu Pivots, Basislösungen und $R$.",
+      "coach": [
+        "Die **1 fällige Lernkarte** liegt jetzt im Kartenfenster für dich bereit.\n\nSag Bescheid, wenn du fertig bist. Danach starten wir die **Abschlussaufgabe · Pivots, Basislösungen und $R$**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "c4de9da1-bca0-535c-b913-8aa95bbe4f3c",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 3.9,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Lass uns jetzt mit der Abschlussaufgabe zu Pivots, Basislösungen und $R$ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Pivots, Basislösungen und $R$\n\nDiese Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie einmal gesammelt ab. Vorher prüfe ich nichts und gebe keine Hinweise. Du kannst maximal **15 Punkte** erreichen, und es gibt keine Zeitvorgabe.\n\n---\n\nDie Teilaufgaben 1 bis 3 verwenden\n$$\nA = \\begin{bmatrix} 1 & 3 & -2 & 0 \\\\ -2 & -4 & 6 & -4 \\\\ 1 & 5 & 0 & q \\end{bmatrix}\n$$\n\n**1.** Bringe $A$ durch Elimination auf eine Matrix $U$ in Zeilenstufenform und gib die Multiplikatoren $\\ell_{ij}$ an, also jeweils das Vielfache von Zeile $j$, das von Zeile $i$ subtrahiert wird. Zeige an deinen Zeilen, wo du bei der Pivotsuche eine Spalte überspringen musst, warum und in welcher Zeile und Spalte du weitersuchst. Punkte für die Stufenform setzen die Zeilenrechnung und den Grund für das Überspringen voraus. Für welches $q$ hat $A$ den Rang $2$, und welchen Rang hat die Matrix für jedes andere $q$? Zeige an deiner Stufenform für beide Fälle, welche Spalten Pivotspalten und welche frei sind. Schreibe für das $q$ mit Rang $2$ Zeile 3 von $A$ als Linearkombination der ursprünglichen Zeilen 1 und 2 von $A$. Leite sie aus deinen Schritten her oder prüfe sie an den Ausgangszeilen. Warum haben $A$ und $U$ denselben Nullraum?\n\n**2.** Nimm das $q$ mit Rang $2$. Nenne die Pivotvariablen und die freien Variablen oder kennzeichne ihre Rollen eindeutig in deiner Rechnung. Leite die Basislösungen aus den Pivotgleichungen deiner Stufenform her. Zeige, welche freien Werte du dafür verwendest, und begründe, warum die Linearkombinationen dieser Lösungen ganz $N(A)$ ergeben. Wie viele Basislösungen gibt es für jedes andere $q$? Gib sie an.\n\n**3.** Bringe für das $q$ mit Rang $2$ die Matrix $U$ auf $R$. Gib $F$ an. Zeige, wie du beide Spalten der Nullraummatrix $N$ an diesem $F$ abliest, und ordne sie den Basislösungen aus Teilaufgabe 2 zu. Eine $2\\times 4$-Matrix $\\widetilde{R}$ in reduzierter Zeilenstufenform hat keine Nullzeile und genau die beiden Basislösungen $(3, 1, 0, 0)$ und $(-4, 0, 5, 1)$. Bestimme die Pivotspalten von $\\widetilde{R}$ und die Matrix $\\widetilde{R}$ selbst. Begründe beides.\n\nZum Bestehen brauchst du die Zeilenrechnung mit dem Grund für das Überspringen, die Herleitung beider Basislösungen mit dem Vollständigkeitsnachweis sowie die Reduktion, das Ablesen von $N$ und die begründete Rekonstruktion. Eine Rechnung kann mehrere Fragen beantworten.\n\nGib jede Begründung in einem Satz an, der die Zeilen, Spalten oder Variablen der Aufgabe nennt. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, sobald du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 14.4,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Abgabe Abschlussaufgabe**\n\n## Teilaufgabe 1\n\n**Elimination:**\n- Zeile 2 + 2·Zeile 1 ergibt (0, 2, 2, −4). Der Multiplikator ist $\\ell_{21} = -2$.\n- Zeile 3 − 1·Zeile 1 ergibt (0, 2, 2, q). Der Multiplikator ist $\\ell_{31} = 1$.\n- Spalte 2 hat in Zeile 2 den Pivot 2. Zeile 3 − 1·Zeile 2 ergibt (0, 0, 0, q+4). Der Multiplikator ist $\\ell_{32} = 1$.\n- **Überspringen:** In Spalte 3 steht ab Zeile 3 nur die 0. Dort gibt es also kein Pivot. Ich suche in Zeile 3 weiter, also in Spalte 4.\n\n$$U = \\begin{bmatrix} 1 & 3 & -2 & 0 \\\\ 0 & 2 & 2 & -4 \\\\ 0 & 0 & 0 & q+4 \\end{bmatrix}$$\n\n**Rang:**\n- Für $q = -4$ ist Zeile 3 von $U$ eine Nullzeile. Es gilt $r = 2$, die Pivotspalten sind 1 und 2, die freien Spalten sind 3 und 4.\n- Für $q \\neq -4$ hat Spalte 4 in Zeile 3 das Pivot $q+4$. Es gilt $r = 3$, die Pivotspalten sind 1, 2 und 4, die freie Spalte ist 3.\n\n**Zeilenkombination für $q = -4$:**\n- Die Nullzeile entsteht so: $A_3 - A_1 - (A_2 + 2A_1) = 0$.\n- Also gilt $A_3 = 3A_1 + A_2$.\n- Check: $(3,9,-6,0) + (-2,-4,6,-4) = (1,5,0,-4)$ ✓\n\n**Nullraum:** Jede Zeilenumformung ist umkehrbar. Deshalb gilt $A\\mathbf{x} = 0$ genau dann, wenn $U\\mathbf{x} = 0$.\n\n## Teilaufgabe 2\n\n**Rang 2 ($q = -4$):** Die Pivotvariablen sind $x_1, x_2$, die freien Variablen sind $x_3, x_4$.\n\nDie Pivotgleichungen aus $U$ lauten:\n- $2x_2 + 2x_3 - 4x_4 = 0$, also $x_2 = -x_3 + 2x_4$\n- $x_1 + 3x_2 - 2x_3 = 0$, also $x_1 = -3x_2 + 2x_3 = 5x_3 - 6x_4$\n\nDie freien Werte und die zugehörigen Basislösungen:\n- $x_3 = 1,\\ x_4 = 0$ ergibt $x_2 = -1$ und $x_1 = 5$, also $\\mathbf{s}_1 = (5, -1, 1, 0)$.\n- $x_3 = 0,\\ x_4 = 1$ ergibt $x_2 = 2$ und $x_1 = -6$, also $\\mathbf{s}_2 = (-6, 2, 0, 1)$.\n\n**Probe mit $A$:**\n- $A\\mathbf{s}_1$: $5-3-2 = 0$, $-10+4+6 = 0$, $5-5 = 0$ ✓\n- $A\\mathbf{s}_2$: $-6+6 = 0$, $12-8-4 = 0$, $-6+10-4 = 0$ ✓\n\n**Vollständigkeit:** Sei $\\mathbf{x} \\in N(A)$ mit den freien Einträgen $x_3, x_4$. Dann liegt $\\mathbf{x} - x_3\\mathbf{s}_1 - x_4\\mathbf{s}_2$ ebenfalls in $N(A)$ und hat in $x_3$ und $x_4$ beide den Wert 0. Rückwärtseinsetzen in den Pivotgleichungen erzwingt dann $x_2 = 0$ und $x_1 = 0$. Also gilt $\\mathbf{x} = x_3\\mathbf{s}_1 + x_4\\mathbf{s}_2$, und die Linearkombinationen ergeben ganz $N(A)$.\n\n**Für $q \\neq -4$:** Es gilt $n - r = 4 - 3 = 1$, also gibt es genau eine Basislösung. Die freie Variable ist $x_3 = 1$.\n- Zeile 3 von $U$ liefert $(q+4)x_4 = 0$, also $x_4 = 0$.\n- Dann folgt $x_2 = -1$ und $x_1 = 5$.\n- Die Basislösung ist $(5, -1, 1, 0)$, unabhängig von $q$.\n\n## Teilaufgabe 3\n\n**Reduktion für $q = -4$:**\n- Zeile 2 durch 2 teilen ergibt (0, 1, 1, −2).\n- Zeile 1 − 3·Zeile 2 ergibt (1, 0, −5, 6).\n\n$$R = \\begin{bmatrix} 1 & 0 & -5 & 6 \\\\ 0 & 1 & 1 & -2 \\end{bmatrix},\\quad F = \\begin{bmatrix} -5 & 6 \\\\ 1 & -2 \\end{bmatrix}$$\n\n**Ablesen von $N$:**\n\n$$N = \\begin{bmatrix} -F \\\\ I \\end{bmatrix} = \\begin{bmatrix} 5 & -6 \\\\ -1 & 2 \\\\ 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$$\n\n- Spalte 1 von $N$ ist $(5,-1,1,0) = \\mathbf{s}_1$. Sie gehört zur freien Variable $x_3$.\n- Spalte 2 von $N$ ist $(-6,2,0,1) = \\mathbf{s}_2$. Sie gehört zur freien Variable $x_4$.\n\n**Rekonstruktion von $\\widetilde{R}$:**\n\n*Pivotspalten:* Die Basislösungen haben bei den freien Variablen das Muster (1,0) beziehungsweise (0,1). Die Positionen 2 und 4 zeigen dieses Muster: $(x_2, x_4) = (1,0)$ bei der ersten Lösung und $(0,1)$ bei der zweiten. Position 3 hat $(0, 5)$ und Position 1 hat $(3, -4)$. Diese beiden können also keine freien Positionen sein. Die freien Spalten sind daher 2 und 4, die Pivotspalten sind 1 und 3. Das passt zu $r = 2$, weil $\\widetilde{R}$ keine Nullzeile hat.\n\n*Matrix:* Die Pivotvariablen sind die negierten Einträge der freien Spalten von $\\widetilde{R}$.\n- Aus $\\mathbf{s}_1$ folgt $x_1 = 3$, also $\\widetilde{R}_{12} = -3$. Außerdem folgt $x_3 = 0$, also $\\widetilde{R}_{22} = 0$.\n- Aus $\\mathbf{s}_2$ folgt $x_1 = -4$, also $\\widetilde{R}_{14} = 4$. Außerdem folgt $x_3 = 5$, also $\\widetilde{R}_{24} = -5$.\n\n$$\\widetilde{R} = \\begin{bmatrix} 1 & -3 & 0 & 4 \\\\ 0 & 0 & 1 & -5 \\end{bmatrix}$$\n\n*Probe:*\n- $\\widetilde{R}(3,1,0,0)$: $3-3 = 0$ und $0$ ✓\n- $\\widetilde{R}(-4,0,5,1)$: $-4+4 = 0$ und $5-5 = 0$ ✓\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Bestanden mit **14,75 von 15 Punkten**. Nach meiner Einschätzung beherrschst du die **Abschlussaufgabe · Pivots, Basislösungen und $R$**, und sie ist **gespeichert**. 🎉\n\n## Bewertung im Einzelnen\n\n**Teilaufgabe 1: 5 von 5 Punkten**\n- **Elimination und Überspringen (3,25/3,25):** Die Zeilenrechnung stimmt, und alle drei Multiplikatoren $\\ell_{21}=-2$, $\\ell_{31}=1$, $\\ell_{32}=1$ sind richtig. Den Grund für das Überspringen hast du klar benannt: In Spalte 3 steht ab Zeile 3 nur die $0$. Weitergesucht wird in derselben Zeile in Spalte 4.\n- **Herleitung von $q=-4$ (0,5/0,5):** Du hast den letzten Pivotkandidaten $q+4$ gleich null gesetzt.\n- **Rang (0,25/0,25)** und **Pivotspalten und freie Spalten in beiden Fällen (0,5/0,5):** richtig.\n- **Zeilenkombination und Nullraum (0,5/0,5):** Du hast $A_3 = 3A_1 + A_2$ aus deinen Schritten hergeleitet und an den Originalzeilen geprüft. Die Begründung über umkehrbare Zeilenumformungen trägt.\n\n**Teilaufgabe 2: 5 von 5 Punkten**\n- **Beide Basislösungen (1,75 + 1,75):** Du hast sie sauber aus den Pivotgleichungen hergeleitet, mit den freien Werten $(1,0)$ und $(0,1)$. Dazu kommt deine Probe mit $A$.\n- **Vollständigkeit (1/1):** Dein Differenzargument ist ein korrekter Beweis. Alternativ zeigt die Musterlösung es direkt: Für beliebige $x_3=u$, $x_4=v$ ist $\\mathbf{x}=(5u-6v,\\,-u+2v,\\,u,\\,v)=u\\mathbf{s}_1+v\\mathbf{s}_2$. Das hattest du mit $x_1 = 5x_3 - 6x_4$ im Grunde auch schon dastehen.\n- **Fall $q\\neq-4$ (0,25 + 0,25):** Es gibt eine Basislösung. Zeile 3 erzwingt $x_4=0$, also wieder $(5,-1,1,0)$.\n\n**Teilaufgabe 3: 4,75 von 5 Punkten**\n- **Reduktion (1,5/1,5):** Zeile 2 halbieren und das Dreifache davon von Zeile 1 abziehen. Richtig.\n- **$R$ (0,5/0,75):** Das ist der einzige Abzug. $A$ ist eine $3\\times4$-Matrix, also ist auch $R$ eine $3\\times4$-Matrix. Bei dir fehlt die **Nullzeile unten**:\n  $$R = \\begin{bmatrix} 1 & 0 & -5 & 6 \\\\ 0 & 1 & 1 & -2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$$\n  $F$ selbst stimmt. Deshalb ist das nur ein kleiner Formfehler (−0,25).\n- **Ablesen von $N$ (1,5/1,5):** $N=\\begin{bmatrix}-F\\\\I\\end{bmatrix}$ mit den konkreten Zahlen ist richtig, und auch die Zuordnung zu $\\mathbf{s}_1$ und $\\mathbf{s}_2$ stimmt.\n- **Pivotwahl für $\\widetilde{R}$ (0,5/0,5):** Deine Begründung über das Muster $(1,0)$/$(0,1)$ an den Stellen 2 und 4 ist genau richtig. Deine Zusatzüberlegung zu den Stellen 1 und 3 ist ein schöner Ausschluss.\n- **$\\widetilde{R}$ (0,75/0,75):** Die freien Spalten $(-3,0)$ und $(4,-5)$ hast du aus den negierten Pivotwerten gewonnen, und die Probe passt.\n\n**Fazit:** Das war eine sehr starke, durchgängig sauber begründete Arbeit. Merk dir nur für die Zukunft: $R$ hat immer dieselbe Größe wie $A$, auch die Nullzeilen gehören dazu.\n\n---\n\nDamit hast du die ganze Einheit **Pivots, Basislösungen und $R$** abgeschlossen. Möchtest du noch Fragen zur Aufgabe oder zur Lösung klären, oder lieber mit einem neuen Abschnitt weiterlernen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+            "expectedStateVersion": 9,
+            "earnedPoints": 14.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 27.9,
+        "learner": 27.5
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung, das war sehr hilfreich. Den Hinweis mit der Nullzeile merke ich mir: $R$ hat immer dieselbe Größe wie $A$, also hier $3\\times 4$ mit der Nullzeile unten.\n\nEine offene Frage habe ich noch: Beim Block $\\widetilde{R}$ habe ich die Pivotspalten über das Muster $(1,0)$ und $(0,1)$ an den freien Positionen bestimmt. Ist die Rekonstruktion dadurch eindeutig, oder könnte es noch eine andere Matrix $\\widetilde{R}$ mit denselben Basislösungen geben?\n\nIch habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Wie geht es weiter?",
+      "coach": [
+        "## Zu deiner Frage: Ja, $\\widetilde{R}$ ist eindeutig.\n\nDafür gibt es zwei Gründe.\n\n**1. Die Pivotwahl ist erzwungen.** Für jede freie Variable gibt es eine Basislösung. Sie hat an der eigenen freien Stelle eine $1$ und an allen anderen freien Stellen eine $0$. Die freien Stellen müssen also gemeinsam das Muster einer Einheitsmatrix zeigen.\n- Bei $(3,1,0,0)$ und $(-4,0,5,1)$ erfüllt nur das Stellenpaar $\\{2,4\\}$ dieses Muster.\n- Stelle 1 hat $(3,-4)$ und Stelle 3 hat $(0,5)$. Beide passen nicht.\n- Es gibt zwei Basislösungen und $n=4$, also gilt $r=2$. Damit bleiben genau die Spalten 1 und 3 als Pivotspalten.\n\n**2. Die Einträge sind erzwungen.** In $R$ in reduzierter Form stehen in den Pivotspalten genau die Einheitsvektoren. Jede freie Spalte ist die negierte Spalte der Pivotwerte der zugehörigen Basislösung. Es bleibt also kein Eintrag frei wählbar.\n\n**Der tiefere Grund:** Die Basislösungen legen den Nullraum fest. Damit ist auch der Zeilenraum festgelegt: Er besteht aus allen Vektoren, die zu jedem Nullraumvektor orthogonal sind. Das lernst du später unter „Orthogonale Vektoren und Unterräume“. Zu einem gegebenen Zeilenraum gibt es genau eine reduzierte Zeilenstufenform ohne Nullzeilen.\n\nGenau deshalb sagt die Aufgabe „keine Nullzeile“. Sonst könnte man zum Beispiel noch eine $3\\times4$-Matrix mit angehängter Nullzeile bilden. Sie hätte denselben Nullraum, wäre aber eine andere Matrix. Das passt auch zu deinem Merksatz: Ohne Größenangabe ist $R$ nur bis auf solche Nullzeilen bestimmt.\n\n---\n\n## Wie es weitergeht\n\nMit der Einheit **Pivots, Basislösungen und $R$** bist du komplett fertig. Für heute ist kein Thema automatisch als Nächstes festgelegt, du kannst also einen neuen Abschnitt wählen. Inhaltlich bauen diese beiden am direktesten auf dem auf, was du gerade gemacht hast:\n\n- **Die allgemeine Lösung und der Rang:** Jetzt geht es um $A\\mathbf{x}=\\mathbf{b}$ statt nur um $A\\mathbf{x}=\\mathbf{0}$. Dabei nutzt du $R$ und die Basislösungen direkt weiter.\n- **Lösbarkeit und der Nullraum**\n\nWenn du lieber etwas anderes machen möchtest, sind zum Beispiel **Lineare Unabhängigkeit, Basis und Dimension**, **Die vier Unterräume** oder auch Themen aus Teil II wie **Orthogonale Vektoren und Unterräume** möglich.\n\nWelchen Abschnitt möchtest du als Nächstes angehen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 18.4,
+        "learner": 5
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, das ist jetzt klar: Die freien Stellen müssen das Einheitsmuster zeigen, und damit ist alles andere festgelegt.\n\nIch möchte gern weiterlernen und wähle **Die allgemeine Lösung und der Rang**, weil du es als direkten Anschluss empfiehlst und ich dort $R$ und die Basislösungen weiterverwenden kann.",
+      "coach": [
+        "Dein aktives Lernziel: Die allgemeine Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$ angeben\n\n**Worum es geht:** Bisher hast du $A\\mathbf{x}=\\mathbf{0}$ gelöst. Jetzt kommt eine rechte Seite $\\mathbf{b}$ dazu. Dabei stellen sich zwei Fragen: *Für welche $\\mathbf{b}$ gibt es überhaupt eine Lösung?* Und wenn es eine gibt: *Wie sehen alle Lösungen aus?*\n\n**1. Lösbarkeit.** Du eliminierst in der erweiterten Matrix $\\begin{bmatrix} A & \\mathbf{b}\\end{bmatrix}$. Jede Zeilenumformung wendest du also auch auf $\\mathbf{b}$ an. Entsteht links eine Nullzeile, steht rechts ein Ausdruck in $b_1, b_2, b_3$. Er muss $0$ sein, sonst steht dort $0 = $ etwas ungleich null, und es gibt keine Lösung. Jede Nullzeile liefert so eine Bedingung an $\\mathbf{b}$.\n\n**2. Eine Lösung finden.** Sind die Bedingungen erfüllt, setzt du alle freien Variablen gleich $0$ und löst nach den Pivotvariablen auf. In $\\begin{bmatrix} R & \\mathbf{d}\\end{bmatrix}$ stehen diese Werte direkt in $\\mathbf{d}$. Das ist die **partikuläre Lösung** $\\mathbf{x}_p$.\n\n**3. Alle Lösungen.** Zu $\\mathbf{x}_p$ darfst du jedes $\\mathbf{x}_n$ aus dem Nullraum addieren:\n$$A(\\mathbf{x}_p+\\mathbf{x}_n)=\\mathbf{b}+\\mathbf{0}=\\mathbf{b}$$\nUmgekehrt hat jede Lösung diese Form, denn $A(\\mathbf{x}-\\mathbf{x}_p)=\\mathbf{0}$. Also gilt:\n$$\\mathbf{x} = \\mathbf{x}_p + c_1\\mathbf{s}_1 + c_2\\mathbf{s}_2 + \\dots$$\nVor $\\mathbf{x}_p$ steht dabei **keine** Konstante. Geometrisch ist die Lösungsmenge der Nullraum, um $\\mathbf{x}_p$ verschoben. Für $\\mathbf{b}\\neq\\mathbf{0}$ geht sie nicht durch den Ursprung.\n\n**Kleines Beispiel:** $x+y=1$ und $2x+2y=2$. Die zweite Zeile minus 2-mal die erste ergibt links eine Nullzeile und rechts $2-2\\cdot1=0$. Die Bedingung ist also erfüllt. Mit $y=0$ (frei) folgt $x=1$, also ist $\\mathbf{x}_p=(1,0)$. Der Nullraum ist die Gerade $x+y=0$ mit $\\mathbf{s}=(-1,1)$. Damit ist die allgemeine Lösung\n$$\\mathbf{x}=(1,0)+c(-1,1)$$\nDas ist die Gerade $x+y=1$, parallel zur Nullraumgeraden.\n\n---\n\n**Deine Aufgabe:** Du nimmst die Matrix aus deiner Abschlussaufgabe, mit $q=-4$:\n$$\nA = \\begin{bmatrix} 1 & 3 & -2 & 0 \\\\ -2 & -4 & 6 & -4 \\\\ 1 & 5 & 0 & -4 \\end{bmatrix}\n$$\na) Eliminiere $\\begin{bmatrix} A & \\mathbf{b}\\end{bmatrix}$ mit $\\mathbf{b}=(b_1,b_2,b_3)$. Für welche $\\mathbf{b}$ ist $A\\mathbf{x}=\\mathbf{b}$ lösbar?\nb) Ist das System für $\\mathbf{b}=(1,0,0)$ lösbar? Und für $\\mathbf{b}=(1,0,3)$?\nc) Bestimme für das lösbare $\\mathbf{b}$ die Form $\\begin{bmatrix} R & \\mathbf{d}\\end{bmatrix}$, die partikuläre Lösung $\\mathbf{x}_p$ und die allgemeine Lösung. Prüfe $\\mathbf{x}_p$ an $A$.\n\nDie Basislösungen aus der Abschlussaufgabe darfst du wiederverwenden."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "b79acd45-f20f-5935-a312-8f10a2113a02"
+            ],
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 25,
+        "learner": 3.7
+      }
+    }
+  ]
+}

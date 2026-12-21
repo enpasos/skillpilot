@@ -1,0 +1,1199 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "ca65d95e-b374-50e5-bcc4-ee6de16097c2",
+  "label": "u13-svd",
+  "title": "Singulärwertzerlegung",
+  "taskId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+  "contentSha256": "sha256:11604898ec5005031ecfaa0cdf697f86d02ae62a6500369985b57c5bb1636305",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 4 turn(s) (turn 0: ₁ ₂ ᵢ ᵀ ≥ √; turn 1: ᵢ ᵀ ₁ ₂ ² ≥ ⁻ ¹; turn 2: ₁ ᵀ ᵢ ⁻ ¹ ₂; turn 6: ≥)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "046830596e933590a02a516ab2bf1b6c58305e05",
+    "backendBuild": "046830596e933590a02a516ab2bf1b6c58305e05",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:18d1f04e8b2fd21d684d01464789832fc3f2b2178318ffeb40dba1c4fc0e9faa",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "68878913-a88e-5ff2-84ff-290d47629067",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+          "turn": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        3
+      ],
+      "stoppedAtGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        10,
+        11
+      ],
+      "presentedInTurn": 10,
+      "taskCoverage": 1,
+      "handedInTurn": 11,
+      "evaluatedInTurn": 11,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.008,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        11
+      ],
+      "earnedPoints": 15,
+      "maxPoints": 15,
+      "passingPoints": 12,
+      "passed": true,
+      "savedInTurn": 11,
+      "receipt": {
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "taskRevision": "sha256:ce493383f6f6dacb6374c0870e3e1e6e32eefa32c06325fa5be00e868e2f83e8",
+        "rubricRevision": "sha256:b93226f1c87ae371817ea66591a233b3088f41d6a8bb303aee7bf65ec5ca2c2e",
+        "fingerprint": "sha256:8264af62cdc04cb9a91b41147246a4f13bd8b7066e64525607ef598a71a94ff2",
+        "passedAt": "2026-12-21T09:04:33.653200Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        12,
+        13
+      ],
+      "nextGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 9,
+      "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 13,
+      "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+      "focusGoalIds": [
+        "ca65d95e-b374-50e5-bcc4-ee6de16097c2"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "dc750adf-de41-529b-8eb0-cd96d85253dc": false,
+        "099771da-10b1-57e1-9948-019c9341be2f": false
+      },
+      "closingTask": {
+        "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+      "focusGoalIds": [
+        "ca65d95e-b374-50e5-bcc4-ee6de16097c2"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "dc750adf-de41-529b-8eb0-cd96d85253dc": true,
+        "099771da-10b1-57e1-9948-019c9341be2f": false
+      },
+      "closingTask": {
+        "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+      "focusGoalIds": [
+        "ca65d95e-b374-50e5-bcc4-ee6de16097c2"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "dc750adf-de41-529b-8eb0-cd96d85253dc": true,
+        "099771da-10b1-57e1-9948-019c9341be2f": false
+      },
+      "closingTask": {
+        "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "focusGoalIds": [
+        "a8a56fa9-3f55-57fc-ab16-963750ebce0e"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "dc750adf-de41-529b-8eb0-cd96d85253dc": true,
+        "099771da-10b1-57e1-9948-019c9341be2f": true
+      },
+      "closingTask": {
+        "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 15,
+            "maxPoints": 15,
+            "passingPoints": 12,
+            "taskRevision": "sha256:ce493383f6f6dacb6374c0870e3e1e6e32eefa32c06325fa5be00e868e2f83e8",
+            "rubricRevision": "sha256:b93226f1c87ae371817ea66591a233b3088f41d6a8bb303aee7bf65ec5ca2c2e",
+            "fingerprint": "sha256:8264af62cdc04cb9a91b41147246a4f13bd8b7066e64525607ef598a71a94ff2",
+            "passedAt": "2026-12-21T09:04:33.653200Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "dc750adf-de41-529b-8eb0-cd96d85253dc": "Singulärwerte und Singulärvektoren einer Matrix bestimmen",
+    "099771da-10b1-57e1-9948-019c9341be2f": "Die vollständige SVD mit Basen der vier Unterräume angeben",
+    "639d7398-0e7c-525d-97da-e382fa58b3be": "Abschlussaufgabe · Singulärwertzerlegung",
+    "00c5180c-f41a-5a3e-84fa-65035cc042df": "Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "0f09b12e-b8b7-545a-8c14-cda9a88929d0": "Begründen, wann $A^{\\mathrm T}A$, Summen und Inverse positiv definit sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4603a52f-da4a-5b04-8282-0131cc1ee23c": "Positive und negative Eigenwerte anhand der Pivots zählen",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "567c2eec-eb0e-5824-ac06-7fe3a681994f": "Positive Definitheit einer symmetrischen Matrix prüfen",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "68878913-a88e-5ff2-84ff-290d47629067": "Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "c2fc0019-59a7-5882-872b-7ecb5c5ee124": "Eigenwerte durch $cI$ verschieben und allgemeine Matrixsummen untersuchen",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "9e3c9b4b-15fc-5f23-a093-99740da70dc2": "Verschiebungsvektor zwischen zwei Punkten berechnen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 2.1822,
+    "learnerUsd": 0.691,
+    "totalUsd": 2.8732
+  },
+  "durationSeconds": 353,
+  "startedAt": "2026-12-21T08:59:35.701Z",
+  "finishedAt": "2026-12-21T09:05:28.207Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Singulärwerte und Singulärvektoren einer Matrix bestimmen\n\nDarum geht es: Jede Matrix bildet bestimmte senkrechte Einheitsvektoren **v₁, v₂, …** (aus dem Zeilenraum) auf wieder senkrechte Vektoren **σᵢuᵢ** ab, also **Avᵢ = σᵢuᵢ**. Die Singulärwerte σᵢ sind die Streckfaktoren. Der Einheitskreis wird dabei zu einer Ellipse mit den Halbachsen σ₁u₁ und σ₂u₂.\n\n**So gehst du vor:**\n1. Bilde AᵀA, eine symmetrische Matrix. Ihre Eigenwerte λᵢ ≥ 0 sortierst du absteigend.\n2. Es gilt σᵢ = √λᵢ. Die normierten Eigenvektoren von AᵀA sind die vᵢ.\n3. Berechne **uᵢ = Avᵢ / σᵢ**, und zwar genau so. Wenn du die uᵢ getrennt aus AAᵀ bestimmst, kann das Vorzeichen falsch sein.\n4. Dann gilt A = UΣVᵀ.\n\nKurze Frage vorab: Hast du an diesem Lernziel schon gearbeitet und Teile davon gelöst? Dann sag mir kurz, welche. Sonst steig direkt hier ein:\n\n**Aufgabe:** Gegeben ist\nA = [[3, 0], [4, 5]] (erste Zeile 3, 0; zweite Zeile 4, 5).\n\na) Bestimme die Singulärwerte σ₁ ≥ σ₂ und die orthonormalen Vektoren v₁, v₂ sowie u₁, u₂ mit Avᵢ = σᵢuᵢ.\nb) Gib die Zerlegung A = UΣVᵀ an. Prüfe sie mit |det A| und mit der Summe der Quadrate aller Einträge.\nc) Welche Länge hat Ax höchstens und welche mindestens, wenn x ein Einheitsvektor ist? Für welche x wird das jeweils erreicht?\n\nDu kannst die Aufgabe am Stück lösen oder Schritt für Schritt mit mir. Wenn du zuerst ein durchgerechnetes Beispiel sehen willst, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 18.8
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich löse die Aufgabe am Stück.\n\n**a)**\nAᵀA = [[3,4],[0,5]]·[[3,0],[4,5]] = [[25,20],[20,25]]\n\nEigenwerte: (25−λ)² = 400, also λ = 25 ± 20, d.h. λ₁ = 45 und λ₂ = 5.\nSingulärwerte: σ₁ = √45 = 3√5 ≈ 6,708 und σ₂ = √5 ≈ 2,236.\n\nEigenvektoren von AᵀA:\n- λ = 45: (A−45E) hat die Zeilen (−20, 20), also v₁ = (1, 1)/√2.\n- λ = 5: (A−5E) hat die Zeilen (20, 20), also v₂ = (1, −1)/√2.\n\nEs gilt v₁·v₂ = 0, die beiden sind also orthonormal.\n\nJetzt uᵢ = Avᵢ/σᵢ:\n- Av₁ = (3, 9)/√2, also u₁ = (3, 9)/(√2·3√5) = (1, 3)/√10.\n- Av₂ = (3, −1)/√2, also u₂ = (3, −1)/(√2·√5) = (3, −1)/√10.\n\nKontrolle: u₁·u₂ = (3−3)/10 = 0, beide haben Länge 1 (1+9 = 10 und 9+1 = 10). ✓\n\n**b)**\nA = UΣVᵀ mit\nU = (1/√10)·[[1, 3],[3, −1]],\nΣ = diag(3√5, √5),\nV = (1/√2)·[[1, 1],[1, −1]] (die Spalten sind v₁ und v₂).\n\nPrüfung mit der Determinante: |det A| = |3·5 − 0·4| = 15 und σ₁σ₂ = 3√5·√5 = 15. ✓\nPrüfung mit den Quadratsummen: 3² + 0² + 4² + 5² = 50 und σ₁² + σ₂² = 45 + 5 = 50. ✓\n\n**c)**\nFür einen Einheitsvektor x gilt:\n- Höchstens ist |Ax| = σ₁ = 3√5 ≈ 6,71. Das wird für x = ±v₁ = ±(1, 1)/√2 erreicht.\n- Mindestens ist |Ax| = σ₂ = √5 ≈ 2,24. Das wird für x = ±v₂ = ±(1, −1)/√2 erreicht.\n\nDas passt zur Ellipse: Ihre Halbachsen haben die Längen 3√5 und √5.\n\nStimmt das so? Ich bin bei c) nicht ganz sicher, ob ich auch noch begründen sollte, warum zwischen diesen beiden Extremen alle anderen Längen liegen.",
+      "coach": [
+        "Ja, deine Lösung stimmt vollständig. Du hast **uᵢ = Avᵢ/σᵢ** benutzt, deshalb passen auch die Vorzeichen. Zwei Kontrollen hast du auch gemacht. Sehr sauber gearbeitet!\n\nEine Kleinigkeit zur Schreibweise: Bei den Eigenvektoren meinst du **AᵀA − 45E** und nicht A − 45E. Gerechnet hast du aber richtig.\n\n**Zu deiner Frage bei c):** Die Begründung war nicht gefordert. Sie ist aber kurz: Schreib x = c₁v₁ + c₂v₂ mit c₁² + c₂² = 1. Dann gilt |Ax|² = c₁²·45 + c₂²·5. Das ist ein gewichteter Mittelwert von 45 und 5, liegt also immer dazwischen. Wenn x einmal um den Kreis läuft, kommen alle Werte dazwischen auch vor.\n\nDen Standardfall hast du damit sicher drauf. Zu diesem Lernziel gehören noch ein paar Sonderfälle. Dazu kommt jetzt eine zweite Aufgabe:\n\n**Aufgabe 2**\n\na) **Symmetrisch mit negativem Eigenwert:** S = [[1, 2], [2, −2]]. Bestimme die Singulärwerte σ₁ ≥ σ₂ und die zugehörigen vᵢ, uᵢ mit Svᵢ = σᵢuᵢ. Nutze dafür die Eigenwerte und Eigenvektoren von S.\n\nb) **Vom Bildraum aus starten:** B = [[0, 4], [−1, 0]]. Berechne BBᵀ und bestimme daraus u₁, u₂, σ₁, σ₂. Setze dann vᵢ = Bᵀuᵢ/σᵢ. Wie stark streckt B⁻¹ höchstens, und für welche Einheitsvektoren passiert das?\n\nc) **Matrix aus ihrer Wirkung rekonstruieren:** Gegeben sind v₁ = e₁, v₂ = e₂, u₁ = (4, −3)/5 und die Streckungen σ₁ = 5, σ₂ = 2. Welche zwei Möglichkeiten gibt es für u₂? Gib die Matrix A = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ an, für die det A > 0 gilt.\n\nd) **Extremfälle:**\n - Wie groß ist die kleinste Streckung von C = [[1, 1], [1, 1]], und für welche Einheitsvektoren wird sie erreicht?\n - Welche Einheitsvektoren erreichen bei D = [[0, 2], [−2, 0]] die größte Streckung?\n\nLass dir Zeit. Du kannst die Teile auch einzeln schicken."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 20.9,
+        "learner": 11.9
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich schicke alles am Stück.\n\n**a) S = [[1, 2], [2, −2]]**\n\nSpur = −1, det = −2 − 4 = −6, also λ² + λ − 6 = 0 und λ = 2 oder λ = −3.\nDie Singulärwerte sind die Beträge der Eigenwerte: σ₁ = 3 (zu λ = −3) und σ₂ = 2 (zu λ = 2).\n\n- λ = −3: S + 3E = [[4, 2], [2, 1]], also y = −2x und v₁ = (1, −2)/√5.\n Sv₁ = (1 − 4, 2 + 4)/√5 = (−3, 6)/√5 = 3·(−1, 2)/√5, also u₁ = (−1, 2)/√5 = −v₁.\n- λ = 2: S − 2E = [[−1, 2], [2, −4]], also x = 2y und v₂ = (2, 1)/√5.\n Sv₂ = (4, 2)/√5 = 2·(2, 1)/√5, also u₂ = (2, 1)/√5 = v₂.\n\nBei negativem Eigenwert ist also uᵢ = −vᵢ, beim positiven uᵢ = vᵢ.\nKontrolle: det S = −6 und σ₁σ₂ = 6, passt im Betrag. Quadratsumme 1 + 4 + 4 + 4 = 13 und 9 + 4 = 13. ✓\n\n**b) B = [[0, 4], [−1, 0]]**\n\nBBᵀ = [[0·0 + 4·4, 0·(−1) + 4·0], [0, 1]] = [[16, 0], [0, 1]].\nEigenwerte: 16 und 1, also σ₁ = 4 und σ₂ = 1, mit u₁ = e₁ und u₂ = e₂.\n\nBᵀ = [[0, −1], [4, 0]]:\n- Bᵀu₁ = (0, 4), also v₁ = (0, 4)/4 = (0, 1).\n- Bᵀu₂ = (−1, 0), also v₂ = (−1, 0)/1 = (−1, 0).\n\nKontrolle: Bv₁ = (4, 0) = 4u₁ ✓ und Bv₂ = (0, 1) = 1·u₂ ✓.\n\nB⁻¹ bildet σᵢuᵢ auf vᵢ ab, also uᵢ auf vᵢ/σᵢ. Die Streckungen von B⁻¹ sind 1/4 und 1/1.\nHöchstens streckt B⁻¹ also um 1/σ₂ = 1, und zwar für x = ±u₂ = ±e₂.\nProbe: det B = 4, B⁻¹ = [[0, −1], [1/4, 0]], B⁻¹e₂ = (−1, 0) mit Länge 1 ✓.\n\n**c) Rekonstruktion**\n\nu₂ muss senkrecht zu u₁ = (4, −3)/5 sein und Länge 1 haben, also u₂ = ±(3, 4)/5.\n\nA = 5u₁e₁ᵀ + 2u₂e₂ᵀ hat die erste Spalte 5u₁ = (4, −3) und die zweite Spalte 2u₂ = ±(6/5, 8/5).\n- Mit +: det = 4·(8/5) − (6/5)·(−3) = 32/5 + 18/5 = 10 > 0.\n- Mit −: det = −10.\n\nFür det A > 0 nehme ich also u₂ = (3, 4)/5:\nA = [[4, 6/5], [−3, 8/5]].\n\nKontrolle: det = 10 = σ₁σ₂ ✓. Quadratsumme 16 + 36/25 + 9 + 64/25 = 25 + 4 = 29 = 25 + 4 ✓.\n\n**d) Extremfälle**\n\n- C = [[1, 1], [1, 1]]: CᵀC = [[2, 2], [2, 2]] hat die Eigenwerte 4 und 0, also σ₁ = 2 und σ₂ = 0.\n Die kleinste Streckung ist 0. Sie wird für x = ±(1, −1)/√2 erreicht, denn C(1, −1) = (0, 0). Das ist der Kern von C.\n- D = [[0, 2], [−2, 0]]: DᵀD = [[4, 0], [0, 4]] = 4E, also σ₁ = σ₂ = 2.\n Die größte Streckung 2 wird von allen Einheitsvektoren erreicht. D ist eine Drehung um 90° mit Faktor 2, und die Ellipse ist ein Kreis mit Radius 2. Die vᵢ sind dann nicht eindeutig, man kann jede Orthonormalbasis nehmen.\n\nDas ist meine vollständige Abgabe zu Aufgabe 2.",
+      "coach": [
+        "Alles richtig, und zwar in allen vier Teilen:\n\n- **a)** Du hast den negativen Eigenwert richtig behandelt: σ = |λ| = 3 mit **u₁ = −v₁**. Die Kontrollen über det und die Quadratsumme passen auch.\n- **b)** Du bist sauber von BBᵀ ausgegangen und hast vᵢ = Bᵀuᵢ/σᵢ gerechnet, mit Probe. Auch das Vertauschen der Rollen bei B⁻¹ stimmt: B⁻¹ streckt höchstens um 1, und zwar bei ±e₂.\n- **c)** Beide Vorzeichen für u₂ hast du erkannt und die passende Orientierung über det A gewählt.\n- **d)** Du hast gesehen, dass bei einem nichttrivialen Kern die kleinste Streckung 0 ist. Bei D hast du erkannt, dass alle Einheitsvektoren um 2 gestreckt werden und die vᵢ deshalb nicht eindeutig sind. Sehr gut beobachtet!\n\nDamit beherrschst du das Lernziel **„Singulärwerte und Singulärvektoren einer Matrix bestimmen“**. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig, die würde ich zuerst dran nehmen. Danach geht es weiter mit der **vollständigen SVD mit Basen der vier Unterräume**.\n\nWollen wir weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 9.9,
+        "learner": 21
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, dann hören wir hier auf. Dein Lernziel zu den Singulärwerten ist schon gespeichert. Wenn du wieder einsteigen willst, starte auf skillpilot.com mit „Lernen starten“ eine neue Sitzung. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 1.7
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Willkommen zurück! Bevor es weitergeht: In dieser Einheit ist **1 Lernkarte** fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann machen wir mit deinem aktiven Lernziel weiter: der vollständigen SVD mit Basen der vier Unterräume.\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "ca65d95e-b374-50e5-bcc4-ee6de16097c2",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "099771da-10b1-57e1-9948-019c9341be2f",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 12.3
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Ich bin bereit, jetzt geht es für mich mit der vollständigen SVD mit Basen der vier Unterräume weiter.",
+      "coach": [
+        "Dein aktives Lernziel: Die vollständige SVD mit Basen der vier Unterräume angeben\n\nDie Singulärwerte und -vektoren \\(\\sigma_i, \\mathbf{u}_i, \\mathbf{v}_i\\) für \\(i \\le r\\) kannst du schon bestimmen. Jetzt geht es um den Rest: Du ergänzt sie zu **vollen Orthonormalbasen** und erhältst dadurch quadratische orthogonale Matrizen \\(U\\) (\\(m\\times m\\)) und \\(V\\) (\\(n\\times n\\)).\n\n**Kurz die Idee:**\n- \\(\\mathbf{v}_1,\\dots,\\mathbf{v}_r\\) bilden eine Basis des Zeilenraums \\(C(A^{\\mathrm T})\\). Ergänzt wird mit einer Orthonormalbasis von \\(N(A)\\), das sind \\(n-r\\) Vektoren.\n- \\(\\mathbf{u}_1,\\dots,\\mathbf{u}_r\\) bilden eine Basis des Spaltenraums \\(C(A)\\). Ergänzt wird mit einer Orthonormalbasis von \\(N(A^{\\mathrm T})\\), das sind \\(m-r\\) Vektoren.\n- \\(\\Sigma\\) ist \\(m\\times n\\) und hat nur \\(\\sigma_1,\\dots,\\sigma_r\\) auf der Diagonalen. Die Ergänzungsvektoren treffen auf Nullzeilen und Nullspalten von \\(\\Sigma\\) und fallen deshalb im Produkt weg. Es bleibt\n\\[A = U\\Sigma V^{\\mathrm T} = \\sigma_1\\mathbf{u}_1\\mathbf{v}_1^{\\mathrm T}+\\dots+\\sigma_r\\mathbf{u}_r\\mathbf{v}_r^{\\mathrm T},\\]\nund die **reduzierte** Form \\(U_r\\Sigma_r V_r^{\\mathrm T}\\) behält nur die ersten \\(r\\) Spalten.\n- Trick für Rang 1: Bei \\(A=\\mathbf{x}\\mathbf{y}^{\\mathrm T}\\) gilt \\(\\sigma_1=\\lVert\\mathbf{x}\\rVert\\lVert\\mathbf{y}\\rVert\\), \\(\\mathbf{u}_1=\\mathbf{x}/\\lVert\\mathbf{x}\\rVert\\) und \\(\\mathbf{v}_1=\\mathbf{y}/\\lVert\\mathbf{y}\\rVert\\).\n\nEine kurze Frage vorab: Hast du in einer früheren Sitzung schon Aufgaben zu diesem Ziel gelöst? Wenn ja, welche? Dann baue ich darauf auf.\n\n**Aufgabe 1:**\n\\[\nA=\\begin{bmatrix}3&4\\\\6&8\\\\6&8\\end{bmatrix}\n\\]\n\na) Schreibe \\(A\\) als \\(\\mathbf{x}\\mathbf{y}^{\\mathrm T}\\) und gib \\(\\sigma_1\\), \\(\\mathbf{u}_1\\) und \\(\\mathbf{v}_1\\) an.\nb) Ergänze zu vollen Orthonormalbasen. Gib also eine Orthonormalbasis von \\(N(A)\\) und eine von \\(N(A^{\\mathrm T})\\) an. Tipp: Der linke Nullraum ist hier zweidimensional.\nc) Schreib die vollständige SVD \\(A=U\\Sigma V^{\\mathrm T}\\) hin, mit den Formaten von \\(U\\), \\(\\Sigma\\) und \\(V\\). Gib dann die reduzierte Form an.\nd) Ordne jedem der vier Unterräume seine Basisvektoren und seine Dimension zu.\n\nLass dir Zeit und schick mir deine Lösung, wenn du so weit bist. Wenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 19.7,
+        "learner": 4
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)**\nAlle Spalten sind Vielfache von (1, 2, 2), alle Zeilen Vielfache von (3, 4). Also gilt\nA = x·yᵀ mit x = (1, 2, 2) und y = (3, 4).\nKontrolle: x·yᵀ hat die Zeilen 1·(3,4), 2·(3,4), 2·(3,4). ✓\n\n‖x‖ = √(1+4+4) = 3 und ‖y‖ = √(9+16) = 5. Daraus folgt:\n- σ₁ = 3·5 = 15\n- u₁ = (1, 2, 2)/3\n- v₁ = (3, 4)/5\n\nKontrolle mit der Quadratsumme: 9+16+36+64+36+64 = 225 = 15². ✓ Der Rang ist r = 1.\n\n**b)**\nN(A) (n − r = 1 Vektor): Ich suche v₂ ⊥ v₁, also v₂ = (4, −3)/5. Probe: A·(4, −3) = (12−12, 24−24, 24−24) = 0 ✓. Länge: √(16+9)/5 = 1 ✓.\n\nN(Aᵀ) (m − r = 2 Vektoren): Gesucht sind Vektoren (a, b, c) mit a + 2b + 2c = 0, also senkrecht zu u₁.\n- u₂ = (2, −1, 0)/√5. Probe: 2 − 2 + 0 = 0 ✓.\n- u₃ muss senkrecht zu (1,2,2) und (2,−1,0) sein. Aus 2a − b = 0 folgt b = 2a, und aus a + 4a + 2c = 0 folgt c = −5a/2. Mit a = 2 ergibt das (2, 4, −5) mit Länge √45 = 3√5. Also u₃ = (2, 4, −5)/(3√5).\n- Kontrolle: u₂·u₃ ∝ 4 − 4 + 0 = 0 ✓ und u₁·u₃ ∝ 2 + 8 − 10 = 0 ✓.\n\n**c)**\nVollständige SVD A = UΣVᵀ:\n- U (3×3) hat die Spalten u₁, u₂, u₃, also U = [ (1,2,2)/3 | (2,−1,0)/√5 | (2,4,−5)/(3√5) ].\n- Σ (3×2) = [[15, 0], [0, 0], [0, 0]].\n- V (2×2) hat die Spalten v₁, v₂, also V = (1/5)·[[3, 4], [4, −3]].\n\nDie Ergänzungsvektoren u₂, u₃, v₂ treffen auf Nullzeilen bzw. Nullspalten von Σ und fallen weg. Es bleibt A = 15·u₁v₁ᵀ.\n\nReduzierte Form A = U_r Σ_r V_rᵀ:\n- U_r (3×1) = (1, 2, 2)/3\n- Σ_r (1×1) = [15]\n- V_r (2×1) = (3, 4)/5\n\nKontrolle: 15·(1/3)(1,2,2)ᵀ·(1/5)(3,4) = (1,2,2)ᵀ·(3,4) = A ✓.\n\n**d)** Die vier Unterräume:\n- Spaltenraum C(A): Basis u₁ = (1,2,2)/3, Dimension 1\n- Linker Nullraum N(Aᵀ): Basis u₂, u₃, Dimension 2\n- Zeilenraum C(Aᵀ): Basis v₁ = (3,4)/5, Dimension 1\n- Nullraum N(A): Basis v₂ = (4,−3)/5, Dimension 1\n\nDimensionskontrolle: 1 + 2 = 3 = m (im ℝ³) und 1 + 1 = 2 = n (im ℝ²). ✓\n\nDas ist meine vollständige Abgabe zu Aufgabe 1.",
+      "coach": [
+        "**Diese Aufgabe** ist vollständig und richtig gelöst. Sehr sauber gearbeitet:\n\n- **a)** Du hast die Rang-1-Zerlegung erkannt und \\(\\sigma_1=15\\) direkt über \\(\\lVert\\mathbf{x}\\rVert\\lVert\\mathbf{y}\\rVert\\) bestimmt, ohne \\(A^{\\mathrm T}A\\) zu berechnen. Die Kontrolle über die Quadratsumme der Einträge (\\(225=15^2\\)) ist ein starker Trick.\n- **b)** \\(\\mathbf{v}_2\\) ist korrekt. Den zweidimensionalen linken Nullraum hast du systematisch orthonormal ergänzt, mit allen Orthogonalitätsproben.\n- **c)** Die Formate stimmen (\\(3\\times3\\), \\(3\\times2\\), \\(2\\times2\\)). Du hast richtig begründet, warum die Ergänzungsvektoren wegfallen, und die reduzierte Form nachgerechnet.\n- **d)** Alle vier Unterräume sind richtig zugeordnet, und die Dimensionskontrolle in \\(\\mathbb{R}^3\\) und \\(\\mathbb{R}^2\\) passt.\n\nDamit hast du die vollständige und die reduzierte SVD für einen Rang-1-Fall mit beiden Ergänzungen sicher gezeigt. **Für dieses Lernziel fehlen noch ein paar Aspekte:**\n- eine Matrix mit **Rang ≥ 2** als Summe mehrerer Rang-1-Terme \\(\\sigma_i\\mathbf{u}_i\\mathbf{v}_i^{\\mathrm T}\\)\n- eine Matrix **rückwärts bauen** aus vorgegebenen \\(\\sigma_i\\), \\(\\mathbf{u}_i\\) und \\(\\mathbf{v}_i\\)\n- die SVD von \\(A^{\\mathrm T}\\) aus der von \\(A\\) ablesen\n- erklären, **welche Teile nicht eindeutig** sind: Ergänzungsbasen, gleiche Singulärwerte\n\nSollen wir mit einer Aufgabe weitermachen, die diese Punkte zusammenfasst?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 12.2,
+        "learner": 13.9
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern. Ich mache mit der Aufgabe weiter, die diese Punkte zusammenfasst.",
+      "coach": [
+        "Super, dann los.\n\n**Aufgabe 2: Eine Matrix rückwärts bauen**\n\nGegeben sind die orthonormalen Vektoren\n\\[\n\\mathbf{u}_1=\\tfrac13(2,2,1),\\quad \\mathbf{u}_2=\\tfrac13(1,-2,2)\\ \\text{ in } \\mathbb{R}^3,\\qquad\n\\mathbf{v}_1=\\tfrac15(3,4),\\quad \\mathbf{v}_2=\\tfrac15(4,-3)\\ \\text{ in } \\mathbb{R}^2\n\\]\nund die Singulärwerte \\(\\sigma_1=30\\), \\(\\sigma_2=15\\).\n\na) Berechne die beiden Rang-1-Terme und die Matrix \\(A=\\sigma_1\\mathbf{u}_1\\mathbf{v}_1^{\\mathrm T}+\\sigma_2\\mathbf{u}_2\\mathbf{v}_2^{\\mathrm T}\\). Welchen Rang hat \\(A\\)?\n\nb) Gib die **vollständige** SVD \\(A=U\\Sigma V^{\\mathrm T}\\) an, mit allen Matrizen und ihren Formaten. Was musst du ergänzen und was nicht? Gib danach die **reduzierte** Form an. Nenne außerdem die vier Unterräume mit Basis und Dimension.\n\nc) Gib die SVD von \\(A^{\\mathrm T}\\) an. Welche Matrizen stehen jetzt außen, welche in der Mitte, und welche Formate haben sie? Was ist für \\(A^{\\mathrm T}\\) der Spaltenraum und was der Nullraum?\n\nd) Nicht-Eindeutigkeit:\n   1. Welche Spalten deiner vollständigen SVD aus b) hättest du anders wählen können, und welche Wahlmöglichkeiten gibt es dafür genau?\n   2. Angenommen, es wäre \\(\\sigma_1=\\sigma_2=15\\). Welche zusätzliche Freiheit hättest du dann bei \\(\\mathbf{u}_1,\\mathbf{u}_2,\\mathbf{v}_1,\\mathbf{v}_2\\)? Warum darfst du nicht einfach nur \\(\\mathbf{u}_1\\) und \\(\\mathbf{u}_2\\) vertauschen und \\(V\\) so lassen?\n   3. Wie sieht die reduzierte Summe für die Nullmatrix aus?\n\nSchick mir deine Lösung, wenn du fertig bist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 16.2,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)**\nRang-1-Terme:\n- σ₁u₁v₁ᵀ = 30·(1/3)(2,2,1)ᵀ·(1/5)(3,4) = 2·(2,2,1)ᵀ(3,4) = [[12,16],[12,16],[6,8]]\n- σ₂u₂v₂ᵀ = 15·(1/3)(1,−2,2)ᵀ·(1/5)(4,−3) = (1,−2,2)ᵀ(4,−3) = [[4,−3],[−8,6],[8,−6]]\n\nSumme: A = [[16,13],[4,22],[14,2]]\n\nKontrollen:\n- Quadratsumme: 256+169+16+484+196+4 = 1125 = 30² + 15² ✓\n- Av₁ = (48+52, 12+88, 42+8)/5 = (20,20,10) = 30·u₁ ✓\n\nRang A = 2, denn es sind zwei Singulärwerte ungleich 0.\n\n**b)**\nHier ist r = n = 2, also muss V nicht ergänzt werden. Es gilt V = (1/5)·[[3,4],[4,−3]] (2×2). Für U fehlt wegen m − r = 1 ein Vektor u₃ ⊥ u₁, u₂. Mit dem Kreuzprodukt von (2,2,1) und (1,−2,2) erhalte ich (6,−3,−6), also u₃ = (2,−1,−2)/3.\nProben: 4−2−2 = 0 ✓ und 2+2−4 = 0 ✓, Länge √9/3 = 1 ✓.\n\n- U = [u₁ | u₂ | u₃] (3×3)\n- Σ = [[30,0],[0,15],[0,0]] (3×2)\n- A = UΣVᵀ\n\nReduzierte Form:\n- U_r = [u₁ | u₂] (3×2)\n- Σ_r = diag(30, 15) (2×2)\n- V_r = V (2×2), da nichts wegfällt\n\nDie vier Unterräume:\n- C(A) = span{u₁, u₂}, Dimension 2\n- N(Aᵀ) = span{u₃}, Dimension 1\n- C(Aᵀ) = ℝ² mit Basis v₁, v₂, Dimension 2\n- N(A) = {0}, Dimension 0\n\nDimensionskontrolle: 2+1 = 3 = m und 2+0 = 2 = n ✓\n\n**c)**\nAᵀ = VΣᵀUᵀ.\n- Links außen steht V (2×2), rechts außen Uᵀ (3×3).\n- In der Mitte steht Σᵀ = [[30,0,0],[0,15,0]] (2×3).\n- Die Rollen sind also vertauscht: Die vᵢ sind jetzt die \"u\" und die uᵢ die \"v\".\n\nFür Aᵀ gilt:\n- Spaltenraum = ℝ², mit Basis v₁, v₂. Er ist der Zeilenraum von A.\n- Nullraum = span{u₃}, also der linke Nullraum von A.\n\n**d)**\n1. Bei den Spalten gibt es nur diese Wahlmöglichkeiten:\n   - u₃ ist nur bis auf das Vorzeichen eindeutig, also ±(2,−1,−2)/3. Der Raum N(Aᵀ) ist eindimensional.\n   - Das Paar (uᵢ, vᵢ) kann man nur gemeinsam mit −1 multiplizieren, also (u₁,v₁) → (−u₁,−v₁) und ebenso für i = 2. Dann bleibt σᵢuᵢvᵢᵀ gleich.\n   - Weil die σᵢ verschieden und ungleich 0 sind, gibt es sonst keine Freiheit. In V ist nichts zu ergänzen.\n2. Bei σ₁ = σ₂ = 15 darf man v₁, v₂ als beliebige Orthonormalbasis von ℝ² wählen, also V → VQ mit Q orthogonal. Dann muss man uᵢ = Avᵢ/15 setzen, also U_r → U_rQ mit demselben Q. Es gilt nämlich A = 15·U_rV_rᵀ = 15·(U_rQ)(V_rQ)ᵀ, weil QQᵀ = E. Wenn ich nur u₁ und u₂ vertausche und V lasse, entsteht 15(u₂v₁ᵀ + u₁v₂ᵀ). Das ist im Allgemeinen eine andere Matrix, denn Av₁ = 15u₁ soll ja weiter gelten. Die Änderung muss also in U und V gleich sein.\n3. Bei der Nullmatrix ist r = 0, die Summe ist leer und gleich 0. Die reduzierte Form hat also keine Spalten (0 Spalten bei U_r und V_r, Σ_r ist 0×0). In der vollständigen SVD ist Σ die Nullmatrix, und U und V sind beliebige orthogonale Matrizen.\n\nDas ist meine vollständige Abgabe zu Aufgabe 2.",
+      "coach": [
+        "Hervorragend, alles richtig gelöst:\n\n- **a)** Du hast die Matrix korrekt aus den beiden Rang-1-Termen gebaut und mit \\(\\sum a_{ij}^2 = \\sigma_1^2+\\sigma_2^2\\) und \\(A\\mathbf{v}_1 = 30\\,\\mathbf{u}_1\\) doppelt geprüft.\n- **b)** Du hast richtig erkannt, dass \\(V\\) wegen \\(r=n\\) nichts braucht und \\(U\\) genau einen Vektor \\(\\mathbf{u}_3\\) aus dem linken Nullraum. Auch \\(N(A)=\\{\\mathbf{0}\\}\\) mit Dimension 0 stimmt.\n- **c)** \\(A^{\\mathrm T}=V\\Sigma^{\\mathrm T}U^{\\mathrm T}\\) hast du mit den richtigen Formaten angegeben und die Rollen der Unterräume korrekt getauscht.\n- **d)** Die Freiheiten hast du präzise benannt: Vorzeichen in eindimensionalen Nullräumen, gemeinsames Vorzeichen der Paare \\((\\mathbf{u}_i,\\mathbf{v}_i)\\) und eine gemeinsame Drehung \\(Q\\) bei gleichen Singulärwerten. Du hast auch klar begründet, warum einseitiges Vertauschen die Matrix ändert. Den Fall Rang 0 hast du ebenfalls richtig behandelt.\n\nZusammen mit Aufgabe 1 hast du alle Aspekte gezeigt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, „Die vollständige SVD mit Basen der vier Unterräume angeben“. Es ist jetzt als gemeistert gespeichert. 🎉\n\nAls Nächstes ist wieder **1 Lernkarte** dieser Einheit fällig. Danach käme die **Abschlussaufgabe · Singulärwertzerlegung**.\n\nMöchtest du weitermachen, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "099771da-10b1-57e1-9948-019c9341be2f",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "639d7398-0e7c-525d-97da-e382fa58b3be"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.7,
+        "learner": 22.1
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, ich möchte weitermachen. Die Lernkarte übe ich zuerst, danach geht es mit der Abschlussaufgabe zur Singulärwertzerlegung weiter. Ich habe keine offenen Fragen zur Aufgabe.",
+      "coach": [
+        "Gern! **1 Lernkarte** ist fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSag Bescheid, wenn du fertig bist. Dann geht es mit der **Abschlussaufgabe · Singulärwertzerlegung** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "ca65d95e-b374-50e5-bcc4-ee6de16097c2",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 4.7,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Ich bin bereit, jetzt geht es für mich mit der Abschlussaufgabe zur Singulärwertzerlegung weiter.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Singulärwertzerlegung\n\nDas ist eine Prüfung und funktioniert wie eine schriftliche Klausur. Du bearbeitest alle Teile allein und gibst einmal komplett ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren. Es gibt keine Zeitvorgabe. **Maximal erreichbar: 15 Punkte.**\n\n---\n\n**1.** Gegeben sei \\(A = \\begin{bmatrix} 2 & -9 \\\\ -6 & -6 \\end{bmatrix}\\). Bestimme die Singulärwertzerlegung von \\(A\\). Begründe für beide Vektorpaare, wie die Vorzeichen zusammenpassen, und prüfe die Zerlegung an einer Spalte. Begründe, warum \\(\\lvert\\det A\\rvert\\) gleich dem Produkt der Singulärwerte von \\(A\\) ist. Für welche Einheitsvektoren \\(\\mathbf{x}\\) ist \\(\\lVert A\\mathbf{x}\\rVert\\) am größten und für welche am kleinsten? Wie groß sind diese Längen? Welche Kurve bilden die Vektoren \\(A\\mathbf{x}\\) mit \\(\\lVert\\mathbf{x}\\rVert = 1\\)? In welchen Richtungen liegen ihre Achsen, und welche Halbachsenlängen haben sie? Gib für die symmetrische Matrix \\(S = \\begin{bmatrix} -5 & 10 \\\\ 10 & 16 \\end{bmatrix}\\) ihre Singulärwerte und ihre Singulärwertzerlegung aus ihren Eigenwerten und Eigenvektoren an, ohne \\(S^{\\mathrm T}S\\) auszurechnen. Gib zuletzt eine \\(2 \\times 2\\)-Matrix \\(G\\) mit den Singulärwerten \\(5\\) und \\(2\\) an, für die \\(\\lVert G\\mathbf{x}\\rVert\\) beim Einheitsvektor \\(\\mathbf{x} = (0, 1)\\) am größten ist und \\(G(0, 1)\\) in Richtung \\((5, 12)\\) zeigt. Prüfe ihre Singulärwerte.\n\n**2.** Gegeben sei \\(R = \\begin{bmatrix} 6 & 10 & 15 \\\\ -30 & -50 & -75 \\end{bmatrix}\\). Bestimme die vollständige Singulärwertzerlegung von \\(R\\), ohne \\(R^{\\mathrm T}R\\) oder \\(RR^{\\mathrm T}\\) auszurechnen, und prüfe sie an einer Spalte von \\(V\\), die im Nullraum von \\(R\\) liegt. Zeige dabei, wie du die Spalten der beiden orthogonalen Matrizen zuordnest. Gib aus der Zerlegung für jeden der vier fundamentalen Unterräume von \\(R\\) eine Orthonormalbasis und die Dimension an. Wie lautet die vollständige Singulärwertzerlegung von \\(R^{\\mathrm T}\\)? Gib zuletzt eine \\(3 \\times 2\\)-Matrix \\(C\\) vom Rang \\(2\\) mit den Singulärwerten \\(6\\) und \\(3\\) an, deren linker Nullraum die Gerade durch \\((8, 9, 12)\\) ist. Prüfe \\(C^{\\mathrm T}(8, 9, 12) = \\mathbf{0}\\), gib die vollständige Singulärwertzerlegung von \\(C\\) an und erkläre, warum die letzte Spalte ihrer Matrix \\(U\\) die Matrix \\(C\\) nicht ändert und welche Vektoren diese Spalte sein können.\n\nGib auch die reduzierte Zerlegung von \\(R\\) in der Schreibweise mit äußeren Produkten an. Schreibe bei deiner eigenen Matrix \\(C\\) neben der vollen auch die reduzierte Zerlegung und die beiden konkreten Rang-eins-Anteile auf. Für die reduzierte Zerlegung und die Rang-eins-Anteile genügt eine Darstellung durch zwei numerisch bestimmte äußere Produkte; die volle Zerlegung mit der dritten Spalte von \\(U\\) bleibt verlangt. Begründe anhand deiner Faktoren, warum der gesamte linke Nullraum genau die vorgegebene Gerade ist.\n\nBegründe deine Antworten anhand der konkreten Vektoren, Matrizen, Einträge oder Zahlen der Aufgabe. Ein Nachweis darf an jeder Stelle deiner Abgabe stehen. Zeige deinen Rechenweg. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht. Es gibt keine Zeitvorgabe.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch das abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 16.8,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n**Singulärwertzerlegung von A = [[2, −9], [−6, −6]]**\n\nAᵀA = [[40, 18], [18, 117]]. Die Spur ist 157 und die Determinante 4680 − 324 = 4356.\nAlso λ² − 157λ + 4356 = 0, die Diskriminante ist 7225 = 85², und es folgt λ = (157 ± 85)/2 = 121 bzw. 36.\nDamit gilt σ₁ = 11 und σ₂ = 6.\n\n- λ = 121: AᵀA − 121E = [[−81, 18], [18, −4]] gibt y = 4,5x, also v₁ = (2, 9)/√85.\n- λ = 36: v₂ ⊥ v₁, also v₂ = (9, −2)/√85. Probe: [[4, 18], [18, 81]]·(9, −2) = (36 − 36, 162 − 162) = 0 ✓.\n- Av₁ = (4 − 81, −12 − 54)/√85 = (−77, −66)/√85 = 11·(−7, −6)/√85, also u₁ = (−7, −6)/√85.\n- Av₂ = (18 + 18, −54 + 12)/√85 = (36, −42)/√85 = 6·(6, −7)/√85, also u₂ = (6, −7)/√85.\n- Kontrolle: u₁·u₂ = (−42 + 42)/85 = 0, und beide haben Länge 1, weil 49 + 36 = 85 ist.\n\nU = (1/√85)·[[−7, 6], [−6, −7]], Σ = diag(11, 6), V = (1/√85)·[[2, 9], [9, −2]], A = UΣVᵀ.\n\n**Vorzeichen:** Ich habe uᵢ = Avᵢ/σᵢ gesetzt. Deshalb gilt Avᵢ = σᵢuᵢ mit positivem σᵢ, und jedes Paar (uᵢ, vᵢ) passt zusammen. Würde ich v₁ zu −v₁ ändern, müsste auch u₁ zu −u₁ werden.\n\n**Prüfung an der ersten Spalte:** Vᵀe₁ = (2, 9)/√85. Nach Σ ergibt das (22, 54)/√85. Mit U erhalte ich (1/85)·(−154 + 324, −132 − 378) = (170, −510)/85 = (2, −6) ✓.\n\n**|det A| = σ₁σ₂:** Es gilt |det U| = |det V| = 1, weil beide orthogonal sind. Also |det A| = |det U|·det Σ·|det V| = σ₁σ₂. Hier ist |det A| = |−12 − 54| = 66 = 11·6 ✓. Außerdem ist die Quadratsumme 4 + 81 + 36 + 36 = 157 = 121 + 36 ✓.\n\n**Extremwerte für Einheitsvektoren x:**\n- Am größten ist ‖Ax‖ = 11 bei x = ±v₁ = ±(2, 9)/√85.\n- Am kleinsten ist ‖Ax‖ = 6 bei x = ±v₂ = ±(9, −2)/√85.\n\n**Kurve:** Die Vektoren Ax bilden eine Ellipse. Ihre Achsen liegen in Richtung u₁ = (−7, −6)/√85, also parallel zu (7, 6), und in Richtung u₂ = (6, −7)/√85. Die Halbachsenlängen sind 11 und 6.\n\n**Symmetrische Matrix S = [[−5, 10], [10, 16]]**\n\nDie Spur ist 11 und die Determinante −80 − 100 = −180. Also λ² − 11λ − 180 = 0 mit Diskriminante 841 = 29², und es folgt λ = 20 oder λ = −9.\nDie Singulärwerte sind die Beträge der Eigenwerte: σ₁ = 20 und σ₂ = 9.\n\n- λ = 20: S − 20E = [[−25, 10], [10, −4]] gibt y = 2,5x, also v₁ = (2, 5)/√29. Hier ist u₁ = v₁.\n- λ = −9: S + 9E = [[4, 10], [10, 25]] gibt v₂ = (5, −2)/√29. Es gilt Sv₂ = −9v₂ = 9·(−v₂), also u₂ = −v₂ = (−5, 2)/√29.\n\nS = UΣVᵀ mit U = [v₁ | −v₂], Σ = diag(20, 9), V = [v₁ | v₂].\nKontrolle: Die Quadratsumme 25 + 100 + 100 + 256 = 481 ist gleich 400 + 81 ✓. Außerdem ist |det S| = 180 = 20·9 ✓.\n\n**Matrix G mit Singulärwerten 5 und 2**\n\nGesucht ist v₁ = (0, 1) und u₁ = (5, 12)/13. Ich wähle v₂ = (1, 0) und u₂ = (12, −5)/13, was senkrecht zu u₁ ist.\nG = 5u₁v₁ᵀ + 2u₂v₂ᵀ. Die erste Spalte ist 2u₂ und die zweite 5u₁:\n\nG = (1/13)·[[24, 25], [−10, 60]]\n\nPrüfung der Singulärwerte:\n- Spalte 1: (576 + 100)/169 = 4.\n- Spalte 2: (625 + 3600)/169 = 25.\n- Skalarprodukt der Spalten: 24·25 − 10·60 = 0.\n\nAlso ist GᵀG = diag(4, 25) und die Singulärwerte sind 5 und 2 ✓. Außerdem ist G(0, 1) = (25, 60)/13 = 5·(5, 12)/13 mit Länge 5, also maximal und in Richtung (5, 12) ✓.\n\n**Aufgabe 2**\n\n**Vollständige SVD von R**\n\nAlle Zeilen sind Vielfache von (6, 10, 15), die zweite Zeile ist −5 mal die erste. Also gilt R = xyᵀ mit x = (1, −5) und y = (6, 10, 15), und der Rang ist r = 1.\nEs ist ‖x‖ = √26 und ‖y‖ = √(36 + 100 + 225) = 19.\n\n- σ₁ = 19√26 ≈ 96,9. Kontrolle: Die Quadratsumme der Einträge ist 361·26 = 9386 = σ₁² ✓.\n- u₁ = (1, −5)/√26 und v₁ = (6, 10, 15)/19.\n- u₂ ⊥ u₁: u₂ = (5, 1)/√26.\n- v₂ ⊥ v₁: v₂ = (5, −3, 0)/√34. Probe: 30 − 30 = 0 ✓.\n- v₃ ist das Kreuzprodukt von (6, 10, 15) und (5, −3, 0), das ist (45, 75, −68). Der Betrag ist √12274 = 19√34, also v₃ = (45, 75, −68)/(19√34). Proben: 270 + 750 − 1020 = 0 ✓ und 225 − 225 = 0 ✓.\n\nU = [u₁ | u₂] (2×2), Σ = [[19√26, 0, 0], [0, 0, 0]] (2×3), V = [v₁ | v₂ | v₃] (3×3), R = UΣVᵀ.\n\n**Zuordnung der Spalten:** Es gilt Rv₁ = (361, −1805)/19 = (19, −95) = 19·(1, −5). Geteilt durch σ₁ = 19√26 ergibt das u₁ ✓. Die Spalten v₂ und v₃ liegen im Nullraum, sie treffen auf Nullspalten von Σ. Die Spalte u₂ trifft auf die Nullzeile von Σ.\n\n**Prüfung an v₃:** Rv₃ = (6·45 + 10·75 − 15·68, −5·(…)) = (270 + 750 − 1020, …) = (0, 0) ✓. Dasselbe gilt für v₂: (30 − 30, −150 + 150) = 0 ✓.\n\n**Reduzierte Form:** R = 19√26 · u₁v₁ᵀ, das ist (1, −5)ᵀ·(6, 10, 15).\n\n**Die vier Unterräume:**\n- C(R): Basis u₁, Dimension 1.\n- N(Rᵀ): Basis u₂, Dimension 1.\n- C(Rᵀ): Basis v₁, Dimension 1.\n- N(R): Basis v₂, v₃, Dimension 2.\n\nDimensionskontrolle: 1 + 1 = 2 = m und 1 + 2 = 3 = n ✓.\n\n**SVD von Rᵀ:** Rᵀ = VΣᵀUᵀ. Außen stehen V (3×3) und Uᵀ (2×2), in der Mitte Σᵀ (3×2) mit 19√26 links oben und sonst Nullen.\n\n**Matrix C (3×2, Rang 2, Singulärwerte 6 und 3)**\n\nIch wähle V = E₂ und u₃ = (8, 9, 12)/17, denn ‖(8, 9, 12)‖ = √289 = 17.\nDazu brauche ich u₁, u₂ senkrecht zu (8, 9, 12):\n- u₁ = (9, −8, 0)/√145. Probe: 72 − 72 = 0 ✓.\n- u₂ ist das Kreuzprodukt von (9, −8, 0) und (8, 9, 12), das ist (−96, −108, 145). Der Betrag ist 17√145, also u₂ = (−96, −108, 145)/(17√145).\n\nΣ = [[6, 0], [0, 3], [0, 0]], V = E, C = UΣVᵀ.\n\n**Reduzierte Zerlegung:** C = 6·u₁e₁ᵀ + 3·u₂e₂ᵀ. Die Rang-eins-Anteile sind:\n- 6·u₁e₁ᵀ hat in der ersten Spalte 6u₁ = (54, −48, 0)/√145 und in der zweiten Spalte 0.\n- 3·u₂e₂ᵀ hat in der ersten Spalte 0 und in der zweiten Spalte 3u₂ = (−288, −324, 435)/(17√145).\n\nDie Matrix C hat also die Spalten (54, −48, 0)/√145 und (−288, −324, 435)/(17√145).\n\n**Prüfung Cᵀ(8, 9, 12) = 0:**\n- Erste Spalte: 54·8 − 48·9 + 0 = 432 − 432 = 0 ✓.\n- Zweite Spalte: −288·8 − 324·9 + 435·12 = −2304 − 2916 + 5220 = 0 ✓.\n\n**Warum u₃ die Matrix nicht ändert:** In der Zeile von Σ, die zu u₃ gehört, stehen nur Nullen. Also trägt u₃ im Produkt UΣVᵀ nichts bei, und C = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ bleibt gleich. Die letzte Spalte kann jeder Einheitsvektor sein, der senkrecht zu u₁ und u₂ ist, also u₃ = ±(8, 9, 12)/17. Zwei Möglichkeiten bleiben, weil der Raum senkrecht zu u₁ und u₂ eindimensional ist.\n\n**Warum N(Cᵀ) genau die Gerade ist:** Es gilt Cᵀy = V Σ_r U_rᵀ y mit U_r = [u₁ | u₂]. Dabei ist VΣ_r = diag(6, 3) invertierbar. Also ist Cᵀy = 0 genau dann, wenn U_rᵀy = 0 ist, also wenn y ⊥ u₁ und y ⊥ u₂. Das gilt genau für y ∈ span{u₃} = span{(8, 9, 12)}. Die Dimension ist 3 − 2 = 1.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 15 von 15 Punkten, bestanden 🎉\n\nNach meiner Einschätzung hast du die **Abschlussaufgabe · Singulärwertzerlegung** bestanden. Sie ist als gemeistert gespeichert.\n\n## Bewertung im Einzelnen\n\n**Aufgabe 1**\n| Teil | Punkte |\n|---|---|\n| Singulärwerte 11 und 6 mit \\(\\mathbf{v}_1\\), \\(\\mathbf{v}_2\\) über \\(A^{\\mathrm T}A\\) hergeleitet | 0,5 / 0,5 |\n| \\(\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i\\) berechnet | 0,5 / 0,5 |\n| SVD mit Begründung der Vorzeichen und vollständiger Spaltenprobe \\((2,-6)\\) | 3,5 / 3,5 |\n| \\(\\lvert\\det A\\rvert = \\sigma_1\\sigma_2\\) über die Produktregel und \\(\\lvert\\det U\\rvert = \\lvert\\det V\\rvert = 1\\) | 0,25 / 0,25 |\n| Größte und kleinste Streckung (11 bei \\(\\pm\\mathbf{v}_1\\), 6 bei \\(\\pm\\mathbf{v}_2\\)) | 0,25 / 0,25 |\n| Ellipse mit Achsen in Richtung \\(\\mathbf{u}_1\\), \\(\\mathbf{u}_2\\) und Halbachsen 11 und 6 | 0,25 / 0,25 |\n| \\(S\\): Singulärwerte 20 und 9, \\(\\mathbf{u}_2 = -\\mathbf{v}_2\\) richtig erkannt | 0,5 / 0,5 |\n| \\(G = \\frac{1}{13}\\begin{bmatrix}24&25\\\\-10&60\\end{bmatrix}\\) mit Prüfung \\(G^{\\mathrm T}G = \\operatorname{diag}(4,25)\\) | 0,5 / 0,5 |\n\n**Aufgabe 2**\n| Teil | Punkte |\n|---|---|\n| Rang-1-Anteil \\(\\sigma_1 = 19\\sqrt{26}\\), ohne \\(R^{\\mathrm T}R\\) | 0,25 / 0,25 |\n| Orthonormalbasen beider Nullräume | 0,5 / 0,5 |\n| Volle SVD mit Formaten, Probe an \\(\\mathbf{v}_3\\) und reduzierte Form | 3,5 / 3,5 |\n| Die vier Unterräume mit Basen und Dimensionen | 0,25 / 0,25 |\n| SVD von \\(R^{\\mathrm T}\\) | 0,25 / 0,25 |\n| Konstruktion von \\(C\\) mit Prüfung, voller und reduzierter SVD und Rang-1-Anteilen | 3,5 / 3,5 |\n| Freie letzte Spalte: Nullzeile von \\(\\Sigma\\), nur \\(\\pm(8,9,12)/17\\) möglich | 0,5 / 0,5 |\n\n## Vergleich mit der Musterlösung\n\n- **Nullraum von \\(R\\):** Die Musterlösung wählt die besonders „glatte“ Basis \\(\\mathbf{v}_2 = (15, 6, -10)/19\\) und \\(\\mathbf{v}_3 = (-10, 15, -6)/19\\). Deine Basis aus \\((5,-3,0)/\\sqrt{34}\\) und dem Kreuzprodukt ist genauso richtig. Das zeigt schön, dass die Ergänzung in einem zweidimensionalen Nullraum frei drehbar ist.\n- **Matrix \\(C\\):** Die Musterlösung nimmt \\(\\frac{1}{17}(12,-12,1)\\) und \\(\\frac{1}{17}(9,8,-12)\\) und bekommt dadurch ganzzahlige Zähler. Deine Wahl ist gleichwertig. Besonders sauber ist deine Begründung, dass der linke Nullraum *genau* die Gerade ist: \\(V\\Sigma_r\\) ist invertierbar, also ist \\(C^{\\mathrm T}\\mathbf{y} = \\mathbf{0}\\) genau dann, wenn \\(U_r^{\\mathrm T}\\mathbf{y} = \\mathbf{0}\\).\n- **Kleiner Feinschliff, ohne Abzug:** Bei der größten und kleinsten Streckung hättest du die Begründung noch ausdrücklich hinschreiben können: \\(\\lVert A\\mathbf{x}\\rVert^2 = 121c_1^2 + 36c_2^2\\) für \\(\\mathbf{x} = c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2\\).\n\nDamit hast du alle Lernziele dieser Einheit zur Singulärwertzerlegung abgeschlossen.\n\nEigene Nachweise an Lernzielen (65/160), bestandene Pflichtprüfungen (1/38), fachlich angerechnete Ziele (0), entfallene Vorbereitung (0), offene Zielpflichten (95).\n\nMöchtest du mit einem anderen Bereich deines Curriculums weitermachen, oder hast du noch Fragen zu dieser Prüfung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+            "expectedStateVersion": 7,
+            "earnedPoints": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 34.4,
+        "learner": 44.8
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Beim Feinschliff schreibst du, ich hätte bei der größten und kleinsten Streckung ‖Ax‖² = 121c₁² + 36c₂² ausdrücklich begründen können. Das heißt, mit x = c₁v₁ + c₂v₂ und c₁² + c₂² = 1 liegt ‖Ax‖² immer zwischen 36 und 121, richtig?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen. Ich habe noch Zeit.",
+      "coach": [
+        "Ja, genau richtig. Hier die Begründung Schritt für Schritt:\n\n1. Weil \\(\\mathbf{v}_1, \\mathbf{v}_2\\) eine Orthonormalbasis von \\(\\mathbb{R}^2\\) sind, lässt sich jeder Vektor als \\(\\mathbf{x} = c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2\\) schreiben. Dabei gilt \\(\\lVert\\mathbf{x}\\rVert^2 = c_1^2 + c_2^2\\). Für einen Einheitsvektor ist also \\(c_1^2 + c_2^2 = 1\\).\n2. Mit \\(A\\mathbf{v}_i = \\sigma_i\\mathbf{u}_i\\) folgt \\(A\\mathbf{x} = 11c_1\\mathbf{u}_1 + 6c_2\\mathbf{u}_2\\).\n3. Die Vektoren \\(\\mathbf{u}_1, \\mathbf{u}_2\\) sind ebenfalls orthonormal, deshalb gilt Pythagoras:\n\\[\\lVert A\\mathbf{x}\\rVert^2 = 121c_1^2 + 36c_2^2 = 36 + 85\\,c_1^2 \\quad (\\text{mit } c_2^2 = 1 - c_1^2).\\]\n4. Da \\(0 \\le c_1^2 \\le 1\\) ist, liegt \\(\\lVert A\\mathbf{x}\\rVert^2\\) immer zwischen \\(36\\) und \\(121\\).\n   - Das Maximum \\(121\\) gibt es genau bei \\(c_1 = \\pm1\\), also \\(\\mathbf{x} = \\pm\\mathbf{v}_1\\).\n   - Das Minimum \\(36\\) gibt es genau bei \\(c_1 = 0\\), also \\(\\mathbf{x} = \\pm\\mathbf{v}_2\\).\n\nDie Längen \\(\\lVert A\\mathbf{x}\\rVert\\) liegen also zwischen 6 und 11. Dieselbe Rechnung zeigt auch die Ellipse: Die Bildpunkte haben in den Koordinaten \\(\\mathbf{u}_1, \\mathbf{u}_2\\) die Gestalt \\((11c_1, 6c_2)\\) mit \\(c_1^2 + c_2^2 = 1\\).\n\n---\n\nSchön, dass du heute noch weiterlernen möchtest! Die Einheit zur Singulärwertzerlegung ist abgeschlossen. Wähle deshalb, wo es weitergehen soll:\n\n1. **Lineare Algebra**: Das ganze Curriculum. SkillPilot sucht dir dann das nächste offene Ziel aus.\n2. **Teil III · Eigenwerte, Singulärwerte und Basiswechsel**: Du bleibst im aktuellen Teil.\n3. Ein Thema direkt im Anschluss an die SVD, zum Beispiel:\n   - **Einseitige Inverse und Pseudoinverse**, die direkt auf der SVD aufbaut\n   - **Kompression in einer guten Basis**\n   - **Lineare Abbildungen, ihre Matrizen und ein Basiswechsel**\n\nDu kannst auch jedes andere Thema deines Curriculums nennen. Was möchtest du?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 13.9,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, die Begründung ist jetzt klar: ‖Ax‖² = 36 + 85c₁² liegt immer zwischen 36 und 121.\n\nIch möchte gern weiterlernen. Der Coach hat keine der Optionen ausdrücklich empfohlen, deshalb wähle ich die zuerst genannte: **Lineare Algebra**.",
+      "coach": [
+        "Du lernst jetzt im ganzen Curriculum **Lineare Algebra** weiter.\n\nBevor es mit dem nächsten Lernziel losgeht: In diesem Bereich sind **51 Lernkarten** fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSag Bescheid, wenn du fertig bist. Dann machen wir mit deinem nächsten Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "a8a56fa9-3f55-57fc-ab16-963750ebce0e"
+            ],
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "[connector result stored by the host]"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "a8a56fa9-3f55-57fc-ab16-963750ebce0e",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 31
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 20,
+        "storedRatings": 20,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+        "completed": false
+      },
+      "state": {
+        "activeGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 29
+      },
+      "seconds": {
+        "coach": 14,
+        "learner": 3.3
+      }
+    }
+  ]
+}

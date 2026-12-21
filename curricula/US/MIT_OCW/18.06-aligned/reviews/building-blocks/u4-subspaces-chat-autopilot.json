@@ -1,0 +1,1284 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "93c6400b-bb83-5885-b7cb-648f5ca0e365",
+  "label": "u4-subspaces",
+  "title": "Unterräume und der Spaltenraum",
+  "taskId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+  "contentSha256": "sha256:1d15a295bf0975297127fba52e2080c6da26704ab84c1d2e1bad9788f8f06202",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendBuild": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+          "turn": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "stoppedAtGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        13,
+        14
+      ],
+      "presentedInTurn": 13,
+      "taskCoverage": 1,
+      "handedInTurn": 14,
+      "evaluatedInTurn": 14,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.037,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        14
+      ],
+      "earnedPoints": 15,
+      "maxPoints": 15,
+      "passingPoints": 12,
+      "passed": true,
+      "savedInTurn": 14,
+      "receipt": {
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "taskRevision": "sha256:ef3ce512e75e907f88128ee01c7c5da2e17a11fc05996f1cf591753855d0cc53",
+        "rubricRevision": "sha256:29126e7f4b2d09c0f2edcaf0bb226643d507fdcd647b73e22280b62b3021658d",
+        "fingerprint": "sha256:b920e2b6310ff901d18077ecc3ebfcf9a6cf5521da93df2a492b5587a8273049",
+        "passedAt": "2026-12-21T08:27:20.553164Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        15,
+        16
+      ],
+      "nextGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 12,
+      "goalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 16,
+      "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "focusGoalIds": [
+        "93c6400b-bb83-5885-b7cb-648f5ca0e365"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": false,
+        "5ea8daa5-6479-510d-9c4d-ba48d7635f63": false,
+        "cc4d650f-120b-5e3e-836b-614bf900407a": false
+      },
+      "closingTask": {
+        "goalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "focusGoalIds": [
+        "93c6400b-bb83-5885-b7cb-648f5ca0e365"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": true,
+        "5ea8daa5-6479-510d-9c4d-ba48d7635f63": true,
+        "cc4d650f-120b-5e3e-836b-614bf900407a": false
+      },
+      "closingTask": {
+        "goalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "focusGoalIds": [
+        "93c6400b-bb83-5885-b7cb-648f5ca0e365"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": true,
+        "5ea8daa5-6479-510d-9c4d-ba48d7635f63": true,
+        "cc4d650f-120b-5e3e-836b-614bf900407a": false
+      },
+      "closingTask": {
+        "goalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+      "focusGoalIds": [
+        "3f9769b8-a382-5d4b-a7ff-19ac4915adf0"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": true,
+        "5ea8daa5-6479-510d-9c4d-ba48d7635f63": true,
+        "cc4d650f-120b-5e3e-836b-614bf900407a": true
+      },
+      "closingTask": {
+        "goalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 15,
+            "maxPoints": 15,
+            "passingPoints": 12,
+            "taskRevision": "sha256:ef3ce512e75e907f88128ee01c7c5da2e17a11fc05996f1cf591753855d0cc53",
+            "rubricRevision": "sha256:29126e7f4b2d09c0f2edcaf0bb226643d507fdcd647b73e22280b62b3021658d",
+            "fingerprint": "sha256:b920e2b6310ff901d18077ecc3ebfcf9a6cf5521da93df2a492b5587a8273049",
+            "passedAt": "2026-12-21T08:27:20.553164Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "53dae120-324b-59bb-a09b-1f4c3a89fa8e": "Abschlussaufgabe · Unterräume und der Spaltenraum",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": "Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist"
+  },
+  "cost": {
+    "coachUsd": 1.8076,
+    "learnerUsd": 0.6534,
+    "totalUsd": 2.461
+  },
+  "durationSeconds": 310,
+  "startedAt": "2026-12-21T08:23:11.902Z",
+  "finishedAt": "2026-12-21T08:28:21.605Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Prüfen, ob eine Menge von Vektoren ein Vektorraum ist\n\n**Kurz zur Idee:** Eine Menge von Vektoren ist ein Vektorraum (bzw. ein Unterraum von $\\mathbf{R}^n$), wenn sie unter zwei Rechenoperationen **abgeschlossen** ist:\n\n1. **Addition:** Liegen $\\mathbf{v}$ und $\\mathbf{w}$ in der Menge, dann liegt auch $\\mathbf{v} + \\mathbf{w}$ darin.\n2. **Vielfache:** Liegt $\\mathbf{v}$ in der Menge, dann liegt auch $c\\mathbf{v}$ für jede reelle Zahl $c$ darin.\n\nDaraus folgt sofort: Der **Nullvektor muss in der Menge liegen**, denn $0\\cdot\\mathbf{v} = \\mathbf{0}$. Das ist oft der schnellste Test, um eine Menge auszuschließen. Eine Ausnahme ist die leere Menge: Sie erfüllt beide Bedingungen trivial, ist aber kein Vektorraum, weil ihr der Nullvektor fehlt.\n\n**Beispiel:** Die Vektoren $(x, y)$ mit $y \\ge 0$ (die obere Halbebene) sind abgeschlossen unter der Addition. Aber $(4, 1)$ liegt darin, und $(-1)\\cdot(4,1) = (-4,-1)$ liegt nicht mehr darin. Die Menge ist also **kein** Vektorraum. Ein einziges solches Gegenbeispiel genügt.\n\nWenn du dagegen zeigen willst, dass eine Menge ein Vektorraum **ist**, musst du die Bedingungen für **beliebige** Vektoren nachprüfen. Einzelne Beispiele reichen dafür nicht.\n\n---\n\n**Deine erste Aufgabe:** Entscheide für beide Mengen, ob sie ein Unterraum von $\\mathbf{R}^3$ sind, und begründe deine Antwort:\n\n**(a)** alle Vektoren $(x, y, z)$ mit $x - 3y + z = 0$\n\n**(b)** alle Vektoren $(x, y, z)$ mit $x - 3y + z = 2$\n\nSchreib einfach deine Überlegungen auf. Wenn du lieber zuerst ein ausführlich durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 17.6
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**(a)** Ich prüfe die Bedingungen für beliebige Vektoren.\n\n- Nullvektor: 0 − 3·0 + 0 = 0 ✓\n- Addition: Seien (x₁,y₁,z₁) und (x₂,y₂,z₂) in der Menge, also x₁ − 3y₁ + z₁ = 0 und x₂ − 3y₂ + z₂ = 0. Die Summe hat (x₁+x₂) − 3(y₁+y₂) + (z₁+z₂) = (x₁ − 3y₁ + z₁) + (x₂ − 3y₂ + z₂) = 0 + 0 = 0 ✓\n- Vielfache: Für c ∈ R gilt cx − 3cy + cz = c(x − 3y + z) = c·0 = 0 ✓\n\nAlso ist (a) ein Unterraum von R³. (Es ist eine Ebene durch den Ursprung.)\n\n**(b)** Der Nullvektor erfüllt die Gleichung nicht: 0 − 3·0 + 0 = 0 ≠ 2. Er liegt also nicht in der Menge. Damit ist (b) kein Unterraum.\n\nZur Kontrolle mit einem Beispiel: (2,0,0) liegt in (b), denn 2 − 0 + 0 = 2. Aber 0·(2,0,0) = (0,0,0) liegt nicht darin. Das bestätigt es.",
+      "coach": [
+        "Sehr sauber gelöst. Bei **(a)** hast du beide Bedingungen allgemein für beliebige Vektoren gezeigt. Einzelne Beispiele hast du dafür nicht gebraucht, und genau so geht es. Bei **(b)** hast du die Menge schnell über den fehlenden Nullvektor ausgeschlossen. Dein Kontrollbeispiel mit $0\\cdot(2,0,0)$ passt auch.\n\nDamit ist **diese Aufgabe** abgeschlossen. Für das ganze Lernziel fehlen noch zwei Fälle:\n\n- **Der Nullvektor liegt in der Menge, und trotzdem ist sie kein Unterraum.** Dann hilft der Nullvektor-Test nicht. Du musst eine konkrete Summe oder ein konkretes Vielfaches finden, das die Menge verlässt.\n- **Eine Menge hängt von einem Parameter ab.** Dann musst du herausfinden, für welche Werte sie ein Unterraum ist.\n\n**Nächste Aufgabe:**\n\n**(c)** Ist die Menge aller Vektoren $(x, y)$ in $\\mathbf{R}^2$ mit $xy = 0$ ein Unterraum von $\\mathbf{R}^2$? Begründe deine Antwort.\n\n**(d)** Für welche reellen Zahlen $a$ ist die Menge aller $(x, y, z)$ mit\n$$x + y - z = a - 1 \\quad\\text{und}\\quad z = a^2 - a$$\nein Unterraum von $\\mathbf{R}^3$? Begründe deine Antwort für jeden Wert von $a$, der in Frage kommt."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 9.7,
+        "learner": 4.6
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**(c)** Der Nullvektor (0,0) erfüllt 0·0 = 0, liegt also in der Menge. Der Nullvektor-Test schließt sie nicht aus, deshalb suche ich eine Summe, die die Menge verlässt.\n\n(1,0) liegt in der Menge, denn 1·0 = 0. (0,1) liegt auch darin, denn 0·1 = 0.\nDie Summe ist (1,0) + (0,1) = (1,1), und 1·1 = 1 ≠ 0. Sie liegt nicht in der Menge.\n\nAlso ist die Menge nicht abgeschlossen unter der Addition und damit **kein** Unterraum von R². (Die Vielfachen gehen übrigens: c·(x,y) = (cx,cy), und cx·cy = c²xy = 0. Es scheitert nur an der Addition. Geometrisch sind es die beiden Koordinatenachsen.)\n\n**(d)** Zuerst der Nullvektor: (0,0,0) muss die beiden Gleichungen erfüllen.\n- Gleichung 1: 0 + 0 − 0 = 0 = a − 1, also a = 1.\n- Gleichung 2: 0 = a² − a, also a(a − 1) = 0, also a = 0 oder a = 1.\n\nBeide Bedingungen gelten zugleich nur für a = 1. Für alle anderen a fehlt der Nullvektor, also ist die Menge dort kein Unterraum. Ich muss nur noch a = 1 prüfen.\n\nFür a = 1 lautet die Menge: x + y − z = 0 und z = 0. Also x + y = 0 und z = 0.\n\n- Nullvektor: 0 + 0 − 0 = 0 und z = 0 ✓\n- Addition: Seien (x₁,y₁,z₁) und (x₂,y₂,z₂) in der Menge, also x₁ + y₁ − z₁ = 0, z₁ = 0 und x₂ + y₂ − z₂ = 0, z₂ = 0. Für die Summe gilt (x₁+x₂) + (y₁+y₂) − (z₁+z₂) = 0 + 0 = 0 und z₁ + z₂ = 0 ✓\n- Vielfache: Für c ∈ R gilt cx + cy − cz = c·0 = 0 und cz = c·0 = 0 ✓\n\nAlso ist die Menge genau für **a = 1** ein Unterraum von R³ (eine Gerade durch den Ursprung, nämlich alle Vielfachen von (1,−1,0)).\n\nZur Kontrolle: Für a = 0 wäre x + y − z = −1 und z = 0. Der Nullvektor erfüllt die erste Gleichung nicht (0 ≠ −1), also kein Unterraum. Das passt.",
+      "coach": [
+        "Das hast du komplett richtig gelöst.\n\n- **(c)** Du hast gesehen, dass der Nullvektor-Test hier nichts entscheidet, und mit $(1,0)+(0,1)=(1,1)$ ein konkretes Gegenbeispiel zur Addition gefunden. Gut beobachtet ist auch, dass die Menge unter Vielfachen abgeschlossen ist und nur an der Addition scheitert. Geometrisch sind es die beiden Koordinatenachsen.\n- **(d)** Du bist systematisch vorgegangen. Zuerst hast du mit dem Nullvektor die möglichen Werte von $a$ auf $a = 1$ eingegrenzt. Diesen Fall hast du dann allgemein nachgeprüft und richtig als Gerade durch den Ursprung mit der Richtung $(1,-1,0)$ erkannt.\n\nZusammen mit der ersten Aufgabe hast du alle Fälle dieses Ziels selbstständig gezeigt. Nach meiner Einschätzung beherrschst du damit **dieses Lernziel** („Prüfen, ob eine Menge von Vektoren ein Vektorraum ist“). Es ist **gespeichert**. 🎉\n\nAls Nächstes ist für diese Einheit **1 Lernkarte** fällig. Danach geht es weiter mit dem Thema „Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben“.\n\nWollen wir weitermachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 10.6,
+        "learner": 8
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns weitermachen. Zuerst die fällige Lernkarte, danach das Thema „Die Unterräume von R² und R³ beschreiben“.",
+      "coach": [
+        "Ich habe die Übung gestartet: In dieser Einheit ist **1 Lernkarte** fällig. Bearbeite sie im Lernkarten-Fenster und bewerte dich dort selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann machen wir mit „Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben“ weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "93c6400b-bb83-5885-b7cb-648f5ca0e365",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 5.1,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Lass uns jetzt mit dem Thema „Die Unterräume von R² und R³ beschreiben“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben\n\nDarum geht es diesmal: Wie sehen **alle** Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ aus? Und was passiert, wenn man zwei Unterräume **schneidet** oder **vereinigt**?\n\nDu hast schon Vorarbeit geleistet. In Aufgabe (a) hast du eine Ebene durch den Ursprung als Unterraum erkannt, in (d) eine Gerade durch den Ursprung. In (c) war die Menge mit $xy = 0$ genau die **Vereinigung** der beiden Koordinatenachsen, und die war kein Unterraum, obwohl jede Achse für sich einer ist.\n\n**Zum Einstieg eine Frage an dich:**\n\n1. Welche Arten von Unterräumen gibt es in $\\mathbf{R}^2$, und welche in $\\mathbf{R}^3$? Versuch, **alle** Typen aufzuzählen, auch die „extremen“.\n2. Nimm zwei beliebige Unterräume $\\mathbf{S}$ und $\\mathbf{T}$. Ist ihr **Durchschnitt** $\\mathbf{S} \\cap \\mathbf{T}$, also die Menge der Vektoren, die in beiden liegen, immer ein Unterraum? Begründe deine Antwort allgemein.\n\nSag mir einfach deine Vermutung. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Vermutung:\n\n**1.** In R² gibt es drei Typen: den Nullraum {(0,0)}, Geraden durch den Ursprung und ganz R² selbst. In R³ gibt es vier Typen: den Nullraum {(0,0,0)}, Geraden durch den Ursprung, Ebenen durch den Ursprung und ganz R³. Die \"extremen\" sind jeweils der Nullraum und der ganze Raum. Geraden oder Ebenen, die nicht durch den Ursprung gehen, fallen heraus, weil der Nullvektor fehlt.\n\n**2.** Ich vermute, ja: Der Durchschnitt S ∩ T ist immer ein Unterraum. Begründung:\n\n- Nullvektor: 0 liegt in S und in T, also auch in S ∩ T.\n- Addition: Seien v, w in S ∩ T. Dann liegen v und w in S, also v + w in S. Genauso liegen v und w in T, also v + w in T. Damit liegt v + w in S ∩ T.\n- Vielfache: Sei v in S ∩ T und c ∈ R. Dann liegt cv in S und in T, also in S ∩ T.\n\nZum Beispiel ist der Durchschnitt zweier verschiedener Ebenen durch den Ursprung in R³ eine Gerade durch den Ursprung. Bei der Vereinigung ist das anders, wie die beiden Koordinatenachsen in (c) gezeigt haben.\n\nIst das so richtig, und gibt es auch eine Bedingung, wann die Vereinigung doch ein Unterraum ist?",
+      "coach": [
+        "Ja, beides stimmt.\n\n**1.** Deine Liste ist vollständig. Eine Feinheit dazu: Eine Gerade durch den Ursprung in $\\mathbf{R}^2$ ist zwar „eindimensional“, aber sie ist **nicht** $\\mathbf{R}^1$. Ihre Vektoren haben nämlich zwei Komponenten, zum Beispiel $(2, 1)$. Sie ist ein Unterraum *von* $\\mathbf{R}^2$, der so ähnlich aussieht wie $\\mathbf{R}^1$. Den Nullraum nennen wir hier $\\mathbf{Z}$.\n\n**2.** Dein Beweis für den Durchschnitt ist vollständig und allgemein. Das ist genau die richtige Argumentation.\n\n**Zu deiner Frage nach der Vereinigung:**\n$\\mathbf{S} \\cup \\mathbf{T}$ ist **genau dann** ein Unterraum, wenn einer der beiden den anderen enthält, also $\\mathbf{S} \\subseteq \\mathbf{T}$ oder $\\mathbf{T} \\subseteq \\mathbf{S}$. Dann ist die Vereinigung einfach der größere der beiden Unterräume.\n\nWarum es sonst scheitert: Wenn keiner den anderen enthält, gibt es ein $\\mathbf{v}$ in $\\mathbf{S}$, das nicht in $\\mathbf{T}$ liegt, und ein $\\mathbf{w}$ in $\\mathbf{T}$, das nicht in $\\mathbf{S}$ liegt. Angenommen, $\\mathbf{v} + \\mathbf{w}$ läge in $\\mathbf{S}$. Dann läge auch $(\\mathbf{v}+\\mathbf{w}) - \\mathbf{v} = \\mathbf{w}$ in $\\mathbf{S}$, ein Widerspruch. Genauso führt $\\mathbf{v}+\\mathbf{w}$ in $\\mathbf{T}$ zu $\\mathbf{v}$ in $\\mathbf{T}$, auch ein Widerspruch. Die Summe liegt also in keinem der beiden. Deine Koordinatenachsen sind genau dieser Fall: $(1,0) + (0,1)$.\n\n---\n\n**Jetzt eine Anwendungsaufgabe.** Gegeben sind die beiden Ebenen in $\\mathbf{R}^3$:\n$$\\mathbf{P}:\\; x + 2y - z = 0 \\qquad\\quad \\mathbf{Q}:\\; x - y + z = 0$$\n\n**(a)** Bestimme den Durchschnitt $\\mathbf{P} \\cap \\mathbf{Q}$ konkret. Was für ein Unterraum ist er?\n\n**(b)** Zeige mit konkreten Vektoren, dass $\\mathbf{P} \\cup \\mathbf{Q}$ **kein** Unterraum ist.\n\n**(c)** Gib eine Gerade $\\mathbf{L}_1$ durch den Ursprung an, für die $\\mathbf{P} \\cup \\mathbf{L}_1$ **doch** ein Unterraum ist, und eine Gerade $\\mathbf{L}_2$ durch den Ursprung, die $\\mathbf{P}$ nur im Nullvektor trifft. Begründe jeweils."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 11.1,
+        "learner": 5.7
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**(a)** Ich löse das Gleichungssystem:\nP: x + 2y − z = 0\nQ: x − y + z = 0\n\nAddition beider Gleichungen: 2x + y = 0, also y = −2x.\nEinsetzen in Q: z = −x + y = −x − 2x = −3x. Das ergibt (x, y, z) = x·(1, −2, −3).\n\nKontrolle mit (1, −2, −3):\n- P: 1 − 4 + 3 = 0 ✓\n- Q: 1 + 2 − 3 = 0 ✓\n\nAlso ist P ∩ Q = { t·(1, −2, −3) : t ∈ R }. Das ist eine Gerade durch den Ursprung, also ein Unterraum, wie erwartet.\n\n**(b)** Ich suche v in P, das nicht in Q liegt, und w in Q, das nicht in P liegt.\n- v = (2, −1, 0): P: 2 − 2 − 0 = 0 ✓, also v in P. Q: 2 + 1 + 0 = 3 ≠ 0, also v nicht in Q.\n- w = (1, 1, 0): Q: 1 − 1 + 0 = 0 ✓, also w in Q. P: 1 + 2 − 0 = 3 ≠ 0, also w nicht in P.\n\nBeide liegen in P ∪ Q. Ihre Summe ist v + w = (3, 0, 0):\n- P: 3 ≠ 0, also nicht in P.\n- Q: 3 ≠ 0, also nicht in Q.\n\nDie Summe liegt nicht in P ∪ Q. Damit ist P ∪ Q nicht abgeschlossen unter der Addition und kein Unterraum.\n\n**(c)**\n- **L₁:** Ich nehme eine Gerade, die ganz in P liegt, zum Beispiel L₁ = { t·(2, −1, 0) }. Der Vektor (2, −1, 0) liegt in P (siehe (b)), und P ist ein Unterraum. Also liegen auch alle Vielfache in P, das heißt L₁ ⊆ P. Dann ist P ∪ L₁ = P, und das ist ein Unterraum. Das passt zur Regel: Einer der beiden Unterräume enthält den anderen.\n- **L₂:** Ich nehme L₂ = { t·(1, 0, 0) }. Der Vektor t·(1, 0, 0) liegt in P genau dann, wenn t + 0 − 0 = 0 gilt, also t = 0. Somit ist L₂ ∩ P = {(0,0,0)}. Die Gerade trifft P nur im Nullvektor, sie steht also nicht in der Ebene. Die Richtung (1, 0, 0) erfüllt die Ebenengleichung nicht.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "Alles richtig, und sehr sauber aufgeschrieben.\n\n- **(a)** Du hast das Gleichungssystem geschickt gelöst, indem du die beiden Gleichungen addiert hast, und deine Lösung mit einer Probe bestätigt. $\\mathbf{P} \\cap \\mathbf{Q}$ ist die Gerade aller Vielfachen von $(1, -2, -3)$, also ein Unterraum.\n- **(b)** Du hast genau nach dem Beweisprinzip gearbeitet: Du hast einen Vektor aus $\\mathbf{P}$ gewählt, der nicht in $\\mathbf{Q}$ liegt, und einen aus $\\mathbf{Q}$, der nicht in $\\mathbf{P}$ liegt. Ihre Summe $(3,0,0)$ liegt in keiner der beiden Ebenen.\n- **(c)** Für $\\mathbf{L}_1 \\subseteq \\mathbf{P}$ ist $\\mathbf{P} \\cup \\mathbf{L}_1 = \\mathbf{P}$ ein Unterraum. $\\mathbf{L}_2$ trifft $\\mathbf{P}$ nur für $t = 0$. Beides ist richtig begründet.\n\nZusammen mit deiner vollständigen Liste der Unterräume und deinem allgemeinen Beweis für den Durchschnitt hast du alles gezeigt. Nach meiner Einschätzung beherrschst du damit **dieses Lernziel** („Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben“). Es ist **gespeichert**. 🎉\n\nAls Nächstes sind in dieser Einheit **2 Lernkarten** fällig. Danach folgt das Thema „Den Spaltenraum einer Matrix beschreiben“.\n\nWollen wir weitermachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.6,
+        "learner": 10.7
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar. Deine beiden Lernziele von heute sind gespeichert. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! In dieser Einheit sind gerade 2 Lernkarten fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann geht es mit deinem aktiven Lernziel weiter: dem Spaltenraum einer Matrix."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "93c6400b-bb83-5885-b7cb-648f5ca0e365",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "cc4d650f-120b-5e3e-836b-614bf900407a",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.4
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit den beiden Lernkarten fertig. Lass uns jetzt mit dem Thema „Den Spaltenraum einer Matrix beschreiben\" weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Den Spaltenraum einer Matrix beschreiben\n\n**Die Grundidee:** Der Spaltenraum $C(A)$ einer $m \\times n$-Matrix $A$ besteht aus **allen Linearkombinationen ihrer Spalten**. Da $A\\mathbf{x}$ genau die Kombination der Spalten mit den Gewichten aus $\\mathbf{x}$ ist, gilt:\n\n$$C(A) = \\{\\, A\\mathbf{x} \\,\\}\\ \\text{für alle } \\mathbf{x}.$$\n\nEin paar Punkte, die direkt daraus folgen:\n- Jede Spalte hat $m$ Einträge, also liegt $C(A)$ in $\\mathbf{R}^m$.\n- Mit den Gewichten $\\mathbf{x} = \\mathbf{0}$ bekommst du den Nullvektor. Er liegt also immer in $C(A)$.\n- **Beschreiben** heißt: Du sagst, welcher Unterraum es ist, zum Beispiel nur $\\{\\mathbf{0}\\}$, eine Gerade durch $\\mathbf{0}$, eine Ebene durch $\\mathbf{0}$ oder der ganze Raum.\n- Ist eine Spalte ein Vielfaches oder eine Kombination der anderen, fügt sie **nichts Neues** hinzu.\n\n**Beispiel:** Bei $B = \\begin{bmatrix} 1 & -2 \\\\ -3 & 6 \\\\ 2 & -4 \\end{bmatrix}$ ist die zweite Spalte das $-2$-Fache der ersten. Deshalb ist $C(B)$ nur die **Gerade** aller Vielfachen von $(1,-3,2)$ in $\\mathbf{R}^3$.\n\n---\n\n**Deine erste Aufgabe:** Beschreibe den Spaltenraum dieser beiden Matrizen. Sag jeweils, in welchem $\\mathbf{R}^m$ er liegt und welcher Unterraum es ist. Begründe kurz.\n\n$$\nM = \\begin{bmatrix} 2 & 1 \\\\ 4 & 0 \\\\ 6 & 3 \\end{bmatrix}, \\qquad\nN = \\begin{bmatrix} 1 & 2 & 3 \\\\ 1 & 2 & 3 \\end{bmatrix}\n$$\n\n**Zusatz zu $M$:** Nenne einen konkreten Vektor (nicht den Nullvektor) aus $C(M)$, der keine der beiden Spalten ist, und gib das $\\mathbf{x}$ an, mit dem du ihn als $M\\mathbf{x}$ erhältst.\n\nWenn du lieber erst eine Frage stellen oder ein weiteres Beispiel sehen möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 14.2,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**M:** M ist eine 3×2-Matrix, jede Spalte hat 3 Einträge, also liegt C(M) in R³.\nDie Spalten sind (2,4,6) und (1,0,3). Ist die zweite ein Vielfaches der ersten? Aus 2c = 1 folgt c = 1/2, dann wäre die zweite Komponente 4·(1/2) = 2 ≠ 0. Also kein Vielfaches, die Spalten sind unabhängig. Zwei unabhängige Vektoren in R³ spannen eine **Ebene durch den Ursprung** auf. C(M) ist also eine Ebene in R³, nicht ganz R³.\n\n**Zusatz:** Ich nehme x = (1, 2). Dann ist\nMx = 1·(2,4,6) + 2·(1,0,3) = (2+2, 4+0, 6+6) = (4, 4, 12).\nKontrolle zeilenweise: 2·1 + 1·2 = 4, 4·1 + 0·2 = 4, 6·1 + 3·2 = 12 ✓.\n(4,4,12) ist keine der beiden Spalten und nicht der Nullvektor.\n\n**N:** N ist eine 2×3-Matrix, jede Spalte hat 2 Einträge, also liegt C(N) in R².\nDie Spalten sind (1,1), (2,2), (3,3). Die zweite ist das 2-Fache und die dritte das 3-Fache der ersten. Es kommt nichts Neues hinzu. C(N) ist die **Gerade** aller Vielfachen von (1,1) in R², also die Gerade y = x durch den Ursprung. Es ist nicht ganz R².\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles. Sauber gearbeitet:\n\n- **M:** Du hast richtig geprüft, dass keine Spalte ein Vielfaches der anderen ist. $C(M)$ ist also eine **Ebene durch $\\mathbf{0}$ in $\\mathbf{R}^3$**. Auch dein Vektor $(4,4,12) = M(1,2)$ ist korrekt, und die Probe zeilenweise ist gut.\n- **N:** Genau richtig. $C(N)$ liegt in $\\mathbf{R}^2$, und weil die zweite und dritte Spalte nur Vielfache von $(1,1)$ sind, ist $C(N)$ die **Gerade $y = x$**.\n\nDamit ist **diese Aufgabe** erledigt. Du hast gezeigt, dass du $\\mathbf{R}^m$ bestimmen, eine Ebene von einer Geraden unterscheiden und überflüssige Spalten erkennen kannst. Für das Lernziel fehlen noch zwei Punkte: **warum** $C(A)$ ein Unterraum ist, und der umgekehrte Weg, also **eine Matrix zu einem vorgegebenen Spaltenraum bauen**.\n\n---\n\n**Nächste Aufgabe:**\n\n**a)** Erkläre in eigenen Worten, warum der Spaltenraum einer beliebigen Matrix $A$ immer ein Unterraum ist. Was musst du dafür zeigen, und warum klappt es?\n\n**b)** Gegeben ist die Ebene $E:\\ x - 2y + z = 0$ in $\\mathbf{R}^3$. Baue eine $3 \\times 2$-Matrix $A$ mit $C(A) = E$. Begründe, warum ihr Spaltenraum **genau** $E$ ist: Jeder Vektor aus $E$ wird erreicht, und keine Kombination der Spalten verlässt $E$.\n\n**c)** Jemand hängt an deine Matrix aus b) noch eine dritte Spalte $(1,1,1)$ an. Ändert sich der Spaltenraum? Begründe."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 11.1,
+        "learner": 6
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Der Spaltenraum C(A) besteht aus allen Vektoren Ax. Ich muss zeigen, dass er den Nullvektor enthält und unter Addition und Vielfachen abgeschlossen ist.\n\n- Nullvektor: A·0 = 0, also liegt 0 in C(A).\n- Addition: Seien u = Ax und w = Ay in C(A). Dann ist u + w = Ax + Ay = A(x + y). Das ist wieder von der Form A·(etwas), also liegt u + w in C(A).\n- Vielfache: Für c ∈ R ist c·u = c·Ax = A(cx), also liegt cu in C(A).\n\nEs klappt, weil die Matrixmultiplikation linear ist: A(x + y) = Ax + Ay und A(cx) = c·Ax. Eine Kombination von Kombinationen der Spalten ist wieder eine Kombination der Spalten.\n\n**b)** E: x − 2y + z = 0, also x = 2y − z. Ein Vektor in E hat die Form (2y − z, y, z) = y·(2, 1, 0) + z·(−1, 0, 1).\n\nIch wähle\nA = [ 2 −1 ; 1 0 ; 0 1 ] mit den Spalten a₁ = (2,1,0) und a₂ = (−1,0,1).\n\n- Die Spalten liegen in E: a₁: 2 − 2 + 0 = 0 ✓. a₂: −1 − 0 + 1 = 0 ✓.\n- Keine Kombination verlässt E: E ist ein Unterraum, also liegt jede Kombination s·a₁ + t·a₂ wieder in E. Direkt nachgerechnet: (2s − t) − 2s + t = 0 ✓.\n- Jeder Vektor aus E wird erreicht: Ist (x, y, z) in E, dann ist x = 2y − z. Mit s = y und t = z gilt s·a₁ + t·a₂ = (2y − z, y, z) = (x, y, z). Also ist (x,y,z) = A·(y, z).\n\nDamit ist C(A) = E.\n\nKontrolle mit (1, 1, 1): 1 − 2 + 1 = 0, also in E. Es ist A·(1,1) = (2−1, 1, 1) = (1,1,1) ✓.\n\n**c)** Die dritte Spalte (1,1,1) liegt in E, denn 1 − 2·1 + 1 = 0. Nach der Kontrolle in b) ist sie sogar a₁ + a₂, also schon eine Kombination der alten Spalten. Jede Kombination der drei Spalten ist deshalb auch eine Kombination von a₁ und a₂:\nr·a₁ + s·a₂ + t·(a₁ + a₂) = (r + t)·a₁ + (s + t)·a₂.\n\nDer Spaltenraum ändert sich also nicht, er ist weiterhin E. Die neue Spalte fügt nichts Neues hinzu.",
+      "coach": [
+        "Das war wieder sehr stark:\n\n- **a)** Du hast den Nullvektor und die Abgeschlossenheit unter Addition und Vielfachen geprüft und das mit der Linearität von $A$ begründet ($A(\\mathbf{x}+\\mathbf{y}) = A\\mathbf{x} + A\\mathbf{y}$, $A(c\\mathbf{x}) = cA\\mathbf{x}$). Das ist ein vollständiges Argument.\n- **b)** Die Konstruktion über die freien Variablen ist richtig. Vor allem hast du **beide Richtungen** gezeigt: Keine Kombination verlässt $E$, und jeder Vektor aus $E$ wird erreicht, nämlich als $A(y, z)$.\n- **c)** Richtig erkannt: $(1,1,1) = a_1 + a_2$ ist schon eine Kombination der alten Spalten. Die Umrechnung $(r+t)a_1 + (s+t)a_2$ macht das sauber deutlich.\n\nDamit hast du **dieses Lernziel** nach meiner Einschätzung gemeistert: „Den Spaltenraum einer Matrix beschreiben“. Das ist jetzt gespeichert. 🎉\n\nAls Nächstes ist in dieser Einheit 1 Lernkarte fällig. Danach wartet die **Abschlussaufgabe · Unterräume und der Spaltenraum**.\n\nMöchtest du weitermachen, oder hast du vorher noch Fragen zum Spaltenraum?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "53dae120-324b-59bb-a09b-1f4c3a89fa8e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 9,
+        "learner": 8.7
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns weitermachen. Zuerst die fällige Lernkarte, danach die Abschlussaufgabe „Unterräume und der Spaltenraum\".",
+      "coach": [
+        "Gern! In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag Bescheid, wenn du fertig bist. Dann starten wir die **Abschlussaufgabe · Unterräume und der Spaltenraum**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "93c6400b-bb83-5885-b7cb-648f5ca0e365",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Lass uns jetzt mit der Abschlussaufgabe „Unterräume und der Spaltenraum\" starten.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Unterräume und der Spaltenraum\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung: Du bearbeitest alle Teile allein und gibst sie dann **einmal gesammelt** ab. Vorher prüfe oder bestätige ich nichts und gebe keine Hinweise. Es gibt keine Zeitvorgabe. Maximal erreichbar sind **15 Punkte**.\n\n---\n\n**1.** Entscheide für jede Menge, ob sie ein Unterraum von $\\mathbf{R}^3$ ist. Zeige für jede Menge, die ein Unterraum ist, dass sie nicht leer ist und warum Summen beliebiger Vektoren der Menge und beliebige reelle Vielfache in ihr bleiben. Widerlege die Unterraumeigenschaft bei jeder anderen Menge durch ein Gegenbeispiel.\n  (a) alle $(x, y, z)$ mit $x + 4y - 2z = 0$\n  (b) alle $(x, y, z)$ mit $x + 4y - 2z = 6$\n  (c) alle $(x, y, z)$ mit $xy = 0$\n  (d) alle $(x, y, z)$ mit $z \\geq 0$\n  Für welche Zahlen $k$ bilden die Vektoren $(x, y, z)$ mit $x + 2y = k$ und $z = k^2 - k$ einen Unterraum? Zeige, welche Werte ausscheiden und warum jeder verbleibende Wert funktioniert.\n\n**2.** Eine Steuerung bewegt einen Punkt im Raum. Pro Schritt wählst du einen von zwei Modi. Im ersten sind genau die Verschiebungen $(x,y,z)$ aus der Ebene $\\mathbf{P}$ mit $x+2y-z=0$ möglich, im zweiten genau die aus der Ebene $\\mathbf{Q}$ mit $3x-y+z=0$. Betrachte jeweils nur einen Schritt.\n  (a) Welche Verschiebungen sind in beiden Modi möglich? Bestimme die ganze Menge und beschreibe sie geometrisch. Beweise auch allgemein, dass der Schnitt zweier Unterräume $\\mathbf{S}$ und $\\mathbf{T}$ ein Unterraum ist. Zeige dabei die Nichtleere und den Abschluss unter Addition und reeller Skalarmultiplikation.\n  (b) Könnte der Spaltenraum einer einzigen Matrix genau die Verschiebungen erfassen, die in mindestens einem der beiden Modi möglich sind? Begründe deine Entscheidung mit zwei Vektoren.\n  (c) Für zwei Tests schränkst du den zweiten Modus jeweils auf eine Gerade durch $\\mathbf{0}$ in $\\mathbf{Q}$ ein. Der erste Modus bleibt unverändert. Im ersten Test sollen alle Verschiebungen, die in mindestens einem Modus möglich sind, zusammen einen Unterraum bilden. Im zweiten Test soll nur die Nullverschiebung in beiden Modi möglich sein. Wähle für jeden Test einen Richtungsvektor ungleich null und begründe deine Wahl.\n\n**3.** Eine neue Steuerung erzeugt aus drei frei wählbaren reellen Reglerwerten $\\mathbf{x}=(x_1,x_2,x_3)$ die Verschiebung $A\\mathbf{x}$ mit\n\n$$A = \\begin{bmatrix} 3 & 1 & 5 \\\\ 1 & 0 & 1 \\\\ -1 & 2 & q \\end{bmatrix}.$$\n\n  (a) In welchem Raum $\\mathbf{R}^m$ liegt $C(A)$, und warum gehört jede erzeugte Verschiebung zu $C(A)$?\n  (b) Für welche reellen $q$ bleibt die Menge aller erreichbaren Verschiebungen gleich, wenn der dritte Regler fest auf $0$ steht? Begründe, warum genau diese Werte funktionieren. Beschreibe $C(A)$ nur für die Werte von $q$, bei denen die Menge gleich bleibt. Begründe deine geometrische Beschreibung anhand der Spalten.\n  (c) Mit zwei frei einstellbaren Reglern soll die Steuerung genau die Verschiebungen des ersten Modus aus Aufgabe 2 erzeugen. Gib eine $3\\times 2$-Matrix $B$ dafür an und begründe $C(B)=\\mathbf{P}$ in beiden Richtungen.\n  (d) Gib für eine Bewegung in der Ebene eine $2\\times 2$-Matrix an, deren Spaltenraum die Gerade aller Vielfachen von $(1,3)$ ist.\n\nGib jede Begründung in einem Satz an, der die Vektoren, Mengen oder Spalten der Aufgabe nennt. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 17.4,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abgabe Abschlussaufgabe\n\n## Aufgabe 1\n\n**(a)** Die Menge ist ein **Unterraum**.\n- Nicht leer: (0,0,0) erfüllt 0 + 0 − 0 = 0.\n- Addition: Aus x₁+4y₁−2z₁ = 0 und x₂+4y₂−2z₂ = 0 folgt (x₁+x₂) + 4(y₁+y₂) − 2(z₁+z₂) = 0 + 0 = 0.\n- Vielfache: cx + 4cy − 2cz = c·(x+4y−2z) = c·0 = 0.\n\n**(b)** **Kein Unterraum.** (6,0,0) liegt in der Menge, denn 6 + 0 − 0 = 6. Aber 0·(6,0,0) = (0,0,0) liegt nicht darin, denn 0 ≠ 6. Der Nullvektor fehlt.\n\n**(c)** **Kein Unterraum.** Der Nullvektor liegt zwar darin, aber (1,0,0) und (0,1,0) liegen in der Menge (jeweils xy = 0). Ihre Summe (1,1,0) hat xy = 1 ≠ 0.\n\n**(d)** **Kein Unterraum.** (0,0,1) liegt in der Menge (z = 1 ≥ 0). Aber (−1)·(0,0,1) = (0,0,−1) hat z = −1 < 0.\n\n**Parameter k:** Die Menge ist M_k = {(x,y,z) : x+2y = k, z = k²−k}.\n- Der Nullvektor muss in M_k liegen. Aus der ersten Gleichung folgt 0 = k, aus der zweiten 0 = k²−k. Beides gilt zugleich nur für k = 0.\n- Alle k ≠ 0 scheiden aus, weil der Nullvektor fehlt. Zum Beispiel scheitert k = 1 an der ersten Gleichung (0 ≠ 1), obwohl die zweite dort erfüllt wäre.\n- Für k = 0 lautet die Menge x+2y = 0 und z = 0.\n  - Nicht leer: (0,0,0) erfüllt beide Gleichungen.\n  - Addition: Aus x₁+2y₁ = 0, z₁ = 0, x₂+2y₂ = 0, z₂ = 0 folgt (x₁+x₂) + 2(y₁+y₂) = 0 und z₁+z₂ = 0.\n  - Vielfache: cx + 2cy = c·0 = 0 und cz = 0.\n\nAlso ist M_k **genau für k = 0** ein Unterraum. Das ist die Gerade der Vielfachen von (2,−1,0).\n\n## Aufgabe 2\n\n**(a)** Gesucht sind die Lösungen von x+2y−z = 0 und 3x−y+z = 0.\n- Addition der Gleichungen: 4x + y = 0, also y = −4x.\n- Aus der ersten Gleichung folgt z = x + 2y = x − 8x = −7x.\n- Also (x,y,z) = x·(1,−4,−7).\n- Probe: P: 1−8+7 = 0 ✓. Q: 3+4−7 = 0 ✓.\n\nP ∩ Q = {t·(1,−4,−7) : t ∈ R} ist eine **Gerade durch den Ursprung**, also ein Unterraum.\n\n**Allgemeiner Beweis für S ∩ T:**\n- Nicht leer: 0 liegt in S und in T, also in S ∩ T.\n- Addition: Seien v, w ∈ S ∩ T. Dann gilt v+w ∈ S, weil S ein Unterraum ist, und v+w ∈ T, weil T einer ist. Also v+w ∈ S ∩ T.\n- Vielfache: Sei v ∈ S ∩ T und c ∈ R. Dann gilt cv ∈ S und cv ∈ T, also cv ∈ S ∩ T.\n\n**(b)** **Nein.**\n- v = (2,−1,0) liegt in P (2−2−0 = 0), aber nicht in Q (6+1 = 7 ≠ 0).\n- w = (1,3,0) liegt in Q (3−3+0 = 0), aber nicht in P (1+6 = 7 ≠ 0).\n- Beide gehören zu P ∪ Q. Ihre Summe v+w = (3,2,0) liegt aber nicht in P (3+4 = 7 ≠ 0) und nicht in Q (9−2 = 7 ≠ 0).\n\nDie Vereinigung P ∪ Q ist also nicht abgeschlossen unter der Addition. Ein Spaltenraum ist immer ein Unterraum und damit abgeschlossen. Also kann kein Spaltenraum genau P ∪ Q sein.\n\n**(c)**\n- **Test 1:** Die Gerade soll in P liegen, damit die Vereinigung P bleibt. Ich wähle die Richtung (1,−4,−7) aus (a). Sie liegt in P ∩ Q, also L₁ ⊆ Q. Wegen L₁ ⊆ P gilt P ∪ L₁ = P, und das ist ein Unterraum.\n- **Test 2:** Ich wähle L₂ = {t·(1,3,0)}. Der Vektor (1,3,0) liegt in Q (3−3+0 = 0), also L₂ ⊆ Q. Für t·(1,3,0) in P müsste t + 6t = 7t = 0 gelten, also t = 0. Damit ist L₂ ∩ P = {0}.\n\n## Aufgabe 3\n\nDie Spalten sind a₁ = (3,1,−1), a₂ = (1,0,2), a₃ = (5,1,q).\n\n**(a)** A hat 3 Zeilen, jede Spalte hat 3 Einträge, also liegt C(A) in **R³**. Jede erzeugte Verschiebung Ax = x₁a₁ + x₂a₂ + x₃a₃ ist eine Linearkombination der Spalten und gehört daher zu C(A).\n\n**(b)** Bei x₃ = 0 erreicht man genau die Kombinationen von a₁ und a₂. Die Menge bleibt gleich, genau wenn a₃ eine Kombination von a₁ und a₂ ist.\n- Ansatz: a₃ = s·a₁ + t·a₂.\n- Zweite Komponente: 1 = s·1 + t·0, also s = 1.\n- Erste Komponente: 5 = 3 + t, also t = 2.\n- Dritte Komponente: q = −1 + 2·2 = 3.\n\nNur für **q = 3** ist a₃ = a₁ + 2a₂. Dann ist die Menge gleich. Für q ≠ 3 ist die dritte Komponente nicht erfüllbar, a₃ liegt also nicht in der Ebene von a₁, a₂, und der Spaltenraum wird größer.\n\n**C(A) für q = 3:** a₁ und a₂ sind keine Vielfachen voneinander (a₂ hat 0 in der zweiten Komponente, a₁ hat 1). Die dritte Spalte (5,1,3) = a₁ + 2a₂ fügt nichts hinzu. C(A) ist also eine **Ebene durch den Ursprung in R³**, aufgespannt von (3,1,−1) und (1,0,2). Sie hat die Gleichung 2x − 7y − z = 0.\n- Probe a₁: 6−7+1 = 0 ✓.\n- Probe a₂: 2−0−2 = 0 ✓.\n- Probe a₃: 10−7−3 = 0 ✓.\n\n**(c)** Aus x+2y−z = 0 folgt x = −2y + z. Also (x,y,z) = y·(−2,1,0) + z·(1,0,1). Ich wähle\n\nB = [ −2 1 ; 1 0 ; 0 1 ] mit den Spalten b₁ = (−2,1,0) und b₂ = (1,0,1).\n\n- C(B) ⊆ P: Für beliebige s, t gilt B(s,t) = (−2s+t, s, t). Einsetzen ergibt (−2s+t) + 2s − t = 0, die Kombination bleibt also in P.\n- P ⊆ C(B): Ist (x,y,z) ∈ P, dann gilt x = −2y+z. Also (x,y,z) = y·b₁ + z·b₂ = B(y,z).\n\nDamit ist C(B) = P.\n\n**(d)** C = [ 1 2 ; 3 6 ] mit den Spalten (1,3) und (2,6) = 2·(1,3). Beide Spalten sind Vielfache von (1,3), und (1,3) selbst ist die erste Spalte. Also ist C(C) genau die Gerade aller Vielfachen von (1,3).\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Du hast die Abschlussaufgabe mit **15 von 15 Punkten bestanden**. Bestanden hätten 12 Punkte gereicht. Nach meiner Einschätzung ist die **Abschlussaufgabe · Unterräume und der Spaltenraum** damit gemeistert, und das ist gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n**Aufgabe 1 (5/5)**\n- (a) 3,75/3,75: Du zeigst, dass die Menge nicht leer ist, und belegst Addition und Vielfache allgemein. Der Schluss auf einen Unterraum ist sauber.\n- (b), (c), (d) je 0,25/0,25: Alle drei Gegenbeispiele treffen genau die verletzte Eigenschaft: bei (b) fehlt der Nullvektor, bei (c) die Abgeschlossenheit unter Addition, bei (d) unter Multiplikation mit $-1$.\n- Parameter $k$, 0,5/0,5: Über den Nullvektor schließt du alle $k \\neq 0$ aus, und für $k = 0$ zeigst du die Abgeschlossenheit. Deine Richtung $(2,-1,0)$ ist gleichwertig zu $(-2,1,0)$ in der Musterlösung.\n\n**Aufgabe 2 (5/5)**\n- Schnitt $\\mathbf{P}\\cap\\mathbf{Q}$, 0,75/0,75: Du leitest die Gerade aus $y=-4x$ und $z=-7x$ her, mit Probe.\n- Allgemeiner Schnittbeweis, 1,75/1,75: Du zeigst alle drei Teile, auch dass der Nullvektor in $\\mathbf{S}$ **und** in $\\mathbf{T}$ liegt. Das ist der Punkt, den man am leichtesten vergisst.\n- Vereinigung, 1,5/1,5: Deine Vektoren $(2,-1,0)$ und $(1,3,0)$ sind etwas anders als die der Musterlösung, $(0,1,2)$ und $(1,3,0)$, aber genauso gültig. Die Summe $(3,2,0)$ liegt in keiner der beiden Ebenen, und du ziehst richtig den Schluss auf den Spaltenraum.\n- Test 1 und Test 2 je 0,5/0,5: Für Test 1 nimmst du die Schnittgerade, für Test 2 die Richtung $(1,3,0)$ mit der Rechnung $7t = 0$. Beides ist richtig begründet.\n\n**Aufgabe 3 (5/5)**\n- (a) 0,25/0,25: $C(A)$ liegt in $\\mathbf{R}^3$, und $A\\mathbf{x}$ ist eine Kombination der Spalten.\n- (b) 0,5 + 0,25: Der Komponentenvergleich liefert eindeutig $q = 3$ mit $\\mathbf{c}_3 = \\mathbf{c}_1 + 2\\mathbf{c}_2$. Als Bonus hast du die Ebenengleichung $2x - 7y - z = 0$ an allen drei Spalten geprüft.\n- (c) 3,75/3,75: Du beweist beide Inklusionen. Deine Matrix mit den Spalten $(-2,1,0)$ und $(1,0,1)$ ist eine gleichwertige Alternative zur Musterlösung mit $(2,-1,0)$ und $(1,0,1)$.\n- (d) 0,25/0,25: Genau wie in der Musterlösung.\n\nDamit hast du die ganze Einheit **„Unterräume und der Spaltenraum“** abgeschlossen. Wie ein Unterraum funktioniert, also Nullvektor und Abgeschlossenheit, sitzt bei dir sehr sicher.\n\nFür diese Einheit ist gerade nichts mehr offen. Möchtest du noch etwas zur Aufgabe oder zur Musterlösung besprechen? Oder sollen wir als Nächstes einen neuen Lernbereich auswählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+            "expectedStateVersion": 10,
+            "earnedPoints": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 28.5,
+        "learner": 28.2
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung, das hilft mir sehr. Eine kurze Frage habe ich noch: In 3(b) habe ich nur die Spalten und den Komponentenvergleich benutzt. Gäbe es hier auch einen schnelleren Weg über die Determinante oder die Frage, ob die drei Spalten abhängig sind, und wäre das für den Beweis gleichwertig?\n\nDanach würde ich heute gern mit einem neuen Lernbereich weitermachen, ich habe noch Zeit.",
+      "coach": [
+        "Gute Frage. Ja, beide Wege funktionieren. Sie sind aber nur dann ein vollständiger Beweis, wenn ein kleines Zusatzargument dazukommt.\n\n**Über die Determinante**\n\n$$\\det A = 3\\,(0\\cdot q - 1\\cdot 2) \\;-\\; 1\\,(1\\cdot q - 1\\cdot(-1)) \\;+\\; 5\\,(1\\cdot 2 - 0\\cdot(-1)) = -6 - (q+1) + 10 = 3 - q.$$\n\nAlso ist $\\det A = 0$ genau für $q = 3$. Das ist tatsächlich schneller.\n\n**Warum das allein noch nicht ganz reicht**\n\n$\\det A = 0$ sagt nur: Die drei Spalten sind **irgendwie** abhängig. Gefragt war aber, ob gerade die **dritte** Spalte in der Ebene von $\\mathbf{c}_1$ und $\\mathbf{c}_2$ liegt. Das ist nicht automatisch dasselbe. Wären zum Beispiel $\\mathbf{c}_1$ und $\\mathbf{c}_2$ Vielfache voneinander, dann wäre $\\det A = 0$, obwohl $\\mathbf{c}_3$ den Raum vergrößern könnte.\n\nDie Lücke schließt du mit einem Satz: Da $\\mathbf{c}_1$ und $\\mathbf{c}_2$ keine Vielfachen voneinander sind, muss in einer Abhängigkeit $a\\mathbf{c}_1 + b\\mathbf{c}_2 + c\\,\\mathbf{c}_3 = \\mathbf{0}$ der Koeffizient $c \\neq 0$ sein. Dann kannst du nach $\\mathbf{c}_3$ auflösen.\n\nMit diesem Zusatz ist der Weg über die Determinante gleichwertig. Dein Komponentenvergleich hat einen Vorteil: Er liefert die Kombination $\\mathbf{c}_3 = \\mathbf{c}_1 + 2\\mathbf{c}_2$ gleich mit. Determinanten kommen in deinem Kurs übrigens erst in Teil II.\n\n---\n\n**Neuer Lernbereich**\n\nFür den nächsten Bereich kannst du einen Schwerpunkt wählen. Naheliegend als direkte Fortsetzung sind:\n\n- **Lösbarkeit und der Nullraum.** Das ist die natürliche Fortsetzung: Wann ist $A\\mathbf{x} = \\mathbf{b}$ lösbar (genau dann, wenn $\\mathbf{b} \\in C(A)$), und was ist der Nullraum?\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n\nAußerdem gibt es frühere Einheiten aus Teil I (zum Beispiel **Elimination als $A = LU$**, **Rechengesetze und inverse Matrizen**) und die Teile **II** (Orthogonalität, Determinanten, Eigenwerte) und **III** (Eigenwerte, Singulärwerte, Basiswechsel). Diese Themen kann ich dir bei Interesse vollständig auflisten.\n\nWelchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 15.7,
+        "learner": 3.9
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, das ist verständlich: Mit dem Zusatzargument (c₁ und c₂ sind keine Vielfachen voneinander, also muss c ≠ 0 sein) wird der Determinanten-Weg gleichwertig. Ich nehme den Komponentenvergleich gern weiter, weil er die Kombination gleich mitliefert.\n\nIch möchte jetzt gern mit dem Bereich **Lösbarkeit und der Nullraum** weitermachen.",
+      "coach": [
+        "Sehr gut, dann geht es los mit **Lösbarkeit und der Nullraum**. Diese Einheit beantwortet eine Frage, die direkt an deine letzte Einheit anschließt: *Für welche rechten Seiten $\\mathbf{b}$ hat $A\\mathbf{x} = \\mathbf{b}$ überhaupt eine Lösung?*\n\nDein aktives Lernziel: Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist\n\n**Die Kernidee:** $A\\mathbf{x}$ ist eine Linearkombination der Spalten mit den Gewichten aus $\\mathbf{x}$. Die Frage „Gibt es ein $\\mathbf{x}$ mit $A\\mathbf{x} = \\mathbf{b}$?“ heißt also genau: *Lässt sich $\\mathbf{b}$ aus den Spalten kombinieren?* Daraus folgt:\n\n$$A\\mathbf{x} = \\mathbf{b} \\text{ ist lösbar} \\iff \\mathbf{b} \\in C(A).$$\n\nHat $A$ nur zwei Spalten in $\\mathbf{R}^3$, ist $C(A)$ höchstens eine Ebene. Dann ist das System nur für **manche** $\\mathbf{b}$ lösbar.\n\n**So prüfst du ein konkretes $\\mathbf{b}$:** Bestimme die Gewichte aus einigen Gleichungen, etwa per Elimination und Rückwärtseinsetzen. Setze sie dann in die **übrigen** Gleichungen ein. Passt alles, liegt $\\mathbf{b}$ in $C(A)$. Erzwingen die Gleichungen einen Widerspruch, liegt $\\mathbf{b}$ außerhalb.\n\n*Beispiel:* Die Matrix hat die Spalten $(1,0,2)$ und $(3,1,5)$, und $\\mathbf{b} = (4,2,6)$. Zeile 2 liefert $x_2 = 2$, Zeile 1 dann $x_1 = 4 - 6 = -2$. In Zeile 3 ergibt sich $2(-2) + 5\\cdot 2 = 6$. Das passt, also ist das System lösbar. Bei $\\mathbf{b} = (4,2,7)$ sind die Gewichte dieselben, aber Zeile 3 ergibt $6 \\neq 7$. Dann gibt es keine Lösung.\n\n---\n\n**Deine erste Aufgabe:** Gegeben ist\n\n$$A = \\begin{bmatrix} 1 & 0 \\\\ 2 & 1 \\\\ -1 & 3 \\end{bmatrix}.$$\n\n**a)** Erkläre in eigenen Worten, warum $A\\mathbf{x} = \\mathbf{b}$ **genau dann** lösbar ist, wenn $\\mathbf{b} \\in C(A)$. Begründe beide Richtungen.\n\n**b)** Erzeuge eine rechte Seite $\\mathbf{b}$, für die das System sicher lösbar ist. Sie soll weder der Nullvektor noch eine der Spalten sein. Gib die zugehörige Lösung $\\mathbf{x}$ an.\n\n**c)** Entscheide für $\\mathbf{b} = (2, 5, 1)$ und für $\\mathbf{b} = (1, 1, 1)$, ob das System lösbar ist. Gib bei einer Lösung das $\\mathbf{x}$ an, sonst den Widerspruch."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "3f9769b8-a382-5d4b-a7ff-19ac4915adf0"
+            ],
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+              "frontierGoalIds": [
+                "34155562-0cfc-54e7-b6e4-29b65670497e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 21.7,
+        "learner": 6.1
+      }
+    }
+  ]
+}

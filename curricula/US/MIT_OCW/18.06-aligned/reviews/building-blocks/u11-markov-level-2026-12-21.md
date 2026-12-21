@@ -4,7 +4,7 @@
 |---|---|
 | Block | Markov-Matrizen und stationäre Verteilungen (`aac58c3a-f1f2-5bbd-85c9-2651a368b2ac`) |
 | Criterion | M9 criterion 3 · the level is right |
-| contentSha256 | `sha256:3c74f19ca20f5ee675149687ad25a2c688dc8afc0ebabf324af30b89cd72f602` |
+| contentSha256 | `sha256:104abb1df9a7d6e39e6a9585dda6a67432c053307fc6b7dae1a0aba70c9ed44f` |
 | Reader | Claude Sonnet 5.5 (claude-sonnet-5-5); took no part in building the course |
 | Date | 2026-12-21 |
 | Verdict | confirmed |
@@ -15,84 +15,104 @@ The reader’s answers follow unedited.
 
 ## Answer
 
-# Review of the closing task, "Markov-Matrizen und stationäre Verteilungen" (block 28 of 38)
+# Review: closing task "Markov-Matrizen und stationäre Verteilungen"
 
-I checked every figure and the algebra of the task, its model solution and its rubric by hand (point sum, ceilings, fixed vector, equilibrium, closed form, both parameter pairs). I also checked the numeric worked examples in the German teaching text. I found no mathematical error. The point weights add to 12. Each of the three ceilings equals 12 minus the weight of its step plus the partial points, which gives 9.75.
+I checked the task's mathematics and the rubric arithmetic myself. The task data, the model solution and the scoring are internally consistent.
+
+- **Task data:** P and Q are not Markov, and M is. The fixed vector (7,13,9) satisfies M x = x. The second eigenvalue is 1−a−f.
+- **Closed form:** u_k = u* + (300−h*)(1−a−f)^k (1,−1) holds for every k≥0. It gives f=2a and (1−3a)²=1/25, so exactly two admissible pairs. Both give h₁ values consistent with the model solution, and I confirmed one of them directly.
+- **Rubric sums:** The step points add to 12.00. The three indispensable-performance ceilings (12−2.75+0.5, 12−2.5+0.25 and 12−3.5+1.25) are each 9.75. All three are consistent with the pass mark of 10.
 
 ## 1. Skills and mapping to the exams
 
-| # | Skill examined | Exam items (exam and number only) |
+| # | Skill in the task | Closest exam comparators |
 |---|---|---|
-| S1 | Test the Markov definition; show eigenvalue 1 without a determinant; find a fixed vector of a 3×3 matrix | Final, Problem 4(a) (the linked item; uses eigenvalue 1 and the steady state of a 2×2 chain). Constituent skill: Quiz 1, Problem 2(a); Final, Problem 1(c) (solving a homogeneous system) |
-| S2 | Prove for every Markov matrix that real eigenvalues satisfy \|λ\|≤1; show sharpness; characterise eigenvectors for λ≠1 (necessity and a construction) | No direct item. The nearest in kind are Quiz 3, Problem 1(a),(c); Quiz 3, Problem 2(a)–(c); Final, Problem 8(a),(b); Final, Problem 6(c). Quiz 2, Problem 3(c),(d) touches the "components sum to zero" idea only as a method in the key, and the question itself gives eigenvalue and multiplicity |
-| S3 | Model a two-state chain with symbolic probabilities; eigenvalues without the characteristic equation; stationary counts from an inflow/outflow balance with reasons | Final, Problem 4(a). Trace-based second eigenvalue: Quiz 2, Problem 1(c), Problem 3(d); Final, Problem 5(c) |
-| S4 | Closed form for u_k from a given start, for arbitrary admissible a, f | Final, Problem 4(b) (continuous analogue, numeric); Quiz 3, Problem 3(a),(b). The discrete closed form is not examined |
-| S5 | Reverse design: find all (a, f) from an equilibrium share plus one intermediate state, with completeness | Reverse-type comparators only: Final, Problem 2(c); Final, Problem 4(c); Final, Problem 3(a),(c). No exam inverts a dynamic with two simultaneous conditions |
+| S1 | Test the Markov conditions (nonnegativity, column sums) and show that 1 is an eigenvalue without a determinant | Final, Problem 4(a) (transition matrix; steady state implies λ=1). Quiz 2, Problem 3(d) key only (row-sum eigenvector). |
+| S2 | Compute a fixed vector of a 3×3 matrix | Final, Problem 1(c)–(d), Quiz 1, Problem 2(a), Final, Problem 4(a) |
+| S3 | Prove |λ|≤1 for every Markov matrix of any size, including zero entries, and show sharpness at a fixed vector | No exam item bounds eigenvalues. Proof-type neighbours: Quiz 3, Problem 1(a) and 1(c), Quiz 3, Problem 2(a)–(c), Final, Problem 8(a) and 8(b). |
+| S4 | Characterise the vectors that can be eigenvectors (λ≠1) of some Markov matrix: necessary condition plus construction | Reverse/characterisation neighbours: Final, Problem 4(c), Final, Problem 2(c), Quiz 2, Problem 3(c) (sum-zero eigenvectors, found by guessing). |
+| S5 | Two-state chain: matrix with symbolic probabilities, eigenvalues and an eigenvector without the characteristic equation, stationary state from an interpreted flow balance, total conserved | Final, Problem 4(a). For eigenvalues without the characteristic equation: Quiz 2, Problem 3(d) key, Quiz 2, Problem 1(c). |
+| S6 | Closed formula for u_k from a given start, with symbolic a, f | Final, Problem 4(b) (continuous analogue, numeric). Quiz 3, Problem 3(a)–(b) (initial vector in eigenvectors). Final, Problem 4(a) asks only for the limit. |
+| S7 | Reverse design: find all (a,f) from a stationary share and a two-night value, with a completeness argument | Final, Problem 2(c), Final, Problem 7(c) (parameter determination, linear), Final, Problem 4(c) |
 
-## 2. Demand compared
+The course links only Final, Problem 4(a). That covers S1, S2 and S5. It does not cover S3, S4, S6 and S7.
 
-| SkillPilot item | MIT part | Common operation | Differences in help, reasoning, transfer, scale |
-|---|---|---|---|
-| 1, classify P, Q, M | none direct | Check non-negativity and column sums | The exams never ask for a definition test. Routine, a few lines |
-| 1, eigenvalue 1 of M; fixed vector | Final 4(a); Quiz 1 2(a) | Solve (M−I)x=0 | The "rows of M−I add to zero" argument is required. The exams accept any method. One vector of a 3×3 is lighter than the full special-solution set of Quiz 1 2(a) (16 marks, 9.6 min, one part of a 100-mark paper) |
-| 1, general bound and sharpness | Quiz 3 1(a),(c); Final 8(a) | A short justification about eigenvalues | The task is general in size and handles zero entries. The proof is longer, with an inequality chain. The teaching text gives it almost word for word, so it is reproduction. The MIT proofs are short and unseen, which means more transfer and less length |
-| 1, which x; necessity plus construction | Final 2(c); Final 3(c) (reverse type) | Reverse question | Necessity is taught. The "for every such x there is a B" construction is new but short |
-| 2, matrix, eigenvalues, eigenvector, balance | Final 4(a) | Build the transition matrix; steady state | Parameters are symbolic. Reasoned balance and conservation are demanded; Final 4(a) asks only for the result. The kayak example in the text is the same structure |
-| 2, closed form u_k | Final 4(b); Quiz 3 3(a),(b) | Expand the start in eigenvectors; evolve | Discrete, with symbolic parameters. It is the taught kayak solution made general |
-| 2, reverse design | Final 2(c); Final 7(c) | Solve for unknowns | Two conditions, a quadratic with two admissible roots, and a completeness argument. The text teaches a one-condition reverse with an admissibility check. The two-night condition is new |
+## 2. Demand type per skill
 
-Block 28 is a single-topic block, not a connecting part exam. Its novelty is therefore moderate, because both parts have close worked analogues in the teaching text.
+- **S1** is routine computation, like Final, Problem 4(a). The exams never ask for a rejection of non-Markov matrices, so the classification of P and Q has no direct exam counterpart. It is easy.
+- **S2** is routine. A 3×3 system with rational entries is no harder than Final, Problem 1(c)–(d) or Quiz 1, Problem 2(a).
+- **S3** is a general proof with an inequality chain: the triangle inequality, an exchange of summation order and use of the column sums. It must hold for arbitrary n. The nearest exam proofs are shorter or more concrete. Quiz 3, Problem 1(a) is a direct matrix identity. Final, Problem 8(a) is a one-line eigenvalue argument. Quiz 3, Problem 2(b) names a test and applies it. No exam asks the learner to produce an eigenvalue bound for a whole family, so I judge this from the nearest items only.
+- **S4** is a reverse question with an existence quantifier over matrices (a necessary condition plus a construction). Final, Problem 4(c) and Final, Problem 2(c) are reverse characterisations, but they quantify over vectors or data, not over matrices. The necessary condition is one line (the component sum is preserved). The construction is a rank-one matrix with identical columns.
+- **S5** is transfer with symbolic probabilities, plus a prescribed interpretation (expected flows in both directions, with a justification). That interpretation is not requested in Final, Problem 4(a), whose key just gives the eigenvector.
+- **S6** is a derivation, not a computation. The symbolic parameters go beyond Final, Problem 4(b), which is a numeric 2×2 case. The deviation-from-equilibrium route keeps the algebra short.
+- **S7** needs a nonlinear step: a squared condition with two roots, an admissibility check and a completeness argument. Final, Problem 7(c) is linear in its parameter, and Final, Problem 2(c) is linear. This is a reverse question with a justification demanded.
 
 ## 3. Steps and workload
 
-I estimate about 16 independent steps in Task 1 and about 18 in Task 2, roughly 34 in all.
+I counted about 17 separate performances and roughly 25 elementary solution steps. The time ranges below are estimates for a well-prepared student. Individual step times are uncertain.
 
-| Item | Estimated time (well-prepared student) |
+| Item | Estimated minutes |
 |---|---|
-| Classify P, Q, M | 3–5 min |
-| Eigenvalue 1 of M | 2–4 min |
-| General bound proof | 8–15 min |
-| Fixed vector plus sharpness | 6–10 min |
-| Reverse characterisation | 5–10 min |
-| **Task 1 subtotal** | **24–44 min** |
-| Matrix, eigenvalues, eigenvector | 5–8 min |
-| Balance, reasons, 1200 | 6–10 min |
-| Closed form | 8–14 min |
-| Reverse design with completeness | 10–16 min |
-| **Task 2 subtotal** | **29–48 min** |
-| **Total** | **53–92 min** (24+29 = 53, 44+48 = 92) |
+| Classification of P, Q, M | 3–4 |
+| Eigenvalue 1 for M | 2–3 |
+| Fixed vector | 4–6 |
+| General bound proof | 8–12 |
+| Sharpness | 1–2 |
+| Sum-zero characterisation and construction | 6–10 |
+| **Part 1 total** | **24–37** |
+| Matrix A | 2–3 |
+| Eigenvalues and eigenvector | 3–5 |
+| Balance, justification of the balance and total | 6–10 |
+| Closed formula with the start | 8–14 |
+| Reverse design with completeness | 8–12 |
+| **Part 2 total** | **27–44** |
+| **Whole task** | **51–81** |
 
-These time ranges are uncertain, especially for the reverse and proof steps.
+**MIT comparison (proportional estimates, 60 minutes per quiz and 180 for the final):**
+- Final, Problem 4 as a whole: 11 points, about 19.8 minutes. That covers three parts, only one of which is Markov-like. No subpart is timed.
+- Final, Problem 8: 11 points, about 19.8 minutes.
+- Quiz 3, Problem 1: 40 points, about 24 minutes.
+- Quiz 2, Problem 1: 30 points, about 18 minutes.
+- A whole quiz: 60 minutes.
 
-**MIT comparison.** All MIT times below are proportional estimates, not official timings.
-- Final, Problem 4 is 11 marks, about 19.8 min for all three parts together.
-- Quiz 3, Problem 1 (a)–(d) is 40 marks, about 24 min as a group.
-- Quiz 2, Problem 3 (a)–(d) is 40 marks on the paper, about 24 min as a group.
-- A whole quiz is 60 min.
-
-The closing task is therefore about 2.7 to 4.6 times the proportional time of Final Problem 4, and about one whole quiz in length. The task states "keine Zeitvorgabe". I cannot show the workload to be unfair without knowing the time a learner has. SkillPilot points are not converted into MIT minutes.
+The task's workload is therefore about 2.5–4 final problems, or roughly one full quiz, on one narrow topic. It has no time limit and the learner's available time is not stated, so I cannot call it clearly unfair. I flag it as heavy.
 
 ## 4. Judgement per skill
 
-- **S1:** comparable. The fixed-vector part is lighter than Quiz 1 Problem 2(a), but the determinant-free argument is required. It is a small part of the task.
-- **S2:** comparable to slightly above. The proof is longer and more general than the exam proofs. It is also taught nearly verbatim, so transfer is low. The converse construction is new and short.
-- **S3:** comparable to above, because the parameters are symbolic and the reasons are required.
-- **S4:** above. The closed form is symbolic, and the discrete case has no direct exam item.
-- **S5:** above. No exam item combines two conditions on a dynamic with a root analysis and a completeness argument.
+- **S1:** comparable, and easy. Final, Problem 4(a) uses the same facts.
+- **S2:** comparable.
+- **S3:** above the exam level. Nothing in the four papers demands a general eigenvalue bound or a proof that must survive zero entries. This is inferred from the nearest items, with no direct exam counterpart.
+- **S4:** comparable to above. It is a reverse question over a class of matrices, which the exams do not pose. The necessary condition is short and the construction is easy.
+- **S5:** comparable, slightly above because of the symbolic parameters and the interpretation demanded.
+- **S6:** comparable to above. The closed form from a given start has no direct discrete counterpart in the papers, and the symbolic parameters add generality.
+- **S7:** above. A nonlinear reverse question with two admissible roots and a required completeness argument is beyond Final, Problem 7(c) and Final, Problem 2(c).
 
-No skill is clearly below the exam level.
+No skill is below the exam level. The overall level is above.
 
 ## 5. Connecting-block check
 
-The exams give direct evidence only for S1 and S3 (through Final 4(a)) and for S4 (through the analogue Final 4(b)). The levels of S2 and S5 are inferred benchmarks from proof-type and reverse-type items. This limitation is stated in the findings, and the "at least exam level" standard is still met through those comparators.
+**Integration.**
+- The task integrates the eigenvalue and eigenvector work, the nullspace and singularity of M−I, linear systems (the fixed vector), invariant sums, the expansion of an initial vector in eigenvectors and parametric algebra.
+- Evidenced by a direct exam item: the two-state chain, the steady state and the eigenvector expansion (Final, Problem 4(a)–(b)).
+- Inferred benchmarks only: the general inequality proof (S3), the "exists a Markov matrix" characterisation (S4) and the two-root reverse design (S7).
+- It does not draw on orthogonality, projections, determinants or the SVD, so it integrates one unit's worth of ideas more than the whole course.
+- The bike story is a close relative of the exam's two-state Markov setting, but the proof and reverse parts are unfamiliar. I judge the task to be a genuine unfamiliar problem.
+
+**Limitations.**
+- For S3, S4 and S7 there is no exam item at the same skill, so "above" rests on the nearest neighbours.
+- I cannot check any scanned-page details of the final answer key, and I did not rely on them.
 
 ## Findings
-- **note** · general · No exam item tests Markov recognition, the determinant-free eigenvalue-1 argument or the general bound, so S2 is benchmarked only through proof-type items (Quiz 3, Problem 1(a),(c); Final, Problem 8(a)) with Final, Problem 4(a) as a step. The bound proof is almost verbatim in the teaching text, so it examines reproduction more than transfer. I also found a slip in the key's final line for Final, Problem 4(b); it does not affect any comparison · Reason for the label: it limits how firmly the comparison can be supported, but it creates no wrong result for learner or grader.
-- **note** · general · The estimated 53–92 min (about 34 steps) is roughly a whole quiz in length and about 2.7–4.6 times the proportional time of Final, Problem 4, with a pass mark of 10 of 12 and three mandatory performances · Reason for the label: no time limit is given and the learner's available time is unknown, so clear unfairness is not shown; it is a remark on workload.
-- **note** · task item 1 (classification and fixed vector) · These parts are lighter than the exam analogues (one vector of a 3×3 versus the full special-solution set of Quiz 1, Problem 2(a)) · Reason for the label: they are small parts of a larger task, so no skill is clearly below the exam level, and this is a remark on demand.
-- **note** · step `markov-size` · A flawless general proof without the concrete witness earns only 0.5 of 2.75, the same as the witness alone. Attainment is already established by `markov-one`, and with the separately lost `markov-vector` this alone drops the script below 10 · Reason for the label: the task text explicitly demands the concrete vector, so this is a weighting choice and not an error or an unfair loss of a correct alternative.
-- **note** · step `chain-uk` · Omitting one root of the second-night condition triggers the shared cap, so a script loses up to 1.5 points for a step worth 0.75 and ends at 9.75, below the pass mark · Reason for the label: the task asks for all pairs and a completeness argument, so a missing root is a real omission; the disproportion is a distribution-of-points matter.
-- **listed (E)** · step `markov-size` · The rubric lets the unproved positive-matrix theorem count in a general proof if the zero-entry cases are also justified, while the task says not to presuppose the bound · Reason for the label: the rubric states its own condition explicitly and the theorem covers only positive matrices, so a careful grader reaches a consistent decision and no script is graded wrongly.
+
+- **note** · general · The whole task is estimated at about 51–81 minutes of work. That is roughly a full quiz, or about 2.5–4 final problems at 19.8 minutes each, on a single topic. The task has no time limit and the learner's available time is not stated, so I cannot judge it unfair, but it is heavy. · Reason for the label: no documented time budget exists, so "clearly unfair" (L) cannot be shown. This is a remark about time.
+- **note** · general · The course links only Final, Problem 4(a), but the task also examines proofs, closed forms from an initial vector and reverse design. Those relate to Final, Problem 4(b)–(c), Final, Problem 2(c), Final, Problem 7(c), Final, Problem 8(a)–(b), Quiz 3, Problem 1 and Quiz 3, Problem 2. · Reason for the label: this is a wish about link completeness, not an error in the task or rubric.
+- **note** · step `markov-size` (general bound proof) · The bound proof has no direct exam counterpart, so the judgement "above" is inferred from neighbouring proof items. I withhold a direct exam-level confirmation for this skill. · Reason for the label: it is a limit on the evidence, not a defect in the task.
+- **listed (F)** · task item 1 · "Markov-Matrix für Spaltenvektoren" is not defined in the task text (nonnegative entries and column sums 1). · Reason for the label: the phrase "für Spaltenvektoren" and the course convention point to the standard column-stochastic definition, so a careful learner or grader would reach the same result.
+- **listed (E)** · task item 2, last paragraph · "es" in the second wish ("im Mittel 780") has no explicit referent. It naturally refers to the bikes in Hill from the preceding sentence. · Reason for the label: reading it as Harbor gives an irrational parameter and is unnatural, so a careful learner is not misled.
+- **listed (E)** · general scoring principle · A small error is said to cost "höchstens 0,5 Punkte", but several steps are worth only 0,25 (`chain-reason`, `chain-total`, `markov-second`, `chain-matrix`). The cap is not explicitly tied to the step's own value. · Reason for the label: the error rule says the deduction applies only in the step where it arises, so a grader would not take more than that step is worth.
+- **note** · step `markov-size` · An erroneous "fixed vector" still counts as showing sharpness, and a complete general proof alone earns only 0,5. Both rules are explicit and consistent with the stated error policy. · Reason for the label: a design choice about point distribution, not an error or an unreachable result.
+- **note** · step `chain-uk` and indispensable performance `expected-counts-for-every-step` · A correct, complete general trajectory without the reverse computation is capped at 1,25 of the 2,25 it would otherwise earn. This is explicit and consistent with the 9.75 ceiling. · Reason for the label: it is a stated, deliberate rule, so no correct route loses points unexpectedly.
+- **note** · scoring distribution · The weights are very uneven. The general bound with sharpness carries 2,75 points, while the matrix and the eigenvalue step carry 0,25 each. · Reason for the label: this is a wish about distribution of points.
 
 Overall level: above
 

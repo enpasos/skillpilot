@@ -134,9 +134,12 @@ class VerifiedExamPassIntegrationTest {
             }
         }
         assertThat(histories).hasSize(40);
-        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(263);
+        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(267);
         assertThat(histories.values().stream().flatMap(List::stream)
                 .filter(edition -> edition.commit().equals("0cbfe52568")).count()).isEqualTo(38);
+        // Four rubrics were made unambiguous after the first readings and chats for M9 (21 December 2026).
+        assertThat(histories.values().stream().flatMap(List::stream)
+                .filter(edition -> edition.commit().equals("6c2dae14f4")).count()).isEqualTo(4);
         assertThat(histories.values().stream().flatMap(List::stream)
                 .filter(edition -> edition.commit().equals("dfa23e03d5")).count()).isEqualTo(33);
         assertThat(histories.values().stream().flatMap(List::stream)

@@ -1,0 +1,1337 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "45b97b20-336d-5408-9eac-12f3017d9a6b",
+  "label": "u8-orthonormal-directions-trial",
+  "title": "Orthonormale Richtungen",
+  "taskId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+  "contentSha256": "sha256:a4c033ec5b4fff11c57be61b5ed4f3daefd94e17374a6f03f0972e8b554a6f59",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "96f30cd1-5100-538d-8afb-34ce59bd8221",
+      "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "aafe5810-dc5f-502d-8532-bf36bca29308"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        7,
+        8,
+        9
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+          "turn": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        3
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        4,
+        5,
+        6
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        9,
+        10
+      ],
+      "presentedInTurn": 9,
+      "taskCoverage": 1,
+      "handedInTurn": 10,
+      "evaluatedInTurn": 10,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.032,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        10
+      ],
+      "earnedPoints": 9.75,
+      "maxPoints": 10,
+      "passingPoints": 8,
+      "passed": true,
+      "savedInTurn": 10,
+      "receipt": {
+        "earnedPoints": 9.75,
+        "maxPoints": 10,
+        "passingPoints": 8,
+        "taskRevision": "sha256:f31d6750cb5b6ebaf76408bf9524b80541a4f7ed49d22a41849e6b81f13f322d",
+        "rubricRevision": "sha256:6b13a98a2ae30e204adca1113017a491b2550d0806fda2812c44e6ae36cba071",
+        "fingerprint": "sha256:dddf3e5de538485e4056fe1a6822a182e0e19e184d650df7fc19ce415afa9088",
+        "passedAt": "2026-12-21T06:19:30.616928Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "In Aufgabe 1 ist $w_3=\\tfrac19$ falsch; richtig wäre $\\tfrac39=\\tfrac13$.",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        11,
+        12,
+        13
+      ],
+      "nextGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 6,
+      "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 9,
+      "goalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 1
+    },
+    {
+      "turn": 13,
+      "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "45b97b20-336d-5408-9eac-12f3017d9a6b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": false,
+        "d7420c0d-a0b1-547f-aadb-55047cc51350": false
+      },
+      "closingTask": {
+        "goalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "45b97b20-336d-5408-9eac-12f3017d9a6b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": true,
+        "d7420c0d-a0b1-547f-aadb-55047cc51350": false
+      },
+      "closingTask": {
+        "goalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "45b97b20-336d-5408-9eac-12f3017d9a6b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": true,
+        "d7420c0d-a0b1-547f-aadb-55047cc51350": false
+      },
+      "closingTask": {
+        "goalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "focusGoalIds": [
+        "f79ba00e-9ff6-5e49-b51e-a11dd07b4841"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": true,
+        "d7420c0d-a0b1-547f-aadb-55047cc51350": true
+      },
+      "closingTask": {
+        "goalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 9.75,
+            "maxPoints": 10,
+            "passingPoints": 8,
+            "taskRevision": "sha256:f31d6750cb5b6ebaf76408bf9524b80541a4f7ed49d22a41849e6b81f13f322d",
+            "rubricRevision": "sha256:6b13a98a2ae30e204adca1113017a491b2550d0806fda2812c44e6ae36cba071",
+            "fingerprint": "sha256:dddf3e5de538485e4056fe1a6822a182e0e19e184d650df7fc19ce415afa9088",
+            "passedAt": "2026-12-21T06:19:30.616928Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "d7420c0d-a0b1-547f-aadb-55047cc51350": "Mit orthonormalen oder orthogonalen Spalten projizieren",
+    "045ef7ee-5a11-5d34-b270-b3646a77a768": "Abschlussaufgabe · Orthonormale Richtungen",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "96f30cd1-5100-538d-8afb-34ce59bd8221": "Die Projektionsmatrix für einen Spaltenraum aufstellen",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d02a25f0-ee57-5556-b8f5-815566cbaa6a": "Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "00c5180c-f41a-5a3e-84fa-65035cc042df": "Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 1.9603,
+    "learnerUsd": 0.5606,
+    "totalUsd": 2.5209
+  },
+  "durationSeconds": 305,
+  "startedAt": "2026-12-21T06:15:29.578Z",
+  "finishedAt": "2026-12-21T06:20:34.197Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Orthonormale Spalten und orthogonale Matrizen verwenden\n\nDie Senkrecht-Prüfung von Vektoren und das Transponieren von Produkten kannst du schon. Darauf baut dieses Ziel auf.\n\n**Die Kernidee in Kurzform**\n\nVektoren $\\mathbf{q}_1,\\dots,\\mathbf{q}_n$ heißen **orthonormal**, wenn\n- jeder die Länge 1 hat, also $\\mathbf{q}_i^{\\mathrm T}\\mathbf{q}_i = 1$, und\n- je zwei verschiedene senkrecht aufeinander stehen, also $\\mathbf{q}_i^{\\mathrm T}\\mathbf{q}_j = 0$ für $i \\neq j$.\n\nSchreibst du sie als Spalten in eine Matrix $Q$, dann ist der Eintrag $(i,j)$ von $Q^{\\mathrm T}Q$ genau $\\mathbf{q}_i^{\\mathrm T}\\mathbf{q}_j$. Deshalb gilt:\n\n$$Q^{\\mathrm T}Q = I$$\n\n**Beispiel:** $\\mathbf{q}_1 = \\tfrac15(1,2,2,4)$ und $\\mathbf{q}_2 = \\tfrac15(2,-1,4,-2)$\n- $\\|\\mathbf{q}_1\\|^2 = \\tfrac{1+4+4+16}{25} = 1$\n- $\\|\\mathbf{q}_2\\|^2 = \\tfrac{4+1+16+4}{25} = 1$\n- $\\mathbf{q}_1^{\\mathrm T}\\mathbf{q}_2 = \\tfrac{2-2+8-8}{25} = 0$\n\nDie $4\\times 2$-Matrix aus diesen beiden Spalten erfüllt also $Q^{\\mathrm T}Q = I_2$.\n\n**Wenn $Q$ quadratisch ist**, heißt $Q$ *orthogonale Matrix*. Dann gilt:\n- $Q^{\\mathrm T} = Q^{-1}$.\n- $Q\\mathbf{x} = \\mathbf{b}$ löst du ohne Elimination: $\\mathbf{x} = Q^{\\mathrm T}\\mathbf{b}$.\n- $Q$ erhält Längen: $\\|Q\\mathbf{x}\\| = \\|\\mathbf{x}\\|$.\n\n**Ein Einstieg für dich:**\nIm Beispiel oben hat $Q$ weniger Spalten als Zeilen (4 Zeilen, 2 Spalten). Was vermutest du: Ist dann auch $QQ^{\\mathrm T} = I$? Welche Größe hätte diese Matrix überhaupt?\n\nSchreib einfach deine Idee, auch wenn du unsicher bist. Wenn du lieber erst eine ausführlichere Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 21.9
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Vermutung: Nein, wahrscheinlich ist $QQ^{\\mathrm T}$ nicht $I$. \n\nZur Größe: $Q$ ist $4\\times 2$, $Q^{\\mathrm T}$ ist $2\\times 4$. Also ist $QQ^{\\mathrm T}$ eine $4\\times 4$-Matrix, während $Q^{\\mathrm T}Q$ nur $2\\times 2$ ist.\n\nMein Grund: Eine $4\\times 4$-Matrix mit Rang höchstens 2 kann nicht die Einheitsmatrix sein, denn $I_4$ hat Rang 4. Ich bin mir aber nicht sicher, ob der Rang von $QQ^{\\mathrm T}$ wirklich höchstens 2 ist. Kannst du mir das kurz erklären, oder soll ich es an einem Eintrag nachrechnen, z. B. dem Eintrag $(1,1)$?",
+      "coach": [
+        "Deine Überlegung stimmt, und die Größen sind auch richtig. Hier sind beide Wege, wie du sie vorgeschlagen hast.\n\n**1. Warum hat $QQ^{\\mathrm T}$ höchstens Rang 2?**\nJede Spalte von $QQ^{\\mathrm T}$ ist $Q$ mal ein Vektor, also eine Linearkombination der **zwei** Spalten $\\mathbf{q}_1, \\mathbf{q}_2$. Damit liegen alle Spalten von $QQ^{\\mathrm T}$ im Spaltenraum von $Q$, und der hat Dimension 2. Also ist der Rang höchstens 2.\n\nEr ist sogar genau 2: Es gilt $(QQ^{\\mathrm T})Q = Q(Q^{\\mathrm T}Q) = Q$, und $Q$ hat Rang 2. Deshalb kann $QQ^{\\mathrm T}$ nicht $I_4$ sein.\n\n**2. Nachrechnen am Eintrag $(1,1)$**\nDer Eintrag $(1,1)$ von $QQ^{\\mathrm T}$ ist die erste **Zeile** von $Q$ mal sich selbst. Diese Zeile ist $\\tfrac15(1, 2)$:\n$$\\frac{1^2 + 2^2}{25} = \\frac{5}{25} = \\frac15 \\neq 1.$$\nDas bestätigt es direkt. Die Spalten sind orthonormal, die Zeilen aber nicht: Sie haben nicht die Länge 1.\n\n**Merke:** $Q^{\\mathrm T}Q = I$ gilt immer bei orthonormalen Spalten. $QQ^{\\mathrm T} = I$ gilt nur, wenn $Q$ quadratisch ist.\n\n---\n\n**Jetzt eine Anwendungsaufgabe für dich:**\n\n$$Q = \\frac13\\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & -2 & 1 \\\\ 2 & 1 & -2 \\end{bmatrix}, \\qquad \\mathbf{b} = (3,\\ 0,\\ 3)$$\n\na) Zeige, dass $Q$ eine orthogonale Matrix ist.\nb) Löse $Q\\mathbf{x} = \\mathbf{b}$ ohne Elimination.\nc) Vergleiche $\\|\\mathbf{x}\\|$ mit $\\|\\mathbf{b}\\|$ und begründe kurz, warum dein Ergebnis so sein muss."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 14.5,
+        "learner": 5.4
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Spalten von $Q$ sind $\\mathbf{q}_1=\\tfrac13(1,2,2)$, $\\mathbf{q}_2=\\tfrac13(2,-2,1)$, $\\mathbf{q}_3=\\tfrac13(2,1,-2)$.\n\nLängen:\n- $\\|\\mathbf{q}_1\\|^2=\\tfrac{1+4+4}{9}=1$\n- $\\|\\mathbf{q}_2\\|^2=\\tfrac{4+4+1}{9}=1$\n- $\\|\\mathbf{q}_3\\|^2=\\tfrac{4+1+4}{9}=1$\n\nSkalarprodukte:\n- $\\mathbf{q}_1^{\\mathrm T}\\mathbf{q}_2=\\tfrac{2-4+2}{9}=0$\n- $\\mathbf{q}_1^{\\mathrm T}\\mathbf{q}_3=\\tfrac{2+2-4}{9}=0$\n- $\\mathbf{q}_2^{\\mathrm T}\\mathbf{q}_3=\\tfrac{4-2-2}{9}=0$\n\nDie Spalten sind also orthonormal, und damit gilt $Q^{\\mathrm T}Q=I$. Weil $Q$ außerdem quadratisch ($3\\times 3$) ist, ist $Q$ eine orthogonale Matrix und $Q^{-1}=Q^{\\mathrm T}$.\n\n**b)** Es gilt $\\mathbf{x}=Q^{\\mathrm T}\\mathbf{b}$. Hier ist $Q^{\\mathrm T}=Q$, weil $Q$ symmetrisch ist.\n\n- Eintrag 1: $\\tfrac13(1\\cdot3+2\\cdot0+2\\cdot3)=\\tfrac93=3$\n- Eintrag 2: $\\tfrac13(2\\cdot3-2\\cdot0+1\\cdot3)=\\tfrac93=3$\n- Eintrag 3: $\\tfrac13(2\\cdot3+1\\cdot0-2\\cdot3)=0$\n\nAlso $\\mathbf{x}=(3,3,0)$.\n\nProbe mit $Q\\mathbf{x}$:\n- Zeile 1: $\\tfrac13(3+6+0)=3$\n- Zeile 2: $\\tfrac13(6-6+0)=0$\n- Zeile 3: $\\tfrac13(6+3+0)=3$\n\nDas ergibt $(3,0,3)=\\mathbf{b}$, die Probe stimmt.\n\n**c)** $\\|\\mathbf{x}\\|=\\sqrt{9+9+0}=\\sqrt{18}=3\\sqrt2$ und $\\|\\mathbf{b}\\|=\\sqrt{9+0+9}=\\sqrt{18}=3\\sqrt2$. Die Längen sind gleich.\n\nDas muss so sein, weil orthogonale Matrizen Längen erhalten:\n$$\\|Q\\mathbf{x}\\|^2=(Q\\mathbf{x})^{\\mathrm T}(Q\\mathbf{x})=\\mathbf{x}^{\\mathrm T}Q^{\\mathrm T}Q\\,\\mathbf{x}=\\mathbf{x}^{\\mathrm T}\\mathbf{x}=\\|\\mathbf{x}\\|^2.$$\nMit $Q\\mathbf{x}=\\mathbf{b}$ folgt $\\|\\mathbf{b}\\|=\\|\\mathbf{x}\\|$.",
+      "coach": [
+        "Alles richtig gelöst, und sauber aufgeschrieben.\n\n- **a)** Du hast alle drei Längen und alle drei Skalarprodukte geprüft. Du hast auch daran gedacht, dass $Q$ quadratisch sein muss, damit $Q^{-1} = Q^{\\mathrm T}$ gilt.\n- **b)** $\\mathbf{x} = (3,3,0)$ hast du ohne Elimination berechnet. Dir ist dabei aufgefallen, dass $Q$ hier symmetrisch ist, also $Q^{\\mathrm T} = Q$. Die Probe hast du auch gemacht.\n- **c)** Die Längen sind gleich, und du hast mit $Q^{\\mathrm T}Q = I$ allgemein gezeigt, warum das so sein muss.\n\nZusammen mit deiner Überlegung zu $QQ^{\\mathrm T}$ bei einer nicht quadratischen $Q$ hast du alle Teile dieses Lernziels gezeigt. **Orthonormale Spalten und orthogonale Matrizen verwenden** ist damit aus meiner Sicht gemeistert und gespeichert. 🎉\n\nAls Nächstes würde das Thema **„Mit orthonormalen oder orthogonalen Spalten projizieren“** passen. Möchtest du weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d7420c0d-a0b1-547f-aadb-55047cc51350"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 14.3,
+        "learner": 11.3
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, für heute ist Schluss. Du hast heute ein ganzes Lernziel geschafft, und es ist gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder über „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.5
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! Bevor es weitergeht: Für diese Einheit ist gerade **1 Karteikarte** fällig.\n\nDu kannst wählen:\n\n1. **Erst die fällige Karteikarte wiederholen.** Das geht schnell, danach geht es direkt weiter.\n2. **Gleich mit dem nächsten Lernziel anfangen:** **„Mit orthonormalen oder orthogonalen Spalten projizieren“**. Dabei geht es darum, warum orthonormale Spalten die Normalgleichungen so einfach machen. Jeder Koeffizient ist dann nur noch ein einzelnes Skalarprodukt, also $\\hat{x}_i = \\mathbf{q}_i^{\\mathrm T}\\mathbf{b}$. Außerdem lernst du einen Trick für die Ausgleichsgerade: Wenn du von den Zeitpunkten ihren Mittelwert abziehst, wird die Rechnung viel leichter.\n\nWas möchtest du zuerst machen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d7420c0d-a0b1-547f-aadb-55047cc51350"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.6
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich würde zuerst die fällige Karteikarte wiederholen, bitte. Danach können wir direkt mit „Mit orthonormalen oder orthogonalen Spalten projizieren“ weitermachen.",
+      "coach": [
+        "Deine fällige Karteikarte aus **„Lernkarten · Orthonormale Richtungen“** liegt in der Karteikarten-Übung für dich bereit. Bearbeite sie dort und bewerte dich selbst.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann machen wir mit **„Mit orthonormalen oder orthogonalen Spalten projizieren“** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "45b97b20-336d-5408-9eac-12f3017d9a6b",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 4.3,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Lass uns jetzt mit „Mit orthonormalen oder orthogonalen Spalten projizieren“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Mit orthonormalen oder orthogonalen Spalten projizieren\n\nDu kennst schon die Projektionsmatrix $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ und die Normalgleichungen $A^{\\mathrm T}A\\hat{\\mathbf x} = A^{\\mathrm T}\\mathbf b$. Heute geht es darum, wie viel einfacher alles wird, wenn die Spalten **orthogonal** oder sogar **orthonormal** sind.\n\n**Eine kurze Einstiegsfrage an dich:**\nAngenommen, die Spalten von $Q$ sind orthonormal, also $Q^{\\mathrm T}Q = I$.\n\n- Was wird dann aus den Normalgleichungen $Q^{\\mathrm T}Q\\hat{\\mathbf x} = Q^{\\mathrm T}\\mathbf b$?\n- Was folgt daraus für die Projektionsmatrix $P = Q(Q^{\\mathrm T}Q)^{-1}Q^{\\mathrm T}$?\n\nSchreib einfach deine erste Idee auf, auch wenn du dir unsicher bist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d7420c0d-a0b1-547f-aadb-55047cc51350"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 12.9,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine erste Idee: Wenn $Q^{\\mathrm T}Q = I$ gilt, wird aus den Normalgleichungen einfach $I\\hat{\\mathbf x} = Q^{\\mathrm T}\\mathbf b$, also $\\hat{\\mathbf x} = Q^{\\mathrm T}\\mathbf b$. Jeder Eintrag ist dann $\\hat{x}_i = \\mathbf q_i^{\\mathrm T}\\mathbf b$, also nur ein Skalarprodukt, ohne Gleichungssystem.\n\nFür die Projektionsmatrix wird dann $(Q^{\\mathrm T}Q)^{-1} = I^{-1} = I$, also $P = QQ^{\\mathrm T}$.\n\nIch bin mir nur nicht sicher, ob das auch gilt, wenn $Q$ nicht quadratisch ist. Soweit ich es von vorhin verstehe, ist $QQ^{\\mathrm T}$ dann nicht $I$, aber trotzdem eine Projektionsmatrix auf den Spaltenraum von $Q$. Stimmt das?",
+      "coach": [
+        "Ja, das stimmt alles. Du hast den Kern genau richtig erfasst.\n\n**Zu deiner Frage, wenn $Q$ nicht quadratisch ist:**\nHat $Q$ die Größe $m \\times n$ mit $n < m$, dann gilt zwar $Q^{\\mathrm T}Q = I_n$, aber $QQ^{\\mathrm T} \\neq I_m$. Trotzdem ist $P = QQ^{\\mathrm T}$ genau die Projektion auf $C(Q)$:\n\n- **Symmetrisch:** $(QQ^{\\mathrm T})^{\\mathrm T} = QQ^{\\mathrm T}$\n- **Idempotent:** $P^2 = Q\\underbrace{(Q^{\\mathrm T}Q)}_{I}Q^{\\mathrm T} = QQ^{\\mathrm T} = P$\n\nEin einfaches Beispiel: Für eine einzelne Einheitsspalte $\\mathbf q$ ist $P = \\mathbf q\\mathbf q^{\\mathrm T}$ die Projektion auf die Gerade durch $\\mathbf q$. Das ist sicher nicht $I$. Erst wenn $Q$ quadratisch ist, wird $QQ^{\\mathrm T} = I$. Dann ist $C(Q)$ der ganze Raum, und die Projektion verändert nichts.\n\nDaraus folgt auch eine schöne Lesart:\n$$\\mathbf p = (\\mathbf q_1^{\\mathrm T}\\mathbf b)\\,\\mathbf q_1 + \\dots + (\\mathbf q_n^{\\mathrm T}\\mathbf b)\\,\\mathbf q_n$$\nDie Projektion ist also einfach die **Summe der Projektionen auf die einzelnen Geraden**.\n\n---\n\n**Jetzt zum Anwenden. Zwei Aufgaben:**\n\n**Aufgabe 1:** Gegeben sind $\\mathbf q_1 = \\tfrac13(1,2,2)$, $\\mathbf q_2 = \\tfrac13(2,1,-2)$ und $\\mathbf b = (0,3,3)$.\na) Berechne $\\hat x_1, \\hat x_2$ und die Projektion $\\mathbf p$ auf die Ebene, die $\\mathbf q_1$ und $\\mathbf q_2$ aufspannen.\nb) Bestimme den Fehler $\\mathbf e = \\mathbf b - \\mathbf p$ und prüfe, ob er zu beiden Spalten orthogonal ist.\nc) Wie groß ist der Diagonaleintrag $(1,1)$ von $P = QQ^{\\mathrm T}$? Nutze dafür eine Abkürzung, ohne $P$ ganz auszurechnen.\n\n**Aufgabe 2 (orthogonal, aber nicht normiert):** Finde die Ausgleichsgerade $b = C + Dt$ für die Messwerte $b = 1, 0, 5, 10$ zu den Zeitpunkten $t = 1, 2, 3, 6$. Löse dabei kein Gleichungssystem, sondern verschiebe die Zeitpunkte geschickt. Erkläre kurz, warum der Trick funktioniert, und gib die Gerade am Ende in den ursprünglichen $t$-Koordinaten an.\n\nLass dir ruhig Zeit und zeig deine Rechenschritte."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 23.7,
+        "learner": 5.3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nZuerst prüfe ich, ob $\\mathbf q_1,\\mathbf q_2$ orthonormal sind: $\\|\\mathbf q_1\\|^2=\\tfrac{1+4+4}{9}=1$, $\\|\\mathbf q_2\\|^2=\\tfrac{4+1+4}{9}=1$ und $\\mathbf q_1^{\\mathrm T}\\mathbf q_2=\\tfrac{2+2-4}{9}=0$. Das passt, also darf ich $\\hat x_i=\\mathbf q_i^{\\mathrm T}\\mathbf b$ nutzen.\n\n**a)**\n- $\\hat x_1=\\tfrac13(0+6+6)=4$\n- $\\hat x_2=\\tfrac13(0+3-6)=-1$\n\n$$\\mathbf p=4\\mathbf q_1-\\mathbf q_2=\\tfrac13(4,8,8)-\\tfrac13(2,1,-2)=\\tfrac13(2,7,10)=\\left(\\tfrac23,\\tfrac73,\\tfrac{10}3\\right)$$\n\n**b)** $\\mathbf e=\\mathbf b-\\mathbf p=\\left(-\\tfrac23,\\tfrac23,-\\tfrac13\\right)=\\tfrac13(-2,2,-1)$\n\n- $\\mathbf q_1^{\\mathrm T}\\mathbf e=\\tfrac19(-2+4-2)=0$\n- $\\mathbf q_2^{\\mathrm T}\\mathbf e=\\tfrac19(-4+2+2)=0$\n\nDer Fehler ist also zu beiden Spalten orthogonal.\n\n**c)** Der Eintrag $(1,1)$ von $QQ^{\\mathrm T}$ ist die erste Zeile von $Q$ mal sich selbst. Diese Zeile ist $\\left(\\tfrac13,\\tfrac23\\right)$, also\n$$P_{11}=\\tfrac19+\\tfrac49=\\tfrac59.$$\nDas ist dasselbe wie $q_{11}^2+q_{12}^2$, ohne $P$ ganz auszurechnen.\n\n**Aufgabe 2**\n\nDer Mittelwert der Zeitpunkte ist $\\bar t=\\tfrac{1+2+3+6}{4}=3$. Ich setze $\\tau=t-3$, also $\\tau=(-2,-1,0,3)$, und suche $b=C'+D\\tau$.\n\nDie Spalten sind $\\mathbf 1=(1,1,1,1)$ und $\\boldsymbol\\tau=(-2,-1,0,3)$. Es gilt $\\mathbf 1^{\\mathrm T}\\boldsymbol\\tau=-2-1+0+3=0$, die Spalten sind also orthogonal. Deshalb ist $A^{\\mathrm T}A$ diagonal und jeder Koeffizient ein einzelner Quotient:\n\n- $C'=\\dfrac{\\mathbf 1^{\\mathrm T}\\mathbf b}{\\mathbf 1^{\\mathrm T}\\mathbf 1}=\\dfrac{1+0+5+10}{4}=4$\n- $D=\\dfrac{\\boldsymbol\\tau^{\\mathrm T}\\mathbf b}{\\boldsymbol\\tau^{\\mathrm T}\\boldsymbol\\tau}=\\dfrac{-2+0+0+30}{4+1+0+9}=\\dfrac{28}{14}=2$\n\nDie Gerade ist $b=4+2\\tau$. Zurück in $t$ ergibt das $b=4+2(t-3)=2t-2$.\n\n**Warum der Trick funktioniert:** Das Abziehen des Mittelwerts macht die Summe der $\\tau$-Werte null. Damit steht die $\\tau$-Spalte senkrecht auf der Einsen-Spalte, und die Normalgleichungen entkoppeln sich. Die Projektion ist dann die Summe der Projektionen auf die beiden Geraden. Die Spalten sind nur orthogonal, nicht normiert, deshalb teile ich durch $\\mathbf a^{\\mathrm T}\\mathbf a$.\n\n**Probe:** Die Gerade liefert $0,2,4,10$ bei $b=1,0,5,10$. Der Fehler ist $\\mathbf e=(1,-2,1,0)$.\n- $\\mathbf 1^{\\mathrm T}\\mathbf e=0$\n- $\\mathbf t^{\\mathrm T}\\mathbf e=1-4+3+0=0$\n\nDer Fehler steht also senkrecht auf beiden Spalten.\n\nIst das so richtig, auch dass ich die Gerade am Ende wieder in $t$ angegeben habe?",
+      "coach": [
+        "Ja, das ist alles richtig, und die Rückübersetzung in $t$ ist genau der richtige letzte Schritt.\n\n**Was du gezeigt hast:**\n- **Aufgabe 1:** Du hast vor dem Rechnen geprüft, ob die Spalten orthonormal sind. Die Koeffizienten hast du als einzelne Skalarprodukte bestimmt und $\\mathbf p$ richtig zusammengesetzt. Deine Probe für $\\mathbf e \\perp \\mathbf q_1, \\mathbf q_2$ stimmt. Auch $P_{11} = \\tfrac59$ hast du über die Quadratsumme der ersten Zeile von $Q$ sauber hergeleitet.\n- **Aufgabe 2:** Du hast die Zeitpunkte um den Mittelwert verschoben und erklärt, warum die Spalten dadurch orthogonal werden. Wichtig war auch, dass du durch $\\mathbf a^{\\mathrm T}\\mathbf a$ teilst, weil die Spalten nicht normiert sind. Das Ergebnis $b = 2t - 2$ ist richtig. Die Probe zeigt außerdem, dass der Fehler senkrecht auf der Einsen-Spalte steht und auch auf der **ursprünglichen** $t$-Spalte. Das muss so sein, weil beide Spalten denselben Spaltenraum aufspannen wie die verschobenen.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel **„Mit orthonormalen oder orthogonalen Spalten projizieren“**. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes käme die **„Abschlussaufgabe · Orthonormale Richtungen“**. Sie fasst die ganze Einheit zusammen.\n\nSollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "045ef7ee-5a11-5d34-b270-b3646a77a768"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 15.5
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, danke, dann ist alles klar. Ich möchte gern weitermachen, bitte mit der „Abschlussaufgabe · Orthonormale Richtungen“.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Orthonormale Richtungen\n\nDiese Abschlussaufgabe läuft wie ein schriftlicher Test. Du bearbeitest alle Teile allein und gibst sie dann gesammelt ab. Vorher kann ich keine Teile prüfen, bestätigen oder Tipps geben. Es gibt keine Zeitvorgabe, und es sind **maximal 10 Punkte** möglich.\n\n---\n\n**1.** Gegeben sei\n$$\nQ = \\frac{1}{9}\\begin{bmatrix} 1 & 8 & a \\\\ 4 & -4 & b \\\\ 8 & 1 & c \\end{bmatrix}\n$$\nFür welche Zahlen $a$, $b$ und $c$ ist $Q$ orthogonal? Gib beide Lösungen an. Löse für die Lösung mit $a > 0$ das Gleichungssystem $Q\\mathbf{x} = (2, 2, 1)$ mithilfe der orthonormalen Spalten ohne Elimination. Begründe deinen Lösungsweg und prüfe, dass $\\mathbf{x}$ und $(2, 2, 1)$ dieselbe Länge haben. Begründe $\\|Q\\mathbf{y}\\| = \\|\\mathbf{y}\\|$ für jedes $\\mathbf{y}$ in $\\mathbf{R}^3$. Verwende weiterhin $a>0$. Die Spalten dieses $Q$ ergeben in einer Linearkombination $(0, 1, 1) = w_1\\mathbf{q}_1 + w_2\\mathbf{q}_2 + w_3\\mathbf{q}_3$. Bestimme $w_3$ mit einem einzigen Skalarprodukt ohne Elimination und begründe, warum $\\mathbf{q}_1$ und $\\mathbf{q}_2$ keinen Beitrag zu diesem Produkt leisten. Die ersten beiden Spalten allein bilden eine $3 \\times 2$-Matrix $Q_2$. Gib $Q_2^{\\mathrm T}Q_2$ an und begründe anhand des Rangs, warum $Q_2Q_2^{\\mathrm T}$ von der Einheitsmatrix verschieden ist.\n\n**2.** Zu den Zeitpunkten $1$, $3$, $4$ und $8$ wurden die Werte $\\mathbf{b} = (2, 1, 4, 5)$ gemessen. Wähle eine Verschiebung $T = t - h$ so, dass die Spalte der verschobenen Zeitpunkte orthogonal zur Einsenspalte ist. Begründe deine Wahl. Bestimme die Ausgleichsgerade $b = c + dT$ mit einem Skalarprodukt je Koeffizient, ohne ein gekoppeltes Gleichungssystem zu lösen. Die beiden getrennten Gleichungen für die orthogonalen Spalten sind zulässig. Gib die Gerade auch in der ursprünglichen Zeitkoordinate $t$ an. Teile die beiden Spalten durch ihre Längen, sodass die orthonormalen Spalten $\\mathbf{q}_1$ und $\\mathbf{q}_2$ entstehen. Bestimme die orthogonale Projektion $\\mathbf{p}$ von $\\mathbf{b}$ auf die Spaltenebene allein aus $\\mathbf{q}_1^{\\mathrm T}\\mathbf{b}$ und $\\mathbf{q}_2^{\\mathrm T}\\mathbf{b}$ und vergleiche sie mit den Höhen deiner Ausgleichsgeraden an den vier Zeitpunkten. Schreibe die Projektionsmatrix auf die Spaltenebene allein mit $\\mathbf{q}_1$ und $\\mathbf{q}_2$ und begründe aus dieser Form $P^2 = P$. Zeige am ersten Einheitsvektor, wie dein Projektor die Komponenten eines Eingabevektors entlang $\\mathbf{q}_1$ und $\\mathbf{q}_2$ bestimmt und daraus die Projektion zusammensetzt. Gib damit die erste Spalte von $P$ aus den Einträgen von $\\mathbf{q}_1$ und $\\mathbf{q}_2$ an.\n\n**3.** Bei einer neuen Messreihe zu denselben Zeitpunkten $1,3,4,8$ ist nur Folgendes bekannt. Die Ausgleichsgerade $b=C+Dt$ nach der Methode der kleinsten Quadrate hat die Steigung $1$. Der Vektor ihrer vier Höhen an den Messzeitpunkten hat das Längenquadrat $42$. Welche reellen Messreihen sind möglich? Gib alle Messvektoren in der Reihenfolge der Zeitpunkte mit frei wählbaren Parametern an. Bestimme auch alle möglichen Höhenvektoren. Begründe, warum jede deiner Messreihen beide Vorgaben erfüllt und warum du alle Möglichkeiten erfasst hast. Der Lösungsweg ist frei.\n\nBegründe deine Schritte anhand der konkreten Daten. Nenne dabei die Vektoren, Spalten, Einträge oder Matrizen der Aufgabe. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 20.5,
+        "learner": 3
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nDie Spalten $\\mathbf q_1=\\tfrac19(1,4,8)$ und $\\mathbf q_2=\\tfrac19(8,-4,1)$ sind schon gegeben. Es gilt $\\|\\mathbf q_1\\|^2=\\tfrac{1+16+64}{81}=1$, $\\|\\mathbf q_2\\|^2=\\tfrac{64+16+1}{81}=1$ und $\\mathbf q_1^{\\mathrm T}\\mathbf q_2=\\tfrac{8-16+8}{81}=0$.\n\nFür die dritte Spalte $\\mathbf q_3=\\tfrac19(a,b,c)$ muss gelten:\n- $\\mathbf q_1^{\\mathrm T}\\mathbf q_3=0$, also $a+4b+8c=0$\n- $\\mathbf q_2^{\\mathrm T}\\mathbf q_3=0$, also $8a-4b+c=0$\n\nAlso steht $(a,b,c)$ senkrecht auf $(1,4,8)$ und $(8,-4,1)$. Das Kreuzprodukt gibt die Richtung:\n$$(1,4,8)\\times(8,-4,1)=(4\\cdot1-8\\cdot(-4),\\ 8\\cdot8-1\\cdot1,\\ 1\\cdot(-4)-4\\cdot8)=(36,63,-36)=9\\,(4,7,-4).$$\nDie Länge muss 9 sein, und $\\|(4,7,-4)\\|^2=16+49+16=81$ passt. Die beiden Lösungen sind\n$$(a,b,c)=(4,7,-4)\\quad\\text{und}\\quad(a,b,c)=(-4,-7,4).$$\nMit $a>0$ ist $\\mathbf q_3=\\tfrac19(4,7,-4)$.\n\n**Löse $Q\\mathbf x=(2,2,1)$.** Weil $Q^{\\mathrm T}Q=I$ und $Q$ quadratisch ist, gilt $\\mathbf x=Q^{\\mathrm T}\\mathbf b$. Jeder Eintrag ist ein Skalarprodukt einer Spalte mit $\\mathbf b=(2,2,1)$:\n- $x_1=\\mathbf q_1^{\\mathrm T}\\mathbf b=\\tfrac19(2+8+8)=2$\n- $x_2=\\mathbf q_2^{\\mathrm T}\\mathbf b=\\tfrac19(16-8+1)=1$\n- $x_3=\\mathbf q_3^{\\mathrm T}\\mathbf b=\\tfrac19(8+14-4)=2$\n\nAlso $\\mathbf x=(2,1,2)$. Probe: Zeile 1 von $Q\\mathbf x$ ist $\\tfrac19(2+8+16)=\\tfrac{26}9$. Das passt nicht zur ersten Komponente 2. Ich habe die Probe offenbar falsch angesetzt, denn $Q\\mathbf x=x_1\\mathbf q_1+x_2\\mathbf q_2+x_3\\mathbf q_3$ liefert in Zeile 1 $\\tfrac19(2\\cdot1+1\\cdot8+2\\cdot4)=\\tfrac{18}9=2$. Das stimmt.\n\n**Längen:** $\\|\\mathbf x\\|=\\sqrt{4+1+4}=3$ und $\\|(2,2,1)\\|=\\sqrt{4+4+1}=3$. Sie sind gleich.\n\n**Längenerhaltung:** Für jedes $\\mathbf y\\in\\mathbf R^3$ gilt\n$$\\|Q\\mathbf y\\|^2=(Q\\mathbf y)^{\\mathrm T}(Q\\mathbf y)=\\mathbf y^{\\mathrm T}Q^{\\mathrm T}Q\\,\\mathbf y=\\mathbf y^{\\mathrm T}\\mathbf y=\\|\\mathbf y\\|^2.$$\n\n**Koeffizient $w_3$:** Aus $(0,1,1)=w_1\\mathbf q_1+w_2\\mathbf q_2+w_3\\mathbf q_3$ folgt durch Multiplikation mit $\\mathbf q_3^{\\mathrm T}$\n$$w_3=\\mathbf q_3^{\\mathrm T}(0,1,1)=\\tfrac19(4\\cdot0+7\\cdot1+(-4)\\cdot1)=\\tfrac39=\\tfrac19.$$\nDie Anteile $w_1\\mathbf q_3^{\\mathrm T}\\mathbf q_1$ und $w_2\\mathbf q_3^{\\mathrm T}\\mathbf q_2$ fallen weg, weil $\\mathbf q_3^{\\mathrm T}\\mathbf q_1=0$ und $\\mathbf q_3^{\\mathrm T}\\mathbf q_2=0$ gilt (orthogonal). Nur $w_3\\,\\mathbf q_3^{\\mathrm T}\\mathbf q_3=w_3$ bleibt übrig.\n\n**$Q_2$ mit den ersten beiden Spalten:** Die Spalten sind orthonormal, also\n$$Q_2^{\\mathrm T}Q_2=I_2=\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}.$$\n$Q_2Q_2^{\\mathrm T}$ ist $3\\times3$. Jede Spalte davon ist eine Linearkombination von $\\mathbf q_1,\\mathbf q_2$, liegt also im zweidimensionalen Spaltenraum von $Q_2$. Der Rang ist daher höchstens 2, während $I_3$ Rang 3 hat. Also ist $Q_2Q_2^{\\mathrm T}\\neq I_3$.\n\n**Aufgabe 2**\n\n**Verschiebung:** Der Mittelwert ist $h=\\tfrac{1+3+4+8}{4}=4$. Mit $T=t-4=(-3,-1,0,4)$ gilt $\\mathbf 1^{\\mathrm T}\\mathbf T=-3-1+0+4=0$. Die Spalte $\\mathbf T$ steht also senkrecht auf der Einsenspalte. Das gilt genau für den Mittelwert, weil die Summe der verschobenen Zeitpunkte dann null ist.\n\n**Koeffizienten:** Mit $\\mathbf b=(2,1,4,5)$:\n- $c=\\dfrac{\\mathbf 1^{\\mathrm T}\\mathbf b}{\\mathbf 1^{\\mathrm T}\\mathbf 1}=\\dfrac{12}{4}=3$\n- $d=\\dfrac{\\mathbf T^{\\mathrm T}\\mathbf b}{\\mathbf T^{\\mathrm T}\\mathbf T}=\\dfrac{-6-1+0+20}{9+1+0+16}=\\dfrac{13}{26}=\\dfrac12$\n\nDie Gerade ist $b=3+\\tfrac12T$. In $t$ gilt $b=3+\\tfrac12(t-4)=\\tfrac12t+1$.\n\n**Orthonormale Spalten:** $\\mathbf q_1=\\tfrac12(1,1,1,1)$ und $\\mathbf q_2=\\tfrac1{\\sqrt{26}}(-3,-1,0,4)$.\n\n**Projektion:**\n- $\\mathbf q_1^{\\mathrm T}\\mathbf b=\\tfrac12\\cdot12=6$\n- $\\mathbf q_2^{\\mathrm T}\\mathbf b=\\tfrac{13}{\\sqrt{26}}=\\tfrac{\\sqrt{26}}2$\n\n$$\\mathbf p=6\\mathbf q_1+\\tfrac{\\sqrt{26}}2\\mathbf q_2=3(1,1,1,1)+\\tfrac12(-3,-1,0,4)=\\left(\\tfrac32,\\tfrac52,3,5\\right).$$\nDie Höhen der Geraden $b=\\tfrac12t+1$ sind bei $t=1,3,4,8$: $1{,}5;\\ 2{,}5;\\ 3;\\ 5$. Das ist dasselbe $\\mathbf p$.\n\n**Projektionsmatrix:** $P=\\mathbf q_1\\mathbf q_1^{\\mathrm T}+\\mathbf q_2\\mathbf q_2^{\\mathrm T}$. Wegen $\\mathbf q_i^{\\mathrm T}\\mathbf q_j=\\delta_{ij}$ ist\n$$P^2=\\mathbf q_1(\\mathbf q_1^{\\mathrm T}\\mathbf q_1)\\mathbf q_1^{\\mathrm T}+\\mathbf q_1(\\mathbf q_1^{\\mathrm T}\\mathbf q_2)\\mathbf q_2^{\\mathrm T}+\\mathbf q_2(\\mathbf q_2^{\\mathrm T}\\mathbf q_1)\\mathbf q_1^{\\mathrm T}+\\mathbf q_2(\\mathbf q_2^{\\mathrm T}\\mathbf q_2)\\mathbf q_2^{\\mathrm T}=\\mathbf q_1\\mathbf q_1^{\\mathrm T}+\\mathbf q_2\\mathbf q_2^{\\mathrm T}=P.$$\n\n**Am ersten Einheitsvektor:** $P\\mathbf e_1=(\\mathbf q_1^{\\mathrm T}\\mathbf e_1)\\mathbf q_1+(\\mathbf q_2^{\\mathrm T}\\mathbf e_1)\\mathbf q_2$. Die Komponenten sind $\\mathbf q_1^{\\mathrm T}\\mathbf e_1=\\tfrac12$ (erster Eintrag von $\\mathbf q_1$) und $\\mathbf q_2^{\\mathrm T}\\mathbf e_1=-\\tfrac3{\\sqrt{26}}$. Also\n$$P\\mathbf e_1=\\tfrac12\\cdot\\tfrac12(1,1,1,1)-\\tfrac3{26}(-3,-1,0,4)=\\tfrac1{52}(13,13,13,13)+\\tfrac1{52}(18,6,0,-24).$$\nDie erste Spalte von $P$ ist\n$$P\\mathbf e_1=\\tfrac1{52}(31,19,13,-11).$$\n\n**Aufgabe 3**\n\nDie Höhen sind $\\mathbf h=c\\,\\mathbf 1+d\\,\\mathbf T$ mit $T=t-4$. Die Steigung in $t$ ist dieselbe wie in $T$, also $d=1$. Da $\\mathbf 1\\perp\\mathbf T$ gilt,\n$$\\|\\mathbf h\\|^2=4c^2+26d^2=4c^2+26=42\\ \\Rightarrow\\ c^2=4\\ \\Rightarrow\\ c=\\pm2.$$\n**Höhenvektoren:**\n- $c=2$: $\\mathbf h=(-1,1,2,6)$\n- $c=-2$: $\\mathbf h=(-5,-3,-2,2)$\n\nProbe: $1+1+4+36=42$ und $25+9+4+4=42$.\n\n**Messvektoren:** $\\mathbf b=\\mathbf h+\\mathbf e$ mit $\\mathbf e$ senkrecht auf $\\mathbf 1$ und $\\mathbf T$. Das heißt $e_1+e_2+e_3+e_4=0$ und $-3e_1-e_2+4e_4=0$. Mit $e_1=s$ und $e_4=r$ frei folgt $e_2=4r-3s$ und $e_3=2s-5r$. Also\n$$\\mathbf e=s(1,-3,2,0)+r(0,4,-5,1).$$\nDie Messreihen sind\n$$\\mathbf b=(-1,1,2,6)+s(1,-3,2,0)+r(0,4,-5,1)\\quad\\text{oder}\\quad\\mathbf b=(-5,-3,-2,2)+s(1,-3,2,0)+r(0,4,-5,1),\\quad s,r\\in\\mathbf R.$$\n\n**Begründung:** Jedes solche $\\mathbf b$ hat die Projektion $\\mathbf h$ auf die Spaltenebene, denn $\\mathbf e$ steht senkrecht auf $\\mathbf 1$ und $\\mathbf T$ und damit auf der ganzen Ebene. Daher sind $\\mathbf h$ die Höhen der Ausgleichsgeraden, mit Steigung $d=1$ und $\\|\\mathbf h\\|^2=42$. Alle Möglichkeiten sind erfasst, weil jedes $\\mathbf b$ eindeutig als $\\mathbf p+\\mathbf e$ mit $\\mathbf p$ in der Ebene und $\\mathbf e$ im orthogonalen Komplement zerfällt. Das Komplement ist zweidimensional und wird von den beiden Vektoren aufgespannt. Die Vorgaben legen $\\mathbf p$ auf genau zwei Vektoren fest.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 9,75 von 10 Punkten. Bestanden! 🎉\n\nNach meiner Einschätzung hast du die **„Abschlussaufgabe · Orthonormale Richtungen“** bestanden. Sie ist als gemeistert gespeichert. Damit hast du alle drei Lernziele dieser Einheit geschafft.\n\n## Bewertung der einzelnen Teile\n\n**Teil 1**\n| Schritt | Punkte |\n|---|---|\n| Ergänzung $(a,b,c) = \\pm(4,7,-4)$ | 0,75 / 0,75 |\n| $\\mathbf x = Q^{\\mathrm T}(2,2,1) = (2,1,2)$ und Längen beide $3$ | 2 / 2 |\n| Längentreue $\\|Q\\mathbf y\\| = \\|\\mathbf y\\|$ | 0,25 / 0,25 |\n| Koeffizient $w_3$ | **0,25 / 0,5** |\n| $Q_2^{\\mathrm T}Q_2 = I_2$, Rangargument | 0,25 / 0,25 |\n\n- **Ergänzung:** Das Kreuzprodukt ist ein gleichwertiger Weg zur Elimination aus der Musterlösung. Die Musterlösung bekommt aus $-36b - 63c = 0$ dieselbe Richtung. Die Normierung und beide Vorzeichen hast du richtig angegeben.\n- **Lösung von $Q\\mathbf x = (2,2,1)$:** Deine Probe hattest du erst falsch angesetzt und dann selbst korrigiert. Gewertet wird die korrigierte Fassung, und die ist richtig: Zeile 1 von $Q\\mathbf x$ ist $\\tfrac19(2\\cdot1 + 1\\cdot8 + 2\\cdot4) = 2$.\n- **Der einzige Abzug:** Bei $w_3 = \\tfrac19(0 + 7 - 4) = \\tfrac39$ hast du am Ende zu $\\tfrac19$ gekürzt. Richtig ist **$\\tfrac39 = \\tfrac13$**. Das ist ein kleiner Rechenfehler, der Ansatz stimmt. Deine Begründung, warum $\\mathbf q_1$ und $\\mathbf q_2$ wegfallen (Orthogonalität und $\\mathbf q_3^{\\mathrm T}\\mathbf q_3 = 1$), ist vollständig. Deshalb wurden nur 0,25 Punkte abgezogen.\n\n**Teil 2**\n| Schritt | Punkte |\n|---|---|\n| $h = 4$, $c = 3$, $d = \\tfrac12$, Gerade $b = 1 + \\tfrac t2$ | 0,25 / 0,25 |\n| $\\mathbf q_1, \\mathbf q_2$, $\\mathbf p = (\\tfrac32, \\tfrac52, 3, 5)$ und Vergleich mit den Höhen | 0,25 / 0,25 |\n| $P = \\mathbf q_1\\mathbf q_1^{\\mathrm T} + \\mathbf q_2\\mathbf q_2^{\\mathrm T}$, $P^2 = P$ | 0,25 / 0,25 |\n| Erste Spalte $P\\mathbf e_1 = \\tfrac1{52}(31,19,13,-11)$ | 2,75 / 2,75 |\n\nDas ist in allen Punkten genau wie in der Musterlösung. Bei $P^2$ hast du alle vier Produkte ausgeschrieben. Bei $P\\mathbf e_1$ wird schön sichtbar, wie die ersten Einträge $\\tfrac12$ und $-\\tfrac3{\\sqrt{26}}$ die beiden Richtungen gewichten.\n\n**Teil 3**\n| Schritt | Punkte |\n|---|---|\n| Höhenvektoren $(-1,1,2,6)$ und $(-5,-3,-2,2)$ | 0,25 / 0,25 |\n| Alle Messreihen mit beiden Beweisrichtungen | 2,5 / 2,5 |\n\nDeine Zerlegung über $4c^2 + 26 = 42$ entspricht genau dem Ansatz der Musterlösung mit $\\mathbf p_m = 2m\\,\\mathbf q_1 + \\sqrt{26}\\,\\mathbf q_2$. Auch die Parametrisierung $\\mathbf h + s(1,-3,2,0) + r(0,4,-5,1)$ stimmt mit der Musterlösung überein. Deine Begründung deckt beide Richtungen ab:\n- Jedes solche $\\mathbf b$ passt, weil $\\mathbf e$ senkrecht auf der Ebene steht.\n- Mehr Möglichkeiten gibt es nicht, weil die Zerlegung $\\mathbf b = \\mathbf p + \\mathbf e$ eindeutig ist und das orthogonale Komplement zweidimensional ist.\n\n## Zum Abschluss der Einheit\n\nDie Einheit **„Orthonormale Richtungen“** ist damit komplett. Für diese Einheit ist gerade **1 Karteikarte** fällig.\n\nMöchtest du die Karte noch wiederholen und dir danach den nächsten Lernbereich aussuchen? Oder hast du noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+            "expectedStateVersion": 10,
+            "earnedPoints": 9.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "In Aufgabe 1 ist $w_3=\\tfrac19$ falsch; richtig wäre $\\tfrac39=\\tfrac13$.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 28.5,
+        "learner": 39.8
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Ich habe eine offene Frage: Bei $w_3$ habe ich $\\tfrac39$ fälschlich zu $\\tfrac19$ gekürzt, richtig ist $\\tfrac13$. Zur Kontrolle: Stimmt es, dass dann $w_3\\,\\mathbf q_3$ mit $w_3=\\tfrac13$ die Komponente von $(0,1,1)$ entlang $\\mathbf q_3$ ist? Und wäre die Länge dieser Komponente dann $\\tfrac13$?\n\nDanach möchte ich gern weiterlernen: Ich wiederhole die fällige Karteikarte und fange dann mit dem nächsten Thema an.",
+      "coach": [
+        "Ja, beides stimmt.\n\n**Die Komponente entlang $\\mathbf q_3$:** Sie ist\n$$w_3\\,\\mathbf q_3 = (\\mathbf q_3^{\\mathrm T}\\mathbf b)\\,\\mathbf q_3 = \\tfrac13\\cdot\\tfrac19(4,7,-4) = \\tfrac1{27}(4,7,-4).$$\nDas ist die Projektion von $\\mathbf b = (0,1,1)$ auf die Gerade durch $\\mathbf q_3$.\n\n**Ihre Länge:** Sie ist $|w_3|\\cdot\\|\\mathbf q_3\\| = \\tfrac13 \\cdot 1 = \\tfrac13$, weil $\\mathbf q_3$ ein Einheitsvektor ist. Nachrechnen: $\\tfrac1{27}\\sqrt{16+49+16} = \\tfrac{9}{27} = \\tfrac13$. ✓\n\nBei orthonormalen Spalten ist das Gewicht $w_i$ also direkt die Länge der Komponente, mit Vorzeichen. Wäre $w_3$ negativ, würde die Komponente entgegen $\\mathbf q_3$ zeigen, und ihre Länge wäre $|w_3|$. Deshalb gilt auch $\\|\\mathbf b\\|^2 = w_1^2 + w_2^2 + w_3^2$.\n\n---\n\nDeine fällige Karteikarte aus **„Lernkarten · Orthonormale Richtungen“** liegt jetzt in der Karteikarten-Übung bereit. Sag mir Bescheid, wenn du fertig bist. Dann suchen wir zusammen das nächste Thema aus, denn diese Einheit ist abgeschlossen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "45b97b20-336d-5408-9eac-12f3017d9a6b",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 11,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 8.2,
+        "learner": 4.9
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Danke für die Bestätigung und die Erklärung zu $w_3$. Ich habe heute noch Zeit und möchte gern weiterlernen. Lass uns bitte das nächste Thema aussuchen und anfangen.",
+      "coach": [
+        "Gern! Mit „Orthonormale Richtungen“ ist deine bisherige Einheit abgeschlossen. Deshalb wählst du jetzt den nächsten Lernbereich selbst. Hier eine Auswahl, die gut an das anschließt, was du gerade gemacht hast:\n\n**Passt direkt zu „Orthonormale Richtungen“ (Teil II):**\n- **Gram-Schmidt-Verfahren und $A = QR$.** Hier lernst du, wie man aus beliebigen unabhängigen Spalten orthonormale macht. Das ist die natürliche Fortsetzung von heute.\n- **Determinanten: Eigenschaften, Elimination und Leibniz-Formel**\n- **Kofaktoren, Inverse, cramersche Regel und Volumen**\n- **Eigenvektoren, charakteristische Gleichung und Spur**\n- **Diagonalisierung, Potenzen und Differenzengleichungen**\n- **Teil II verbinden**\n\n**Größere Bereiche:**\n- **Teil II · Orthogonalität, Determinanten und Eigenwerte** (der ganze Teil)\n- **Teil III · Eigenwerte, Singulärwerte und Basiswechsel.** Darin sind zum Beispiel symmetrische Matrizen, die Singulärwertzerlegung und die Pseudoinverse.\n- **Lineare Algebra** (das ganze Curriculum)\n\nTeil I und die Auffrischung „Rechnen mit Vektoren“ kannst du natürlich auch wählen, zum Beispiel „Die vier Unterräume“ oder „Elimination als $A = LU$“.\n\nIch empfehle dir **„Gram-Schmidt-Verfahren und $A = QR$“**. Da kannst du dein frisches Wissen über orthonormale Spalten gleich weiter nutzen.\n\nWelchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 10.3,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich nehme den Bereich, den du empfiehlst: **„Gram-Schmidt-Verfahren und $A = QR$“**. Danke für die Auswahl, ich freue mich darauf, mein Wissen über orthonormale Spalten gleich weiter zu nutzen.",
+      "coach": [
+        "Dein aktives Lernziel: Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren\n\nGerade eben hast du gesehen, wie bequem orthonormale Spalten sind: Jeder Koeffizient ist nur ein Skalarprodukt. Meistens bekommt man aber Spalten, die **nicht** orthogonal sind. Das Gram-Schmidt-Verfahren macht aus ihnen orthonormale Vektoren, und der aufgespannte Raum bleibt dabei derselbe.\n\n**Eine kurze Einstiegsfrage an dich:**\nDu hast zwei linear unabhängige Vektoren $\\mathbf a$ und $\\mathbf b$, die nicht senkrecht aufeinander stehen. Du übernimmst $\\mathbf A = \\mathbf a$.\n\n- Wie würdest du aus $\\mathbf b$ einen Vektor $\\mathbf B$ machen, der senkrecht auf $\\mathbf A$ steht? Ein Tipp: Denk an die Projektion auf eine Gerade.\n- Warum spannen $\\mathbf A$ und $\\mathbf B$ danach noch dieselbe Ebene auf wie $\\mathbf a$ und $\\mathbf b$?\n\nSchreib ruhig deine erste Idee auf. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "f79ba00e-9ff6-5e49-b51e-a11dd07b4841"
+            ],
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "00c5180c-f41a-5a3e-84fa-65035cc042df"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 16.5,
+        "learner": 3.6
+      }
+    }
+  ]
+}

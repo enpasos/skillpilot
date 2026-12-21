@@ -1,0 +1,1371 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "454f042d-d860-5ce6-bce2-c7883585301e",
+  "label": "u8-least-squares-trial",
+  "title": "Kleinste Quadrate",
+  "taskId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+  "contentSha256": "sha256:110ee165d554fe86a39deae4708a6eb9fdda649934b4a1011ceb411d039fdf11",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "turn 6: working note in English before get_skillpilot_coach_context: \"Need fresh context for version, then set active goal.\"",
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 8 turn(s) (turn 4: ᵀ; turn 6: ᵢ ᵀ; turn 7: ᵀ ᵢ; turn 8: ᵀ ᵢ ₄; turn 9: ᵀ ₄ ᵢ ² ≠; turn 12: ⁴ ² ᵀ; turn 13: ² ≥ ᵀ; turn 14: ᵀ ₁ ₂ ᵢ ⱼ)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "b9a2a8661d629bc4cc0a35c0d17849724d7bc5a5",
+    "backendBuild": "b9a2a8661d629bc4cc0a35c0d17849724d7bc5a5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:3bdc8984513c9a7fafaa290d0c333fa8d28e6521d807e2b058a5295cf4da032e",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:18d1f04e8b2fd21d684d01464789832fc3f2b2178318ffeb40dba1c4fc0e9faa",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "aafe5810-dc5f-502d-8532-bf36bca29308"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        3
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        4,
+        5,
+        6
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        11,
+        12
+      ],
+      "presentedInTurn": 11,
+      "taskCoverage": 1,
+      "handedInTurn": 12,
+      "evaluatedInTurn": 12,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        12
+      ],
+      "earnedPoints": 10.75,
+      "maxPoints": 11,
+      "passingPoints": 9,
+      "passed": true,
+      "savedInTurn": 12,
+      "receipt": {
+        "earnedPoints": 10.75,
+        "maxPoints": 11,
+        "passingPoints": 9,
+        "taskRevision": "sha256:3e47a5a495e54bbd9192e0e7f8cf674556b4c5f4c6b453ad2fc8edfe95526a89",
+        "rubricRevision": "sha256:c46a168a19340957c4b0982b405a50791510608f70e46f608194904fc6d9faf0",
+        "fingerprint": "sha256:02f677b81b1ce26a98a60524b4b714559626fe0070444b4815e4b1f04bcd3cc6",
+        "passedAt": "2026-12-21T09:44:53.289066Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "In Teilaufgabe 1 ist der kleinste Wert ‖e‖² = 5 falsch, richtig wäre 6.",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        13,
+        14
+      ],
+      "nextGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 6,
+      "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 11,
+      "goalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 14,
+      "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [
+    {
+      "turn": 6,
+      "kind": "workingNote",
+      "language": "en",
+      "beforeTool": "get_skillpilot_coach_context",
+      "text": "Need fresh context for version, then set active goal."
+    }
+  ],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "454f042d-d860-5ce6-bce2-c7883585301e"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "228639dc-0c39-5266-a6ea-7ac250441d83": false,
+        "d02a25f0-ee57-5556-b8f5-815566cbaa6a": false
+      },
+      "closingTask": {
+        "goalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "454f042d-d860-5ce6-bce2-c7883585301e"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "228639dc-0c39-5266-a6ea-7ac250441d83": true,
+        "d02a25f0-ee57-5556-b8f5-815566cbaa6a": false
+      },
+      "closingTask": {
+        "goalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "454f042d-d860-5ce6-bce2-c7883585301e"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "228639dc-0c39-5266-a6ea-7ac250441d83": true,
+        "d02a25f0-ee57-5556-b8f5-815566cbaa6a": false
+      },
+      "closingTask": {
+        "goalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "focusGoalIds": [
+        "45b97b20-336d-5408-9eac-12f3017d9a6b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "228639dc-0c39-5266-a6ea-7ac250441d83": true,
+        "d02a25f0-ee57-5556-b8f5-815566cbaa6a": true
+      },
+      "closingTask": {
+        "goalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 10.75,
+            "maxPoints": 11,
+            "passingPoints": 9,
+            "taskRevision": "sha256:3e47a5a495e54bbd9192e0e7f8cf674556b4c5f4c6b453ad2fc8edfe95526a89",
+            "rubricRevision": "sha256:c46a168a19340957c4b0982b405a50791510608f70e46f608194904fc6d9faf0",
+            "fingerprint": "sha256:02f677b81b1ce26a98a60524b4b714559626fe0070444b4815e4b1f04bcd3cc6",
+            "passedAt": "2026-12-21T09:44:53.289066Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "d02a25f0-ee57-5556-b8f5-815566cbaa6a": "Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen",
+    "929ac461-a968-5d29-9a40-3fdc4c5eee56": "Abschlussaufgabe · Kleinste Quadrate",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 1.9131,
+    "learnerUsd": 0.5897,
+    "totalUsd": 2.5029
+  },
+  "durationSeconds": 301,
+  "startedAt": "2026-12-21T09:40:43.525Z",
+  "finishedAt": "2026-12-21T09:45:44.295Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen\n\n**Die Ausgangslage:** Du hast mehr Gleichungen als Unbekannte, zum Beispiel weil Messungen leicht fehlerhaft sind. Dann gibt es oft **kein** $\\mathbf{x}$ mit $A\\mathbf{x} = \\mathbf{b}$, weil $\\mathbf{b}$ nicht im Spaltenraum $C(A)$ liegt. Wir suchen stattdessen das $\\hat{\\mathbf{x}}$, das die Summe der Fehlerquadrate $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$ so klein wie möglich macht.\n\nDas Projizieren mit Normalgleichungen kannst du schon. Daran knüpfen wir an.\n\n**Eine Frage für den Einstieg:**\nAngenommen, du hast $\\hat{\\mathbf{x}}$ aus den Normalgleichungen $A^{\\mathrm T}A\\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$ berechnet.\n1. Was ist dann $A\\hat{\\mathbf{x}}$ geometrisch?\n2. Warum kann deiner Meinung nach kein anderes $\\mathbf{x}$ einen kleineren Fehler $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$ haben? Ein Tipp: Denk an Pythagoras.\n\nSchreib einfach deine Idee auf, auch wenn du unsicher bist. Wenn dir eine Erklärung mit Beispiel lieber ist, sag Bescheid. Dann erkläre ich das Prinzip zuerst."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "228639dc-0c39-5266-a6ea-7ac250441d83"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 20.4
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee dazu:\n\n1. $A\\hat{\\mathbf{x}}$ ist die Projektion von $\\mathbf{b}$ auf den Spaltenraum $C(A)$, also der Punkt in $C(A)$, der $\\mathbf{b}$ am nächsten liegt. Das folgt aus den Normalgleichungen: $A^{\\mathrm T}(\\mathbf{b} - A\\hat{\\mathbf{x}}) = \\mathbf{0}$ heißt, dass der Fehler $\\mathbf{e} = \\mathbf{b} - A\\hat{\\mathbf{x}}$ senkrecht auf allen Spalten von $A$ steht.\n\n2. Für ein beliebiges $\\mathbf{x}$ schreibe ich $A\\mathbf{x} - \\mathbf{b} = A(\\mathbf{x} - \\hat{\\mathbf{x}}) + (A\\hat{\\mathbf{x}} - \\mathbf{b})$. Der erste Summand liegt in $C(A)$, der zweite ist $-\\mathbf{e}$ und steht senkrecht auf $C(A)$. Mit Pythagoras gilt dann\n$\\|A\\mathbf{x} - \\mathbf{b}\\|^2 = \\|A(\\mathbf{x} - \\hat{\\mathbf{x}})\\|^2 + \\|\\mathbf{e}\\|^2 \\ge \\|\\mathbf{e}\\|^2$.\nAlso ist der Fehler bei $\\hat{\\mathbf{x}}$ minimal. Gleichheit gilt nur, wenn $A(\\mathbf{x} - \\hat{\\mathbf{x}}) = \\mathbf{0}$ ist.\n\nBin ich damit auf dem richtigen Weg? Und noch eine Frage: Ist $\\hat{\\mathbf{x}}$ immer eindeutig, oder hängt das davon ab, ob $A$ linear unabhängige Spalten hat?",
+      "coach": [
+        "Ja, du bist auf dem richtigen Weg. Beide Teile stimmen:\n\n1. **Projektion:** Genau. Die Normalgleichungen sagen $A^{\\mathrm T}\\mathbf{e} = \\mathbf{0}$. Der Fehler liegt also in $N(A^{\\mathrm T})$ und steht senkrecht auf jeder Spalte. Damit ist $A\\hat{\\mathbf{x}} = \\mathbf{p}$ der nächste Punkt zu $\\mathbf{b}$ in $C(A)$.\n2. **Optimalität:** Deine Zerlegung und das Pythagoras-Argument sind sauber. Die Gleichheitsbedingung $A(\\mathbf{x} - \\hat{\\mathbf{x}}) = \\mathbf{0}$ hast du richtig erkannt. Sie führt direkt zu deiner Frage.\n\n**Ist $\\hat{\\mathbf{x}}$ eindeutig?** Das hängt von den Spalten ab:\n- **Linear unabhängige Spalten:** Dann ist $N(A) = \\{\\mathbf{0}\\}$ und $A^{\\mathrm T}A$ invertierbar. Es gibt genau ein $\\hat{\\mathbf{x}}$.\n- **Linear abhängige Spalten:** Dann ist $A^{\\mathrm T}A$ singulär. Die Normalgleichungen sind aber **trotzdem immer lösbar**. Der Grund: $A^{\\mathrm T}\\mathbf{b}$ liegt in $C(A^{\\mathrm T}) = C(A^{\\mathrm T}A)$. Zu einer Lösung $\\hat{\\mathbf{x}}$ darfst du jeden Vektor aus $N(A)$ addieren. Das ist genau deine Gleichheitsbedingung. Alle diese Lösungen liefern dieselbe Projektion $\\mathbf{p}$ und denselben minimalen Fehler.\n\nDer Punkt $\\mathbf{p}$ ist also immer eindeutig, $\\hat{\\mathbf{x}}$ nur bei unabhängigen Spalten.\n\n---\n\n**Jetzt zum Rechnen.** Gegeben sind drei Messungen, die nicht zusammenpassen:\n\n$$\nA = \\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\\\ 1 & 2 \\end{bmatrix}, \\qquad \\mathbf{b} = \\begin{bmatrix} 6 \\\\ 0 \\\\ 0 \\end{bmatrix}\n$$\n\n**a)** Bestimme die Kleinste-Quadrate-Lösung $\\hat{\\mathbf{x}}$ über die Normalgleichungen.\n\n**b)** Berechne $\\mathbf{p} = A\\hat{\\mathbf{x}}$, den Fehlervektor $\\mathbf{e}$ und die minimale Summe der Fehlerquadrate $\\|\\mathbf{e}\\|^2$. Prüfe, dass $\\mathbf{e}$ senkrecht auf beiden Spalten steht.\n\n**c)** Jetzt erweitern wir $A$ um eine dritte Spalte $\\mathbf{a}_3 = \\mathbf{a}_1 + \\mathbf{a}_2 = (1, 2, 3)$. Die Gewichte heißen $(u, v, s)$. Gib **alle** Kleinste-Quadrate-Lösungen an und begründe, warum jede denselben Fehler hat.\n\nLass dir Zeit und zeig deine Rechenschritte."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 14.8,
+        "learner": 7.8
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Hier meine Rechnung:\n\n**a)** \n$A^{\\mathrm T}A = \\begin{bmatrix} 1&1&1\\\\0&1&2 \\end{bmatrix}\\begin{bmatrix} 1&0\\\\1&1\\\\1&2 \\end{bmatrix} = \\begin{bmatrix} 3&3\\\\3&5 \\end{bmatrix}$, \n$A^{\\mathrm T}\\mathbf{b} = \\begin{bmatrix} 6\\\\0 \\end{bmatrix}$.\n\nNormalgleichungen: \n$3x + 3y = 6$ \n$3x + 5y = 0$ \n\nSubtraktion: $2y = -6$, also $y = -3$. Dann $3x = 6 + 9 = 15$, also $x = 5$. \n$\\hat{\\mathbf{x}} = (5, -3)$.\n\n**b)** \n$\\mathbf{p} = A\\hat{\\mathbf{x}} = 5\\cdot(1,1,1) - 3\\cdot(0,1,2) = (5, 2, -1)$. \n$\\mathbf{e} = \\mathbf{b} - \\mathbf{p} = (6-5,\\ 0-2,\\ 0+1) = (1, -2, 1)$. \n$\\|\\mathbf{e}\\|^2 = 1 + 4 + 1 = 6$.\n\nOrthogonalitätsprüfung: \n$\\mathbf{e}\\cdot\\mathbf{a}_1 = 1 - 2 + 1 = 0$ ✓ \n$\\mathbf{e}\\cdot\\mathbf{a}_2 = 0 - 2 + 2 = 0$ ✓ \n\n**c)** \nMit $\\mathbf{a}_3 = \\mathbf{a}_1 + \\mathbf{a}_2$ hat die neue Matrix $A'$ denselben Spaltenraum wie $A$. Die Projektion $\\mathbf{p}$ ist also dieselbe, $\\mathbf{p} = (5,2,-1)$. \nEine Lösung ist $(u,v,s) = (5,-3,0)$, denn dann ist $A'\\hat{\\mathbf{x}} = 5\\mathbf{a}_1 - 3\\mathbf{a}_2 = \\mathbf{p}$.\n\nDer Nullraum: $\\mathbf{a}_1 + \\mathbf{a}_2 - \\mathbf{a}_3 = \\mathbf{0}$, also liegt $(1,1,-1)$ in $N(A')$. Der Rang ist 2 bei 3 Spalten, also hat $N(A')$ die Dimension 1 und wird von diesem Vektor aufgespannt.\n\nAlle Kleinste-Quadrate-Lösungen:\n$$(u,v,s) = (5,-3,0) + t\\,(1,1,-1) = (5+t,\\ -3+t,\\ -t),\\quad t\\in\\mathbb{R}.$$\n\nProbe: $(5+t)\\mathbf{a}_1 + (-3+t)\\mathbf{a}_2 - t(\\mathbf{a}_1+\\mathbf{a}_2) = 5\\mathbf{a}_1 - 3\\mathbf{a}_2 = \\mathbf{p}$ ✓\n\nBegründung für den gleichen Fehler: Jede Lösung hat die Form $\\hat{\\mathbf{x}} + \\mathbf{n}$ mit $\\mathbf{n}\\in N(A')$. Dann gilt $A'(\\hat{\\mathbf{x}}+\\mathbf{n}) = A'\\hat{\\mathbf{x}} = \\mathbf{p}$. Also ist $\\mathbf{e} = \\mathbf{b} - \\mathbf{p} = (1,-2,1)$ immer derselbe Vektor und $\\|\\mathbf{e}\\|^2 = 6$ für alle Lösungen. Das passt zu meiner Gleichheitsbedingung $A(\\mathbf{x}-\\hat{\\mathbf{x}}) = \\mathbf{0}$ von vorhin.\n\nPasst das so? Und ist es richtig, dass bei c) die Lösung mit der kleinsten Länge $\\|(u,v,s)\\|$ ausgezeichnet wäre, weil sie dann eindeutig wird?",
+      "coach": [
+        "Ja, alles ist richtig: Rechnung, Probe und Begründung.\n\n- **a) und b):** Die Normalgleichungen sind korrekt aufgestellt und gelöst: $\\hat{\\mathbf{x}} = (5, -3)$, $\\mathbf{p} = (5, 2, -1)$, $\\mathbf{e} = (1, -2, 1)$ und $\\|\\mathbf{e}\\|^2 = 6$. Die Orthogonalitätsprüfung hast du sauber durchgeführt.\n- **c):** Sehr gut begründet. Der Spaltenraum bleibt gleich, also bleibt auch $\\mathbf{p}$ gleich. $N(A')$ hast du über den Rang richtig als eindimensional erkannt. Die Lösungsmenge $(5+t,\\ -3+t,\\ -t)$ stimmt, und du hast sie mit deiner Gleichheitsbedingung von vorhin verknüpft.\n\n**Zu deiner Frage:** Ja, genau so. Unter allen Kleinste-Quadrate-Lösungen gibt es genau eine mit kleinster Länge. Das ist die Lösung, die senkrecht auf $N(A')$ steht, also im Zeilenraum $C(A'^{\\mathrm T})$ liegt. In deinem Beispiel:\n\n$$(5+t) + (-3+t) - (-t) = 0 \\;\\Rightarrow\\; 3t = -2 \\;\\Rightarrow\\; t = -\\tfrac{2}{3}$$\n\nDamit ist $(u, v, s) = \\left(\\tfrac{13}{3},\\ -\\tfrac{11}{3},\\ \\tfrac{2}{3}\\right)$. Genau diese Lösung liefert die Pseudoinverse: $\\hat{\\mathbf{x}}^+ = A'^+\\mathbf{b}$. Dazu gibt es später im Kurs noch ein eigenes Thema.\n\nDu hast die Lösung bestimmt, ihre Optimalität mit Pythagoras begründet und den Fall abhängiger Spalten vollständig behandelt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\n**Wie geht es weiter?** In dieser Einheit ist 1 Karteikarte fällig. Die könntest du als Erstes wiederholen. Danach käme das nächste Thema: **„Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen“**.\n\nMöchtest du mit der Karteikarte weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 14.2,
+        "learner": 13
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, danke für die starke Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.6
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weiterlernst! In deinem Kurs „Lineare Algebra · angelehnt an MIT 18.06“ hast du zwei Möglichkeiten:\n\n1. **Karteikarten:** Für diese Lerneinheit ist gerade 1 Karteikarte fällig.\n2. **Nächstes Lernziel:** *Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen*. Du lernst, durch Messpunkte die beste Gerade b = C + Dt zu legen. Dafür stellst du die Normalgleichungen AᵀA x̂ = Aᵀb auf und löst sie. Danach deutest du die Fehler als vertikale Abstände der Punkte von der Geraden.\n\nWomit möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.4
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich fange gern mit der Karteikarte an. Danach würde ich mit dem nächsten Lernziel „Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen“ weitermachen.",
+      "coach": [
+        "Ich habe die Karteikarte „Lernkarten · Kleinste Quadrate“ geöffnet. Sie sollte jetzt im Kartenfenster neben dem Chat angezeigt werden. Beantworte sie dort und bewerte dich selbst. Diese Übung zählt nicht als Prüfung, sie dient nur dem Wiederholen.\n\nSchreib mir einfach „fertig“, wenn du die Karte bearbeitet hast. Dann machen wir mit der Ausgleichsgerade nach der Methode der kleinsten Quadrate weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "454f042d-d860-5ce6-bce2-c7883585301e",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 6.1,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "fertig\n\nIch habe die Karte bearbeitet. Jetzt würde ich gern mit dem nächsten Lernziel „Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen“ weitermachen.",
+      "coach": [
+        "Need fresh context for version, then set active goal.",
+        "Dein aktives Lernziel: Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen\n\nIm vorigen Lernziel hast du schon Kleinste-Quadrate-Lösungen für unlösbare Systeme bestimmt. Jetzt wendest du das auf eine konkrete Frage an: **Welche Gerade b = C + Dt passt am besten zu mehreren Messpunkten (tᵢ, bᵢ)?**\n\nSo hängt es zusammen:\n- Eine Gerade durch alle Punkte müsste jede Gleichung **C + D·tᵢ = bᵢ** erfüllen.\n- Zusammen ergibt das ein System **A x = b** mit der Unbekannten x = (C, D). Bei mehr als zwei Punkten, die nicht auf einer gemeinsamen Geraden liegen, hat es meistens keine Lösung.\n- Deshalb löst du stattdessen die Normalgleichungen **AᵀA x̂ = Aᵀb**, die du schon kennst.\n\n**Zum Einstieg:** Nimm die drei Punkte (0, 1), (1, 2) und (2, 4).\n1. Wie sehen die Matrix A und der Vektor b aus?\n2. Was steht in der ersten und was in der zweiten Spalte von A, und warum?\n\nProbier es einfach aus, auch wenn du dir nicht sicher bist. Wenn du lieber erst eine kurze Erklärung mit Beispiel möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "coach",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 16.5,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee dazu:\n\n1. Jeder Punkt liefert eine Gleichung C + D·tᵢ = bᵢ:\nC + D·0 = 1\nC + D·1 = 2\nC + D·2 = 4\n\nAlso\n$$A = \\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\\\ 1 & 2 \\end{bmatrix}, \\qquad \\mathbf{x} = \\begin{bmatrix} C \\\\ D \\end{bmatrix}, \\qquad \\mathbf{b} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 4 \\end{bmatrix}.$$\n\n2. Die erste Spalte besteht nur aus Einsen, weil C in jeder Gleichung mit 1 multipliziert wird (C ist der konstante Anteil). Die zweite Spalte enthält die t-Werte (0, 1, 2), weil D in jeder Gleichung mit tᵢ multipliziert wird.\n\nEin kurzer Check: Eine Gerade durch alle drei Punkte müsste aus den ersten beiden Gleichungen C = 1 und D = 1 haben. Dann wäre die dritte Gleichung 1 + 2 = 3, aber b₃ = 4. Das System ist also unlösbar, und die Normalgleichungen sind sinnvoll.\n\nSoll ich gleich weitermachen und die Normalgleichungen aufstellen und lösen?",
+      "coach": [
+        "Genau richtig. Deine Zeilen und Spalten stimmen, und die Begründung trifft es: Die Einsen-Spalte gehört zum konstanten Anteil C, die t-Spalte zur Steigung D. Dein Check ist auch gut, denn er zeigt, dass es keine Gerade durch alle drei Punkte gibt.\n\nJa, mach gleich weiter:\n\n1. Stell die Normalgleichungen AᵀA x̂ = Aᵀb auf und löse sie nach Ĉ und D̂.\n2. Berechne die Höhen pᵢ = Ĉ + D̂·tᵢ der Geraden an den drei Zeitpunkten und die Fehler eᵢ = bᵢ − pᵢ.\n3. Prüfe an deinen Fehlern zwei Eigenschaften, die bei der Ausgleichsgerade gelten müssen. Welche sind das, und warum gelten sie?\n4. Wie groß ist die minimale Summe der Fehlerquadrate?\n\nBrüche sind völlig in Ordnung."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 6.1,
+        "learner": 5.1
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Normalgleichungen:**\n$$A^{\\mathrm T}A = \\begin{bmatrix} 3&3\\\\3&5 \\end{bmatrix}, \\qquad A^{\\mathrm T}\\mathbf{b} = \\begin{bmatrix} 1+2+4\\\\ 0+2+8 \\end{bmatrix} = \\begin{bmatrix} 7\\\\10 \\end{bmatrix}$$\n\nDas gibt\n$3C + 3D = 7$\n$3C + 5D = 10$\n\nSubtraktion: $2D = 3$, also $\\hat D = \\tfrac32$. Einsetzen: $3C = 7 - \\tfrac92 = \\tfrac52$, also $\\hat C = \\tfrac56$.\n\nDie Ausgleichsgerade ist $b = \\tfrac56 + \\tfrac32\\,t$.\n\n**2. Höhen und Fehler:**\n- $p_1 = \\tfrac56$, $p_2 = \\tfrac56 + \\tfrac32 = \\tfrac{14}{6} = \\tfrac73$, $p_3 = \\tfrac56 + 3 = \\tfrac{23}{6}$\n- $e_1 = 1 - \\tfrac56 = \\tfrac16$\n- $e_2 = 2 - \\tfrac73 = -\\tfrac13$\n- $e_3 = 4 - \\tfrac{23}{6} = \\tfrac16$\n\nAlso $\\mathbf{e} = \\left(\\tfrac16, -\\tfrac13, \\tfrac16\\right)$.\n\n**3. Die zwei Eigenschaften:** Aus den Normalgleichungen folgt $A^{\\mathrm T}\\mathbf{e} = \\mathbf{0}$. Der Fehler steht also senkrecht auf beiden Spalten von $A$:\n- Senkrecht auf der Einsen-Spalte: $e_1 + e_2 + e_3 = \\tfrac16 - \\tfrac26 + \\tfrac16 = 0$ ✓. Die Fehler heben sich in der Summe auf.\n- Senkrecht auf der t-Spalte: $0\\cdot\\tfrac16 + 1\\cdot(-\\tfrac13) + 2\\cdot\\tfrac16 = -\\tfrac13 + \\tfrac13 = 0$ ✓.\n\nSie gelten, weil $\\mathbf{p}$ die Projektion von $\\mathbf{b}$ auf $C(A)$ ist. Deshalb liegt $\\mathbf{e}$ in $N(A^{\\mathrm T})$.\n\n**4. Minimale Summe der Fehlerquadrate:**\n$$\\|\\mathbf{e}\\|^2 = \\tfrac1{36} + \\tfrac4{36} + \\tfrac1{36} = \\tfrac{6}{36} = \\tfrac16$$\n\nKurzer Check: $\\mathbf{p}\\cdot\\mathbf{e} = \\tfrac56\\cdot\\tfrac16 - \\tfrac73\\cdot\\tfrac13 + \\tfrac{23}{6}\\cdot\\tfrac16 = \\tfrac{5 - 14 + 23}{36}\\cdot$ … Ich habe die Teile mit gemeinsamem Nenner 36 umgerechnet: $\\tfrac{5}{36} - \\tfrac{28}{36} + \\tfrac{23}{36} = 0$ ✓. Der Fehler steht also auch senkrecht auf $\\mathbf{p}$.\n\nPasst das so?",
+      "coach": [
+        "Ja, das passt alles. Du hast diese Aufgabe sauber gelöst:\n\n- **Normalgleichungen** richtig aufgestellt und gelöst. Die Ausgleichsgerade ist **b = 5/6 + 3/2·t**.\n- **Höhen und Fehler** stimmen: e = (1/6, −1/3, 1/6).\n- **Beide Orthogonalitätsbedingungen** hast du nicht nur nachgerechnet, sondern auch richtig begründet. Aus Aᵀe = 0 folgen Σeᵢ = 0 und Σtᵢeᵢ = 0, weil p die Projektion von b auf C(A) ist.\n- **Minimale Fehlerquadratsumme** 1/6 und dazu der Check pᵀe = 0. Sehr schön.\n\nDamit hast du den Kern des Verfahrens sicher gezeigt. Zu diesem Lernziel gehören aber noch ein paar Sonderfälle, die du selbst durchdenken solltest. Die nächste Aufgabe verbindet sie:\n\n**Aufgabe 2:** Bleib bei den Punkten (0, 1), (1, 2), (2, 4) und deiner Geraden b = 5/6 + 3/2·t.\n\na) Du nimmst einen vierten Messpunkt bei **t = 3** hinzu. Bei welcher Höhe b₄ bleibt die Ausgleichsgerade genau gleich? Begründe auch, warum **nur** diese Höhe das leistet.\n\nb) Du suchst statt einer allgemeinen Geraden die beste **horizontale** Gerade b = C durch die drei ursprünglichen Punkte. Wie sieht A jetzt aus, welches Ĉ ergibt sich, und wie lässt sich dieser Wert deuten?\n\nc) Du suchst die beste **Ursprungsgerade** b = Dt durch die drei ursprünglichen Punkte. Bestimme D̂. Unter welcher Bedingung an die Zeitpunkte tᵢ ist die beste Steigung bei einer Ursprungsgeraden allgemein eindeutig? Was passiert, wenn diese Bedingung verletzt ist?\n\nd) Andere Daten: Du hast nur zwei Messungen, beide zur **selben Zeit**, nämlich (1, 2) und (1, 6). Was legt die Methode der kleinsten Quadrate hier fest, und welche Geraden b = C + Dt sind optimal? Wie groß ist die minimale Fehlerquadratsumme?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 14.5,
+        "learner": 10.6
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Gerade liefert bei t = 3 die Höhe 5/6 + 3/2·3 = 5/6 + 27/6 = 32/6 = 16/3. Ich vermute also b₄ = 16/3.\n\nBegründung: Der neue Fehlervektor ist e′ = (1/6, −1/3, 1/6, e₄) mit e₄ = b₄ − 16/3. Die alte Gerade bleibt genau dann Lösung, wenn A′ᵀe′ = 0 gilt.\n- Einsen-Spalte: 1/6 − 1/3 + 1/6 + e₄ = e₄ = 0.\n- t-Spalte: 0 + (−1/3) + 2/6 + 3e₄ = 3e₄ = 0.\n\nBeide Bedingungen verlangen e₄ = 0, also b₄ = 16/3. Für jedes andere b₄ ist e₄ ≠ 0, und die alte Gerade erfüllt die Normalgleichungen nicht mehr. Die neue Lösung ist eindeutig, weil die Spalten unabhängig sind. Die Gerade ändert sich also nur, wenn b₄ ≠ 16/3 ist.\n\n**b)** Es ist A = (1, 1, 1)ᵀ, also AᵀA = 3 und Aᵀb = 7. Daraus folgt Ĉ = 7/3. Das ist der Mittelwert der bᵢ.\n\nFehler: e = (1 − 7/3, 2 − 7/3, 4 − 7/3) = (−4/3, −1/3, 5/3). Die Summe ist 0 ✓, und ‖e‖² = (16 + 1 + 25)/9 = 14/3.\n\n**c)** Es ist A = (0, 1, 2)ᵀ, also AᵀA = 5 und Aᵀb = 0 + 2 + 8 = 10. Daraus folgt D̂ = 2.\n\nProbe: p = (0, 2, 4), e = (1, 0, 0), und e·t = 0 ✓. Es ist ‖e‖² = 1.\n\nEindeutigkeit: Die Spalte t = (t₁, …, tₙ) ist nur dann linear unabhängig, wenn sie nicht der Nullvektor ist. AᵀA = Σtᵢ² ist dann > 0, und D̂ = Σtᵢbᵢ / Σtᵢ² ist eindeutig. Sind alle tᵢ = 0, ist A = 0. Dann ist p = 0 und e = b für jedes D, jedes D ist optimal, und die Steigung ist nicht eindeutig.\n\n**d)** Es ist A = [[1, 1], [1, 1]] und b = (2, 6). Der Rang ist 1, die Spalten sind abhängig, und C(A) = span{(1, 1)}. Die Projektion von b darauf ist p = (4, 4), also der Mittelwert. Es ist e = (−2, 2) und ‖e‖² = 8.\n\nDie Normalgleichungen lauten 2C + 2D = 8, also C + D = 4. Optimal sind alle Geraden b = C + Dt mit C + D = 4, also (C, D) = (4 − s, s) für beliebiges s. Sie gehen alle durch den Punkt (1, 4). Die Lösungen unterscheiden sich um Vektoren aus N(A) = span{(1, −1)}. Die minimale Fehlerquadratsumme ist 8.\n\nDas ist meine vollständige Abgabe für Aufgabe 2.",
+      "coach": [
+        "Hervorragend, Aufgabe 2 ist komplett richtig:\n\n- **a)** Du hast genau richtig argumentiert: Die alte Gerade bleibt nur dann Lösung, wenn sie die erweiterten Normalgleichungen A′ᵀe′ = 0 erfüllt. Beide Bedingungen erzwingen e₄ = 0, also b₄ = 16/3. Dass die Lösung eindeutig ist, weil die Spalten unabhängig sind, schließt die Begründung sauber ab.\n- **b)** Ĉ = 7/3 ist der Mittelwert der bᵢ, und die Fehler summieren sich zu 0.\n- **c)** D̂ = Σtᵢbᵢ / Σtᵢ² = 2. Auch die Bedingung für Eindeutigkeit stimmt: Mindestens ein tᵢ muss ≠ 0 sein. Den Fall, dass alle tᵢ = 0 sind, hast du ebenfalls richtig behandelt: Dann ist jede Steigung gleich gut.\n- **d)** Sehr schön gelöst: Festgelegt ist nur die Höhe 4 bei t = 1, also der Mittelwert. Optimal sind alle Geraden mit C + D = 4, und die minimale Fehlerquadratsumme ist 8. Dass du die Lösungsmenge auch über den Nullraum N(A) beschrieben hast, ist ein starkes Extra.\n\nZusammen mit Aufgabe 1 hast du alle Teile dieses Lernziels selbstständig gezeigt. **„Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen“ ist damit aus meiner Sicht gemeistert und gespeichert.** 🎉\n\nAls Nächstes ist in dieser Einheit wieder 1 Karteikarte fällig. Danach käme die **„Abschlussaufgabe · Kleinste Quadrate“**.\n\nMöchtest du so weitermachen, oder hast du vorher noch Fragen zur Ausgleichsgerade?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "929ac461-a968-5d29-9a40-3fdc4c5eee56"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 11.7,
+        "learner": 14.4
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ja, ich möchte gern so weitermachen und zuerst die Karteikarte wiederholen. Danach würde ich gern die „Abschlussaufgabe · Kleinste Quadrate“ angehen.",
+      "coach": [
+        "Die fällige Karteikarte aus „Lernkarten · Kleinste Quadrate“ ist geöffnet und sollte im Kartenfenster neben dem Chat erscheinen. Beantworte sie dort und bewerte dich selbst.\n\nSchreib mir „fertig“, wenn du die Karte bearbeitet hast. Danach starten wir die „Abschlussaufgabe · Kleinste Quadrate“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "454f042d-d860-5ce6-bce2-c7883585301e",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 4.5,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "fertig\n\nIch habe die Karte bearbeitet. Jetzt würde ich gern mit der „Abschlussaufgabe · Kleinste Quadrate“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Kleinste Quadrate\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst am Ende einmal alles zusammen ab. Vor der Abgabe kann ich nichts prüfen oder kommentieren und auch keine Hinweise geben. Es gibt keine Zeitvorgabe, und insgesamt sind **11 Punkte** erreichbar.\n\n---\n\n**1.** Teilaufgabe 1 verwendet\n\n$$A = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\\\ 2 & 1 \\\\ -1 & 0 \\end{bmatrix}, \\qquad \\mathbf{b} = \\begin{bmatrix} 1 \\\\ -3 \\\\ 3 \\\\ -1 \\end{bmatrix}$$\n\nBegründe, warum $A\\mathbf{x} = \\mathbf{b}$ keine Lösung hat. Bestimme die Kleinste-Quadrate-Lösung $\\hat{\\mathbf{x}}$ aus den Normalgleichungen sowie $\\mathbf{p} = A\\hat{\\mathbf{x}}$ und $\\mathbf{e} = \\mathbf{b} - \\mathbf{p}$. Beweise, dass kein $\\mathbf{x}$ aus $\\mathbf{R}^2$ einen kleineren Wert von $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$ liefert als $\\hat{\\mathbf{x}}$. Begründe dies für ein beliebiges $\\mathbf{x}$. Verwendest du einen bereits bewiesenen Satz, zeige, wie er hier für jedes $\\mathbf{x}$ gilt. Bestimme aus deinem Beweis den kleinsten Wert und alle $\\mathbf{x}$, bei denen er erreicht wird. Hänge schließlich die Summe der beiden Spalten, $(3, 1, 3, -1)$, als dritte Spalte an $A$ an. Welche Vektoren sind Kleinste-Quadrate-Lösungen des neuen $4 \\times 3$-Systems, und ändert sich $\\mathbf{p}$?\n\n**2.** Bestimme nach der Methode der kleinsten Quadrate die Ausgleichsgerade $b = C + Dt$ für die vier Punkte $(1, 2)$, $(3, 5)$, $(4, 5)$ und $(8, 6)$. Gib die Höhen $p_i$ der Geraden an den vier Zeitpunkten und die Fehler $e_i = b_i - p_i$ an. Prüfe an deinen Fehlern beide Orthogonalitätsbedingungen für die Ausgleichsgerade rechnerisch. Deute jede Rechnung geometrisch. Welcher Vektor wird im Vektorbild in $\\mathbf{R}^4$ auf welchen Unterraum projiziert? Was sind dort $\\mathbf{p}$ und $\\mathbf{e}$?\n\nAuch bei der nächsten Messreihe wird eine Gerade $b = C + Dt$ nach der Methode der kleinsten Quadrate angepasst. Bekannt sind nur die vier Zeitpunkte $0, 1, 3, 5$ und zwei Vorhersagen der Ausgleichsgeraden. Für $t = 2$ sagte die Gerade den Wert $2$ voraus, für $t = 4$ den Wert $0$. Welche vier reellen Messwerte könnten im Protokoll gestanden haben? Gib alle möglichen Messvektoren in der Reihenfolge der Zeitpunkte mit frei wählbaren Parametern an. Begründe, warum jede deiner Messreihen beide Vorhersagen liefert und warum keine weitere Messreihe infrage kommt.\n\nBegründe deine Schritte anhand der konkreten Daten. Nenne dabei die Vektoren, Spalten, Punkte oder Unterräume der Aufgabe. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, sobald du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "929ac461-a968-5d29-9a40-3fdc4c5eee56"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 19.1,
+        "learner": 3
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Teilaufgabe 1**\n\n*Keine Lösung:* Aus Zeile 2 folgt y = −3 und aus Zeile 4 folgt −x = −1, also x = 1. Zeile 1 verlangt dann 1 + 2·(−3) = −5, aber b₁ = 1. Also liegt **b** nicht in C(A), und Ax = b ist unlösbar.\n\n*Normalgleichungen:*\nAᵀA = [[6, 4], [4, 6]], denn a₁·a₁ = 1+0+4+1 = 6, a₁·a₂ = 2+0+2+0 = 4 und a₂·a₂ = 4+1+1+0 = 6.\nAᵀb = (1+0+6+1, 2−3+3+0) = (8, 2).\n\nDas System 6x + 4y = 8 und 4x + 6y = 2 ist äquivalent zu 3x + 2y = 4 und 2x + 3y = 1.\nAus der ersten Gleichung mal 3 minus der zweiten mal 2 folgt 5x = 10, also x = 2. Dann ist y = −1.\n**x̂ = (2, −1)**.\n\n*Projektion und Fehler:*\n**p** = 2·a₁ − a₂ = (2−2, 0−1, 4−1, −2−0) = **(0, −1, 3, −2)**.\n**e** = b − p = **(1, −2, 0, 1)**.\nProbe: e·a₁ = 1 + 0 + 0 − 1 = 0 und e·a₂ = 2 − 2 + 0 + 0 = 0. Also steht e senkrecht auf beiden Spalten, und es gilt Aᵀe = 0.\n\n*Beweis der Minimalität für ein beliebiges x ∈ R²:*\nEs gilt Ax − b = A(x − x̂) + (Ax̂ − b) = A(x − x̂) − e.\nDer Vektor A(x − x̂) ist eine Linearkombination der Spalten von A und liegt damit in C(A). Der Vektor e steht senkrecht auf a₁ und a₂ und damit auf jedem Vektor aus C(A). Also gilt e ⊥ A(x − x̂) für jedes x, und der Satz des Pythagoras ist anwendbar:\n‖Ax − b‖² = ‖A(x − x̂)‖² + ‖e‖² ≥ ‖e‖².\n\n*Kleinster Wert:* ‖e‖² = 1 + 4 + 0 + 1 = **5**.\nGleichheit gilt genau dann, wenn A(x − x̂) = 0 ist. Die Spalten von A sind linear unabhängig, also ist N(A) = {0}. Das heißt x = x̂, und der kleinste Wert wird **nur bei x̂ = (2, −1)** erreicht.\n\n*Dritte Spalte a₃ = a₁ + a₂ = (3, 1, 3, −1):*\nDer Spaltenraum bleibt gleich, also ändert sich **p nicht**: p = (0, −1, 3, −2), e = (1, −2, 0, 1).\nEs gilt a₁ + a₂ − a₃ = 0, also ist N(A′) = span{(1, 1, −1)}. Der Rang ist 2 bei 3 Spalten.\nEine Lösung ist (2, −1, 0). Alle Kleinste-Quadrate-Lösungen sind\n(u, v, s) = (2 + t, −1 + t, −t), t ∈ R.\nJede davon liefert A′x = p und damit denselben Fehler e.\n\n**Teilaufgabe 2: Ausgleichsgerade**\n\nDie Punkte sind (1,2), (3,5), (4,5), (8,6). Es gilt\nA = [[1,1],[1,3],[1,4],[1,8]] und b = (2, 5, 5, 6).\n\nAᵀA = [[4, 16], [16, 90]], denn 1+9+16+64 = 90.\nAᵀb = (18, 2+15+20+48) = (18, 85).\n\nNormalgleichungen:\n4C + 16D = 18\n16C + 90D = 85\n\nAus der ersten Gleichung folgt C = 4,5 − 4D. Eingesetzt ergibt sich 72 − 64D + 90D = 85, also 26D = 13 und D̂ = 1/2. Damit ist Ĉ = 4,5 − 2 = 5/2.\n**Gerade: b = 2,5 + 0,5·t.**\n\nHöhen: **p = (3, 4, 4,5, 6,5)**.\nFehler: **e = (−1, 1, 0,5, −0,5)**.\n\n*Orthogonalität:*\n- Einsen-Spalte: −1 + 1 + 0,5 − 0,5 = 0 ✓. Die Fehler heben sich in der Summe auf.\n- t-Spalte: 1·(−1) + 3·1 + 4·0,5 + 8·(−0,5) = −1 + 3 + 2 − 4 = 0 ✓.\n\n*Geometrie:* Im R⁴ wird der Messvektor **b = (2, 5, 5, 6)** auf den Spaltenraum C(A) = span{(1,1,1,1), (1,3,4,8)} projiziert. Das ist eine Ebene im R⁴. Die Projektion **p** = (3, 4, 4,5, 6,5) ist der Punkt in C(A), der b am nächsten liegt. Der Fehler **e** = b − p liegt in N(Aᵀ), steht also senkrecht auf C(A). Die beiden Rechnungen oben sind genau e ⊥ (1,1,1,1) und e ⊥ t.\n\n**Rückwärtsaufgabe**\n\nDie Zeitpunkte sind 0, 1, 3, 5. Die Gerade hat bei t = 2 den Wert 2 und bei t = 4 den Wert 0. Daraus folgt die Steigung (0 − 2)/2 = −1 und der Achsenabschnitt C = 4. Die Gerade ist also b = 4 − t.\nDie Höhen an den Zeitpunkten sind **p = (4, 3, 1, −1)**.\n\nDie Messvektoren sind genau die b mit Projektion p auf C(A), mit A = [[1,0],[1,1],[1,3],[1,5]]. Es gilt also b = p + e mit e ∈ N(Aᵀ).\nAus e₁+e₂+e₃+e₄ = 0 und e₂+3e₃+5e₄ = 0 folgt mit e₃ = s und e₄ = r:\ne₂ = −3s − 5r und e₁ = 2s + 4r.\nDaraus ergibt sich\n\n**b = (4, 3, 1, −1) + s·(2, −3, 1, 0) + r·(4, −5, 0, 1), s, r ∈ R.**\n\n*Begründung:* Die Vektoren (2,−3,1,0) und (4,−5,0,1) stehen senkrecht auf (1,1,1,1) und (0,1,3,5). Also ist Aᵀ(b − p) = 0 für jede Wahl von s und r. Damit löst die Gerade b = 4 − t die Normalgleichungen, und sie liefert beide Vorhersagen.\nEs kommt keine weitere Messreihe infrage, denn die Spalten von A sind unabhängig und die Ausgleichsgerade ist eindeutig. Jede Messreihe mit dieser Geraden hat Projektion p, also b − p ∈ N(Aᵀ). Dieser Raum hat die Dimension 4 − 2 = 2 und wird von den beiden Vektoren aufgespannt.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Herzlichen Glückwunsch, du hast die **Abschlussaufgabe · Kleinste Quadrate bestanden**, mit **10,75 von 11 Punkten**. Aus meiner Sicht ist sie damit gemeistert und gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n| Schritt | Punkte |\n|---|---|\n| 1 · Unlösbarkeit, Normalgleichungen, x̂ = (2, −1), p und e | 0,75 / 0,75 |\n| 1 · Zerlegung Ax − b = A(x − x̂) − e und begründete Orthogonalität | 0,5 / 0,5 |\n| 1 · Beweis der Untergrenze mit Pythagoras für beliebiges x | 1,75 / 1,75 |\n| 1 · Kleinster Wert | **0 / 0,25** |\n| 1 · Gleichheitsfall nur bei x̂ (N(A) = {0}) | 0,25 / 0,25 |\n| 1 · Dritte Spalte: p unverändert, Lösungsfamilie | 0,5 / 0,5 |\n| 2 · Ansatz und Ausgleichsgerade b = 5/2 + t/2 | 0,75 / 0,75 |\n| 2 · Höhen und Fehler | 0,25 / 0,25 |\n| 2 · Beide Orthogonalitätsproben mit geometrischer Deutung | 2,75 / 2,75 |\n| 2 · Vektorbild in R⁴ | 0,25 / 0,25 |\n| 2 · Rückwärtsaufgabe: Gerade, Familie, beide Beweisrichtungen | 3 / 3 |\n\n**Der einzige Abzug:** Für e = (1, −2, 0, 1) ist ‖e‖² = 1 + 4 + 0 + 1 = **6**, nicht 5. Ein Additionsfehler, dein Beweis selbst ist davon nicht betroffen. Zur Kontrolle: Mit x = (1, −3), also dem Vektor, den du für den Unlösbarkeitsnachweis benutzt hast, ergibt sich ‖Ax − b‖² = 52 = 6 + 46. Genau so zerlegt es dein Pythagoras-Argument.\n\n**Was besonders stark war:**\n- Der Minimalitätsbeweis ist sauber und allgemein: Zerlegung, Orthogonalität über C(A) ⟂ e und daraus die Ungleichung. Den Gleichheitsfall hast du mit N(A) = {0} korrekt abgeschlossen.\n- Die abhängige dritte Spalte hast du richtig behandelt: gleicher Spaltenraum, also gleiches p, und als Lösungsmenge eine Gerade in Richtung (1, 1, −1).\n- Die Rückwärtsaufgabe ist vollständig: Du zeigst, dass jede Messreihe der Familie passt, und begründest über die eindeutige Gerade und dim N(Aᵀ) = 2, dass es keine weiteren gibt. Die Musterlösung geht genauso vor.\n\nDamit sind alle Lernziele deines aktuellen Lernabschnitts geschafft. Wenn du weiterlernen möchtest, können wir als Nächstes einen neuen Lernbereich auswählen. Möchtest du das tun, oder hast du vorher noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+            "expectedStateVersion": 11,
+            "earnedPoints": 10.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "In Teilaufgabe 1 ist der kleinste Wert ‖e‖² = 5 falsch, richtig wäre 6.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 25.4,
+        "learner": 26.8
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Den Additionsfehler sehe ich jetzt: 1 + 4 + 0 + 1 = 6, nicht 5. Das ist mir beim Aufschreiben passiert.\n\nEine Frage zur Bewertung habe ich noch: Die 6 passt zu deiner Kontrolle 52 = 6 + 46. Kann ich das so verstehen, dass der Abzug nur den Zahlenwert betrifft und nicht die Aussage, dass der kleinste Wert bei x̂ = (2, −1) erreicht wird?\n\nDanach würde ich gern weiterlernen und einen neuen Lernbereich auswählen. Ich habe heute noch Zeit.",
+      "coach": [
+        "Ja, genau so ist es. Der Abzug betrifft nur den Zahlenwert ‖e‖² (0,25 Punkte). Dein Beweis ist davon nicht berührt: die allgemeine Untergrenze ‖Ax − b‖² ≥ ‖e‖² für jedes x und die Aussage, dass der kleinste Wert **nur bei x̂ = (2, −1)** erreicht wird. Beides hast du vollständig gezeigt, und dafür gab es die vollen Punkte. Hätte das Minimum woanders gelegen, wäre ein ganz anderer Schritt betroffen gewesen.\n\nSchön, dass du heute noch weiterlernen möchtest! Diese Lernbereiche kannst du wählen:\n\n**Gesamter Kurs und Auffrischung**\n- Lineare Algebra\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als A = LU\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und R\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- AᵀA und Projektionen\n- **Orthonormale Richtungen**\n- **Gram-Schmidt-Verfahren und A = QR**\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- du/dt = Au lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, QΛQᵀ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und AᵀA\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nInhaltlich schließen **„Orthonormale Richtungen“** und danach **„Gram-Schmidt-Verfahren und A = QR“** direkt an die kleinsten Quadrate an. Mit orthonormalen Spalten werden die Normalgleichungen besonders einfach.\n\nWelchen Lernbereich möchtest du wählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 12.5,
+        "learner": 4
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, das ist klar: Der Abzug betrifft nur den Zahlenwert, nicht die Aussage zum Minimum. Das hilft mir.\n\nIch möchte gern mit **„Orthonormale Richtungen“** weitermachen, so wie du es empfiehlst.",
+      "coach": [
+        "Dein neuer Lernbereich „Orthonormale Richtungen“ ist eingestellt.\n\nDein aktives Lernziel: Orthonormale Spalten und orthogonale Matrizen verwenden\n\n**Die Verbindung zu den kleinsten Quadraten:** Dort hast du immer AᵀA x̂ = Aᵀb gelöst. Jetzt stell dir vor, die Spalten von A sind **orthonormal**: Jede Spalte hat die Länge 1, und je zwei verschiedene Spalten stehen senkrecht aufeinander. Eine solche Matrix heißt Q. Dann wird AᵀA zu QᵀQ = I, und aus den Normalgleichungen wird einfach **x̂ = Qᵀb**. Du musst gar nicht mehr eliminieren. Genau darum geht es in diesem Lernziel.\n\n**Zum Einstieg:** Nimm\n\n$$\\mathbf{q}_1 = \\tfrac13(1, 2, 2), \\qquad \\mathbf{q}_2 = \\tfrac13(2, 1, -2)$$\n\nund schreib sie als Spalten in eine 3×2-Matrix Q.\n\n1. Zeig, dass q₁ und q₂ orthonormal sind.\n2. Berechne QᵀQ. Erkläre, warum jeder Eintrag ein Skalarprodukt qᵢᵀqⱼ ist und warum deshalb die Einheitsmatrix herauskommt. Wie groß ist diese Einheitsmatrix?\n\nProbier es einfach. Wenn du lieber zuerst eine kurze Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "45b97b20-336d-5408-9eac-12f3017d9a6b"
+            ],
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 19.6,
+        "learner": 2.9
+      }
+    }
+  ]
+}

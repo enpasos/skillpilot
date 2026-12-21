@@ -1,0 +1,1530 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "502ed605-a898-56e5-9f81-c4e0222622d4",
+  "label": "u3-permutations",
+  "title": "Transponierte, Permutationen und Symmetrie",
+  "taskId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+  "contentSha256": "sha256:f0b18d9d5163be576e4ad87d4052d645de1c8f54563443c0211d738f5208fa5d",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+          "turn": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+          "turn": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "stoppedAtGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        17,
+        18
+      ],
+      "presentedInTurn": 17,
+      "taskCoverage": 1,
+      "handedInTurn": 18,
+      "evaluatedInTurn": 18,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.064,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        18
+      ],
+      "earnedPoints": 16,
+      "maxPoints": 16,
+      "passingPoints": 13,
+      "passed": true,
+      "savedInTurn": 18,
+      "receipt": {
+        "earnedPoints": 16,
+        "maxPoints": 16,
+        "passingPoints": 13,
+        "taskRevision": "sha256:5db119b69e00bb1cad53b9c902a4ed1d96a1d8450481ea30a505025c9d2edf63",
+        "rubricRevision": "sha256:c0a909be03ef3d4f5841707fe55a32fa56f468fd324f4b86a802dfcc9d6baa37",
+        "fingerprint": "sha256:e9554507e0fae886c959c6181505dc38321cbdcdf20686d8a366858003bc3b10",
+        "passedAt": "2026-12-21T06:33:07.315912Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        19,
+        20
+      ],
+      "nextGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 12,
+      "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 16,
+      "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 20,
+      "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+      "focusGoalIds": [
+        "502ed605-a898-56e5-9f81-c4e0222622d4"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "1f688a50-a204-52e7-97df-f402b10830e5": false,
+        "8d30c055-e9cc-5242-bf1c-163a5c334e95": false,
+        "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": false,
+        "e239cd87-daf7-5096-bddd-a97544f91fb7": false
+      },
+      "closingTask": {
+        "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "focusGoalIds": [
+        "502ed605-a898-56e5-9f81-c4e0222622d4"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "1f688a50-a204-52e7-97df-f402b10830e5": true,
+        "8d30c055-e9cc-5242-bf1c-163a5c334e95": true,
+        "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": false,
+        "e239cd87-daf7-5096-bddd-a97544f91fb7": false
+      },
+      "closingTask": {
+        "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "focusGoalIds": [
+        "502ed605-a898-56e5-9f81-c4e0222622d4"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "1f688a50-a204-52e7-97df-f402b10830e5": true,
+        "8d30c055-e9cc-5242-bf1c-163a5c334e95": true,
+        "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": false,
+        "e239cd87-daf7-5096-bddd-a97544f91fb7": false
+      },
+      "closingTask": {
+        "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "focusGoalIds": [
+        "93c6400b-bb83-5885-b7cb-648f5ca0e365"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "1f688a50-a204-52e7-97df-f402b10830e5": true,
+        "8d30c055-e9cc-5242-bf1c-163a5c334e95": true,
+        "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": true,
+        "e239cd87-daf7-5096-bddd-a97544f91fb7": true
+      },
+      "closingTask": {
+        "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 16,
+            "maxPoints": 16,
+            "passingPoints": 13,
+            "taskRevision": "sha256:5db119b69e00bb1cad53b9c902a4ed1d96a1d8450481ea30a505025c9d2edf63",
+            "rubricRevision": "sha256:c0a909be03ef3d4f5841707fe55a32fa56f468fd324f4b86a802dfcc9d6baa37",
+            "fingerprint": "sha256:e9554507e0fae886c959c6181505dc38321cbdcdf20686d8a366858003bc3b10",
+            "passedAt": "2026-12-21T06:33:07.315912Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "40f87766-79ee-5bb8-b7b7-d6a5011ea205": "Abschlussaufgabe · Transponierte, Permutationen und Symmetrie",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 2.1109,
+    "learnerUsd": 1.0156,
+    "totalUsd": 3.1265
+  },
+  "durationSeconds": 386,
+  "startedAt": "2026-12-21T06:27:35.213Z",
+  "finishedAt": "2026-12-21T06:34:01.473Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Produkte und Inverse transponieren\n\nDarum geht es: Beim **Transponieren** werden die Zeilen einer Matrix zu ihren Spalten, also $(A^{\\mathrm T})_{ij} = A_{ji}$. Aus einer $m \\times n$-Matrix wird dabei eine $n \\times m$-Matrix. Zum Beispiel:\n\n$$\nA = \\begin{bmatrix} 1 & 0 & 4 \\\\ -2 & 3 & 5 \\end{bmatrix}\n\\quad\\Longrightarrow\\quad\nA^{\\mathrm T} = \\begin{bmatrix} 1 & -2 \\\\ 0 & 3 \\\\ 4 & 5 \\end{bmatrix}\n$$\n\nWirklich interessant wird es bei Produkten und Inversen. Zum Einstieg möchte ich gern deine Idee hören:\n\n**Was vermutest du: Ist $(AB)^{\\mathrm T}$ gleich $A^{\\mathrm T}B^{\\mathrm T}$ oder gleich $B^{\\mathrm T}A^{\\mathrm T}$?** Wenn du magst, begründe es kurz. Ein guter Ansatz ist, auf die Formate zu schauen. Nimm zum Beispiel $A$ als $2\\times 3$-Matrix und $B$ als $3\\times 4$-Matrix: Welches der beiden Produkte lässt sich dann überhaupt bilden?\n\nWenn das Thema neu für dich ist, sag einfach Bescheid. Dann erkläre ich es dir direkt an einem Beispiel."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 14.1
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich vermute, dass $(AB)^{\\mathrm T} = B^{\\mathrm T}A^{\\mathrm T}$ gilt.\n\nBegründung über die Formate: $A$ ist $2\\times 3$ und $B$ ist $3\\times 4$, also ist $AB$ eine $2\\times 4$-Matrix und $(AB)^{\\mathrm T}$ eine $4\\times 2$-Matrix. \n\n- $A^{\\mathrm T}$ ist $3\\times 2$ und $B^{\\mathrm T}$ ist $4\\times 3$. Das Produkt $A^{\\mathrm T}B^{\\mathrm T}$ wäre also $(3\\times 2)\\cdot(4\\times 3)$. Das geht nicht, weil 2 ≠ 4.\n- $B^{\\mathrm T}A^{\\mathrm T}$ ist $(4\\times 3)\\cdot(3\\times 2)$, das geht und ergibt eine $4\\times 2$-Matrix. Das passt zum Format von $(AB)^{\\mathrm T}$.\n\nDass es wirklich stimmt, habe ich so noch nicht gezeigt, nur dass das Format passt. Kannst du mir zeigen, warum die Einträge gleich sind?",
+      "coach": [
+        "Deine Format-Überlegung ist genau richtig und ein sehr guter erster Hinweis. Du hast auch recht, dass passende Formate allein noch kein Beweis sind. Deshalb vergleichen wir jetzt die Einträge.\n\n**Warum die Einträge gleich sind**\n\nWir betrachten den Eintrag $(i,j)$ auf beiden Seiten.\n\n- **Linke Seite:** Der Eintrag $(i,j)$ von $(AB)^{\\mathrm T}$ ist der Eintrag $(j,i)$ von $AB$. Das ist **Zeile $j$ von $A$ mal Spalte $i$ von $B$**:\n$$\\big((AB)^{\\mathrm T}\\big)_{ij} = (AB)_{ji} = \\sum_k A_{jk}\\,B_{ki}$$\n- **Rechte Seite:** Der Eintrag $(i,j)$ von $B^{\\mathrm T}A^{\\mathrm T}$ ist Zeile $i$ von $B^{\\mathrm T}$ mal Spalte $j$ von $A^{\\mathrm T}$. Zeile $i$ von $B^{\\mathrm T}$ ist aber Spalte $i$ von $B$, und Spalte $j$ von $A^{\\mathrm T}$ ist Zeile $j$ von $A$:\n$$\\big(B^{\\mathrm T}A^{\\mathrm T}\\big)_{ij} = \\sum_k (B^{\\mathrm T})_{ik}(A^{\\mathrm T})_{kj} = \\sum_k B_{ki}\\,A_{jk}$$\n\nAuf beiden Seiten stehen also **dieselben Produkte**, nur mit vertauschten Faktoren in jedem Summanden. Weil Zahlen kommutieren, sind die Einträge gleich. Die Reihenfolge der Matrizen muss sich umkehren, weil sich beim Transponieren auch die Rollen von „Zeile“ und „Spalte“ umkehren.\n\n**Konkret nachgerechnet** mit $S=\\begin{bmatrix}2&-1\\\\0&3\\end{bmatrix}$ und $T=\\begin{bmatrix}1&4\\\\2&0\\end{bmatrix}$:\n\n$$ST = \\begin{bmatrix}0&8\\\\6&0\\end{bmatrix} \\;\\Rightarrow\\; (ST)^{\\mathrm T} = \\begin{bmatrix}0&6\\\\8&0\\end{bmatrix}$$\n$$T^{\\mathrm T}S^{\\mathrm T} = \\begin{bmatrix}1&2\\\\4&0\\end{bmatrix}\\begin{bmatrix}2&0\\\\-1&3\\end{bmatrix} = \\begin{bmatrix}0&6\\\\8&0\\end{bmatrix} \\checkmark$$\n\nEin Beispiel: Der Eintrag $(1,2)$, also $6$, entsteht auf beiden Seiten aus $0\\cdot 1 + 3\\cdot 2$.\n\n---\n\n**Jetzt bist du dran. Zwei Teile:**\n\n**(a)** Zum Lernziel gehört auch die Inverse. Transponiere die Gleichung $AA^{-1} = I$ mit der Produktregel, die du gerade gesehen hast. Was folgt daraus für die Inverse von $A^{\\mathrm T}$?\n\n**(b)** Nimm $A = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$ mit $A^{-1} = \\begin{bmatrix}1&-2\\\\0&1\\end{bmatrix}$. Bestimme $(A^{\\mathrm T})^{-1}$, und zwar auf zwei Wegen: einmal mit deinem Ergebnis aus (a) und einmal direkt. Für den direkten Weg kannst du $A^{\\mathrm T}$ aufschreiben und dann prüfen, welche Matrix mit $A^{\\mathrm T}$ multipliziert $I$ ergibt."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 16.5,
+        "learner": 5.6
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**(a)** Ich transponiere $AA^{-1} = I$ mit der Produktregel:\n\n$$(AA^{-1})^{\\mathrm T} = (A^{-1})^{\\mathrm T}A^{\\mathrm T} = I^{\\mathrm T} = I$$\n\nAlso ergibt $(A^{-1})^{\\mathrm T}$ mal $A^{\\mathrm T}$ die Einheitsmatrix. Damit ist $(A^{-1})^{\\mathrm T}$ die Inverse von $A^{\\mathrm T}$:\n\n$$(A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T}$$\n\nDas ist eine Linksinverse. Bei quadratischen Matrizen reicht das, damit es die Inverse ist. Man kann auch $A^{-1}A = I$ transponieren und bekommt $A^{\\mathrm T}(A^{-1})^{\\mathrm T} = I$.\n\n**(b)** $A = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$, also $A^{\\mathrm T} = \\begin{bmatrix}1&0\\\\2&1\\end{bmatrix}$.\n\n*Weg 1 (mit (a)):* \n$$(A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T} = \\begin{bmatrix}1&-2\\\\0&1\\end{bmatrix}^{\\mathrm T} = \\begin{bmatrix}1&0\\\\-2&1\\end{bmatrix}$$\n\n*Weg 2 (direkt):* Ich vermute $\\begin{bmatrix}1&0\\\\-2&1\\end{bmatrix}$ und prüfe:\n\n$$\\begin{bmatrix}1&0\\\\-2&1\\end{bmatrix}\\begin{bmatrix}1&0\\\\2&1\\end{bmatrix} = \\begin{bmatrix}1\\cdot1+0\\cdot2 & 1\\cdot0+0\\cdot1\\\\ -2\\cdot1+1\\cdot2 & -2\\cdot0+1\\cdot1\\end{bmatrix} = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$$\n\nAuch andersherum:\n\n$$\\begin{bmatrix}1&0\\\\2&1\\end{bmatrix}\\begin{bmatrix}1&0\\\\-2&1\\end{bmatrix} = \\begin{bmatrix}1&0\\\\2-2&1\\end{bmatrix} = I$$\n\nBeide Wege liefern $(A^{\\mathrm T})^{-1} = \\begin{bmatrix}1&0\\\\-2&1\\end{bmatrix}$.\n\nIst das so richtig, und gilt die Regel $(A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T}$ für jede invertierbare Matrix?",
+      "coach": [
+        "Ja, alles stimmt, und zu deiner Frage: **Ja, die Regel $(A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T}$ gilt für jede invertierbare quadratische Matrix.** Deine Herleitung in (a) ist bereits der allgemeine Beweis. Sie verwendet nur $AA^{-1} = I$, die Produktregel und $I^{\\mathrm T} = I$, also nichts, was von einer bestimmten Matrix abhängt. Daraus folgt auch: Wenn $A$ invertierbar ist, dann ist es $A^{\\mathrm T}$ ebenfalls. Deine Bemerkung zur Linksinverse ist richtig. Durch das zusätzliche Transponieren von $A^{-1}A = I$ hast du sie sogar ohne Berufung auf den Satz über quadratische Matrizen sauber abgesichert.\n\nWas du gezeigt hast:\n- Mit deiner Überlegung zu den Formaten hast du selbstständig erkannt, dass sich die Reihenfolge umkehren muss.\n- Du hast die Produktregel korrekt verwendet, um die Regel für die Inverse herzuleiten, und dabei an beide Seiten gedacht.\n- In (b) hast du $A^{\\mathrm T}$ richtig gebildet, die Inverse auf zwei unabhängigen Wegen berechnet und die Probe in beide Richtungen gemacht.\n\nDamit beherrschst du nach meiner Einschätzung **dieses Lernziel „Produkte und Inverse transponieren“**, und es ist gespeichert. 🎉\n\nAls Nächstes käme das Thema **„Zeilen mit Permutationsmatrizen umordnen“**. Dort brauchst du genau das, was du gerade gelernt hast. Sollen wir weitermachen, oder hast du zuerst noch Fragen zum Transponieren?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 12.7,
+        "learner": 8
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung. Ich habe keine offene Frage mehr zum Transponieren und möchte gern direkt mit dem nächsten Thema „Zeilen mit Permutationsmatrizen umordnen“ weitermachen.",
+      "coach": [
+        "Prima, dann geht es gleich weiter. Vorher ist aus dieser Einheit noch **1 Lernkarte** fällig. Bitte bearbeite sie im Karten-Fenster.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit „Zeilen mit Permutationsmatrizen umordnen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "502ed605-a898-56e5-9f81-c4e0222622d4",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 6,
+        "learner": 4.3
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Ich bin bereit, lass uns mit „Zeilen mit Permutationsmatrizen umordnen“ starten.",
+      "coach": [
+        "Dein aktives Lernziel: Zeilen mit Permutationsmatrizen umordnen\n\nDarum geht es: Eine **Permutationsmatrix** $P$ ist die Einheitsmatrix mit vertauschten Zeilen. In jeder Zeile und in jeder Spalte steht also genau eine $1$. Mit ihr kann man die Zeilen einer Matrix gezielt umordnen. Hier knüpfst du direkt an das zeilenweise Multiplizieren und an das Transponieren an.\n\nIch möchte zuerst gern deine Idee hören. Nimm\n\n$$\nP = \\begin{bmatrix} 0 & 0 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{bmatrix},\n\\qquad\nA = \\begin{bmatrix} \\text{— Zeile 1 —} \\\\ \\text{— Zeile 2 —} \\\\ \\text{— Zeile 3 —} \\end{bmatrix}.\n$$\n\n**In welcher Reihenfolge stehen die Zeilen von $A$ in $PA$?** Ein Tipp: Jede Zeile von $PA$ ist die entsprechende Zeile von $P$ mal $A$, also eine Kombination der Zeilen von $A$. Was wählt eine Zeile wie $(0,0,1)$ aus?\n\nWenn du magst, kannst du auch schon vermuten, welche Matrix diese Umordnung wieder **rückgängig** macht.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+              "frontierGoalIds": [
+                "e239cd87-daf7-5096-bddd-a97544f91fb7"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 4.6
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich rechne es zeilenweise:\n\n- Zeile 1 von $PA$ = $(0,0,1)\\cdot A$ = 0·Zeile 1 + 0·Zeile 2 + 1·Zeile 3 = **Zeile 3 von $A$**\n- Zeile 2 von $PA$ = $(1,0,0)\\cdot A$ = **Zeile 1 von $A$**\n- Zeile 3 von $PA$ = $(0,1,0)\\cdot A$ = **Zeile 2 von $A$**\n\nIn $PA$ stehen die Zeilen also in der Reihenfolge: Zeile 3, Zeile 1, Zeile 2.\n\nZum Rückgängigmachen: Dafür müsste Zeile 3 wieder nach unten, Zeile 1 nach oben und Zeile 2 in die Mitte. Meine Vermutung ist, dass das $P^{\\mathrm T}$ macht. Ich bekomme\n\n$$P^{\\mathrm T} = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}.$$\n\nProbe an $PA$ mit den Zeilen (Z3, Z1, Z2):\n- Zeile 1 von $P^{\\mathrm T}PA$ = $(0,1,0)$ wählt die zweite Zeile von $PA$ = Z1 ✓\n- Zeile 2 = $(0,0,1)$ wählt die dritte Zeile von $PA$ = Z2 ✓\n- Zeile 3 = $(1,0,0)$ wählt die erste Zeile von $PA$ = Z3 ✓\n\nAlso scheint $P^{\\mathrm T}P = I$ zu gelten, das heißt $P^{-1} = P^{\\mathrm T}$. Stimmt das, und gilt das für jede Permutationsmatrix?",
+      "coach": [
+        "Ja, das stimmt alles. Die Zeilen sind in der Reihenfolge Z3, Z1, Z2 angeordnet, und deine Probe mit $P^{\\mathrm T}$ ist sauber durchgeführt.\n\n**Gilt das für jede Permutationsmatrix?** Ja. Hier ist die allgemeine Begründung. Der Eintrag $(i,j)$ von $P^{\\mathrm T}P$ ist Zeile $i$ von $P^{\\mathrm T}$ mal Spalte $j$ von $P$. Das ist dasselbe wie **Spalte $i$ von $P$ mal Spalte $j$ von $P$**, also ein Skalarprodukt zweier Spalten.\n\n- Jede Spalte von $P$ enthält genau eine $1$. Das Skalarprodukt einer Spalte mit sich selbst ist deshalb $1$. So entstehen die Einsen auf der Diagonale.\n- Zwei verschiedene Spalten haben ihre $1$ in **verschiedenen Zeilen**, denn jede Zeile enthält ja nur eine $1$. Ihr Skalarprodukt ist deshalb $0$.\n\nAlso gilt $P^{\\mathrm T}P = I$ und damit $P^{-1} = P^{\\mathrm T}$ für jede Permutationsmatrix. Anschaulich gesprochen: $P$ schickt jede Zeile an einen neuen Platz, und $P^{\\mathrm T}$ schickt sie wieder zurück.\n\n---\n\n**Jetzt eine neue Aufgabe** mit einer $4\\times 4$-Matrix $A$:\n\n**(a)** Stelle die Permutationsmatrix $P$ auf, für die $PA$ die Zeilen von $A$ in der Reihenfolge **4, 1, 3, 2** enthält.\n\n**(b)** Multipliziere jetzt von **rechts**: In welcher Reihenfolge stehen die **Spalten** von $A$ in $AP$, mit genau diesem $P$ aus (a)? Begründe kurz. Achtung: Die Antwort ist nicht automatisch dieselbe Reihenfolge wie bei den Zeilen.\n\n**(c)** Gib $P^{-1}$ an.\n\n**(d)** Wie viele verschiedene $4\\times 4$-Permutationsmatrizen gibt es insgesamt? Begründe kurz, warum."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 12.2,
+        "learner": 6.8
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**(a)** Zeile $i$ von $PA$ ist Zeile $i$ von $P$ mal $A$. Die Einsen müssen also so stehen:\n- Zeile 1 von $PA$ soll Zeile 4 von $A$ sein, also $(0,0,0,1)$.\n- Zeile 2 soll Zeile 1 von $A$ sein, also $(1,0,0,0)$.\n- Zeile 3 soll Zeile 3 von $A$ sein, also $(0,0,1,0)$.\n- Zeile 4 soll Zeile 2 von $A$ sein, also $(0,1,0,0)$.\n\n$$P=\\begin{bmatrix}0&0&0&1\\\\1&0&0&0\\\\0&0&1&0\\\\0&1&0&0\\end{bmatrix}$$\n\n**(b)** Bei $AP$ ist Spalte $j$ gleich $A$ mal Spalte $j$ von $P$, also eine Kombination der Spalten von $A$. Ich lese die Spalten von $P$ ab:\n- Spalte 1 von $P$ ist $(0,1,0,0)^{\\mathrm T}$, also ist Spalte 1 von $AP$ die Spalte 2 von $A$.\n- Spalte 2 von $P$ ist $(0,0,0,1)^{\\mathrm T}$, also ist Spalte 2 von $AP$ die Spalte 4 von $A$.\n- Spalte 3 von $P$ ist $(0,0,1,0)^{\\mathrm T}$, also ist Spalte 3 von $AP$ die Spalte 3 von $A$.\n- Spalte 4 von $P$ ist $(1,0,0,0)^{\\mathrm T}$, also ist Spalte 4 von $AP$ die Spalte 1 von $A$.\n\nIn $AP$ stehen die Spalten von $A$ also in der Reihenfolge **2, 4, 3, 1**. Das ist nicht 4, 1, 3, 2 wie bei den Zeilen. Bei Zeilen liest man $P$ zeilenweise, bei Spalten spaltenweise.\n\n**(c)** Es gilt $P^{-1}=P^{\\mathrm T}$. Die Zeilen von $P^{\\mathrm T}$ sind die Spalten von $P$:\n\n$$P^{-1}=P^{\\mathrm T}=\\begin{bmatrix}0&1&0&0\\\\0&0&0&1\\\\0&0&1&0\\\\1&0&0&0\\end{bmatrix}$$\n\nProbe an $PA$ mit den Zeilen (Z4, Z1, Z3, Z2):\n- Zeile 1 von $P^{\\mathrm T}PA$ wählt die zweite Zeile von $PA$, das ist Z1 ✓\n- Zeile 2 wählt die vierte Zeile von $PA$, das ist Z2 ✓\n- Zeile 3 wählt die dritte Zeile von $PA$, das ist Z3 ✓\n- Zeile 4 wählt die erste Zeile von $PA$, das ist Z4 ✓\n\n**(d)** Es gibt $4! = 24$ Permutationsmatrizen. In Zeile 1 kann die $1$ in 4 Spalten stehen. In Zeile 2 bleiben 3 Spalten übrig, weil jede Spalte nur eine $1$ haben darf. In Zeile 3 bleiben 2 Spalten, in Zeile 4 genau eine. Das ergibt $4\\cdot3\\cdot2\\cdot1=24$. Das entspricht den 24 Möglichkeiten, vier Zeilen anzuordnen.",
+      "coach": [
+        "Alle vier Teile sind richtig. Ein paar Punkte waren besonders gut gelöst:\n\n- **(a)** Du hast $P$ zielgerichtet aufgebaut: Zeile $i$ von $P$ ist der Einheitsvektor, der die gewünschte Zeile von $A$ auswählt.\n- **(b)** Den wichtigsten Unterschied hast du selbst erkannt. Bei $AP$ werden die Spalten von $P$ gelesen, und deshalb ergibt sich die Reihenfolge **2, 4, 3, 1** statt 4, 1, 3, 2. Genau darüber stolpert man hier oft.\n- **(c)** $P^{-1} = P^{\\mathrm T}$ ist richtig angegeben und vollständig zurückgerechnet.\n- **(d)** $4! = 24$ ist richtig, und auch deine Begründung stimmt: Man wählt Zeile für Zeile, und dabei fallen bereits belegte Spalten weg.\n\nZusammen mit deiner ersten Aufgabe hast du alles gezeigt, was zum Thema gehört: Permutationsmatrizen aufstellen, Zeilen und Spalten mit ihnen umordnen und sie invertieren. Damit beherrschst du nach meiner Einschätzung **dieses Lernziel „Zeilen mit Permutationsmatrizen umordnen“**, und es ist gespeichert. 🎉\n\nAls Nächstes käme **„Mit Zeilenvertauschungen als $PA = LU$ zerlegen“**. Dort verbindest du Permutationsmatrizen mit der LU-Zerlegung. Möchtest du weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.3,
+        "learner": 13.2
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Gern, für heute machen wir hier Schluss. Deine beiden Lernziele „Produkte und Inverse transponieren“ und „Zeilen mit Permutationsmatrizen umordnen“ sind gespeichert.\n\nWenn du das nächste Mal weitermachen willst, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis bald! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.7
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Bevor es weitergeht: In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann machen wir mit deinem aktiven Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+              "frontierGoalIds": [
+                "e239cd87-daf7-5096-bddd-a97544f91fb7"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "502ed605-a898-56e5-9f81-c4e0222622d4",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 12.2
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Ich bin bereit, lass uns mit dem aktiven Lernziel weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Mit Zeilenvertauschungen als $PA = LU$ zerlegen\n\nDu kannst schon $A = LU$ bestimmen und Zeilen mit Permutationsmatrizen umordnen. Jetzt bringen wir beides zusammen.\n\n**Das Problem:** Die Elimination braucht an jeder Pivotstelle eine Zahl ungleich null. Steht dort $0$ und darunter ein Eintrag ungleich null, musst du Zeilen tauschen. Die Null kann schon am Anfang dastehen oder erst während der Elimination entstehen.\n\n**Die Idee:** Du notierst, welche Vertauschungen die Elimination braucht, und fasst sie in einer Permutationsmatrix $P$ zusammen. Dann ordnest du die Zeilen von $A$ **vorab** in diese Reihenfolge. Die Elimination von $PA$ läuft danach ohne Tausch durch und liefert\n\n$$PA = LU.$$\n\n**Beispiel:** $A = \\begin{bmatrix} 0 & 2 & 1 \\\\ 3 & 1 & 0 \\\\ 6 & 4 & 5 \\end{bmatrix}$ hat an der ersten Pivotstelle eine $0$. Also tauschst du die Zeilen 1 und 2:\n\n$$P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix},\\quad PA = \\begin{bmatrix} 3 & 1 & 0 \\\\ 0 & 2 & 1 \\\\ 6 & 4 & 5 \\end{bmatrix} = \\underbrace{\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 2 & 1 & 1 \\end{bmatrix}}_{L}\\underbrace{\\begin{bmatrix} 3 & 1 & 0 \\\\ 0 & 2 & 1 \\\\ 0 & 0 & 4 \\end{bmatrix}}_{U}$$\n\nSo kommen die Einträge zustande:\n- $\\ell_{21} = 0$, weil in Zeile 2 von $PA$ schon eine $0$ steht.\n- $\\ell_{31} = 6/3 = 2$. Damit wird Zeile 3 zu $(0, 2, 5)$.\n- $\\ell_{32} = 2/2 = 1$. Damit wird Zeile 3 zu $(0, 0, 4)$.\n\n**Jetzt du:** Zerlege\n$$A = \\begin{bmatrix} 0 & 1 & 2 \\\\ 1 & 2 & 1 \\\\ 2 & 7 & 9 \\end{bmatrix}$$\nals $PA = LU$. Gib $P$, $L$ und $U$ an.\n\nDu kannst mir auch zuerst nur deine Idee sagen, welche Zeilen du tauschen würdest. Wenn du hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+              "frontierGoalIds": [
+                "e239cd87-daf7-5096-bddd-a97544f91fb7"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 15.4,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee: An der ersten Pivotstelle steht eine $0$. Ich tausche Zeile 1 und Zeile 2, denn dann steht dort eine $1$.\n\n$$P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix},\\qquad PA = \\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 1 & 2 \\\\ 2 & 7 & 9 \\end{bmatrix}$$\n\n**Elimination von $PA$:**\n- Zeile 2 hat in Spalte 1 schon eine $0$, also $\\ell_{21} = 0$.\n- $\\ell_{31} = 2/1 = 2$. Zeile 3 minus $2\\cdot$Zeile 1 ergibt $(2,7,9) - (2,4,2) = (0,3,7)$.\n- Der zweite Pivot ist $1$. Es gilt $\\ell_{32} = 3/1 = 3$. Zeile 3 minus $3\\cdot$Zeile 2 ergibt $(0,3,7) - (0,3,6) = (0,0,1)$.\n\nDamit erhalte ich:\n\n$$L = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 2 & 3 & 1 \\end{bmatrix},\\qquad U = \\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 1 \\end{bmatrix}$$\n\n**Probe $LU = PA$:**\n- Zeile 1: $(1,2,1)$ ✓\n- Zeile 2: $(0,1,2)$ ✓\n- Zeile 3: $2\\cdot(1,2,1) + 3\\cdot(0,1,2) + 1\\cdot(0,0,1) = (2,\\ 4+3,\\ 2+6+1) = (2,7,9)$ ✓\n\nAlso gilt $PA = LU$ mit den oben angegebenen $P$, $L$ und $U$. Stimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles. Deine Lösung zu **dieser Aufgabe** ist richtig:\n\n- Du hast erkannt, dass an der ersten Pivotstelle eine $0$ steht, und Zeile 1 mit Zeile 2 getauscht. Dein $P$ stimmt.\n- Die Multiplikatoren $\\ell_{21} = 0$, $\\ell_{31} = 2$ und $\\ell_{32} = 3$ sind richtig und stehen an der richtigen Stelle in $L$.\n- Mit deiner Probe $LU = PA$ hast du das Ergebnis selbst bestätigt. Das ist eine gute Angewohnheit.\n\n**Was noch offen ist:** Hier stand die Null schon am Anfang da, deshalb konntest du vor der Elimination tauschen. Schwieriger wird es, wenn eine Null an einer Pivotstelle **erst während der Elimination entsteht**. Dann hast du schon Multiplikatoren berechnet, und der späte Tausch ändert auch deren Reihenfolge in $L$. Diesen Fall solltest du noch zeigen, bevor das Lernziel abgeschlossen ist.\n\nSoll ich dir eine Aufgabe genau dazu geben? Oder möchtest du vorher kurz erklärt bekommen, wie sich die Multiplikatoren bei einem späten Tausch verhalten?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.3,
+        "learner": 8.4
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern. Bitte gib mir eine Aufgabe zu dem Fall, dass die Null erst während der Elimination entsteht. Ich versuche es zuerst selbst. Die Erklärung zu den Multiplikatoren bei einem späten Tausch schaue ich mir danach an, falls ich dabei hänge.",
+      "coach": [
+        "Gut, dann versuch dich an dieser Aufgabe:\n\n**Zerlege**\n$$A = \\begin{bmatrix} 1 & 2 & 1 \\\\ 2 & 4 & 3 \\\\ 3 & 7 & 2 \\end{bmatrix}$$\n**als $PA = LU$.**\n\nAm Anfang ist die erste Pivotstelle kein Problem. Rechne die Elimination durch und achte darauf, was an der zweiten Pivotstelle passiert. Gib am Ende $P$, $L$ und $U$ an und mach wie vorhin die Probe $LU = PA$.\n\nWenn du hängst, melde dich einfach."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 2.5,
+        "learner": 4.3
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich eliminiere zuerst ganz normal:\n\n- $\\ell_{21} = 2$: Zeile 2 minus $2\\cdot$Zeile 1 ergibt $(2,4,3)-(2,4,2) = (0,0,1)$.\n- $\\ell_{31} = 3$: Zeile 3 minus $3\\cdot$Zeile 1 ergibt $(3,7,2)-(3,6,3) = (0,1,-1)$.\n\nNach dem ersten Schritt steht also\n\n$$\\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & -1 \\end{bmatrix}.$$\n\nDer zweite Pivot wäre $0$, die Null ist also erst während der Elimination entstanden. Darunter steht eine $1$, deshalb tausche ich Zeile 2 und Zeile 3. Dann ist keine weitere Elimination nötig, denn unter dem zweiten Pivot steht schon eine $0$:\n\n$$U = \\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{bmatrix}.$$\n\nDie Permutationsmatrix tauscht die Zeilen 2 und 3:\n\n$$P = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix},\\qquad PA = \\begin{bmatrix} 1 & 2 & 1 \\\\ 3 & 7 & 2 \\\\ 2 & 4 & 3 \\end{bmatrix}.$$\n\nFür $L$ muss ich die Multiplikatoren mit den Zeilen mittauschen. In $PA$ steht die alte Zeile 3 jetzt an Position 2 und die alte Zeile 2 an Position 3. Also ist $\\ell_{21} = 3$ (der Multiplikator der alten Zeile 3) und $\\ell_{31} = 2$ (der Multiplikator der alten Zeile 2). Für $\\ell_{32}$ gilt: In $PA$ wird Zeile 3 nach dem ersten Schritt zu $(0,0,1)$, in Spalte 2 steht schon eine $0$, also ist $\\ell_{32} = 0$.\n\n$$L = \\begin{bmatrix} 1 & 0 & 0 \\\\ 3 & 1 & 0 \\\\ 2 & 0 & 1 \\end{bmatrix}$$\n\n**Probe $LU = PA$:**\n- Zeile 1: $(1,2,1)$ ✓\n- Zeile 2: $3\\cdot(1,2,1) + 1\\cdot(0,1,-1) = (3,\\ 6+1,\\ 3-1) = (3,7,2)$ ✓\n- Zeile 3: $2\\cdot(1,2,1) + 0\\cdot(0,1,-1) + 1\\cdot(0,0,1) = (2,\\ 4,\\ 2+1) = (2,4,3)$ ✓\n\nAlso gilt $PA = LU$ mit den oben angegebenen $P$, $L$ und $U$. Habe ich die Multiplikatoren in $L$ richtig mitgetauscht?",
+      "coach": [
+        "Ja, du hast die Multiplikatoren genau richtig mitgetauscht. Diese Aufgabe ist komplett gelöst.\n\nWas du gezeigt hast:\n- Du hast erkannt, dass die Null erst **nach** dem ersten Eliminationsschritt an der zweiten Pivotstelle entsteht, und deshalb die Zeilen 2 und 3 getauscht.\n- Du hast den Tausch in $P$ festgehalten und die Zeilen von $A$ entsprechend in die Reihenfolge 1, 3, 2 gebracht.\n- Das ist der entscheidende Punkt: Die schon berechneten Multiplikatoren $2$ und $3$ wandern mit ihren Zeilen. Deshalb steht in $L$ jetzt $\\ell_{21} = 3$ und $\\ell_{31} = 2$. Dass $\\ell_{32} = 0$ ist, hast du auch richtig begründet.\n- Deine Probe $LU = PA$ geht Zeile für Zeile auf.\n\nZusammen mit der ersten Aufgabe, in der die Null schon am Anfang stand, hast du damit beide Fälle selbstständig gelöst. Nach meiner Einschätzung beherrschst du **dieses Lernziel** „Mit Zeilenvertauschungen als $PA = LU$ zerlegen“. Es ist als gemeistert gespeichert.\n\nAls Nächstes käme das Thema **„Symmetrische Matrizen erkennen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zu $PA = LU$?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 8.6,
+        "learner": 10.9
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung. Ich habe keine offene Frage mehr zu $PA = LU$ und möchte gern direkt mit dem nächsten Thema „Symmetrische Matrizen erkennen“ weitermachen.",
+      "coach": [
+        "Bevor wir anfangen: In dieser Einheit ist wieder 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit „Symmetrische Matrizen erkennen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "502ed605-a898-56e5-9f81-c4e0222622d4",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 4.5,
+        "learner": 3.9
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Ich bin bereit, lass uns mit „Symmetrische Matrizen erkennen“ starten.",
+      "coach": [
+        "Dein aktives Lernziel: Symmetrische Matrizen erkennen\n\nDas Transponieren von Produkten kennst du schon, damit hast du das wichtigste Werkzeug für dieses Thema.\n\n**Was heißt symmetrisch?** Eine Matrix $A$ heißt symmetrisch, wenn\n$$A^{\\mathrm T} = A.$$\nDaraus folgt:\n- $A$ ist quadratisch.\n- Es gilt $A_{ij} = A_{ji}$. Die Einträge liegen also spiegelbildlich zur Hauptdiagonale.\n\nDie Diagonaleinträge selbst dürfen beliebig sein.\n\n**Wichtige Quelle symmetrischer Matrizen:** Für jede $m \\times n$-Matrix $R$, auch eine nicht quadratische, ist $R^{\\mathrm T}R$ eine symmetrische $n \\times n$-Matrix. Der Eintrag $(i,j)$ von $R^{\\mathrm T}R$ ist das Skalarprodukt von Spalte $i$ mit Spalte $j$ von $R$.\n\n*Beispiel:* Für $R = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\\\ -1 & 3 \\end{bmatrix}$ ist $R^{\\mathrm T}R = \\begin{bmatrix} 2 & -1 \\\\ -1 & 14 \\end{bmatrix}$. Die beiden Einträge außerhalb der Diagonale sind gleich, denn beide sind das Skalarprodukt der Spalten $(1,0,-1)$ und $(2,1,3)$.\n\n**Jetzt du:**\n\n**(a)** Welche dieser Matrizen sind symmetrisch? Begründe jeweils kurz.\n$$M_1 = \\begin{bmatrix} 1 & 4 & -2 \\\\ 4 & 0 & 5 \\\\ -2 & 5 & 3 \\end{bmatrix},\\qquad M_2 = \\begin{bmatrix} 2 & 3 \\\\ -3 & 2 \\end{bmatrix},\\qquad M_3 = \\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 5 \\end{bmatrix}$$\n\n**(b)** Berechne $R^{\\mathrm T}R$ für $R = \\begin{bmatrix} 1 & 0 \\\\ 2 & 1 \\\\ 1 & -1 \\end{bmatrix}$ und prüfe, ob das Ergebnis symmetrisch ist.\n\n**(c)** Zeige allgemein, dass $R^{\\mathrm T}R$ für **jede** Matrix $R$ symmetrisch ist.\n\nDu kannst auch nur einen Teil bearbeiten und dann nachfragen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 14.3,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**(a)**\n- $M_1$: Es gilt $M_{12} = M_{21} = 4$, $M_{13} = M_{31} = -2$ und $M_{23} = M_{32} = 5$. Also ist $M_1$ symmetrisch.\n- $M_2$: Hier ist $M_{12} = 3$, aber $M_{21} = -3$. Das passt nicht, also ist $M_2$ nicht symmetrisch.\n- $M_3$: Die Matrix ist $2\\times 3$, also nicht quadratisch. Dann kann $M_3^{\\mathrm T} = M_3$ nicht gelten, denn $M_3^{\\mathrm T}$ ist $3\\times 2$. Also ist $M_3$ nicht symmetrisch.\n\n**(b)** $R = \\begin{bmatrix} 1 & 0 \\\\ 2 & 1 \\\\ 1 & -1 \\end{bmatrix}$, also $R^{\\mathrm T} = \\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 1 & -1 \\end{bmatrix}$.\n\nDie Spalten von $R$ sind $r_1 = (1,2,1)$ und $r_2 = (0,1,-1)$.\n- $r_1\\cdot r_1 = 1+4+1 = 6$\n- $r_1\\cdot r_2 = 0+2-1 = 1$\n- $r_2\\cdot r_2 = 0+1+1 = 2$\n\n$$R^{\\mathrm T}R = \\begin{bmatrix} 6 & 1 \\\\ 1 & 2 \\end{bmatrix}$$\n\nDas ist eine $2\\times 2$-Matrix mit gleichen Einträgen $1$ außerhalb der Diagonale, also symmetrisch.\n\n**(c)** Sei $R$ eine $m\\times n$-Matrix. Mit der Produktregel und $(R^{\\mathrm T})^{\\mathrm T} = R$ gilt:\n\n$$(R^{\\mathrm T}R)^{\\mathrm T} = R^{\\mathrm T}(R^{\\mathrm T})^{\\mathrm T} = R^{\\mathrm T}R$$\n\nDie Reihenfolge kehrt sich um, und es kommt wieder $R^{\\mathrm T}R$ heraus. Also ist $R^{\\mathrm T}R$ gleich seiner Transponierten und damit symmetrisch. Das Format passt auch: $R^{\\mathrm T}R$ ist $n\\times n$, also quadratisch.\n\nIst das so richtig und vollständig?",
+      "coach": [
+        "Ja, das ist alles richtig und vollständig.\n\n- **(a)** Du hast alle drei Fälle sauber unterschieden. $M_1$ ist symmetrisch, weil alle gespiegelten Einträge übereinstimmen. Bei $M_2$ hast du das Gegenbeispiel $3 \\neq -3$ gefunden. Bei $M_3$ hast du richtig erkannt, dass eine nicht quadratische Matrix gar nicht symmetrisch sein kann, weil $M_3^{\\mathrm T}$ ein anderes Format hat.\n- **(b)** $R^{\\mathrm T}R = \\begin{bmatrix} 6 & 1 \\\\ 1 & 2 \\end{bmatrix}$ stimmt. Du hast es über die Skalarprodukte der Spalten berechnet, und genau daran sieht man, warum die beiden Nebeneinträge gleich sein müssen: $r_1\\cdot r_2 = r_2\\cdot r_1$.\n- **(c)** Dein Beweis ist korrekt und knapp. Du hast die Produktregel mit der Umkehrung der Reihenfolge benutzt, dazu $(R^{\\mathrm T})^{\\mathrm T} = R$, und du hast sogar das Format geprüft.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** „Symmetrische Matrizen erkennen“. Es ist als gemeistert gespeichert.\n\nAls Nächstes steht die **„Abschlussaufgabe · Transponierte, Permutationen und Symmetrie“** an. Sie prüft die ganze Einheit, also Produkte und Inverse transponieren, Permutationsmatrizen, $PA = LU$ und symmetrische Matrizen. Die Abschlussaufgabe läuft wie ein schriftlicher Test: Du bearbeitest sie ohne Hilfe und gibst dann alles auf einmal ab.\n\nMöchtest du damit jetzt anfangen, oder hast du vorher noch Fragen zu symmetrischen Matrizen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "40f87766-79ee-5bb8-b7b7-d6a5011ea205"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 10.3,
+        "learner": 7.6
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe keine offene Frage mehr zu symmetrischen Matrizen und möchte gern direkt mit der „Abschlussaufgabe · Transponierte, Permutationen und Symmetrie“ anfangen.",
+      "coach": [
+        "Bevor die Abschlussaufgabe startet: In dieser Einheit ist noch 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir die Abschlussaufgabe."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "502ed605-a898-56e5-9f81-c4e0222622d4",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 7.1,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Ich bin bereit, lass uns mit der Abschlussaufgabe starten.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Transponierte, Permutationen und Symmetrie\n\nDie Abschlussaufgabe läuft wie ein schriftlicher Test. Du bearbeitest alle Teile allein und gibst sie dann gesammelt ab. Vor der Abgabe gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse. Es gibt keine Zeitvorgabe, insgesamt sind **16 Punkte** erreichbar.\n\n---\n\n**1.** Gegeben sind\n$$A = \\begin{bmatrix} 2 & -1 \\\\ 0 & 3 \\\\ 1 & 4 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 1 & 0 & -2 \\\\ 3 & 1 & 1 \\end{bmatrix}$$\nGib die Formate von $A^{\\mathrm T}B^{\\mathrm T}$ und $B^{\\mathrm T}A^{\\mathrm T}$ an und sage, welches der beiden Produkte gleich $(AB)^{\\mathrm T}$ sein kann. Berechne den Eintrag $(1, 3)$ von $(AB)^{\\mathrm T}$ einmal aus $AB$ und einmal aus den Transponierten. Eine Matrix $M$ hat die Inverse $M^{-1} = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}$. Leite die allgemeine Regel für die Inverse einer transponierten Matrix her. Bestimme damit $(M^{\\mathrm T})^{-1}$, ohne $M$ zu berechnen.\n\n**2.** Schreibe für eine $4 \\times 4$-Matrix $A$ die Permutationsmatrix $P$ auf, für die $PA$ die Zeilen von $A$ in der Reihenfolge 4, 2, 1, 3 enthält. Gib $P^{-1}$ an und prüfe, dass $P^{-1}P = I$ gilt. In welcher Reihenfolge enthält $AP$ die Spalten von $A$? Wie viele $4 \\times 4$-Permutationsmatrizen gibt es, und wie viele davon lassen die Zeilen 1 und 3 an ihrem Platz, gleich was mit den übrigen Zeilen geschieht? Begründe die Reihenfolge der Spalten und die zweite Anzahl.\n\n**3.** In dieser Teilaufgabe ist\n$$A = \\begin{bmatrix} 0 & 2 & 1 \\\\ 1 & 1 & -1 \\\\ 3 & 1 & 2 \\end{bmatrix}$$\nBestimme $P$, $L$ und $U$ mit $PA = LU$. Tausche Zeilen nur bei Bedarf und wähle dann von oben die erste darunterliegende Zeile mit einem Eintrag ungleich null in der Pivotspalte. Begründe jeden nötigen Tausch. Prüfe am Produkt der Faktoren eine Zeile von $PA$, in der ein Eliminationsschritt rückgängig wird. Ändere dann den Eintrag $2$ in Zeile 1, Spalte 2 von $A$ in eine Zahl $d$. Für welches $d$ trifft die Elimination von $PA$ an der zweiten Pivotstelle auf eine Null? Wähle für diesen Fall frei eine Reihenfolge der Zeilen von $A$, bei der die Elimination ohne weitere Vertauschung auskommt.\n\n**4.** Für welche Zahlen $a$ und $b$ ist die folgende Matrix symmetrisch? Zeige, woran du das erkennst.\n$$\\begin{bmatrix} 1 & a & 0 \\\\ 4 & 2 & b \\\\ 0 & -3 & 5 \\end{bmatrix}$$\nSei $R = \\begin{bmatrix} 1 & c \\\\ 2 & 1 \\\\ 0 & 3 \\end{bmatrix}$. Berechne $R^{\\mathrm T}R$ in Abhängigkeit von $c$ und bestimme das $c$, für das diese Matrix eine Diagonalmatrix ist. Beweise kurz, dass $R^{\\mathrm T}R$ für jede Matrix $R$ symmetrisch ist.\n\nSchreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen bekommen dieselben Punkte wie die Musterlösung, außer die Aufgabe verlangt ausdrücklich einen bestimmten Weg. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler kostet höchstens 0,5 Punkte, wenn der fachliche Kern erkennbar richtig ist, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterrechnen, bekommen ihre vollen Punkte, solange der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein fachlicher Irrtum, den du ausdrücklich vertrittst und beibehältst, kostet die Punkte jedes Schritts, der auf ihm aufbaut.\n\n---\n\nWenn du fertig bist, gib alle Teile gesammelt ab. Falls du irgendwo festhängst, kannst du auch abgeben, was du bis dahin hast. Das wird dann so bewertet, wie es ist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 15.5,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abgabe: Abschlussaufgabe\n\n## 1.\n\n**Formate:** $A$ ist $3\\times 2$, $B$ ist $2\\times 3$. Also ist $A^{\\mathrm T}$ eine $2\\times 3$-Matrix und $B^{\\mathrm T}$ eine $3\\times 2$-Matrix.\n- $A^{\\mathrm T}B^{\\mathrm T}$ ist $(2\\times 3)(3\\times 2)$, also $2\\times 2$.\n- $B^{\\mathrm T}A^{\\mathrm T}$ ist $(3\\times 2)(2\\times 3)$, also $3\\times 3$.\n\n$AB$ ist $3\\times 3$, also ist auch $(AB)^{\\mathrm T}$ eine $3\\times 3$-Matrix. Nur $B^{\\mathrm T}A^{\\mathrm T}$ kann gleich $(AB)^{\\mathrm T}$ sein.\n\n**Eintrag (1,3) aus $AB$:**\n- Zeile 1 von $AB$: $2\\cdot(1,0,-2) - 1\\cdot(3,1,1) = (-1,-1,-5)$\n- Zeile 2 von $AB$: $3\\cdot(3,1,1) = (9,3,3)$\n- Zeile 3 von $AB$: $(1,0,-2) + 4\\cdot(3,1,1) = (13,4,2)$\n\n$$AB = \\begin{bmatrix} -1&-1&-5\\\\ 9&3&3\\\\ 13&4&2\\end{bmatrix}$$\n\nEs gilt $((AB)^{\\mathrm T})_{13} = (AB)_{31} = 13$.\n\n**Eintrag (1,3) aus den Transponierten:** Zeile 1 von $B^{\\mathrm T}$ ist $(1,3)$, das ist Spalte 1 von $B$. Spalte 3 von $A^{\\mathrm T}$ ist $(1,4)^{\\mathrm T}$, das ist Zeile 3 von $A$. Damit ist $(B^{\\mathrm T}A^{\\mathrm T})_{13} = 1\\cdot1 + 3\\cdot 4 = 13$ ✓\n\n**Regel für die Inverse:** Aus $MM^{-1}=I$ folgt durch Transponieren mit der Produktregel\n$$(MM^{-1})^{\\mathrm T} = (M^{-1})^{\\mathrm T}M^{\\mathrm T} = I^{\\mathrm T} = I.$$\nEbenso folgt aus $M^{-1}M=I$ die Gleichung $M^{\\mathrm T}(M^{-1})^{\\mathrm T}=I$. Also gilt $(M^{\\mathrm T})^{-1} = (M^{-1})^{\\mathrm T}$.\n\n**Anwendung:**\n$$(M^{\\mathrm T})^{-1} = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}^{\\mathrm T} = \\begin{bmatrix}1&0\\\\2&1\\end{bmatrix}$$\n\n## 2.\n\nZeile $i$ von $P$ wählt die gewünschte Zeile von $A$ aus. Die Zeilen von $P$ sind also $e_4, e_2, e_1, e_3$:\n$$P=\\begin{bmatrix}0&0&0&1\\\\0&1&0&0\\\\1&0&0&0\\\\0&0&1&0\\end{bmatrix}$$\n\n**Inverse:** Es gilt $P^{-1}=P^{\\mathrm T}$. Die Spalten von $P$ sind $(0,0,1,0)$, $(0,1,0,0)$, $(0,0,0,1)$ und $(1,0,0,0)$, und sie werden zu den Zeilen von $P^{\\mathrm T}$:\n$$P^{-1}=\\begin{bmatrix}0&0&1&0\\\\0&1&0&0\\\\0&0&0&1\\\\1&0&0&0\\end{bmatrix}$$\n\n**Probe $P^{-1}P=I$:** Jede Zeile von $P^{-1}$ wählt eine Zeile von $P$ aus.\n- Zeile 1 von $P^{-1}$ ist $e_3$ und wählt Zeile 3 von $P$, also $(1,0,0,0)$.\n- Zeile 2 ist $e_2$ und wählt Zeile 2 von $P$, also $(0,1,0,0)$.\n- Zeile 3 ist $e_4$ und wählt Zeile 4 von $P$, also $(0,0,1,0)$.\n- Zeile 4 ist $e_1$ und wählt Zeile 1 von $P$, also $(0,0,0,1)$.\n\nDas ergibt $I$ ✓\n\n**Spalten von $AP$:** Spalte $j$ von $AP$ ist $A$ mal Spalte $j$ von $P$.\n- Spalte 1 von $P$ ist $e_3$, also ist Spalte 1 von $AP$ die Spalte 3 von $A$.\n- Spalte 2 von $P$ ist $e_2$, also Spalte 2 von $A$.\n- Spalte 3 von $P$ ist $e_4$, also Spalte 4 von $A$.\n- Spalte 4 von $P$ ist $e_1$, also Spalte 1 von $A$.\n\nDie Reihenfolge der Spalten ist **3, 2, 4, 1**.\n\n**Anzahl:** Es gibt $4! = 24$ Permutationsmatrizen. Zeile 1 hat 4 mögliche Plätze für die $1$, Zeile 2 hat noch 3, Zeile 3 hat noch 2 und Zeile 4 hat 1.\n\n**Zeilen 1 und 3 fest:** Dann ist Zeile 1 von $P$ gleich $e_1$ und Zeile 3 gleich $e_3$. Die Zeilen 2 und 4 müssen ihre $1$ in die übrigen Spalten 2 und 4 setzen. Dafür gibt es $2! = 2$ Möglichkeiten. Es gibt also **2** solche Matrizen.\n\n## 3.\n\n$A = \\begin{bmatrix} 0&2&1\\\\1&1&-1\\\\3&1&2\\end{bmatrix}$\n\n**Tausch:** An der ersten Pivotstelle steht eine $0$. Die erste Zeile darunter mit einem Eintrag ungleich null in Spalte 1 ist Zeile 2. Deshalb tausche ich die Zeilen 1 und 2:\n$$P=\\begin{bmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{bmatrix},\\qquad PA=\\begin{bmatrix}1&1&-1\\\\0&2&1\\\\3&1&2\\end{bmatrix}$$\n\n**Elimination:**\n- $\\ell_{21}=0$, weil in Zeile 2 schon eine $0$ steht.\n- $\\ell_{31}=3$: Zeile 3 minus $3\\cdot$Zeile 1 ergibt $(3,1,2)-(3,3,-3)=(0,-2,5)$.\n- Der zweite Pivot ist $2\\neq 0$, also ist kein weiterer Tausch nötig. Es gilt $\\ell_{32}=-2/2=-1$. Zeile 3 minus $(-1)\\cdot$Zeile 2 ergibt $(0,-2,5)+(0,2,1)=(0,0,6)$.\n\n$$L=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\3&-1&1\\end{bmatrix},\\qquad U=\\begin{bmatrix}1&1&-1\\\\0&2&1\\\\0&0&6\\end{bmatrix}$$\n\n**Probe an Zeile 3 von $PA$:** In dieser Zeile werden beide Eliminationsschritte rückgängig gemacht.\n$$3\\cdot(1,1,-1) + (-1)\\cdot(0,2,1) + 1\\cdot(0,0,6) = (3,\\ 3-2,\\ -3-1+6) = (3,1,2)$$\nDas ist Zeile 3 von $PA$ ✓\n\n**Änderung $2\\to d$:** Es ist $A=\\begin{bmatrix}0&d&1\\\\1&1&-1\\\\3&1&2\\end{bmatrix}$. Nach dem ersten Tausch ist $PA=\\begin{bmatrix}1&1&-1\\\\0&d&1\\\\3&1&2\\end{bmatrix}$. Der erste Schritt (Zeile 3 minus $3\\cdot$Zeile 1) ändert Zeile 2 nicht und macht aus Zeile 3 den Vektor $(0,-2,5)$. Der zweite Pivot ist $d$. Er ist genau für **$d=0$** eine Null. Darunter steht dann $-2\\neq0$.\n\n**Zeilenreihenfolge für $d=0$:** Ich wähle die Reihenfolge Zeile 2, Zeile 3, Zeile 1 von $A$. Dann ist\n$$P'A=\\begin{bmatrix}1&1&-1\\\\3&1&2\\\\0&0&1\\end{bmatrix}.$$\nZeile 2 minus $3\\cdot$Zeile 1 ergibt $(0,-2,5)$. Der zweite Pivot ist $-2\\neq0$. Zeile 3 hat in Spalte 2 schon eine $0$, also ist kein Tausch mehr nötig.\n$$P'=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{bmatrix},\\quad L=\\begin{bmatrix}1&0&0\\\\3&1&0\\\\0&0&1\\end{bmatrix},\\quad U=\\begin{bmatrix}1&1&-1\\\\0&-2&5\\\\0&0&1\\end{bmatrix}$$\n\nProbe: Zeile 2 von $LU$ ist $3(1,1,-1)+(0,-2,5)=(3,1,2)$ ✓. Zeile 3 ist $(0,0,1)$ ✓.\n\n## 4.\n\n$$\\begin{bmatrix}1&a&0\\\\4&2&b\\\\0&-3&5\\end{bmatrix}$$\nSymmetrie verlangt $M_{ij}=M_{ji}$.\n- $M_{12}=a$ muss gleich $M_{21}=4$ sein, also $a=4$.\n- $M_{23}=b$ muss gleich $M_{32}=-3$ sein, also $b=-3$.\n- $M_{13}=0=M_{31}$ passt schon.\n\nDie Matrix ist also genau für **$a=4$ und $b=-3$** symmetrisch.\n\n**$R^{\\mathrm T}R$:** Die Spalten von $R$ sind $r_1=(1,2,0)$ und $r_2=(c,1,3)$.\n- $r_1\\cdot r_1=1+4+0=5$\n- $r_1\\cdot r_2=c+2+0=c+2$\n- $r_2\\cdot r_2=c^2+1+9=c^2+10$\n\n$$R^{\\mathrm T}R=\\begin{bmatrix}5&c+2\\\\c+2&c^2+10\\end{bmatrix}$$\n\n**Diagonalmatrix:** Dafür muss $c+2=0$ gelten, also $c=-2$. Dann ist $R^{\\mathrm T}R=\\begin{bmatrix}5&0\\\\0&14\\end{bmatrix}$.\n\n**Beweis der Symmetrie:** Mit der Produktregel und $(R^{\\mathrm T})^{\\mathrm T}=R$ gilt\n$$(R^{\\mathrm T}R)^{\\mathrm T}=R^{\\mathrm T}(R^{\\mathrm T})^{\\mathrm T}=R^{\\mathrm T}R.$$\nAlso ist $R^{\\mathrm T}R$ gleich seiner Transponierten und damit symmetrisch.\n\n---\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 16 von 16 Punkten, bestanden 🎉\n\nNach meiner Einschätzung hast du die **„Abschlussaufgabe · Transponierte, Permutationen und Symmetrie“** bestanden, und zwar mit voller Punktzahl. Das Ergebnis ist gespeichert.\n\n**Aufgabe 1: 4/4**\n- **Formate (0,5/0,5):** $A^{\\mathrm T}B^{\\mathrm T}$ ist $2\\times2$ und $B^{\\mathrm T}A^{\\mathrm T}$ ist $3\\times3$. Deshalb kommt nur $B^{\\mathrm T}A^{\\mathrm T}$ für $(AB)^{\\mathrm T}$ in Frage. Das hast du richtig gefolgert.\n- **Eintrag (1,3) (1,5/1,5):** Du hast beide Wege gezeigt und zweimal $13$ erhalten. Gut war auch, dass du Zeile 1 von $B^{\\mathrm T}$ als Spalte 1 von $B$ erkannt hast.\n- **Herleitung der Inversenregel (1/1):** Du hast $MM^{-1}=I$ transponiert und dabei die Faktoren in umgekehrter Reihenfolge geschrieben. Damit hast du die Produktregel und die Inversenregel gleichzeitig belegt. Dass du auch die zweite Seite geprüft hast, war nicht nötig, ist aber sauber.\n- **$(M^{\\mathrm T})^{-1}$ (1/1):** $\\begin{bmatrix}1&0\\\\2&1\\end{bmatrix}$ ist richtig.\n\n**Aufgabe 2: 4/4**\n- $P$ mit den Zeilen $e_4, e_2, e_1, e_3$ ist richtig. $P^{-1}=P^{\\mathrm T}$ stimmt, und deine zeilenweise Probe $P^{-1}P=I$ ist schlüssig.\n- Die Spaltenfolge **3, 2, 4, 1** hast du genau richtig begründet: Spalte $j$ von $AP$ ist $A$ mal Spalte $j$ von $P$. Hier passiert leicht der Fehler, einfach die Zeilenfolge 4, 2, 1, 3 zu übernehmen. Den hast du vermieden.\n- Die Anzahlen $24$ und $2$ sind richtig und begründet.\n\n**Aufgabe 3: 4/4**\n- Den Tausch hast du begründet, und $P$, $L$ und $U$ stimmen mit der Musterlösung überein.\n- Die Probe an Zeile 3, also $3U_1 - U_2 + U_3 = (3,1,2)$, ist genau die verlangte Prüfung an der Zeile, in der Eliminationsschritte rückgängig gemacht werden.\n- Bei $d = 0$ hast du die Reihenfolge 2, 3, 1 gewählt und mit vollständiger Zerlegung samt Probe gezeigt, dass sie funktioniert. Die Musterlösung nennt als zweite gültige Möglichkeit 3, 2, 1, mit den Pivots $3$, $2/3$ und $1$. Beide Wege sind gleichwertig.\n\n**Aufgabe 4: 4/4**\n- $a = 4$ und $b = -3$ hast du über die Spiegeleinträge gefunden. Dass du $M_{13}=M_{31}$ ebenfalls geprüft hast, war gut.\n- $R^{\\mathrm T}R = \\begin{bmatrix}5&c+2\\\\c+2&c^2+10\\end{bmatrix}$ und $c=-2$ sind richtig.\n- Der allgemeine Beweis über $(R^{\\mathrm T}R)^{\\mathrm T}=R^{\\mathrm T}R$ ist vollständig.\n\nInsgesamt war die Arbeit durchgehend sauber begründet, und du hast deine Ergebnisse selbstständig geprüft. Diese Gewohnheit zahlt sich in den nächsten Einheiten aus.\n\nDamit ist die Einheit **„Transponierte, Permutationen und Symmetrie“** abgeschlossen. Für diese Einheit gibt es keine weiteren offenen Lernziele. Als Nächstes musst du einen neuen Lernbereich auswählen. Möchtest du, dass ich dir die verfügbaren Bereiche zeige? Oder hast du noch Fragen zur Abschlussaufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+            "expectedStateVersion": 11,
+            "earnedPoints": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 24.2,
+        "learner": 35.7
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung, die Rückmeldung ist für mich klar und ich habe keine offene Frage dazu. Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren Lernbereiche.",
+      "coach": [
+        "Hier sind die Lernbereiche, die du auswählen kannst. Sie sind nach den Teilen des Kurses geordnet:\n\n**Gesamter Kurs**\n- Lineare Algebra\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Teil I · Lineare Gleichungssysteme und die vier Unterräume *(der ganze Teil)*\n- Auffrischung: Rechnen mit Vektoren\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Teil II · Orthogonalität, Determinanten und Eigenwerte *(der ganze Teil)*\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- Teil III · Eigenwerte, Singulärwerte und Basiswechsel *(der ganze Teil)*\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nIm Kurs folgt auf „Transponierte, Permutationen und Symmetrie“ der Bereich **„Unterräume und der Spaltenraum“**. Wenn du der Reihenfolge des Kurses folgen willst, passt der gut. Wenn du einen ganzen Teil wählst, etwa „Teil I“, sucht SkillPilot innerhalb davon selbst das nächste passende Lernziel aus.\n\nWelchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 4.4
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich möchte gern den Bereich „Unterräume und der Spaltenraum“ nehmen, so wie du ihn für den nächsten Schritt im Kurs empfiehlst.",
+      "coach": [
+        "Dein aktives Lernziel: Prüfen, ob eine Menge von Vektoren ein Vektorraum ist\n\nMit diesem Bereich beginnt eine neue Frage: **Welche Mengen von Vektoren bilden einen eigenen „Raum“?** Den Begriff Linearkombination kennst du schon, und genau der ist hier der Schlüssel.\n\n**Die Idee:** Eine Menge von Vektoren ist ein Vektorraum, wenn man sie mit Linearkombinationen nicht verlassen kann. Es müssen zwei Bedingungen gelten:\n1. **Summen bleiben drin:** Sind $\\mathbf{v}$ und $\\mathbf{w}$ in der Menge, dann auch $\\mathbf{v} + \\mathbf{w}$.\n2. **Vielfache bleiben drin:** Ist $\\mathbf{v}$ in der Menge, dann auch $c\\mathbf{v}$ für jede reelle Zahl $c$.\n\nZusammen heißt das: Jede Linearkombination $c\\mathbf{v} + d\\mathbf{w}$ bleibt in der Menge. Ist eine solche Menge Teil eines größeren Vektorraums wie $\\mathbf{R}^3$, nennt man sie einen **Unterraum**.\n\n**Zwei schnelle Tests:**\n- **Nullvektor:** Jeder Vektorraum enthält $\\mathbf{0}$, weil $0\\cdot\\mathbf{v} = \\mathbf{0}$ gilt. Fehlt $\\mathbf{0}$, ist die Menge sofort kein Vektorraum.\n- **Gegenbeispiel:** Um zu zeigen, dass eine Menge **kein** Vektorraum ist, genügt eine einzige Summe oder ein einziges Vielfaches, das die Menge verlässt. Um zu zeigen, dass sie einer **ist**, musst du beide Bedingungen für **beliebige** Vektoren der Menge nachweisen. Beispiele reichen dafür nicht.\n\n**Beispiele:**\n- $\\{(x,y,z) : 2x + y - 4z = 0\\}$ ist ein Unterraum. Erfüllen $\\mathbf{v}$ und $\\mathbf{w}$ die Gleichung, dann ergibt die linke Seite für $\\mathbf{v}+\\mathbf{w}$ den Wert $0 + 0 = 0$ und für $c\\mathbf{v}$ den Wert $c\\cdot 0 = 0$.\n- $\\{(x,y,z) : 2x + y - 4z = 3\\}$ ist keiner, denn für $\\mathbf{0}$ ergibt die linke Seite $0 \\neq 3$.\n- $\\{(x,y) : y \\geq 0\\}$ ist keiner. Summen bleiben zwar drin, aber $(-1)\\cdot(4,1) = (-4,-1)$ fällt heraus.\n\n**Jetzt du:** Entscheide für jede Menge, ob sie ein Unterraum ist, und begründe deine Antwort.\n\n**(a)** $\\{(x,y,z) \\in \\mathbf{R}^3 : x - 3y + z = 0\\}$\n\n**(b)** $\\{(x,y,z) \\in \\mathbf{R}^3 : x + y + z = 1\\}$\n\n**(c)** $\\{(x,y) \\in \\mathbf{R}^2 : xy = 0\\}$, also alle Punkte, die auf der $x$-Achse oder der $y$-Achse liegen.\n\nBei (c) lohnt es sich, beide Bedingungen einzeln anzuschauen. Du kannst auch erst nur deine Vermutung nennen und dann begründen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "93c6400b-bb83-5885-b7cb-648f5ca0e365"
+            ],
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 19.6,
+        "learner": 4.2
+      }
+    }
+  ]
+}

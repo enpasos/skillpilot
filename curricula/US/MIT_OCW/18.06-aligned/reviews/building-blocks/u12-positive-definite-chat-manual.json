@@ -1,0 +1,1698 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "d093d65a-097b-59c9-8b24-87fd37b76b4f",
+  "label": "u12-positive-definite",
+  "title": "Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$",
+  "taskId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+  "contentSha256": "sha256:39fa540f979fc6bf92c88dc2480d90ec682064b586a9c88c95e263f377a33a33",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 8 turn(s) (turn 0: ᵀ ≠; turn 1: ᵀ ₁ ₂ ² ≥ ≠; turn 2: ² ᵀ ≥; turn 3: ᵀ; turn 4: ᵀ ⁻ ¹ ≥ ≠; turn 5: ᵀ ²; turn 6: ² ≠ ᵀ ⁻ ¹; turn 7: ⁻ ¹ ≠ ᵀ)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "68878913-a88e-5ff2-84ff-290d47629067",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+          "turn": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+          "turn": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        9,
+        10,
+        11
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        16,
+        17
+      ],
+      "presentedInTurn": 16,
+      "taskCoverage": 1,
+      "handedInTurn": 17,
+      "evaluatedInTurn": 17,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        17
+      ],
+      "earnedPoints": 19.75,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 17,
+      "receipt": {
+        "earnedPoints": 19.75,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:2a7ed51a91454be66c337124ff7d1099996a557332c06650ece7bbd16abb0898",
+        "rubricRevision": "sha256:9b732d0a65c2285cbd8e2dcab9fe2e7f766d7b01eb16175a953359d75ab460dc",
+        "fingerprint": "sha256:15430613d81b0963063c2aaef99d3443151e796424e0457f04e77ae5cae14595",
+        "passedAt": "2026-12-21T05:55:56.993334Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist AᵀA in Aufgabe 2: Eintrag (2,2) mit 34 statt richtig 33.",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        18,
+        19
+      ],
+      "nextGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 4,
+      "goalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 11,
+      "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 16,
+      "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 19,
+      "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d093d65a-097b-59c9-8b24-87fd37b76b4f"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f": false,
+        "0f09b12e-b8b7-545a-8c14-cda9a88929d0": false,
+        "3a806116-f7ac-5dee-943b-7588ba9d3b59": false
+      },
+      "closingTask": {
+        "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d093d65a-097b-59c9-8b24-87fd37b76b4f"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f": true,
+        "0f09b12e-b8b7-545a-8c14-cda9a88929d0": true,
+        "3a806116-f7ac-5dee-943b-7588ba9d3b59": false
+      },
+      "closingTask": {
+        "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d093d65a-097b-59c9-8b24-87fd37b76b4f"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f": true,
+        "0f09b12e-b8b7-545a-8c14-cda9a88929d0": true,
+        "3a806116-f7ac-5dee-943b-7588ba9d3b59": false
+      },
+      "closingTask": {
+        "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+      "focusGoalIds": [
+        "ca65d95e-b374-50e5-bcc4-ee6de16097c2"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f": true,
+        "0f09b12e-b8b7-545a-8c14-cda9a88929d0": true,
+        "3a806116-f7ac-5dee-943b-7588ba9d3b59": true
+      },
+      "closingTask": {
+        "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.75,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:2a7ed51a91454be66c337124ff7d1099996a557332c06650ece7bbd16abb0898",
+            "rubricRevision": "sha256:9b732d0a65c2285cbd8e2dcab9fe2e7f766d7b01eb16175a953359d75ab460dc",
+            "fingerprint": "sha256:15430613d81b0963063c2aaef99d3443151e796424e0457f04e77ae5cae14595",
+            "passedAt": "2026-12-21T05:55:56.993334Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "567c2eec-eb0e-5824-ac06-7fe3a681994f": "Positive Definitheit einer symmetrischen Matrix prüfen",
+    "0f09b12e-b8b7-545a-8c14-cda9a88929d0": "Begründen, wann $A^{\\mathrm T}A$, Summen und Inverse positiv definit sind",
+    "3a806116-f7ac-5dee-943b-7588ba9d3b59": "Die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ bestimmen",
+    "77427ccb-fa2f-552d-901e-15dca1d52b75": "Abschlussaufgabe · Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4603a52f-da4a-5b04-8282-0131cc1ee23c": "Positive und negative Eigenwerte anhand der Pivots zählen",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "68878913-a88e-5ff2-84ff-290d47629067": "Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "c2fc0019-59a7-5882-872b-7ecb5c5ee124": "Eigenwerte durch $cI$ verschieben und allgemeine Matrixsummen untersuchen",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "dc750adf-de41-529b-8eb0-cd96d85253dc": "Singulärwerte und Singulärvektoren einer Matrix bestimmen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 2.7404,
+    "learnerUsd": 0.9704,
+    "totalUsd": 3.7108
+  },
+  "durationSeconds": 413,
+  "startedAt": "2026-12-21T05:50:07.092Z",
+  "finishedAt": "2026-12-21T05:57:00.310Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Positive Definitheit einer symmetrischen Matrix prüfen\n\nDas passt gut zu dem, was du schon kannst: Du weißt bereits, dass bei einer symmetrischen Matrix die **Vorzeichen der Pivots** mit den Vorzeichen der Eigenwerte übereinstimmen. Hier geht es um die Frage: **Wann ist eine symmetrische Matrix positiv definit, also wann sind *alle* Eigenwerte positiv?** Dafür gibt es vier gleichwertige Tests:\n\n1. Alle Eigenwerte sind > 0.\n2. Die Elimination ohne Zeilentausch liefert *n* positive Pivots.\n3. Alle führenden Hauptminoren (Determinanten der linken oberen 1×1-, 2×2-, …-Teilmatrizen) sind > 0.\n4. Die „Energie“ **xᵀAx** ist > 0 für jeden Vektor **x** ≠ **0**.\n\nEin Beispiel dazu: Für $A = \\begin{bmatrix} 7 & 14 \\\\ 14 & 52 \\end{bmatrix}$ gilt\n\n$$\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 7x^2 + 28xy + 52y^2 = 7(x+2y)^2 + 24y^2.$$\n\nDie Gewichte vor den Quadraten, **7** und **24**, sind genau die Pivots. Der Multiplikator 14/7 = 2 steht im ersten Quadrat. Weil beide Gewichte positiv sind, ist die Form nur bei x = y = 0 gleich null. Also ist A positiv definit.\n\n**Zum Einstieg eine Frage an dich:**\nDie Matrix $\\begin{bmatrix} -5 & 2 \\\\ 2 & -4 \\end{bmatrix}$ hat die Determinante (−5)(−4) − 2·2 = 16 > 0. Ist sie positiv definit? Begründe kurz, warum oder warum nicht.\n\nSchreib einfach deine erste Idee. Wenn du lieber zuerst eine ausführlichere Erklärung möchtest, z. B. zur quadratischen Ergänzung, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 21.4
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine erste Idee: Nein, sie ist nicht positiv definit. Die Determinante ist zwar positiv, aber das reicht nicht, denn man muss alle führenden Hauptminoren prüfen. Der erste ist hier a₁₁ = −5 < 0, und damit schlägt Test 3 fehl.\n\nZur Kontrolle mit den Pivots: Der erste Pivot ist −5, also negativ. Der zweite ist 16/(−5) = −3,2, ebenfalls negativ. Beide Pivots sind negativ, also sind beide Eigenwerte negativ. Die Matrix ist negativ definit.\n\nAuch die Energie passt dazu: Für x = (1, 0) ist xᵀAx = −5 < 0.\n\nHabe ich das richtig verstanden, dass eine positive Determinante bei 2×2-Matrizen also nur heißt, dass beide Eigenwerte das gleiche Vorzeichen haben?",
+      "coach": [
+        "Ja, genau richtig. Deine Begründung ist auch sauber:\n\n- **Hauptminoren:** Der erste Hauptminor ist −5 < 0, also ist die Matrix nicht positiv definit.\n- **Pivots:** −5 und 16/(−5) = −3,2 sind beide negativ. Damit sind beide Eigenwerte negativ und die Matrix ist sogar **negativ definit**.\n- **Energie:** Mit **x** = (1, 0) erhältst du xᵀAx = −5 < 0. Dieser eine Vektor widerlegt die positive Definitheit schon.\n\n**Zu deiner Frage:** Ja. Bei einer 2×2-Matrix gilt det A = λ₁·λ₂. Ist die Determinante positiv, sind beide Eigenwerte **ungleich null und haben das gleiche Vorzeichen**. *Welches* Vorzeichen sie haben, entscheidet erst ein weiterer Test, z. B. der erste Eintrag a (der erste Pivot) oder die Spur λ₁ + λ₂. Deshalb lautet die Bedingung für 2×2: **a > 0 und ac − b² > 0**.\n\nDiese Aufgabe hast du damit gelöst. Für das ganze Lernziel fehlen noch zwei Dinge: die **quadratische Ergänzung** als gewichtete Summe von Quadraten und das Erkennen der Fälle **semidefinit** und **indefinit**. Dazu eine Aufgabe:\n\n**Aufgabe:** Gegeben ist $A = \\begin{bmatrix} 3 & 6 \\\\ 6 & c \\end{bmatrix}$.\n\na) Schreibe $\\mathbf{x}^{\\mathrm T}A\\mathbf{x}$ für **x** = (x, y) aus und forme es durch quadratische Ergänzung in eine gewichtete Summe von Quadraten um.\nb) Für welche Werte von c ist A positiv definit?\nc) Nimm c = 12. Wie ordnest du A ein? Begründe, warum xᵀAx ≥ 0 für *alle* **x** gilt, und gib einen Vektor **x** ≠ **0** mit xᵀAx = 0 an.\nd) Nimm c = 10. Zeige mit zwei konkreten Vektoren, dass A indefinit ist."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 13.7,
+        "learner": 5.2
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** xᵀAx = 3x² + 2·6·xy + c·y² = 3x² + 12xy + c·y²\n\nQuadratische Ergänzung: 3x² + 12xy = 3(x² + 4xy) = 3((x + 2y)² − 4y²) = 3(x + 2y)² − 12y²\n\nAlso gilt xᵀAx = 3(x + 2y)² + (c − 12)y².\n\nKontrolle mit den Pivots: Der erste Pivot ist 3, der Multiplikator ist 6/3 = 2, und der zweite Pivot ist c − 2·6 = c − 12. Das passt zu den Gewichten 3 und c − 12.\n\n**b)** Beide Gewichte müssen positiv sein: 3 > 0 gilt immer, und c − 12 > 0 heißt c > 12. Mit den Hauptminoren stimmt das auch: a = 3 > 0 und det = 3c − 36 > 0, also c > 12.\n\n**c)** Für c = 12 ist xᵀAx = 3(x + 2y)² + 0·y² = 3(x + 2y)². Das ist ein Quadrat mit positivem Faktor, also ≥ 0 für alle x. Die Matrix ist **positiv semidefinit**, aber nicht positiv definit. Der zweite Pivot ist 0, die Determinante ist 36 − 36 = 0, und damit ist ein Eigenwert 0.\n\nGesucht ist ein Vektor x ≠ 0 mit x + 2y = 0. Mit y = 1 und x = −2 ergibt sich x = (−2, 1).\n\nProbe: 3·4 + 12·(−2)·1 + 12·1 = 12 − 24 + 12 = 0 ✓\n\n**d)** Für c = 10 ist xᵀAx = 3(x + 2y)² − 2y².\n\n- x = (1, 0): xᵀAx = 3 > 0\n- x = (−2, 1): xᵀAx = 3·0 − 2 = −2 < 0\n\nProbe: 3·4 + 12·(−2)·1 + 10 = 12 − 24 + 10 = −2 ✓\n\nDie Form nimmt also positive und negative Werte an, A ist **indefinit**. Das passt zur Determinante 30 − 36 = −6 < 0, denn die beiden Eigenwerte haben verschiedene Vorzeichen.\n\nIst das so richtig? Und gilt bei semidefinit allgemein, dass genau ein Pivot (oder Eigenwert) gleich 0 sein muss, während die anderen ≥ 0 sind?",
+      "coach": [
+        "Ja, alles richtig. Du hast alle Teile sauber gelöst:\n\n- **a)** Die quadratische Ergänzung 3(x + 2y)² + (c − 12)y² stimmt, und du hast selbst geprüft, dass die Gewichte genau die Pivots 3 und c − 12 sind.\n- **b)** c > 12 ist richtig. Du hast das mit zwei unabhängigen Tests begründet, über die Gewichte und über die Hauptminoren.\n- **c)** Richtig eingeordnet: positiv semidefinit. Das Wichtige daran: Du hast **xᵀAx ≥ 0 für alle x** über das Quadrat gezeigt und dich nicht nur auf den einen Vektor (−2, 1) mit Energie 0 verlassen.\n- **d)** Zwei Vektoren mit verschiedenen Vorzeichen, also indefinit, passend zur Determinante −6 < 0.\n\n**Zu deiner Frage:** Nicht ganz. Bei „positiv semidefinit“ sind **alle Eigenwerte ≥ 0**. Ist die Matrix nicht positiv definit, ist **mindestens einer** davon 0. Es können aber auch mehrere sein: Für **v** = (1, 1, 1) hat die 3×3-Matrix **vv**ᵀ den Eigenwert 3 und **zweimal** den Eigenwert 0, und die Nullmatrix ist ebenfalls semidefinit. Bei den Pivots ist Vorsicht nötig. Steht eine 0 schon **vor** der letzten Stelle auf der Diagonalen, bricht die Elimination ohne Zeilentausch ab, z. B. bei $\\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}$. Dann prüfst du am besten direkt die Form oder die Eigenwerte. Der Eigenwerttest ist also das saubere allgemeine Kriterium.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel: „Positive Definitheit einer symmetrischen Matrix prüfen“**, und es ist **gespeichert**. 🎉\n\nWie geht es weiter? In dieser Einheit ist **1 Karteikarte fällig**, die du zuerst üben könntest. Danach stehen zwei Themen zur Auswahl:\n\n1. **Begründen, wann AᵀA, Summen und Inverse positiv definit sind**\n2. **Die Achsen der Ellipse xᵀAx = 1 bestimmen**\n\nMöchtest du mit der Karteikarte oder einem der beiden Themen weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+                "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 14.7,
+        "learner": 10.8
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, das mit mehreren Eigenwerten gleich 0 und dem Abbruch der Elimination bei 0 vor der letzten Stelle ist jetzt klar. Ich möchte gern zuerst die fällige Karteikarte üben und danach mit dem Thema „Begründen, wann AᵀA, Summen und Inverse positiv definit sind“ weitermachen.",
+      "coach": [
+        "Die Karteikartenübung **„Lernkarten · Positiv definite Matrizen, Ellipsen und AᵀA“** ist bereit. Die eine fällige Karte findest du im Übungsfenster. Dort deckst du sie auf und bewertest dich selbst.\n\nGib mir kurz Bescheid, wenn du fertig bist. Dann machen wir mit **„Begründen, wann AᵀA, Summen und Inverse positiv definit sind“** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "d093d65a-097b-59c9-8b24-87fd37b76b4f",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 5.4,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Jetzt würde ich gern mit dem Thema „Begründen, wann AᵀA, Summen und Inverse positiv definit sind“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Begründen, wann $A^{\\mathrm T}A$, Summen und Inverse positiv definit sind\n\nIm letzten Lernziel hast du positive Definitheit **nachgerechnet**, mit Pivots, Hauptminoren oder quadratischer Ergänzung. Jetzt geht es darum, positive Definitheit **ohne Rechnung zu begründen**, allein aus dem Aufbau einer Matrix. Das wichtigste Werkzeug dafür ist Test 4, die Energie **xᵀMx**.\n\nDrei Bausteine stehen im Mittelpunkt:\n\n1. **AᵀA** für eine rechteckige Matrix A (m × n)\n2. **Summen** wie A + B\n3. **Inverse** A⁻¹ einer positiv definiten Matrix\n\n**Zum Einstieg eine Frage an dich, zum ersten Baustein:**\nA sei eine beliebige rechteckige m × n-Matrix. Die Matrix AᵀA ist quadratisch und symmetrisch.\n\n- Warum gilt **xᵀAᵀAx ≥ 0** für *jeden* Vektor **x**? Tipp: Klammere den Ausdruck geschickt.\n- Unter welcher Bedingung an A ist der Wert sogar **> 0** für alle **x** ≠ **0**, sodass AᵀA positiv definit ist?\n\nSchreib deine Idee. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+                "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+              "frontierGoalIds": [
+                "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 16.4,
+        "learner": 3
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine erste Idee: Man kann die Klammer so setzen: xᵀAᵀAx = (Ax)ᵀ(Ax). Mit y = Ax ist das yᵀy = |y|² = |Ax|², also eine Summe von Quadraten und damit ≥ 0 für jedes x.\n\nDer Wert ist genau dann 0, wenn Ax = 0 ist. Er ist also > 0 für alle x ≠ 0, wenn aus x ≠ 0 immer Ax ≠ 0 folgt. Das heißt: Der Kern von A enthält nur den Nullvektor, die Spalten von A sind linear unabhängig, also Rang n. Dann ist AᵀA positiv definit.\n\nZur Kontrolle mit einem Beispiel: A = [1 1] (1×2) hat Rang 1 < 2. Dann ist AᵀA = [[1,1],[1,1]], und für x = (1, −1) ist xᵀAᵀAx = 0. Die Matrix ist also nur semidefinit, das passt dazu, dass die Spalten abhängig sind.\n\nIst das so richtig? Falls ja, würde ich gern mit den Summen weitermachen.",
+      "coach": [
+        "Ja, das ist richtig und sauber begründet:\n\n- Die Umklammerung **xᵀAᵀAx = (Ax)ᵀ(Ax) = ‖Ax‖²** ist der Kern des Arguments.\n- Der Wert ist **0 genau dann, wenn Ax = 0**. Positiv definit heißt also: N(A) = {**0**}, die Spalten sind linear unabhängig, Rang n.\n- Dein Gegenbeispiel passt: Bei A = [1 1] liegt (1, −1) im Kern, also ist AᵀA nur semidefinit.\n\nEine Ergänzung: Ob AᵀA positiv definit ist, hängt nur von den **Spalten** ab, nicht davon, ob A „hoch“ oder „breit“ ist. Für m < n (mehr Spalten als Zeilen) ist AᵀA daher *nie* positiv definit, wie in deinem 1×2-Beispiel.\n\n**Weiter mit den Summen.** Die Idee ist dieselbe, nur mit der Energie:\n\n$$\\mathbf{x}^{\\mathrm T}(A+B)\\mathbf{x} = \\mathbf{x}^{\\mathrm T}A\\mathbf{x} + \\mathbf{x}^{\\mathrm T}B\\mathbf{x}.$$\n\nDie Energie einer Summe ist also die Summe der Energien. Eigenwerte und Pivots von A + B kann man dagegen im Allgemeinen *nicht* aus denen von A und B ablesen. Die Energie kommt ohne sie aus.\n\n**Deine Fragen dazu:**\n\na) A ist positiv definit und B positiv semidefinit. Ist A + B positiv definit? Begründe mit der Energie.\n\nb) Gilt die Aussage auch ohne Vorzeichenvoraussetzung? Finde ein einfaches Gegenbeispiel, bei dem A positiv definit ist, A + B aber nicht.\n\nc) Nimm B = [1 1] und C = [1 −1] (jeweils 1×2). Beide Matrizen BᵀB und CᵀC sind nur positiv semidefinit. Ist **BᵀB + CᵀC** trotzdem positiv definit? Begründe ohne Eigenwerte oder Pivots und nenne die allgemeine Bedingung, wann eine solche Summe positiv definit ist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 5.4
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Für x ≠ 0 gilt xᵀ(A+B)x = xᵀAx + xᵀBx. Hier ist xᵀAx > 0, weil A positiv definit ist, und xᵀBx ≥ 0, weil B positiv semidefinit ist. Die Summe ist also > 0 für alle x ≠ 0. Damit ist A + B positiv definit.\n\n**b)** Ohne Vorzeichenvoraussetzung gilt es nicht. Beispiel: A = [[1,0],[0,1]] (positiv definit) und B = [[−1,0],[0,−1]]. Dann ist A + B = 0, also nur semidefinit und nicht positiv definit. Probe: Für x = (1, 0) ist xᵀ(A+B)x = 1 − 1 = 0. Noch ein Beispiel: B = −2A, dann ist A + B = −A negativ definit.\n\n**c)** Es ist xᵀ(BᵀB + CᵀC)x = ‖Bx‖² + ‖Cx‖² = (x + y)² + (x − y)² für x = (x, y). Beide Quadrate sind ≥ 0, also ist die Summe ≥ 0. Sie ist genau dann 0, wenn x + y = 0 und x − y = 0 gilt. Daraus folgt x = 0 und y = 0. Also ist die Energie > 0 für alle x ≠ 0, und die Summe ist positiv definit.\n\nZur Kontrolle: (x + y)² + (x − y)² = 2x² + 2y², die Matrix ist also 2I. Direkt gerechnet: [[1,1],[1,1]] + [[1,−1],[−1,1]] = [[2,0],[0,2]] ✓\n\nAllgemeine Bedingung: Sind M₁ = B₁ᵀB₁ und M₂ = B₂ᵀB₂ semidefinit, ist M₁ + M₂ positiv definit, wenn aus B₁x = 0 und B₂x = 0 immer x = 0 folgt. Der gemeinsame Kern ist also nur {0}. Das heißt, die Matrix, in der B und C untereinander gestapelt sind, hat linear unabhängige Spalten (Rang n). Hier hat [[1,1],[1,−1]] Rang 2.\n\nHabe ich das richtig verstanden? Falls ja, würde ich gern mit den Inversen weitermachen.",
+      "coach": [
+        "Ja, alles richtig:\n\n- **a)** Eine positive plus eine nichtnegative Zahl ergibt eine positive Zahl. Genau so muss man argumentieren.\n- **b)** I + (−I) = 0 ist das Standard-Gegenbeispiel, und B = −2A zeigt sogar einen Umschlag ins Negative.\n- **c)** Das Argument ‖Bx‖² + ‖Cx‖² = 0 ⇔ Bx = 0 **und** Cx = 0 stimmt, und deine Kontrolle mit 2I bestätigt es. Die allgemeine Bedingung ist auch richtig. Es gilt sogar **„genau dann“**: Liegt ein **x** ≠ **0** im gemeinsamen Kern, hat die Summe dort die Energie 0. Gestapelt: T = $\\begin{bmatrix} B \\\\ C \\end{bmatrix}$ erfüllt TᵀT = BᵀB + CᵀC. Damit hast du die Summe auf deinen ersten Baustein AᵀA zurückgeführt.\n\n**Weiter mit den Inversen.** A sei symmetrisch und positiv definit. Dann ist A invertierbar (kein Eigenwert ist 0), und A⁻¹ ist wieder symmetrisch.\n\n**Deine Fragen dazu:**\n\na) Begründe auf **zwei** Wegen, dass A⁻¹ positiv definit ist:\n 1. über die Eigenwerte (was passiert mit Ax = λx, wenn du mit A⁻¹ multiplizierst?)\n 2. über die Energie: Setze für **x** ≠ **0** den Vektor **y** = A⁻¹**x** und drücke **x**ᵀA⁻¹**x** durch **y** aus.\n\nb) **Kombination aller drei Bausteine:** Sei A eine *beliebige* rechteckige m × n-Matrix, auch mit abhängigen Spalten. Ist\n\n$$M = (A^{\\mathrm T}A + I)^{-1}$$\n\nimmer positiv definit? Begründe Schritt für Schritt, ohne Eigenwerte oder Pivots von M auszurechnen."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 8.3,
+        "learner": 7.3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Weg 1 (Eigenwerte):** Sei Ax = λx mit x ≠ 0. A ist positiv definit, also ist λ > 0, insbesondere λ ≠ 0. Mit A⁻¹ multipliziert: x = λA⁻¹x, also A⁻¹x = (1/λ)x. Die Eigenwerte von A⁻¹ sind also 1/λ, und die sind alle > 0. A⁻¹ ist symmetrisch, also positiv definit.\n\n**Weg 2 (Energie):** Sei x ≠ 0 und y = A⁻¹x. Dann ist x = Ay, und y ≠ 0, weil sonst x = 0 wäre. Es gilt\nxᵀA⁻¹x = (Ay)ᵀ A⁻¹ (Ay) = yᵀAᵀA⁻¹Ay = yᵀA y,\ndenn Aᵀ = A und A⁻¹A = I. Weil A positiv definit und y ≠ 0 ist, gilt yᵀAy > 0. Also ist xᵀA⁻¹x > 0 für alle x ≠ 0.\n\nKontrolle mit A = [[2,0],[0,4]]: A⁻¹ = [[1/2,0],[0,1/4]], Eigenwerte 1/2 und 1/4, beide positiv ✓\n\n**b)** Schritt für Schritt:\n\n1. AᵀA ist symmetrisch und positiv semidefinit, denn xᵀAᵀAx = ‖Ax‖² ≥ 0. Das gilt auch bei abhängigen Spalten.\n2. I ist positiv definit, denn xᵀIx = ‖x‖² > 0 für x ≠ 0.\n3. Nach Teil a) der Summen (positiv definit + positiv semidefinit) ist AᵀA + I positiv definit. Konkret: xᵀ(AᵀA + I)x = ‖Ax‖² + ‖x‖² > 0 für x ≠ 0.\n4. Eine positiv definite Matrix ist invertierbar, also existiert (AᵀA + I)⁻¹. Sie ist symmetrisch, denn die Inverse einer symmetrischen Matrix ist symmetrisch.\n5. Nach Teil a) (Inverse) ist M = (AᵀA + I)⁻¹ positiv definit.\n\nAlso ist M immer positiv definit, unabhängig vom Rang von A.\n\nKontrolle mit A = [1 1]: AᵀA + I = [[2,1],[1,2]], Determinante 3 und a = 2 > 0, also positiv definit. Die Inverse ist (1/3)[[2,−1],[−1,2]] mit a = 2/3 > 0 und det = (4−1)/9 = 1/3 > 0, also ebenfalls positiv definit ✓\n\nHabe ich das richtig verstanden? Falls ja, würde ich gern mit dem nächsten Thema weitermachen.",
+      "coach": [
+        "Ja, alles richtig:\n\n- **a) Weg 1:** Aus Ax = λx folgt A⁻¹x = (1/λ)x. Damit sind alle Eigenwerte von A⁻¹ gleich 1/λ > 0. Dass du die Symmetrie von A⁻¹ dazu genannt hast, ist wichtig.\n- **a) Weg 2:** Die Substitution x = Ay mit y ≠ 0 und die Rechnung xᵀA⁻¹x = yᵀAy > 0 sind sauber, inklusive der Begründung, warum y ≠ 0 gilt.\n- **b)** Du hast alle drei Bausteine richtig verkettet: AᵀA ist semidefinit, AᵀA + I ist als Summe aus „definit + semidefinit“ positiv definit, und die Inverse davon ist wieder positiv definit. Die Kontrolle mit A = [1 1] stimmt auch. Ein schönes Detail: Durch das „+ I“ wird AᵀA + I immer invertierbar, auch wenn AᵀA selbst singulär ist. Genau dieser Trick kommt später in der Praxis vor, z. B. bei der Ridge-Regression.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel: „Begründen, wann AᵀA, Summen und Inverse positiv definit sind“**, und es ist **gespeichert**. 🎉\n\nWie geht es weiter? In dieser Einheit ist wieder **1 Karteikarte fällig**. Danach wäre das nächste Thema **„Die Achsen der Ellipse xᵀAx = 1 bestimmen“** dran.\n\nMöchtest du mit der Karteikarte oder direkt mit dem Ellipsen-Thema weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 7.9
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, danke dir für heute! Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis bald! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 1.3
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! Zwei Möglichkeiten für den Einstieg:\n\n1. **Karteikarten:** 1 Karteikarte aus dieser Einheit ist gerade fällig.\n2. **Nächstes Lernziel:** Die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ bestimmen. Dabei geht es darum, wie man aus Eigenwerten und Eigenvektoren einer positiv definiten $2\\times 2$-Matrix die Lage und Länge der Ellipsenachsen abliest. Du lernst auch, zu einer gegebenen Ellipse die passende Matrix zu bauen und eine Hyperbel zu erkennen, wenn die Matrix indefinit ist.\n\nWomit möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 8.9
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich würde gern zuerst die fällige Karteikarte üben und danach mit dem Lernziel „Die Achsen der Ellipse xᵀAx = 1 bestimmen“ weitermachen.",
+      "coach": [
+        "Ich habe die Karteikarte für dich geöffnet: **Lernkarten · Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$**. Übe sie in der Kartenansicht und bewerte dich dort selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann machen wir mit dem Lernziel **Die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ bestimmen** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "d093d65a-097b-59c9-8b24-87fd37b76b4f",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 5.5,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Jetzt würde ich gern mit dem Lernziel „Die Achsen der Ellipse xᵀAx = 1 bestimmen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ bestimmen\n\nDu kannst schon prüfen, ob eine symmetrische Matrix positiv definit ist, und du kannst sie als $A = Q\\Lambda Q^{\\mathrm T}$ zerlegen. Genau diese Zerlegung ist hier der Schlüssel.\n\n**Die Grundidee:** Eine Gleichung wie $7x^2 + 28xy + 52y^2 = 1$ beschreibt eine gekippte Ellipse. Schuld an der Neigung ist der gemischte Term $28xy$. Wenn wir statt in $x,y$ in den Richtungen der Eigenvektoren von $A$ messen, fällt dieser gemischte Term weg und es bleibt\n\n$$\\lambda_1 y_1^2 + \\lambda_2 y_2^2 = 1.$$\n\nDas ist eine „gerade“ Ellipse in einem gedrehten Koordinatensystem.\n\n**Kurze Frage zum Einstieg:** Was meinst du, wie lang die Halbachse in Richtung $y_1$ ist, wenn $\\lambda_1 y_1^2 + \\lambda_2 y_2^2 = 1$ gilt? Hinweis: Setz $y_2 = 0$. Und welcher Eigenwert gehört dann zur *kürzeren* Achse, der größere oder der kleinere?\n\nProbier gern eine eigene Idee. Wenn du lieber erst eine vollständige Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 15.6,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine erste Idee: Mit y₂ = 0 bleibt λ₁y₁² = 1, also y₁² = 1/λ₁ und damit y₁ = ±1/√λ₁. Die Halbachse in Richtung y₁ hat also die Länge 1/√λ₁. Entsprechend ist die Halbachse in Richtung y₂ gleich 1/√λ₂.\n\nWeil λ im Nenner steht, gehört der größere Eigenwert zur kürzeren Achse und der kleinere Eigenwert zur längeren Achse.\n\nKontrolle mit einem Beispiel: Bei 4y₁² + y₂² = 1 ist die Halbachse in y₁-Richtung 1/2 und in y₂-Richtung 1. Der größere Eigenwert 4 gehört also zur kürzeren Achse ✓\n\nHabe ich das richtig verstanden? Falls ja, würde ich gern mit der Frage weitermachen, wie die Richtung der Achsen mit den Eigenvektoren zusammenhängt.",
+      "coach": [
+        "Ja, genau richtig, und deine Probe mit $4y_1^2 + y_2^2 = 1$ passt.\n\n**Jetzt zur Richtung der Achsen.** Schreib $A = Q\\Lambda Q^{\\mathrm T}$. Die Spalten von $Q$ sind die normierten Eigenvektoren $\\mathbf{q}_1, \\mathbf{q}_2$. Mit $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$ gilt:\n\n$$\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\mathbf{x}^{\\mathrm T}Q\\Lambda Q^{\\mathrm T}\\mathbf{x} = \\mathbf{y}^{\\mathrm T}\\Lambda\\mathbf{y} = \\lambda_1y_1^2 + \\lambda_2y_2^2.$$\n\nDabei ist $y_1 = \\mathbf{q}_1^{\\mathrm T}\\mathbf{x}$ einfach die Komponente von $\\mathbf{x}$ in Richtung $\\mathbf{q}_1$. Die „$y_1$-Achse“ ist also die Gerade durch $\\mathbf{q}_1$. Die Ellipsenachsen liegen deshalb **in Richtung der Eigenvektoren**, und die Endpunkte der Halbachsen sind\n\n$$\\pm\\frac{1}{\\sqrt{\\lambda_i}}\\,\\mathbf{q}_i.$$\n\n**Beispiel:** Die Gleichung $7x^2 + 28xy + 52y^2 = 1$ gehört zu $A = \\begin{bmatrix} 7 & 14 \\\\ 14 & 52 \\end{bmatrix}$. Die Eigenwerte sind\n- $\\lambda_1 = 56$ mit $\\mathbf{q}_1 = \\tfrac{1}{\\sqrt{53}}(2, 7)$, also die kurze Halbachse mit Länge $\\tfrac{1}{\\sqrt{56}}$,\n- $\\lambda_2 = 3$ mit $\\mathbf{q}_2 = \\tfrac{1}{\\sqrt{53}}(-7, 2)$, also die lange Halbachse mit Länge $\\tfrac{1}{\\sqrt{3}}$.\n\nProbe für den Endpunkt $\\tfrac{1}{\\sqrt{3}}\\mathbf{q}_2 = \\tfrac{1}{\\sqrt{159}}(-7, 2)$: $\\;\\frac{7\\cdot 49 - 28\\cdot 14 + 52\\cdot 4}{159} = \\frac{343 - 392 + 208}{159} = 1$ ✓\n\nDie beiden Achsen stehen senkrecht aufeinander, weil die Eigenvektoren einer symmetrischen Matrix orthogonal sind.\n\n---\n\n**Deine Aufgabe:** Gegeben ist die Kurve $5x^2 + 8xy + 5y^2 = 1$.\n\n1. Stelle die symmetrische Matrix $A$ auf.\n2. Bestimme ihre Eigenwerte und normierten Eigenvektoren.\n3. Gib für beide Halbachsen die Richtung, die Länge und die Endpunkte an. Welche Halbachse ist die lange?\n4. Prüfe einen Endpunkt durch Einsetzen in die Gleichung."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 5.1
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Matrix:** 5x² + 8xy + 5y² = 1. Der gemischte Term 8xy ist 2b·xy, also b = 4. Damit ist A = [[5,4],[4,5]].\n\n**2. Eigenwerte und Eigenvektoren:**\ndet(A − λI) = (5−λ)² − 16 = 0, also 5 − λ = ±4, und damit λ₁ = 9, λ₂ = 1.\n(Kontrolle: Spur 10 = 9 + 1 ✓, det 25 − 16 = 9 = 9·1 ✓)\n\n- λ₁ = 9: (A − 9I)v = [[−4,4],[4,−4]]v = 0, also v = (1, 1). Normiert: q₁ = (1/√2)(1, 1).\n- λ₂ = 1: (A − I)v = [[4,4],[4,4]]v = 0, also v = (1, −1). Normiert: q₂ = (1/√2)(1, −1).\n\nProbe: q₁·q₂ = (1 − 1)/2 = 0 ✓ (orthogonal)\n\n**3. Halbachsen:**\n- Richtung q₁ (die Diagonale y = x): Länge 1/√9 = 1/3. Endpunkte ±(1/3)·(1/√2)(1,1) = ±(1/(3√2))(1,1). Das ist die **kurze** Halbachse.\n- Richtung q₂ (die Gerade y = −x): Länge 1/√1 = 1. Endpunkte ±(1/√2)(1,−1). Das ist die **lange** Halbachse.\n\nDer größere Eigenwert 9 gehört also zur kürzeren Achse, wie wir vorhin gesehen haben.\n\n**4. Probe:** Endpunkt (1/√2)(1,−1) = (1/√2, −1/√2), also x² = 1/2, y² = 1/2, xy = −1/2:\n5·(1/2) + 8·(−1/2) + 5·(1/2) = 2,5 − 4 + 2,5 = 1 ✓\n\nZweite Probe mit dem Endpunkt (1/(3√2), 1/(3√2)): x² = y² = xy = 1/18, also (5 + 8 + 5)/18 = 18/18 = 1 ✓\n\nHabe ich das richtig verstanden? Falls ja, würde ich gern mit der nächsten Frage weitermachen, etwa wie man zu einer gegebenen Ellipse die passende Matrix baut.",
+      "coach": [
+        "Ja, alles richtig. Matrix, Eigenwerte, normierte Eigenvektoren, Achsenrichtungen, Längen und Endpunkte stimmen, und beide Proben gehen auf. Damit ist **diese Aufgabe** gelöst. Den ersten Teil des Lernziels, die Achsen aus Eigenwerten und Eigenvektoren abzulesen, hast du sicher gezeigt.\n\nFür das ganze Lernziel fehlen noch zwei Dinge: **die Matrix zu einer gegebenen Ellipse bauen** und **die Hyperbel bei einer indefiniten Matrix erkennen**. Beides kommt jetzt.\n\n---\n\n**1. Von der Ellipse zur Matrix (der umgekehrte Weg)**\n\nDie Ellipse soll die Halbachsenlängen $h_1, h_2$ entlang der orthogonalen Einheitsvektoren $\\mathbf{q}_1, \\mathbf{q}_2$ haben. Wegen $h_i = 1/\\sqrt{\\lambda_i}$ brauchst du die Eigenwerte $\\lambda_i = 1/h_i^2$. Dann setzt du $A = Q\\Lambda Q^{\\mathrm T}$ zusammen, also in Summenform:\n\n$$A = \\frac{1}{h_1^2}\\,\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\frac{1}{h_2^2}\\,\\mathbf{q}_2\\mathbf{q}_2^{\\mathrm T}.$$\n\n*Beispiel:* Halbachse $1$ entlang $\\mathbf{q}_1 = \\tfrac{1}{\\sqrt2}(1,1)$ und Halbachse $\\tfrac12$ entlang $\\mathbf{q}_2 = \\tfrac{1}{\\sqrt2}(1,-1)$. Dann ist $\\lambda_1 = 1$ und $\\lambda_2 = 4$:\n\n$$A = 1\\cdot\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix} + 4\\cdot\\tfrac12\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix} = \\begin{bmatrix}2{,}5&-1{,}5\\\\-1{,}5&2{,}5\\end{bmatrix}.$$\n\nProbe mit dem Endpunkt $\\tfrac{1}{\\sqrt2}(1,1)$: $2{,}5\\cdot\\tfrac12 - 3\\cdot\\tfrac12 + 2{,}5\\cdot\\tfrac12 = 1$ ✓\n(Das Vorzeichen von $\\mathbf{q}_i$ ist egal, denn $\\mathbf{q}\\mathbf{q}^{\\mathrm T} = (-\\mathbf{q})(-\\mathbf{q})^{\\mathrm T}$.)\n\n**2. Wenn ein Eigenwert negativ ist**\n\nBei $\\lambda_1 > 0 > \\lambda_2$ beschreibt $\\lambda_1y_1^2 + \\lambda_2y_2^2 = 1$ eine **Hyperbel**. Entlang des Eigenvektors zum negativen Eigenwert, also bei $\\mathbf{x} = t\\,\\mathbf{q}_2$, gilt $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_2 t^2 \\le 0$. Dieser Wert erreicht nie $1$, deshalb schneidet diese Gerade die Kurve nie.\n\n---\n\n**Deine Aufgabe:**\n\n**(a)** Konstruiere die symmetrische Matrix $A$ der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$, die die Halbachse $\\tfrac12$ in Richtung $\\mathbf{u} = (3/5,\\,4/5)$ und die Halbachse $1$ in Richtung $\\mathbf{v} = (-4/5,\\,3/5)$ hat. Prüfe dein Ergebnis an einem Endpunkt.\n\n**(b)** Untersuche die Kurve $x^2 + 6xy + y^2 = 1$: Stelle $A$ auf, bestimme Eigenwerte und Eigenvektoren und entscheide, um welche Kurvenart es sich handelt. Gib eine Gerade durch den Ursprung an, die die Kurve nie schneidet, und begründe das mit einer Rechnung."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 21.4,
+        "learner": 7.3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**(a)** Halbachsen: h₁ = 1/2 in Richtung u, h₂ = 1 in Richtung v. Also λ₁ = 1/h₁² = 4 und λ₂ = 1/h₂² = 1.\n\nA = 4·uuᵀ + 1·vvᵀ\n\nuuᵀ = (1/25)[[9,12],[12,16]], vvᵀ = (1/25)[[16,−12],[−12,9]]\n\nA = (1/25)[[36+16, 48−12],[48−12, 64+9]] = (1/25)[[52,36],[36,73]]\n\nKontrolle: Spur = 125/25 = 5 = 4 + 1 ✓. Det = (52·73 − 36²)/625 = (3796 − 1296)/625 = 2500/625 = 4 = 4·1 ✓\n\nProbe am Endpunkt (1/2)u = (3/10, 4/10): x² = 9/100, xy = 12/100, y² = 16/100.\nxᵀAx = (1/25)(52·9 + 2·36·12 + 73·16)/100 = (468 + 864 + 1168)/2500 = 2500/2500 = 1 ✓\n\nZweite Probe mit v = (−4/5, 3/5): x² = 16/25, xy = −12/25, y² = 9/25. Dann (1/25)(52·16 − 72·12 + 73·9)/25 = (832 − 864 + 657)/625 = 625/625 = 1 ✓\n\n**(b)** x² + 6xy + y² = 1. Der gemischte Term 6xy ist 2b·xy, also b = 3. Damit ist A = [[1,3],[3,1]].\n\nEigenwerte: det(A − λI) = (1−λ)² − 9 = 0, also 1 − λ = ±3, und damit λ₁ = 4, λ₂ = −2.\n(Kontrolle: Spur 2 = 4 + (−2) ✓, det 1 − 9 = −8 = 4·(−2) ✓)\n\n- λ₁ = 4: (A − 4I)v = [[−3,3],[3,−3]]v = 0, also v = (1,1). Normiert: q₁ = (1/√2)(1,1).\n- λ₂ = −2: (A + 2I)v = [[3,3],[3,3]]v = 0, also v = (1,−1). Normiert: q₂ = (1/√2)(1,−1).\n\nEin Eigenwert ist positiv und einer negativ, A ist also indefinit. Die Kurve 4y₁² − 2y₂² = 1 ist eine **Hyperbel**.\n\nGerade, die die Kurve nie schneidet: die Gerade in Richtung q₂, also y = −x. Für x = t(1,−1) gilt:\nxᵀAx = t² − 6t² + t² = −4t² ≤ 0 für alle t.\nDas ist nie 1, also gibt es keinen Schnittpunkt. (Über Eigenwert: λ₂·|x|² = −2·2t² = −4t² ✓)\n\nZur Kontrolle, dass die andere Achse die Hyperbel schneidet: x = t(1,1) ergibt t² + 6t² + t² = 8t² = 1, also t = ±1/(2√2). Die Scheitelpunkte liegen bei ±(1/(2√2))(1,1), im Abstand 1/2 = 1/√4 vom Ursprung ✓\n\nHabe ich das richtig verstanden? Falls ja, würde ich gern mit dem nächsten Thema weitermachen.",
+      "coach": [
+        "Alles richtig, sauber gerechnet und gut begründet:\n\n- **(a)** $A = \\tfrac{1}{25}\\begin{bmatrix}52&36\\\\36&73\\end{bmatrix}$ stimmt. Du hast die Halbachsenlängen richtig in die Eigenwerte $4$ und $1$ übersetzt und mit Spur, Determinante und zwei Endpunkten geprüft.\n- **(b)** Du hast die Hyperbel richtig an den Eigenwerten $4$ und $-2$ erkannt. Die Gerade $y = -x$ schneidet sie nie, weil dort $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = -4t^2 \\le 0$ gilt. Gut ist auch deine zusätzliche Kontrolle der Scheitelpunkte im Abstand $\\tfrac12 = 1/\\sqrt{4}$.\n\nÜber beide Aufgaben hast du alle drei Teile gezeigt: Achsen aus Eigenwerten und Eigenvektoren ablesen, die Matrix zu einer Ellipse konstruieren und eine Hyperbel erkennen. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist jetzt als gemeistert gespeichert. 🎉\n\n**So könnte es weitergehen:**\n1. **Karteikarten:** 1 Karteikarte aus dieser Einheit ist fällig.\n2. **Nächster Schritt:** die **Abschlussaufgabe · Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$**. Sie fragt alles aus dieser Einheit ab und funktioniert wie eine schriftliche Prüfung.\n\nMöchtest du mit einer der beiden Optionen weitermachen, oder hast du vorher noch Fragen zu den Ellipsen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "77427ccb-fa2f-552d-901e-15dca1d52b75"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 9.2
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung. Ich möchte zuerst die fällige Karteikarte üben und danach mit der Abschlussaufgabe „Positiv definite Matrizen, Ellipsen und AᵀA“ weitermachen.",
+      "coach": [
+        "Die fällige Karteikarte ist geöffnet. Übe sie in der Kartenansicht und bewerte dich dort selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir die **Abschlussaufgabe · Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "d093d65a-097b-59c9-8b24-87fd37b76b4f",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 12,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 4,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Jetzt würde ich gern mit der Abschlussaufgabe „Positiv definite Matrizen, Ellipsen und AᵀA“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n\nDie Abschlussaufgabe läuft wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie **einmal komplett** ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Es gibt keine Zeitvorgabe, und erreichbar sind **maximal 20 Punkte**.\n\n---\n\n**1.** Gegeben seien\n\n$$V = \\begin{bmatrix} 3 & -6 \\\\ -6 & 10 \\end{bmatrix}, \\qquad W = \\begin{bmatrix} -4 & 2 \\\\ 2 & -3 \\end{bmatrix}, \\qquad K_c = \\begin{bmatrix} 1 & 3 & 0 \\\\ 3 & 15 & 1 \\\\ 0 & 1 & c \\end{bmatrix}$$\n\nEntscheide für $V$, $W$ und $K_2$, also die Matrix $K_c$ mit $c = 2$, jeweils, ob die Matrix positiv definit ist. Nenne das Kriterium. Für welche Zahlen $c$ ist $K_c$ positiv definit? Gib für den Grenzfall von $c$ den Eigenwert $0$ von $K_c$ mit einem zugehörigen Eigenvektor an. Entscheide mit Begründung, ob $K_c$ dann positiv semidefinit ist. Schreibe $\\mathbf{x}^{\\mathrm T}K_2\\mathbf{x}$ als Summe dreier Quadrate mit den Pivots von $K_2$ als Koeffizienten vor den Quadraten. Begründe, warum $\\mathbf{x} = \\mathbf{0}$ der einzige Vektor ist, bei dem $\\mathbf{x}^{\\mathrm T}K_2\\mathbf{x}$ seinen kleinsten Wert annimmt. Vergleiche den Nullraum am Rand mit dem Fall der drei positiven Quadrate. Schreibe dann $x^2 + 8xy + 6y^2$ als $\\mathbf{x}^{\\mathrm T}N\\mathbf{x}$ mit einer symmetrischen Matrix $N$. Gib an, welches Kriterium für positive Definitheit $N$ nicht erfüllt. Gib einen Vektor $(x, y)$ an, für den $x^2 + 8xy + 6y^2$ negativ ist. Entscheide, ob $(0, 0)$ die Stelle des kleinsten Werts von $x^2 + 8xy + 6y^2$ ist. Verwende keine Ableitungen.\n\n**2.** Gegeben sei\n\n$$A = \\begin{bmatrix} 1 & 4 \\\\ 3 & 4 \\\\ 3 & 1 \\end{bmatrix}, \\qquad B_k = \\begin{bmatrix} 2 & 5 \\\\ 6 & 15 \\\\ k & 15 \\end{bmatrix}, \\qquad C = \\begin{bmatrix} 2 & 7 \\end{bmatrix}$$\n\nBerechne $A^{\\mathrm T}A$ und begründe anhand von $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x}$, warum die Matrix positiv definit ist. Für welche Zahlen $k$ ist $B_k^{\\mathrm T}B_k$ positiv definit? Verwende die Spalten von $B_k$, ohne $B_k^{\\mathrm T}B_k$ auszurechnen. Gib für die übrigen $k$ einen Vektor $\\mathbf{x}$ ungleich null mit $B_k\\mathbf{x} = \\mathbf{0}$ an. Entscheide für dieses $k$, für welche Zahlen $c$ die Matrix $B_k^{\\mathrm T}B_k + cI$ positiv definit ist. Verwende dazu $\\mathbf{x}^{\\mathrm T}(B_k^{\\mathrm T}B_k + cI)\\mathbf{x}$. Für dasselbe $k$ sind $B_k^{\\mathrm T}B_k$ und $C^{\\mathrm T}C$ jeweils positiv semidefinit und singulär. Ist $B_k^{\\mathrm T}B_k + C^{\\mathrm T}C$ positiv definit? Begründe deine Entscheidung, ohne die Summe auszurechnen.\n\nEin Messgerät ordnet jedem Fehlervektor $\\mathbf{x}$ den Wert $\\mathbf{x}^{\\mathrm T}M^{-1}\\mathbf{x}-c\\|\\mathbf{x}\\|^2$ zu. Dabei ist $M$ eine reelle symmetrische positiv definite $n\\times n$-Matrix. Begründe allgemein, warum auch $M^{-1}$ positiv definit ist. Der größte Eigenwert von $M$ beträgt $9$. Bestimme alle reellen $c$, bei denen das Gerät für jeden Fehlervektor $\\mathbf{x}\\ne\\mathbf{0}$ einen positiven Wert anzeigt. Begründe die genaue Grenze.\n\n**3.** Sei $E = \\begin{bmatrix} 5 & 5 \\\\ 5 & 29 \\end{bmatrix}$. Beschreibe die Kurve $\\mathbf{x}^{\\mathrm T}E\\mathbf{x} = 1$ durch ihre Achsenrichtungen und Halbachsenlängen. Leite her und ordne jeder Richtung ihre Länge zu. Gib die beiden Endpunkte der längeren Achse an und prüfe einen davon in $5x^2 + 10xy + 29y^2 = 1$. Wie lang sind die Halbachsen der Kurve $\\mathbf{x}^{\\mathrm T}E\\mathbf{x} = 4$? Bestimme die symmetrische Matrix $F$, deren Kurve $\\mathbf{x}^{\\mathrm T}F\\mathbf{x} = 1$ die Ellipse mit Halbachsenlänge $\\frac{1}{3}$ entlang $(2, 7)$ und Halbachsenlänge $\\frac{1}{2}$ entlang $(-7, 2)$ ist. Zeige, wie die beiden geometrischen Vorgaben deine Matrix bestimmen. Gib für $H = \\begin{bmatrix} -11 & 5 \\\\ 5 & 13 \\end{bmatrix}$ an, welche Kurve $\\mathbf{x}^{\\mathrm T}H\\mathbf{x} = 1$ ist, und begründe es mit den Vorzeichen der Eigenwerte von $H$. Gib eine Gerade durch $\\mathbf{0}$ an, die diese Kurve nie schneidet, und begründe. Welche symmetrischen $2 \\times 2$-Matrizen ergeben einen Kreis $\\mathbf{x}^{\\mathrm T}R\\mathbf{x} = 1$? Begründe. Erkläre schließlich, warum die Achsen von $\\mathbf{x}^{\\mathrm T}R\\mathbf{x} = 1$ entlang der Eigenvektoren jeder symmetrischen positiv definiten $2 \\times 2$-Matrix $R$ verlaufen und wann die Achsenrichtungen frei gewählt werden können.\n\nBegründe deine Antworten anhand der konkreten Daten. Zeige deinen Rechenweg. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht. Es gibt keine Zeitvorgabe.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "77427ccb-fa2f-552d-901e-15dca1d52b75"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 27.1,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n**V** = [[3,−6],[−6,10]]: Erster Hauptminor 3 > 0, aber det = 30 − 36 = −6 < 0. Der zweite Pivot ist 10 − 12 = −2 < 0. Also **nicht** positiv definit, V ist indefinit.\n\n**W** = [[−4,2],[2,−3]]: Der erste Hauptminor −4 < 0, also **nicht** positiv definit. (Wegen det = 12 − 4 = 8 > 0 ist W sogar negativ definit.)\n\n**K₂**: Elimination ohne Zeilentausch:\n- Pivot 1 ist 1.\n- Zeile 2 − 3·Zeile 1 gibt (0, 6, 1), also Pivot 2 = 6.\n- Zeile 3 hat (0, 1, c). Zeile 3 − (1/6)·Zeile 2 gibt Pivot 3 = c − 1/6.\n\nFür c = 2 sind die Pivots 1, 6, 11/6, alle positiv. K₂ ist also **positiv definit** (Kriterium: n positive Pivots).\n\n**K_c** ist positiv definit genau für **c > 1/6**.\n\n**Grenzfall c = 1/6:** Der dritte Pivot ist 0, also ist 0 ein Eigenwert. Aus K x = 0 folgt x₁ = −3x₂ und x₃ = −6x₂. Mit x₂ = 1 ist **x = (−3, 1, −6)**.\nProbe: Zeile 1: −3 + 3 = 0. Zeile 2: −9 + 15 − 6 = 0. Zeile 3: 1 + (1/6)(−6) = 0 ✓.\n\nOb K_c dann positiv semidefinit ist, prüfe ich mit der Energie:\nxᵀK x = (x₁ + 3x₂)² + 6(x₂ + x₃/6)² + 0·x₃² ≥ 0.\nAlso ist K_{1/6} **positiv semidefinit**, aber nicht positiv definit.\n\n**Summe von Quadraten für c = 2:**\nxᵀK₂x = 1·(x₁ + 3x₂)² + 6·(x₂ + x₃/6)² + (11/6)·x₃²\nProbe durch Ausmultiplizieren: x₁² + 6x₁x₂ + 9x₂² + 6x₂² + 2x₂x₃ + x₃²/6 + (11/6)x₃² = x₁² + 6x₁x₂ + 15x₂² + 2x₂x₃ + 2x₃² ✓.\n\n**Kleinster Wert:** Alle drei Koeffizienten sind positiv, also ist xᵀK₂x ≥ 0. Der Wert 0 tritt nur auf, wenn alle drei Quadrate 0 sind. Aus x₃ = 0 folgt x₂ = 0, und daraus folgt x₁ = 0. Der kleinste Wert 0 wird also nur bei **x = 0** angenommen.\nAm Rand (c = 1/6) hat K einen Nullraum, nämlich die Gerade durch (−3, 1, −6). Entlang dieser Geraden ist die Energie 0, der Minimalwert wird also auf einer ganzen Geraden angenommen. Bei drei positiven Quadraten ist der Nullraum nur {0}.\n\n**N:** x² + 8xy + 6y² = xᵀNx mit N = [[1,4],[4,6]].\nDer erste Hauptminor 1 > 0 ist erfüllt, aber **det N = 6 − 16 = −10 < 0**. Der zweite Pivot 6 − 16 = −10 < 0 verletzt das Kriterium ebenfalls.\nVektor: (x, y) = (1, −1) gibt 1 − 8 + 6 = −1 < 0.\n(0, 0) ist **nicht** die Stelle des kleinsten Werts, weil dort 0 steht und es negative Werte gibt.\n\n---\n\n**Aufgabe 2**\n\nSpalten von A: a₁ = (1,3,3), a₂ = (4,4,1).\na₁·a₁ = 1 + 9 + 9 = 19, a₁·a₂ = 4 + 12 + 3 = 19, a₂·a₂ = 16 + 16 + 1 = 34.\n**AᵀA = [[19,19],[19,34]]**\n\nBegründung: xᵀAᵀAx = ‖Ax‖² ≥ 0. Der Wert ist 0 genau dann, wenn Ax = 0. Die beiden Spalten sind keine Vielfachen voneinander, also linear unabhängig. Damit ist Ax = 0 nur für x = 0 möglich, und AᵀA ist positiv definit.\n\n**B_k:** Spalten (2, 6, k) und (5, 15, 15). Die zweite Spalte ist ein Vielfaches der ersten, wenn der Faktor 5/2 passt: 5/2·2 = 5 ✓ und 5/2·6 = 15 ✓. Für die dritte Komponente muss (5/2)k = 15 gelten, also k = 6.\nBₖᵀBₖ ist positiv definit genau für **k ≠ 6** (dann sind die Spalten unabhängig).\n\nFür k = 6: x = (5, −2) ergibt 5·(2,6,6) − 2·(5,15,15) = (0,0,0) ✓.\n\n**B₆ᵀB₆ + cI:** xᵀ(B₆ᵀB₆ + cI)x = ‖B₆x‖² + c‖x‖².\n- Für c > 0 ist der Wert > 0 für alle x ≠ 0.\n- Für c ≤ 0 ergibt x = (5, −2) den Wert 0 + c·29 ≤ 0.\nAlso positiv definit genau für **c > 0**.\n\n**B₆ᵀB₆ + CᵀC:** xᵀ(…)x = ‖B₆x‖² + ‖Cx‖². Der Wert ist 0 genau dann, wenn B₆x = 0 und Cx = 0.\n- B₆x = 0 gilt für Vielfache von (5, −2).\n- Cx = 0 heißt 2x₁ + 7x₂ = 0, also Vielfache von (7, −2).\n- Für t(5, −2) gilt 10t − 14t = −4t = 0 nur bei t = 0.\n\nDer gemeinsame Kern ist also {0}, und die Summe ist **positiv definit**.\n\n**Messgerät:** M ist symmetrisch positiv definit. Aus Mv = λv folgt M⁻¹v = (1/λ)v, und alle 1/λ sind > 0. M⁻¹ ist symmetrisch, also positiv definit.\nDie Eigenwerte von M⁻¹ sind 1/λᵢ, der kleinste ist 1/9, weil 9 der größte Eigenwert von M ist. Mit M⁻¹ = QΛ⁻¹Qᵀ gilt xᵀM⁻¹x ≥ (1/9)‖x‖², und Gleichheit gilt für den Eigenvektor zu 9.\nAlso ist xᵀM⁻¹x − c‖x‖² ≥ (1/9 − c)‖x‖².\n- Für c < 1/9 ist der Wert > 0 für alle x ≠ 0.\n- Für c = 1/9 ist er beim Eigenvektor zu 9 gleich 0.\n- Für c > 1/9 ist er dort negativ.\n\nDas Gerät zeigt also genau für **c < 1/9** immer einen positiven Wert an.\n\n---\n\n**Aufgabe 3**\n\n**E:** Spur 34, det 145 − 25 = 120. Aus λ² − 34λ + 120 = 0 folgt λ = (34 ± 26)/2, also λ₁ = 30 und λ₂ = 4.\n- λ₁ = 30: (E − 30I)v = [[−25,5],[5,−1]]v = 0 gibt v = (1, 5), normiert (1,5)/√26.\n- λ₂ = 4: [[1,5],[5,25]]v = 0 gibt v = (5, −1), normiert (5,−1)/√26.\n\nHalbachsenlänge = 1/√λ:\n- Richtung (1,5): Länge 1/√30 (kürzere Achse).\n- Richtung (5,−1): Länge 1/2 (**längere** Achse).\n\nEndpunkte der längeren Achse: ±(1/2)·(5,−1)/√26 = **±(5, −1)/(2√26)**.\nProbe: x² = 25/104, y² = 1/104, xy = −5/104. Dann 5·25/104 + 10·(−5)/104 + 29·1/104 = (125 − 50 + 29)/104 = 1 ✓.\n\n**xᵀEx = 4:** Die Achsenrichtungen bleiben gleich. Aus 30y₁² + 4y₂² = 4 folgt y₁ = ±1/√(30/4), also sind die Halbachsen **2/√30** (Richtung (1,5)) und **1** (Richtung (5,−1)). Alle Längen verdoppeln sich.\n\n**F:** Aus h = 1/√λ folgt λ = 1/h². Zu (2,7) mit h = 1/3 gehört λ₁ = 9, zu (−7,2) mit h = 1/2 gehört λ₂ = 4. Die Richtungen legen Q fest, die Längen legen Λ fest: F = QΛQᵀ = 9·q₁q₁ᵀ + 4·q₂q₂ᵀ mit q₁ = (2,7)/√53, q₂ = (−7,2)/√53.\nF = (9/53)[[4,14],[14,49]] + (4/53)[[49,−14],[−14,4]] = (1/53)[[36+196, 126−56],[126−56, 441+16]]\n**F = (1/53)·[[232, 70],[70, 457]]**\nKontrolle: Spur = 689/53 = 13 = 9 + 4 ✓. Det = (232·457 − 4900)/2809 = 101124/2809 = 36 = 9·4 ✓.\n\n**H:** Spur 2, det = −143 − 25 = −168. Aus λ² − 2λ − 168 = 0 folgt λ = (2 ± 26)/2, also λ = 14 und λ = −12. Ein Eigenwert ist positiv, einer negativ, also ist H indefinit. Die Kurve 14y₁² − 12y₂² = 1 ist eine **Hyperbel**.\nGerade ohne Schnittpunkt: die Eigenrichtung zu −12, nämlich (H + 12I)v = [[1,5],[5,25]]v = 0 gibt v = (5, −1). Für x = t(5, −1) gilt\nxᵀHx = −11·25t² + 2·5·(5)(−1)t² + 13t² = (−275 − 50 + 13)t² = −312t² = −12·26t² ≤ 0.\nDer Wert ist nie 1, also schneidet die Gerade y = −x/5 die Kurve nie.\n\n**Kreis:** Es muss λ₁ = λ₂ = r > 0 gelten. Dann ist R = Q(rI)Qᵀ = rI mit **r > 0**, und der Radius ist 1/√r. Genau die Vielfachen rI mit r > 0 ergeben Kreise.\n\n**Achsen allgemein:** Für R = QΛQᵀ und y = Qᵀx gilt xᵀRx = λ₁y₁² + λ₂y₂². Der gemischte Term fällt weg, die Kurve ist in den Koordinaten y eine achsenparallele Ellipse. Die y-Achsen sind die Richtungen der Eigenvektoren qᵢ. Diese stehen senkrecht aufeinander, weil R symmetrisch ist. Die Halbachsen sind 1/√λᵢ. Die Achsenrichtungen sind frei wählbar, wenn λ₁ = λ₂ ist, also bei R = rI (Kreis). Dann ist jeder Vektor ein Eigenvektor.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 19,75 von 20 Punkten, **bestanden** 🎉\n\nNach meiner Einschätzung hast du die **Abschlussaufgabe · Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$** bestanden, und das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| 1 | $V$, $W$, $K_2$ richtig eingeordnet | 0,25 / 0,25 |\n| 1 | Bereich $c > 1/6$ | 0,5 / 0,5 |\n| 1 | Eigenwert 0 am Rand mit Eigenvektor $(-3, 1, -6)$ | 0,25 / 0,25 |\n| 1 | Rand ist positiv semidefinit | 0,5 / 0,5 |\n| 1 | drei gewichtete Quadrate und Vergleich der Nullmengen | 3,5 / 3,5 |\n| 1 | Minimum nur bei $\\mathbf{x} = \\mathbf{0}$ | 0,5 / 0,5 |\n| 1 | $N$ und das verletzte Kriterium | 0,25 / 0,25 |\n| 1 | negativer Wert, Ursprung ist kein Minimum | 0,25 / 0,25 |\n| 2 | $A^{\\mathrm T}A$ und warum sie positiv definit ist | **0,25** / 0,5 |\n| 2 | Ausnahmefall $k = 6$ mit Kernvektor | 0,25 / 0,25 |\n| 2 | Verschiebung: $c > 0$ | 0,25 / 0,25 |\n| 2 | $B_6^{\\mathrm T}B_6 + C^{\\mathrm T}C$ ist positiv definit | 3,5 / 3,5 |\n| 2 | $M^{-1}$ und die Grenze $c < 1/9$ | 0,25 / 0,25 |\n| 3 | Achsen von $E$ mit Eigenwerten und Längen | 3,75 / 3,75 |\n| 3 | Endpunkte der längeren Achse mit Probe | 0,25 / 0,25 |\n| 3 | Niveau 4: Halbachsen $2/\\sqrt{30}$ und $1$ | 0,25 / 0,25 |\n| 3 | Konstruktion von $F$ | 3,5 / 3,5 |\n| 3 | $H$ ergibt eine Hyperbel, Gerade ohne Schnittpunkt | 0,75 / 0,75 |\n| 3 | Kreise nur für $aI$ mit $a > 0$ | 0,25 / 0,25 |\n| 3 | allgemeine Begründung für die Achsen | 0,5 / 0,5 |\n\n**Der einzige Abzug (−0,25):** In $A^{\\mathrm T}A$ ist $a_2\\cdot a_2 = 16 + 16 + 1 = 33$, nicht $34$. Richtig ist also $A^{\\mathrm T}A = \\begin{bmatrix}19&19\\\\19&33\\end{bmatrix}$. Das ist ein kleiner Rechenfehler. Deine Begründung über $\\|A\\mathbf{x}\\|^2$ und die unabhängigen Spalten ist korrekt.\n\n**Was besonders gut war**\n- Teil 1: Mit den Pivots hast du Bereich, Grenzfall und Quadratsumme aus einer einzigen Elimination gewonnen, sauber ausmultipliziert geprüft. Dein Eigenvektor $(-3, 1, -6)$ ist gleichwertig zu $(3, -1, 6)$ aus der Musterlösung.\n- Teil 2: Das Argument mit dem gemeinsamen Kern (Prüfung $C(5,-2) = -4 \\neq 0$) und die genaue Grenze beim Messgerät (Gleichheit beim Eigenvektor zu 9) waren genau richtig.\n- Teil 3: $F = \\tfrac{1}{53}\\begin{bmatrix}232&70\\\\70&457\\end{bmatrix}$ ist richtig, auch mit Spur und Determinante geprüft. Eine kompakte Alternative aus der Musterlösung: $F = 4I + \\tfrac{5}{53}\\,\\mathbf{w}\\mathbf{w}^{\\mathrm T}$ mit $\\mathbf{w} = (2,7)$. Diese Form zeigt direkt, dass die Matrix auf der Senkrechten zu $\\mathbf{w}$ mit $4$ und auf $\\mathbf{w}$ mit $4 + 5 = 9$ wirkt.\n\n**Dein Fortschritt:** Eigene Nachweise an Lernzielen (60/160), bestandene Pflichtprüfungen (1/38), fachlich angerechnete Ziele (0), entfallene Vorbereitung (0), offene Zielpflichten (100).\n\nDamit ist dein aktueller Lernbereich komplett abgeschlossen. Als Nächstes müsste ein neuer Lernbereich gewählt werden. Möchtest du, dass ich dir die verfügbaren Bereiche zeige, oder hast du vorher noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+            "expectedStateVersion": 14,
+            "earnedPoints": 19.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+            "savedMastery": 1,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist AᵀA in Aufgabe 2: Eintrag (2,2) mit 34 statt richtig 33.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 28.2,
+        "learner": 46
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Ich habe noch eine offene Frage: Beim Abzug habe ich a₂·a₂ = 34 statt 33 geschrieben. Hat sich dieser Fehler auf die Begründung ausgewirkt, dass AᵀA positiv definit ist? Ich sehe, dass die Determinante mit 33 gleich 19·33 − 361 = 266 wäre, bei 34 wäre sie 285, beide positiv. Habe ich das richtig verstanden?\n\nDanach würde ich gern mit dem nächsten Thema weitermachen. Bitte zeig mir die verfügbaren Bereiche.",
+      "coach": [
+        "**Zu deiner Frage:** Ja, das hast du richtig verstanden. Beide Determinanten stimmen: $19\\cdot 33 - 361 = 627 - 361 = 266$ und $19\\cdot 34 - 361 = 646 - 361 = 285$, beide positiv.\n\nNoch wichtiger ist: Deine Begründung hing gar nicht von den Einträgen ab. Du hast mit $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\|A\\mathbf{x}\\|^2$ und den linear unabhängigen Spalten argumentiert. Das gilt unabhängig davon, ob dort 33 oder 34 steht. Der Rechenfehler hat deshalb nur das Ergebnis für $A^{\\mathrm T}A$ betroffen, nicht den Nachweis, dass die Matrix positiv definit ist. Darum gab es auch nur den kleinen Abzug von 0,25.\n\n---\n\n**Verfügbare Lernbereiche**\n\n**Übergreifend**\n- Lineare Algebra (der ganze Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nDu kannst auch einen ganzen Teil wählen (zum Beispiel „Teil III“) oder den ganzen Kurs „Lineare Algebra“. Dann wählt SkillPilot das nächste passende Lernziel darin aus. Inhaltlich naheliegend nach den Ellipsen wäre die **Singulärwertzerlegung**, weil sie direkt auf $A^{\\mathrm T}A$ und Eigenwerten aufbaut.\n\nWelchen Bereich möchtest du?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 13.3,
+        "learner": 4.6
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, das hat meine Frage geklärt. Dass die Begründung über ‖Ax‖² unabhängig von den konkreten Einträgen ist, leuchtet mir ein.\n\nIch möchte gern mit dem Bereich weitermachen, den du als naheliegend empfiehlst: „Singulärwertzerlegung“.",
+      "coach": [
+        "Der neue Bereich „Singulärwertzerlegung“ ist eingerichtet, und dein erstes Lernziel ist geöffnet.\n\nDein aktives Lernziel: Singulärwerte und Singulärvektoren einer Matrix bestimmen\n\n**Wie das an dein Wissen anschließt:** Bisher hast du symmetrische Matrizen mit $A = Q\\Lambda Q^{\\mathrm T}$ zerlegt, also mit **einer** orthogonalen Matrix. Das klappt aber nur für symmetrische Matrizen. Die Singulärwertzerlegung (englisch *singular value decomposition*, kurz *SVD*) gibt es dagegen für **jede** Matrix:\n\n$$A = U\\Sigma V^{\\mathrm T}$$\n\nSie braucht dafür **zwei** orthogonale Matrizen: $V$ für die Eingangsrichtungen und $U$ für die Ausgangsrichtungen.\n\n**Die Leitidee:** Gesucht sind orthonormale Eingangsvektoren $\\mathbf{v}_1, \\mathbf{v}_2, \\dots$, die $A$ wieder auf **senkrecht zueinander stehende** Vektoren abbildet:\n\n$$A\\mathbf{v}_i = \\sigma_i\\,\\mathbf{u}_i, \\qquad \\sigma_i > 0,\\ \\ \\mathbf{u}_i \\text{ orthonormal}.$$\n\nDie Zahlen $\\sigma_i$ heißen Singulärwerte. Sie sind die Streckfaktoren von $A$ in diesen besonderen Richtungen.\n\nHier brauchst du deine Erfahrung mit $A^{\\mathrm T}A$ aus der letzten Prüfung. Du weißt schon, dass $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\|A\\mathbf{x}\\|^2$ gilt.\n\n**Frage zum Einstieg:** Angenommen, $\\mathbf{v}$ ist ein Einheitseigenvektor von $A^{\\mathrm T}A$ zum Eigenwert $\\lambda$. Wie lang ist dann $A\\mathbf{v}$? Und was vermutest du daraus: Wie hängen die Singulärwerte $\\sigma_i$ mit den Eigenwerten von $A^{\\mathrm T}A$ zusammen?\n\nProbier gern eine eigene Idee. Wenn du lieber direkt die vollständige Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "ca65d95e-b374-50e5-bcc4-ee6de16097c2"
+            ],
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "dc750adf-de41-529b-8eb0-cd96d85253dc"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 17
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 20.7,
+        "learner": 8.6
+      }
+    }
+  ]
+}

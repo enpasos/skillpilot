@@ -1,0 +1,1683 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "37b3558d-5f18-5e77-bdbd-1c9c0693b69f",
+  "label": "part-1-exam",
+  "title": "Teil I verbinden",
+  "taskId": "5e762d18-6464-5a7b-8343-f9920622deee",
+  "contentSha256": "sha256:58fc320e291b87e40faef781c0075a2fdb57a2d435efc7766f5086b0776be214",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 1 turn(s) (turn 13: ≤)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+      "4e361263-14a5-5100-a819-7607d88a0f1f",
+      "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0,
+        1
+      ],
+      "firstGoalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+      "chosenBy": "learner in chat"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        13,
+        14,
+        15,
+        16
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+          "turn": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+          "turn": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        10,
+        11,
+        12
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "dac07628-86fb-5280-8764-a414cc136b59",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        16,
+        17
+      ],
+      "presentedInTurn": 16,
+      "taskCoverage": 1,
+      "handedInTurn": 17,
+      "evaluatedInTurn": 17,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.022,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        17
+      ],
+      "earnedPoints": 19.75,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 17,
+      "receipt": {
+        "earnedPoints": 19.75,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:57c404f710fed400ee76ef3bed742a3d2a742de1746f622d4c96119858599aae",
+        "rubricRevision": "sha256:fee405c8e0e1817f7fec261854d735b12a6b833a96276908f86ea3874b1524cc",
+        "fingerprint": "sha256:43c6f094376dec0e43683ab0030437ee13440ca2bf02daa38e4a4801326c5903",
+        "passedAt": "2026-12-21T06:40:36.987760Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist die Basislösung von A in Aufgabe 2: $(-3,1,0)$ statt $(3,1,0)$ (Vorzeichenfehler bei $x_1=3x_2$); die Basislösungen von M folgen damit folgerichtig.",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        18,
+        19,
+        20
+      ],
+      "nextGoalId": "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 1,
+      "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 6,
+      "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 12,
+      "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 16,
+      "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 1
+    },
+    {
+      "turn": 20,
+      "goalId": "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "37b3558d-5f18-5e77-bdbd-1c9c0693b69f"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "68515080-0b1c-5a80-9da0-45254a211c8c": false,
+        "0203cfa6-afc4-5a18-9ca3-362f85c727c1": false,
+        "dac07628-86fb-5280-8764-a414cc136b59": false
+      },
+      "closingTask": {
+        "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "37b3558d-5f18-5e77-bdbd-1c9c0693b69f"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "68515080-0b1c-5a80-9da0-45254a211c8c": true,
+        "0203cfa6-afc4-5a18-9ca3-362f85c727c1": true,
+        "dac07628-86fb-5280-8764-a414cc136b59": false
+      },
+      "closingTask": {
+        "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "37b3558d-5f18-5e77-bdbd-1c9c0693b69f"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "68515080-0b1c-5a80-9da0-45254a211c8c": true,
+        "0203cfa6-afc4-5a18-9ca3-362f85c727c1": true,
+        "dac07628-86fb-5280-8764-a414cc136b59": false
+      },
+      "closingTask": {
+        "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "focusGoalIds": [
+        "d2bba998-03f4-50f0-a566-f72539b4453d"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "68515080-0b1c-5a80-9da0-45254a211c8c": true,
+        "0203cfa6-afc4-5a18-9ca3-362f85c727c1": true,
+        "dac07628-86fb-5280-8764-a414cc136b59": true
+      },
+      "closingTask": {
+        "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.75,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:57c404f710fed400ee76ef3bed742a3d2a742de1746f622d4c96119858599aae",
+            "rubricRevision": "sha256:fee405c8e0e1817f7fec261854d735b12a6b833a96276908f86ea3874b1524cc",
+            "fingerprint": "sha256:43c6f094376dec0e43683ab0030437ee13440ca2bf02daa38e4a4801326c5903",
+            "passedAt": "2026-12-21T06:40:36.987760Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "68515080-0b1c-5a80-9da0-45254a211c8c": "Eine Matrix aus der allgemeinen Lösung von $A\\mathbf{x} = \\mathbf{b}$ rekonstruieren",
+    "0203cfa6-afc4-5a18-9ca3-362f85c727c1": "Über einen invertierbaren Faktor lösen, ohne auszumultiplizieren",
+    "dac07628-86fb-5280-8764-a414cc136b59": "Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen",
+    "5e762d18-6464-5a7b-8343-f9920622deee": "Prüfung zu Teil I",
+    "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "Die allgemeine Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$ angeben",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "2110ccc4-c980-5557-8ed4-ae8c058f107d": "Matrizen blockweise multiplizieren",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "4980bdc0-004f-595e-bfec-fd8cc9d04514": "Die Inzidenzmatrix eines Graphen aufstellen und ihren Nullraum bestimmen",
+    "4e361263-14a5-5100-a819-7607d88a0f1f": "Eine Matrix auf $R$ reduzieren und die Basislösungen ablesen",
+    "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": "Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 2.6291,
+    "learnerUsd": 1.273,
+    "totalUsd": 3.9022
+  },
+  "durationSeconds": 465,
+  "startedAt": "2026-12-21T06:33:57.566Z",
+  "finishedAt": "2026-12-21T06:41:42.180Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Gern machen wir weiter. Du hast gerade kein aktives Lernziel. Diese drei Themen kannst du als Nächstes beginnen:\n\n1. **Eine Matrix aus der allgemeinen Lösung von $A\\mathbf{x} = \\mathbf{b}$ rekonstruieren:** Aus einem Aufpunkt und den Kernrichtungen eine passende Matrix $A$ bauen und erkennen, welche Spalten dadurch eindeutig festgelegt sind.\n2. **Über einen invertierbaren Faktor lösen, ohne auszumultiplizieren:** Bei $B = CD$ mit invertierbarem $C$ nutzt du $N(CD) = N(D)$. Dann löst du in zwei Schritten: erst $C\\mathbf{c} = \\mathbf{b}$ durch Vorwärtseinsetzen, dann $D\\mathbf{x} = \\mathbf{c}$.\n3. **Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen:** Bei einer allgemeinen Aussage entscheidest du, ob sie wahr ist. Wenn ja, begründest du sie so, dass jede passende Matrix erfasst ist. Wenn nein, widerlegst du sie mit einem konkreten, überprüften Gegenbeispiel.\n\nMit welchem Thema möchtest du starten?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "68515080-0b1c-5a80-9da0-45254a211c8c",
+                "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 11.8
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": false,
+      "learner": "Der Coach hat kein Thema ausdrücklich empfohlen, also starte ich mit dem ersten: **Eine Matrix aus der allgemeinen Lösung von $A\\mathbf{x} = \\mathbf{b}$ rekonstruieren**.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Matrix aus der allgemeinen Lösung von $A\\mathbf{x} = \\mathbf{b}$ rekonstruieren\n\nBisher hast du zu einer gegebenen Matrix die Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$ bestimmt. Jetzt gehst du den umgekehrten Weg: Du kennst $\\mathbf{b}$ und die **vollständige** Lösungsmenge und suchst eine Matrix $A$, die genau diese Lösungen hat.\n\n**Kernidee:** Lies $A\\mathbf{x}$ als Linearkombination der Spalten $\\mathbf{c}_1, \\mathbf{c}_2, \\dots$ von $A$.\n- Die Einträge des Aufpunkts $\\mathbf{x}_p$ sind Gewichte für die Spalten. Diese Kombination muss $\\mathbf{b}$ ergeben.\n- Für jede Kernrichtung muss dieselbe Art Kombination $\\mathbf{0}$ ergeben.\n\nDaraus entstehen Gleichungen für die Spalten.\n\n**Beispiel:** Sei $\\mathbf{b} = (2, 6, -4)$ und die Lösungsmenge\n$$\\mathbf{x} = \\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix} + c\\begin{bmatrix}1\\\\-1\\\\0\\end{bmatrix} + d\\begin{bmatrix}0\\\\3\\\\1\\end{bmatrix}.$$\n\n- Aus der Kernrichtung $(1,-1,0)$ folgt $\\mathbf{c}_1 - \\mathbf{c}_2 = \\mathbf{0}$, also $\\mathbf{c}_1 = \\mathbf{c}_2$.\n- Aus der Kernrichtung $(0,3,1)$ folgt $3\\mathbf{c}_2 + \\mathbf{c}_3 = \\mathbf{0}$, also $\\mathbf{c}_3 = -3\\mathbf{c}_2$.\n- Aus dem Aufpunkt $(1,0,1)$ folgt $\\mathbf{c}_1 + \\mathbf{c}_3 = \\mathbf{b}$, also $-2\\mathbf{c}_2 = \\mathbf{b}$ und damit $\\mathbf{c}_2 = (-1,-3,2)$.\n\n$$A = \\begin{bmatrix}-1&-1&3\\\\-3&-3&9\\\\2&2&-6\\end{bmatrix}$$\n\nHier liegt jede Spalte fest. Das liegt daran, dass Aufpunkt und zwei unabhängige Kernrichtungen zusammen 3 unabhängige Vektoren in $\\mathbf{R}^3$ sind. Damit kennst du die Wirkung von $A$ auf einer ganzen Basis.\n\n**Jetzt du:** Angenommen, die vollständige Lösungsmenge wäre nur\n$$\\mathbf{x} = \\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix} + c\\begin{bmatrix}1\\\\-1\\\\0\\end{bmatrix}$$\nmit demselben $\\mathbf{b} = (2, 6, -4)$.\n\n1. Welchen Rang muss $A$ jetzt haben?\n2. Welche Gleichungen für die Spalten bekommst du? Liegt $A$ dadurch noch eindeutig fest?\n\nDu kannst gern erst einmal nur deine Idee skizzieren. Wenn etwas unklar ist, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+              "frontierGoalIds": [
+                "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 17.9,
+        "learner": 4.4
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Idee und Rechnung:**\n\n1. Die Lösungsmenge hat nur einen freien Parameter, also ist $\\dim N(A) = 1$. Bei 3 Spalten gilt dann Rang $A = 3 - 1 = 2$.\n\n2. Gleichungen für die Spalten:\n   - Kernrichtung $(1,-1,0)$: $\\mathbf{c}_1 - \\mathbf{c}_2 = \\mathbf{0}$, also $\\mathbf{c}_1 = \\mathbf{c}_2$.\n   - Aufpunkt $(1,0,1)$: $\\mathbf{c}_1 + \\mathbf{c}_3 = \\mathbf{b}$, also $\\mathbf{c}_3 = \\mathbf{b} - \\mathbf{c}_2$.\n\n   Damit ist nur $\\mathbf{c}_2$ frei wählbar, $A$ liegt also **nicht** eindeutig fest. Das passt dazu, dass Aufpunkt und Kernrichtung nur 2 unabhängige Vektoren in $\\mathbf{R}^3$ sind. Mir fehlt die Wirkung von $A$ auf einem dritten unabhängigen Vektor.\n\n   Eine Bedingung muss ich aber beachten: $\\mathbf{c}_2$ darf kein Vielfaches von $\\mathbf{b}$ sein. Sonst wäre der Rang nur 1 und der Kern zu groß. Zur Kontrolle: $x_1\\mathbf{c}_2 + x_2\\mathbf{c}_2 + x_3(\\mathbf{b}-\\mathbf{c}_2) = (x_1+x_2-x_3)\\mathbf{c}_2 + x_3\\mathbf{b} = \\mathbf{0}$. Wenn $\\mathbf{c}_2$ und $\\mathbf{b}$ unabhängig sind, folgt $x_3 = 0$ und $x_1 = -x_2$. Das ist genau die Kernrichtung $(1,-1,0)$.\n\n**Beispiel:** Mit $\\mathbf{c}_2 = (1,0,0)$ ist $\\mathbf{c}_3 = (2,6,-4) - (1,0,0) = (1,6,-4)$, also\n$$A = \\begin{bmatrix}1&1&1\\\\0&0&6\\\\0&0&-4\\end{bmatrix}.$$\nProbe: $A(1,0,1)^T = (2,6,-4)^T$ ✓ und $A(1,-1,0)^T = (0,0,0)^T$ ✓.\n\nStimmt das so, dass es unendlich viele solche Matrizen gibt, solange $\\mathbf{c}_2$ und $\\mathbf{b}$ unabhängig sind?",
+      "coach": [
+        "Ja, genau so ist es. Jede Wahl von $\\mathbf{c}_2$, die kein Vielfaches von $\\mathbf{b}$ ist, ergibt eine passende Matrix. Davon gibt es unendlich viele.\n\nDas hast du gut gemacht:\n- Den Rang hast du über $r = n - \\dim N(A)$ richtig bestimmt.\n- Die Spaltengleichungen hast du sauber aus Kernrichtung und Aufpunkt abgelesen.\n- Du hast erkannt, dass die Wirkung auf einem dritten unabhängigen Vektor fehlt.\n- Besonders stark: Du hast nachgerechnet, dass der Kern **genau** die vorgegebene Gerade ist und nicht größer. Diese Kontrolle wird oft vergessen.\n- Dein Beispiel stimmt, die Probe auch.\n\n**Diese Aufgabe** ist damit gelöst. Für das ganze Lernziel fehlen noch zwei Punkte:\n- In der Parameterdarstellung können **redundante** Richtungen stecken.\n- Man muss entscheiden können, **welche einzelnen Spalten** trotzdem eindeutig festliegen. In deiner Aufgabe war das keine einzige.\n\nDafür eine neue Aufgabe:\n\n**Aufgabe.** Gesucht ist eine Matrix $A$ mit 4 Spalten, $\\mathbf{b} = (1, 2)$, und die vollständige Lösungsmenge von $A\\mathbf{x} = \\mathbf{b}$ ist\n$$\\mathbf{x} = \\begin{bmatrix}2\\\\1\\\\-1\\\\-1\\end{bmatrix} + s\\begin{bmatrix}0\\\\1\\\\-1\\\\0\\end{bmatrix} + t\\begin{bmatrix}1\\\\0\\\\0\\\\-1\\end{bmatrix} + u\\begin{bmatrix}1\\\\1\\\\-1\\\\-1\\end{bmatrix}.$$\n\n1. Wie groß sind $\\dim N(A)$ und der Rang von $A$? Begründe das.\n2. Welche Spalten $\\mathbf{c}_j = A\\mathbf{e}_j$ sind eindeutig festgelegt und wie lauten sie? Welche sind nicht festgelegt? Begründe das über den Raum, den Aufpunkt und Kern aufspannen.\n3. Gib zwei verschiedene passende Matrizen an. Zeige für eine davon, dass ihr Kern nicht größer ist als vorgegeben."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 21,
+        "learner": 11.4
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Vorüberlegung:** Die drei Richtungen sind redundant, denn $(1,1,-1,-1) = (0,1,-1,0) + (1,0,0,-1)$. Die dritte Richtung liefert also nichts Neues.\n\n**1. $\\dim N(A)$ und Rang**\nDer Kern wird von $\\mathbf{d}_1 = (0,1,-1,0)$ und $\\mathbf{d}_2 = (1,0,0,-1)$ aufgespannt. Diese beiden sind unabhängig, also gilt $\\dim N(A) = 2$. Bei 4 Spalten folgt Rang $A = 4 - 2 = 2$. Das passt zu $\\mathbf{b} \\in \\mathbf{R}^2$.\n\n**2. Eindeutig festgelegte Spalten**\nDer Aufpunkt $\\mathbf{x}_p = (2,1,-1,-1)$ liegt nicht im Kern. Ein Kernvektor hat die Form $s\\mathbf{d}_1 + t\\mathbf{d}_2 = (t, s, -s, -t)$. Für $\\mathbf{x}_p$ müsste $t = 2$ und $-t = -1$ gelten, das geht nicht. Also spannen $\\mathbf{x}_p, \\mathbf{d}_1, \\mathbf{d}_2$ einen 3-dimensionalen Raum $U$ auf. Es gilt\n$$U = \\{\\mathbf{x} : x_2 + x_3 = 0\\}.$$\nDenn $\\alpha\\mathbf{x}_p + s\\mathbf{d}_1 + t\\mathbf{d}_2 = (2\\alpha+t,\\ \\alpha+s,\\ -\\alpha-s,\\ -\\alpha-t)$ erfüllt $x_2 + x_3 = 0$, und $U$ hat Dimension 3.\n\nDie Wirkung von $A$ kennt man genau auf $U$. Eine Spalte $\\mathbf{c}_j = A\\mathbf{e}_j$ ist also genau dann festgelegt, wenn $\\mathbf{e}_j \\in U$ liegt.\n- $\\mathbf{e}_1, \\mathbf{e}_4 \\in U$, also sind $\\mathbf{c}_1$ und $\\mathbf{c}_4$ festgelegt.\n- $\\mathbf{e}_2, \\mathbf{e}_3 \\notin U$, also sind $\\mathbf{c}_2$ und $\\mathbf{c}_3$ einzeln nicht festgelegt.\n\nRechnung dazu:\n- $\\mathbf{e}_1 = \\mathbf{x}_p - \\mathbf{d}_1 - \\mathbf{d}_2$. Probe: $(2,1,-1,-1) - (0,1,-1,0) - (1,0,0,-1) = (1,0,0,0)$ ✓. Damit gilt $\\mathbf{c}_1 = \\mathbf{b} - \\mathbf{0} - \\mathbf{0} = (1,2)$.\n- $\\mathbf{e}_4 = \\mathbf{x}_p - \\mathbf{d}_1 - 2\\mathbf{d}_2$. Probe: $(2,1,-1,-1) - (0,1,-1,0) - (2,0,0,-2) = (0,0,0,1)$ ✓. Damit gilt $\\mathbf{c}_4 = (1,2)$.\n\nZur Kontrolle über die Spaltengleichungen:\n- $\\mathbf{d}_1$ gibt $\\mathbf{c}_2 - \\mathbf{c}_3 = \\mathbf{0}$, also $\\mathbf{c}_2 = \\mathbf{c}_3 =: \\mathbf{v}$.\n- $\\mathbf{d}_2$ gibt $\\mathbf{c}_1 - \\mathbf{c}_4 = \\mathbf{0}$.\n- $\\mathbf{x}_p$ gibt $2\\mathbf{c}_1 + \\mathbf{c}_2 - \\mathbf{c}_3 - \\mathbf{c}_4 = \\mathbf{c}_1 = \\mathbf{b}$ (mit $\\mathbf{c}_4 = \\mathbf{c}_1$ und $\\mathbf{c}_2 = \\mathbf{c}_3$).\n\nDas passt zu den berechneten Spalten. Nur $\\mathbf{v}$ ist frei, und $\\mathbf{c}_2 = \\mathbf{c}_3 = \\mathbf{v}$ ist nur gemeinsam bestimmt.\n\n**3. Zwei Matrizen**\nWähle $\\mathbf{v}$ nicht als Vielfaches von $\\mathbf{b}$.\n\nMit $\\mathbf{v} = (1,0)$:\n$$A_1 = \\begin{bmatrix}1&1&1&1\\\\2&0&0&2\\end{bmatrix}$$\nMit $\\mathbf{v} = (0,1)$:\n$$A_2 = \\begin{bmatrix}1&0&0&1\\\\2&1&1&2\\end{bmatrix}$$\n\nProbe für $A_1$ mit dem Aufpunkt: Zeile 1 ergibt $2+1-1-1 = 1$ ✓, Zeile 2 ergibt $4+0+0-2 = 2$ ✓. Für $\\mathbf{d}_1$ ergibt sich $(0,0)$, für $\\mathbf{d}_2$ ebenfalls $(0,0)$ ✓.\n\nKern von $A_1$ ist nicht größer: Aus $A_1\\mathbf{x} = \\mathbf{0}$ folgt\n$$(x_1+x_4)\\begin{bmatrix}1\\\\2\\end{bmatrix} + (x_2+x_3)\\begin{bmatrix}1\\\\0\\end{bmatrix} = \\mathbf{0}.$$\nDa $(1,2)$ und $(1,0)$ unabhängig sind, folgt $x_1 + x_4 = 0$ und $x_2 + x_3 = 0$. Also $\\mathbf{x} = x_1(1,0,0,-1) + x_2(0,1,-1,0)$. Das ist genau $\\mathrm{span}\\{\\mathbf{d}_1, \\mathbf{d}_2\\}$, und die dritte Richtung $(1,1,-1,-1)$ liegt darin. Für $A_2$ geht die Rechnung genauso.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Deine Abgabe ist vollständig und richtig.\n\n- **Redundanz erkannt:** Du hast gesehen, dass $(1,1,-1,-1) = \\mathbf{d}_1 + \\mathbf{d}_2$ gilt. Deshalb hast du trotz drei Parametern richtig $\\dim N(A) = 2$ und Rang $2$ bestimmt.\n- **Festgelegte Spalten:** Du hast den Raum $U$ von Aufpunkt und Kern als $\\{x_2 + x_3 = 0\\}$ beschrieben. Daraus folgt sauber: $\\mathbf{c}_1 = \\mathbf{c}_4 = \\mathbf{b}$ liegen fest, $\\mathbf{c}_2 = \\mathbf{c}_3$ liegen nur gemeinsam fest. Gut war auch, dass du $\\mathbf{e}_1$ und $\\mathbf{e}_4$ ausdrücklich als Kombination dargestellt und mit den Spaltengleichungen gegengeprüft hast.\n- **Konstruktion mit Kontrolle:** Deine Matrizen $A_1$ und $A_2$ stimmen beide. Der Nachweis, dass der Kern von $A_1$ nicht größer ist, ist lückenlos.\n\nZusammen mit der ersten Aufgabe hast du alle Teile des Themas gezeigt: Rang über die Kerndimension, redundante Richtungen, welche Spalten festliegen und dass der Kern nicht zu groß wird. **Dieses Lernziel ist nach meiner Einschätzung gemeistert und gespeichert.**\n\nMöchtest du weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 14.4,
+        "learner": 21.3
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung, das hilft mir sehr. Ich möchte gern weitermachen und habe heute noch Zeit für das nächste Thema.",
+      "coach": [
+        "Super, dann machen wir weiter!\n\nZuerst: In dieser Einheit sind gerade **2 Karteikarten** fällig. Wenn du willst, kannst du sie vorher kurz wiederholen.\n\nDanach kannst du eines dieser Themen beginnen:\n\n1. **Über einen invertierbaren Faktor lösen, ohne auszumultiplizieren:** Bei $B = CD$ mit invertierbarem $C$ gilt $N(B) = N(D)$. $B\\mathbf{x} = \\mathbf{b}$ löst du in zwei Schritten: erst $C\\mathbf{c} = \\mathbf{b}$ durch Vorwärtseinsetzen, dann $D\\mathbf{x} = \\mathbf{c}$.\n2. **Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen:** Bei einer allgemeinen Aussage entscheidest du, ob sie wahr ist. Wenn ja, begründest du sie für alle passenden Matrizen. Wenn nein, widerlegst du sie mit einem konkreten, überprüften Gegenbeispiel.\n\nMöchtest du mit den Karteikarten anfangen oder direkt eines der beiden Themen wählen?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 4.8,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich fange gern mit den Karteikarten an, danach möchte ich mit dem ersten Thema weitermachen: **Über einen invertierbaren Faktor lösen, ohne auszumultiplizieren**, da du es als ersten Schritt genannt hast.",
+      "coach": [
+        "Die Karteikarten sind jetzt in der eigenen Kartenansicht geöffnet: **Lernkarten · Teil I verbinden**, mit 2 fälligen Karten. Geh sie dort in Ruhe durch und bewerte dich selbst.\n\nWenn du fertig bist, sag mir kurz Bescheid. Dann starten wir mit **Über einen invertierbaren Faktor lösen, ohne auszumultiplizieren**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "37b3558d-5f18-5e77-bdbd-1c9c0693b69f",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 4.5,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit den beiden Lernkarten fertig. Wir können jetzt mit dem Thema **Über einen invertierbaren Faktor lösen, ohne auszumultiplizieren** starten.",
+      "coach": [
+        "Dein aktives Lernziel: Über einen invertierbaren Faktor lösen, ohne auszumultiplizieren\n\nDieses Thema verbindet drei Dinge, die du schon kannst: $A = LU$, die allgemeine Lösung $\\mathbf{x}_p + \\mathbf{x}_n$ und das blockweise Rechnen. Die Frage ist: Wenn eine Matrix schon als Produkt $B = CD$ vorliegt und $C$ invertierbar ist, warum soll man $CD$ dann noch ausmultiplizieren?\n\n**Idee 1: Der Nullraum.** Aus $B\\mathbf{x} = C(D\\mathbf{x}) = \\mathbf{0}$ folgt durch Multiplizieren mit $C^{-1}$, dass $D\\mathbf{x} = \\mathbf{0}$ ist. Umgekehrt folgt aus $D\\mathbf{x} = \\mathbf{0}$ sofort $B\\mathbf{x} = C\\mathbf{0} = \\mathbf{0}$. Also gilt\n$$N(CD) = N(D).$$\n\n**Idee 2: Lösen in zwei Schritten.** $B\\mathbf{x} = \\mathbf{b}$ ist dasselbe wie $C(D\\mathbf{x}) = \\mathbf{b}$:\n- Löse zuerst $C\\mathbf{c} = \\mathbf{b}$. Ist $C$ eine untere Dreiecksmatrix, geht das durch Vorwärtseinsetzen von oben nach unten.\n- Löse dann $D\\mathbf{x} = \\mathbf{c}$. Eine Nullzeile in $D$ verlangt, dass der passende Eintrag von $\\mathbf{c}$ null ist. Das ist die Lösbarkeitsbedingung.\n\n**Beispiel:**\n$$C = \\begin{bmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 0 & -3 & 1 \\end{bmatrix}, \\quad D = \\begin{bmatrix} 1 & 0 & 4 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 0 \\end{bmatrix}, \\quad \\mathbf{b} = \\begin{bmatrix} 2 \\\\ 5 \\\\ -3 \\end{bmatrix}$$\n\n- $C$ hat die Pivots $1, 1, 1$ und ist damit invertierbar. Also ist $N(B) = N(D)$, mit der Basislösung $(-4, 1, 1)$.\n- Vorwärtseinsetzen: $c_1 = 2$, dann $c_2 = 5 - 2\\cdot 2 = 1$, dann $c_3 = -3 + 3\\cdot 1 = 0$.\n- Die Nullzeile von $D$ verlangt $c_3 = 0$, das ist erfüllt. Aus $D\\mathbf{x} = (2, 1, 0)$ folgt $\\mathbf{x}_p = (2, 1, 0)$.\n- Allgemeine Lösung: $\\mathbf{x} = (2, 1, 0) + t(-4, 1, 1)$.\n\n**Jetzt du, zum Einstieg:**\n1. Für welches allgemeine $\\mathbf{b} = (b_1, b_2, b_3)$ ist $B\\mathbf{x} = \\mathbf{b}$ in diesem Beispiel lösbar? Gib die Bedingung als Gleichung in $b_1, b_2, b_3$ an.\n2. Warum braucht man, dass $C$ invertierbar ist? Finde ein Beispiel mit nicht invertierbarem $C$, bei dem $N(CD)$ echt größer ist als $N(D)$.\n\nWenn du möchtest, kannst du auch erst einmal nur deine Idee aufschreiben."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+              "frontierGoalIds": [
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 21.8,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Idee:** $B\\mathbf{x} = \\mathbf{b}$ zerfällt in $C\\mathbf{c} = \\mathbf{b}$ und $D\\mathbf{x} = \\mathbf{c}$. Die Lösbarkeit hängt dann nur an der Nullzeile von $D$.\n\n**1. Lösbarkeitsbedingung**\n\nVorwärtseinsetzen in $C\\mathbf{c} = \\mathbf{b}$:\n- Zeile 1: $c_1 = b_1$\n- Zeile 2: $2c_1 + c_2 = b_2$, also $c_2 = b_2 - 2b_1$\n- Zeile 3: $-3c_2 + c_3 = b_3$, also $c_3 = b_3 + 3c_2 = b_3 + 3b_2 - 6b_1$\n\nDie dritte Zeile von $D$ ist null. Deshalb muss $c_3 = 0$ gelten:\n$$-6b_1 + 3b_2 + b_3 = 0.$$\n\nProbe mit $\\mathbf{b} = (2,5,-3)$: $-12 + 15 - 3 = 0$ ✓. Das passt zum Beispiel, in dem $c_3 = 0$ herauskam.\n\nDie Bedingung sagt außerdem, dass der Spaltenraum von $B$ eine Ebene in $\\mathbf{R}^3$ ist. Der Rang ist 2, und das passt zu $\\dim N(B) = 1$.\n\n**2. Warum muss $C$ invertierbar sein?**\n\nDie Richtung $D\\mathbf{x} = \\mathbf{0} \\Rightarrow CD\\mathbf{x} = \\mathbf{0}$ gilt immer. Die Gegenrichtung braucht $C^{-1}$. Ist $C$ nicht invertierbar, kann $C$ einen Vektor $D\\mathbf{x} \\neq \\mathbf{0}$ auf $\\mathbf{0}$ schicken.\n\nGegenbeispiel:\n$$C = \\begin{bmatrix}1&0\\\\0&0\\end{bmatrix},\\quad D = \\begin{bmatrix}0&1\\\\1&0\\end{bmatrix},\\quad CD = \\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}.$$\n\n- $D$ ist invertierbar, denn es vertauscht nur die Koordinaten. Also ist $N(D) = \\{\\mathbf{0}\\}$.\n- $CD\\mathbf{x} = (x_2, 0)$. Das ist null genau für $x_2 = 0$, also $N(CD) = \\mathrm{span}\\{(1,0)\\}$.\n\nDamit ist $N(CD)$ mit Dimension 1 echt größer als $N(D)$ mit Dimension 0. Konkret gilt für $\\mathbf{x} = (1,0)$: $D\\mathbf{x} = (0,1) \\neq \\mathbf{0}$, aber $C(0,1) = (0,0)$. Dieser Vektor wird von $C$ vernichtet.\n\nStimmt das so?",
+      "coach": [
+        "Ja, beides stimmt.\n\n**Zu 1.** Das Vorwärtseinsetzen ist sauber, und die Bedingung $-6b_1 + 3b_2 + b_3 = 0$ ist richtig. Die Probe mit dem Beispiel-$\\mathbf{b}$ passt. Gut ist auch deine Deutung: Der Spaltenraum ist eine Ebene, der Rang ist 2, und das passt zu $\\dim N(B) = 1$.\n\n**Zu 2.** Du hast genau erkannt, welche Richtung $C^{-1}$ braucht. Dein Gegenbeispiel ist korrekt und mit dem Vektor $(1,0)$ schön konkret gezeigt: $D$ schickt ihn auf einen Vektor ungleich null, den $C$ dann vernichtet.\n\n**Diese Aufgabe** ist damit gelöst. Für das ganze Lernziel fehlen noch zwei Punkte:\n- Die Methode an neuen Zahlen ganz selbst durchführen, also Nullraum **und** allgemeine Lösung bestimmen.\n- Einen **Block-Faktor** als invertierbaren Faktor nutzen.\n\nDafür eine neue Aufgabe. Wichtig: Nichts ausmultiplizieren!\n\n**Aufgabe.** Sei $B = CD$ mit\n$$C = \\begin{bmatrix} 1 & 0 & 0 \\\\ -1 & 1 & 0 \\\\ 2 & 3 & 1 \\end{bmatrix}, \\qquad D = \\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 0 & 0 & 1 & -2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}, \\qquad \\mathbf{b} = \\begin{bmatrix} 3 \\\\ -2 \\\\ 9 \\end{bmatrix}.$$\n\n1. Begründe, warum $N(B) = N(D)$ gilt, und gib eine Basis von $N(B)$ an.\n2. Prüfe, ob $B\\mathbf{x} = \\mathbf{b}$ lösbar ist. Wenn ja, gib die allgemeine Lösung an.\n3. Sei $I$ die $3 \\times 3$-Einheitsmatrix und\n$$M = \\begin{bmatrix} D & 0 \\\\ 3D & D \\end{bmatrix}.$$\nDiese Matrix hat die Größe $6 \\times 8$. Finde einen invertierbaren Block-Faktor $E$, der $M$ in eine Blockdiagonalmatrix überführt. Begründe, warum $E$ invertierbar ist und warum $N(M) = N(EM)$ gilt. Gib dann eine Basis von $N(M)$ an."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 13.9,
+        "learner": 10.4
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Vorbemerkung:** $C$ ist untere Dreiecksmatrix mit Pivots $1,1,1$, also invertierbar. $D$ steht schon in Treppenform: Pivotspalten 1 und 3, freie Spalten 2 und 4.\n\n**1. Nullraum**\n\nAus $B\\mathbf{x} = C(D\\mathbf{x}) = \\mathbf{0}$ folgt mit $C^{-1}$, dass $D\\mathbf{x} = \\mathbf{0}$ gilt. Umgekehrt folgt aus $D\\mathbf{x} = \\mathbf{0}$ sofort $B\\mathbf{x} = C\\mathbf{0} = \\mathbf{0}$. Also ist $N(B) = N(D)$.\n\n$D\\mathbf{x} = \\mathbf{0}$ ergibt $x_1 = -2x_2 - x_4$ und $x_3 = 2x_4$. Mit den freien Variablen $x_2$ und $x_4$ erhalte ich die Basis\n$$\\mathbf{d}_1 = (-2,1,0,0),\\qquad \\mathbf{d}_2 = (-1,0,2,1).$$\nProbe für $\\mathbf{d}_2$: Zeile 1 ergibt $-1+0+0+1 = 0$ ✓, Zeile 2 ergibt $2-2 = 0$ ✓. Für $\\mathbf{d}_1$: $-2+2 = 0$ ✓ und $0$ ✓. Also $\\dim N(B) = 2$ und Rang $B = 2$.\n\n**2. Lösbarkeit und allgemeine Lösung**\n\nVorwärtseinsetzen in $C\\mathbf{c} = \\mathbf{b}$:\n- $c_1 = 3$\n- $-c_1 + c_2 = -2$, also $c_2 = 1$\n- $2c_1 + 3c_2 + c_3 = 9$, also $6 + 3 + c_3 = 9$, also $c_3 = 0$\n\nDie Nullzeile von $D$ verlangt $c_3 = 0$. Das ist erfüllt, also ist das System lösbar.\n\nNun $D\\mathbf{x} = (3,1,0)$, das heißt $x_1 + 2x_2 + x_4 = 3$ und $x_3 - 2x_4 = 1$. Mit $x_2 = x_4 = 0$ erhalte ich $\\mathbf{x}_p = (3,0,1,0)$. Probe: Zeile 1 ergibt $3$ ✓, Zeile 2 ergibt $1$ ✓.\n\n$$\\mathbf{x} = \\begin{bmatrix}3\\\\0\\\\1\\\\0\\end{bmatrix} + s\\begin{bmatrix}-2\\\\1\\\\0\\\\0\\end{bmatrix} + t\\begin{bmatrix}-1\\\\0\\\\2\\\\1\\end{bmatrix}$$\n\n**3. Blockmatrix**\n\nIch wähle\n$$E = \\begin{bmatrix} I & 0 \\\\ -3I & I \\end{bmatrix}.$$\nDann gilt\n$$EM = \\begin{bmatrix} I\\cdot D + 0 & 0 \\\\ -3D + 3D & D \\end{bmatrix} = \\begin{bmatrix} D & 0 \\\\ 0 & D \\end{bmatrix}.$$\n\n$E$ ist invertierbar, denn\n$$E^{-1} = \\begin{bmatrix} I & 0 \\\\ 3I & I \\end{bmatrix}.$$\nProbe: $E E^{-1}$ hat unten links $-3I + 3I = 0$, sonst Einheitsblöcke, also $EE^{-1} = I_6$ ✓.\n\nZu $N(M) = N(EM)$: Aus $M\\mathbf{x} = \\mathbf{0}$ folgt $EM\\mathbf{x} = \\mathbf{0}$. Aus $EM\\mathbf{x} = \\mathbf{0}$ folgt durch Multiplikation mit $E^{-1}$, dass $M\\mathbf{x} = \\mathbf{0}$ gilt.\n\nFür $\\mathbf{x} = (\\mathbf{y}, \\mathbf{z})$ mit $\\mathbf{y}, \\mathbf{z} \\in \\mathbf{R}^4$ bedeutet $EM\\mathbf{x} = \\mathbf{0}$ genau $D\\mathbf{y} = \\mathbf{0}$ und $D\\mathbf{z} = \\mathbf{0}$. Also sind $\\mathbf{y}$ und $\\mathbf{z}$ beide Kombinationen von $\\mathbf{d}_1, \\mathbf{d}_2$. Eine Basis von $N(M)$ in $\\mathbf{R}^8$ ist\n$$(\\mathbf{d}_1, \\mathbf{0}),\\quad (\\mathbf{d}_2, \\mathbf{0}),\\quad (\\mathbf{0}, \\mathbf{d}_1),\\quad (\\mathbf{0}, \\mathbf{d}_2),$$\nalso\n$$(-2,1,0,0,0,0,0,0),\\ (-1,0,2,1,0,0,0,0),\\ (0,0,0,0,-2,1,0,0),\\ (0,0,0,0,-1,0,2,1).$$\n\nKontrolle: Die vier Vektoren sind unabhängig, denn die ersten beiden und die letzten beiden haben getrennte Träger. Also $\\dim N(M) = 4$. Das passt zu Rang $M = 2 + 2 = 4$ und $8 - 4 = 4$ ✓. Stichprobe mit $(\\mathbf{d}_1,\\mathbf{0})$: Der obere Teil ergibt $D\\mathbf{d}_1 = \\mathbf{0}$, der untere $3D\\mathbf{d}_1 + D\\mathbf{0} = \\mathbf{0}$ ✓.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Deine Abgabe ist vollständig und durchgehend richtig.\n\n- **Nullraum:** Du hast $N(B) = N(D)$ in beide Richtungen begründet und dabei $C^{-1}$ an der richtigen Stelle benutzt. Die Basis $(-2,1,0,0)$, $(-1,0,2,1)$ stimmt, die Proben auch.\n- **Allgemeine Lösung:** Das Vorwärtseinsetzen ergibt $\\mathbf{c} = (3,1,0)$. Die Nullzeile von $D$ hast du als Lösbarkeitsprüfung genutzt. $\\mathbf{x}_p = (3,0,1,0)$ und die allgemeine Lösung sind korrekt, und nichts wurde ausmultipliziert.\n- **Block-Faktor:** $E = \\begin{bmatrix} I & 0 \\\\ -3I & I \\end{bmatrix}$ ist genau der richtige Faktor. Du hast $E^{-1}$ angegeben, $N(M) = N(EM)$ sauber begründet und die vier Basisvektoren in $\\mathbf{R}^8$ richtig bestimmt. Gut ist auch die Kontrolle über $8 - 4 = 4$.\n\nZusammen mit der ersten Aufgabe hast du alle Teile des Themas gezeigt: $N(CD) = N(D)$ mit Begründung, warum $C$ invertierbar sein muss, Lösen in zwei Schritten mit Lösbarkeitsbedingung und Block-Faktoren. **Dieses Lernziel ist nach meiner Einschätzung gemeistert und gespeichert.**\n\nMöchtest du weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 8.6,
+        "learner": 16.8
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, für heute ist Schluss. Du hast zwei Lernziele gemeistert, und beide sind gespeichert. Starte beim nächsten Mal einfach wieder über „Lernen starten“ auf skillpilot.com. Bis bald!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 1.4
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst!\n\nZuerst: **2 Karteikarten** aus dieser Einheit sind heute fällig. Möchtest du die zuerst kurz wiederholen?\n\nDanach geht es mit diesem Lernziel weiter:\n\n**Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen**\nDu entscheidest bei einer allgemeinen Aussage über Matrizen, ob sie stimmt:\n- Ist sie **wahr**, brauchst du eine Begründung, die *jede* passende Matrix abdeckt.\n- Ist sie **falsch**, reicht *ein* konkretes, geprüftes Gegenbeispiel.\n\nMöchtest du mit den Karteikarten anfangen oder gleich mit dem neuen Lernziel?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 9.5
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich fange gern mit den Karteikarten an. Danach möchte ich mit dem Lernziel **Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen** weitermachen.",
+      "coach": [
+        "Deine Karteikarten-Übung **„Lernkarten · Teil I verbinden“** ist bereit: 2 Karten sind fällig. Du siehst und bewertest sie direkt in der Kartenansicht.\n\nSag mir Bescheid, wenn du fertig bist. Dann machen wir mit **„Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen“** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "37b3558d-5f18-5e77-bdbd-1c9c0693b69f",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 4.7,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich bin mit den beiden Lernkarten fertig. Wir können jetzt mit dem Lernziel **Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen** starten.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen\n\n**Worum geht's?** Eine Aussage wie „Für jede Matrix der Art X gilt Y“ kann auf zwei Arten entschieden werden:\n\n- **Wahr:** Du brauchst eine Begründung, die *jede* solche Matrix erfasst. Dabei nennst du eine bekannte Tatsache, z. B. „mehr als $n$ Vektoren im $\\mathbf{R}^n$ sind linear abhängig“ oder $\\dim N(A) = n - r$, und wendest sie an. Ein einzelnes Beispiel, für das die Aussage stimmt, beweist dagegen nichts.\n- **Falsch:** *Ein* konkretes Gegenbeispiel genügt. Du prüfst aber ausdrücklich: Erfüllt es alle Voraussetzungen? Und verletzt es die Schlussfolgerung? Kleine Matrizen mit vielen Nullen sind gute Kandidaten.\n\n**Kurzes Beispiel:** „Für alle $2\\times2$-Matrizen gilt $N(AB) = N(BA)$.“ Das ist falsch. Nimm\n$A = \\begin{bmatrix}1&4\\\\0&0\\end{bmatrix}$ und $B = \\begin{bmatrix}3&0\\\\1&0\\end{bmatrix}$. Dann ist $AB\\,(0,1) = (0,0)$, aber $BA\\,(0,1) = (12,4)$. Der Vektor $(0,1)$ liegt also in $N(AB)$, aber nicht in $N(BA)$.\n\n---\n\n**Deine erste Aufgabe:** Ist diese Aussage wahr oder falsch?\n\n> **Für jede $3 \\times 5$-Matrix $A$ enthält der Nullraum $N(A)$ einen Vektor $\\neq \\mathbf{0}$.**\n\nBegründe dein Urteil. Wenn sie wahr ist, mit einem Argument für *jede* $3\\times5$-Matrix. Wenn sie falsch ist, mit einem geprüften Gegenbeispiel.\n\nDu kannst auch erst einmal laut denken oder nachfragen, wenn dir ein Schritt unklar ist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "dac07628-86fb-5280-8764-a414cc136b59",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "dac07628-86fb-5280-8764-a414cc136b59",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 17.3,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Idee:** Die Aussage ist wahr. Eine $3\\times5$-Matrix hat 5 Spalten in $\\mathbf{R}^3$, und mehr als 3 Vektoren im $\\mathbf{R}^3$ sind linear abhängig.\n\n**Begründung für jede $3\\times5$-Matrix $A$:**\n- Der Rang ist höchstens die Zeilenzahl, also $r \\le 3$.\n- Es gilt $\\dim N(A) = n - r = 5 - r \\ge 5 - 3 = 2$.\n- Ein Raum mit Dimension mindestens 2 enthält Vektoren $\\neq \\mathbf{0}$. Also enthält $N(A)$ einen solchen Vektor.\n\n**Kontrolle an zwei Extremfällen:**\n- $A = 0$ (Rang 0): $N(A) = \\mathbf{R}^5$, dort gibt es viele Vektoren $\\neq \\mathbf{0}$ ✓.\n- $A = \\begin{bmatrix}1&0&0&0&0\\\\0&1&0&0&0\\\\0&0&1&0&0\\end{bmatrix}$ (Rang 3): $x_1 = x_2 = x_3 = 0$, $x_4, x_5$ frei. Also $N(A) = \\mathrm{span}\\{e_4, e_5\\}$ mit Dimension 2 ✓.\n\nDiese Beispiele dienen nur als Kontrolle. Der Beweis ist das Argument über $r \\le 3$ und $\\dim N(A) = 5 - r \\ge 2$.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt. **Diese Aufgabe** hast du sauber gelöst:\n\n- **Urteil richtig:** Die Aussage ist wahr.\n- **Begründung trägt für jede $3\\times5$-Matrix:** Aus $r \\le 3$ folgt $\\dim N(A) = 5 - r \\ge 2 > 0$. Damit enthält $N(A)$ einen Vektor $\\neq \\mathbf{0}$. Du nennst die verwendeten Tatsachen ausdrücklich, nämlich Rang ≤ Zeilenzahl und $\\dim N(A) = n - r$, und wendest sie richtig an.\n- **Auch deine erste Idee ist schon ein vollständiger Beweis:** 5 Spalten im $\\mathbf{R}^3$ sind linear abhängig. Es gibt also eine nichttriviale Kombination $x_1\\mathbf{a}_1 + \\dots + x_5\\mathbf{a}_5 = \\mathbf{0}$, und genau dieses $\\mathbf{x} \\neq \\mathbf{0}$ liegt in $N(A)$.\n- **Saubere Haltung:** Du nutzt die Extremfälle ausdrücklich nur als Kontrolle und nicht als Beweis. Genau so gehört es sich.\n\nGezeigt hast du damit die **„wahr + Begründung“-Seite**. Offen ist noch die andere Hälfte des Lernziels: eine falsche Aussage mit einem **konkreten, geprüften Gegenbeispiel** widerlegen.\n\nSollen wir direkt eine solche Aufgabe machen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "dac07628-86fb-5280-8764-a414cc136b59",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 8.1,
+        "learner": 5.9
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern. Dann machen wir direkt eine Aufgabe, bei der ich ein Gegenbeispiel finden und prüfen muss.",
+      "coach": [
+        "Hier ist deine Aufgabe:\n\n> **Sind $A$ und $B$ zwei $2 \\times 2$-Matrizen mit jeweils Rang $1$, so hat auch das Produkt $AB$ Rang $1$.**\n\nIst die Aussage wahr oder falsch? Wenn du sie für falsch hältst:\n\n1. Gib **konkrete Zahlen** für $A$ und $B$ an.\n2. **Prüfe die Voraussetzungen:** Haben $A$ und $B$ wirklich beide Rang $1$?\n3. **Prüfe die Schlussfolgerung:** Berechne $AB$ und zeige, dass sein Rang *nicht* $1$ ist.\n\nTipp aus dem Lernziel: Kleine Matrizen mit vielen Nullen sind gute erste Kandidaten."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "dac07628-86fb-5280-8764-a414cc136b59",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 4.8,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Idee:** Die Aussage ist falsch. Ich suche zwei Rang-1-Matrizen, deren Produkt die Nullmatrix ist. Dazu muss der Spaltenraum von $B$ im Nullraum von $A$ liegen.\n\n**1. Konkrete Matrizen**\n$$A = \\begin{bmatrix}1&0\\\\0&0\\end{bmatrix},\\qquad B = \\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}$$\n\n**2. Voraussetzungen prüfen**\n- $A$ hat genau einen Pivot (die 1 oben links) und eine Nullzeile, also Rang 1.\n- $B$ hat genau einen Pivot (die 1 unten rechts) und eine Nullzeile, also Rang 1.\n\n**3. Schlussfolgerung prüfen**\n$$AB = \\begin{bmatrix}1\\cdot0+0\\cdot0 & 1\\cdot0+0\\cdot1\\\\ 0\\cdot0+0\\cdot0 & 0\\cdot0+0\\cdot1\\end{bmatrix} = \\begin{bmatrix}0&0\\\\0&0\\end{bmatrix}$$\n\nDas ist die Nullmatrix mit Rang 0, nicht 1. Die Aussage ist also widerlegt.\n\n**Kontrolle über den Raum:** Die Spalte von $B$ ist $(0,1)$ und liegt im Spaltenraum von $B$. Es gilt $A(0,1)^T = (0,0)^T$, also liegt $(0,1)$ in $N(A)$. Deshalb vernichtet $A$ den ganzen Spaltenraum von $B$.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt genau so, und zwar vollständig:\n\n- **Urteil:** Die Aussage ist falsch. ✓\n- **Konkretes Gegenbeispiel** mit echten Zahlen. ✓\n- **Voraussetzungen geprüft:** $A$ und $B$ haben je genau einen Pivot, also Rang 1. ✓\n- **Schlussfolgerung verletzt:** $AB = 0$ hat Rang 0. Du hast es Eintrag für Eintrag nachgerechnet. ✓\n- **Bonus:** Du hast nicht einfach probiert, sondern dein Beispiel gezielt gebaut. Liegt $C(B)$ in $N(A)$, dann ist $AB = 0$. Genau dieses Denken über Unterräume macht Gegenbeispiele leicht zu finden.\n\nZusammen mit der ersten Aufgabe hast du beide Seiten gezeigt: eine wahre Aussage allgemein begründen und eine falsche Aussage mit einem geprüften Gegenbeispiel widerlegen. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist jetzt **als gemeistert gespeichert**. 🎉\n\nAls Nächstes steht die **„Prüfung zu Teil I“** an. Sollen wir weitermachen, oder möchtest du vorher noch Fragen zu diesem Thema klären?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "dac07628-86fb-5280-8764-a414cc136b59",
+            "savedMastery": 1,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "5e762d18-6464-5a7b-8343-f9920622deee"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 9,
+        "learner": 5.9
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern. Ich habe heute noch Zeit und möchte mit der **Prüfung zu Teil I** weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Prüfung zu Teil I\n\nSo läuft die Prüfung ab: wie eine schriftliche Klausur. Du bearbeitest alle Teile allein und gibst sie **einmal komplett** ab. Vorher prüfe oder bestätige ich nichts und gebe keine Hinweise. Es gibt **keine Zeitvorgabe**. Erreichbar sind **maximal 20 Punkte**.\n\n---\n\nDiese Prüfung verbindet die wichtigsten Ideen von Teil I. Antworte rückwärts, wo eine Frage nach einer Matrix oder einem Vektor mit einer vorgegebenen Eigenschaft fragt. Begründe deine Schritte anhand der Vektoren, Spalten, Blöcke, Faktoren oder Formate, auf die du dich stützt. Eine gemeinsame Begründung darf mehrere Antworten abdecken, wenn ihre Anwendung jeweils erkennbar ist. Schreib deinen Rechenweg auf.\n\nGleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n**1.** Das Gleichungssystem $A\\mathbf{x} = \\mathbf{b}$ mit $\\mathbf{b} = (6, -3, 9)$ und einer $3 \\times 3$-Matrix $A$ hat die allgemeine Lösung\n\n$$\\mathbf{x} = \\begin{bmatrix} -1 \\\\ 2 \\\\ 0 \\end{bmatrix} + c\\begin{bmatrix} 2 \\\\ -1 \\\\ 0 \\end{bmatrix} + d\\begin{bmatrix} 0 \\\\ 1 \\\\ -2 \\end{bmatrix}$$\n\nfür alle Zahlen $c$ und $d$.\n\n- Bestimme $A$ aus den Beziehungen, die diese Vektoren zwischen ihren Spalten liefern.\n- Prüfe dein $A$ mit den drei Vektoren. Begründe mit dem Rang deines $A$ und der linearen Unabhängigkeit der beiden Nullraumvektoren, warum $N(A)$ keinen Vektor außerhalb ihrer Ebene enthält.\n\nEine zweite $3 \\times 3$-Matrix $B$ hat die allgemeine Lösung $(-1, 2, 0) + c(2, -1, 0)$ für $B\\mathbf{x} = \\mathbf{b}$ mit demselben $\\mathbf{b}$.\n\n- Welche Spalten von $B$ legen diese Angaben fest?\n- Wähle zwei verschiedene dritte Spalten und konstruiere damit zwei konkrete Matrizen $B$.\n- Prüfe für deine Matrizen die rechte Seite und belege, dass **genau** die angegebene Gerade die Lösungsmenge ist. Eine gemeinsame Begründung für beide Wahlen ist möglich.\n- Charakterisiere alle erlaubten dritten Spalten und zeige, was eine ausgeschlossene Wahl mit dem Nullraum macht.\n\n**2.** Sei $B = CD$ mit\n\n$$C = \\begin{bmatrix} 2 & 0 & 0 \\\\ -1 & 1 & 0 \\\\ 3 & -2 & 1 \\end{bmatrix}, \\qquad D = \\begin{bmatrix} 1 & 3 & -2 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$$\n\nMultipliziere $C$ und $D$ nicht aus.\n\n- Bestimme $N(B)$ aus den Faktoren als Menge aller Linearkombinationen von Basislösungen. Begründe, warum deine Antwort $N(B)$ ist, einschließlich der Begründung, warum $C$ invertierbar ist.\n- Leite aus den Faktoren die allgemeine Lösung von $B\\mathbf{x} = (6, -4, 11)$ her.\n- Bestimme für ein allgemeines $\\mathbf{b} = (b_1, b_2, b_3)$ aus den Faktoren den Vektor, dem $D\\mathbf{x}$ gleich sein muss.\n- Für welche $\\mathbf{b}$ ist $B\\mathbf{x} = \\mathbf{b}$ lösbar? Gib die Bedingung als eine Gleichung an. Begründe aus den Faktoren, warum sie notwendig ist und warum sie genügt.\n- Gib ein $\\mathbf{b}$ an, das sie verletzt, und prüfe es.\n\nSei nun\n\n$$A = \\begin{bmatrix} 2 & -6 & 1 \\\\ 1 & -3 & 2 \\end{bmatrix}, \\qquad M = \\begin{bmatrix} A & A \\\\ 0 & A \\end{bmatrix}$$\n\nArbeite mit Blöcken und schreibe $M$ nicht als $4 \\times 6$-Matrix aus.\n\n- Gib eine invertierbare Blockmatrix $F$ mit $FM = \\begin{bmatrix} A & 0 \\\\ 0 & A \\end{bmatrix}$ an und prüfe $FM$ blockweise.\n- Warum haben $M$ und $\\begin{bmatrix} A & 0 \\\\ 0 & A \\end{bmatrix}$ denselben Nullraum?\n- Begründe, warum $F$ invertierbar ist.\n- Bestimme die Basislösung von $A$ und aus ihr die Basislösungen von $M$.\n\n**3.** Entscheide für jede Aussage, ob sie wahr oder falsch ist.\n\n- Eine wahre Aussage braucht eine Begründung, die die verwendete, früher gelernte Tatsache nennt und jeden Fall erfasst.\n- Widerlege jede falsche Aussage mit einem eigenen konkreten Zahlenbeispiel, zum Beispiel einer Matrix mit Zahlen. Prüfe daran sowohl die Voraussetzungen als auch das Scheitern der behaupteten Folgerung.\n- Bei den Größenfragen darf eine passende allgemeine Konstruktion mehrfach verwendet werden.\n- In (c) darfst du für den Zusammenhang jede Kante in beiden Richtungen durchlaufen. Die Inzidenzmatrix hat eine Zeile für jede Kante und eine Spalte für jeden Knoten. Die Zeile einer Kante hat $-1$ in der Spalte ihres Anfangsknotens, $+1$ in der Spalte ihres Endknotens und sonst Nullen.\n\n(a) Hat $A\\mathbf{x} = \\mathbf{b}$ zwei verschiedene Lösungen, so hat das Gleichungssystem unendlich viele Lösungen.\n\n(b) Haben zwei $m \\times n$-Matrizen $A$ und $B$ denselben Spaltenraum, so haben für jedes $\\mathbf{b}$ die Gleichungssysteme $A\\mathbf{x} = \\mathbf{b}$ und $B\\mathbf{x} = \\mathbf{b}$ dieselben Lösungen.\n\n(c) Ist $A$ die Inzidenzmatrix eines zusammenhängenden gerichteten Graphen mit vier Knoten und fünf Kanten, so hat jede $4 \\times 3$-Matrix $B$ mit $AB = 0$ höchstens den Rang $1$, und alle diese Matrizen $B$ bilden im Raum aller $4 \\times 3$-Matrizen einen Unterraum der Dimension $3$.\n\n(d) Keine $3 \\times 3$-Matrix $A$ hat $C(A) = N(A)$.\n\n(e) Keine $4 \\times 4$-Matrix $A$ hat $C(A) = N(A)$.\n\nFür welche positiven ganzen Zahlen $n$ gibt es schließlich eine $n \\times n$-Matrix $A$ mit $C(A) = N(A)$? Begründe, warum kein anderes $n$ funktioniert und wie man für jedes dieser $n$ eine solche Matrix baut.\n\n---\n\nNimm dir so viel Zeit, wie du brauchst. Wenn du fertig bist, schick mir deine vollständige Abgabe. Dann bewerte ich alles zusammen. Viel Erfolg! 💪"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 15
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 27.7,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Prüfung zu Teil I: meine Abgabe**\n\n## Aufgabe 1\n\n**Matrix A.** Die Spalten seien $\\mathbf{c}_1,\\mathbf{c}_2,\\mathbf{c}_3$.\n- Kernrichtung $(2,-1,0)$: $2\\mathbf{c}_1-\\mathbf{c}_2=\\mathbf{0}$, also $\\mathbf{c}_2=2\\mathbf{c}_1$.\n- Kernrichtung $(0,1,-2)$: $\\mathbf{c}_2-2\\mathbf{c}_3=\\mathbf{0}$, also $\\mathbf{c}_3=\\tfrac12\\mathbf{c}_2=\\mathbf{c}_1$.\n- Aufpunkt $(-1,2,0)$: $-\\mathbf{c}_1+2\\mathbf{c}_2=\\mathbf{b}$, also $3\\mathbf{c}_1=\\mathbf{b}$ und $\\mathbf{c}_1=(2,-1,3)$. Damit $\\mathbf{c}_2=(4,-2,6)$ und $\\mathbf{c}_3=(2,-1,3)$.\n\n$$A=\\begin{bmatrix}2&4&2\\\\-1&-2&-1\\\\3&6&3\\end{bmatrix}$$\n\n**Probe.**\n- $A\\mathbf{x}_p=-\\mathbf{c}_1+2\\mathbf{c}_2=(-2+8,\\,1-4,\\,-3+12)=(6,-3,9)$ ✓\n- $A(2,-1,0)=2\\mathbf{c}_1-\\mathbf{c}_2=\\mathbf{0}$ ✓\n- $A(0,1,-2)=\\mathbf{c}_2-2\\mathbf{c}_3=\\mathbf{0}$ ✓\n\n**Warum der Kern nicht größer ist.** Alle Spalten sind Vielfache von $(2,-1,3)$, also ist Rang $A=1$ und $\\dim N(A)=3-1=2$. Die Vektoren $(2,-1,0)$ und $(0,1,-2)$ liegen in $N(A)$. Sie sind unabhängig, denn der erste hat dritte Komponente 0 und der zweite nicht, und sie sind keine Vielfachen voneinander. Zwei unabhängige Vektoren in einem 2-dimensionalen Raum bilden eine Basis. Also ist $N(A)$ genau ihre Ebene.\n\n**Matrix B.**\n- Kernrichtung $(2,-1,0)$: $\\mathbf{c}_2=2\\mathbf{c}_1$.\n- Aufpunkt: $-\\mathbf{c}_1+2\\mathbf{c}_2=3\\mathbf{c}_1=\\mathbf{b}$.\n- Festgelegt sind also $\\mathbf{c}_1=(2,-1,3)$ und $\\mathbf{c}_2=(4,-2,6)$. Die dritte Spalte $\\mathbf{c}_3$ ist frei, denn $\\mathbf{x}_p$ und $(2,-1,0)$ liegen beide in der Ebene $x_3=0$ und $\\mathbf{e}_3$ nicht.\n\nZwei Wahlen:\n$$B_1=\\begin{bmatrix}2&4&1\\\\-1&-2&0\\\\3&6&0\\end{bmatrix}\\ (\\mathbf{c}_3=(1,0,0)),\\qquad B_2=\\begin{bmatrix}2&4&0\\\\-1&-2&1\\\\3&6&0\\end{bmatrix}\\ (\\mathbf{c}_3=(0,1,0))$$\n\n**Rechte Seite.** Für beide gilt $B(-1,2,0)=-\\mathbf{c}_1+2\\mathbf{c}_2=(6,-3,9)$ ✓. Ebenso gilt $B(2,-1,0)=2\\mathbf{c}_1-\\mathbf{c}_2=\\mathbf{0}$ ✓.\n\n**Genau die Gerade.** Sei $B\\mathbf{x}=\\mathbf{0}$. Dann ist $x_1\\mathbf{c}_1+x_2\\cdot2\\mathbf{c}_1+x_3\\mathbf{c}_3=(x_1+2x_2)\\mathbf{c}_1+x_3\\mathbf{c}_3=\\mathbf{0}$. Sind $\\mathbf{c}_1,\\mathbf{c}_3$ unabhängig, folgt $x_3=0$ und $x_1=-2x_2$, also $\\mathbf{x}=-x_2(2,-1,0)$. Für $(1,0,0)$ und $(0,1,0)$ ist das erfüllt, denn beide sind keine Vielfachen von $(2,-1,3)$. Der Kern ist also genau die Gerade, und die Lösungsmenge ist $\\mathbf{x}_p+$ Gerade.\n\n**Erlaubte dritte Spalten.** Genau die $\\mathbf{c}_3$, die kein Vielfaches von $(2,-1,3)$ sind (Rang 2).\n\n**Ausgeschlossene Wahl.** Sei $\\mathbf{c}_3=\\lambda(2,-1,3)$, auch $\\lambda=0$. Dann ist $\\mathbf{x}=(-\\lambda,0,1)$ im Kern: $-\\lambda\\mathbf{c}_1+\\lambda\\mathbf{c}_1=\\mathbf{0}$. Dieser Vektor hat dritte Komponente 1 und liegt nicht auf der Geraden. Der Kern wird 2-dimensional und die Lösungsmenge zu groß.\n\n## Aufgabe 2\n\n**Nullraum.** $C$ ist untere Dreiecksmatrix mit Diagonale $2,1,1\\neq0$, also hat sie drei Pivots und ist invertierbar.\n\nAus $C(D\\mathbf{x})=\\mathbf{0}$ folgt mit $C^{-1}$, dass $D\\mathbf{x}=\\mathbf{0}$. Umgekehrt folgt aus $D\\mathbf{x}=\\mathbf{0}$, dass $CD\\mathbf{x}=\\mathbf{0}$. Also ist $N(B)=N(D)$.\n\n$D$ ist in Treppenform mit Pivotspalten 1 und 4 und freien Spalten 2 und 3. Aus $D\\mathbf{x}=\\mathbf{0}$ folgt $x_4=0$ und $x_1=-3x_2+2x_3$. Damit\n$$N(B)=\\{s(-3,1,0,0)+t(2,0,1,0)\\}.$$\n\n**Allgemeine Lösung für $\\mathbf{b}=(6,-4,11)$.** Vorwärtseinsetzen in $C\\mathbf{c}=\\mathbf{b}$:\n- $2c_1=6$, also $c_1=3$.\n- $-3+c_2=-4$, also $c_2=-1$.\n- $9+2+c_3=11$, also $c_3=0$.\n\nDie Nullzeile von $D$ verlangt $c_3=0$, das ist erfüllt. Aus $D\\mathbf{x}=(3,-1,0)$ folgt $x_4=-1$ und $x_1+3x_2-2x_3=3$. Mit $x_2=x_3=0$ ist $\\mathbf{x}_p=(3,0,0,-1)$.\n$$\\mathbf{x}=\\begin{bmatrix}3\\\\0\\\\0\\\\-1\\end{bmatrix}+s\\begin{bmatrix}-3\\\\1\\\\0\\\\0\\end{bmatrix}+t\\begin{bmatrix}2\\\\0\\\\1\\\\0\\end{bmatrix}$$\n\n**Allgemeines $\\mathbf{b}$.** $D\\mathbf{x}=\\mathbf{c}$ mit $C\\mathbf{c}=\\mathbf{b}$:\n- $c_1=\\tfrac{b_1}{2}$\n- $c_2=b_2+c_1=b_2+\\tfrac{b_1}{2}$\n- $c_3=b_3-3c_1+2c_2=b_3+2b_2-\\tfrac{b_1}{2}$\n\nAlso muss $D\\mathbf{x}=\\left(\\tfrac{b_1}{2},\\ b_2+\\tfrac{b_1}{2},\\ b_3+2b_2-\\tfrac{b_1}{2}\\right)$ gelten.\n\n**Lösbarkeit.** Die Bedingung ist $c_3=0$, also\n$$-b_1+4b_2+2b_3=0.$$\n- Notwendig: Die dritte Zeile von $D$ ist null, also ist $(D\\mathbf{x})_3=0$ für jedes $\\mathbf{x}$. Es muss also $c_3=0$ gelten.\n- Hinreichend: Ist $c_3=0$, dann löst $x_1=c_1$, $x_4=c_2$, $x_2=x_3=0$ das System $D\\mathbf{x}=\\mathbf{c}$, und $C D\\mathbf{x}=C\\mathbf{c}=\\mathbf{b}$.\n\n**Verletzendes $\\mathbf{b}$.** $\\mathbf{b}=(2,0,0)$ ergibt $-2\\neq0$. Prüfung: $c_1=1$, $-1+c_2=0$ also $c_2=1$, $3-2+c_3=0$ also $c_3=-1$. Die Nullzeile von $D$ verlangt $0=-1$, also ist das System unlösbar.\n\n**Blockteil.** $M=\\begin{bmatrix}A&A\\\\0&A\\end{bmatrix}$ mit $A$ der Größe $2\\times3$, also ist $M$ eine $4\\times6$-Matrix. Ich wähle ($I=I_2$)\n$$F=\\begin{bmatrix}I&-I\\\\0&I\\end{bmatrix}.$$\n\n**Blockweise Prüfung.**\n$$FM=\\begin{bmatrix}I A-I\\cdot0 & IA-IA\\\\ 0\\cdot A+I\\cdot0 & IA\\end{bmatrix}=\\begin{bmatrix}A&0\\\\0&A\\end{bmatrix}\\ ✓$$\n\n**Gleicher Nullraum.** Aus $M\\mathbf{x}=\\mathbf{0}$ folgt $FM\\mathbf{x}=\\mathbf{0}$. Aus $FM\\mathbf{x}=\\mathbf{0}$ folgt durch Multiplikation mit $F^{-1}$, dass $M\\mathbf{x}=\\mathbf{0}$ gilt. Also ist $N(M)=N(FM)$.\n\n**$F$ invertierbar.** $F^{-1}=\\begin{bmatrix}I&I\\\\0&I\\end{bmatrix}$. Prüfung: $FF^{-1}=\\begin{bmatrix}I&I-I\\\\0&I\\end{bmatrix}=I_4$ ✓.\n\n**Basislösungen.** $A\\mathbf{x}=\\mathbf{0}$ lautet $2x_1-6x_2+x_3=0$ und $x_1-3x_2+2x_3=0$. Zeile 1 minus 2·Zeile 2 ergibt $-3x_3=0$, also $x_3=0$. Dann folgt $x_1=-3x_2$. Die Basislösung von $A$ ist $(-3,1,0)$, mit Rang $A=2$ und $\\dim N(A)=1$.\n\nFür $M$ gilt $(\\mathbf{y},\\mathbf{z})\\in N(M)\\iff A\\mathbf{y}=\\mathbf{0}$ und $A\\mathbf{z}=\\mathbf{0}$. Die Basislösungen sind\n$$(-3,1,0,0,0,0),\\qquad(0,0,0,-3,1,0).$$\nEs ist $\\dim N(M)=2$. Das passt zu Rang $M=4$ und $6-4=2$.\n\n## Aufgabe 3\n\n**(a) Wahr.** Seien $\\mathbf{x}_1\\neq\\mathbf{x}_2$ Lösungen. Dann ist $\\mathbf{z}=\\mathbf{x}_1-\\mathbf{x}_2\\neq\\mathbf{0}$ und $A\\mathbf{z}=\\mathbf{b}-\\mathbf{b}=\\mathbf{0}$, also $\\mathbf{z}\\in N(A)$. Jedes $\\mathbf{x}_1+t\\mathbf{z}$ ist eine Lösung, und für verschiedene $t$ sind diese Vektoren verschieden. Es gibt also unendlich viele Lösungen. Verwendet wird die Tatsache $\\mathbf{x}=\\mathbf{x}_p+\\mathbf{x}_n$.\n\n**(b) Falsch.** Sei $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$, $B=\\begin{bmatrix}2&0\\\\0&0\\end{bmatrix}$, $\\mathbf{b}=(2,0)$.\n- Voraussetzung: Beide haben den Spaltenraum $\\mathrm{span}\\{(1,0)\\}$ ✓.\n- Folgerung scheitert: $A\\mathbf{x}=\\mathbf{b}$ hat die Lösungen $(2,x_2)$, aber $B\\mathbf{x}=\\mathbf{b}$ hat die Lösungen $(1,x_2)$. Zum Beispiel löst $(2,0)$ das erste System, aber $B(2,0)=(4,0)\\neq\\mathbf{b}$.\n\n**(c) Wahr.** $A$ ist $5\\times4$. Der Graph ist zusammenhängend, also ist Rang $A=4-1=3$ und $N(A)=\\mathrm{span}\\{(1,1,1,1)\\}$. Ein Weg zwischen zwei Knoten, in beiden Richtungen durchlaufen, zeigt: Aus $A\\mathbf{x}=\\mathbf{0}$ folgt $x_j-x_i=0$ entlang jeder Kante, also sind alle $x_i$ gleich.\n\n$AB=0$ bedeutet, dass jede der 3 Spalten von $B$ in $N(A)$ liegt, also $\\lambda_j(1,1,1,1)^T$. Damit ist $B=\\mathbf{1}\\mathbf{r}^T$ mit $\\mathbf{r}=(\\lambda_1,\\lambda_2,\\lambda_3)$. Alle Spalten sind Vielfache eines Vektors, also ist der Rang $\\le1$. Die Matrizen $B$ entsprechen eindeutig den Vektoren $\\mathbf{r}\\in\\mathbf{R}^3$ und bilden einen Unterraum der Dimension 3.\n\n**(d) Wahr.** Aus $C(A)=N(A)$ folgt $r=\\dim C(A)=\\dim N(A)=3-r$, also $2r=3$. Das ist für ganzes $r$ unmöglich. Verwendet wird $\\dim N(A)=n-r$.\n\n**(e) Falsch.** Sei\n$$A=\\begin{bmatrix}0&0&1&0\\\\0&0&0&1\\\\0&0&0&0\\\\0&0&0&0\\end{bmatrix}.$$\n- $C(A)=\\mathrm{span}\\{\\mathbf{e}_1,\\mathbf{e}_2\\}$, denn die Spalten sind $\\mathbf{0},\\mathbf{0},\\mathbf{e}_1,\\mathbf{e}_2$.\n- $A\\mathbf{x}=(x_3,x_4,0,0)=\\mathbf{0}$ genau für $x_3=x_4=0$, also $N(A)=\\mathrm{span}\\{\\mathbf{e}_1,\\mathbf{e}_2\\}$.\n\nDamit gilt $C(A)=N(A)$, die Behauptung ist widerlegt.\n\n**Für welche $n$?** Es geht genau für gerade $n$.\n- **Notwendig:** Aus $C(A)=N(A)$ folgt $r=n-r$, also $n=2r$, und damit ist $n$ gerade.\n- **Konstruktion:** Für $n=2k$ nehme $A=\\begin{bmatrix}0&I_k\\\\0&0\\end{bmatrix}$ mit $k\\times k$-Blöcken. Die Spalten sind $k$-mal $\\mathbf{0}$ und dann $\\mathbf{e}_1,\\dots,\\mathbf{e}_k$, also $C(A)=\\mathrm{span}\\{\\mathbf{e}_1,\\dots,\\mathbf{e}_k\\}$. Aus $A\\mathbf{x}=(x_{k+1},\\dots,x_{2k},0,\\dots,0)=\\mathbf{0}$ folgt $x_{k+1}=\\dots=x_{2k}=0$, also ist $N(A)$ dasselbe $\\mathrm{span}\\{\\mathbf{e}_1,\\dots,\\mathbf{e}_k\\}$.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: **19,75 von 20 Punkten – bestanden** 🎉\n\nNach meiner Bewertung hast du die **Prüfung zu Teil I bestanden**. Sie ist jetzt **als gemeistert gespeichert**.\n\n## Aufgabe 1 – 7,5 / 7,5\n- **Spaltenbeziehungen und $A$** (0,5 + 1,25): Du hast $\\mathbf{c}_2 = 2\\mathbf{c}_1$ und $\\mathbf{c}_3 = \\mathbf{c}_1$ aus den Kernvektoren abgelesen und dann $3\\mathbf{c}_1 = \\mathbf{b}$ benutzt. Genau so war es gedacht. ✓\n- **Proben und „Kern nicht größer“** (1,5): Du hast alle drei Proben gerechnet. Außerdem hast du mit $r = 1$, $\\dim N(A) = 2$ und den zwei unabhängigen Vektoren eine Basis begründet. ✓\n- **Festgelegte Spalten von $B$** (0,25) ✓\n- **Zwei Matrizen $B$ mit genau der Geraden** (3,75): Deine gemeinsame Begründung ist stark. Du zeigst $(x_1+2x_2)\\mathbf{c}_1 + x_3\\mathbf{c}_3 = \\mathbf{0}$, und wenn $\\mathbf{c}_1, \\mathbf{c}_3$ unabhängig sind, folgt $x_3 = 0$ und $x_1 = -2x_2$. Damit sind beide Wahlen abgedeckt, sogar die ganze Familie. ✓\n- **Ausgeschlossene Spalten** (0,25): Du nennst die Vielfachen $\\lambda(2,-1,3)$ einschließlich $0$ und den zusätzlichen Kernvektor $(-\\lambda, 0, 1)$. ✓\n\n## Aufgabe 2 – 5,25 / 5,5\n- **$C$ invertierbar und $N(B) = N(D)$** (0,25) ✓\n- **Basislösungen von $D$** (0,25) ✓\n- **Vorwärtseinsetzen $\\mathbf{c} = (3,-1,0)$ und allgemeine Lösung** (0,25 + 0,5) ✓\n- **Allgemeiner Vektor $\\mathbf{c}$** (0,25) ✓\n- **Lösbarkeitsbedingung $-b_1+4b_2+2b_3=0$** (3,5): Du begründest beide Richtungen, die Rückrichtung mit einem expliziten Urbild. Dein Gegenbeispiel $(2,0,0)$ ist korrekt geprüft. ✓\n- **Blockmatrix $F$** (0,25): Du gibst $F$ an, prüfst $FM$ blockweise und zeigst $F^{-1}$. ✓\n- **Basislösungen von $M$** (0 / 0,25): Hier steckt der einzige Fehler, ein **Vorzeichenfehler**. Aus $x_3 = 0$ folgt mit Zeile 2: $x_1 - 3x_2 = 0$, also $x_1 = +3x_2$. Die Basislösung ist deshalb $(3, 1, 0)$ und nicht $(-3, 1, 0)$. Probe: $A(-3,1,0) = (-12, -6) \\neq \\mathbf{0}$. Der Gedankengang selbst ist richtig: $N(M) = N(FM)$, zwei Kopien von $N(A)$, je ein Block. Richtig wären $(3,1,0,0,0,0)$ und $(0,0,0,3,1,0)$. Der Fehler kostet nur diesen Schritt.\n\n## Aufgabe 3 – 7 / 7\n- **(a) wahr** (0,25): Die Differenz zweier Lösungen liegt im Nullraum, und du nennst die verwendete Tatsache. ✓\n- **(b) falsch** (2,75): $\\mathrm{diag}(1,0)$ und $\\mathrm{diag}(2,0)$ haben denselben Spaltenraum. Die Lösungsmengen unterscheiden sich, das zeigst du mit $(2,0)$. ✓ Die Musterlösung nimmt $I$ und $2I$. Dein Beispiel ist genauso gut.\n- **(c) wahr** (0,75): Du leitest den Kern $\\mathrm{span}\\{(1,1,1,1)\\}$ über Wege im Graphen her. Daraus folgen $B = \\mathbf{1}\\mathbf{r}^T$, Rang $\\le 1$ und Dimension 3. ✓ Für noch mehr Strenge könntest du ausdrücklich sagen, dass Summen und Vielfache von $\\mathbf{1}\\mathbf{r}^T$ wieder diese Form haben, also ein Unterraum entsteht.\n- **(d) wahr** (0,25): $2r = 3$ ist unmöglich. ✓\n- **(e) falsch** (2,75): Deine $4\\times4$-Matrix ist korrekt geprüft. Spaltenraum und Kern sind beide $\\mathrm{span}\\{\\mathbf{e}_1, \\mathbf{e}_2\\}$. ✓\n- **Gerade $n$** (0,25): Du zeigst die Notwendigkeit über $n = 2r$ und baust für jedes gerade $n$ die Konstruktion $\\begin{bmatrix}0 & I_k\\\\0&0\\end{bmatrix}$. ✓ Das ist sogar eleganter als die Blockdiagonal-Konstruktion der Musterlösung.\n\n---\n\n**Stand deines Personal Curriculums:** Eigene Nachweise an Lernzielen (43/160), bestandene Pflichtprüfungen (1/38), fachlich angerechnete Ziele (0), entfallene Vorbereitung (0), offene Zielpflichten (117).\n\nDamit hast du alle Lernziele in deinem aktuellen Lernbereich abgeschlossen. Möchtest du noch etwas zur Prüfung besprechen, etwa den Vorzeichenfehler? Oder sollen wir einen neuen Lernbereich für dich auswählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+            "expectedStateVersion": 15,
+            "language": "de",
+            "earnedPoints": 19.75
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+            "savedMastery": 1,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist die Basislösung von A in Aufgabe 2: $(-3,1,0)$ statt $(3,1,0)$ (Vorzeichenfehler bei $x_1=3x_2$); die Basislösungen von M folgen damit folgerichtig.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 42.6,
+        "learner": 67.6
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung, das hilft mir sehr. Eine offene Frage habe ich noch zum Vorzeichenfehler: Ich habe $x_1 - 3x_2 = 0$ falsch aufgelöst. Ist es richtig, dass $x_1 = 3x_2$ gilt und die Basislösung $(3,1,0)$ ist? Probe: $A(3,1,0) = (6-6,\\ 3-3) = (0,0)$ ✓. Dann sind die Basislösungen von $M$ $(3,1,0,0,0,0)$ und $(0,0,0,3,1,0)$.\n\nDanach möchte ich gern weiterlernen und einen neuen Lernbereich beginnen.",
+      "coach": [
+        "Ja, genau richtig. Aus $x_1 - 3x_2 = 0$ folgt $x_1 = 3x_2$. Mit $x_2 = 1$ ist die Basislösung $(3, 1, 0)$, und deine Probe $A(3,1,0) = (0,0)$ bestätigt das. Die Basislösungen von $M$ sind damit $(3,1,0,0,0,0)$ und $(0,0,0,3,1,0)$: in jedem Block eine Kopie von $(3,1,0)$, im anderen Block Nullen. 👍\n\n---\n\n**Zum Weiterlernen:** In deiner Einheit ist gerade **1 Karteikarte** fällig. Möchtest du die zuerst kurz wiederholen?\n\nDanach kannst du einen neuen Lernbereich wählen. Da du Teil I gerade mit der Prüfung abgeschlossen hast, bieten sich diese an:\n\n- **Teil II · Orthogonalität, Determinanten und Eigenwerte** (der ganze Teil II)\n- **Orthogonale Vektoren und Unterräume** (der Einstieg in Teil II)\n\nDaneben gibt es zum Beispiel noch:\n- den ganzen Kurs **Lineare Algebra**\n- **Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- einzelne Themen aus Teil I zum Vertiefen, etwa **Räume von Matrizen, Summen und Rang eins** oder **Ein Graph und seine Inzidenzmatrix**\n\nWenn du ein anderes Thema suchst, nenn es einfach. Ich schaue, ob es dabei ist.\n\nWas möchtest du: erst die Karteikarte, und welchen Lernbereich danach?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 10.1,
+        "learner": 4.8
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bestätigung. Ich möchte gern weiterlernen und fange zuerst mit der fälligen Karteikarte an. Danach möchte ich mit **Teil II · Orthogonalität, Determinanten und Eigenwerte** weitermachen, weil du es als ersten Bereich genannt hast.",
+      "coach": [
+        "Deine Karteikarte ist bereit: 1 Karte aus **„Lernkarten · Teil I verbinden“**. Du siehst und bewertest sie direkt in der Kartenansicht.\n\nSag mir Bescheid, wenn du fertig bist. Dann wechseln wir zu **Teil II · Orthogonalität, Determinanten und Eigenwerte**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "37b3558d-5f18-5e77-bdbd-1c9c0693b69f",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 16,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 5.4,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Wir können jetzt mit **Teil II · Orthogonalität, Determinanten und Eigenwerte** starten.",
+      "coach": [
+        "Dein aktives Lernziel: Einstieg in Teil II\n\nTeil I hast du abgeschlossen. Teil II beginnt mit einer neuen Frage:\n\n> **Wie findet man die beste Näherung, wenn es *keine* Lösung gibt, und welche Zahlen und Richtungen sagen das Wesentliche über eine Matrix?**\n\n**So ist Teil II aufgebaut:**\n\n1. **Orthogonalität und Projektionen:** Du projizierst auf Unterräume und passt Geraden an Messwerte an, auch wenn $A\\mathbf{x} = \\mathbf{b}$ eigentlich unlösbar ist. Dazu verschaffst du dir senkrechte Richtungen. Hier hilft dir dein Wissen über Spaltenraum und Nullraum direkt weiter.\n2. **Determinanten:** Eine Determinante ist eine einzige Zahl, die zeigt, ob eine quadratische Matrix invertierbar ist.\n3. **Eigenwerte und Eigenvektoren:** Mit ihnen sagst du viele Schritte auf einmal voraus, ohne jeden Schritt einzeln auszurechnen.\n\n**Am Ende** verbindet ein letzter Baustein Projektionen, Determinanten und Eigenwerte. Den Abschluss bildet die **Prüfung zu Teil II**, so wie du es gerade bei Teil I geschafft hast.\n\nWas spricht dich davon am meisten an? Vielleicht ist es die „beste Näherung ohne Lösung“ oder die Vorhersage vieler Schritte auf einmal. Oder gibt es etwas, das du dir unter einem der Punkte noch nicht vorstellen kannst?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "d2bba998-03f4-50f0-a566-f72539b4453d"
+            ],
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 18
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "aafe5810-dc5f-502d-8532-bf36bca29308"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "aafe5810-dc5f-502d-8532-bf36bca29308",
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 19
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 19,
+            "offer": {
+              "requiredAction": "orientActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "aafe5810-dc5f-502d-8532-bf36bca29308",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "aafe5810-dc5f-502d-8532-bf36bca29308",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 19
+      },
+      "seconds": {
+        "coach": 18.1,
+        "learner": 3.6
+      }
+    }
+  ]
+}

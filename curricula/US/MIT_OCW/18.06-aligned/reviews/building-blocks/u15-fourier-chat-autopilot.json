@@ -1,0 +1,1365 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "07506457-ee33-54ff-a79c-2b335a40f0ad",
+  "label": "u15-fourier",
+  "title": "Fourier: Reihen, Matrix und schnelle Transformation",
+  "taskId": "d2985512-5931-5a9b-a456-06c60181f95e",
+  "contentSha256": "sha256:4de0384219c08eb863b785832b6cb54109d4dce8bcd93acb5f45e104b4c1dc94",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendBuild": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+      "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "96f30cd1-5100-538d-8afb-34ce59bd8221",
+      "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d7420c0d-a0b1-547f-aadb-55047cc51350",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "4162f580-d1b3-5818-9123-099029c9750e",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+          "turn": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+          "turn": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "stoppedAtGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        14,
+        15
+      ],
+      "presentedInTurn": 14,
+      "taskCoverage": 1,
+      "handedInTurn": 15,
+      "evaluatedInTurn": 15,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.03,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        15
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 15,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:78368b224f7fc33de87ceef0c2194797d7baf25525317419758445d6800855f6",
+        "rubricRevision": "sha256:d0fa84d94596a43d94f50a974ce0d488617ba7e72890a1f95f534b9f62cb3292",
+        "fingerprint": "sha256:9feaaec5c7699174f6669bcac76201d9392f2b115fd9b0d40a738bf0c745f737",
+        "passedAt": "2026-12-21T08:34:53.256964Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        16,
+        17
+      ],
+      "nextGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 3,
+      "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 7,
+      "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 13,
+      "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 17,
+      "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "4162f580-d1b3-5818-9123-099029c9750e",
+      "focusGoalIds": [
+        "07506457-ee33-54ff-a79c-2b335a40f0ad"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4162f580-d1b3-5818-9123-099029c9750e": false,
+        "ac1720f0-c992-592b-83d2-79caf49217d8": false,
+        "20884d6a-05a0-536f-9ed2-dd489c04d09b": false
+      },
+      "closingTask": {
+        "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+      "focusGoalIds": [
+        "07506457-ee33-54ff-a79c-2b335a40f0ad"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4162f580-d1b3-5818-9123-099029c9750e": true,
+        "ac1720f0-c992-592b-83d2-79caf49217d8": true,
+        "20884d6a-05a0-536f-9ed2-dd489c04d09b": false
+      },
+      "closingTask": {
+        "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+      "focusGoalIds": [
+        "07506457-ee33-54ff-a79c-2b335a40f0ad"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4162f580-d1b3-5818-9123-099029c9750e": true,
+        "ac1720f0-c992-592b-83d2-79caf49217d8": true,
+        "20884d6a-05a0-536f-9ed2-dd489c04d09b": false
+      },
+      "closingTask": {
+        "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+      "focusGoalIds": [
+        "864ba1c6-4412-5295-a85c-6e57f4e05006"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4162f580-d1b3-5818-9123-099029c9750e": true,
+        "ac1720f0-c992-592b-83d2-79caf49217d8": true,
+        "20884d6a-05a0-536f-9ed2-dd489c04d09b": true
+      },
+      "closingTask": {
+        "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:78368b224f7fc33de87ceef0c2194797d7baf25525317419758445d6800855f6",
+            "rubricRevision": "sha256:d0fa84d94596a43d94f50a974ce0d488617ba7e72890a1f95f534b9f62cb3292",
+            "fingerprint": "sha256:9feaaec5c7699174f6669bcac76201d9392f2b115fd9b0d40a738bf0c745f737",
+            "passedAt": "2026-12-21T08:34:53.256964Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "4162f580-d1b3-5818-9123-099029c9750e": "Eine Funktion durch Projektionen in ihre Fourier-Reihe entwickeln",
+    "ac1720f0-c992-592b-83d2-79caf49217d8": "Die Fourier-Matrix aufstellen und mit $F_n^{\\mathrm H}F_n = nI$ invertieren",
+    "20884d6a-05a0-536f-9ed2-dd489c04d09b": "Schnell mit $F_n$ multiplizieren, indem du zweimal $F_{n/2}$ verwendest",
+    "d2985512-5931-5a9b-a456-06c60181f95e": "Abschlussaufgabe · Fourier: Reihen, Matrix und schnelle Transformation",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1": "Mit komplexen Zahlen rechnen",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "2110ccc4-c980-5557-8ed4-ae8c058f107d": "Matrizen blockweise multiplizieren",
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": "Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "96f30cd1-5100-538d-8afb-34ce59bd8221": "Die Projektionsmatrix für einen Spaltenraum aufstellen",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d02a25f0-ee57-5556-b8f5-815566cbaa6a": "Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d7420c0d-a0b1-547f-aadb-55047cc51350": "Mit orthonormalen oder orthogonalen Spalten projizieren",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "e67f23d0-1071-54cc-a792-6183efdd54db": "Zeigen, dass eine hermitesche Matrix reelle Eigenwerte und zu verschiedenen Eigenwerten orthogonale Eigenvektoren hat",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 2.0939,
+    "learnerUsd": 1.0931,
+    "totalUsd": 3.187
+  },
+  "durationSeconds": 400,
+  "startedAt": "2026-12-21T08:29:03.085Z",
+  "finishedAt": "2026-12-21T08:35:42.631Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Eine Funktion durch Projektionen in ihre Fourier-Reihe entwickeln\n\nHier hilft dir, dass du schon mit orthogonalen Spalten projizieren kannst. Fourier-Reihen sind genau dasselbe, nur sind die „Vektoren“ jetzt Funktionen auf $[0, 2\\pi]$.\n\n**Die Grundidee in drei Schritten:**\n\n1. **Skalarprodukt für Funktionen:** Statt $v_1w_1 + \\dots + v_nw_n$ addieren wir alle Produkte $f(x)g(x)$ auf:\n $$(f,g) = \\int_0^{2\\pi} f(x)g(x)\\,dx$$\n Integrale musst du dabei nie selbst ausrechnen.\n\n2. **Orthogonale Basis:** $1, \\cos x, \\sin x, \\cos 2x, \\sin 2x, \\dots$ stehen paarweise senkrecht aufeinander. Sie sind aber nicht normiert:\n $$\\lVert 1\\rVert^2 = 2\\pi, \\qquad \\lVert \\cos kx\\rVert^2 = \\lVert \\sin kx\\rVert^2 = \\pi$$\n\n3. **Koeffizient = Skalarprodukt geteilt durch Längenquadrat**, genau wie bei orthogonalen Spalten:\n $$a_0 = \\frac{(f,1)}{2\\pi}, \\qquad a_k = \\frac{(f,\\cos kx)}{\\pi}, \\qquad b_k = \\frac{(f,\\sin kx)}{\\pi}$$\n\nWenn du nur die ersten Glieder nimmst, ist die Teilsumme $p$ die **Projektion** von $f$, also die beste Näherung. Mit Pythagoras gilt:\n$$\\lVert p\\rVert^2 = 2\\pi a_0^2 + \\pi(a_1^2 + b_1^2 + \\dots), \\qquad \\lVert f-p\\rVert^2 = \\lVert f\\rVert^2 - \\lVert p\\rVert^2$$\n\n**Beispiel:** Gegeben sind $(f,1)=4\\pi$, $(f,\\cos x)=-6\\pi$, $(f,\\sin x)=2\\pi$ und $\\lVert f\\rVert^2 = 50\\pi$.\n- Daraus folgen $a_0 = 2$, $a_1 = -6$ und $b_1 = 2$, also $p = 2 - 6\\cos x + 2\\sin x$.\n- Das Längenquadrat ist $\\lVert p\\rVert^2 = 2\\pi\\cdot 4 + \\pi(36+4) = 48\\pi$.\n- Das Fehlerquadrat ist also $50\\pi - 48\\pi = 2\\pi$.\n\n---\n\n**Probier es selbst:** Von einem Signal $f$ kennst du\n$$(f,1) = 6\\pi,\\quad (f,\\cos x) = 3\\pi,\\quad (f,\\sin x) = -4\\pi,\\quad \\lVert f\\rVert^2 = 46\\pi.$$\n\na) Bestimme $a_0$, $a_1$ und $b_1$ und gib die beste Näherung $p$ aus $1, \\cos x, \\sin x$ an.\nb) Berechne $\\lVert p\\rVert^2$ und das Abstandsquadrat $\\lVert f - p\\rVert^2$.\n\nWenn dir ein Schritt unklar ist, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4162f580-d1b3-5818-9123-099029c9750e",
+              "frontierGoalIds": [
+                "ac1720f0-c992-592b-83d2-79caf49217d8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "4162f580-d1b3-5818-9123-099029c9750e",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 18.4
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich teile jeweils durch das Längenquadrat:\n- $a_0 = \\frac{(f,1)}{2\\pi} = \\frac{6\\pi}{2\\pi} = 3$\n- $a_1 = \\frac{(f,\\cos x)}{\\pi} = \\frac{3\\pi}{\\pi} = 3$\n- $b_1 = \\frac{(f,\\sin x)}{\\pi} = \\frac{-4\\pi}{\\pi} = -4$\n\nAlso ist $p = 3 + 3\\cos x - 4\\sin x$.\n\n**b)** \n$\\lVert p\\rVert^2 = 2\\pi\\cdot a_0^2 + \\pi(a_1^2 + b_1^2) = 2\\pi\\cdot 9 + \\pi(9+16) = 18\\pi + 25\\pi = 43\\pi$\n\n$\\lVert f-p\\rVert^2 = \\lVert f\\rVert^2 - \\lVert p\\rVert^2 = 46\\pi - 43\\pi = 3\\pi$\n\nKontrolle: Das Ergebnis ist positiv und kleiner als $\\lVert f\\rVert^2$, das passt. Stimmt das so?",
+      "coach": [
+        "Ja, alles stimmt:\n\n- **a)** Du hast jeden Koeffizienten richtig durch das passende Längenquadrat geteilt: $2\\pi$ für die Konstante und $\\pi$ für die Wellen. Also ist $p = 3 + 3\\cos x - 4\\sin x$.\n- **b)** $\\lVert p\\rVert^2 = 43\\pi$ und $\\lVert f-p\\rVert^2 = 3\\pi$ sind richtig. Deine Kontrolle ist sinnvoll: Das Fehlerquadrat kann nie negativ sein. Es kann auch nie größer als $\\lVert f\\rVert^2$ sein, weil $p$ und $f-p$ senkrecht aufeinander stehen.\n\nZum Lernziel gehören noch weitere Fälle. Der nächste Schritt baut auf deinem Ergebnis auf:\n\n---\n\n**Aufgabe 2**\n\na) Vom selben Signal $f$ wie eben kennst du zusätzlich $(f,\\cos 2x) = \\pi$ und $(f,\\sin 2x) = -\\pi$. Wie lautet die beste Näherung aus $1, \\cos x, \\sin x, \\cos 2x, \\sin 2x$? Um wie viel sinkt das Abstandsquadrat, und welchen Wert hat es jetzt?\n\nb) Gegeben ist $g = 2 - 3\\cos x + 5\\sin 2x$. Hier sollst du **kein** Integral ausrechnen.\n- Bestimme $\\lVert g\\rVert^2$ und $(g, \\sin 2x)$.\n- Gib die beste Näherung an $g$ aus $1, \\cos x, \\sin x$ an und nenne ihr Abstandsquadrat zu $g$.\n- Begründe kurz, warum das so ist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4162f580-d1b3-5818-9123-099029c9750e",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 8,
+        "learner": 5
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 2 a)**\nDie neuen Koeffizienten teile ich wieder durch $\\pi$:\n- $a_2 = \\frac{\\pi}{\\pi} = 1$\n- $b_2 = \\frac{-\\pi}{\\pi} = -1$\n\nDie ersten Koeffizienten bleiben gleich, weil die Basisfunktionen orthogonal sind. Also ist\n$$p_2 = 3 + 3\\cos x - 4\\sin x + \\cos 2x - \\sin 2x.$$\n\nDie neuen Glieder erhöhen $\\lVert p\\rVert^2$ um $\\pi(a_2^2 + b_2^2) = \\pi(1+1) = 2\\pi$. Dann ist $\\lVert p_2\\rVert^2 = 43\\pi + 2\\pi = 45\\pi$.\n\nDas Abstandsquadrat sinkt um $2\\pi$, von $3\\pi$ auf $\\lVert f-p_2\\rVert^2 = 46\\pi - 45\\pi = \\pi$.\n\nKontrolle: $\\pi$ ist positiv und kleiner als vorher, das passt.\n\n**b)** $g = 2 - 3\\cos x + 5\\sin 2x$, also $a_0 = 2$, $a_1 = -3$, $b_1 = 0$, $b_2 = 5$.\n\n- $\\lVert g\\rVert^2 = 2\\pi\\cdot 2^2 + \\pi(3^2 + 5^2) = 8\\pi + 34\\pi = 42\\pi$\n- $(g,\\sin 2x) = 5\\cdot(\\sin 2x,\\sin 2x) = 5\\pi$, weil $1$ und $\\cos x$ senkrecht auf $\\sin 2x$ stehen.\n\nDie beste Näherung aus $1, \\cos x, \\sin x$ ist $p = 2 - 3\\cos x$.\n\nIhr Abstandsquadrat ist $\\lVert g-p\\rVert^2 = \\lVert 5\\sin 2x\\rVert^2 = 25\\pi$.\n\nKontrolle mit Pythagoras: $\\lVert p\\rVert^2 = 8\\pi + 9\\pi = 17\\pi$ und $42\\pi - 17\\pi = 25\\pi$. Das stimmt.\n\n**Begründung:** $g$ besteht schon aus Basisfunktionen. Die Anteile $2$ und $-3\\cos x$ liegen im Raum von $1, \\cos x, \\sin x$. Der Rest $5\\sin 2x$ steht senkrecht auf $1$, $\\cos x$ und $\\sin x$. Deshalb ist er genau der Fehler $g-p$, und die Projektion behält nur $2 - 3\\cos x$.\n\nIst das so richtig?",
+      "coach": [
+        "Ja, alles ist richtig, und deine Begründungen sitzen:\n\n- **2a)** Du hast richtig gesehen, dass die alten Koeffizienten wegen der Orthogonalität gleich bleiben. Das neue Paar verringert das Fehlerquadrat um genau $\\pi(a_2^2+b_2^2) = 2\\pi$, also auf $\\pi$.\n- **2b)** Du hast die Koeffizienten direkt abgelesen und $\\lVert g\\rVert^2 = 42\\pi$ sowie $(g,\\sin 2x) = 5\\pi$ richtig bestimmt. Die Projektion $2 - 3\\cos x$ mit dem Fehler $25\\pi$ ist richtig, und die Kontrolle mit Pythagoras passt.\n\nZum Lernziel gehört noch ein letzter Teil: **Momente und Punktwerte**. Dafür kurz die neue Situation:\n\n- Wir arbeiten jetzt auf $[-\\pi, \\pi]$ mit dem **Mittelwert** $(f,g) = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} fg$ als Skalarprodukt.\n- Dann gelten $\\lVert 1\\rVert^2 = 1$ und $\\lVert \\cos kt\\rVert^2 = \\lVert \\sin kt\\rVert^2 = \\tfrac12$.\n- Ein gemessenes Skalarprodukt $(f,g)$ heißt **Moment**.\n\n---\n\n**Aufgabe 3**\n\nEin Signal hat die Form $f(t) = a_0 + a_1\\cos t + b_1\\sin t$ mit unbekannten Koeffizienten.\n\na) Gemessen wurde nur das Moment $(f, g) = 3$ mit $g(t) = \\cos t - \\sin t$.\n- Welche Information über $a_1$ und $b_1$ liefert dieses Moment?\n- Gib zwei verschiedene Signale (mit $a_0 = 0$) an, die dasselbe Moment liefern.\n- Wie lautet trotzdem eindeutig die Projektion von $f$ auf die Gerade durch $g$?\n\nb) Gemessen wurden stattdessen die Punktwerte $f(0) = 4$, $f(\\pi/2) = 1$ und $f(\\pi) = 0$.\n- Stelle das lineare Gleichungssystem für $a_0, a_1, b_1$ auf und löse es.\n- Begründe, warum die Lösung in diesem Raum eindeutig ist.\n- Nenne eine Welle mit höherer Frequenz, die man zu $f$ addieren könnte, ohne dass sich einer der drei gemessenen Punktwerte ändert."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4162f580-d1b3-5818-9123-099029c9750e",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 8.8,
+        "learner": 9.9
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 3**\n\n**a)** Mit $\\lVert 1\\rVert^2=1$ und $\\lVert\\cos t\\rVert^2=\\lVert\\sin t\\rVert^2=\\tfrac12$ und der Orthogonalität gilt:\n\n$$(f,g) = a_1(\\cos t,\\cos t) - b_1(\\sin t,\\sin t) = \\frac{a_1-b_1}{2}$$\n\nDer Anteil $a_0$ fällt weg, denn $1$ steht senkrecht auf $g$. Aus $(f,g)=3$ folgt also\n\n$$a_1 - b_1 = 6.$$\n\n- **Information:** Das Moment liefert nur die Differenz $a_1-b_1$. Die beiden Koeffizienten einzeln und $a_0$ bleiben unbestimmt.\n- **Zwei Signale mit $a_0=0$:**\n  - $f_1 = 6\\cos t$. Kontrolle: $(f_1,g)=\\frac{6-0}{2}=3$ ✓\n  - $f_2 = 3\\cos t - 3\\sin t$. Kontrolle: $\\frac{3-(-3)}{2}=3$ ✓\n- **Projektion auf die Gerade durch $g$:** Es ist $(g,g)=\\tfrac12+\\tfrac12=1$. Damit gilt\n$$\\frac{(f,g)}{(g,g)}\\,g = 3g = 3\\cos t - 3\\sin t.$$\nSie ist eindeutig, weil sie nur vom gemessenen Moment und von $g$ abhängt. Verschiedene Signale mit demselben Moment haben dieselbe Projektion.\n\n**b)** Einsetzen in $f(t)=a_0+a_1\\cos t+b_1\\sin t$ liefert:\n\n- $f(0)$: $a_0 + a_1 = 4$\n- $f(\\pi/2)$: $a_0 + b_1 = 1$\n- $f(\\pi)$: $a_0 - a_1 = 0$\n\nAddiere ich die erste und die dritte Gleichung, erhalte ich $2a_0=4$, also $a_0=2$. Dann ist $a_1=2$ und aus der zweiten Gleichung $b_1=-1$.\n\nAlso ist $f(t) = 2 + 2\\cos t - \\sin t$.\n\nKontrolle: $f(0)=2+2=4$ ✓, $f(\\pi/2)=2-1=1$ ✓, $f(\\pi)=2-2=0$ ✓.\n\n**Eindeutigkeit:** Die Koeffizientenmatrix ist\n$$\\begin{pmatrix}1&1&0\\\\1&0&1\\\\1&-1&0\\end{pmatrix}.$$\nIhre Determinante ist\n$$1\\cdot(0\\cdot 0-1\\cdot(-1)) - 1\\cdot(1\\cdot 0 - 1\\cdot 1) = 1+1 = 2 \\neq 0.$$\nDie Spalten sind also linear unabhängig, und das System hat genau eine Lösung. Drei Punktwerte reichen hier für drei unbekannte Koeffizienten.\n\n**Höhere Welle:** $\\sin 2t$ verschwindet an allen drei Messstellen:\n- $\\sin 0 = 0$\n- $\\sin\\pi = 0$\n- $\\sin 2\\pi = 0$\n\nAlso liefert $f(t)+c\\,\\sin 2t$ für jedes $c$ dieselben Punktwerte. Die Punktwerte erkennen diese höhere Frequenz nicht. Eindeutig ist die Lösung nur, solange wir uns auf den Raum von $1,\\cos t,\\sin t$ beschränken.\n\nDas ist meine vollständige Abgabe für Aufgabe 3.",
+      "coach": [
+        "Aufgabe 3 ist komplett richtig. Damit hast du dieses Lernziel gemeistert, und das ist jetzt gespeichert. 🎉\n\n**Was mich überzeugt hat:**\n- **Momente (a):** Du hast $(f,g) = \\frac{a_1 - b_1}{2}$ hergeleitet und erkannt, dass das Moment nur die Differenz festlegt. $6\\cos t$ und $3\\cos t - 3\\sin t$ sind zwei korrekte Beispiele dafür. Auch die Projektion $3g = 3\\cos t - 3\\sin t$ hast du richtig berechnet und richtig begründet, warum sie trotzdem eindeutig ist.\n- **Punktwerte (b):** Das Gleichungssystem ist richtig gelöst: $f = 2 + 2\\cos t - \\sin t$. Die Determinante $2 \\neq 0$ ist ein sauberes Argument für die Eindeutigkeit. Das heißt: Das homogene System hat nur die Nulllösung.\n- **Mehrdeutigkeit:** Mit $\\sin 2t$ hast du eine Welle gefunden, die an allen drei Messstellen verschwindet. Dein Schluss ist genau richtig: Eindeutig ist die Lösung nur im gewählten Raum.\n\nIn allen drei Aufgaben hast du Projektionen, Pythagoras und Orthogonalität sicher eingesetzt und jedes Ergebnis selbst kontrolliert. Stark!\n\n**Wie es weitergeht:** Für diese Einheit ist 1 Lernkarte fällig, die würde ich als Nächstes mit dir üben. Danach folgt das Thema *Die Fourier-Matrix aufstellen und mit $F_n^{\\mathrm H}F_n = nI$ invertieren*. Dort wird aus der Fourier-Reihe die Matrix-Version für abgetastete Werte.\n\nSollen wir weitermachen, oder möchtest du noch Fragen zur Fourier-Reihe klären?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4162f580-d1b3-5818-9123-099029c9750e",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 11.3,
+        "learner": 14.4
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe heute noch Zeit und möchte gern weiterlernen. Ja, lass uns mit der fälligen Lernkarte weitermachen, danach gern mit dem Thema zur Fourier-Matrix.",
+      "coach": [
+        "Für diese Einheit ist 1 Lernkarte fällig. Sie öffnet sich gleich in der Lernkarten-Ansicht, wo du sie bearbeiten und selbst bewerten kannst.\n\nSag mir Bescheid, wenn du fertig bist. Dann machen wir mit der Fourier-Matrix weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "07506457-ee33-54ff-a79c-2b335a40f0ad",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "ac1720f0-c992-592b-83d2-79caf49217d8",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 5.4,
+        "learner": 3.9
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Ich habe noch Zeit, lass uns gern mit dem Thema zur Fourier-Matrix weitermachen: Die Fourier-Matrix aufstellen und mit $F_n^{\\mathrm H}F_n = nI$ invertieren.",
+      "coach": [
+        "Dein aktives Lernziel: Die Fourier-Matrix aufstellen und mit $F_n^{\\mathrm H}F_n = nI$ invertieren\n\nBei der Fourier-Reihe hast du Koeffizienten als „Skalarprodukt durch Längenquadrat“ bestimmt. Die Fourier-Matrix macht dasselbe für $n$ abgetastete Werte, nur mit komplexen Zahlen.\n\n**1. Aufbau**\n\nWir nehmen $w = e^{2\\pi i/n}$. Diese Zahl erfüllt $w^n = 1$. Zeilen und Spalten nummerieren wir von $0$ bis $n-1$. Der Eintrag in Zeile $j$ und Spalte $k$ ist\n$$(F_n)_{jk} = w^{jk}.$$\nWegen $w^n = 1$ darfst du den Exponenten modulo $n$ reduzieren. Für $n=3$ ist $w = \\frac{-1+i\\sqrt3}{2}$ und $w^2 = \\bar w$. Damit gilt:\n$$F_3 = \\begin{bmatrix}1&1&1\\\\1&w&w^2\\\\1&w^2&w\\end{bmatrix}$$\nDie Matrix ist symmetrisch ($F^{\\mathrm T} = F$). Für $n \\ge 3$ ist sie aber **nicht hermitesch**, denn in Zeile 1, Spalte 1 steht $w \\neq \\bar w$.\n\n**2. Orthogonale Spalten**\n\nDas komplexe Skalarprodukt von Spalte $j$ und Spalte $k$ ist $\\sum_m u^m$ mit $u = w^{k-j}$, denn $\\bar w = w^{-1}$.\n- Für $j = k$ ist $u = 1$, und die Summe ergibt $n$.\n- Für $j \\neq k$ ist $u \\neq 1$, aber $u^n = 1$. Aus $(1-u)(1+u+\\dots+u^{n-1}) = 1-u^n = 0$ folgt, dass die Summe $0$ ist.\n\nDaraus folgt:\n$$F_n^{\\mathrm H}F_n = nI \\quad\\Longrightarrow\\quad F_n^{-1} = \\tfrac1n F_n^{\\mathrm H} = \\tfrac1n \\bar F_n$$\nDie letzte Gleichheit gilt, weil $F_n$ symmetrisch ist.\n\n**3. Werte ↔ Koeffizienten**\n\n- **Hinweg:** $\\mathbf y = F_n\\mathbf c$ liefert die Werte $y_j = c_0 + c_1w^j + \\dots + c_{n-1}w^{(n-1)j}$.\n- **Rückweg:** $\\mathbf c = \\frac1n\\bar F_n\\mathbf y$. Das heißt, $c_k$ ist das Skalarprodukt von Spalte $k$ mit $\\mathbf y$, geteilt durch das Längenquadrat $n$. Das ist dieselbe Idee wie bei der Fourier-Reihe.\n\n**Beispiel:** Für $\\mathbf c = (2,1,-1)$ gilt $F_3\\mathbf c = (2,\\ 2+i\\sqrt3,\\ 2-i\\sqrt3)$. Der Rückweg mit $\\frac13\\bar F_3$ liefert wieder $c_0 = 2$ und $c_1 = 1$.\n\n---\n\n**Aufgabe 1 (n = 4)**\n\na) Bestimme $w = w_4$ und stelle $F_4$ auf.\n\nb) Berechne das komplexe Skalarprodukt von Spalte 1 und Spalte 3 sowie das Längenquadrat von Spalte 1. Gib dann $F_4^{-1}$ explizit an.\n\nc) Berechne zu $\\mathbf c = (1, 2, 0, -1)$ die Werte $\\mathbf y = F_4\\mathbf c$. Gewinne danach mit $F_4^{-1}$ die Koeffizienten zurück, mindestens $c_0$ und $c_1$.\n\nWenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 17.9,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1 (n = 4)**\n\n**a)** Es ist $w = e^{2\\pi i/4} = i$ mit $i^2=-1$, $i^3=-i$, $i^4=1$. Der Eintrag $(F_4)_{jk} = i^{jk}$ ergibt, mit Exponenten modulo 4:\n\n$$F_4=\\begin{bmatrix}1&1&1&1\\\\1&i&-1&-i\\\\1&-1&1&-1\\\\1&-i&-1&i\\end{bmatrix}$$\n\n**b)** Spalte 1 ist $(1,i,-1,-i)^{\\mathrm T}$ und Spalte 3 ist $(1,-i,-1,i)^{\\mathrm T}$. Beim komplexen Skalarprodukt konjugiere ich die erste Spalte:\n\n$$\\overline{\\text{Sp}_1}^{\\mathrm T}\\text{Sp}_3 = 1\\cdot 1 + (-i)(-i) + (-1)(-1) + (i)(i) = 1 + (-1) + 1 + (-1) = 0$$\n\nDie beiden Spalten sind also orthogonal. Das Längenquadrat von Spalte 1 ist\n\n$$|1|^2+|i|^2+|-1|^2+|-i|^2 = 4 = n.$$\n\nWegen $F_4^{\\mathrm H}F_4 = 4I$ und $F_4^{\\mathrm T}=F_4$ gilt $F_4^{-1}=\\frac14\\overline{F_4}$:\n\n$$F_4^{-1}=\\frac14\\begin{bmatrix}1&1&1&1\\\\1&-i&-1&i\\\\1&-1&1&-1\\\\1&i&-1&-i\\end{bmatrix}$$\n\n**c)** Für $\\mathbf c=(1,2,0,-1)$ ist $\\mathbf y = F_4\\mathbf c$:\n\n- $y_0 = 1+2+0-1 = 2$\n- $y_1 = 1 + 2i + 0 + (-1)(-i) = 1+3i$\n- $y_2 = 1 - 2 + 0 + (-1)(-1) = 0$\n- $y_3 = 1 - 2i + 0 + (-1)(i) = 1-3i$\n\nAlso $\\mathbf y = (2,\\ 1+3i,\\ 0,\\ 1-3i)$.\n\nRückweg mit $\\mathbf c = F_4^{-1}\\mathbf y$:\n\n- $c_0 = \\frac14\\,(2 + (1+3i) + 0 + (1-3i)) = \\frac44 = 1$\n- $c_1 = \\frac14\\,(2 - i(1+3i) - 0 + i(1-3i))$. Hier ist $-i(1+3i) = 3 - i$ und $i(1-3i) = 3 + i$. Es folgt $c_1 = \\frac14(2+3-i+3+i) = \\frac84 = 2$.\n\nKontrolle für die übrigen Koeffizienten:\n\n- $c_2 = \\frac14\\,(2 - (1+3i) + 0 - (1-3i)) = 0$\n- $c_3 = \\frac14\\,(2 + i(1+3i) - 0 - i(1-3i)) = \\frac14(2 + (i-3) - (i+3)) = \\frac{-4}{4} = -1$\n\nDamit erhalte ich genau $\\mathbf c=(1,2,0,-1)$ zurück. Das passt.\n\nIst das so richtig?",
+      "coach": [
+        "Ja, alles ist richtig:\n\n- **a)** $w = i$ und $F_4$ stimmen, auch die Reduktion der Exponenten modulo 4.\n- **b)** Du hast richtig zuerst konjugiert. Damit kommen das Skalarprodukt $0$ und das Längenquadrat $4$ heraus. $F_4^{-1} = \\frac14\\bar F_4$ ist korrekt.\n- **c)** $\\mathbf y = (2,\\ 1+3i,\\ 0,\\ 1-3i)$ ist richtig, und der vollständige Rückweg liefert genau $(1,2,0,-1)$. Sehr sauber!\n\nZum Lernziel gehören noch einige allgemeinere Teile: der Beweis für beliebiges $n$, das Quadrat $F_n^2$ und fehlende Messungen. Darum geht es in der nächsten Aufgabe:\n\n---\n\n**Aufgabe 2**\n\na) **Allgemeiner Beweis:** Zeige für beliebiges $n$, dass Spalte $j$ und Spalte $k$ von $F_n$ für $j \\neq k$ orthogonal sind und dass jede Spalte das Längenquadrat $n$ hat. Begründe außerdem kurz, warum $F_n$ für $n \\ge 3$ **nicht** hermitesch ist.\n\nb) **Das Quadrat:** Bestimme den Eintrag $(F_n^2)_{jk}$ als Summe und gib an, wann er $n$ ist und wann $0$. Schreibe damit $F_4^2$ explizit hin. Folgere $F_n^4 = n^2 I$ und daraus, welche Werte als Eigenwerte von $F_n$ überhaupt möglich sind.\n\nc) **Fehlende Messungen:** Von $\\mathbf y = F_4\\mathbf c$ sind nur $y_0$ und $y_2$ gemessen.\n- Welche Kombinationen der $c_k$ sind dadurch bestimmt, und was bleibt frei?\n- Kommt jetzt zusätzlich $y_1$ hinzu: Welche zuvor ununterscheidbaren Spalten werden dadurch unterschieden?\n\nd) **Umgekehrte Nummerierung:** Jemand verwendet statt $F_4$ die Matrix mit den Einträgen $w^{-jk}$. Mit welcher Spalte von $F_4$ stimmt deren Spalte 1 überein? Begründe das über die einzelnen Einträge."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 14
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 2**\n\n**a) Allgemeiner Beweis**\n\nSpalte $k$ von $F_n$ ist $(w^{mk})_{m=0,\\dots,n-1}$ mit $w = e^{2\\pi i/n}$ und $|w|=1$. Wegen $\\bar w = w^{-1}$ ist das komplexe Skalarprodukt von Spalte $j$ und Spalte $k$:\n$$\\sum_{m=0}^{n-1}\\overline{w^{mj}}\\,w^{mk} = \\sum_{m=0}^{n-1} w^{m(k-j)} = \\sum_{m=0}^{n-1}u^m,\\qquad u = w^{k-j}.$$\n\n- **Fall $j=k$:** Es ist $u=1$, also ergibt die Summe $n$. Das Längenquadrat jeder Spalte ist $n$. Das sieht man auch daran, dass jeder Eintrag den Betrag $1$ hat.\n- **Fall $j\\neq k$:** Es ist $0<|k-j|<n$. Da $w$ eine primitive $n$-te Einheitswurzel ist, gilt $u\\neq 1$. Außerdem ist $u^n=1$. Aus $(1-u)(1+u+\\dots+u^{n-1}) = 1-u^n = 0$ und $1-u\\neq 0$ folgt, dass die Summe $0$ ist.\n\n**Nicht hermitesch für $n\\ge3$:** Der Eintrag $(F_n)_{11}=w$ müsste für eine hermitesche Matrix reell sein. Es ist aber $\\operatorname{Im} w = \\sin(2\\pi/n) > 0$ für $n\\ge 3$. Also ist $w\\neq\\bar w$. Nur für $n=1,2$ ist $w$ reell.\n\n**b) Das Quadrat**\n\n$$(F_n^2)_{jk} = \\sum_m w^{jm}w^{mk} = \\sum_m w^{m(j+k)}.$$\n\nDas ist dieselbe Summe wie in a) mit $u = w^{j+k}$.\n- Der Eintrag ist $n$, wenn $j+k\\equiv 0 \\pmod n$.\n- Sonst ist der Eintrag $0$.\n\nFür $n=4$ gilt das bei $(j,k) = (0,0),(1,3),(2,2),(3,1)$:\n$$F_4^2 = 4\\begin{bmatrix}1&0&0&0\\\\0&0&0&1\\\\0&0&1&0\\\\0&1&0&0\\end{bmatrix} = 4P.$$\n\nAllgemein ist $F_n^2 = nP$, wobei $P$ eine Permutationsmatrix mit $P^2=I$ ist. Denn $P$ vertauscht $j\\leftrightarrow -j \\bmod n$. Damit folgt\n$$F_n^4 = n^2P^2 = n^2 I.$$\nFür einen Eigenwert $\\lambda$ gilt dann $\\lambda^4 = n^2$. Mögliche Eigenwerte sind also nur\n$$\\lambda\\in\\{\\sqrt n,\\,-\\sqrt n,\\,i\\sqrt n,\\,-i\\sqrt n\\}.$$\n\n**c) Fehlende Messungen ($n=4$)**\n\nZeile 0 ist $(1,1,1,1)$ und Zeile 2 ist $(1,-1,1,-1)$. Also gilt:\n- $y_0 = c_0+c_1+c_2+c_3$\n- $y_2 = c_0-c_1+c_2-c_3$\n\nDaraus folgt:\n- **Bestimmt sind** $c_0+c_2 = \\frac{y_0+y_2}{2}$ und $c_1+c_3 = \\frac{y_0-y_2}{2}$.\n- **Frei bleiben** $c_0-c_2$ und $c_1-c_3$. Das sind zwei Freiheitsgrade.\n\nDer Grund: In den Zeilen 0 und 2 sind Spalte 0 und Spalte 2 identisch, nämlich $(1,1)$. Ebenso sind Spalte 1 und Spalte 3 identisch, nämlich $(1,-1)$. Diese Spalten sind also ununterscheidbar.\n\n**Mit $y_1$ dazu:** Zeile 1 ist $(1,i,-1,-i)$, also $y_1 = c_0 + i c_1 - c_2 - i c_3$.\n- Spalte 0 hat dort den Eintrag $1$, Spalte 2 den Eintrag $-1$. Sie sind jetzt unterscheidbar.\n- Spalte 1 hat dort den Eintrag $i$, Spalte 3 den Eintrag $-i$. Auch sie sind jetzt unterscheidbar.\n\nEs ist $y_1 = (c_0-c_2) + i(c_1-c_3)$. Für reelle $c_k$ liefern Real- und Imaginärteil beide Differenzen, und alles ist bestimmt. Für beliebige komplexe $c_k$ bleibt noch ein Freiheitsgrad, denn drei Messungen sind weniger als vier Unbekannte. Erst $y_3$ macht es eindeutig.\n\n**d) Umgekehrte Nummerierung**\n\nSpalte 1 der Matrix mit Einträgen $w^{-jk}$ ist $(w^{-j})_{j=0,\\dots,3}$.\n\nWegen $w^4=1$ gilt $w^{-j} = w^{4j-j} = w^{3j}$. Das ist der Eintrag $(F_4)_{j3}$, also Spalte 3 von $F_4$.\n\nExplizit mit $w=i$:\n- Spalte 1 der umgekehrten Matrix: $(1,\\,i^{-1},\\,i^{-2},\\,i^{-3}) = (1,-i,-1,i)$\n- Spalte 3 von $F_4$: $(1,-i,-1,i)$\n\nBeide stimmen überein. Allgemein entspricht Spalte $k$ der umgekehrten Matrix der Spalte $n-k$ von $F_n$. Die umgekehrte Matrix ist also $\\bar F_n$, ein Vertauschen der Spalten $k\\leftrightarrow n-k$.\n\nDas ist meine vollständige Abgabe für Aufgabe 2.",
+      "coach": [
+        "Aufgabe 2 ist durchgehend richtig. Damit hast du auch dieses Lernziel gemeistert, und es ist gespeichert. 🎉\n\n**Was mich überzeugt hat:**\n- **a)** Dein Beweis gilt für beliebiges $n$. Besonders gut: Du hast ausdrücklich begründet, warum $u \\neq 1$ ist, nämlich weil $w$ eine primitive Einheitswurzel ist. Auch das Argument, warum $F_n$ nicht hermitesch ist, ist richtig: $\\operatorname{Im} w = \\sin(2\\pi/n) > 0$.\n- **b)** $F_n^2 = nP$ mit der Vertauschung $j \\leftrightarrow -j \\bmod n$ stimmt, ebenso $F_4^2$. Die Folgerungen $F_n^4 = n^2I$ und $\\lambda \\in \\{\\pm\\sqrt n, \\pm i\\sqrt n\\}$ sind korrekt.\n- **c)** Du hast richtig erklärt, welche Spalten auf den gemessenen Zeilen gleich aussehen. Daraus folgt, welche Summen bestimmt sind und welche Freiheitsgrade bleiben. Deine Unterscheidung zwischen reellen und komplexen $c_k$ nach Hinzunahme von $y_1$ ist genau richtig.\n- **d)** $w^{-j} = w^{3j}$, also stimmt Spalte 1 mit Spalte 3 überein. Auch deine Verallgemeinerung auf $\\bar F_n$ ist korrekt.\n\n**Wie es weitergeht:** Das nächste Thema ist *Schnell mit $F_n$ multiplizieren, indem du zweimal $F_{n/2}$ verwendest*. Das ist die schnelle Fourier-Transformation (FFT), und dabei brauchst du genau die Eigenschaften der Fourier-Matrix, die du gerade gezeigt hast.\n\nSollen wir damit weitermachen, oder möchtest du noch Fragen zur Fourier-Matrix klären?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 22.4
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! Beide Lernziele, die Fourier-Reihe und die Fourier-Matrix, sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis dann! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.8
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Schnell mit $F_n$ multiplizieren, indem du zweimal $F_{n/2}$ verwendest\n\nDu kennst schon die Fourier-Matrix $F_n$ und die Blockmultiplikation. Jetzt geht es darum, wie man $F_n\\mathbf{c}$ **viel schneller** berechnet als mit den üblichen $n^2$ Multiplikationen. Das ist die Grundidee der schnellen Fourier-Transformation (FFT).\n\n**Die Kernidee:**\nTeile $\\mathbf{c}$ in die Einträge mit geradem Index $\\mathbf{c}' = (c_0, c_2, \\dots)$ und die mit ungeradem Index $\\mathbf{c}'' = (c_1, c_3, \\dots)$. Mit $n = 2m$ berechnest du zwei halb so große Transformationen:\n$$\\mathbf{y}' = F_m\\mathbf{c}', \\qquad \\mathbf{y}'' = F_m\\mathbf{c}''$$\nDanach setzt du sie für $j = 0, \\dots, m-1$ zusammen:\n$$y_j = y'_j + w_n^j\\,y''_j, \\qquad y_{j+m} = y'_j - w_n^j\\,y''_j$$\n\nDas funktioniert wegen zwei Eigenschaften der Einheitswurzeln: $w_n^2 = w_m$ und $w_n^m = -1$.\n\n**Beispiel ($n = 4$, $\\mathbf{c} = (3, 1, -2, 5)$):**\n- $\\mathbf{c}' = (3, -2)$ ergibt mit $F_2$ das Ergebnis $\\mathbf{y}' = (1, 5)$.\n- $\\mathbf{c}'' = (1, 5)$ ergibt mit $F_2$ das Ergebnis $\\mathbf{y}'' = (6, -4)$.\n- Mit $w_4 = i$ folgt: $y_0 = 1+6 = 7$, $y_1 = 5 + i(-4) = 5-4i$, $y_2 = 1-6 = -5$ und $y_3 = 5+4i$.\n\n**Deine erste Aufgabe:**\nBerechne $F_4\\mathbf{c}$ für $\\mathbf{c} = (2, 0, 1, 3)$ mit genau diesem Zerlegungsverfahren. Gib $\\mathbf{c}'$, $\\mathbf{c}''$, $\\mathbf{y}'$, $\\mathbf{y}''$ und dann $y_0, \\dots, y_3$ an.\n\nWenn du lieber erst mehr Erklärung möchtest, zum Beispiel warum $y_{j+m}$ das Minuszeichen bekommt, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 15.7
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe: $F_4\\mathbf c$ für $\\mathbf c=(2,0,1,3)$**\n\nMit $n=4$, $m=2$ und $w_4=i$ gehe ich so vor:\n\n- $\\mathbf c' = (c_0,c_2) = (2,1)$\n- $\\mathbf c'' = (c_1,c_3) = (0,3)$\n\n$F_2=\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}$, also:\n\n- $\\mathbf y' = F_2\\mathbf c' = (2+1,\\ 2-1) = (3,\\ 1)$\n- $\\mathbf y'' = F_2\\mathbf c'' = (0+3,\\ 0-3) = (3,\\ -3)$\n\nZusammensetzen mit $y_j = y'_j + i^j y''_j$ und $y_{j+2} = y'_j - i^j y''_j$:\n\n- $j=0$: $y_0 = 3+3 = 6$ und $y_2 = 3-3 = 0$\n- $j=1$: $i\\cdot y''_1 = i\\cdot(-3) = -3i$, also $y_1 = 1-3i$ und $y_3 = 1+3i$\n\nErgebnis: $\\mathbf y = (6,\\ 1-3i,\\ 0,\\ 1+3i)$.\n\nKontrolle direkt mit $F_4$ (Zeile 1 ist $(1,i,-1,-i)$):\n- $y_0 = 2+0+1+3 = 6$ ✓\n- $y_1 = 2 + 0 - 1 - 3i = 1-3i$ ✓\n- $y_2 = 2 - 0 + 1 - 3 = 0$ ✓\n- $y_3 = 2 + 0 - 1 + 3i = 1+3i$ ✓\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles. Die Zerlegung ist richtig, $\\mathbf y'$ und $\\mathbf y''$ stimmen, und beim Zusammensetzen hast du das Vorzeichen für $y_{j+m}$ richtig gesetzt. Gut ist auch, dass du das Ergebnis direkt mit $F_4$ nachgeprüft hast. Ergebnis: $\\mathbf y = (6,\\ 1-3i,\\ 0,\\ 1+3i)$.\n\nDas Rechenverfahren sitzt also. Zum Lernziel gehören aber noch zwei Teile: die Zerlegung als **Matrixfaktorisierung** aufschreiben und die **Multiplikationen zählen**. Dazu eine Aufgabe in zwei Teilen:\n\n**Aufgabe 2: $n = 8$**\n\na) Schreib $F_8$ in der Form\n$$F_8 = \\begin{bmatrix} I & D \\\\ I & -D \\end{bmatrix}\\begin{bmatrix} F_4 & 0 \\\\ 0 & F_4 \\end{bmatrix}P$$\nGib an:\n- wie groß $I$ und $D$ sind,\n- die Diagonalmatrix $D$ ausdrücklich mit $w_8 = \\frac{1+i}{\\sqrt2}$ (die Einträge als Potenzen von $w_8$ reichen, gern zusätzlich vereinfacht),\n- was $P$ mit $\\mathbf c = (c_0, \\dots, c_7)$ macht, also welcher Vektor $P\\mathbf c$ ist.\n\nb) Wenn du die Zerlegung so oft wiederholst, bis nur noch $F_1$ übrig ist: Wie viele Multiplikationen braucht die FFT dann für $n = 8$, und wie viele die direkte Multiplikation mit $F_8$? Begründe kurz, woher die Zahl für die FFT kommt (Stufen × Multiplikationen pro Stufe). Zähle dabei auch die Multiplikationen mit dem Eintrag $1$ in $D$ mit."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 7.8,
+        "learner": 7.7
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 2 (n = 8)**\n\n**a)** Mit $n = 8$ und $m = 4$ sind $I$ und $D$ jeweils $4\\times4$-Matrizen. Die Blockmatrix links ist also $8\\times 8$.\n\n$D$ ist diagonal mit den Einträgen $w_8^j$ für $j = 0,\\dots,3$:\n$$D = \\operatorname{diag}(1,\\ w_8,\\ w_8^2,\\ w_8^3) = \\operatorname{diag}\\!\\left(1,\\ \\tfrac{1+i}{\\sqrt2},\\ i,\\ \\tfrac{-1+i}{\\sqrt2}\\right)$$\nDabei habe ich $w_8^2 = i$ und $w_8^3 = i\\cdot w_8 = \\frac{i-1}{\\sqrt2}$ benutzt.\n\n$P$ ist eine Permutationsmatrix. Sie sortiert zuerst die geraden, dann die ungeraden Indizes:\n$$P\\mathbf c = (c_0, c_2, c_4, c_6,\\ c_1, c_3, c_5, c_7)^{\\mathrm T}$$\nDas ist $(\\mathbf c', \\mathbf c'')$.\n\nKontrolle: Die Blockdiagonale liefert $\\mathbf y' = F_4\\mathbf c'$ und $\\mathbf y'' = F_4\\mathbf c''$. Die linke Matrix macht daraus\n- $y_j = y'_j + w_8^j y''_j$ und\n- $y_{j+4} = y'_j - w_8^j y''_j$.\n\nDas ist genau das Verfahren aus Aufgabe 1.\n\n**b)**\n- **Direkt:** $F_8\\mathbf c$ braucht $8\\cdot 8 = 64$ Multiplikationen.\n- **FFT:** Von $n=8$ über $4$ und $2$ bis $1$ gibt es $\\log_2 8 = 3$ Stufen. Jede Stufe braucht insgesamt $n/2 = 4$ Multiplikationen mit den Einträgen von $D$. Die Multiplikationen mit $1$ zähle ich mit.\n  - Stufe $n=8$: 1 Block mit $4$ Multiplikationen, also $4$.\n  - Stufe $n=4$: 2 Blöcke mit je $2$ Multiplikationen, also $4$.\n  - Stufe $n=2$: 4 Blöcke mit je $1$ Multiplikation, also $4$.\n\n  Insgesamt sind das $3\\cdot 4 = \\frac n2\\log_2 n = 12$ Multiplikationen.\n\nDie FFT braucht also $12$ statt $64$ Multiplikationen.\n\nStimmt das so?",
+      "coach": [
+        "Ja, beides stimmt genau.\n\n- **a)** Die Größen von $I$ und $D$ stimmen. $D$ ist richtig angegeben und vereinfacht, $w_8^3 = \\frac{-1+i}{\\sqrt2}$ ist korrekt. $P\\mathbf c$ stimmt auch. Deine Rückübersetzung der Faktoren in das Verfahren aus Aufgabe 1 zeigt, dass du die Faktorisierung verstanden hast.\n- **b)** 64 gegen 12 ist richtig. Die Aufteilung nach Stufen begründet auch, warum auf jeder Stufe genau $n/2$ Multiplikationen anfallen: Die Blöcke werden kleiner, aber es gibt entsprechend mehr davon.\n\nZum Lernziel gehört noch ein letzter Teil: einen einzelnen Rechenschritt **rückwärts** auflösen und eine Umordnung **prüfen**.\n\n**Aufgabe 3**\n\na) Bei einer FFT mit $n = 8$ kennst du für $j = 2$ das Ausgabepaar\n$$y_2 = 3 + 5i, \\qquad y_6 = 1 + i$$\nBestimme daraus die beiden Teilwerte $y'_2$ und $y''_2$. Du brauchst $w_8^2$.\n\nb) Jemand programmiert die FFT für $n = 4$, teilt aber falsch auf: $\\mathbf c' = (c_0, c_1)$ und $\\mathbf c'' = (c_2, c_3)$. Der Rest des Verfahrens bleibt wie gehabt. Weise mit einem einzigen Testvektor nach, dass dabei nicht $F_4\\mathbf c$ herauskommt.\n- Wähle einen Eingang $c_k = 1$, alle anderen gleich $0$, und begründe deine Wahl von $k$.\n- Rechne aus, was das falsche Verfahren liefert und was herauskommen müsste."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.1,
+        "learner": 10.2
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 3**\n\n**a)** Für $n=8$, $m=4$, $j=2$ ist $w_8^2 = i$. Das Verfahren liefert\n- $y_2 = y'_2 + i\\,y''_2 = 3+5i$\n- $y_6 = y'_2 - i\\,y''_2 = 1+i$\n\nAddieren ergibt $2y'_2 = 4+6i$, also $y'_2 = 2+3i$.\n\nSubtrahieren ergibt $2i\\,y''_2 = 2+4i$. Damit ist $y''_2 = \\frac{1+2i}{i} = (1+2i)(-i) = -i+2 = 2-i$.\n\nKontrolle:\n- $i(2-i) = 2i+1$\n- $y'_2 + i\\,y''_2 = 2+3i+1+2i = 3+5i$ ✓\n- $y'_2 - i\\,y''_2 = 2+3i-1-2i = 1+i$ ✓\n\n**b)** Ich wähle $k=1$, also $\\mathbf c = (0,1,0,0)$.\n\n**Begründung der Wahl:** Beim richtigen Verfahren landet $c_1$ in $\\mathbf c''$, beim falschen in $\\mathbf c'$. Der Eingang muss deshalb in der falschen Aufteilung auf die andere Seite fallen als in der richtigen. Das ist bei $k=1$ der Fall. Bei $k=0$ ginge es nicht, denn $c_0$ liegt in beiden Aufteilungen in $\\mathbf c'$. Dann kämen beide Verfahren auf $(1,1,1,1)$, und der Test würde den Fehler nicht zeigen.\n\n**Falsches Verfahren:**\n- $\\mathbf c' = (c_0,c_1) = (0,1)$ und $\\mathbf c'' = (c_2,c_3) = (0,0)$\n- $\\mathbf y' = F_2\\mathbf c' = (1,\\,-1)$ und $\\mathbf y'' = (0,0)$\n- $y_j = y'_j$ und $y_{j+2} = y'_j$, also $\\mathbf y_{\\text{falsch}} = (1,\\,-1,\\,1,\\,-1)$\n\n**Richtig:** $F_4\\mathbf c$ ist Spalte 1 von $F_4$, also $(1,\\,i,\\,-1,\\,-i)$.\n\nZur Kontrolle mit dem richtigen Verfahren:\n- $\\mathbf c' = (0,0)$ und $\\mathbf c'' = (1,0)$\n- $\\mathbf y'' = (1,1)$\n- $y_0 = 1$, $y_1 = i$, $y_2 = -1$, $y_3 = -i$ ✓\n\nDie beiden Ergebnisse sind verschieden, schon $y_1 = -1 \\neq i$. Damit liefert die falsche Aufteilung nicht $F_4\\mathbf c$.\n\nDas ist meine vollständige Abgabe für Aufgabe 3.",
+      "coach": [
+        "Ja, Aufgabe 3 ist vollständig richtig. Beide Teile sind gut begründet.\n\n- **a)** Du hast den Rechenschritt sauber umgekehrt: Addieren ergibt den geraden Teilwert, Subtrahieren und Teilen durch $2w_8^2 = 2i$ den ungeraden. $y'_2 = 2+3i$ und $y''_2 = 2-i$ stimmen, und deine Probe bestätigt beide.\n- **b)** Die Wahl $k=1$ ist richtig begründet. Den Hinweis, dass $k=0$ den Fehler nicht zeigen würde, hätte ich mir genau so gewünscht. Das falsche Ergebnis $(1,-1,1,-1)$ und die richtige Spalte $(1,i,-1,-i)$ stimmen beide.\n\nZusammen mit Aufgabe 1 und 2 hast du jetzt alle Teile dieses Lernziels selbst gezeigt: die Zerlegung, die Faktorisierung mit $D$ und $P$, die Zählung der Multiplikationen sowie das Umkehren und Prüfen. Damit ist **dieses Lernziel** aus meiner Sicht gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes ist 1 Lernkarte aus dieser Einheit fällig. Danach käme die **Abschlussaufgabe · Fourier: Reihen, Matrix und schnelle Transformation**.\n\nSollen wir mit der Lernkarte weitermachen, oder hast du erst noch Fragen zur FFT?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d2985512-5931-5a9b-a456-06c60181f95e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 12.6
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe heute noch Zeit und möchte gern weiterlernen. Ja, lass uns mit der Lernkarte weitermachen, danach gern mit der Abschlussaufgabe.",
+      "coach": [
+        "Super, dann los. Aus dieser Einheit ist **1 Lernkarte** fällig. Du übst sie direkt in der Lernkarten-Ansicht und bewertest sie dort auch selbst.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann starten wir die **Abschlussaufgabe · Fourier: Reihen, Matrix und schnelle Transformation**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "07506457-ee33-54ff-a79c-2b335a40f0ad",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 5.2,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Ich habe noch Zeit und möchte gern mit der Abschlussaufgabe · Fourier: Reihen, Matrix und schnelle Transformation weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Fourier: Reihen, Matrix und schnelle Transformation\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung: Du bearbeitest alle Teile allein und gibst dann alles **auf einmal** ab. Vor der Abgabe prüfe oder kommentiere ich keine Teilergebnisse und gebe keine Hinweise. Es gibt keine Zeitvorgabe. Insgesamt sind **20 Punkte** möglich.\n\n---\n\n**1.** Von einem reellen periodischen Signal $f$ auf $[0, 2\\pi]$ kennst du nur die Skalarprodukte $(f, 1) = 6\\pi$, $(f, \\cos x) = 4\\pi$, $(f, \\sin x) = -5\\pi$, $(f, \\cos 2x) = \\pi$ und $(f, \\sin 2x) = 2\\pi$ sowie sein Längenquadrat $\\lVert f\\rVert^2 = 70\\pi$. Schreibe den konstanten Term als $a_0$. Bestimme seine Fourier-Koeffizienten $a_0$, $a_1$, $b_1$, $a_2$ und $b_2$. Welche Linearkombination von $1$, $\\cos x$ und $\\sin x$ liegt $f$ am nächsten? Zeige an den gegebenen Skalarprodukten, warum gerade diese Kombination den Abstand zu $f$ minimiert, und berechne das Abstandsquadrat. Um wie viel sinkt das Abstandsquadrat, wenn du $\\cos 2x$ und $\\sin 2x$ hinzunimmst? Für welche reellen Zahlen $s$ gilt $\\lVert f - 5 - s\\cos x\\rVert^2 = 53\\pi$? Sei schließlich $g = 2 - 3\\cos x + 4\\sin 2x + h$, wobei die reelle Funktion $h$ orthogonal zu $1$, $\\cos x$, $\\sin x$, $\\cos 2x$ und $\\sin 2x$ ist und $\\lVert h\\rVert^2 = 5\\pi$ erfüllt. Bestimme $\\lVert g\\rVert^2$, die Koeffizienten $a_1$ und $b_2$ von $g$ sowie das Quadrat des Abstands von $g$ zur nächstgelegenen Linearkombination dieser fünf Funktionen. Verwende die Eigenschaften der Funktionen $1$, $\\cos kx$ und $\\sin kx$, die du bei den Fourier-Reihen kennengelernt hast. Du brauchst kein Integral zu berechnen.\n\n**2.** Sei $w = w_6 = \\frac{1 + i\\sqrt{3}}{2}$. Bestimme $w^2$ und $w^3$ durch Multiplikation und damit $w^6$ sowie $\\bar w$ als Potenz von $w$. Schreibe die Zeilen $2$ und $3$ der Fourier-Matrix $F_6$ auf. Zähle Zeilen und Spalten ab $0$ und gib die Einträge sowohl als Potenzen $w^r$ mit $0 \\leq r \\leq 5$ als auch als Zahlen an. Ist $F_6$ symmetrisch? Ist sie hermitesch? Zeige für jedes $n \\geq 2$, dass zwei verschiedene Spalten von $F_n$ orthogonal sind. Leite daraus $F_6^{\\mathrm H}F_6$ ab und finde einen Faktor $c$, für den $cF_6$ unitär ist. Du kannst einen positiven Faktor wählen. Bestimme für Zeile $j$ und Spalte $k$ von $F_6^2$ den Eintrag für alle $j$ und $k$, ohne die Matrizen auszumultiplizieren. Welche Matrix ist $F_6^4$, und welche Zahlen kommen als Eigenwerte von $F_6$ infrage? Betrachte schließlich den folgenden Vektor:\n$$\\mathbf{v} = \\left(1,\\ \\frac{7 + 3i\\sqrt{3}}{2},\\ \\frac{-7 + 3i\\sqrt{3}}{2},\\ -1,\\ \\frac{-7 - 3i\\sqrt{3}}{2},\\ \\frac{7 - 3i\\sqrt{3}}{2}\\right)$$\nEr ist gleich $F_6\\mathbf{d}$ für einen Vektor $\\mathbf{d} = (d_0, \\dots, d_5)$. Leite $F_6^{-1}$ her und bestimme $d_0$, $d_1$ und $d_3$, ohne ein Gleichungssystem zu lösen. Zeige insbesondere für $d_1$, mit welchen Gewichten die einzelnen Messwerte in deine Rechnung eingehen.\n\n**3.** Sei $\\mathbf{c} = (4, 2, 1, -1, 1, 0)$. Berechne ohne direkte Multiplikation mit $F_6$ den Vektor $\\mathbf{y} = F_6\\mathbf{c}$ aus zwei Produkten mit $F_3$, wobei $w_3 = \\frac{-1 + i\\sqrt{3}}{2}$ gilt. Zeige an diesen Daten die beiden Halbtransformationen und ihre Verknüpfung mit den Drehfaktoren. Gib alle sechs Komponenten an. Eine Rechnung mit geraden und ungeraden Polynompotenzen ist ebenfalls möglich. Schreibe dann $F_6$ als Produkt von Matrizen, das deine Rechnung ausführt. Gib jeden Faktor vollständig an und vergleiche Zeile $4$ deines Produkts mit Zeile $4$ von $F_6$. Wie viele Multiplikationen benötigen nach der Zählweise des Kurses das direkte Produkt $F_n\\mathbf{x}$ und die schnelle Fourier-Transformation für einen Vektor $\\mathbf{x}$ mit $n = 2^{13}$ Komponenten? Diese Zählweise zählt beim direkten Produkt jede Multiplikation eines Matrixeintrags mit einer Komponente und bei der schnellen Fourier-Transformation jede Multiplikation mit einem Eintrag einer Diagonalmatrix $D$, auch mit einem Eintrag $1$, aber keine Additionen. Für welche $n = 2^{\\ell}$ braucht die schnelle Fourier-Transformation genau ein Achtel so viele Multiplikationen wie das direkte Produkt? Begründe schließlich, warum das Aufteilen eine gerade Größe erfordert und für welche Größen es sich bis zur Größe $1$ wiederholen lässt.\n\nBegründe deine Antworten anhand der konkreten Daten. Zusammenhängende Rechnungen und Beweise dürfen mehrere Aussagen zugleich begründen. Zeige deinen Rechenweg. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du bis dahin hast. Das wird dann so bewertet, wie es ist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 22.1,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Abgabe Abschlussaufgabe**\n\n## Aufgabe 1\n\n**Koeffizienten.** Ich teile durch das Längenquadrat.\n- $a_0 = \\frac{6\\pi}{2\\pi} = 3$\n- $a_1 = \\frac{4\\pi}{\\pi} = 4$\n- $b_1 = -5$\n- $a_2 = 1$\n- $b_2 = 2$\n\n**Nächste Kombination aus $1,\\cos x,\\sin x$:** $p = 3 + 4\\cos x - 5\\sin x$.\n\n**Warum $p$ minimiert.** Der Fehler $f-p$ steht senkrecht auf allen drei Funktionen:\n- $(f-p,1) = 6\\pi - 3\\cdot 2\\pi = 0$\n- $(f-p,\\cos x) = 4\\pi - 4\\pi = 0$\n- $(f-p,\\sin x) = -5\\pi - (-5\\pi) = 0$\n\nFür jedes $q$ aus dem Span gilt $p-q \\perp f-p$. Pythagoras liefert dann $\\lVert f-q\\rVert^2 = \\lVert f-p\\rVert^2 + \\lVert p-q\\rVert^2 \\ge \\lVert f-p\\rVert^2$. Gleichheit gilt nur für $q=p$.\n\n**Abstandsquadrat.**\n- $\\lVert p\\rVert^2 = 2\\pi\\cdot 9 + \\pi(16+25) = 59\\pi$\n- $\\lVert f-p\\rVert^2 = 70\\pi - 59\\pi = 11\\pi$\n\n**Mit $\\cos 2x,\\sin 2x$.** Das Abstandsquadrat sinkt um $\\pi(a_2^2+b_2^2) = 5\\pi$, also auf $6\\pi$.\n\n**Wert von $s$.** Sei $q = 5 + s\\cos x$. Es gilt $\\lVert f-q\\rVert^2 = \\lVert f-p\\rVert^2 + \\lVert p-q\\rVert^2$ mit $p-q = -2 + (4-s)\\cos x - 5\\sin x$.\n- $\\lVert p-q\\rVert^2 = 2\\pi\\cdot 4 + \\pi\\big((4-s)^2 + 25\\big) = 33\\pi + \\pi(4-s)^2$\n- $\\lVert f-q\\rVert^2 = 44\\pi + \\pi(4-s)^2 = 53\\pi$\n- Also $(4-s)^2 = 9$, d.h. **$s = 1$ oder $s = 7$**.\n\n**Funktion $g$.**\n- $\\lVert g\\rVert^2 = 2\\pi\\cdot 4 + \\pi(9+16) + \\lVert h\\rVert^2 = 8\\pi + 25\\pi + 5\\pi = 38\\pi$. Das gilt, weil $h$ senkrecht auf den fünf Basisfunktionen steht.\n- $a_1 = -3$ und $b_2 = 4$.\n- Die nächste Linearkombination der fünf Funktionen ist $2 - 3\\cos x + 4\\sin 2x$. Der Rest ist $h$, also ist das Abstandsquadrat $\\lVert h\\rVert^2 = 5\\pi$.\n\n## Aufgabe 2\n\n**Potenzen von $w$.**\n- $w^2 = \\frac{1-3+2i\\sqrt3}{4} = \\frac{-1+i\\sqrt3}{2}$\n- $w^3 = w^2\\cdot w = \\frac{-1-i\\sqrt3+i\\sqrt3-3}{4} = -1$\n- $w^6 = (w^3)^2 = 1$\n- $\\bar w = w^{-1} = w^5 = \\frac{1-i\\sqrt3}{2}$\n\nDie weiteren Potenzen sind $w^4 = -w = \\frac{-1-i\\sqrt3}{2}$ und $w^5 = -w^2 = \\frac{1-i\\sqrt3}{2}$.\n\n**Zeilen von $F_6$.** Der Eintrag in Zeile $j$, Spalte $k$ ist $w^{jk \\bmod 6}$.\n- Zeile 2: $(w^0,w^2,w^4,w^0,w^2,w^4) = \\big(1,\\ \\tfrac{-1+i\\sqrt3}{2},\\ \\tfrac{-1-i\\sqrt3}{2},\\ 1,\\ \\tfrac{-1+i\\sqrt3}{2},\\ \\tfrac{-1-i\\sqrt3}{2}\\big)$\n- Zeile 3: $(w^0,w^3,w^0,w^3,w^0,w^3) = (1,-1,1,-1,1,-1)$\n\n**Symmetrie.** $F_6$ ist symmetrisch, denn der Eintrag $w^{jk}$ ist symmetrisch in $j,k$. Sie ist **nicht hermitesch**, denn $(F_6)_{11} = w$ ist nicht reell.\n\n**Orthogonalität für $n\\ge2$.** Sei $w = e^{2\\pi i/n}$ und $j\\neq k$. Wegen $\\bar w = w^{-1}$ gilt\n$$\\sum_{m=0}^{n-1}\\overline{w^{mj}}\\,w^{mk} = \\sum_m u^m,\\quad u = w^{k-j}.$$\n- Es ist $u\\neq1$, weil $0<|k-j|<n$ und $w$ eine primitive $n$-te Einheitswurzel ist. Außerdem ist $u^n=1$.\n- Aus $(1-u)(1+u+\\dots+u^{n-1}) = 1-u^n = 0$ folgt, dass die Summe $0$ ist.\n- Für $j=k$ ist $u=1$ und die Summe ist $n$.\n\n**Folgerungen.**\n- Es gilt $F_6^{\\mathrm H}F_6 = 6I$.\n- Mit $c = \\frac1{\\sqrt6}$ ist $(cF_6)^{\\mathrm H}(cF_6) = I$, also ist $cF_6$ unitär.\n- $F_6^{-1} = \\frac16 F_6^{\\mathrm H} = \\frac16\\bar F_6$.\n\n**Quadrat von $F_6$.**\n- $(F_6^2)_{jk} = \\sum_m w^{m(j+k)}$. Das ist $6$, wenn $j+k\\equiv0 \\pmod 6$, und sonst $0$.\n- Also ist $F_6^2 = 6P$, wobei $P$ die Permutation $j\\leftrightarrow -j \\bmod 6$ ist. Es gilt $P^2=I$.\n- Daraus folgt $F_6^4 = 36I$.\n- Für Eigenwerte gilt $\\lambda^4 = 36$, also $\\lambda\\in\\{\\sqrt6,\\,-\\sqrt6,\\,i\\sqrt6,\\,-i\\sqrt6\\}$.\n\n**Vektor $\\mathbf v$.** Es gilt $\\mathbf d = F_6^{-1}\\mathbf v$, also $d_k = \\frac16\\sum_j w^{-jk}v_j$.\n\n- **$d_0$** (alle Gewichte $1$): $v_0+v_3 = 0$, $v_1+v_5 = 7$, $v_2+v_4 = -7$. Die Summe ist $0$, also $d_0 = 0$.\n- **$d_3$** (Gewichte $(-1)^j$): $1 - v_1 + v_2 + 1 + v_4 - v_5 = 2 + (v_2-v_1) + (v_4-v_5) = 2 - 7 - 7 = -12$. Also $d_3 = -2$.\n- **$d_1$:** Die Gewichte $w^{-j}$ sind $1,\\ w^5,\\ w^4,\\ w^3,\\ w^2,\\ w$, also $1,\\ \\tfrac{1-i\\sqrt3}{2},\\ \\tfrac{-1-i\\sqrt3}{2},\\ -1,\\ \\tfrac{-1+i\\sqrt3}{2},\\ \\tfrac{1+i\\sqrt3}{2}$. Die Terme sind:\n  - $j=0$: $1\\cdot 1 = 1$\n  - $j=1$: $v_1w^5 = \\frac{(7+3i\\sqrt3)(1-i\\sqrt3)}{4} = \\frac{16-4i\\sqrt3}{4} = 4-i\\sqrt3$\n  - $j=2$: $v_2w^4 = \\frac{(-7+3i\\sqrt3)(-1-i\\sqrt3)}{4} = 4+i\\sqrt3$\n  - $j=3$: $v_3\\cdot(-1) = 1$\n  - $j=4$: $v_4w^2 = \\frac{(-7-3i\\sqrt3)(-1+i\\sqrt3)}{4} = 4-i\\sqrt3$\n  - $j=5$: $v_5w = \\frac{(7-3i\\sqrt3)(1+i\\sqrt3)}{4} = 4+i\\sqrt3$\n\n  Die Summe ist $18$, die Imaginärteile heben sich auf. Also $d_1 = \\frac{18}{6} = 3$.\n\nErgebnis: $d_0 = 0$, $d_1 = 3$, $d_3 = -2$.\n\n## Aufgabe 3\n\n**Zerlegung.** Es ist $\\mathbf c' = (c_0,c_2,c_4) = (4,1,1)$ und $\\mathbf c'' = (c_1,c_3,c_5) = (2,-1,0)$. Sei $\\omega = w_3 = \\frac{-1+i\\sqrt3}{2}$ mit $1+\\omega+\\omega^2=0$.\n\n- $\\mathbf y' = F_3\\mathbf c' = (6,\\ 4+\\omega+\\omega^2,\\ 4+\\omega^2+\\omega) = (6,3,3)$\n- $\\mathbf y'' = F_3\\mathbf c'' = \\big(1,\\ 2-\\omega,\\ 2-\\omega^2\\big) = \\big(1,\\ \\tfrac{5-i\\sqrt3}{2},\\ \\tfrac{5+i\\sqrt3}{2}\\big)$\n\n**Zusammensetzen.** Mit den Drehfaktoren $w_6^j$ ($1$, $w=\\frac{1+i\\sqrt3}{2}$, $w^2=\\frac{-1+i\\sqrt3}{2}$) gilt $y_j = y'_j + w^jy''_j$ und $y_{j+3} = y'_j - w^jy''_j$.\n- $j=0$: $y_0 = 7$ und $y_3 = 5$.\n- $j=1$: $w y''_1 = \\frac{(1+i\\sqrt3)(5-i\\sqrt3)}{4} = \\frac{8+4i\\sqrt3}{4} = 2+i\\sqrt3$. Also $y_1 = 5+i\\sqrt3$ und $y_4 = 1-i\\sqrt3$.\n- $j=2$: $w^2y''_2 = \\frac{(-1+i\\sqrt3)(5+i\\sqrt3)}{4} = \\frac{-8+4i\\sqrt3}{4} = -2+i\\sqrt3$. Also $y_2 = 1+i\\sqrt3$ und $y_5 = 5-i\\sqrt3$.\n\n$$\\mathbf y = \\big(7,\\ 5+i\\sqrt3,\\ 1+i\\sqrt3,\\ 5,\\ 1-i\\sqrt3,\\ 5-i\\sqrt3\\big)$$\n\nKontrolle direkt:\n- $y_3 = 4-2+1+1+1 = 5$ ✓\n- $y_1 = 4+2w+w^2-w^3+w^4 = 4 + (1+i\\sqrt3) + 1 + (w^2+w^4) = 6+i\\sqrt3-1 = 5+i\\sqrt3$ ✓, denn $w^2+w^4=-1$\n- $y_2 = 3+3w^2+w^4 = 3 + \\tfrac{-3+3i\\sqrt3}{2} + \\tfrac{-1-i\\sqrt3}{2} = 1+i\\sqrt3$ ✓\n\n**Faktorisierung.**\n$$F_6 = \\begin{bmatrix}I_3 & D\\\\ I_3 & -D\\end{bmatrix}\\begin{bmatrix}F_3&0\\\\0&F_3\\end{bmatrix}P$$\n- $D = \\operatorname{diag}(1,w,w^2)$ mit $w=\\frac{1+i\\sqrt3}{2}$.\n- $F_3 = \\begin{bmatrix}1&1&1\\\\1&\\omega&\\omega^2\\\\1&\\omega^2&\\omega\\end{bmatrix}$ mit $\\omega = w^2$.\n- $P$ ist die $6\\times6$-Permutationsmatrix mit $P\\mathbf c = (c_0,c_2,c_4,c_1,c_3,c_5)^{\\mathrm T}$. Ihre Zeilen sind $e_0,e_2,e_4,e_1,e_3,e_5$.\n\n**Zeile 4 des Produkts.** Zeile 4 der linken Matrix ist $(0,1,0,\\ 0,-w,0)$. Mal Blockdiagonale ergibt $(1,\\omega,\\omega^2,\\ -w,-w\\omega,-w\\omega^2)$ auf den Positionen $(c_0,c_2,c_4,c_1,c_3,c_5)$.\n- $c_0$: $1$\n- $c_2$: $\\omega = w^2$\n- $c_4$: $\\omega^2 = w^4$\n- $c_1$: $-w = w^4$\n- $c_3$: $-w^3 = 1$\n- $c_5$: $-w^5 = w^8 = w^2$\n\nIn der Reihenfolge $c_0,\\dots,c_5$ steht dort $(1,w^4,w^2,1,w^4,w^2)$. Zeile 4 von $F_6$ ist $(w^{4k}) = (1,w^4,w^8,w^{12},w^{16},w^{20}) = (1,w^4,w^2,1,w^4,w^2)$. Beide stimmen überein ✓.\n\n**Multiplikationen für $n=2^{13}$.**\n- Direkt: $n^2 = 2^{26} = 67\\,108\\,864$.\n- FFT: $\\frac n2\\log_2 n = 2^{12}\\cdot13 = 53\\,248$.\n\n**Verhältnis $\\tfrac18$.** Es soll $\\frac{(n/2)\\ell}{n^2} = \\frac{\\ell}{2n} = \\frac18$ gelten, also $n = 4\\ell$ und damit $2^\\ell = 4\\ell$.\n- $\\ell=4$: $16=16$ ✓\n- $\\ell\\le3$: $2^\\ell<4\\ell$ für $\\ell=1,2,3$, und für $\\ell=0$ ist $1\\neq0$.\n- $\\ell\\ge5$: $2^\\ell>4\\ell$. Das folgt per Induktion, denn $2^{\\ell+1} = 2\\cdot 2^\\ell > 8\\ell \\ge 4(\\ell+1)$.\n\nEs gilt also nur für **$n=16$**: direkt $256$, FFT $32$.\n\n**Gerade Größe.** Man teilt in gerade und ungerade Indizes, das sind zwei gleich große Hälften $m=n/2$. Außerdem braucht man $w_n^2 = w_m$ und $w_n^m = -1$, und das gilt nur für gerade $n=2m$. Bei ungeradem $n>1$ geht die Aufteilung nicht auf. Die Wiederholung bis zur Größe $1$ klappt genau dann, wenn alle Zwischengrößen $n, n/2, n/4,\\dots$ gerade bleiben, bis $1$ erreicht ist. Das gilt nur für Zweierpotenzen $n=2^\\ell$. Hat $n$ einen ungeraden Faktor $>1$, bleibt man bei einer ungeraden Größe $>1$ hängen.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 20 von 20 Punkten – bestanden! 🎉\n\nDie **Abschlussaufgabe · Fourier: Reihen, Matrix und schnelle Transformation** ist bestanden und als gemeistert gespeichert. Deine Abgabe war in allen Teilen richtig, vollständig begründet und sauber nachgeprüft.\n\n## Bewertung nach Kriterien\n\n**Aufgabe 1 – Fourier-Reihen (6/6)**\n| Kriterium | Punkte | Kommentar |\n|---|---|---|\n| Koeffizienten | 0,5/0,5 | Du teilst richtig durch $2\\pi$ bzw. $\\pi$. Alle fünf Werte stimmen. |\n| Nächste Kombination und Minimalität | 3,5/3,5 | $p$ stimmt. Du zeigst, dass alle drei Restmomente verschwinden, und schließt mit Pythagoras für beliebiges $q$. Das ist das vollständige Argument. |\n| Abstandsquadrat | 0,5/0,5 | $59\\pi$ und $11\\pi$ stimmen. |\n| Mit $\\cos 2x, \\sin 2x$ | 0,25/0,25 | Das Abstandsquadrat sinkt um $5\\pi$ auf $6\\pi$. |\n| Werte von $s$ | 0,5/0,5 | $s=1$ und $s=7$. Du rechnest über $\\lVert p-q\\rVert^2$ statt über die Projektion auf $\\{1,\\cos x\\}$. Das ist gleichwertig und elegant. |\n| Funktion $g$ | 0,5/0,5 | $38\\pi$, $-3$, $4$ und $5\\pi$, mit der Orthogonalität von $h$ begründet. |\n\n**Aufgabe 2 – Fourier-Matrix (8,75/8,75)**\n| Kriterium | Punkte | Kommentar |\n|---|---|---|\n| Potenzen von $w$ | 0,25/0,25 | Alle vier Angaben stimmen. |\n| Zeilen, Symmetrie | 0,5/0,5 | Du zählst ab 0. $F_6$ ist symmetrisch, aber wegen des Eintrags $w$ nicht hermitesch. |\n| Orthogonalität für jedes $n$ | 3,5/3,5 | Geometrische Summe, $u\\neq1$, $u^n=1$ und die Auslöschung – vollständig für allgemeines $n$. |\n| $F_6^{\\mathrm H}F_6$ und $c$ | 0,25/0,25 | $6I$ und $c=1/\\sqrt6$. |\n| $F_6^2$, $F_6^4$ | 0,5/0,5 | $6P$ mit der Indexumkehr $j\\mapsto -j$ und $F_6^4=36I$. |\n| Eigenwerte | 0,25/0,25 | Alle vier Kandidaten über $\\lambda^4=36$. |\n| Inverse, $d_0, d_1, d_3$ | 3,5/3,5 | Die Herleitung ist sauber. Für $d_1$ hast du die konjugierten Gewichte $w^{-j}$ ausdrücklich gezeigt. Die Paarbildung bei $d_0$ und $d_3$ ist geschickt. |\n\n**Aufgabe 3 – Schnelle Transformation (5,25/5,25)**\n| Kriterium | Punkte | Kommentar |\n|---|---|---|\n| Halbtransformationen | 0,5/0,5 | $(6,3,3)$ und $(1, \\frac{5\\mp i\\sqrt3}{2})$. |\n| Verknüpfung mit Drehfaktoren | 3,5/3,5 | Beide Drehprodukte sind richtig, alle sechs Komponenten stimmen, und die Direktprobe passt. |\n| Faktorisierung | 0,5/0,5 | Die Reihenfolge stimmt. |\n| Faktoren ausgeschrieben | 0,25/0,25 | $D$, $F_3$ und $P$ sind vollständig angegeben. |\n| Zeile 4 | 0,25/0,25 | $(1,w^4,w^2,1,w^4,w^2)$ – sie stimmt mit $F_6$ überein. |\n| Zählung, Achtel | 0,25/0,25 | $67\\,108\\,864$ gegen $53\\,248$. $n=16$ ist mit Induktion als einzige Lösung begründet, sogar strenger als in der Musterlösung. |\n| Gerade Größe, Zweierpotenzen | 0,25/0,25 | Beide Teile sind begründet. |\n\n## Zum Vergleich mit der Musterlösung\nDie Musterlösung erwähnt noch eine Alternative zu Aufgabe 3: das Eingabepolynom als $C(t) = E(t^2) + t\\,O(t^2)$ mit $E(z) = 4+z+z^2$ und $O(z) = 2-z$ schreiben. Die beiden Halbtransformationen sind dann einfach die Auswertungen von $E$ und $O$ an den dritten Einheitswurzeln. Für $t$ und $-t$ ist der gerade Beitrag gleich und der ungerade hat das umgekehrte Vorzeichen. Das ist genau dein $\\pm w^j y''_j$.\n\n---\n\nMit dieser Prüfung hast du alle Ziele deines aktuellen Lernbereichs abgeschlossen. Dein Gesamtstand laut SkillPilot: Eigene Nachweise an Lernzielen (64/160), bestandene Pflichtprüfungen (1/38), fachlich angerechnete Ziele (0), entfallene Vorbereitung (0), offene Zielpflichten (96).\n\nMöchtest du noch Fragen zur Aufgabe besprechen, oder soll ich dir zeigen, welche Lernbereiche du als Nächstes wählen kannst?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+            "expectedStateVersion": 8,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 29.8,
+        "learner": 56.1
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte, welche Lernbereiche ich als Nächstes wählen kann.",
+      "coach": [
+        "Gern. Diese Lernbereiche kannst du als Nächstes wählen:\n\n**Übergreifend**\n- Lineare Algebra (der ganze Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Teil III verbinden\n\nDu kannst auch einen ganzen Teil (I, II oder III) wählen oder „Lineare Algebra“, also den ganzen Kurs. Dann bestimmt SkillPilot das nächste passende Lernziel innerhalb dieses Bereichs.\n\nFachlich naheliegend nach Fourier wären zum Beispiel **Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen**, die **Singulärwertzerlegung** oder **Kompression in einer guten Basis**.\n\nWelchen Bereich möchtest du wählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.4,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich wähle **Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen**, weil es fachlich direkt an die Fourier-Matrix anschließt. Ich habe heute noch Zeit und möchte gern damit weiterlernen.",
+      "coach": [
+        "Ich habe **Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen** als deinen neuen Lernbereich eingestellt.\n\nBevor es mit dem ersten Lernziel losgeht: Aus dieser Einheit sind **3 Lernkarten** fällig. Du übst sie in der Lernkarten-Ansicht und bewertest sie dort auch selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann steigen wir ins erste Lernziel dieses Bereichs ein."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "864ba1c6-4412-5295-a85c-6e57f4e05006"
+            ],
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 3,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 3
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 3,
+        "storedRatings": 3,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 10.9,
+        "learner": 4.1
+      }
+    }
+  ]
+}

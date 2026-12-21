@@ -1,0 +1,1904 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+  "label": "u15-complex",
+  "title": "Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen",
+  "taskId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+  "contentSha256": "sha256:aecf107d3cc7e32dadb061e5208b4475fd208477018b6bd86936e4e365ffef3e",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "7ce31488f7177df89b08b4dafe24f559f44c2232",
+    "backendBuild": "7ce31488f7177df89b08b4dafe24f559f44c2232",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:808169c996bf79d497cca38b5d27271196f514de057c1f32f16aa12602dc0128",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "68878913-a88e-5ff2-84ff-290d47629067",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+          "turn": 22,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        11
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        12,
+        13,
+        14
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        24,
+        25
+      ],
+      "presentedInTurn": 24,
+      "taskCoverage": 1,
+      "handedInTurn": 25,
+      "evaluatedInTurn": 25,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.037,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        25
+      ],
+      "earnedPoints": 19.75,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 25,
+      "receipt": {
+        "earnedPoints": 19.75,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:a261c87c9c52a1f7019624b94435a9da09fa5511675ce97ec05464826ce75ae9",
+        "rubricRevision": "sha256:82c45fd8b0aa072d27f9b8a4cf994948e19d8f2fb41dca1d910a5285296e42ba",
+        "fingerprint": "sha256:e48de5fa2727f45cb5018c7e8adc5a5b84355a8c4b6e8ae19f15c70f32ae6258",
+        "passedAt": "2026-12-21T07:38:46.369787Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "‖x‖ in 2 a) ist falsch: ‖x‖² = 16 und ‖x‖ = 4 wäre richtig, ich habe 15 und √15 angegeben.",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        26,
+        27
+      ],
+      "nextGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 5,
+      "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 14,
+      "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 24,
+      "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 27,
+      "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "864ba1c6-4412-5295-a85c-6e57f4e05006"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1": false,
+        "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": false,
+        "e67f23d0-1071-54cc-a792-6183efdd54db": false
+      },
+      "closingTask": {
+        "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "864ba1c6-4412-5295-a85c-6e57f4e05006"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1": true,
+        "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": true,
+        "e67f23d0-1071-54cc-a792-6183efdd54db": false
+      },
+      "closingTask": {
+        "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "864ba1c6-4412-5295-a85c-6e57f4e05006"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1": true,
+        "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": true,
+        "e67f23d0-1071-54cc-a792-6183efdd54db": false
+      },
+      "closingTask": {
+        "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "focusGoalIds": [
+        "d093d65a-097b-59c9-8b24-87fd37b76b4f"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1": true,
+        "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": true,
+        "e67f23d0-1071-54cc-a792-6183efdd54db": true
+      },
+      "closingTask": {
+        "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.75,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:a261c87c9c52a1f7019624b94435a9da09fa5511675ce97ec05464826ce75ae9",
+            "rubricRevision": "sha256:82c45fd8b0aa072d27f9b8a4cf994948e19d8f2fb41dca1d910a5285296e42ba",
+            "fingerprint": "sha256:e48de5fa2727f45cb5018c7e8adc5a5b84355a8c4b6e8ae19f15c70f32ae6258",
+            "passedAt": "2026-12-21T07:38:46.369787Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1": "Mit komplexen Zahlen rechnen",
+    "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": "Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden",
+    "e67f23d0-1071-54cc-a792-6183efdd54db": "Zeigen, dass eine hermitesche Matrix reelle Eigenwerte und zu verschiedenen Eigenwerten orthogonale Eigenvektoren hat",
+    "bbf2c263-b70b-5be2-8cf5-c1f0d3657512": "Abschlussaufgabe · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "68878913-a88e-5ff2-84ff-290d47629067": "Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "567c2eec-eb0e-5824-ac06-7fe3a681994f": "Positive Definitheit einer symmetrischen Matrix prüfen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 3.1398,
+    "learnerUsd": 1.8275,
+    "totalUsd": 4.9673
+  },
+  "durationSeconds": 531,
+  "startedAt": "2026-12-21T07:30:52.456Z",
+  "finishedAt": "2026-12-21T07:39:43.399Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Mit komplexen Zahlen rechnen\n\nDas ist die Vorbereitung für komplexe Vektoren, hermitesche Matrizen und die Fourier-Matrix. Die wichtigsten Werkzeuge kurz zusammengefasst:\n\n- **Rechnen:** Du rechnest mit \\(i\\) wie mit einer Variablen und ersetzt \\(i^2\\) durch \\(-1\\). Zum Beispiel ist \\((3+2i)(1-4i) = 3 - 12i + 2i - 8i^2 = 11 - 10i\\).\n- **Konjugieren und Betrag:** Für \\(z = a+bi\\) ist \\(\\bar z = a-bi\\). Es gilt \\(z\\bar z = a^2+b^2 = |z|^2\\), und das ist immer reell.\n- **Dividieren:** Du erweiterst den Bruch mit \\(\\bar w\\). So wird der Nenner reell: \\(\\dfrac{z}{w} = \\dfrac{z\\bar w}{|w|^2}\\).\n- **Quadratische Gleichungen:** Durch quadratische Ergänzung wird aus \\(\\lambda^2 - 6\\lambda + 34 = 0\\) die Gleichung \\((\\lambda-3)^2 = -25\\). Die Lösungen sind also \\(\\lambda = 3 \\pm 5i\\).\n- **\\(z^n = 1\\):** Die \\(n\\) Lösungen liegen gleichmäßig verteilt auf dem Einheitskreis. Für \\(n=4\\) sind es \\(1, i, -1, -i\\).\n\n**Deine erste Aufgabe:** Es seien \\(z = 2 + 3i\\) und \\(w = 1 - 2i\\).\n\na) Berechne \\(z + w\\) und \\(z \\cdot w\\).\nb) Berechne \\(\\dfrac{z}{w}\\) und mach die Probe.\nc) Bestimme \\(|z|\\), \\(|w|\\) und \\(|zw|\\) und prüfe, ob \\(|zw| = |z|\\cdot|w|\\) gilt.\n\nSchreib mir deine Rechenschritte, nicht nur die Ergebnisse. Wenn du bei einem Teil hängst oder erst noch etwas erklärt haben möchtest, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 19.9
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** \nz + w = (2+1) + (3−2)i = 3 + i\n\nz·w = (2+3i)(1−2i) = 2 − 4i + 3i − 6i² = 2 − i + 6 = 8 − i\n\n**b)** \nz/w = z·w̄ / |w|², mit w̄ = 1 + 2i und |w|² = 1² + 2² = 5.\n\nz·w̄ = (2+3i)(1+2i) = 2 + 4i + 3i + 6i² = 2 + 7i − 6 = −4 + 7i\n\nAlso z/w = (−4 + 7i)/5 = −4/5 + (7/5)i.\n\nProbe: (z/w)·w sollte z ergeben.\n(−4+7i)(1−2i)/5 = (−4 + 8i + 7i − 14i²)/5 = (−4 + 15i + 14)/5 = (10 + 15i)/5 = 2 + 3i ✓\n\n**c)** \n|z| = √(4+9) = √13 \n|w| = √(1+4) = √5 \n|zw| = |8 − i| = √(64+1) = √65\n\n|z|·|w| = √13·√5 = √65. \nAlso gilt |zw| = |z|·|w| ✓",
+      "coach": [
+        "Alles richtig, diese Aufgabe ist erledigt.\n\n- **a)** Du hast sauber ausmultipliziert und \\(-6i^2 = +6\\) richtig umgesetzt: \\(zw = 8 - i\\).\n- **b)** Du hast mit \\(\\bar w\\) erweitert, so ist der Nenner reell geworden: \\(\\frac{z}{w} = -\\frac45 + \\frac75 i\\). Die Probe über \\((z/w)\\cdot w = z\\) ist genau der richtige Weg.\n- **c)** Die Beträge stimmen, und du hast \\(|zw| = |z|\\cdot|w| = \\sqrt{65}\\) bestätigt.\n\nDamit kannst du komplexe Zahlen addieren, multiplizieren, konjugieren und dividieren und ihre Beträge bestimmen. Für dieses Lernziel fehlen noch zwei Teile:\n1. eine reelle quadratische Gleichung mit nichtreellen Lösungen lösen\n2. die Lösungen von \\(z^n = 1\\) für kleine \\(n\\) finden und prüfen\n\nMachen wir mit einer Aufgabe zu diesen beiden Teilen weiter?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 7.8,
+        "learner": 4.8
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gerne, machen wir mit einer Aufgabe zu diesen beiden Teilen weiter.",
+      "coach": [
+        "Gerne, hier ist die Aufgabe:\n\n**a)** Löse \\(\\lambda^2 - 2\\lambda + 10 = 0\\) mit quadratischer Ergänzung. Setze eine deiner Lösungen in die Gleichung ein und zeig so, dass sie stimmt.\n\n**b)** Betrachte die Gleichung \\(z^6 = 1\\).\n1. Gib alle sechs Lösungen in der Form \\(a + bi\\) an.\n2. Bestimme \\(w\\), also die erste Lösung, die du von \\(1\\) aus gegen den Uhrzeigersinn erreichst. Zeig durch Multiplikation, dass \\(w^6 = 1\\) gilt, aber \\(w^k \\neq 1\\) für \\(k = 1, \\dots, 5\\).\n3. Prüfe, ob \\(\\bar w = w^5\\) gilt.\n\nTipp zum Einstieg in b): Überleg dir, wie die Lösungen von \\(z^6 = 1\\) mit denen von \\(z^3 = 1\\) und \\(z^2 = 1\\) zusammenhängen. Schreib mir wieder deine Rechenschritte."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 6.6,
+        "learner": 3
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)**\nλ² − 2λ + 10 = 0\n(λ − 1)² − 1 + 10 = 0, also (λ − 1)² = −9\nλ − 1 = ±3i, also λ = 1 ± 3i\n\nProbe mit λ = 1 + 3i:\nλ² = 1 + 6i + 9i² = −8 + 6i\n−2λ = −2 − 6i\n−8 + 6i − 2 − 6i + 10 = 0 ✓\n\n**b)**\n1. Die Lösungen von z² = 1 sind ±1, die von z³ = 1 sind 1, −1/2 + (√3/2)i, −1/2 − (√3/2)i. Beide gehören zu z⁶ = 1, denn (z²)³ = 1 und (z³)² = 1. Die sechs Lösungen liegen im 60°-Abstand auf dem Einheitskreis:\n\n1, 1/2 + (√3/2)i, −1/2 + (√3/2)i, −1, −1/2 − (√3/2)i, 1/2 − (√3/2)i\n\n2. w = 1/2 + (√3/2)i\n\nw² = 1/4 + (√3/2)i + (3/4)i² = 1/4 − 3/4 + (√3/2)i = −1/2 + (√3/2)i\nw³ = w²·w = (−1/2 + (√3/2)i)(1/2 + (√3/2)i) = −1/4 − (√3/4)i + (√3/4)i + (3/4)i² = −1/4 − 3/4 = −1\nw⁴ = w³·w = −w = −1/2 − (√3/2)i\nw⁵ = w⁴·w = −w² = 1/2 − (√3/2)i\nw⁶ = (w³)² = (−1)² = 1 ✓\n\nAlso ist w¹ = w, w² , w³ = −1, w⁴, w⁵ alle ungleich 1 (w⁴ und w⁵ haben Imaginärteil ≠ 0, w³ = −1), und w⁶ = 1.\n\n3. w̄ = 1/2 − (√3/2)i, und w⁵ = 1/2 − (√3/2)i. Also gilt w̄ = w⁵ ✓\n\nKurze Begründung dazu: Wegen |w| = 1 ist w·w̄ = 1, und w·w⁵ = w⁶ = 1. Daher stimmen w̄ und w⁵ überein.",
+      "coach": [
+        "Wieder alles richtig gerechnet und gut begründet.\n\n- **a)** Die quadratische Ergänzung stimmt: \\((\\lambda-1)^2 = -9\\) führt zu \\(\\lambda = 1 \\pm 3i\\). Deine Probe durch Einsetzen geht genau auf.\n- **b)** Du hast die Lösungen von \\(z^2=1\\) und \\(z^3=1\\) geschickt zu allen sechs Lösungen von \\(z^6=1\\) zusammengesetzt. Bei \\(w\\) ist die Richtung gegen den Uhrzeigersinn richtig. Die Potenzkette mit \\(w^3=-1\\) ist elegant und zeigt sauber, dass \\(w^k \\neq 1\\) für \\(k<6\\) gilt. Auch \\(\\bar w = w^5\\) hast du nicht nur nachgerechnet, sondern über \\(w\\bar w = 1 = w\\cdot w^5\\) begründet.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel **„Mit komplexen Zahlen rechnen“**. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes stehen **2 Karteikarten** dieser Einheit zur Wiederholung an. Danach käme das neue Thema **„Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden“**.\n\nWollen wir mit den Karteikarten weitermachen, oder hast du erst noch Fragen zu den komplexen Zahlen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.3,
+        "learner": 7.1
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gerne, machen wir mit den Karteikarten weiter. Danach würde ich auch gern mit dem neuen Thema „Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden“ anfangen.",
+      "coach": [
+        "Die Karteikartenübung ist offen: Zwei Karten aus **„Lernkarten · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen“** sind fällig. Du gehst sie direkt im Karten-Fenster durch und bewertest dort selbst, wie gut du sie wusstest.\n\nSag mir Bescheid, wenn du fertig bist. Dann fangen wir mit dem neuen Thema **„Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden“** an."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 5.3,
+        "learner": 5.3
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit den beiden Karteikarten fertig. Lass uns jetzt mit dem neuen Thema „Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden“ anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden\n\nHier verbindest du zwei Dinge, die du schon kannst: das Rechnen mit komplexen Zahlen und orthogonale Matrizen. Die Frage ist, wie man Längen, Winkel und Orthogonalität in \\(\\mathbf{C}^n\\) sinnvoll definiert.\n\n**Die Kernidee:** Im Reellen ist \\(\\|\\mathbf{x}\\|^2 = \\mathbf{x}^{\\mathrm T}\\mathbf{x}\\). Im Komplexen geht das schief. Für \\(\\mathbf{z} = (1, i)\\) gilt \\(\\mathbf{z}^{\\mathrm T}\\mathbf{z} = 1 + i^2 = 0\\), obwohl \\(\\mathbf{z} \\neq \\mathbf{0}\\) ist. Die Lösung ist, die erste Seite zu konjugieren. Das kennst du schon von \\(z\\bar z = |z|^2\\):\n\n\\[\n\\|\\mathbf{z}\\|^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} = |z_1|^2 + \\dots + |z_n|^2, \\qquad \\mathbf{x}^{\\mathrm H}\\mathbf{y} = \\bar x_1 y_1 + \\dots + \\bar x_n y_n\n\\]\n\nDabei ist \\(\\mathbf{z}^{\\mathrm H}\\) die konjugiert Transponierte: Du transponierst und konjugierst jeden Eintrag. Zwei Vektoren sind orthogonal, wenn \\(\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0\\) gilt. Später kommen noch komplexe Eigenvektoren reeller Matrizen und unitäre Matrizen dazu (\\(U^{\\mathrm H}U = I\\)). Wir fangen aber mit den Grundlagen an.\n\n**Erste Aufgabe:** Es seien \\(\\mathbf{x} = (1 + i,\\; 2 - i)\\) und \\(\\mathbf{y} = (-2 - i,\\; 1 - i)\\).\n\na) Berechne \\(\\|\\mathbf{x}\\|\\) und \\(\\|\\mathbf{y}\\|\\).\nb) Berechne \\(\\mathbf{x}^{\\mathrm H}\\mathbf{y}\\). Sind \\(\\mathbf{x}\\) und \\(\\mathbf{y}\\) orthogonal?\nc) Berechne zum Vergleich \\(\\mathbf{x}^{\\mathrm T}\\mathbf{y}\\), also ohne Konjugieren. Was würdest du daraus fälschlich schließen?\nd) Prüfe den Satz des Pythagoras: Gilt \\(\\|\\mathbf{x} + \\mathbf{y}\\|^2 = \\|\\mathbf{x}\\|^2 + \\|\\mathbf{y}\\|^2\\)?\n\nSchreib mir wieder deine Rechenschritte. Wenn dir vorher etwas unklar ist, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 21.3,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)**\n‖x‖² = |1+i|² + |2−i|² = (1+1) + (4+1) = 7, also ‖x‖ = √7.\n‖y‖² = |−2−i|² + |1−i|² = (4+1) + (1+1) = 7, also ‖y‖ = √7.\n\n**b)**\nx^H y = conj(1+i)·(−2−i) + conj(2−i)·(1−i) = (1−i)(−2−i) + (2+i)(1−i)\n\n(1−i)(−2−i) = −2 − i + 2i + i² = −2 + i − 1 = −3 + i\n(2+i)(1−i) = 2 − 2i + i − i² = 2 − i + 1 = 3 − i\n\nSumme: (−3 + i) + (3 − i) = 0. Also sind x und y orthogonal.\n\n**c)**\nx^T y = (1+i)(−2−i) + (2−i)(1−i)\n\n(1+i)(−2−i) = −2 − i − 2i − i² = −2 − 3i + 1 = −1 − 3i\n(2−i)(1−i) = 2 − 2i − i + i² = 2 − 3i − 1 = 1 − 3i\n\nSumme: −6i ≠ 0. Daraus würde man fälschlich schließen, dass die Vektoren nicht orthogonal sind. Das ist falsch, weil ohne Konjugieren nicht das richtige Skalarprodukt berechnet wird. Außerdem ist x^T x nicht die quadrierte Länge, wie das Beispiel (1, i) mit x^T x = 0 zeigt.\n\n**d)**\nx + y = (1+i−2−i, 2−i+1−i) = (−1, 3−2i)\n‖x+y‖² = |−1|² + |3−2i|² = 1 + (9+4) = 14\n‖x‖² + ‖y‖² = 7 + 7 = 14 ✓\n\nDer Satz des Pythagoras gilt hier, weil x^H y = 0 ist. Allgemein ist ‖x+y‖² = ‖x‖² + ‖y‖² + 2·Re(x^H y), und der letzte Term ist hier 0.\n\nHabe ich das richtig verstanden, dass bei Orthogonalität im Komplexen der Realteil von x^H y genügt, damit Pythagoras gilt, auch wenn x^H y selbst nicht 0 wäre?",
+      "coach": [
+        "Alles richtig, und deine allgemeine Formel in d) ist genau der Kern der Sache.\n\n- **a)** Die Längen stimmen: \\(\\|\\mathbf{x}\\| = \\|\\mathbf{y}\\| = \\sqrt 7\\).\n- **b)** Du hast den ersten Vektor richtig konjugiert und \\(\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0\\) erhalten. Die Vektoren sind also orthogonal.\n- **c)** \\(\\mathbf{x}^{\\mathrm T}\\mathbf{y} = -6i\\) ist richtig berechnet und richtig gedeutet. Auch das Gegenbeispiel \\((1, i)\\) passt genau.\n- **d)** Die Probe mit \\(14 = 7 + 7\\) stimmt.\n\n**Zu deiner Frage:** Für Pythagoras ja, für Orthogonalität nein. Deine Formel zeigt:\n\n\\[\n\\|\\mathbf{x}+\\mathbf{y}\\|^2 = \\|\\mathbf{x}\\|^2 + \\|\\mathbf{y}\\|^2 \\iff \\operatorname{Re}(\\mathbf{x}^{\\mathrm H}\\mathbf{y}) = 0\n\\]\n\nOrthogonal heißt im Komplexen aber, dass **das ganze** \\(\\mathbf{x}^{\\mathrm H}\\mathbf{y}\\) null ist. Pythagoras allein reicht dafür nicht. Ein drastisches Gegenbeispiel sind \\(\\mathbf{x} = (1, 0)\\) und \\(\\mathbf{y} = (i, 0)\\):\n- \\(\\mathbf{x}^{\\mathrm H}\\mathbf{y} = i\\). Der Realteil ist null, das Skalarprodukt selbst aber nicht.\n- \\(\\|\\mathbf{x}+\\mathbf{y}\\|^2 = |1+i|^2 = 2 = 1 + 1\\). Pythagoras gilt also.\n- Trotzdem ist \\(\\mathbf{y} = i\\,\\mathbf{x}\\). Die Vektoren liegen in derselben komplexen Richtung und sind sogar linear abhängig.\n\nEine Gleichung, die nur Längen enthält, sieht also nur den Realteil. Deshalb prüfst du Orthogonalität immer direkt mit \\(\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0\\).\n\nDiese Aufgabe ist damit erledigt. Längen, Skalarprodukt und Orthogonalität hast du sicher gezeigt. Für dieses Lernziel fehlen noch:\n1. komplexe Eigenvektoren einer reellen Matrix finden\n2. eine unitäre Matrix erkennen, invertieren und anwenden\n3. auf eine komplexe Gerade projizieren\n\nSollen wir mit einer Aufgabe dazu weitermachen?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.6,
+        "learner": 10.6
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das Gegenbeispiel mit x = (1, 0) und y = i·x hat mir den Unterschied sehr klar gemacht: Pythagoras sieht nur den Realteil, Orthogonalität verlangt das ganze x^H y = 0. Ja, gerne, machen wir mit einer Aufgabe dazu weiter.",
+      "coach": [
+        "Gut zusammengefasst, genau das ist der Unterschied. Hier ist die Aufgabe zu den drei offenen Teilen:\n\n**a) Komplexe Eigenvektoren einer reellen Matrix**\n\n\\[\nA = \\begin{bmatrix} 3 & -5 \\\\ 1 & -1 \\end{bmatrix}\n\\]\n1. Bestimme die Eigenwerte von \\(A\\). Spur und Determinante helfen dir dabei.\n2. Bestimme durch Elimination an \\(A - \\lambda I\\) einen Eigenvektor zum Eigenwert mit positivem Imaginärteil. Mach die Probe \\(A\\mathbf{x} = \\lambda\\mathbf{x}\\).\n3. Gib den Eigenvektor zum anderen Eigenwert an, ohne neu zu rechnen. Begründe kurz, warum das geht.\n\n**b) Unitäre Matrix**\n\n\\[\nU = \\frac{1}{3}\\begin{bmatrix} 1 + 2i & 2 \\\\ -2 & 1 - 2i \\end{bmatrix}\n\\]\n1. Zeig, dass \\(U\\) unitär ist.\n2. Gib \\(U^{-1}\\) an, ohne Elimination.\n3. Löse \\(U\\mathbf{z} = (3, 0)\\).\n4. Berechne \\(U\\mathbf{x}\\) für \\(\\mathbf{x} = (1, i)\\). Prüfe, dass \\(\\|U\\mathbf{x}\\| = \\|\\mathbf{x}\\|\\) gilt.\n\n**c) Projektion**\n\nProjiziere \\(\\mathbf{b} = (2,\\; 1 + i)\\) auf die Gerade durch \\(\\mathbf{a} = (1,\\; i)\\). Bestimme \\(\\mathbf{p}\\) und den Fehler \\(\\mathbf{b} - \\mathbf{p}\\). Zeig, dass der Fehler orthogonal zu \\(\\mathbf{a}\\) ist.\n\nSchreib mir wieder deine Rechenschritte. Teile darfst du auch einzeln schicken."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 16.1,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)**\n1. Spur = 3 + (−1) = 2, det = 3·(−1) − (−5)·1 = −3 + 5 = 2.\n Also λ² − 2λ + 2 = 0, d.h. (λ − 1)² = −1 und λ = 1 ± i.\n\n2. Für λ = 1 + i ist A − λI = [[2−i, −5], [1, −2−i]].\n Elimination: Zeile 1 − (2−i)·Zeile 2 ergibt in der ersten Spalte 0. In der zweiten Spalte steht −5 − (2−i)(−2−i) = −5 + (2−i)(2+i) = −5 + 5 = 0. Die Zeile wird also zur Nullzeile, wie es sein muss.\n Aus Zeile 2 folgt x₁ − (2+i)x₂ = 0. Mit x₂ = 1 ist x₁ = 2+i, also **x = (2+i, 1)**.\n Probe:\n Ax = (3(2+i) − 5, (2+i) − 1) = (1+3i, 1+i)\n λx = ((1+i)(2+i), 1+i) = (2 + i + 2i + i², 1+i) = (1+3i, 1+i) ✓\n\n3. Zu λ̄ = 1 − i gehört **x̄ = (2−i, 1)**. Das geht, weil A reell ist: Aus Ax = λx folgt durch Konjugieren Ax̄ = λ̄x̄, denn Ā = A.\n\n**b)**\n1. Die Spalten von U sind u₁ = (1+2i, −2)/3 und u₂ = (2, 1−2i)/3.\n ‖u₁‖² = (1+4+4)/9 = 1\n ‖u₂‖² = (4+1+4)/9 = 1\n u₁ᴴu₂ = [(1−2i)·2 + (−2)(1−2i)]/9 = 0\n Also ist UᴴU = I und U ist unitär.\n\n2. U⁻¹ = Uᴴ = (1/3)·[[1−2i, −2], [2, 1+2i]] (transponieren und konjugieren).\n\n3. z = Uᴴ(3, 0) = (1−2i, 2).\n Probe: Uz = ((1+2i)(1−2i) + 2·2, −2(1−2i) + (1−2i)·2)/3 = ((5+4)/3, 0) = (3, 0) ✓\n\n4. Ux = (1/3)·((1+2i)·1 + 2i, −2 + (1−2i)i) = (1/3)·(1+4i, −2 + i − 2i²) = (1/3)·(1+4i, i)\n ‖Ux‖² = (1 + 16)/9 + 1/9 = 18/9 = 2\n ‖x‖² = 1 + 1 = 2 ✓\n Die Länge bleibt also erhalten.\n\n**c)**\naᴴb = 1·2 + (−i)(1+i) = 2 − i − i² = 3 − i\naᴴa = 1 + 1 = 2\np = (aᴴb / aᴴa)·a = ((3−i)/2)·(1, i) = ((3−i)/2, (3i − i²)/2) = **((3−i)/2, (1+3i)/2)**\n\nFehler: e = b − p = (2 − (3−i)/2, 1+i − (1+3i)/2) = **((1+i)/2, (1−i)/2)**\n\nOrthogonalitätsprobe:\naᴴe = 1·(1+i)/2 + (−i)(1−i)/2 = (1 + i − i + i²)/2 = (1 − 1)/2 = 0 ✓\n\nDas ist meine vollständige Abgabe zu a), b) und c).",
+      "coach": [
+        "Alles richtig, und zwar durchgehend sauber begründet.\n\n- **a)** Die Eigenwerte \\(1 \\pm i\\) über Spur und Determinante stimmen. Bei der Elimination hast du sogar nachgerechnet, dass die erste Zeile wirklich zur Nullzeile wird, das ist ein guter Kontrollschritt. Der Eigenvektor \\((2+i, 1)\\) besteht die Probe. Den zweiten Eigenvektor hast du richtig über \\(\\bar A = A\\) begründet, ohne neu zu rechnen.\n- **b)** Den Unitaritätsnachweis über die orthonormalen Spalten hast du vollständig geführt. \\(U^{-1} = U^{\\mathrm H}\\) ist richtig, ebenso \\(\\mathbf{z} = (1-2i, 2)\\) mit Probe. Auch die Längenerhaltung \\(\\|U\\mathbf{x}\\|^2 = 2 = \\|\\mathbf{x}\\|^2\\) stimmt.\n- **c)** Du hast \\(\\mathbf{a}^{\\mathrm H}\\mathbf{b}\\) in der richtigen Reihenfolge gebildet. \\(\\mathbf{p}\\), der Fehler \\(\\mathbf{e}\\) und die Orthogonalitätsprobe stimmen.\n\nDiese Aufgabe ist damit erledigt. Eigenvektoren, unitäre Matrizen und Projektion sitzen. Für dieses Lernziel fehlt nur noch ein kleiner Teil, den das Lernziel ausdrücklich nennt:\n1. eine unitäre Matrix aus einer gegebenen ersten Spalte ergänzen\n2. einen Vektor in zwei orthogonale komplexe Eigenrichtungen zerlegen und die Wirkung der Matrix über die Eigenwerte bestimmen\n\nMachen wir mit einer kurzen Aufgabe dazu weiter?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 9.7,
+        "learner": 16.8
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gerne, machen wir mit einer kurzen Aufgabe dazu weiter.",
+      "coach": [
+        "Gerne, hier ist die letzte Aufgabe:\n\n**a) Unitäre Matrix ergänzen**\n\nDie erste Spalte einer unitären \\(2\\times 2\\)-Matrix sei \\(\\mathbf{u} = \\frac{1}{5}(3,\\; 4i)\\).\n1. Prüfe, dass \\(\\mathbf{u}\\) ein Einheitsvektor ist.\n2. Gib eine zweite Spalte \\(\\mathbf{v}\\) an, sodass \\(U = [\\,\\mathbf{u}\\;\\; \\mathbf{v}\\,]\\) unitär ist. Weise \\(\\mathbf{u}^{\\mathrm H}\\mathbf{v} = 0\\) und \\(\\|\\mathbf{v}\\| = 1\\) nach.\n3. Beschreibe alle möglichen zweiten Spalten und begründe kurz, warum es keine weiteren gibt.\n4. Bestimme die zweite Spalte, deren zweiter Eintrag \\(-\\tfrac{3}{5}\\) ist.\n\n**b) Zerlegung in Eigenrichtungen**\n\nDie Vierteldrehung \\(Q = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}\\) hat den Eigenvektor \\(\\mathbf{q}_1 = (1, -i)\\) zum Eigenwert \\(i\\) und den Eigenvektor \\(\\mathbf{q}_2 = (1, i)\\) zum Eigenwert \\(-i\\).\n1. Zeig, dass \\(\\mathbf{q}_1\\) und \\(\\mathbf{q}_2\\) orthogonal sind.\n2. Zerlege \\(\\mathbf{b} = (3, 1)\\) durch Projektion auf beide Richtungen in \\(\\mathbf{b} = c_1\\mathbf{q}_1 + c_2\\mathbf{q}_2\\). Mach die Probe, indem du die Komponenten addierst.\n3. Berechne \\(Q\\mathbf{b}\\) nur über die Eigenwerte, also indem du jede Komponente mit ihrem Eigenwert multiplizierst. Vergleiche das Ergebnis mit der direkten Rechnung \\(Q\\mathbf{b}\\).\n\nSchreib mir wieder deine Rechenschritte."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 12.8,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Unitäre Matrix ergänzen**\n\n1. ‖u‖² = (|3|² + |4i|²)/25 = (9 + 16)/25 = 1. Also ist u ein Einheitsvektor.\n\n2. Ich suche v = (v₁, v₂) mit uᴴv = 0. Es ist ūᵀ = (1/5)(3, −4i), also\n uᴴv = (3v₁ − 4i·v₂)/5 = 0, d.h. v₁ = (4i/3)·v₂.\n Mit v₂ = 3/5 folgt v₁ = 4i/5, also **v = (1/5)(4i, 3)**.\n Orthogonalität: uᴴv = (1/25)(3·4i − 4i·3) = 0 ✓\n Länge: ‖v‖² = (|4i|² + 3²)/25 = (16 + 9)/25 = 1 ✓\n\n3. Die Vektoren, die orthogonal zu u sind, bilden in ℂ² eine komplexe Gerade, denn aus uᴴv = 0 folgt v₁ = (4i/3)·v₂. Jedes solche v ist also ein komplexes Vielfaches c·(4i, 3)/5. Die Länge ‖v‖ = |c| muss 1 sein. Alle möglichen zweiten Spalten sind daher\n **v = e^{iθ}·(1/5)(4i, 3)** mit θ ∈ ℝ.\n Weitere gibt es nicht, weil die Gerade eindimensional ist und die Länge nur den Faktor mit |c| = 1 zulässt.\n\n4. Der zweite Eintrag ist e^{iθ}·3/5 = −3/5, also e^{iθ} = −1. Damit ist **v = (1/5)(−4i, −3)**.\n Probe: uᴴv = (1/25)(3·(−4i) − 4i·(−3)) = 0 ✓ und ‖v‖² = (16 + 9)/25 = 1 ✓\n\n**b) Zerlegung in Eigenrichtungen**\n\n1. q₁ᴴq₂ = conj(1)·1 + conj(−i)·i = 1 + i·i = 1 − 1 = 0. Die beiden sind orthogonal ✓\n\n2. Es gilt q₁ᴴq₁ = 1 + 1 = 2 und q₂ᴴq₂ = 2.\n q₁ᴴb = 1·3 + i·1 = 3 + i, also c₁ = (3 + i)/2.\n q₂ᴴb = 1·3 + (−i)·1 = 3 − i, also c₂ = (3 − i)/2.\n Probe:\n 1. Eintrag: (3+i)/2 + (3−i)/2 = 3 ✓\n 2. Eintrag: (−i)(3+i)/2 + i(3−i)/2 = (−3i + 1 + 3i + 1)/2 = 1 ✓\n Also ist b = c₁q₁ + c₂q₂.\n\n3. Über die Eigenwerte: Qb = i·c₁q₁ + (−i)·c₂q₂.\n 1. Eintrag: i(3+i)/2 − i(3−i)/2 = i·(2i)/2 = −1\n 2. Eintrag: i·(3+i)/2·(−i) + (−i)·(3−i)/2·i = (3+i)/2 + (3−i)/2 = 3\n Ergebnis: Qb = (−1, 3).\n Direkt: Q·(3, 1) = (0·3 − 1·1, 1·3 + 0·1) = (−1, 3) ✓\n Beide Wege stimmen überein.\n\nDas ist meine vollständige Abgabe zu a) und b).",
+      "coach": [
+        "Wieder alles richtig, und deine Begründungen sind sehr sauber.\n\n- **a)** Du hast \\(\\mathbf{v} = \\tfrac15(4i, 3)\\) direkt aus der Bedingung \\(\\mathbf{u}^{\\mathrm H}\\mathbf{v} = 0\\) hergeleitet, nicht nur geraten. Die Beschreibung aller zweiten Spalten als \\(e^{i\\theta}\\mathbf{v}\\) ist vollständig begründet: Die orthogonalen Vektoren bilden eine eindimensionale komplexe Gerade, und die Längenbedingung erzwingt \\(|c| = 1\\). Bei der konkreten Spalte mit zweitem Eintrag \\(-\\tfrac35\\) hast du richtig \\(e^{i\\theta} = -1\\) gewählt.\n- **b)** Orthogonalität, \\(c_1 = \\tfrac{3+i}{2}\\), \\(c_2 = \\tfrac{3-i}{2}\\) und die Probe stimmen. Die Wirkung \\(Q\\mathbf{b} = (-1, 3)\\) über die Eigenwerte passt zur direkten Rechnung.\n\nDamit hast du alle Teile gezeigt: Längen, Skalarprodukte und Orthogonalität, komplexe Eigenvektoren reeller Matrizen, unitäre Matrizen erkennen, invertieren, anwenden und ergänzen, die Projektion und die Zerlegung in Eigenrichtungen. Nach meiner Einschätzung beherrschst du das Lernziel **„Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden“**. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit zur Wiederholung fällig. Danach käme das neue Thema **„Zeigen, dass eine hermitesche Matrix reelle Eigenwerte und zu verschiedenen Eigenwerten orthogonale Eigenvektoren hat“**.\n\nWollen wir mit der Karteikarte weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "e67f23d0-1071-54cc-a792-6183efdd54db"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 9.9,
+        "learner": 13.4
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gern geschehen! Heute hast du zwei Lernziele gemeistert und gespeichert, „Mit komplexen Zahlen rechnen“ und „Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden“. Dazu hast du deine Karteikarten wiederholt. Das war eine starke Einheit.\n\nWenn du weitermachen willst, starte auf skillpilot.com einfach wieder über „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 2.1
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! Zwei Möglichkeiten, wie es weitergehen kann:\n\n1. **Karteikarten:** In deiner aktuellen Einheit ist gerade **1 Karteikarte** zur Wiederholung fällig. Das geht schnell.\n2. **Nächstes Lernziel:** *Zeigen, dass eine hermitesche Matrix reelle Eigenwerte hat und dass Eigenvektoren zu verschiedenen Eigenwerten orthogonal sind.* Hier geht es um das komplexe Gegenstück zu symmetrischen Matrizen. Du siehst, warum $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ immer reell ist, und kommst am Ende zum Spektralsatz $A = U\\Lambda U^{\\mathrm H}$.\n\nWas möchtest du: zuerst die Karteikarte oder gleich das neue Lernziel?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "e67f23d0-1071-54cc-a792-6183efdd54db"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 9.8
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich würde gern zuerst die Karteikarte machen, weil sie schnell geht. Danach fangen wir mit dem neuen Lernziel „Zeigen, dass eine hermitesche Matrix reelle Eigenwerte hat und dass Eigenvektoren zu verschiedenen Eigenwerten orthogonal sind“ an.",
+      "coach": [
+        "Die Karteikarte ist bereit. Sie gehört zu den Lernkarten der Einheit „Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen“. Du findest sie in der Karteikarten-Ansicht. Dort kannst du sie aufdecken und selbst bewerten.\n\nSag kurz Bescheid, wenn du fertig bist. Dann starten wir mit dem Lernziel zu hermiteschen Matrizen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 4.6,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Lass uns jetzt mit dem Lernziel „Zeigen, dass eine hermitesche Matrix reelle Eigenwerte hat und dass Eigenvektoren zu verschiedenen Eigenwerten orthogonal sind“ anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Zeigen, dass eine hermitesche Matrix reelle Eigenwerte und zu verschiedenen Eigenwerten orthogonale Eigenvektoren hat\n\nDu kennst schon zwei Bausteine: Skalarprodukte komplexer Vektoren mit $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ und die Zerlegung $A = Q\\Lambda Q^{\\mathrm T}$ für reelle symmetrische Matrizen. Heute kommt beides zusammen. Hermitesche Matrizen sind das komplexe Gegenstück zu symmetrischen Matrizen. Sie behalten die beiden schönen Eigenschaften „reelle Eigenwerte“ und „orthogonale Eigenvektoren“.\n\n**Definition:** Eine quadratische komplexe Matrix $A$ ist **hermitesch**, wenn $A^{\\mathrm H} = A$ gilt. Dabei ist $A^{\\mathrm H}$ die konjugiert Transponierte. Jeder Eintrag $a_{kj}$ ist also die konjugiert komplexe Zahl des gespiegelten Eintrags $a_{jk}$.\n\nEin Beispiel:\n$$H = \\begin{bmatrix} 6 & 1 - 3i \\\\ 1 + 3i & -3 \\end{bmatrix}$$\n\n**Zum Einstieg eine Frage an dich:**\n1. Warum müssen die Diagonaleinträge einer hermiteschen Matrix immer **reell** sein?\n2. Hast du schon eine Idee, warum $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ für jeden Vektor $\\mathbf{x}$ eine reelle Zahl ist? Tipp: $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ ist eine $1\\times 1$-Matrix. Was passiert, wenn man sie konjugiert transponiert?\n\nProbier es einfach. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "e67f23d0-1071-54cc-a792-6183efdd54db"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 15.5,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Für die Diagonaleinträge gilt A^H = A, also a_jj = conj(a_jj). Schreibe ich a_jj = a + bi, dann ist a + bi = a − bi, also 2bi = 0 und damit b = 0. Der Eintrag ist reell. Im Beispiel H sind 6 und −3 tatsächlich reell.\n\n**2.** Die Zahl s = x^H A x ist eine 1×1-Matrix, also gilt s^T = s. Konjugiert transponiert ergibt sich:\ns^H = (x^H A x)^H = x^H A^H (x^H)^H = x^H A x = s.\n\nDabei habe ich (BC)^H = C^H B^H benutzt und A^H = A. Also ist s = conj(s), und eine Zahl, die gleich ihrer Konjugierten ist, ist reell. Damit ist x^H A x immer reell.\n\nHabe ich das richtig begründet? Und folgt daraus schon, dass die Eigenwerte reell sind, wenn ich x als Eigenvektor nehme, also Ax = λx und x^H A x = λ·x^H x?",
+      "coach": [
+        "Ja, beide Begründungen stimmen und sind sauber:\n\n- **Zu 1:** Genau richtig. Aus $a_{jj} = \\bar a_{jj}$ folgt, dass der Imaginärteil null ist.\n- **Zu 2:** Auch korrekt. Du hast $(BC)^{\\mathrm H} = C^{\\mathrm H}B^{\\mathrm H}$ richtig angewendet, und $(\\mathbf{x}^{\\mathrm H})^{\\mathrm H} = \\mathbf{x}$ stimmt ebenfalls. Bei einer $1\\times1$-Matrix ist $s^{\\mathrm H}$ einfach $\\bar s$. Also gilt $s = \\bar s$, und $s$ ist reell.\n\n**Zu deiner Frage:** Ja, das ist genau der richtige Ansatz. Aus $A\\mathbf{x} = \\lambda\\mathbf{x}$ folgt $\\mathbf{x}^{\\mathrm H}A\\mathbf{x} = \\lambda\\,\\mathbf{x}^{\\mathrm H}\\mathbf{x}$. Für den letzten Schritt fehlt aber noch eine Kleinigkeit, und die überlasse ich dir:\n\n**Aufgabe:**\na) Was musst du über $\\mathbf{x}^{\\mathrm H}\\mathbf{x}$ wissen, damit du nach $\\lambda$ auflösen und schließen kannst, dass $\\lambda$ reell ist? Begründe kurz, warum das für einen Eigenvektor gilt.\nb) Die reelle Vierteldrehung $\\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$ hat die Eigenwerte $\\pm i$, also keine reellen. An welcher Stelle versagt dein Argument bei dieser Matrix?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 8.3,
+        "learner": 5.1
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)**\nIch muss wissen, dass x^H x reell und größer als 0 ist, also x^H x ≠ 0. Es gilt x^H x = |x₁|² + … + |xₙ|², und das ist eine Summe von Quadraten der Beträge, also reell und ≥ 0. Ein Eigenvektor ist per Definition ungleich dem Nullvektor, also hat er mindestens einen Eintrag ≠ 0 und damit x^H x > 0.\n\nDann kann ich teilen:\nλ = (x^H A x)/(x^H x).\nDer Zähler ist nach 2. reell, der Nenner ist reell und ≠ 0. Also ist λ reell.\n\n**b)**\nBei Q = [[0, −1], [1, 0]] versagt das Argument an der Voraussetzung A^H = A. Es ist Q^H = Q^T = [[0, 1], [−1, 0]] = −Q ≠ Q. Q ist also nicht hermitesch, sondern schiefsymmetrisch. Ohne A^H = A gilt s^H = s nicht.\n\nProbe mit x = (1, −i), λ = i: x^H Q x = λ·x^H x = i·2 = 2i. Das ist nicht reell, passt also dazu, dass hier s ≠ s̄ ist. Für hermitesche Matrizen kann so etwas nicht passieren.\n\nSoll ich als Nächstes zeigen, dass Eigenvektoren zu verschiedenen Eigenwerten orthogonal sind?",
+      "coach": [
+        "Alles richtig, sehr gut!\n\n- **a)** Genau so. $\\mathbf{x}^{\\mathrm H}\\mathbf{x} = \\lVert\\mathbf{x}\\rVert^2 > 0$, weil ein Eigenvektor nie der Nullvektor ist. Damit ist $\\lambda$ ein Quotient zweier reeller Zahlen, und der Nenner ist nicht null.\n- **b)** Treffend diagnostiziert, und deine Probe stimmt: $Q(1,-i) = (i, 1) = i\\,(1,-i)$ und $\\mathbf{x}^{\\mathrm H}Q\\mathbf{x} = 2i$.\n\nJa, genau das ist der nächste Schritt. Ich gebe dir dafür eine Aufgabe:\n\n**Aufgabe (Orthogonalität):**\nSei $A$ hermitesch, $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ und $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ mit $\\mathbf{x}, \\mathbf{y} \\neq \\mathbf{0}$ und $\\lambda_1 \\neq \\lambda_2$. Zeige, dass $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ gilt.\n\n*Tipp:* Berechne die Zahl $(A\\mathbf{x})^{\\mathrm H}\\mathbf{y}$ auf zwei verschiedenen Wegen. Achte darauf, an welcher Stelle du verwendest, dass $\\lambda_1$ reell ist, und gib das in deiner Begründung ausdrücklich an."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 6.6,
+        "learner": 6.2
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Beweis:**\n\nEs gilt A^H = A, Ax = λ₁x und Ay = λ₂y.\n\n**Weg 1:** Ich setze Ax = λ₁x ein:\n(Ax)^H y = (λ₁x)^H y = conj(λ₁)·x^H y.\nDa λ₁ reell ist (das haben wir eben für hermitesche Matrizen gezeigt), gilt conj(λ₁) = λ₁. Also ist\n(Ax)^H y = λ₁·x^H y.\n\n**Weg 2:** Ich benutze (Ax)^H = x^H A^H = x^H A, weil A hermitesch ist:\n(Ax)^H y = x^H A y = x^H (λ₂y) = λ₂·x^H y.\n\n**Vergleich:** Beide Wege berechnen dieselbe Zahl, also gilt\nλ₁·x^H y = λ₂·x^H y, d.h. (λ₁ − λ₂)·x^H y = 0.\n\nWegen λ₁ ≠ λ₂ ist λ₁ − λ₂ ≠ 0. Eine Zahl, die mit einer von null verschiedenen Zahl multipliziert null ergibt, ist selbst null. Also ist x^H y = 0, und x und y sind orthogonal. ∎\n\n**Wo die Realität von λ₁ benutzt wurde:** In Weg 1 beim Schritt conj(λ₁) = λ₁. Wäre λ₁ nicht reell, bekäme ich dort conj(λ₁) statt λ₁ und der Vergleich würde nur (conj(λ₁) − λ₂)·x^H y = 0 liefern.\n\n**Kurzer Test am Beispiel H = [[6, 1−3i], [1+3i, −3]]:** Die Spur ist 3 und die Determinante ist −18 − (1−3i)(1+3i) = −18 − 10 = −28. Also λ² − 3λ − 28 = 0, d.h. (λ−7)(λ+4) = 0 und λ = 7 oder −4. Beide Eigenwerte sind reell, wie es der Satz verlangt.\n\nSoll ich als Nächstes zeigen, wie man daraus den Spektralsatz A = UΛU^H zusammensetzt, oder möchtest du zuerst noch eine Aufgabe zu den Eigenvektoren dieser Matrix H?",
+      "coach": [
+        "Dein Beweis ist vollständig und korrekt. Du hast auch genau benannt, wo die Realität von $\\lambda_1$ eingeht: Ohne sie bliebe nur $(\\bar\\lambda_1 - \\lambda_2)\\,\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ übrig. Die Eigenwerte $7$ und $-4$ von $H$ stimmen ebenfalls.\n\nDer nächste Schritt verbindet beides. Du bestimmst die Eigenvektoren von $H$ und setzt daraus den Spektralsatz zusammen.\n\n**Aufgabe (Spektralzerlegung von $H$):**\n$$H = \\begin{bmatrix} 6 & 1 - 3i \\\\ 1 + 3i & -3 \\end{bmatrix}, \\qquad \\lambda_1 = 7,\\ \\lambda_2 = -4$$\n\na) Bestimme je einen Eigenvektor $\\mathbf{x}$ zu $7$ und $\\mathbf{y}$ zu $-4$. Prüfe nach, dass $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ gilt.\nb) Normiere beide Vektoren zu $\\mathbf{u}_1, \\mathbf{u}_2$ und gib die unitäre Matrix $U$ und $\\Lambda$ an, sodass $H = U\\Lambda U^{\\mathrm H}$ gilt.\nc) Schreibe $H$ als $\\lambda_1\\mathbf{u}_1\\mathbf{u}_1^{\\mathrm H} + \\lambda_2\\mathbf{u}_2\\mathbf{u}_2^{\\mathrm H}$. Rechne beide Matrizen $\\mathbf{u}_k\\mathbf{u}_k^{\\mathrm H}$ aus und zeige, dass die Summe wieder $H$ ergibt.\nd) Kurze Denkfrage: Bei $H$ sind die Eigenwerte verschieden, deshalb sind die Eigenvektoren automatisch orthogonal. Was musst du beim Aufstellen von $U$ beachten, wenn eine hermitesche Matrix einen **mehrfachen** Eigenwert hat? Gib ein kleines Beispiel dafür, was schiefgehen kann."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 9,
+        "learner": 7.5
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)**\nEigenvektor zu λ₁ = 7: H − 7I = [[−1, 1−3i], [1+3i, −10]].\nZeile 1 gibt −x₁ + (1−3i)x₂ = 0, also x₁ = (1−3i)x₂. Mit x₂ = 1 ist **x = (1−3i, 1)**.\nZeile 2 als Kontrolle: (1+3i)(1−3i) − 10 = 10 − 10 = 0 ✓\nProbe: Hx = (6(1−3i) + (1−3i), (1+3i)(1−3i) − 3) = (7(1−3i), 7) = 7x ✓\n\nEigenvektor zu λ₂ = −4: H + 4I = [[10, 1−3i], [1+3i, 1]].\nZeile 2 gibt (1+3i)y₁ + y₂ = 0, also y₂ = −(1+3i)y₁. Mit y₁ = 1 ist **y = (1, −1−3i)**.\nZeile 1 als Kontrolle: 10 + (1−3i)(−1−3i) = 10 + (−1 − 3i + 3i + 9i²) = 10 − 10 = 0 ✓\nProbe: Hy = (6 + (1−3i)(−1−3i), (1+3i) + (−3)(−1−3i)) = (6 − 10, 1 + 3i + 3 + 9i) = (−4, 4 + 12i) = −4·(1, −1−3i) ✓\n\nOrthogonalität: xᴴy = conj(1−3i)·1 + conj(1)·(−1−3i) = (1+3i) + (−1−3i) = 0 ✓\n\n**b)**\n‖x‖² = |1−3i|² + 1 = 10 + 1 = 11 und ‖y‖² = 1 + |−1−3i|² = 1 + 10 = 11.\n\nu₁ = (1/√11)(1−3i, 1), u₂ = (1/√11)(1, −1−3i)\n\nU = (1/√11)·[[1−3i, 1], [1, −1−3i]], Λ = [[7, 0], [0, −4]]\n\nDie Spalten sind orthonormal, daher ist UᴴU = I und H = UΛUᴴ.\n\n**c)**\nu₁u₁ᴴ = (1/11)·[[(1−3i)(1+3i), (1−3i)·1], [1·(1+3i), 1]] = (1/11)·[[10, 1−3i], [1+3i, 1]]\n\nu₂u₂ᴴ = (1/11)·[[1, 1·conj(−1−3i)], [(−1−3i)·1, |−1−3i|²]] = (1/11)·[[1, −1+3i], [−1−3i, 10]]\n\n7·u₁u₁ᴴ − 4·u₂u₂ᴴ = (1/11)·[[70−4, 7(1−3i) − 4(−1+3i)], [7(1+3i) − 4(−1−3i), 7−40]]\n\nEintrag oben rechts: 7 − 21i + 4 − 12i = 11 − 33i. Eintrag unten links: 7 + 21i + 4 + 12i = 11 + 33i.\n\n= (1/11)·[[66, 11−33i], [11+33i, −33]] = [[6, 1−3i], [1+3i, −3]] = H ✓\n\n**d)**\nBei einem mehrfachen Eigenwert sind Eigenvektoren aus demselben Eigenraum nicht automatisch orthogonal. Der Satz über verschiedene Eigenwerte greift dort nicht. Man muss im Eigenraum eine Orthonormalbasis wählen, zum Beispiel mit Gram-Schmidt. Erst dann ist U unitär.\n\nBeispiel: A = I (2×2) ist hermitesch und hat den doppelten Eigenwert 1. Jeder Vektor ist ein Eigenvektor. Wähle ich x = (1, 0) und y = (1, 1), dann ist xᴴy = 1 ≠ 0. Die Matrix [x y] (auch normiert) ist nicht unitär, und UΛUᴴ würde A nicht richtig darstellen. Wähle ich dagegen (1, 0) und (0, 1), klappt es. Der Spektralsatz gilt trotzdem, weil man im Eigenraum immer eine Orthonormalbasis finden kann.\n\nDas ist meine vollständige Abgabe zu a), b), c) und d).",
+      "coach": [
+        "Deine Abgabe ist komplett richtig, sehr sorgfältig gemacht:\n\n- **a)** Dein $\\mathbf{y} = (1, -1-3i)$ unterscheidet sich vom „Lehrbuch-Vektor“ $(1-3i, -10)$ nur um den Faktor $1-3i$. Er ist also genauso gültig, und durch die Proben hast du ihn selbst abgesichert. $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ stimmt.\n- **b)** Die Normen $\\sqrt{11}$ sind richtig, $U$ und $\\Lambda$ ebenfalls.\n- **c)** Beide Projektionsmatrizen und die Summe stimmen. Am Ende kommt exakt $H$ heraus.\n- **d)** Genau der entscheidende Punkt. Bei einem mehrfachen Eigenwert muss man im Eigenraum bewusst orthonormal wählen. Das Beispiel $I$ mit $(1,0)$ und $(1,1)$ zeigt das sehr schön.\n\nDamit ist **diese Aufgabe** abgeschlossen. Für das Lernziel hast du jetzt gezeigt:\n- dass $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ reell ist,\n- dass die Eigenwerte reell sind,\n- dass Eigenvektoren zu verschiedenen Eigenwerten orthogonal sind,\n- wie man die Zerlegung $A = U\\Lambda U^{\\mathrm H}$ aufstellt.\n\n**Noch offen** sind zwei Aspekte des Lernziels:\n1. Matrizen mit $B^{\\mathrm H} = -B$: Warum sind ihre Eigenwerte rein imaginär oder $0$? Das passt zu deiner Vierteldrehung von vorhin.\n2. Die „Energie“ $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$: Wie erkennt man an reellen Energiewerten, dass eine Matrix hermitesch ist, und was folgt daraus über das Vorzeichen der Energie?\n\nWollen wir mit dem ersten Punkt weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 12.1,
+        "learner": 16.3
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gerne, machen wir mit dem ersten Punkt weiter: Matrizen mit B^H = −B und ihre Eigenwerte.\n\nMeine erste Idee: Ich könnte genauso vorgehen wie bei hermiteschen Matrizen. Aus Bx = λx folgt x^H B x = λ·x^H x. Wenn ich dann (x^H B x)^H = x^H B^H x = −x^H B x berechne, wäre die Zahl s = x^H B x gleich −conj(s), also wäre s rein imaginär oder 0. Daraus würde folgen, dass auch λ = s/(x^H x) rein imaginär oder 0 ist, weil x^H x > 0 reell ist.\n\nDas passt auch zur Vierteldrehung mit den Eigenwerten ±i. Bitte gib mir dazu eine Aufgabe, damit ich es selbst sauber zeigen kann.",
+      "coach": [
+        "Deine Idee ist richtig und trägt schon fast den ganzen Beweis. Jetzt bitte sauber ausformulieren:\n\n**Aufgabe (schiefhermitesche Matrizen):**\n\na) Sei $B^{\\mathrm H} = -B$ und $B\\mathbf{x} = \\lambda\\mathbf{x}$ mit $\\mathbf{x} \\neq \\mathbf{0}$. Führe deinen Beweis vollständig aus. Zeige dabei auch explizit, warum aus $s = -\\bar s$ folgt, dass $s$ rein imaginär oder $0$ ist. Schreibe dazu $s = a + bi$.\n\nb) Ein zweiter Weg: Zeige, dass $iB$ hermitesch ist. Folgere daraus mit dem bereits bewiesenen Satz über hermitesche Matrizen, dass $\\lambda$ ein reelles Vielfaches von $i$ ist. (Welchen Eigenwert hat $iB$ zum Eigenvektor $\\mathbf{x}$?)\n\nc) Konkretes Beispiel:\n$$B = \\begin{bmatrix} 0 & 1 + i \\\\ -1 + i & 0 \\end{bmatrix}$$\nPrüfe, dass $B^{\\mathrm H} = -B$ gilt, und berechne die Eigenwerte von $B$. Passen sie zu a) und b)?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 8.1,
+        "learner": 4.5
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)**\nSei B^H = −B und Bx = λx mit x ≠ 0. Dann setze ich s = x^H B x.\n\nAus Bx = λx folgt s = λ·x^H x.\n\nKonjugiert transponiert gilt s^H = x^H B^H x = −x^H B x = −s. Da s eine 1×1-Matrix ist, ist s^H = s̄. Also gilt s̄ = −s.\n\nMit s = a + bi heißt das a − bi = −a − bi. Daraus folgt 2a = 0, also a = 0. Damit ist s = bi rein imaginär (oder 0, falls b = 0).\n\nWegen x^H x = ‖x‖² > 0 ist λ = s/(x^H x) = (b/‖x‖²)·i. Das ist ein reelles Vielfaches von i, also rein imaginär oder 0.\n\n**b)**\n(iB)^H = conj(i)·B^H = (−i)·(−B) = iB. Also ist iB hermitesch.\n\nAus Bx = λx folgt (iB)x = (iλ)x. Somit ist iλ ein Eigenwert der hermiteschen Matrix iB und nach dem bewiesenen Satz reell. Setze iλ = r mit r ∈ ℝ. Dann ist λ = r/i = −ir, also ein reelles Vielfaches von i. Das passt zu a).\n\n**c)**\nB = [[0, 1+i], [−1+i, 0]].\n\nTransponiert: [[0, −1+i], [1+i, 0]]. Konjugiert: B^H = [[0, −1−i], [1−i, 0]].\n\n−B = [[0, −1−i], [1−i, 0]]. Also gilt B^H = −B ✓.\n\nEigenwerte: Die Spur ist 0. Es gilt (1+i)(−1+i) = −1 + i − i + i² = −2. Die Determinante ist also det B = 0 − (1+i)(−1+i) = 2.\n\nDas charakteristische Polynom lautet λ² − 0·λ + 2 = λ² + 2 = 0. Also ist λ = ±i√2.\n\nProbe für λ = i√2: B − λI hat die Zeile 1: −i√2·x₁ + (1+i)x₂ = 0. Mit x₂ = 1 folgt x₁ = (1+i)/(i√2) = (1+i)(−i)/√2 = (1−i)/√2. Also ist x = ((1−i)/√2, 1).\n\nZeile 2 als Kontrolle: (−1+i)(1−i)/√2 − i√2 = 2i/√2 − i√2 = i√2 − i√2 = 0 ✓.\n\nBeide Eigenwerte ±i√2 sind rein imaginär. Das passt zu a) und b). Der Eigenwert 0 tritt hier nicht auf, weil det B = 2 ≠ 0 ist.\n\nDas ist meine vollständige Abgabe zu a), b) und c).",
+      "coach": [
+        "Wieder alles richtig und sauber begründet:\n\n- **a)** Aus $\\bar s = -s$ folgt $a = 0$. Daraus folgt mit $\\lVert\\mathbf{x}\\rVert^2 > 0$, dass $\\lambda$ ein reelles Vielfaches von $i$ ist. Das ist ein lückenloser Beweis.\n- **b)** $(iB)^{\\mathrm H} = (-i)(-B) = iB$ ist korrekt. Auch die Rückführung von $i\\lambda = r$ auf $\\lambda = -ir$ ist elegant: Der Satz über hermitesche Matrizen erledigt die ganze Arbeit.\n- **c)** $B^{\\mathrm H} = -B$ stimmt, $\\lambda = \\pm i\\sqrt2$ stimmt, und dein Eigenvektor besteht die Kontrolle ($(-1+i)(1-i) = 2i$). Schön ist auch dein Hinweis, warum hier der Eigenwert $0$ nicht auftritt.\n\nDamit ist **diese Aufgabe** abgeschlossen, und der erste offene Punkt ist erledigt.\n\n**Noch offen** ist nur noch der letzte Aspekt des Lernziels: die **Energie** $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$. Dabei geht es um zwei Fragen. Wie kann man aus reellen Energiewerten einiger Testvektoren erkennen, dass eine $2\\times2$-Matrix hermitesch ist? Und warum kann reelle Energie trotzdem negativ sein?\n\nMachen wir damit weiter?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 5.7,
+        "learner": 12.9
+      }
+    },
+    {
+      "index": 21,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gerne, machen wir mit der Energie x^H A x weiter. Bitte gib mir dazu eine Aufgabe, damit ich es selbst durchrechnen kann.",
+      "coach": [
+        "Gern! Hier ist die Aufgabe zur Energie.\n\n**Aufgabe (Energie $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$):**\n\nSei $A = \\begin{bmatrix} p & a \\\\ b & q \\end{bmatrix}$ eine beliebige komplexe $2\\times2$-Matrix. Über $p, q, a, b \\in \\mathbf{C}$ ist zunächst nichts bekannt.\n\na) Berechne die Energie $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ für die vier Testvektoren\n$$\\mathbf{e}_1 = (1, 0),\\quad \\mathbf{e}_2 = (0, 1),\\quad (1, 1),\\quad (1, i),$$\nausgedrückt durch $p, q, a, b$.\n\nb) Angenommen, alle vier Energiewerte sind reell. Zeige, dass dann $p$ und $q$ reell sind und $b = \\bar a$ gilt, dass $A$ also hermitesch ist. Begründe kurz, warum daraus folgt, dass die Energie für **jeden** Vektor $\\mathbf{x} \\in \\mathbf{C}^2$ reell ist und nicht nur für die vier Testvektoren.\n\nc) Sei $A$ hermitesch mit einer Orthonormalbasis aus Eigenvektoren $\\mathbf{u}_1, \\mathbf{u}_2$ zu den Eigenwerten $\\lambda_1, \\lambda_2$. Schreibe $\\mathbf{x} = c_1\\mathbf{u}_1 + c_2\\mathbf{u}_2$ und zeige:\n$$\\mathbf{x}^{\\mathrm H}A\\mathbf{x} = \\lambda_1|c_1|^2 + \\lambda_2|c_2|^2.$$\n\nd) Wende das auf $H = \\begin{bmatrix} 6 & 1 - 3i \\\\ 1 + 3i & -3 \\end{bmatrix}$ an, mit den Eigenwerten $7$ und $-4$ und deinen $\\mathbf{u}_1, \\mathbf{u}_2$ von vorhin. Gib einen Vektor $\\mathbf{x} \\neq \\mathbf{0}$ mit **negativer** Energie an und rechne seine Energie direkt nach. Welche Bedingung an die Eigenwerte einer hermiteschen Matrix garantiert, dass $\\mathbf{x}^{\\mathrm H}A\\mathbf{x} > 0$ für **alle** $\\mathbf{x} \\neq \\mathbf{0}$ gilt?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 22,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)**\nMit x = (x₁, x₂) ist x^H A x = x̄₁(p x₁ + a x₂) + x̄₂(b x₁ + q x₂).\n\n- e₁ = (1, 0): x^H A x = p\n- e₂ = (0, 1): x^H A x = q\n- (1, 1): x^H A x = p + a + b + q\n- (1, i): Es ist x^H = (1, −i) und Ax = (p + ai, b + qi). Also x^H A x = p + ai − i(b + qi) = p + ai − ib + q = p + q + i(a − b).\n\n**b)**\nAlle vier Werte seien reell.\n- Aus e₁ und e₂ folgt: p und q sind reell.\n- Aus (1, 1) folgt: a + b ist reell, denn p + q ist reell.\n- Aus (1, i) folgt: i(a − b) ist reell.\n\nIch schreibe a = a₁ + a₂i und b = b₁ + b₂i.\n- a + b = (a₁ + b₁) + (a₂ + b₂)i ist reell, also a₂ + b₂ = 0.\n- i(a − b) = i(a₁ − b₁) + i·i(a₂ − b₂) = −(a₂ − b₂) + i(a₁ − b₁). Das ist reell, also a₁ − b₁ = 0.\n\nDamit ist b₁ = a₁ und b₂ = −a₂, also b = ā. Mit p, q reell gilt A^H = [[p̄, b̄], [ā, q̄]] = [[p, a], [b, q]] = A. A ist also hermitesch.\n\nFür jeden Vektor x ∈ ℂ² ist die Energie dann reell. Das haben wir vorhin allgemein gezeigt: s = x^H A x ist eine 1×1-Matrix mit s^H = x^H A^H x = x^H A x = s, also s̄ = s.\n\n**c)**\nEs ist x = c₁u₁ + c₂u₂ und Ax = c₁λ₁u₁ + c₂λ₂u₂. Außerdem ist x^H = c̄₁u₁^H + c̄₂u₂^H. Damit gilt\n\nx^H A x = c̄₁c₁λ₁ (u₁^H u₁) + c̄₁c₂λ₂ (u₁^H u₂) + c̄₂c₁λ₁ (u₂^H u₁) + c̄₂c₂λ₂ (u₂^H u₂).\n\nWegen der Orthonormalität ist u₁^H u₁ = u₂^H u₂ = 1 und u₁^H u₂ = u₂^H u₁ = 0. Es bleibt\n\nx^H A x = λ₁|c₁|² + λ₂|c₂|². ∎\n\n**d)**\nMit λ₁ = 7 und λ₂ = −4 ist x^H H x = 7|c₁|² − 4|c₂|².\n\nIch wähle x = u₂ = (1/√11)(1, −1−3i), also c₁ = 0 und c₂ = 1. Die Energie ist dann −4 < 0.\n\nDirekte Rechnung mit y = (1, −1−3i) ohne Normierung:\n- Hy = (−4, 4 + 12i), das hatte ich vorhin schon berechnet.\n- y^H = (1, −1+3i).\n- y^H H y = −4 + (−1+3i)(4+12i) = −4 + (−4 − 12i + 12i + 36i²) = −4 − 40 = −44.\n\nEs ist −44 = −4·‖y‖² = −4·11, und für u₂ ergibt sich −44/11 = −4. Das passt zu c) ✓.\n\n**Bedingung für positive Energie:**\nAlle Eigenwerte der hermiteschen Matrix A müssen > 0 sein.\n- Hinreichend: Ist x ≠ 0, dann ist mindestens ein cₖ ≠ 0. Alle λₖ > 0 und |cₖ|² ≥ 0 liefern λ₁|c₁|² + λ₂|c₂|² > 0.\n- Notwendig: Ist ein Eigenwert λₖ ≤ 0, dann hat der zugehörige normierte Eigenvektor uₖ die Energie uₖ^H A uₖ = λₖ ≤ 0.\n\nBei H ist −4 < 0, deshalb gibt es hier Vektoren mit negativer Energie.\n\nDas ist meine vollständige Abgabe zu a), b), c) und d).",
+      "coach": [
+        "Wieder alles richtig, eine starke Abgabe:\n\n- **a)** Alle vier Energien stimmen, auch die knifflige mit $(1, i)$: $p + q + i(a - b)$.\n- **b)** Die Zerlegung in Real- und Imaginärteile führt sauber auf $b = \\bar a$. Den Schritt „vier Testvektoren → jeder Vektor“ hast du richtig über $A^{\\mathrm H} = A$ begründet.\n- **c)** Bei dir fallen die gemischten Terme durch die Orthonormalität weg. Übrig bleibt $\\lambda_1|c_1|^2 + \\lambda_2|c_2|^2$.\n- **d)** $\\mathbf{y}^{\\mathrm H}H\\mathbf{y} = -44 = -4 \\cdot 11$ ist korrekt nachgerechnet. Deine Bedingung „alle Eigenwerte $> 0$“ hast du in beide Richtungen begründet, also als hinreichend und als notwendig.\n\nÜber die ganze Sitzung hast du gezeigt:\n- dass $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ reell ist,\n- dass die Eigenwerte reell und die Eigenvektoren orthogonal sind,\n- wie man $A = U\\Lambda U^{\\mathrm H}$ aufstellt, einschließlich des Falls mehrfacher Eigenwerte,\n- dass schiefhermitesche Matrizen imaginäre Eigenwerte haben,\n- und alles zur Energie.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. 🎉\n\nAls Nächstes ist in dieser Einheit wieder **1 Karteikarte** fällig. Danach folgt die **Abschlussaufgabe · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen**.\n\nIst es für dich in Ordnung, so weiterzumachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+            "savedMastery": 1,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "bbf2c263-b70b-5be2-8cf5-c1f0d3657512"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 11.5,
+        "learner": 16.2
+      }
+    },
+    {
+      "index": 23,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gerne, das ist für mich in Ordnung. Ich mache zuerst die Karteikarte und danach die Abschlussaufgabe.",
+      "coach": [
+        "Die Karteikarte ist bereit. Du findest sie wie vorhin in der Karteikarten-Ansicht. Dort deckst du sie auf und bewertest sie selbst.\n\nSag Bescheid, wenn du fertig bist. Danach starten wir die Abschlussaufgabe zu komplexen Zahlen, komplexen Vektoren und hermiteschen Matrizen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 13,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 4,
+        "learner": 3
+      }
+    },
+    {
+      "index": 24,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Lass uns jetzt mit der Abschlussaufgabe zu komplexen Zahlen, komplexen Vektoren und hermiteschen Matrizen anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n\nDie Abschlussaufgabe läuft wie eine schriftliche Prüfung ab. Du bearbeitest alle Teile allein und gibst dann **einmal vollständig** ab. Vorher kann ich nichts prüfen, bestätigen oder mit dir besprechen. Es sind **maximal 20 Punkte** zu erreichen, und es gibt keine Zeitvorgabe.\n\n---\n\n**1.** Gegeben seien $z_1 = 5 - 2i$ und $z_2 = 1 + 3i$.\n- Bestimme $\\lvert z_1\\rvert$ und berechne $\\frac{z_1}{z_2}$. Prüfe den Quotienten durch Multiplikation.\n- Bestimme die Eigenwerte der reellen Matrix $R = \\begin{bmatrix} 4 & -5 \\\\ 1 & 2 \\end{bmatrix}$.\n- Finde alle sechs Lösungen von $z^6 = -64$. Leite sie als Familie aus einer Lösung und den Lösungen von $u^6 = 1$ her oder auf einem gleichwertigen Weg. Begründe, warum jede angegebene Zahl die Gleichung löst und warum es keine weiteren Lösungen gibt.\n\n**2.** Gegeben seien $\\mathbf{x} = (1 + i,\\ 2 - i,\\ 3i)$ und $\\mathbf{y} = (1 + 2i,\\ -2 - i,\\ -1)$.\n- Berechne $\\lVert\\mathbf{x}\\rVert$ und $\\lVert\\mathbf{y}\\rVert$. Entscheide mit dem komplexen Skalarprodukt, ob $\\mathbf{x}$ und $\\mathbf{y}$ orthogonal zueinander sind.\n- Für welche komplexe Zahl $c$ steht $(2 + i,\\ c)$ orthogonal zu $(1 + 3i,\\ 1 - i)$?\n- Finde für die Matrix $R$ aus Teilaufgabe 1 einen Eigenvektor zum Eigenwert mit positivem Imaginärteil. Finde ohne zweite Elimination einen Eigenvektor zum anderen Eigenwert.\n- Für welche komplexe Zahl $d$ ist $V = \\frac{1}{7}\\begin{bmatrix} 6 + 3i & 2 \\\\ 2 & d \\end{bmatrix}$ unitär? Leite $V^{-1}$ mit allen Einträgen aus der Unitarität her, ohne Elimination und ohne Determinanten.\n- Bestimme mit $V^{-1}$ beide Komponenten der Lösung von $V\\mathbf{s} = (7,\\ 7i)$ und prüfe dein Ergebnis durch Multiplikation.\n\n**3.** Gegeben sei\n$$K = \\begin{bmatrix} 2 & 1 + 2i & p \\\\ q & -1 & 3i \\\\ 4 & r & 5 \\end{bmatrix}$$\n- Für welche Zahlen $p$, $q$ und $r$ ist $K$ hermitesch? Verwende im Folgenden dieses $K$ und berechne seine Eigenwerte nicht.\n- Beweise aus $K^{\\mathrm H} = K$ zwei Aussagen:\n  - Jeder Eigenwert von $K$ ist reell.\n  - Eigenvektoren zu verschiedenen Eigenwerten sind orthogonal zueinander.\n- Finde schließlich eine hermitesche $2 \\times 2$-Matrix $G$ mit den Eigenwerten $8$ und $-6$ und dem Eigenvektor $(1,\\ 3 + 2i)$ zu $8$. Schreibe $G$ in der Form $U\\Lambda U^{\\mathrm H}$ mit einer unitären Matrix $U$ und gib auch die Einträge von $G$ an.\n\n---\n\n**Hinweise zur Bewertung:**\n- Begründe deine Antworten anhand der konkreten Daten. Zusammenhängende Rechnungen und Beweise dürfen mehrere Aussagen zugleich begründen. Zeige deinen Rechenweg.\n- Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt.\n- Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht.\n- Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "bbf2c263-b70b-5be2-8cf5-c1f0d3657512"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 15
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 20.8,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 25,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n*a) Betrag und Quotient*\n\n|z₁|² = 25 + 4 = 29, also |z₁| = √29.\n\nz₁/z₂ = z₁·z̄₂/|z₂|² mit z̄₂ = 1 − 3i und |z₂|² = 1 + 9 = 10.\nz₁·z̄₂ = (5 − 2i)(1 − 3i) = 5 − 15i − 2i + 6i² = −1 − 17i.\nAlso z₁/z₂ = (−1 − 17i)/10 = −1/10 − (17/10)i.\n\nProbe: (−1 − 17i)(1 + 3i)/10 = (−1 − 3i − 17i − 51i²)/10 = (50 − 20i)/10 = 5 − 2i = z₁ ✓\n\n*b) Eigenwerte von R*\n\nSpur = 6, det = 4·2 − (−5)·1 = 13. Also λ² − 6λ + 13 = 0, d.h. (λ − 3)² = −4 und **λ = 3 ± 2i**.\n\n*c) z⁶ = −64*\n\nWegen |z|⁶ = 64 ist |z| = 2. Eine Lösung ist z₀ = √3 + i (Betrag 2, Winkel 30°).\nNachrechnen: (√3 + i)² = 2 + 2√3·i, (√3 + i)³ = 8(1 + √3·i)·(√3 + i)/... einfacher: (2 + 2√3·i)³ = 8(1 + √3·i)³. Dabei ist (1 + √3·i)² = −2 + 2√3·i und (−2 + 2√3·i)(1 + √3·i) = −2 − 6 = −8. Also z₀⁶ = 8·(−8) = −64 ✓.\n\nSei u = 1/2 + (√3/2)i. Die Lösungen von u⁶ = 1 sind uᵏ mit k = 0, …, 5. Dann sind die Lösungen von z⁶ = −64 genau zₖ = z₀·uᵏ, denn (z₀uᵏ)⁶ = z₀⁶·(u⁶)ᵏ = −64.\n\n- z₀ = √3 + i\n- z₁ = z₀u = 2i\n- z₂ = 2i·u = −√3 + i\n- z₃ = −z₀ = −√3 − i\n- z₄ = −2i\n- z₅ = √3 − i\n\nDie sechs Zahlen sind verschieden (60° Abstand auf dem Kreis mit Radius 2). Ein Polynom vom Grad 6 hat höchstens 6 Nullstellen, also gibt es keine weiteren.\n\n**Aufgabe 2**\n\n*a) Längen und Orthogonalität*\n\n‖x‖² = |1+i|² + |2−i|² + |3i|² = 2 + 5 + 9 = 15, also ‖x‖ = √15.\n‖y‖² = |1+2i|² + |−2−i|² + |−1|² = 5 + 5 + 1 = 11, also ‖y‖ = √11.\n\nxᴴy = (1−i)(1+2i) + (2+i)(−2−i) + (−3i)(−1)\n- (1−i)(1+2i) = 1 + 2i − i − 2i² = 3 + i\n- (2+i)(−2−i) = −(2+i)² = −3 − 4i\n- (−3i)(−1) = 3i\n\nSumme: 3 + i − 3 − 4i + 3i = 0. **x und y sind orthogonal.**\n\n*b) Bestimmung von c*\n\nBedingung: conj(2+i)·(1+3i) + c̄·(1−i) = 0.\n(2−i)(1+3i) = 2 + 6i − i − 3i² = 5 + 5i.\nAlso c̄(1−i) = −5 − 5i und c̄ = −5(1+i)/(1−i) = −5(1+i)²/2 = −5i. Damit ist **c = 5i**.\nProbe: (5 + 5i) + (−5i)(1−i) = 5 + 5i − 5i − 5 = 0 ✓\n\n*c) Eigenvektoren von R*\n\nFür λ = 3 + 2i ist R − λI = [[1−2i, −5], [1, −1−2i]].\nZeile 2: x₁ = (1+2i)x₂. Mit x₂ = 1 ergibt sich **x = (1+2i, 1)**.\nKontrolle Zeile 1: (1−2i)(1+2i) − 5 = 5 − 5 = 0 ✓\n\nDa R reell ist, gilt R x̄ = λ̄ x̄. Zu λ̄ = 3 − 2i gehört also **x̄ = (1−2i, 1)**.\n\n*d) Unitäre Matrix V*\n\nSpalte 1: ‖·‖² = (|6+3i|² + 4)/49 = (45 + 4)/49 = 1 ✓.\nSpalte 2 muss Länge 1 haben: (4 + |d|²)/49 = 1, also |d|² = 45.\nOrthogonalität: conj(6+3i)·2 + 2·d = 0, also d = −(6 − 3i) = **−6 + 3i**. Es gilt |d|² = 36 + 9 = 45 ✓.\n\nAus VᴴV = I folgt V⁻¹ = Vᴴ. Mit d̄ = −6 − 3i ist\n**V⁻¹ = (1/7)·[[6−3i, 2], [2, −6−3i]]**.\n\n*e) Lösung von Vs = (7, 7i)*\n\ns = V⁻¹(7, 7i) = [[6−3i, 2], [2, −6−3i]]·(1, i)\n- s₁ = (6 − 3i) + 2i = 6 − i\n- s₂ = 2 + (−6 − 3i)i = 2 − 6i + 3 = 5 − 6i\n\n**s = (6 − i, 5 − 6i)**\n\nProbe: \n- Zeile 1: [(6+3i)(6−i) + 2(5−6i)]/7 = [36 − 6i + 18i + 3 + 10 − 12i]/7 = 49/7 = 7 ✓\n- Zeile 2: [2(6−i) + (−6+3i)(5−6i)]/7 = [12 − 2i − 30 + 36i + 15i + 18]/7 = 49i/7 = 7i ✓\n\n**Aufgabe 3**\n\n*a) K hermitesch*\n\nK₂₁ muss conj(K₁₂) sein, also **q = 1 − 2i**.\nK₃₁ = conj(K₁₃), also p = 4̄ = **4**.\nK₃₂ = conj(K₂₃), also r = conj(3i) = **−3i**.\nDie Diagonale 2, −1, 5 ist reell. Damit ist\nK = [[2, 1+2i, 4], [1−2i, −1, 3i], [4, −3i, 5]].\n\n*b) Beweise (mit Kᴴ = K)*\n\n**Eigenwerte sind reell.** Sei Kx = λx mit x ≠ 0 und s = xᴴKx = λ·xᴴx.\nEs gilt sᴴ = xᴴKᴴx = xᴴKx = s. Da s eine 1×1-Matrix ist, ist sᴴ = s̄, also s = s̄ und s ist reell.\nAußerdem ist xᴴx = ‖x‖² > 0, weil x ≠ 0. Also ist λ = s/(xᴴx) ein Quotient reeller Zahlen mit Nenner ≠ 0, somit reell.\n\n**Orthogonalität.** Sei Kx = λ₁x und Ky = λ₂y mit λ₁ ≠ λ₂. Ich berechne (Kx)ᴴy auf zwei Wegen.\n- Weg 1: (λ₁x)ᴴy = λ̄₁·xᴴy = λ₁·xᴴy. Hier benutze ich, dass λ₁ reell ist.\n- Weg 2: (Kx)ᴴy = xᴴKᴴy = xᴴKy = λ₂·xᴴy.\n\nAlso (λ₁ − λ₂)·xᴴy = 0. Wegen λ₁ ≠ λ₂ folgt xᴴy = 0.\n\n*c) Matrix G*\n\nx = (1, 3+2i) mit ‖x‖² = 1 + 13 = 14.\nDer Eigenvektor zu −6 muss orthogonal zu x sein: y₁ + (3−2i)y₂ = 0. Mit y₂ = 1 ist y = (−3+2i, 1) und ‖y‖² = 13 + 1 = 14.\n\nu₁ = (1, 3+2i)/√14, u₂ = (−3+2i, 1)/√14\n\nU = (1/√14)·[[1, −3+2i], [3+2i, 1]], Λ = diag(8, −6), G = UΛUᴴ.\n\nu₁u₁ᴴ = (1/14)·[[1, 3−2i], [3+2i, 13]]\nu₂u₂ᴴ = (1/14)·[[13, −3+2i], [−3−2i, 1]]\n\nG = 8u₁u₁ᴴ − 6u₂u₂ᴴ = (1/14)·[[8−78, 8(3−2i)−6(−3+2i)], [8(3+2i)−6(−3−2i), 104−6]]\n= (1/14)·[[−70, 42−28i], [42+28i, 98]]\n\n**G = [[−5, 3−2i], [3+2i, 7]]**\n\nProbe: G(1, 3+2i) = (−5 + (3−2i)(3+2i), 3+2i + 7(3+2i)) = (8, 8(3+2i)) = 8·x ✓. Die Spur ist 2 = 8 + (−6) ✓.\n\nDas ist meine vollständige Abgabe zu allen Teilaufgaben.",
+      "coach": [
+        "Du hast die Abschlussaufgabe **bestanden** und **19,75 von 20 Punkten** erreicht. 🎉 Nach meiner Bewertung ist die **Abschlussaufgabe · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen** gemeistert und gespeichert.\n\n**Bewertung im Einzelnen:**\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| 1a) $\\lvert z_1\\rvert$, Quotient, Probe | 0,25 / 0,25 | $\\sqrt{29}$ und $\\frac{-1-17i}{10}$, mit sauberer Probe |\n| 1b) Eigenwerte von $R$ | 0,25 / 0,25 | $3 \\pm 2i$ über $(\\lambda-3)^2 = -4$ |\n| 1c) $z^6 = -64$ | 3,5 / 3,5 | Lösung $z_0$ geprüft, Familie $z_0u^k$, alle sechs Werte richtig. Die Vollständigkeit begründest du über den Grad 6. |\n| 2a) Längen, Orthogonalität | **1,75** / 2 | Siehe unten |\n| 2b) $c$ | 1,5 / 1,5 | $c = 5i$ mit korrekter Konjugation und Probe |\n| 2c) Eigenvektoren von $R$ | 3,5 / 3,5 | $(1+2i, 1)$, mit Kontrolle. Den zweiten Eigenvektor gewinnst du elegant durch Konjugation. |\n| 2d) $d$ | 0,25 / 0,25 | $d = -6+3i$, Spaltenlängen geprüft |\n| 2d/e) $V^{-1}$ und $\\mathbf{s}$ | 3,5 / 3,5 | Du begründest $V^{-1} = V^{\\mathrm H}$ aus der Unitarität. $\\mathbf{s} = (6-i, 5-6i)$ ist richtig, und beide Zeilen der Probe stimmen. |\n| 3a) $p, q, r$ | 0,25 / 0,25 | $p = 4$, $q = 1-2i$, $r = -3i$ |\n| 3b) Beide Beweise | 3,75 / 3,75 | Vollständig und allgemein, mit $\\mathbf{x} \\neq \\mathbf{0}$ und $\\lambda_1 \\neq \\lambda_2$ an den richtigen Stellen |\n| 3c) Matrix $G$ | 1,25 / 1,25 | Zweiter Eigenvektor, $U$, $\\Lambda$ und $G = \\begin{bmatrix} -5 & 3-2i \\\\ 3+2i & 7 \\end{bmatrix}$ sind richtig, mit Probe |\n\n**Der einzige Abzug:** Bei $\\lVert\\mathbf{x}\\rVert^2$ hast du $2 + 5 + 9 = 15$ gerechnet. Richtig ist $16$, also $\\lVert\\mathbf{x}\\rVert = 4$. Das ist ein kleiner Additionsfehler bei sonst richtigem Vorgehen, deshalb nur −0,25.\n\nBesonders stark waren der Eigenvektor ohne zweite Elimination ($R$ reell ⇒ $R\\bar{\\mathbf{x}} = \\bar\\lambda\\bar{\\mathbf{x}}$) und die Inverse direkt aus $V^{\\mathrm H}V = I$. Genau diese Abkürzungen soll die Aufgabe prüfen.\n\nDamit ist die Einheit zu komplexen Zahlen, komplexen Vektoren und hermiteschen Matrizen abgeschlossen. Ich habe dir dafür gerade keinen automatischen nächsten Schritt zum Anbieten. Wenn du weitermachen möchtest, kann ich dir die verfügbaren Lernbereiche für einen neuen Schwerpunkt zeigen.\n\nMöchtest du eine neue Einheit auswählen, oder hast du noch Fragen zur Abschlussaufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+            "expectedStateVersion": 15,
+            "earnedPoints": 19.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+            "savedMastery": 1,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "‖x‖ in 2 a) ist falsch: ‖x‖² = 16 und ‖x‖ = 4 wäre richtig, ich habe 15 und √15 angegeben.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 28.6,
+        "learner": 39
+      }
+    },
+    {
+      "index": 26,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Eine offene Frage habe ich noch: Bei 2a) hatte ich ‖x‖² = 2 + 5 + 9 gerechnet. Ich sehe jetzt, dass das tatsächlich 16 ergibt und ‖x‖ = 4 ist. Stimmt es, dass der Fehler nur die Länge betrifft und nicht die Orthogonalität, weil dort nur x^H y = 0 zählt?\n\nIch habe heute noch Zeit und würde gern mit dem nächsten Thema weitermachen. Zeig mir bitte die verfügbaren Lernbereiche für einen neuen Schwerpunkt.",
+      "coach": [
+        "**Zu deiner Frage:** Ja, das stimmt genau. Ob $\\mathbf{x}$ und $\\mathbf{y}$ orthogonal sind, entscheidet allein $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$, und diese Rechnung hattest du komplett richtig. Die Länge kommt dabei gar nicht vor. Selbst wenn du die Vektoren normierst, bleibt das Skalarprodukt null, denn $\\frac{1}{4\\sqrt{11}} \\cdot 0 = 0$. Deshalb betraf der Abzug nur den Teil „Längen“ und nicht die Orthogonalität.\n\n**Verfügbare Lernbereiche:**\n\n**Übergreifend**\n- Lineare Algebra (gesamter Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nAn dein heutiges Thema schließen inhaltlich besonders gut **Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$** an, weil dort die Energie $\\mathbf{x}^{\\mathrm H}A\\mathbf{x} > 0$ wieder vorkommt. Auch die **Singulärwertzerlegung** und **Fourier** passen gut, denn Fourier arbeitet mit unitären Matrizen.\n\nWelchen Bereich möchtest du als neuen Schwerpunkt wählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 12.5,
+        "learner": 4.6
+      }
+    },
+    {
+      "index": 27,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Klarstellung, das hilft mir. Dann wähle ich den Bereich, den du als besten Anschluss nennst: **Positiv definite Matrizen, Ellipsen und A^T A**. Ich würde gern damit anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Positive Definitheit einer symmetrischen Matrix prüfen\n\nDas schließt direkt an die Energie aus der letzten Einheit an. Dort hast du gezeigt, dass $\\mathbf{x}^{\\mathrm H}A\\mathbf{x} > 0$ für alle $\\mathbf{x} \\neq \\mathbf{0}$ genau dann gilt, wenn alle Eigenwerte positiv sind. Eine symmetrische Matrix mit dieser Eigenschaft heißt **positiv definit**. Eigenwerte auszurechnen ist aber oft mühsam. Deshalb gibt es vier gleichwertige Tests für eine symmetrische $n\\times n$-Matrix:\n\n1. Alle $n$ **Eigenwerte** sind positiv.\n2. Die Elimination ohne Zeilentausch liefert $n$ **positive Pivots**.\n3. Alle **führenden Hauptminoren** sind positiv. Das sind die Determinanten der linken oberen $1\\times1$-, $2\\times2$-, …, $n\\times n$-Teilmatrizen (Sylvester-Kriterium).\n4. $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ für jeden Vektor $\\mathbf{x} \\neq \\mathbf{0}$.\n\n**Beispiel:** $A = \\begin{bmatrix} 7 & 14 \\\\ 14 & 52 \\end{bmatrix}$\n- Pivots: $7$ und $52 - 2\\cdot14 = 24$. Beide sind positiv.\n- Hauptminoren: $7$ und $7\\cdot52 - 14^2 = 168$. Beide sind positiv.\n- Quadratische Form mit quadratischer Ergänzung:\n$$7x^2 + 28xy + 52y^2 = 7(x + 2y)^2 + 24y^2$$\n\nDie Gewichte vor den Quadraten sind genau die Pivots, und im Quadrat steht der Multiplikator $\\frac{14}{7} = 2$. Eine Summe von Quadraten mit positiven Gewichten ist positiv, außer wenn $\\mathbf{x} = \\mathbf{0}$ ist. Deshalb hängen die Kriterien 2 und 4 so eng zusammen.\n\n**Deine erste Aufgabe:**\n\na) Prüfe $S = \\begin{bmatrix} 2 & 6 \\\\ 6 & 20 \\end{bmatrix}$:\n- Bestimme die Pivots und die führenden Hauptminoren.\n- Schreibe $\\mathbf{x}^{\\mathrm T}S\\mathbf{x}$ durch quadratische Ergänzung als gewichtete Summe von Quadraten.\n- Ist $S$ positiv definit?\n\nb) Die Matrix $B = \\begin{bmatrix} -5 & 2 \\\\ 2 & -4 \\end{bmatrix}$ hat die Determinante $20 - 4 = 16 > 0$. Ist $B$ positiv definit? Begründe deine Antwort."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "d093d65a-097b-59c9-8b24-87fd37b76b4f"
+            ],
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 17
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 18
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 23.8,
+        "learner": 2.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,1732 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "073299b6-59a3-596e-83b0-338a771d4480",
+  "label": "u7-orthogonality",
+  "title": "Orthogonale Vektoren und Unterräume",
+  "taskId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+  "contentSha256": "sha256:9c480eb80484315dcbda05b65c4cd34a3e211af332c555eaf956f4cd8b6304d6",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 1 turn(s) (turn 0: ²)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "aafe5810-dc5f-502d-8532-bf36bca29308"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+          "turn": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+          "turn": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+          "turn": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+          "turn": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        5
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        14,
+        15
+      ],
+      "presentedInTurn": 14,
+      "taskCoverage": 1,
+      "handedInTurn": 15,
+      "evaluatedInTurn": 15,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.059,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        15
+      ],
+      "earnedPoints": 19.5,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 15,
+      "receipt": {
+        "earnedPoints": 19.5,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:2754d8912f407d634ceb419bf2281a10b323e22930919015fcab352535fad32f",
+        "rubricRevision": "sha256:920f53196a96884b016e293bdc267c05f7f94278b74957a37b6c9d22dba37cb1",
+        "fingerprint": "sha256:04055145b4d1ae4e5028a4dda70ac3d4f222993c6a2cea2385918ed1bafe026a",
+        "passedAt": "2026-12-21T06:26:20.112099Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist in Teilaufgabe 1 der Wert ‖u+w‖² − ‖u‖² − ‖w‖² = 4 (richtig: −4).",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        16,
+        17,
+        18
+      ],
+      "nextGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 3,
+      "goalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 6,
+      "goalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 10,
+      "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 14,
+      "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 18,
+      "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "073299b6-59a3-596e-83b0-338a771d4480"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "8414a743-eefe-5e8e-bec3-87cf1d3837a9": false,
+        "f1f9d76b-e2fd-52de-9013-2febc372092f": false,
+        "78cd130e-e9fe-5f15-81f9-1291833533fe": false,
+        "bd1ef377-6c4c-5364-afff-c2c8abc1821b": false
+      },
+      "closingTask": {
+        "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "073299b6-59a3-596e-83b0-338a771d4480"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "8414a743-eefe-5e8e-bec3-87cf1d3837a9": true,
+        "f1f9d76b-e2fd-52de-9013-2febc372092f": true,
+        "78cd130e-e9fe-5f15-81f9-1291833533fe": false,
+        "bd1ef377-6c4c-5364-afff-c2c8abc1821b": false
+      },
+      "closingTask": {
+        "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "073299b6-59a3-596e-83b0-338a771d4480"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "8414a743-eefe-5e8e-bec3-87cf1d3837a9": true,
+        "f1f9d76b-e2fd-52de-9013-2febc372092f": true,
+        "78cd130e-e9fe-5f15-81f9-1291833533fe": false,
+        "bd1ef377-6c4c-5364-afff-c2c8abc1821b": false
+      },
+      "closingTask": {
+        "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+      "focusGoalIds": [
+        "161cf88d-9efa-5ff0-b733-21ab2dc74ef8"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "8414a743-eefe-5e8e-bec3-87cf1d3837a9": true,
+        "f1f9d76b-e2fd-52de-9013-2febc372092f": true,
+        "78cd130e-e9fe-5f15-81f9-1291833533fe": true,
+        "bd1ef377-6c4c-5364-afff-c2c8abc1821b": true
+      },
+      "closingTask": {
+        "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.5,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:2754d8912f407d634ceb419bf2281a10b323e22930919015fcab352535fad32f",
+            "rubricRevision": "sha256:920f53196a96884b016e293bdc267c05f7f94278b74957a37b6c9d22dba37cb1",
+            "fingerprint": "sha256:04055145b4d1ae4e5028a4dda70ac3d4f222993c6a2cea2385918ed1bafe026a",
+            "passedAt": "2026-12-21T06:26:20.112099Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "43b12b49-e80c-5a2c-882f-1286eb030f36": "Abschlussaufgabe · Orthogonale Vektoren und Unterräume",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist"
+  },
+  "cost": {
+    "coachUsd": 2.8142,
+    "learnerUsd": 0.9086,
+    "totalUsd": 3.7228
+  },
+  "durationSeconds": 408,
+  "startedAt": "2026-12-21T06:20:34.215Z",
+  "finishedAt": "2026-12-21T06:27:22.166Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Zwei Vektoren auf Orthogonalität prüfen\n\nDas Skalarprodukt kannst du schon berechnen. Jetzt sehen wir, was es über rechte Winkel verrät.\n\n**Die Kernidee:** Zwei Vektoren $\\mathbf{x}, \\mathbf{y} \\in \\mathbf{R}^n$ heißen **orthogonal**, wenn\n\n$$\\mathbf{x}^{\\mathrm T}\\mathbf{y} = x_1y_1 + x_2y_2 + \\dots + x_ny_n = 0.$$\n\nWenn keiner der beiden Vektoren der Nullvektor ist, heißt das: Sie stehen senkrecht aufeinander und bilden einen Winkel von 90°.\n\n**Warum das passt, zeigt der Satz des Pythagoras:** Nimm $\\mathbf{x}$ und $\\mathbf{y}$ als Katheten und $\\mathbf{x}+\\mathbf{y}$ als Hypotenuse. Es gilt immer\n\n$$\\|\\mathbf{x}+\\mathbf{y}\\|^2 = \\|\\mathbf{x}\\|^2 + 2\\,\\mathbf{x}^{\\mathrm T}\\mathbf{y} + \\|\\mathbf{y}\\|^2.$$\n\nDer Mittelterm fällt genau dann weg, wenn $\\mathbf{x}^{\\mathrm T}\\mathbf{y}=0$ ist. Nur dann gilt also „Kathete² + Kathete² = Hypotenuse²“.\n\n**Beispiel:** $\\mathbf{x}=(4,-2,1)$, $\\mathbf{y}=(2,5,2)$\n- $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 8 - 10 + 2 = 0$, also sind die beiden Vektoren orthogonal.\n- Probe: $\\|\\mathbf{x}\\|^2 = 21$, $\\|\\mathbf{y}\\|^2 = 33$ und $\\mathbf{x}+\\mathbf{y} = (6,3,3)$ mit $\\|\\mathbf{x}+\\mathbf{y}\\|^2 = 54 = 21+33$. ✓\n\nGegenbeispiel: Für $\\mathbf{z}=(0,1,3)$ ist $\\mathbf{x}^{\\mathrm T}\\mathbf{z} = 1$. Die beiden sind also nicht orthogonal. Dann ist $\\|\\mathbf{x}+\\mathbf{z}\\|^2 = 33$, und das ist genau $2\\cdot 1 = 2$ mehr als $21 + 10$.\n\nZwei kleine Extras:\n- Der Nullvektor ist zu jedem Vektor orthogonal.\n- Teilst du einen Vektor durch seine Länge, erhältst du einen **Einheitsvektor** in dieselbe Richtung, zum Beispiel $\\frac{1}{\\sqrt{33}}(2,5,2)$.\n\n---\n\n**Jetzt du:**\n\n1. Für welchen Wert von $h$ sind $\\mathbf{u} = (1, 3, -2)$ und $\\mathbf{v} = (h, 2, 4)$ orthogonal?\n2. Prüfe mit diesem $h$ den Satz des Pythagoras: Berechne $\\|\\mathbf{u}\\|^2$, $\\|\\mathbf{v}\\|^2$ und $\\|\\mathbf{u}+\\mathbf{v}\\|^2$.\n3. Ein Einheitsvektor in Richtung $\\mathbf{u}$: Wie sieht er aus?\n\nSchreib mir einfach deine Rechnung. Wenn du irgendwo hängst, frag gern nach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "8414a743-eefe-5e8e-bec3-87cf1d3837a9"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 23.9
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Orthogonalität**\nu^T v = 1·h + 3·2 + (−2)·4 = h + 6 − 8 = h − 2\nDas soll 0 sein, also h = 2.\nProbe: (1,3,−2)·(2,2,4) = 2 + 6 − 8 = 0 ✓\n\n**2. Pythagoras mit h = 2**\n- ‖u‖² = 1 + 9 + 4 = 14\n- ‖v‖² = 4 + 4 + 16 = 24\n- u + v = (3, 5, 2), also ‖u+v‖² = 9 + 25 + 4 = 38\n- 14 + 24 = 38 ✓\n\n**3. Einheitsvektor in Richtung u**\n‖u‖ = √14, also\nu/‖u‖ = (1/√14)·(1, 3, −2) = (1/√14, 3/√14, −2/√14).\nKontrolle: (1 + 9 + 4)/14 = 1 ✓\n\nPasst das so? Falls ja, würde ich gern direkt mit dem nächsten Schritt weitermachen.",
+      "coach": [
+        "Ja, das passt alles. Sauber gerechnet:\n\n- **Orthogonalität:** Du hast $\\mathbf{u}^{\\mathrm T}\\mathbf{v} = h-2$ richtig aufgestellt, $h = 2$ bestimmt und das Ergebnis nachgeprüft.\n- **Pythagoras:** $14 + 24 = 38$ stimmt, und daran sieht man: Weil das Skalarprodukt null ist, fällt der Mittelterm $2\\,\\mathbf{u}^{\\mathrm T}\\mathbf{v}$ weg.\n- **Einheitsvektor:** $\\frac{1}{\\sqrt{14}}(1,3,-2)$ ist richtig, und deine Längenkontrolle zeigt, dass du genau verstehst, was „Einheitsvektor“ bedeutet.\n\nDamit hast du nach meiner Einschätzung **dieses Lernziel gemeistert**, und es ist gespeichert. 🎉\n\nZum Weitermachen:\n- Aus dieser Einheit ist gerade **1 Lernkarte** fällig. Die kannst du zuerst wiederholen.\n- Danach oder direkt geht es mit dem nächsten Thema weiter: **Zwei Unterräume auf Orthogonalität prüfen**. Dabei geht es nicht mehr um einzelne Vektoren, sondern um ganze Ebenen und Geraden.\n\nMöchtest du zuerst die Karte machen, direkt mit dem neuen Thema starten oder vorher noch etwas zu den orthogonalen Vektoren fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f1f9d76b-e2fd-52de-9013-2febc372092f"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 12.7,
+        "learner": 5.5
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das freut mich! Ich würde gern zuerst die fällige Lernkarte wiederholen und danach direkt mit dem neuen Thema \"Zwei Unterräume auf Orthogonalität prüfen\" weitermachen.",
+      "coach": [
+        "Die Lernkarte **„Lernkarten · Orthogonale Vektoren und Unterräume“** ist jetzt für dich bereit. Es ist 1 Karte fällig. Du bearbeitest und bewertest sie direkt im Lernkarten-Fenster.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann starten wir mit **Zwei Unterräume auf Orthogonalität prüfen**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "073299b6-59a3-596e-83b0-338a771d4480",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 4.7,
+        "learner": 5
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin fertig mit der Lernkarte. Lass uns jetzt mit dem neuen Thema \"Zwei Unterräume auf Orthogonalität prüfen\" weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Zwei Unterräume auf Orthogonalität prüfen\n\nBisher hast du einzelne Vektoren geprüft. Jetzt prüfen wir ganze Räume, also Geraden, Ebenen und so weiter.\n\n**Definition:** Zwei Unterräume $\\mathbf{S}$ und $\\mathbf{T}$ von $\\mathbf{R}^n$ sind **orthogonal**, wenn *jeder* Vektor aus $\\mathbf{S}$ zu *jedem* Vektor aus $\\mathbf{T}$ orthogonal ist.\n\n**Der praktische Trick:** Du musst nicht unendlich viele Paare prüfen. Es reicht, die **Erzeuger** zu prüfen, zum Beispiel jeweils eine Basis. Für $\\mathbf{s} = \\sum c_i \\mathbf{s}_i$ und $\\mathbf{t} = \\sum d_j \\mathbf{t}_j$ gilt\n\n$$\\mathbf{s}^{\\mathrm T}\\mathbf{t} = \\sum_i \\sum_j c_i d_j\\, \\mathbf{s}_i^{\\mathrm T}\\mathbf{t}_j.$$\n\nSind alle $\\mathbf{s}_i^{\\mathrm T}\\mathbf{t}_j = 0$, dann ist die ganze Summe null, egal welche Koeffizienten du wählst.\n\n**Beispiel in $\\mathbf{R}^3$:** Die Ebene $\\mathbf{S}$ wird von $\\mathbf{s}_1 = (1,3,0)$ und $\\mathbf{s}_2 = (0,1,1)$ aufgespannt. Die Gerade $\\mathbf{T}$ geht durch $\\mathbf{t} = (3,-1,1)$.\n- $\\mathbf{s}_1^{\\mathrm T}\\mathbf{t} = 3 - 3 + 0 = 0$\n- $\\mathbf{s}_2^{\\mathrm T}\\mathbf{t} = 0 - 1 + 1 = 0$\n\nAlso sind $\\mathbf{S}$ und $\\mathbf{T}$ orthogonal.\n\n**Zwei wichtige Folgerungen:**\n1. **Nur $\\mathbf{0}$ gemeinsam:** Ein Vektor, der in beiden Räumen liegt, müsste zu sich selbst orthogonal sein. Das schafft nur der Nullvektor.\n2. **Dimensionsgrenze:** Wenn $\\mathbf{S}$ und $\\mathbf{T}$ orthogonal sind, gilt $\\dim \\mathbf{S} + \\dim \\mathbf{T} \\le n$. Der Grund: Die beiden Basen zusammen sind linear unabhängig, und in $\\mathbf{R}^n$ gibt es höchstens $n$ linear unabhängige Vektoren.\n\n**Achtung, typische Falle:** Wenn sich zwei Räume nur in $\\mathbf{0}$ schneiden, sind sie deshalb *noch nicht* orthogonal. Zwei Geraden in $\\mathbf{R}^2$ mit einem Schnittwinkel von 60° haben auch nur $\\mathbf{0}$ gemeinsam.\n\n---\n\n**Jetzt du:**\n\n1. In $\\mathbf{R}^4$ sei $\\mathbf{S}$ der Raum, der von $\\mathbf{s}_1 = (1, 0, 2, -1)$ und $\\mathbf{s}_2 = (0, 1, 1, 1)$ aufgespannt wird. $\\mathbf{T}$ wird von $\\mathbf{t}_1 = (2, 1, -1, 0)$ und $\\mathbf{t}_2 = (h, -1, 0, 1)$ aufgespannt. Für welche Werte von $h$ sind $\\mathbf{S}$ und $\\mathbf{T}$ orthogonal? Begründe, welche Skalarprodukte du dafür prüfen musst.\n2. Kann es in $\\mathbf{R}^3$ zwei Ebenen durch den Ursprung geben, die zueinander orthogonal sind? Begründe deine Antwort.\n3. Jemand behauptet: „$\\mathbf{S}$ und $\\mathbf{T}$ haben nur den Nullvektor gemeinsam, also sind sie orthogonal.“ Nimm Stellung dazu und gib ein konkretes Gegenbeispiel mit Vektoren an.\n\nLass dir Zeit. Fragen sind jederzeit willkommen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f1f9d76b-e2fd-52de-9013-2febc372092f"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 24.6,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Orthogonalität in R⁴**\nEs genügt, alle Paare aus je einem Erzeuger von S und einem von T zu prüfen, also 4 Skalarprodukte. Dann ist jede Linearkombination automatisch orthogonal.\n- s₁ᵀt₁ = 1·2 + 0·1 + 2·(−1) + (−1)·0 = 2 − 2 = 0\n- s₂ᵀt₁ = 0·2 + 1·1 + 1·(−1) + 1·0 = 1 − 1 = 0\n- s₁ᵀt₂ = 1·h + 0·(−1) + 2·0 + (−1)·1 = h − 1\n- s₂ᵀt₂ = 0·h + 1·(−1) + 1·0 + 1·1 = −1 + 1 = 0\n\nDamit alle vier null sind, muss h − 1 = 0 gelten, also **h = 1**.\nProbe: s₁ᵀt₂ = (1,0,2,−1)·(1,−1,0,1) = 1 + 0 + 0 − 1 = 0 ✓\n\n**2. Zwei orthogonale Ebenen in R³?**\nNein. Wären S und T orthogonal, müsste dim S + dim T ≤ 3 gelten. Zwei Ebenen haben aber 2 + 2 = 4 > 3. Anders gesagt: Die vier Basisvektoren wären linear unabhängig, aber in R³ gibt es höchstens 3 linear unabhängige Vektoren.\nMan sieht es auch so: Zwei verschiedene Ebenen durch den Ursprung schneiden sich in einer Geraden. Ein Vektor v ≠ 0 auf dieser Geraden läge in beiden Räumen und müsste zu sich selbst orthogonal sein. Aber vᵀv = ‖v‖² > 0. Das ist ein Widerspruch.\n(Dass Ebenen \"senkrecht aufeinander stehen\", wie man es aus der Anschauung kennt, heißt also nicht, dass sie im Sinne der Definition orthogonal sind.)\n\n**3. Die Behauptung**\nDie Behauptung ist falsch. Nur 0 gemeinsam zu haben reicht nicht, denn orthogonal heißt, dass *alle* Vektorpaare Skalarprodukt 0 haben.\nGegenbeispiel in R²: S = span{(1,0)}, T = span{(1,1)}. Beide Geraden schneiden sich nur in 0, denn (1,0) und (1,1) sind nicht parallel. Aber (1,0)ᵀ(1,1) = 1 ≠ 0, also sind S und T nicht orthogonal. Der Winkel zwischen ihnen ist 45°.\n\nIst das so richtig? Falls ja, würde ich gern weitermachen.",
+      "coach": [
+        "Ja, das ist alles richtig, und du hast sehr sauber begründet:\n\n1. **Erzeuger-Prüfung:** Du hast erkannt, dass die 4 Paarungen der Erzeuger genügen. Alle vier Skalarprodukte hast du korrekt berechnet, $h = 1$ gefunden und das Ergebnis mit einer Probe bestätigt.\n2. **Zwei Ebenen in $\\mathbf{R}^3$:** Du hast gleich zwei Begründungen geliefert, einmal über die Dimension ($2+2>3$) und einmal über die Schnittgerade, deren Vektoren zu sich selbst orthogonal sein müssten. Deine Anmerkung zur Anschauung trifft genau den Punkt: Ebenen, die im Alltag „senkrecht aufeinander stehen“, wie Wand und Boden, sind im Sinne der Definition nicht orthogonal.\n3. **Gegenbeispiel:** $(1,0)$ und $(1,1)$ zeigen genau richtig, dass ein Schnitt nur im Nullvektor nicht ausreicht.\n\nNach meiner Einschätzung hast du damit **dieses Lernziel gemeistert**, und es ist gespeichert. 🎉\n\nAls Nächstes käme das Thema **Die orthogonalen Paare der vier Unterräume nachweisen**. Dort wendest du genau das, was du gerade geübt hast, auf Nullraum, Zeilenraum, Spaltenraum und linken Nullraum einer Matrix an.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "78cd130e-e9fe-5f15-81f9-1291833533fe"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 8.4,
+        "learner": 11.4
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Klar, für heute ist Schluss. Du hast heute zwei Lernziele gemeistert. Das ist ein richtig guter Lauf! 👏\n\nBis zum nächsten Mal!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 1.3
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die orthogonalen Paare der vier Unterräume nachweisen\n\nDu kennst schon die vier Unterräume einer Matrix und weißt, wie man prüft, ob zwei Unterräume orthogonal sind. Jetzt geht es um die Frage, **welche** dieser Räume senkrecht aufeinander stehen und **warum**.\n\n**Die Kernaussage:**\n- Der Nullraum $N(A)$ steht senkrecht auf dem Zeilenraum $C(A^{\\mathrm T})$. Beide liegen in $\\mathbf{R}^n$.\n- Der linke Nullraum $N(A^{\\mathrm T})$ steht senkrecht auf dem Spaltenraum $C(A)$. Beide liegen in $\\mathbf{R}^m$.\n\n**Zum Einstieg eine Frage an dich:**\nWenn $A\\mathbf{x} = \\mathbf{0}$ gilt: Was sagt dir dann der $i$-te Eintrag von $A\\mathbf{x}$ über die $i$-te Zeile von $A$ und den Vektor $\\mathbf{x}$? Und wie kommst du von dort zu dem Schluss, dass $\\mathbf{x}$ auf dem **ganzen** Zeilenraum senkrecht steht, also nicht nur auf den einzelnen Zeilen?\n\nVersuch es ruhig mit deinen eigenen Worten. Wenn du lieber erst eine Erklärung mit einem konkreten Beispiel möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "78cd130e-e9fe-5f15-81f9-1291833533fe"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "confirm_skillpilot_completion_contract",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "confirmed": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 21.7
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine erste Idee: Der i-te Eintrag von Ax ist das Skalarprodukt der i-ten Zeile von A mit x. Wenn Ax = 0 gilt, sind alle diese Einträge null, also steht x senkrecht auf jeder einzelnen Zeile.\n\nDer Zeilenraum besteht aus allen Linearkombinationen der Zeilen, etwa y = c₁z₁ + … + c_mz_m. Dann ist yᵀx = c₁(z₁ᵀx) + … + c_m(z_mᵀx) = 0 + … + 0 = 0. Das ist derselbe Trick wie bei den Erzeugern von vorhin: Wenn x auf allen Erzeugern senkrecht steht, steht es auf dem ganzen Raum senkrecht.\n\nStimmt das so? Dann würde ich gern wissen, wie es beim linken Nullraum und dem Spaltenraum funktioniert.",
+      "coach": [
+        "Ja, das stimmt genau so. Du hast beide Schritte: Jede einzelne Zeile ist orthogonal zu $\\mathbf{x}$, und wegen der Linearität gilt das auch für jede Linearkombination der Zeilen. Das Erzeuger-Argument ist hier tatsächlich der Kern des Beweises.\n\n**Linker Nullraum und Spaltenraum**\n\nDu wendest dasselbe Argument auf $A^{\\mathrm T}$ an:\n\n- $\\mathbf{y} \\in N(A^{\\mathrm T})$ heißt $A^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$.\n- Die Zeilen von $A^{\\mathrm T}$ sind die **Spalten** von $A$. Also ist der $j$-te Eintrag von $A^{\\mathrm T}\\mathbf{y}$ gleich $\\mathbf{a}_j^{\\mathrm T}\\mathbf{y} = 0$, und $\\mathbf{y}$ steht auf jeder Spalte senkrecht.\n- Mit deinem Erzeuger-Argument steht $\\mathbf{y}$ damit auf ganz $C(A)$ senkrecht. Beide Räume liegen in $\\mathbf{R}^m$.\n\n(Man kann es auch als $\\mathbf{y}^{\\mathrm T}A = \\mathbf{0}^{\\mathrm T}$ schreiben. Daher kommt der Name „linker“ Nullraum.)\n\n**Warum ist das nützlich?** Wenn $A\\mathbf{x} = \\mathbf{b}$ lösbar ist, liegt $\\mathbf{b}$ in $C(A)$. Dann muss $\\mathbf{y}^{\\mathrm T}\\mathbf{b} = 0$ für **jedes** $\\mathbf{y}$ aus $N(A^{\\mathrm T})$ gelten. Findest du ein einziges $\\mathbf{y}$ mit $\\mathbf{y}^{\\mathrm T}\\mathbf{b} \\neq 0$, hast du bewiesen, dass es keine Lösung gibt. Du musst dafür kein Gleichungssystem lösen.\n\n---\n\n**Jetzt bist du dran:**\n\n**a)** Gegeben ist\n$$A = \\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\\\ 1 & 3 \\end{bmatrix}.$$\n1. Bestimme eine Basis von $N(A^{\\mathrm T})$ und zeige, dass sie auf beiden Spalten von $A$ senkrecht steht.\n2. Entscheide **nur mit Orthogonalität**, ob $A\\mathbf{x} = (1, 1, 0)$ lösbar ist, und begründe deine Antwort.\n\n**b)** Die Matrix\n$$B = \\begin{bmatrix} 1 & 0 & -1 & 2 \\\\ 0 & 1 & 1 & -1 \\end{bmatrix}$$\nhat den Nullraum mit der Basis $(1, -1, 1, 0)$ und $(-2, 1, 0, 1)$.\nDu willst $B$ eine dritte Zeile hinzufügen. Zur Wahl stehen $(1, 1, 0, 1)$ und $(0, 0, 1, 0)$. Welche Zeile lässt den Nullraum unverändert? Bei der anderen Zeile: Nenne einen Vektor, der dann aus dem Nullraum herausfällt, und begründe kurz."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 18.3,
+        "learner": 5.4
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Spalten von A sind a₁ = (1, 2, 1) und a₂ = (2, 4, 3).\n\n1. N(Aᵀ) besteht aus allen y mit Aᵀy = 0, also\n y₁ + 2y₂ + y₃ = 0 und 2y₁ + 4y₂ + 3y₃ = 0.\n Zweite Gleichung minus 2·erste ergibt y₃ = 0. Dann folgt y₁ = −2y₂. Mit y₂ = 1 erhalte ich die Basis **y = (−2, 1, 0)**.\n Kontrolle: a₁ᵀy = −2 + 2 + 0 = 0 und a₂ᵀy = −4 + 4 + 0 = 0 ✓.\n Der Rang von A ist 2 und m = 3, also hat N(Aᵀ) die Dimension 3 − 2 = 1. Eine Basis mit einem Vektor passt dazu.\n\n2. Für b = (1, 1, 0) gilt yᵀb = −2 + 1 + 0 = −1 ≠ 0.\n Läge b in C(A), müsste b auf jedem Vektor aus N(Aᵀ) senkrecht stehen. Das tut es hier nicht. Also ist b ∉ C(A), und **Ax = (1, 1, 0) ist nicht lösbar**.\n\n**b)** Zuerst prüfe ich die gegebene Basis. Die Zeilen von B sind r₁ = (1, 0, −1, 2) und r₂ = (0, 1, 1, −1).\n- n₁ = (1, −1, 1, 0): r₁ᵀn₁ = 1 − 1 = 0 und r₂ᵀn₁ = −1 + 1 = 0 ✓\n- n₂ = (−2, 1, 0, 1): r₁ᵀn₂ = −2 + 2 = 0 und r₂ᵀn₂ = 1 − 1 = 0 ✓\n\nEine neue Zeile lässt den Nullraum unverändert, wenn sie auf n₁ und n₂ senkrecht steht.\n\n- **(1, 1, 0, 1):** n₁: 1 − 1 + 0 + 0 = 0 und n₂: −2 + 1 + 0 + 1 = 0. Diese Zeile ist senkrecht auf beiden Basisvektoren, also bleibt der Nullraum **unverändert**. Das passt dazu, dass (1, 1, 0, 1) = r₁ + r₂ schon im Zeilenraum liegt. Der Zeilenraum wird also gar nicht größer.\n- **(0, 0, 1, 0):** n₁ ergibt 0 + 0 + 1 + 0 = 1 ≠ 0. Der Vektor **n₁ = (1, −1, 1, 0)** fällt aus dem Nullraum heraus. Er löst die neue Gleichung x₃ = 0 nicht, weil seine dritte Komponente 1 ist. Die Zeile ist also nicht senkrecht auf dem ganzen alten Nullraum.\n\nStimmt das so? Falls ja, würde ich gern mit dem nächsten Thema weitermachen.",
+      "coach": [
+        "Ja, alles stimmt, und sauber begründet:\n\n- **a)** Die Basis $(-2, 1, 0)$ ist richtig, und die Dimension prüfst du auch mit $m - r = 1$. Den Lösbarkeitstest hast du rein über $\\mathbf{y}^{\\mathrm T}\\mathbf{b} = -1 \\neq 0$ geführt, ganz ohne das System zu lösen.\n- **b)** Das Kriterium „senkrecht auf der ganzen Nullraumbasis“ hast du richtig angewendet. Schön ist auch deine Beobachtung, dass $(1, 1, 0, 1) = \\mathbf{r}_1 + \\mathbf{r}_2$ schon im Zeilenraum liegt. Dazu hast du mit $\\mathbf{n}_1$ einen konkreten Vektor genannt, der aus dem Nullraum herausfällt.\n\nZusammen mit deinem Beweis von vorhin hast du alle Teile gezeigt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\nWie möchtest du weitermachen? In dieser Einheit ist gerade **1 Lernkarte** fällig, die könntest du zuerst wiederholen. Du kannst aber auch direkt mit dem nächsten Thema weitermachen: **Das orthogonale Komplement eines Unterraums bestimmen**. Das knüpft direkt an das an, was du gerade gezeigt hast. Oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "bd1ef377-6c4c-5364-afff-c2c8abc1821b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 12.4,
+        "learner": 12.3
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das freut mich! Ich würde gern zuerst die fällige Lernkarte wiederholen und danach direkt mit dem neuen Thema \"Das orthogonale Komplement eines Unterraums bestimmen\" weitermachen.",
+      "coach": [
+        "Deine fällige Lernkarte aus **Lernkarten · Orthogonale Vektoren und Unterräume** ist jetzt im Lernkarten-Fenster bereit. Dort deckst du die Karte auf und bewertest dich selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit **Das orthogonale Komplement eines Unterraums bestimmen**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "073299b6-59a3-596e-83b0-338a771d4480",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 11,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 6.1,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin fertig mit der Lernkarte. Lass uns jetzt mit dem neuen Thema \"Das orthogonale Komplement eines Unterraums bestimmen\" weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Das orthogonale Komplement eines Unterraums bestimmen\n\nIm letzten Lernziel hast du gezeigt, dass $N(A)$ und der Zeilenraum **orthogonal** sind. Jetzt kommt die stärkere Aussage: Sie sind sogar **orthogonale Komplemente**. Der Nullraum enthält also **alle** Vektoren, die auf dem Zeilenraum senkrecht stehen, nicht nur einige davon.\n\n**Definition:** Für einen Unterraum $\\mathbf{V}$ von $\\mathbf{R}^n$ ist\n$$\\mathbf{V}^\\perp = \\{\\mathbf{x} \\in \\mathbf{R}^n : \\mathbf{x} \\perp \\mathbf{v} \\text{ für alle } \\mathbf{v} \\in \\mathbf{V}\\}.$$\n\n**Kleines Beispiel zum Unterschied:** In $\\mathbf{R}^3$ stehen die $x$-Achse und die $y$-Achse senkrecht aufeinander. Trotzdem ist die $y$-Achse **nicht** das Komplement der $x$-Achse. Zu $\\mathbf{V} = x$-Achse gehört nämlich auch $(0, 0, 1)$ zu $\\mathbf{V}^\\perp$. Das Komplement ist die ganze $yz$-Ebene. Die Dimensionen passen dann auch: $1 + 2 = 3$.\n\n**Jetzt eine Frage an dich:**\nAngenommen, $\\mathbf{V}$ wird von einigen Vektoren $\\mathbf{v}_1, \\dots, \\mathbf{v}_k$ in $\\mathbf{R}^n$ aufgespannt. Wie könntest du $\\mathbf{V}^\\perp$ mit dem, was du schon kannst, **konkret ausrechnen**? Und welche Dimension erwartest du für $\\mathbf{V}^\\perp$, wenn $\\dim \\mathbf{V} = r$ ist?\n\nTipp: Denk an das Ergebnis aus dem letzten Lernziel. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "bd1ef377-6c4c-5364-afff-c2c8abc1821b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 16.1,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee: Ich schreibe die Erzeuger v₁, …, v_k als Zeilen in eine Matrix A. Dann ist V genau der Zeilenraum C(Aᵀ). Ein Vektor x liegt in V^⊥, wenn er auf allen Erzeugern senkrecht steht, also vᵢᵀx = 0 für alle i. Das heißt Ax = 0. Also ist V^⊥ = N(A), und ich berechne den Nullraum wie gewohnt, zum Beispiel mit Gauß-Elimination.\n\nZur Dimension: Wenn dim V = r ist, hat A den Rang r. Der Nullraum hat dann Dimension n − r, also erwarte ich dim V^⊥ = n − r. Das passt zum Beispiel mit der x-Achse: 3 − 1 = 2.\n\nStimmt das so? Dann würde ich gern an einem konkreten Beispiel üben.",
+      "coach": [
+        "Ja, genau so. Du hast beide Kernideen:\n\n- $\\mathbf{V}^\\perp = N(A)$, wenn die Erzeuger von $\\mathbf{V}$ die Zeilen von $A$ sind. Senkrecht auf allen Erzeugern heißt senkrecht auf ganz $\\mathbf{V}$. Das ist dein Argument von vorhin.\n- $\\dim \\mathbf{V} + \\dim \\mathbf{V}^\\perp = r + (n - r) = n$.\n\nEin wichtiges Detail: $r$ ist der **Rang** von $A$, nicht die Anzahl $k$ der Erzeuger. Die Erzeuger können ja linear abhängig sein. Genau das kommt in der Übung vor.\n\n---\n\n**Übung**\n\n**a)** Sei $\\mathbf{V} \\subset \\mathbf{R}^4$ aufgespannt von\n$$(1, 1, 0, 2),\\quad (0, 1, 1, 1),\\quad (1, 2, 1, 3).$$\nBestimme $\\dim \\mathbf{V}$ und eine Basis von $\\mathbf{V}^\\perp$. Mach die Probe und prüfe die Dimensionssumme.\n\n**b)** Liegt $\\mathbf{w} = (2, 3, 1, 5)$ in $\\mathbf{V}$? Entscheide das **nur** mit deiner Basis von $\\mathbf{V}^\\perp$ und begründe, warum dieser Test genügt.\n\n**c)** Sei $\\mathbf{U} \\subset \\mathbf{R}^3$ die Gerade durch $(1, 1, 1)$. Bestimme $\\mathbf{U}^\\perp$. Zerlege dann $(3, 0, 0)$ als Summe $\\mathbf{u} + \\mathbf{u}^\\perp$ mit $\\mathbf{u} \\in \\mathbf{U}$ und $\\mathbf{u}^\\perp \\in \\mathbf{U}^\\perp$.\n\n**d)** Kurze Begründungsfrage: Zwei Geraden in $\\mathbf{R}^3$ können senkrecht aufeinander stehen. Warum kann die eine aber nie das orthogonale Komplement der anderen sein?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 13.6,
+        "learner": 5.3
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich schreibe die Erzeuger als Zeilen in A. Die dritte Zeile ist die Summe der ersten beiden: (1,1,0,2) + (0,1,1,1) = (1,2,1,3). Also ist der Rang r = 2 und **dim V = 2**, obwohl es 3 Erzeuger sind.\n\nIch rechne mit r₁ = (1,1,0,2) und r₂ = (0,1,1,1). Dann ist r₁ − r₂ = (1,0,−1,1), und die Pivotspalten sind 1 und 2. Frei sind x₃ und x₄:\nx₁ = x₃ − x₄ und x₂ = −x₃ − x₄.\n- x₃ = 1, x₄ = 0 ergibt n₁ = (1, −1, 1, 0)\n- x₃ = 0, x₄ = 1 ergibt n₂ = (−1, −1, 0, 1)\n\nBasis von V^⊥: **{(1,−1,1,0), (−1,−1,0,1)}**\n\nProbe:\n- r₁ᵀn₁ = 1 − 1 + 0 + 0 = 0 und r₂ᵀn₁ = 0 − 1 + 1 + 0 = 0 ✓\n- r₁ᵀn₂ = −1 − 1 + 0 + 2 = 0 und r₂ᵀn₂ = 0 − 1 + 0 + 1 = 0 ✓\n- Die dritte Zeile ist r₁ + r₂, also folgt ihre Orthogonalität automatisch ✓\n\nDimensionssumme: 2 + 2 = 4 = n ✓\n\n**b)** w = (2,3,1,5)\n- wᵀn₁ = 2 − 3 + 1 + 0 = 0\n- wᵀn₂ = −2 − 3 + 0 + 5 = 0\n\nw steht also auf beiden Basisvektoren von V^⊥ senkrecht. Damit liegt w in (V^⊥)^⊥. Dieser Raum hat die Dimension 4 − 2 = 2 und enthält V, das ebenfalls Dimension 2 hat. Also ist (V^⊥)^⊥ = V, und **w liegt in V**. Dieser Test genügt, weil V das Komplement von V^⊥ ist, also genau die Vektoren enthält, die auf ganz V^⊥ senkrecht stehen.\nKontrolle: 2r₁ + r₂ = (2,2,0,4) + (0,1,1,1) = (2,3,1,5) ✓\n\n**c)** U = span{(1,1,1)}. U^⊥ besteht aus allen (x,y,z) mit x + y + z = 0. Die Dimension ist 3 − 1 = 2, eine Basis ist **(1,−1,0), (1,0,−1)**.\n\nZerlegung von (3,0,0):\n- u = t(1,1,1) mit t = (3,0,0)·(1,1,1) / 3 = 1, also u = (1,1,1)\n- u^⊥ = (3,0,0) − (1,1,1) = (2,−1,−1)\n- Probe: 2 − 1 − 1 = 0, also u^⊥ ∈ U^⊥ ✓, und u + u^⊥ = (3,0,0) ✓\n\n**d)** Das Komplement einer Geraden in R³ hat die Dimension 3 − 1 = 2, es ist also eine Ebene. Eine zweite Gerade hat nur Dimension 1. Die Dimensionssumme wäre 1 + 1 = 2 ≠ 3. Die zweite Gerade enthält deshalb nicht alle Vektoren, die auf der ersten senkrecht stehen. Wie bei der x-Achse und der y-Achse fehlt zum Beispiel die z-Richtung.\n\nDas ist meine vollständige Abgabe für a) bis d).",
+      "coach": [
+        "Alles richtig, und sauber begründet:\n\n- **a)** Du hast die Abhängigkeit der Erzeuger sofort erkannt und $\\dim \\mathbf{V} = 2$ über den Rang bestimmt, nicht über die Anzahl der Erzeuger. Das war genau die Falle. Die Basis von $\\mathbf{V}^\\perp$ ist korrekt, die Probe ist vollständig, und $2 + 2 = 4$ stimmt.\n- **b)** Sehr stark: Du begründest nicht nur, dass $\\mathbf{w}$ auf $\\mathbf{V}^\\perp$ senkrecht steht. Du zeigst auch mit dem Dimensionsargument, dass $(\\mathbf{V}^\\perp)^\\perp = \\mathbf{V}$ gilt, und damit, warum der Test genügt. Die Kontrolle $2\\mathbf{r}_1 + \\mathbf{r}_2$ bestätigt das Ergebnis.\n- **c)** $\\mathbf{U}^\\perp$ ist die Ebene $x + y + z = 0$, und die Zerlegung $(1,1,1) + (2,-1,-1)$ ist korrekt und geprüft. Du hast dafür schon die Projektionsformel benutzt, das ist ein guter Vorgriff auf ein späteres Thema.\n- **d)** Das Dimensionsargument $1 + 1 < 3$ stimmt, und dein Beispiel mit der fehlenden $z$-Richtung macht es anschaulich.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes steht die **Abschlussaufgabe · Orthogonale Vektoren und Unterräume** an. Sie läuft wie eine schriftliche Prüfung zur ganzen Einheit ab. In dieser Einheit ist außerdem wieder **1 Lernkarte** fällig, die könntest du vorher wiederholen.\n\nMöchtest du weitermachen, zuerst mit der Lernkarte oder direkt mit der Abschlussaufgabe? Oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+            "savedMastery": 1,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "43b12b49-e80c-5a2c-882f-1286eb030f36"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 10.9,
+        "learner": 16.4
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das freut mich! Ich würde gern zuerst die fällige Lernkarte wiederholen und danach direkt mit der Abschlussaufgabe \"Orthogonale Vektoren und Unterräume\" weitermachen.",
+      "coach": [
+        "Deine fällige Lernkarte ist jetzt im Lernkarten-Fenster bereit. Dort deckst du die Karte auf und bewertest dich selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit der **Abschlussaufgabe · Orthogonale Vektoren und Unterräume**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "073299b6-59a3-596e-83b0-338a771d4480",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 14,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin fertig mit der Lernkarte. Lass uns jetzt mit der Abschlussaufgabe \"Orthogonale Vektoren und Unterräume\" weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Orthogonale Vektoren und Unterräume\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst einmal komplett ab. Vorher prüfe, bestätige oder bespreche ich nichts. Es gibt keine Zeitvorgabe. **Maximal erreichbar: 20 Punkte.**\n\n---\n\n**1.** Sei $\\mathbf{u} = (1, 3, -2, 2)$ und $\\mathbf{v} = (2k, 1, 4, 3)$. Für welche Zahl $k$ sind $\\mathbf{u}$ und $\\mathbf{v}$ orthogonal? Prüfe für dieses $k$ den Satz des Pythagoras am rechtwinkligen Dreieck mit den Katheten $\\mathbf{u}$ und $\\mathbf{v}$. Bestimme für $\\mathbf{w} = (2, 0, 1, -1)$ den Wert $\\|\\mathbf{u} + \\mathbf{w}\\|^2 - \\|\\mathbf{u}\\|^2 - \\|\\mathbf{w}\\|^2$ aus einem einzigen Skalarprodukt, ohne die Vektoren zu addieren, und begründe, warum dieses Skalarprodukt ausreicht. Gib den Einheitsvektor in Richtung $\\mathbf{u}$ an. Welcher Vektor aus $\\mathbf{R}^4$ ist schließlich zu jedem Vektor aus $\\mathbf{R}^4$ orthogonal, und warum gibt es keinen anderen?\n\n**2.** In $\\mathbf{R}^4$ ist $\\mathbf{S}$ die von $\\mathbf{s}_1 = (1, 1, 0, 2)$ und $\\mathbf{s}_2 = (0, 1, -1, 1)$ aufgespannte Ebene. Die Ebene $\\mathbf{T}$ wird von $\\mathbf{t}_1 = (-1, 1, 1, 0)$ und $\\mathbf{t}_2 = (c, -1, 0, 1)$ aufgespannt. Für welche Zahl $c$ sind $\\mathbf{S}$ und $\\mathbf{T}$ orthogonal? Berechne nur die vier Skalarprodukte der gegebenen Vektoren und begründe, warum diese vier für jeden Vektor aus $\\mathbf{S}$ und jeden Vektor aus $\\mathbf{T}$ ausreichen. Warum ist für dieses $c$ der Vektor $3\\mathbf{t}_1 - 2\\mathbf{t}_2$ zu jedem Vektor aus $\\mathbf{S}$ orthogonal? Antworte ohne weiteres Skalarprodukt. Warum kann kein Unterraum der Dimension $3$ in $\\mathbf{R}^4$ zu $\\mathbf{S}$ orthogonal sein? Der Unterraum $\\mathbf{W}$ aller Vektoren aus $\\mathbf{R}^4$ mit letzter Komponente $0$ hat Dimension $3$. Gib einen Vektor ungleich null an, der in $\\mathbf{S}$ und $\\mathbf{W}$ liegt, und begründe damit, warum $\\mathbf{S}$ und $\\mathbf{W}$ nicht orthogonal sind. Gib schließlich zwei Geraden durch $\\mathbf{0}$ in $\\mathbf{R}^2$ an, die nur $\\mathbf{0}$ gemeinsam haben und nicht orthogonal sind.\n\n**3.** Teilaufgabe 3 verwendet die Matrix\n$$B = \\begin{bmatrix} 1 & 0 & -1 & 2 \\\\ 1 & 1 & 1 & 3 \\\\ 2 & -1 & -4 & 3 \\end{bmatrix}$$\nmit der Nullraumbasis $\\mathbf{x}_1 = (1, -2, 1, 0)$ und $\\mathbf{x}_2 = (-2, -1, 0, 1)$. Begründe allein mit $B\\mathbf{x}_1 = \\mathbf{0}$, warum $\\mathbf{x}_1$ zu jedem Vektor des Zeilenraums $C(B^{\\mathrm T})$ orthogonal ist. Prüfe dies an der Kombination aus dem $2$-Fachen von Zeile 1 minus Zeile 3. Welcher der beiden Vektoren $\\mathbf{p} = (2, 1, 0, 5)$ und $\\mathbf{q} = (1, 1, 1, 1)$ lässt sich als vierte Zeile an $B$ anhängen, ohne dass sich der Nullraum ändert? Antworte mit $\\mathbf{x}_1$ und $\\mathbf{x}_2$ ohne Elimination und begründe deine Entscheidung. Der Vektor $\\mathbf{y} = (3, -1, -1)$ erfüllt $B^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$. Begründe, warum $\\mathbf{y}$ zu jedem Vektor aus $C(B)$ orthogonal ist. Zeige mit dieser Orthogonalität, dass $B\\mathbf{x} = (0, 2, 1)$ keine Lösung hat. Nenne die beiden orthogonalen Paare von Unterräumen von $B$ und für jedes den Raum $\\mathbf{R}^3$ oder $\\mathbf{R}^4$, in dem das Paar liegt. Zeige für eine beliebige reelle Matrix $M$, warum ihr Kern zum ganzen Zeilenraum und ihr linker Kern zum ganzen Spaltenraum orthogonal ist. Für den allgemeinen Nachweis brauchst du beide Beziehungen. Ein einheitliches Argument genügt, wenn du seine Anwendung auf beide Paare zeigst.\n\n**4.** Sei $\\mathbf{V}$ die Gerade in $\\mathbf{R}^4$ durch $\\mathbf{v} = (2, 3, -1, 4)$. Bestimme eine Basis ihres orthogonalen Komplements $\\mathbf{V}^\\perp$ und begründe $\\dim \\mathbf{V} + \\dim \\mathbf{V}^\\perp = 4$. Gib eine zu $\\mathbf{V}$ orthogonale Ebene an, die von $\\mathbf{V}^\\perp$ verschieden ist. Begründe, warum jeder Unterraum der Dimension $3$, der zu $\\mathbf{V}$ orthogonal ist, gleich $\\mathbf{V}^\\perp$ ist. Was ist $(\\mathbf{V}^\\perp)^\\perp$, und warum? Warum lässt sich jeder Vektor aus $\\mathbf{R}^4$ eindeutig als Summe eines Vektors aus $\\mathbf{V}$ und eines Vektors aus $\\mathbf{V}^\\perp$ schreiben? Kehre schließlich zur Matrix $B$ aus Teilaufgabe 3 zurück. Für welche Zahl $c$ liegt $(c, 3, 4, 7)$ im Zeilenraum $C(B^{\\mathrm T})$? Antworte allein mit $\\mathbf{x}_1$ und $\\mathbf{x}_2$, ohne nach Koeffizienten aufzulösen, und begründe, warum diese beiden Prüfungen ausreichen.\n\n---\n\n**Hinweise zur Bearbeitung:**\n- Begründe deine Schritte anhand der Vektoren, Unterräume, Zeilen oder Spalten der Aufgabe. Ein gemeinsames Argument kann mehrere Antworten begründen, wenn seine Anwendung jeweils erkennbar ist.\n- Gelernte Sätze darfst du ohne Beweis zitieren. Beispiele: Orthogonale Unterräume haben nur $\\mathbf{0}$ gemeinsam. Basen orthogonaler Unterräume sind zusammen linear unabhängig. Die Dimensionen eines Unterraums von $\\mathbf{R}^n$ und seines orthogonalen Komplements addieren sich zu $n$. Es gilt $C(B^{\\mathrm T}) = N(B)^\\perp$. Die Basislösungen bilden eine Basis des Nullraums. Das gilt nicht für eine Aussage, deren Begründung die Teilaufgabe selbst verlangt.\n- Eine zusätzliche Probe auf einem ausgeschlossenen Weg neben der verlangten Begründung kostet keine Punkte.\n- Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt.\n- Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht.\n- Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "43b12b49-e80c-5a2c-882f-1286eb030f36"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 30.6,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Teilaufgabe 1**\n\nu·v = 2k + 3 − 8 + 6 = 2k + 1 = 0, also **k = −1/2**. Dann ist v = (−1, 1, 4, 3).\n\nPythagoras:\n- ‖u‖² = 1 + 9 + 4 + 4 = 18\n- ‖v‖² = 1 + 1 + 16 + 9 = 27\n- u + v = (0, 4, 2, 5), also ‖u+v‖² = 0 + 16 + 4 + 25 = 45 = 18 + 27 ✓\n\nFür w = (2, 0, 1, −1) gilt ‖u+w‖² = ‖u‖² + 2uᵀw + ‖w‖². Ein Skalarprodukt reicht, weil nur der Mittelterm übrig bleibt.\nuᵀw = 2 + 0 − 2 − 2 = −2, also ‖u+w‖² − ‖u‖² − ‖w‖² = 2·(−2) = **4**.\n\nEinheitsvektor: ‖u‖ = √18 = 3√2, also u/‖u‖ = (1/(3√2))·(1, 3, −2, 2).\n\nDer **Nullvektor** ist zu jedem Vektor orthogonal, denn 0ᵀx = 0. Ist z zu allen Vektoren orthogonal, dann auch zu sich selbst. Aus zᵀz = ‖z‖² = 0 folgt z = 0.\n\n**Teilaufgabe 2**\n\n- s₁ᵀt₁ = −1 + 1 + 0 + 0 = 0\n- s₂ᵀt₁ = 0 + 1 − 1 + 0 = 0\n- s₁ᵀt₂ = c − 1 + 0 + 2 = c + 1\n- s₂ᵀt₂ = 0 − 1 + 0 + 1 = 0\n\nAlle vier müssen null sein, also **c = −1**.\n\nDiese vier reichen aus: Für s = a₁s₁ + a₂s₂ und t = b₁t₁ + b₂t₂ ist sᵀt = Σ aᵢbⱼ sᵢᵀtⱼ. Sind alle vier Produkte null, ist die Summe für beliebige Koeffizienten null.\n\n3t₁ − 2t₂ liegt in T. Weil T ⊥ S gilt, ist jeder Vektor aus T zu jedem Vektor aus S orthogonal. Das gilt also auch für diesen.\n\nEin 3-dimensionaler Unterraum U mit U ⊥ S ist nicht möglich. Die Basen von S und U wären zusammen linear unabhängig, also 2 + 3 = 5 Vektoren in R⁴. Dort gibt es höchstens 4.\n\nGemeinsamer Vektor von S und W: s₁ − 2s₂ = (1, 1, 0, 2) − (0, 2, −2, 2) = (1, −1, 2, 0). Er liegt in S, und seine letzte Komponente ist 0, also liegt er in W. Orthogonale Unterräume haben nur 0 gemeinsam. Hier gibt es einen Vektor ≠ 0 in beiden Räumen, also sind S und W nicht orthogonal.\n\nZwei Geraden in R²: span{(1,0)} und span{(1,1)}. Sie haben nur 0 gemeinsam, aber (1,0)ᵀ(1,1) = 1 ≠ 0.\n\n**Teilaufgabe 3**\n\nBx₁ = 0 heißt: Jeder Eintrag von Bx₁ ist (Zeile i)ᵀx₁ = 0. Also steht x₁ auf jeder Zeile senkrecht. Ein Vektor y im Zeilenraum ist y = c₁z₁ + c₂z₂ + c₃z₃, und damit yᵀx₁ = Σ cᵢ(zᵢᵀx₁) = 0.\n\nPrüfung an 2·Zeile 1 − Zeile 3: (2, 0, −2, 4) − (2, −1, −4, 3) = (0, 1, 2, 1). Dann ist (0,1,2,1)ᵀ(1,−2,1,0) = 0 − 2 + 2 + 0 = 0 ✓.\n\nNeue Zeile:\n- p = (2, 1, 0, 5): pᵀx₁ = 2 − 2 + 0 + 0 = 0 und pᵀx₂ = −4 − 1 + 0 + 5 = 0.\n- q = (1, 1, 1, 1): qᵀx₂ = −2 − 1 + 0 + 1 = −2 ≠ 0.\n\nDer Nullraum bleibt unverändert, wenn die neue Zeile auf x₁ und x₂ senkrecht steht. Das erfüllt **p**. Bei q würde x₂ nicht mehr die neue Gleichung lösen.\n\nFür y = (3, −1, −1) gilt Bᵀy = 0. Das heißt: y steht auf jeder Zeile von Bᵀ senkrecht, und die Zeilen von Bᵀ sind die Spalten von B. Mit dem Erzeuger-Argument steht y dann auf jeder Linearkombination der Spalten, also auf ganz C(B).\n\nFür b = (0, 2, 1) gilt yᵀb = 0 − 2 − 1 = −3 ≠ 0. Läge b in C(B), wäre yᵀb = 0. Also ist b ∉ C(B), und **Bx = (0, 2, 1) hat keine Lösung**.\n\nDie beiden orthogonalen Paare:\n- N(B) ⊥ C(Bᵀ), beide in **R⁴**\n- N(Bᵀ) ⊥ C(B), beide in **R³**\n\nAllgemein für eine reelle m×n-Matrix M:\n- Ist Mx = 0, dann ist der i-te Eintrag zᵢᵀx = 0 für jede Zeile zᵢ. Für y = Σ cᵢzᵢ aus dem Zeilenraum folgt yᵀx = Σ cᵢ zᵢᵀx = 0. Also N(M) ⊥ C(Mᵀ) in Rⁿ.\n- Dasselbe Argument mit Mᵀ statt M: Aus Mᵀy = 0 folgt aⱼᵀy = 0 für jede Spalte aⱼ von M, denn das sind die Zeilen von Mᵀ. Damit steht y auf jeder Linearkombination der Spalten senkrecht. Also N(Mᵀ) ⊥ C(M) in Rᵐ.\n\n**Teilaufgabe 4**\n\nV⊥ besteht aus allen x mit vᵀx = 0, also 2x₁ + 3x₂ − x₃ + 4x₄ = 0. Das ist der Nullraum der 1×4-Matrix (2, 3, −1, 4) mit Rang 1. Basis:\n- (1, 0, 2, 0): 2 − 2 = 0 ✓\n- (0, 1, 3, 0): 3 − 3 = 0 ✓\n- (0, 0, 4, 1): −4 + 4 = 0 ✓\n\nDie drei Vektoren sind linear unabhängig, also dim V⊥ = 3 = 4 − 1. Damit gilt dim V + dim V⊥ = 1 + 3 = 4.\n\nEine orthogonale Ebene ≠ V⊥: E = span{(1,0,2,0), (0,1,3,0)}. Sie liegt in V⊥ und ist orthogonal zu V. Sie hat Dimension 2, ist also von V⊥ verschieden.\n\nIst U ein 3-dimensionaler Unterraum mit U ⊥ V, dann liegt jedes u ∈ U in V⊥. Also gilt U ⊆ V⊥, und wegen dim U = 3 = dim V⊥ folgt U = V⊥.\n\n(V⊥)⊥ = V. Es gilt V ⊆ (V⊥)⊥, und dim (V⊥)⊥ = 4 − 3 = 1 = dim V.\n\nEindeutige Zerlegung: V ∩ V⊥ = {0}, weil orthogonale Unterräume nur 0 gemeinsam haben. Die Basis von V (ein Vektor) und die Basis von V⊥ (drei Vektoren) sind zusammen linear unabhängig, also 4 Vektoren in R⁴. Damit bilden sie eine Basis von R⁴, und jeder Vektor hat eine eindeutige Darstellung x = v' + w mit v' ∈ V und w ∈ V⊥.\n\nZeilenraum von B: Es gilt C(Bᵀ) = N(B)⊥. Der Vektor (c, 3, 4, 7) liegt also genau dann darin, wenn er auf ganz N(B) senkrecht steht. Dafür genügt es, x₁ und x₂ zu prüfen, weil sie eine Basis von N(B) sind (Erzeuger-Argument).\n- x₁: c − 6 + 4 + 0 = c − 2 = 0\n- x₂: −2c − 3 + 0 + 7 = −2c + 4 = 0\n\nBeide Bedingungen liefern **c = 2**.\n\nDas ist meine vollständige Abgabe für alle Teilaufgaben 1 bis 4.",
+      "coach": [
+        "# Ergebnis: **19,5 von 20 Punkten** – bestanden! 🎉\n\nNach meiner Einschätzung hast du die **Abschlussaufgabe · Orthogonale Vektoren und Unterräume** bestanden, und das Ergebnis ist gespeichert. Damit hast du alle Lernziele dieser Einheit abgeschlossen.\n\n## Bewertung im Einzelnen\n\n**Teilaufgabe 1: 3,75 von 4,25 Punkten**\n- Bedingung $2k + 1 = 0$, also $k = -\\tfrac12$: 1,75/1,75 ✓\n- Pythagoras-Probe $45 = 18 + 27$: 0,5/0,5 ✓\n- Differenz der Längenquadrate: **1,0/1,5**. Die Begründung über den Mischterm $2\\mathbf{u}^{\\mathrm T}\\mathbf{w}$ ist richtig, und auch $\\mathbf{u}^{\\mathrm T}\\mathbf{w} = -2$ stimmt. Danach hast du aber $2 \\cdot (-2) = 4$ geschrieben, richtig ist **$-4$**. Das zählt als kleiner Vorzeichenfehler und kostet 0,5 Punkte.\n- Einheitsvektor $\\tfrac{1}{3\\sqrt2}(1,3,-2,2)$: 0,25/0,25 ✓\n- Nullvektor mit Begründung über $\\mathbf{z}^{\\mathrm T}\\mathbf{z} = 0$: 0,25/0,25 ✓\n\n**Teilaufgabe 2: 4,5 von 4,5 Punkten**\n- Du hast alle vier Skalarprodukte berechnet, daraus $c = -1$ bestimmt und mit der Bilinearität begründet, warum die vier Produkte für die ganzen Räume genügen. Dazu kommen das Argument für $3\\mathbf{t}_1 - 2\\mathbf{t}_2$, die Dimensionsschranke $2 + 3 = 5 > 4$, der gemeinsame Vektor $(1,-1,2,0)$ von $\\mathbf{S}$ und $\\mathbf{W}$ und die zwei Geraden in $\\mathbf{R}^2$. Alles ist vollständig und richtig.\n\n**Teilaufgabe 3: 5,75 von 5,75 Punkten**\n- Zeilenraum-Argument mit Probe an $2\\mathbf{r}_1 - \\mathbf{r}_3$ ✓\n- $\\mathbf{p}$ darf angehängt werden, $\\mathbf{q}$ nicht, belegt mit $\\mathbf{q}^{\\mathrm T}\\mathbf{x}_2 = -2$ ✓\n- $\\mathbf{y} \\perp C(B)$ und der Lösbarkeitstest mit $\\mathbf{y}^{\\mathrm T}\\mathbf{b} = -3$ ✓\n- Paare und Räume benannt, dazu der allgemeine Beweis für **beide** Beziehungen ✓\n\n**Teilaufgabe 4: 5,5 von 5,5 Punkten**\n- Deine Basis $(1,0,2,0)$, $(0,1,3,0)$, $(0,0,4,1)$ ist korrekt. Sie unterscheidet sich von der Musterlösung, weil du $x_3$ als abhängige Variable gewählt hast. Das ist gleichwertig: Die drei Vektoren sind geprüft, und der Rang 1 ist begründet.\n- Ebene $\\ne \\mathbf{V}^\\perp$, das Argument für 3-dimensionale Unterräume, $(\\mathbf{V}^\\perp)^\\perp = \\mathbf{V}$, die eindeutige Zerlegung und $c = 2$ mit Begründung über $C(B^{\\mathrm T}) = N(B)^\\perp$: alles vollständig ✓\n\n## Zum Nachdenken\nDer einzige Abzug kam von einem Vorzeichen. Den Ansatz hattest du richtig, nur bei $2 \\cdot (-2)$ ist das Minus verloren gegangen. Ein Tipp für solche Fälle: Eine schnelle Gegenprobe wäre $\\mathbf{u} + \\mathbf{w} = (3, 3, -1, 1)$ gewesen. Daraus folgt $\\|\\mathbf{u}+\\mathbf{w}\\|^2 = 20$, und mit $20 - 18 - 6 = -4$ hättest du den Fehler gefunden.\n\n---\n\nDamit ist diese Einheit abgeschlossen. Als Nächstes kannst du auf skillpilot.com einen neuen Lernbereich wählen, oder ich zeige dir hier die verfügbaren Lernbereiche, damit du dir einen aussuchst. Hast du noch Fragen zur Prüfung, oder möchtest du weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+            "expectedStateVersion": 16,
+            "earnedPoints": 19.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+            "savedMastery": 1,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist in Teilaufgabe 1 der Wert ‖u+w‖² − ‖u‖² − ‖w‖² = 4 (richtig: −4).",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 30.6,
+        "learner": 34.8
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Den Vorzeichenfehler sehe ich jetzt: 2·(−2) ist −4, nicht 4. Mit deiner Gegenprobe stimmt es auch: u + w = (3, 3, −1, 1), ‖u+w‖² = 20, und 20 − 18 − 6 = −4.\n\nIch habe heute noch Zeit und würde gern direkt mit dem nächsten Thema weitermachen. Zeig mir bitte die verfügbaren Lernbereiche, dann suche ich mir einen aus.",
+      "coach": [
+        "Du hast den Fehler genau richtig nachvollzogen, und die Gegenprobe bestätigt es. 👍\n\nHier sind die verfügbaren Lernbereiche:\n\n**Übergreifend**\n- Lineare Algebra (der gesamte Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nInhaltlich knüpft **$A^{\\mathrm T}A$ und Projektionen** direkt an die gerade abgeschlossene Einheit an. Die Projektionsformel hast du ja vorhin schon benutzt. Du kannst dir aber jeden Bereich aussuchen. Welchen möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 4.5
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich wähle **$A^{\\mathrm T}A$ und Projektionen**, das empfiehlst du ja als nächsten Schritt, und es knüpft direkt an die Zerlegung aus der letzten Einheit an. Los geht's!",
+      "coach": [
+        "Super, der Lernbereich **$A^{\\mathrm T}A$ und Projektionen** ist jetzt dein Fokus. Du kannst mit einem von zwei Lernzielen starten:\n\n1. **Einen Vektor auf eine Gerade projizieren**: die Projektion $\\mathbf{p} = \\hat{x}\\mathbf{a}$, der Fehlervektor $\\mathbf{e} \\perp \\mathbf{a}$ und die Projektionsmatrix $P = \\dfrac{\\mathbf{a}\\mathbf{a}^{\\mathrm T}}{\\mathbf{a}^{\\mathrm T}\\mathbf{a}}$. Daran knüpft direkt deine Zerlegung $(3,0,0) = (1,1,1) + (2,-1,-1)$ aus der letzten Einheit an.\n2. **Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist**: Hier zeigst du, dass $N(A^{\\mathrm T}A) = N(A)$ gilt, und folgerst daraus, wann $A^{\\mathrm T}A$ invertierbar ist.\n\nMit welchem Lernziel möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "161cf88d-9efa-5ff0-b733-21ab2dc74ef8"
+            ],
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 18
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "00a19968-f0d5-5e88-9aa1-3593075692ac",
+                "f650ceda-a170-571f-9c78-655ab9821d96"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 9.8,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich starte mit dem ersten Lernziel: **Einen Vektor auf eine Gerade projizieren**. Das passt direkt zu meiner Zerlegung (3,0,0) = (1,1,1) + (2,−1,−1) aus der letzten Einheit, und du hast es auch als ersten Punkt genannt.",
+      "coach": [
+        "Dein aktives Lernziel: Einen Vektor auf eine Gerade projizieren\n\nBei deiner Zerlegung $(3,0,0) = (1,1,1) + (2,-1,-1)$ hast du schon projiziert: $(1,1,1)$ ist die **Projektion** $\\mathbf{p}$ von $\\mathbf{b} = (3,0,0)$ auf die Gerade durch $\\mathbf{a} = (1,1,1)$. Der Rest $(2,-1,-1)$ ist der **Fehlervektor** $\\mathbf{e}$, und er steht senkrecht auf $\\mathbf{a}$. Jetzt geht es darum, das systematisch herzuleiten und als Matrix zu schreiben.\n\n**Die Grundidee:**\n- Die Projektion liegt auf der Geraden, also $\\mathbf{p} = \\hat{x}\\,\\mathbf{a}$ für eine Zahl $\\hat{x}$.\n- Der Fehler $\\mathbf{e} = \\mathbf{b} - \\hat{x}\\mathbf{a}$ soll senkrecht auf $\\mathbf{a}$ stehen.\n\n**Zwei Fragen an dich zum Einstieg:**\n1. Leite aus der Bedingung $\\mathbf{a}^{\\mathrm T}(\\mathbf{b} - \\hat{x}\\mathbf{a}) = 0$ eine Formel für $\\hat{x}$ her. Passt sie zu dem $t = 1$, das du bei $(3,0,0)$ benutzt hast?\n2. Warum ist $\\mathbf{p}$ der Punkt der Geraden, der **am nächsten** an $\\mathbf{b}$ liegt? Tipp: Schreib einen beliebigen anderen Punkt der Geraden als $c\\,\\mathbf{a}$ und vergleiche $\\|\\mathbf{b} - c\\mathbf{a}\\|^2$ mit $\\|\\mathbf{e}\\|^2$. Der Satz des Pythagoras hilft.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 19
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 19,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+              "frontierGoalIds": [
+                "00a19968-f0d5-5e88-9aa1-3593075692ac"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+            "expectedStateVersion": 19,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 19
+      },
+      "seconds": {
+        "coach": 13.5,
+        "learner": 4.1
+      }
+    }
+  ]
+}

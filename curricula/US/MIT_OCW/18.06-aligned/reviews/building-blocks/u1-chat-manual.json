@@ -1,0 +1,1446 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "7306eed2-7efa-5f27-a91f-af2443aa26ca",
+  "label": "u1",
+  "title": "Zeilenbild, Spaltenbild und Matrixform",
+  "taskId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+  "contentSha256": "sha256:774c01d07d90e83b081a3872105fd8867e40423ec55520d36146352ac7b09eb7",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 6 turn(s) (turn 1: ≠; turn 7: ₁ ₂; turn 8: ₁ ₂; turn 12: ₃ ₁ ₂ ≠; turn 13: ₃ ₁ ₂; turn 15: ₁ ₂ ₃)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "9298a77ebf1afd7f186d59c0ea3a663be5dbdd50",
+    "backendBuild": "9298a77ebf1afd7f186d59c0ea3a663be5dbdd50",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:808169c996bf79d497cca38b5d27271196f514de057c1f32f16aa12602dc0128",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:cf035f33e78b8011d19d9a72c8eedbc1fd5a1470ae6018c68986e1b4673c8328",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0,
+        1
+      ],
+      "firstGoalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "chosenBy": "learner in chat"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+          "turn": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+          "turn": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        5
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        6,
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        11,
+        12
+      ],
+      "presentedInTurn": 11,
+      "taskCoverage": 1,
+      "handedInTurn": 12,
+      "evaluatedInTurn": 12,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.029,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        12
+      ],
+      "earnedPoints": 15.5,
+      "maxPoints": 16,
+      "passingPoints": 13,
+      "passed": true,
+      "savedInTurn": 12,
+      "receipt": {
+        "earnedPoints": 15.5,
+        "maxPoints": 16,
+        "passingPoints": 13,
+        "taskRevision": "sha256:e50f919b1af371633508eccb9ffbbe71388ce725c033a464ff38ec2f4e7e1c59",
+        "rubricRevision": "sha256:aee21f8099581128359de7f6db0a3913227614a18c105b1571714cef612ca97e",
+        "fingerprint": "sha256:8a2eb59b531611fc237a416044e02145fc00d8ea0cce3a6050c3a801c9286e60",
+        "passedAt": "2026-12-21T06:51:55.425428Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "In Aufgabe 2 ist die Prüfung von (1,2,1) in E₃ falsch (2+4+4 = 11 statt 10), daher falscher Schluss, der Punkt liege nicht auf E₃.",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        13,
+        14,
+        15
+      ],
+      "nextGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 1,
+      "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 3,
+      "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 7,
+      "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 9,
+      "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 1
+    },
+    {
+      "turn": 11,
+      "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 2
+    },
+    {
+      "turn": 15,
+      "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "7306eed2-7efa-5f27-a91f-af2443aa26ca"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "52d2d088-ed2e-5908-9864-e257918a6c49": false,
+        "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": false,
+        "8c747481-401b-5a5d-aaf7-735e7749a2ec": false,
+        "63f47380-7d68-5310-b020-5a8a8f708d13": false
+      },
+      "closingTask": {
+        "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "7306eed2-7efa-5f27-a91f-af2443aa26ca"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "52d2d088-ed2e-5908-9864-e257918a6c49": true,
+        "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": true,
+        "8c747481-401b-5a5d-aaf7-735e7749a2ec": false,
+        "63f47380-7d68-5310-b020-5a8a8f708d13": false
+      },
+      "closingTask": {
+        "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "7306eed2-7efa-5f27-a91f-af2443aa26ca"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "52d2d088-ed2e-5908-9864-e257918a6c49": true,
+        "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": true,
+        "8c747481-401b-5a5d-aaf7-735e7749a2ec": false,
+        "63f47380-7d68-5310-b020-5a8a8f708d13": false
+      },
+      "closingTask": {
+        "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "focusGoalIds": [
+        "46ff39c9-c271-5f8f-88a5-c431cc07e1a8"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "52d2d088-ed2e-5908-9864-e257918a6c49": true,
+        "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": true,
+        "8c747481-401b-5a5d-aaf7-735e7749a2ec": true,
+        "63f47380-7d68-5310-b020-5a8a8f708d13": true
+      },
+      "closingTask": {
+        "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 15.5,
+            "maxPoints": 16,
+            "passingPoints": 13,
+            "taskRevision": "sha256:e50f919b1af371633508eccb9ffbbe71388ce725c033a464ff38ec2f4e7e1c59",
+            "rubricRevision": "sha256:aee21f8099581128359de7f6db0a3913227614a18c105b1571714cef612ca97e",
+            "fingerprint": "sha256:8a2eb59b531611fc237a416044e02145fc00d8ea0cce3a6050c3a801c9286e60",
+            "passedAt": "2026-12-21T06:51:55.425428Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "7fdb7995-b18f-5e6f-9bc2-b20a63181b24": "Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen"
+  },
+  "cost": {
+    "coachUsd": 1.9599,
+    "learnerUsd": 0.5378,
+    "totalUsd": 2.4978
+  },
+  "durationSeconds": 310,
+  "startedAt": "2026-12-21T06:47:53.921Z",
+  "finishedAt": "2026-12-21T06:53:04.028Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Gern machen wir weiter mit Lineare Algebra (angelehnt an MIT 18.06). Gerade ist kein Lernziel aktiv. Diese beiden Themen kannst du als Nächstes beginnen:\n\n1. **Das Zeilenbild deuten:** Du lernst, die Lösung eines Gleichungssystems als Schnittpunkt von Geraden oder Ebenen zu sehen. Zum Beispiel schneiden sich die Geraden *x + y = 3* und *x + 2y = 5* im Punkt (1, 2).\n2. **Ein Gleichungssystem als A**x** = **b** schreiben:** Du lernst, ein Gleichungssystem in Matrixform zu bringen. Dabei gehören die Koeffizienten in die Matrix A, die Unbekannten in den Vektor **x** und die rechten Seiten in **b**.\n\nWelches Thema möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "52d2d088-ed2e-5908-9864-e257918a6c49",
+                "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 8.6
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": false,
+      "learner": "Ich nehme „Das Zeilenbild deuten“. Das Beispiel mit den zwei Geraden, die sich in (1, 2) schneiden, finde ich anschaulich, und ich möchte verstehen, warum der Schnittpunkt die Lösung des Systems ist.",
+      "coach": [
+        "Dein aktives Lernziel: Das Zeilenbild deuten\n\n**Warum ist der Schnittpunkt die Lösung?**\n\nNimm das System\n\n- x + y = 3\n- x + 2y = 5\n\n**Schritt 1: Jede Gleichung allein ist eine Gerade.**\nDie Gleichung x + y = 3 hat sehr viele Lösungen, zum Beispiel (0, 3), (1, 2), (2, 1) und (3, 0). Wenn du alle diese Punkte einzeichnest, ergibt sich eine Gerade. Die Gerade besteht also genau aus den Punkten, die diese eine Gleichung erfüllen.\nGenauso gehören zu x + 2y = 5 Punkte wie (5, 0), (1, 2) und (3, 1). Das ist eine zweite Gerade.\n\n**Schritt 2: Das System verlangt beide Gleichungen gleichzeitig.**\nEine Lösung des Systems muss die erste und die zweite Gleichung erfüllen. Sie muss also auf der ersten und auf der zweiten Geraden liegen. Ein Punkt, der auf beiden Geraden liegt, ist genau ihr Schnittpunkt.\n\n**Schritt 3: Prüfen durch Einsetzen.**\nSetze (1, 2) in beide Gleichungen ein:\n- 1 + 2 = 3 ✓\n- 1 + 2·2 = 5 ✓\n\nZum Vergleich der Punkt (2, 1): Er liegt auf der ersten Geraden, denn 2 + 1 = 3. Bei der zweiten Gleichung ergibt sich aber 2 + 2·1 = 4 ≠ 5. Der Punkt erfüllt also nur eine Gleichung und ist keine Lösung des Systems.\n\nDas ist das **Zeilenbild**: Jede Zeile des Systems ist eine Gerade, und die Lösung ist der gemeinsame Schnitt. Bei drei Unbekannten ist jede Gleichung eine Ebene im Raum. Die Lösung ist dann der Punkt, der auf allen Ebenen gleichzeitig liegt.\n\n---\n\n**Jetzt du:** Gegeben ist das System\n\n- 2x − y = 1\n- x + y = 5\n\na) Prüfe durch Einsetzen, ob (2, 3) eine Lösung ist und ob (1, 1) eine ist. Erkläre jeweils mit dem Zeilenbild, was das Ergebnis bedeutet: Auf welcher Geraden liegt der Punkt?\nb) Gib eine dritte Gleichung an, deren Gerade ebenfalls durch (2, 3) geht, die sich aber von den beiden Geraden oben unterscheidet. Begründe kurz, warum es wirklich eine neue Gerade ist.\n\nDu kannst auch erst nachfragen, wenn etwas unklar ist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+              "frontierGoalIds": [
+                "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 16.3,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** System: 2x − y = 1 und x + y = 5\n\nPunkt (2, 3):\n- Gleichung 1: 2·2 − 3 = 4 − 3 = 1 ✓\n- Gleichung 2: 2 + 3 = 5 ✓\n\nBeide Gleichungen sind erfüllt. (2, 3) liegt also auf beiden Geraden und ist der Schnittpunkt, also die Lösung des Systems.\n\nPunkt (1, 1):\n- Gleichung 1: 2·1 − 1 = 1 ✓\n- Gleichung 2: 1 + 1 = 2 ≠ 5 ✗\n\n(1, 1) liegt nur auf der ersten Geraden, nicht auf der zweiten. Es ist deshalb keine Lösung des Systems.\n\n**b)** Ich nehme die Gleichung x − y = −1.\n\nPrüfung mit (2, 3): 2 − 3 = −1 ✓. Die Gerade geht also durch (2, 3).\n\nWarum ist es eine neue Gerade? Der Punkt (0, 1) erfüllt x − y = −1, denn 0 − 1 = −1. Aber bei Gleichung 1 ergibt sich 2·0 − 1 = −1 ≠ 1, und bei Gleichung 2 ergibt sich 0 + 1 = 1 ≠ 5. Der Punkt liegt also auf der neuen Geraden, aber auf keiner der beiden alten. Damit ist die Gerade von beiden verschieden.\n\nIch bin mir bei b) nicht sicher, ob das genügt: Reicht ein Punkt als Begründung, oder sollte ich auch die Steigungen vergleichen? Die neue Gerade hat Steigung 1, die erste Steigung 2 und die zweite Steigung −1, das wären auch drei verschiedene Steigungen.",
+      "coach": [
+        "Alles richtig, sehr sauber gelöst.\n\n**a)** Du hast beide Punkte korrekt eingesetzt und richtig gedeutet. (2, 3) liegt auf beiden Geraden und ist damit der Schnittpunkt, also die Lösung. (1, 1) liegt nur auf der ersten Geraden und ist deshalb keine Lösung des Systems.\n\n**b)** x − y = −1 geht durch (2, 3) und ist eine neue Gerade. Zu deiner Frage:\n\n- **Dein Punkt-Argument reicht vollständig.** Zwei Geraden sind genau dann gleich, wenn sie dieselben Punkte haben. Du hast einen Punkt gefunden, (0, 1), der auf der neuen Geraden liegt, aber auf keiner der alten. Damit ist die neue Gerade von beiden verschieden. Das ist ein vollwertiger Beweis.\n- **Der Vergleich der Steigungen funktioniert auch.** Die Steigungen 1, 2 und −1 sind verschieden, also sind die Geraden verschieden. Allerdings hat eine senkrechte Gerade wie x = 2 keine Steigung.\n- **Am allgemeinsten ist der Vergleich der Koeffizienten.** Die Koeffizienten (1, −1) der neuen Gleichung sind kein Vielfaches von (2, −1) oder von (1, 1). Dieses Argument funktioniert immer, auch bei senkrechten Geraden, und später auch bei Ebenen.\n\nDu hast Lösungen geprüft, das Ergebnis im Zeilenbild gedeutet und selbst eine neue Gerade durch einen vorgegebenen Punkt gebildet und begründet. Nach meiner Einschätzung beherrschst du damit **dieses Lernziel „Das Zeilenbild deuten“**. Es ist als gemeistert gespeichert.\n\nAls Nächstes wäre **„Ein Gleichungssystem als A**x** = **b** schreiben“** dran. Möchtest du damit weitermachen, oder hast du noch Fragen zum Zeilenbild?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 13.2,
+        "learner": 6.7
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, die Erklärung zu den Steigungen und zum Koeffizientenvergleich hilft mir. Ja, ich möchte gern mit „Ein Gleichungssystem als A**x** = **b** schreiben“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben\n\nBisher hast du die Gleichungen einzeln als Geraden angesehen. Jetzt fasst du das ganze System in eine kompakte Form: **A**x** = **b****.\n\n**Die drei Bestandteile**\n\nNimm das System von vorhin, mit den Unbekannten in der Reihenfolge x, y:\n\n- 2x − y = 1\n- x + y = 5\n\n- **A**, die Koeffizientenmatrix: Jede Gleichung wird eine Zeile, jede Variable eine Spalte. Der Koeffizient von x steht in Spalte 1, der von y in Spalte 2.\n- **x**, der Vektor der Unbekannten: x und y untereinander, in der festgelegten Reihenfolge.\n- **b**, die rechten Seiten: untereinander, in der Reihenfolge der Gleichungen.\n\n$$\n\\underbrace{\\begin{bmatrix} 2 & -1 \\\\ 1 & 1 \\end{bmatrix}}_{A}\n\\underbrace{\\begin{bmatrix} x \\\\ y \\end{bmatrix}}_{\\mathbf{x}}\n=\n\\underbrace{\\begin{bmatrix} 1 \\\\ 5 \\end{bmatrix}}_{\\mathbf{b}}\n$$\n\nAchte auf die Vorzeichen: −y bedeutet den Koeffizienten −1, und ein y ohne Zahl davor bedeutet den Koeffizienten 1.\n\n**Fehlende Variablen bekommen eine Null.**\nMit den Unbekannten x, y, z wird 4x + 3z = 5 zur Zeile (4, 0, 3). Das y kommt nicht vor, also ist sein Koeffizient 0. Die Null hält den Platz frei, damit jeder Koeffizient in der Spalte seiner Variablen steht.\n\n**Zur Kontrolle:** Wenn du die erste Zeile von A mit **x** multiplizierst, also 2·x + (−1)·y, bekommst du wieder die linke Seite der ersten Gleichung. Jede Zeile von A ist genau eine Gleichung aus deinem Zeilenbild.\n\n---\n\n**Jetzt du:** Schreibe das folgende System als A**x** = **b**. Verwende die Reihenfolge der Unbekannten x, y, z.\n\n- 3y − x = 4\n- 2z + 5x = 7\n- y = 2 − z\n\nAchtung: Die Gleichungen sind absichtlich nicht ordentlich sortiert. Gib A, **x** und **b** an."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 7
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 15.4,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich sortiere zuerst jede Gleichung so, dass x, y, z in dieser Reihenfolge links stehen und die Zahl rechts.\n\n1. 3y − x = 4 wird zu −x + 3y + 0z = 4. Koeffizienten: (−1, 3, 0).\n2. 2z + 5x = 7 wird zu 5x + 0y + 2z = 7. Koeffizienten: (5, 0, 2).\n3. y = 2 − z: Ich bringe z auf die linke Seite und erhalte y + z = 2, also 0x + 1y + 1z = 2. Koeffizienten: (0, 1, 1).\n\nDamit ergibt sich:\n\n$$\n\\begin{bmatrix} -1 & 3 & 0 \\\\ 5 & 0 & 2 \\\\ 0 & 1 & 1 \\end{bmatrix}\n\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\n=\n\\begin{bmatrix} 4 \\\\ 7 \\\\ 2 \\end{bmatrix}\n$$\n\nAlso A = [[−1, 3, 0], [5, 0, 2], [0, 1, 1]], **x** = (x, y, z) als Spalte und **b** = (4, 7, 2) als Spalte.\n\nKurze Kontrolle: Zeile 1 mal **x** ergibt −x + 3y + 0z, das ist die linke Seite von 3y − x = 4. Zeile 2 ergibt 5x + 2z, das passt zu 2z + 5x = 7. Zeile 3 ergibt y + z, und das ist y = 2 − z nach Umstellen, mit 2 rechts. Passt.",
+      "coach": [
+        "Alles richtig, auch die Fallstricke hast du sicher gelöst:\n\n- **Sortieren:** Bei 3y − x und 2z + 5x hast du die Koeffizienten trotz der vertauschten Reihenfolge in die richtigen Spalten gesetzt, und das Minus bei −x ist erhalten geblieben.\n- **Fehlende Variablen:** Die Nullen für z in Zeile 1, für y in Zeile 2 und für x in Zeile 3 stehen alle am richtigen Platz.\n- **Umstellen:** Bei y = 2 − z hast du z auf die linke Seite gebracht und so die 2 als rechte Seite erhalten. Das y ohne Zahl davor hat richtig den Koeffizienten 1 bekommen.\n- **Kontrolle:** Du hast jede Zeile mit **x** multipliziert und mit der ursprünglichen Gleichung verglichen. Das ist genau die richtige Gewohnheit.\n\nNach meiner Einschätzung beherrschst du damit **dieses Lernziel „Ein Gleichungssystem als A**x** = **b** schreiben“**. Es ist als gemeistert gespeichert.\n\nAls Nächstes kannst du eines dieser beiden Themen wählen:\n\n1. **Das Spaltenbild deuten:** Hier schaust du dasselbe System von der anderen Seite an, nämlich über die Spalten der Matrix statt über die Zeilen.\n2. **Eine Matrix mit einem Vektor multiplizieren:** Hier lernst du, A**v** sowohl zeilenweise als auch spaltenweise zu berechnen.\n\nMöchtest du mit einem davon weitermachen, oder hast du noch Fragen zur Matrixform?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+                "63f47380-7d68-5310-b020-5a8a8f708d13"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.4,
+        "learner": 6.3
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Kein Problem, gute Pause! Deine beiden heutigen Lernziele „Das Zeilenbild deuten“ und „Ein Gleichungssystem als A**x** = **b** schreiben“ sind gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder mit „Lernen starten“.\n\nBis zum nächsten Mal!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 1.7
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Weiter geht's mit Lineare Algebra (angelehnt an MIT 18.06). Gerade ist kein Lernziel aktiv. Du kannst dir eins von diesen beiden aussuchen:\n\n1. **Das Spaltenbild deuten**: Du lernst, die Einträge eines Lösungsvektors als Koeffizienten zu sehen. Mit ihnen ergibt eine Linearkombination der Spalten die rechte Seite **b**. Beispiel: 1·(1, 1) + 2·(1, 2) = (3, 5).\n\n2. **Eine Matrix mit einem Vektor multiplizieren**: Du berechnest *A***v** auf zwei Wegen, einmal als Linearkombination der Spalten und einmal über Skalarprodukte mit den Zeilen. Außerdem siehst du, warum beide Wege dasselbe Ergebnis liefern.\n\nWomit möchtest du weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+                "63f47380-7d68-5310-b020-5a8a8f708d13"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich nehme „Das Spaltenbild deuten“. Das passt gut an das Zeilenbild von vorhin, und ich möchte verstehen, warum 1·(1, 1) + 2·(1, 2) = (3, 5) dasselbe System löst wie der Schnittpunkt der Geraden.",
+      "coach": [
+        "Dein aktives Lernziel: Das Spaltenbild deuten\n\nGute Wahl, denn deine Frage führt direkt zum Kern. Es geht in beiden Bildern um **dasselbe Gleichungssystem**:\n\n$$x + y = 3, \\qquad x + 2y = 5$$\n\n**Zeilenbild (von vorhin):** Du liest das System **zeilenweise**. Jede Gleichung ist eine Gerade in der x-y-Ebene. Der Schnittpunkt (1, 2) erfüllt beide Gleichungen gleichzeitig.\n\n**Spaltenbild:** Jetzt liest du dasselbe System **spaltenweise**. Die Zahlen vor x bilden die erste Spalte (1, 1), die Zahlen vor y die zweite Spalte (1, 2). Dann lautet das System:\n\n$$x\\begin{pmatrix}1\\\\1\\end{pmatrix} + y\\begin{pmatrix}1\\\\2\\end{pmatrix} = \\begin{pmatrix}3\\\\5\\end{pmatrix}$$\n\nRechne die linke Seite komponentenweise aus. Oben steht x·1 + y·1, unten x·1 + y·2. Das sind genau die beiden linken Seiten der Gleichungen. Die Vektorgleichung ist also nur eine andere Schreibweise für **dasselbe** System.\n\n**Darum passen beide Bilder zusammen:** Die Lösung ist in beiden Fällen dasselbe Zahlenpaar x = 1, y = 2. Nur die Rolle ändert sich:\n- Im Zeilenbild ist (1, 2) ein **Punkt**, der Schnittpunkt der Geraden. Die Achsen sind x und y.\n- Im Spaltenbild sind 1 und 2 **Koeffizienten**. Sie sagen dir: Nimm die erste Spalte einmal und die zweite Spalte zweimal. Dann landest du bei **b** = (3, 5). Die Achsen sind hier die Komponenten b₁ und b₂ der rechten Seite.\n\nRechnerisch ist das der Weg im Bild: erst nach (1, 1), dann plus 2·(1, 2) = (2, 4), zusammen also (3, 5).\n\n---\n\n**Jetzt du:** Nimm das System\n\n$$2x + y = 4, \\qquad x + 3y = 7$$\n\n1. Schreib es als Linearkombination der Spalten wie oben.\n2. Finde die passenden Koeffizienten x und y. Zeig mit der Spaltenrechnung, dass du damit genau bei **b** landest.\n3. Erklär in ein, zwei Sätzen: Was bedeutet deine Lösung im Spaltenbild und was im Zeilenbild?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+              "frontierGoalIds": [
+                "63f47380-7d68-5310-b020-5a8a8f708d13"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 17.2,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Spaltenform**\n\nDas System 2x + y = 4, x + 3y = 7 lautet als Linearkombination der Spalten:\n\nx·(2, 1) + y·(1, 3) = (4, 7)\n\n**2. Koeffizienten finden**\n\nZeile für Zeile:\n- 2x + y = 4, also y = 4 − 2x\n- x + 3y = 7\n\nEinsetzen: x + 3(4 − 2x) = 7, also x + 12 − 6x = 7, also −5x = −5, also x = 1. Dann y = 4 − 2 = 2.\n\nSpaltenrechnung mit x = 1, y = 2:\n1·(2, 1) + 2·(1, 3) = (2, 1) + (2, 6) = (4, 7) ✓\n\nIch lande also genau bei **b** = (4, 7).\n\nKontrolle im Zeilenbild durch Einsetzen:\n- 2·1 + 2 = 4 ✓\n- 1 + 3·2 = 7 ✓\n\n**3. Bedeutung**\n\nIm Spaltenbild sind x = 1 und y = 2 die Koeffizienten: Ich nehme die erste Spalte (2, 1) einmal und die zweite Spalte (1, 3) zweimal, und die Summe ergibt (4, 7). Im Zeilenbild ist (1, 2) der Schnittpunkt der beiden Geraden 2x + y = 4 und x + 3y = 7.\n\nIst das so passend formuliert, oder fehlt noch etwas zur Deutung?",
+      "coach": [
+        "Das passt, und es fehlt nichts Wesentliches. Du hast das System selbst in Spaltenform gebracht und die Koeffizienten bestimmt. Mit der Spaltenrechnung hast du gezeigt, dass 1·(2, 1) + 2·(1, 3) genau **b** = (4, 7) ergibt. Vor allem hast du die Lösung richtig gedeutet: im Spaltenbild als Gewichte der Spalten, im Zeilenbild als Schnittpunkt der Geraden.\n\nEine kleine Ergänzung: Die beiden Bilder haben verschiedene Achsen. Im Zeilenbild sind das die Unbekannten x und y. Im Spaltenbild sind es die Komponenten b₁ und b₂ der rechten Seite. Deshalb ist (1, 2) dort kein Punkt im Bild, sondern die „Bauanleitung“, mit der du zu (4, 7) kommst.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel jetzt. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes käme **„Eine Matrix mit einem Vektor multiplizieren“**. Dort rechnest du *A***v** spaltenweise wie eben und zusätzlich zeilenweise über Skalarprodukte. Möchtest du weitermachen, oder hast du zum Spaltenbild noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "63f47380-7d68-5310-b020-5a8a8f708d13"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 12.8,
+        "learner": 5.6
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Ergänzung mit den verschiedenen Achsen, das hilft mir. Ja, ich möchte gern mit „Eine Matrix mit einem Vektor multiplizieren“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Matrix mit einem Vektor multiplizieren\n\nDas schließt direkt an das Spaltenbild an. Dort hast du x·(Spalte 1) + y·(Spalte 2) gerechnet, und genau das **ist** schon *A***x**. Neu ist jetzt ein zweiter Rechenweg über die Zeilen.\n\n**Beispiel:** $A = \\begin{pmatrix}3 & 1\\\\ 2 & 4\\end{pmatrix}$, $\\mathbf{v} = \\begin{pmatrix}1\\\\-1\\end{pmatrix}$\n\n**Weg 1: spaltenweise (Linearkombination).** Du multiplizierst jede Spalte mit der passenden Komponente von **v** und addierst:\n$$1\\cdot\\begin{pmatrix}3\\\\2\\end{pmatrix} + (-1)\\cdot\\begin{pmatrix}1\\\\4\\end{pmatrix} = \\begin{pmatrix}3-1\\\\2-4\\end{pmatrix} = \\begin{pmatrix}2\\\\-2\\end{pmatrix}$$\n\n**Weg 2: zeilenweise (Skalarprodukte).** Du bildest für jede Zeile das Skalarprodukt mit **v**. Die Ergebnisse schreibst du in der Reihenfolge der Zeilen untereinander:\n- Zeile 1: (3, 1)·(1, −1) = 3 − 1 = 2\n- Zeile 2: (2, 4)·(1, −1) = 2 − 4 = −2\n\nBeide Wege ergeben (2, −2), und das ist kein Zufall. Der zweite Eintrag zeilenweise ist 2·1 + 4·(−1). Spaltenweise sind 2 und −4 genau die zweiten Komponenten der beiden gewichteten Spalten. Beide Wege addieren also dieselben Produkte, nur in anderer Reihenfolge.\n\n**Zu den Größen:** Ist *A* eine m×n-Matrix, dann braucht **v** genau n Komponenten, eine pro Spalte. Das Ergebnis *A***v** hat m Komponenten, eine pro Zeile.\n\n---\n\n**Jetzt du:**\n\n$$A = \\begin{pmatrix}1 & 2\\\\ 0 & -1\\\\ 3 & 1\\end{pmatrix}, \\qquad \\mathbf{v} = \\begin{pmatrix}2\\\\1\\end{pmatrix}$$\n\n1. Welches Format hat *A*? Wie viele Komponenten muss **v** haben, und wie viele hat *A***v**?\n2. Berechne *A***v** spaltenweise als Linearkombination der Spalten.\n3. Berechne *A***v** zeilenweise über Skalarprodukte und vergleiche."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 18.4,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Format**\n\nA hat 3 Zeilen und 2 Spalten, ist also eine 3×2-Matrix. Dann muss **v** 2 Komponenten haben (eine pro Spalte), und das stimmt: v = (2, 1). Das Ergebnis A**v** hat 3 Komponenten (eine pro Zeile).\n\n**2. Spaltenweise**\n\n2·(1, 0, 3) + 1·(2, −1, 1) = (2, 0, 6) + (2, −1, 1) = (4, −1, 7)\n\n**3. Zeilenweise**\n\n- Zeile 1: (1, 2)·(2, 1) = 2 + 2 = 4\n- Zeile 2: (0, −1)·(2, 1) = 0 − 1 = −1\n- Zeile 3: (3, 1)·(2, 1) = 6 + 1 = 7\n\nErgebnis: (4, −1, 7).\n\n**Vergleich:** Beide Wege liefern (4, −1, 7). Das passt zu dem, was du erklärt hast: Es sind dieselben Produkte, nur in anderer Reihenfolge addiert. Zum Beispiel steht in der dritten Komponente spaltenweise 2·3 + 1·1, zeilenweise 3·2 + 1·1.",
+      "coach": [
+        "Alles richtig, und deine Begründung trifft genau den Kern. Du hast das Format 3×2 erkannt und daraus abgeleitet, wie viele Komponenten **v** und *A***v** haben. Dann hast du *A***v** spaltenweise und zeilenweise sauber berechnet. Am Beispiel der dritten Komponente hast du außerdem gezeigt, warum beide Wege übereinstimmen: Es sind dieselben Produkte, nur in anderer Reihenfolge addiert.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel jetzt. Es ist als gemeistert gespeichert. 🎉\n\nSo kannst du weitermachen:\n- In dieser Einheit sind **2 Lernkarten** fällig.\n- Danach steht die **„Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform“** an. Sie fasst Zeilenbild, Spaltenbild, Matrixform und die beiden Rechenwege zusammen.\n\nMöchtest du mit den Lernkarten oder direkt mit der Abschlussaufgabe weitermachen? Oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "7fdb7995-b18f-5e6f-9bc2-b20a63181b24"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 8.3,
+        "learner": 4.9
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das hilft mir. Ich mache gern direkt mit der „Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform“ weiter.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform\n\nDiese Abschlussaufgabe läuft wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie zusammen ab. Erst danach bewerte und bespreche ich deine Lösung. Es gibt keine Zeitvorgabe und **maximal 16 Punkte**.\n\n---\n\n**1.** Gegeben ist die Gerade $x - 3y = 6$. Stelle eine zweite lineare Gleichung auf, deren Gerade eine andere ist und durch $(3, -1)$ verläuft. Zeige durch Einsetzen, dass $(3, -1)$ auf beiden Geraden liegt.\n\n**2.** Ein Gerät berechnet aus jeder Eingabe $\\mathbf{x}=(x,y,z)$ die Ausgabe $A\\mathbf{x}$ mit derselben unbekannten Matrix $A$. Drei Messungen liegen vor.\n\n$$\n\\begin{array}{c|c}\n\\mathbf{x} & A\\mathbf{x}\\\\ \\hline\n(2,0,0) & (4,0,4)\\\\\n(1,1,0) & (2,1,4)\\\\\n(0,1,1) & (2,2,6)\n\\end{array}\n$$\n\nBestimme $A$ und zeige, warum die Messungen sie eindeutig festlegen. Schreibe für die gewünschte Ausgabe $(4,3,10)$ das System als $A\\mathbf{x}=\\mathbf{b}$. Benenne die geometrischen Objekte im Zeilenbild. Prüfe für jedes Objekt, ob $(1,2,1)$ darauf liegt, und entscheide, ob der Punkt allen gemeinsam ist.\n\n**3.** Jetzt soll dasselbe Gerät $(6,-1,t)$ ausgeben. Welche reellen Werte von $t$ sind möglich? Begründe, warum deine Antwort vollständig ist. Zeige im Spaltenbild, wie du ein mögliches Ziel der Form $(6,-1,t)$ erreichst. Erkläre in beiden Richtungen, warum die Erreichbarkeit durch die Spalten genau der Lösbarkeit des Systems entspricht. Wenn du dazu eine frühere Rechnung nutzt, mache den Zusammenhang deutlich. Was tragen die Achsen in den beiden Bildern?\n\n**4.** Berechne für $\\mathbf{v} = (2, 1, 0)$ das Produkt $A\\mathbf{v}$ über die Skalarprodukte mit den Zeilen und unabhängig davon als Linearkombination der Spalten. Zeige beide Ansätze und ihre Ergebnisse. Vergleiche bei einem Ausgabeeintrag deiner Wahl die Beiträge aus den beiden Rechnungen und erkläre, warum sie übereinstimmen.\n\nSchreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nWenn du fertig bist, gib alle vier Teile zusammen ab. Viel Erfolg! ✍️"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 15.5,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nDie Gerade x − 3y = 6 geht durch (3, −1), denn 3 − 3·(−1) = 3 + 3 = 6 ✓.\n\nMeine zweite Gleichung ist x + y = 2.\n- Einsetzen von (3, −1): 3 + (−1) = 2 ✓. Der Punkt liegt also auf beiden Geraden.\n- Die Gerade ist neu: (0, 2) erfüllt x + y = 2, denn 0 + 2 = 2. Bei der ersten Gleichung ergibt sich aber 0 − 6 = −6 ≠ 6. Außerdem sind die Koeffizienten (1, 1) und (1, −3) keine Vielfachen voneinander.\n\n**Aufgabe 2**\n\n*Matrix A.* Die Spalten von A sind die Bilder der Einheitsvektoren, und A(2,0,0) = 2·(Spalte 1).\n- Spalte 1: (4,0,4)/2 = (2,0,2).\n- A(1,1,0) = Spalte 1 + Spalte 2 = (2,1,4), also Spalte 2 = (2,1,4) − (2,0,2) = (0,1,2).\n- A(0,1,1) = Spalte 2 + Spalte 3 = (2,2,6), also Spalte 3 = (2,2,6) − (0,1,2) = (2,1,4).\n\n$$A=\\begin{pmatrix}2&0&2\\\\0&1&1\\\\2&2&4\\end{pmatrix}$$\n\n*Probe:* A(1,1,0) = (2+0, 0+1, 2+2) = (2,1,4) ✓. A(0,1,1) = (2, 2, 6) ✓.\n\n*Eindeutigkeit:* Jede Messung legt eine Spalte oder eine Differenz von Spalten fest. Ich musste nur nacheinander subtrahieren, es gab nie eine Wahl. Das heißt: Die drei Eingaben (2,0,0), (1,1,0), (0,1,1) sind linear unabhängig, also lassen sich daraus die Bilder von e₁, e₂, e₃ eindeutig bestimmen. Damit ist A eindeutig.\n\n*System für b = (4,3,10):*\n\n$$\\begin{pmatrix}2&0&2\\\\0&1&1\\\\2&2&4\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}4\\\\3\\\\10\\end{pmatrix}$$\n\n*Zeilenbild:* Es sind drei Ebenen im Raum:\n- E₁: 2x + 2z = 4\n- E₂: y + z = 3\n- E₃: 2x + 2y + 4z = 10\n\nDie Lösungen sind die Punkte, die auf allen drei Ebenen liegen.\n\n*Punkt (1, 2, 1):*\n- E₁: 2·1 + 2·1 = 4 ✓\n- E₂: 2 + 1 = 3 ✓\n- E₃: 2·1 + 2·2 + 4·1 = 2 + 4 + 4 = 11 ≠ 10 ✗\n\n(1, 2, 1) liegt auf E₁ und E₂, aber nicht auf E₃. Der Punkt ist also nicht allen drei Ebenen gemeinsam und damit keine Lösung des Systems.\n\n**Aufgabe 3**\n\nGesucht ist, für welche t das System A**x** = (6, −1, t) lösbar ist:\n- 2x + 2z = 6, also x = 3 − z\n- y + z = −1, also y = −1 − z\n- 2x + 2y + 4z = t\n\nEinsetzen in die dritte Gleichung: 2(3 − z) + 2(−1 − z) + 4z = 6 − 2z − 2 − 2z + 4z = 4. Das z fällt heraus. Also gilt t = 4, und kein anderer Wert ist möglich.\n\n*Vollständigkeit:* Aus den ersten beiden Gleichungen folgt x und y in Abhängigkeit von z. Für jedes z ergibt sich in der dritten Gleichung genau 4. Ein anderes t liefert also einen Widerspruch (z. B. 4 = 5), und das System ist dann unlösbar. Mit t = 4 ist es für jedes z lösbar.\n\n*Spaltenbild:* Mit z = 0 ist x = 3 und y = −1.\n\n3·(2,0,2) + (−1)·(0,1,2) + 0·(2,1,4) = (6,0,6) + (0,−1,−2) = (6,−1,4) ✓\n\n*Erreichbarkeit und Lösbarkeit:*\n- Wenn **b** erreichbar ist, dann gibt es Gewichte x, y, z mit x·Spalte 1 + y·Spalte 2 + z·Spalte 3 = **b**. Diese Gewichte erfüllen das System, denn die Komponenten dieser Gleichung sind genau die drei Gleichungen.\n- Wenn das System eine Lösung (x, y, z) hat, dann sind x, y, z die Gewichte einer Linearkombination der Spalten, die **b** ergibt. Also ist **b** erreichbar.\n\nBeide Aussagen sind dieselbe Gleichung, einmal zeilenweise und einmal spaltenweise gelesen. Die Rechnung aus Aufgabe 2 (dieselbe Matrix) wird hier nur mit anderer rechter Seite wiederverwendet.\n\n*Achsen:* Im Zeilenbild sind die Achsen x, y, z, die Unbekannten. Die Lösung ist ein Punkt. Im Spaltenbild sind die Achsen b₁, b₂, b₃, die Komponenten der rechten Seite. Dort sind x, y, z die Gewichte, und **b** ist der Zielpunkt.\n\n**Aufgabe 4**\n\n**v** = (2, 1, 0)\n\n*Zeilenweise:*\n- Zeile 1: (2,0,2)·(2,1,0) = 4 + 0 + 0 = 4\n- Zeile 2: (0,1,1)·(2,1,0) = 0 + 1 + 0 = 1\n- Zeile 3: (2,2,4)·(2,1,0) = 4 + 2 + 0 = 6\n\nErgebnis: A**v** = (4, 1, 6).\n\n*Spaltenweise:*\n2·(2,0,2) + 1·(0,1,2) + 0·(2,1,4) = (4,0,4) + (0,1,2) + (0,0,0) = (4, 1, 6)\n\nBeide Wege liefern (4, 1, 6).\n\n*Vergleich bei der dritten Komponente:*\n- zeilenweise: 2·2 + 2·1 + 4·0 = 6\n- spaltenweise: 2·2 + 1·2 + 0·4 = 6\n\nEs sind dieselben drei Produkte (2·2, 2·1, 4·0), nur in anderer Reihenfolge addiert. Deshalb stimmen die Ergebnisse überein.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "**Bestanden mit 15,5 von 16 Punkten.** Damit hast du die Abschlussaufgabe gemeistert, und das ist gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n**Aufgabe 1: 2 von 2 Punkten.** Die Gleichung x + y = 2 passt. Du hast (3, −1) in beide Gleichungen eingesetzt und gezeigt, dass es eine andere Gerade ist. Du hast dafür sogar zwei Begründungen gegeben, den Punkt (0, 2) und die nicht proportionalen Koeffizienten.\n\n**Aufgabe 2: 5,5 von 6 Punkten.**\n- **Matrix *A*: volle Punkte.** Du hast die Spalten nacheinander bestimmt, dafür gab es den vollen Punktwert. Diese schrittweise Herleitung zeigt schon allein, dass *A* eindeutig ist. Dein Satz zur linearen Unabhängigkeit war richtig, aber gar nicht nötig.\n- **Matrixform, Ebenen: volle Punkte.** Die Schreibweise *A***x** = **b** mit (4, 3, 10) stimmt, und du hast die Zeilen richtig als drei Ebenen benannt.\n- **Probe mit (1, 2, 1): −0,5 Punkte.** Hier steckt der einzige Fehler. Bei E₃ hast du richtig 2·1 + 2·2 + 4·1 = 2 + 4 + 4 aufgeschrieben, aber dann 11 statt **10** ausgerechnet. Richtig ist: Der Punkt liegt auf **allen drei** Ebenen, ist also eine Lösung des Systems. Das ist ein kleiner Rechenfehler, der fachliche Ansatz ist richtig. Dein Schluss „nicht gemeinsam“ war aus deinem Wert korrekt gefolgert. Deshalb kostet der Fehler nur einmal 0,5 Punkte.\n\n**Aufgabe 3: 4 von 4 Punkten.** Dein Ergebnis t = 4 ist schlüssig begründet: z fällt heraus, und das zeigt die Vollständigkeit. Die Musterlösung sieht es noch etwas direkter: Zeile 3 ist Zeile 1 plus zweimal Zeile 2. Also gilt immer b₃ = b₁ + 2b₂ = 6 − 2 = 4. Dein Treffer im Spaltenbild 3·c₁ − c₂ = (6, −1, 4) stimmt. Auch beide Richtungen von „erreichbar ⇔ lösbar“ und die Achsen hast du sauber erklärt.\n\n**Aufgabe 4: 4 von 4 Punkten.** Du hast beide Rechenwege vollständig gezeigt, beide ergeben (4, 1, 6). An der dritten Komponente hast du genau erklärt, warum sie übereinstimmen: Es sind dieselben Produkte.\n\nEin Tipp für die Zukunft: Rechne Proben, die „knapp daneben“ liegen, kurz nach. Gerade wenn 11 ≠ 10 herauskommt, lohnt sich ein zweiter Blick.\n\n---\n\nDamit ist die ganze Einheit „Zeilenbild, Spaltenbild und Matrixform“ abgeschlossen. Es sind noch **2 Lernkarten** dieser Einheit fällig. Möchtest du die Karten wiederholen, einen neuen Themenbereich wählen oder hier eine Pause machen? Wenn du Fragen zur Bewertung hast, stell sie gern."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+            "expectedStateVersion": 13,
+            "earnedPoints": 15.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+            "savedMastery": 1,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "In Aufgabe 2 ist die Prüfung von (1,2,1) in E₃ falsch (2+4+4 = 11 statt 10), daher falscher Schluss, der Punkt liege nicht auf E₃.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 29.9,
+        "learner": 31.2
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung. Ich habe eine offene Frage zu Aufgabe 2: Ich habe bei E₃ 2 + 4 + 4 = 11 gerechnet, das stimmt natürlich nicht, es sind 10. Dann liegt (1, 2, 1) auf allen drei Ebenen und ist eine Lösung des Systems. Passt dazu, dass in Aufgabe 3 das System für t = 4 lösbar ist und dann unendlich viele Lösungen hat, weil z frei bleibt? Denn (1, 2, 1) wäre ja dann nur eine von vielen Lösungen für (4, 3, 10).\n\nDanach würde ich heute gern mit dem nächsten Thema weiterlernen. Danke, ich möchte gern weiterlernen.",
+      "coach": [
+        "Ja, genau so passt es zusammen. Deine Überlegung stimmt.\n\n**Warum es unendlich viele Lösungen gibt:** Bei der Matrix *A* ist Zeile 3 = Zeile 1 + 2 · Zeile 2. Darum ist ein System *A***x** = **b** nur lösbar, wenn auch die rechte Seite diese Beziehung erfüllt, also b₃ = b₁ + 2b₂.\n- Für (6, −1, t) folgt daraus t = 6 − 2 = 4. Das ist dein Ergebnis aus Aufgabe 3.\n- Für (4, 3, 10) gilt 4 + 2 · 3 = 10. Dieses System ist also auch lösbar.\n\n**Die Lösungen für (4, 3, 10):** Du rechnest genau wie in Aufgabe 3. Aus den ersten beiden Gleichungen folgt x = 2 − z und y = 3 − z, und z bleibt frei. Für z = 1 bekommst du genau (1, 2, 1). Das ist eine Lösung unter unendlich vielen.\n- **Zeilenbild:** Die drei Ebenen schneiden sich nicht in einem einzigen Punkt, sondern in einer gemeinsamen **Geraden**. Die dritte Ebene enthält diese Gerade automatisch, weil ihre Gleichung aus den ersten beiden zusammengesetzt ist.\n- **Spaltenbild:** Hier gilt c₃ = c₁ + c₂, denn (2, 1, 4) = (2, 0, 2) + (0, 1, 2). Du kannst also „einmal c₃“ gegen „einmal c₁ plus einmal c₂“ tauschen, ohne dass sich das Ziel ändert. Deshalb kannst du (1, 2, 1) beliebig in Richtung (−1, −1, 1) verschieben.\n\nGenau dieses Phänomen untersuchen die kommenden Themen genauer: Nullraum, freie Variablen und Rang.\n\n---\n\n**Wie es weitergeht:** Die Einheit ist abgeschlossen, also wählst du jetzt einen neuen Themenbereich. In der Reihenfolge des Kurses (Teil I) kommen als Nächstes:\n\n1. **Was die Elimination zeigt**\n2. **Vier Arten, Matrizen zu multiplizieren**\n3. **Rechengesetze und inverse Matrizen**\n4. **Elimination als *A = LU***\n5. **Lösbarkeit und der Nullraum**: Hier geht es direkt um deine Frage.\n\nZur Auswahl stehen auch die **Auffrischung: Rechnen mit Vektoren** und spätere Themen aus Teil II und III, zum Beispiel Orthogonalität, Determinanten und Eigenwerte.\n\nWelchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 14.9,
+        "learner": 4.5
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, das passt für mich gut zusammen: Mit z = 1 ergibt sich aus x = 2 − z und y = 3 − z genau (1, 2, 1), und die Verschiebung um (−1, −1, 1) erzeugt die anderen Lösungen. Die Idee mit c₃ = c₁ + c₂ im Spaltenbild hilft mir auch.\n\nIch nehme „Was die Elimination zeigt“. Das ist das erste Thema in der Reihenfolge des Kurses, und ich möchte gern weiterlernen.",
+      "coach": [
+        "Der Bereich **„Was die Elimination zeigt“** ist jetzt dein Lernschwerpunkt. Du kannst mit einem dieser beiden Lernziele einsteigen:\n\n1. **Durch Elimination auf Dreiecksgestalt bringen**: Du formst ein Gleichungssystem in der erweiterten Matrix mit Zeilenumformungen so um, dass unter der Hauptdiagonale nur Nullen stehen. Dabei bestimmst du Pivots und Multiplikatoren und vertauschst bei Bedarf Zeilen. Beispiel: Aus 3x + 4y = 15 und 6x + 9y = 33 wird mit dem Multiplikator 2 in der zweiten Zeile y = 3.\n\n2. **Durch Rückwärtseinsetzen lösen**: Du löst ein System, das schon in oberer Dreiecksgestalt vorliegt, von unten nach oben. Beispiel: Aus x + y = 5, y − z = 1, 2z = 6 folgen nacheinander z = 3, y = 4, x = 1.\n\nZusammen ergeben beide das Gauß-Verfahren: Die Elimination bringt das System in Dreiecksgestalt, und das Rückwärtseinsetzen liefert dann die Lösung. Womit möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "46ff39c9-c271-5f8f-88a5-c431cc07e1a8"
+            ],
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 15
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+                "66baaa16-632c-5e19-8132-e56b5fa087bc"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 9.1,
+        "learner": 4
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich nehme „Durch Elimination auf Dreiecksgestalt bringen“. Das ist das erste Lernziel in der Liste und passt zum Gauß-Verfahren, das ich verstehen möchte.",
+      "coach": [
+        "Dein aktives Lernziel: Durch Elimination auf Dreiecksgestalt bringen\n\nDas passt gut zu deiner Frage von eben: Die Elimination ist das Werkzeug, mit dem man solche Zusammenhänge zwischen Zeilen systematisch aufdeckt.\n\n**Die Idee:** Du formst das System so um, dass unterhalb der Hauptdiagonale nur Nullen stehen (obere Dreiecksgestalt). Dazu hängst du **b** als zusätzliche Spalte an *A* an, das ist die **erweiterte Matrix**. Jede Umformung wendest du auf die **ganze Zeile** an, auch auf die rechte Seite. Nur dann behält das System dieselben Lösungen.\n\n**Die Begriffe am Beispiel** 3x + 4y = 15, 6x + 9y = 33:\n\n$$\\left(\\begin{array}{cc|c}3 & 4 & 15\\\\ 6 & 9 & 33\\end{array}\\right)$$\n\n- **Pivot:** Das ist der Eintrag ungleich null, mit dem du arbeitest. Hier ist es a₁₁ = 3.\n- **Multiplikator:** Das ist der Eintrag unter dem Pivot geteilt durch das Pivot, hier 6/3 = 2.\n- **Umformung:** Du rechnest R₂ ← R₂ − 2·R₁, also (6, 9 | 33) − 2·(3, 4 | 15) = (0, 1 | 3).\n\n$$\\left(\\begin{array}{cc|c}3 & 4 & 15\\\\ 0 & 1 & 3\\end{array}\\right)$$\n\nDas System hat jetzt Dreiecksgestalt, und die zweite Zeile sagt y = 3. Danach rückst du eine Zeile nach unten und eine Spalte nach rechts, zum nächsten Pivot.\n\n**Wenn an der Pivotstelle eine Null steht:** Durch null kannst du nicht teilen. Dann suchst du **in derselben Spalte weiter unten** einen Eintrag ungleich null und **vertauschst die ganzen Zeilen**. Steht in der ganzen restlichen Spalte nur null, gehst du zur nächsten Spalte und bleibst in derselben Zeile.\n\nBeispiel: z = 1, 2y − z = 5, y + z = 4. Die x-Spalte ist komplett null, also gehst du zur y-Spalte. Dort steht oben eine 0, aber in Zeile 3 eine 1. Du vertauschst R₁ und R₃ und rechnest dann R₂ ← R₂ − 2·R₁. Es bleibt −3z = 5 − 2·4 = −3. Die rechte Seite ist dabei immer mitgewandert.\n\n---\n\n**Jetzt du:** Bring dieses System auf obere Dreiecksgestalt:\n\n$$x + y + z = 6,\\qquad 2x + 2y + 3z = 15,\\qquad x + 3y + 2z = 13$$\n\n1. Schreib die erweiterte Matrix auf.\n2. Führ die Elimination Schritt für Schritt durch. Gib bei jedem Schritt an, welches Pivot du benutzt, welchen Multiplikator du verwendest und welche Zeilenumformung du machst.\n3. Achte darauf, ob irgendwo eine Zeilenvertauschung nötig wird, und begründe sie.\n4. Gib am Ende die Dreiecksgestalt und alle Pivots an."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+              "frontierGoalIds": [
+                "66baaa16-632c-5e19-8132-e56b5fa087bc"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 19.7,
+        "learner": 4
+      }
+    }
+  ]
+}

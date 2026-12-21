@@ -1,0 +1,1846 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "d59125b9-4788-55fd-9835-8b60fa0c25e4",
+  "label": "u9-properties",
+  "title": "Determinanten: Eigenschaften, Elimination und Leibniz-Formel",
+  "taskId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+  "contentSha256": "sha256:225475d4e0e6e322c0756823154aaa417cc8fac6cb3ed90b732ebbfc4103b01f",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 2 turn(s) (turn 10: ᵀ ⁻ ¹ ᵏ; turn 11: ᵀ)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "9919e8ae1a78ec9d1fa5150fd38892ea532a1b4b",
+    "backendBuild": "9919e8ae1a78ec9d1fa5150fd38892ea532a1b4b",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:cb08b998161fd3a296f1c4b17c6956b008704400c6f2c959dd2c8a770774e574",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:18d1f04e8b2fd21d684d01464789832fc3f2b2178318ffeb40dba1c4fc0e9faa",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "aafe5810-dc5f-502d-8532-bf36bca29308"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+          "turn": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+          "turn": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+          "turn": 18,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        10,
+        11,
+        12
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        19,
+        20
+      ],
+      "presentedInTurn": 19,
+      "taskCoverage": 1,
+      "handedInTurn": 20,
+      "evaluatedInTurn": 20,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.035,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        20
+      ],
+      "earnedPoints": 19.5,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 20,
+      "receipt": {
+        "earnedPoints": 19.5,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:126148cbe127b6033794b2ac10bb068bfc199d3fa8d2782162d471ca746a8111",
+        "rubricRevision": "sha256:f015f21b9c574ed82970fc58bfdd2ef088ef6d31bdec3308db7a5ab30f1cc212",
+        "fingerprint": "sha256:f0e52d8836d7e5716d5be19e1a373a360db6c9cc8a0c8349e3d4a106a52a642a",
+        "passedAt": "2026-12-21T09:34:38.771308Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "In Aufgabe 3 ist det(A⁻¹Bᵀ) = −1/4 falsch, richtig wäre −1/2.",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        21,
+        22
+      ],
+      "nextGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 5,
+      "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 12,
+      "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 16,
+      "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 19,
+      "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 22,
+      "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d59125b9-4788-55fd-9835-8b60fa0c25e4"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": false,
+        "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": false,
+        "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": false,
+        "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": false
+      },
+      "closingTask": {
+        "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d59125b9-4788-55fd-9835-8b60fa0c25e4"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": true,
+        "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": true,
+        "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": false,
+        "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": false
+      },
+      "closingTask": {
+        "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d59125b9-4788-55fd-9835-8b60fa0c25e4"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": true,
+        "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": true,
+        "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": false,
+        "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": false
+      },
+      "closingTask": {
+        "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+      "focusGoalIds": [
+        "953f3fe3-b26a-5c34-9fa7-37266310f4d9"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": true,
+        "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": true,
+        "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": true,
+        "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": true
+      },
+      "closingTask": {
+        "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.5,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:126148cbe127b6033794b2ac10bb068bfc199d3fa8d2782162d471ca746a8111",
+            "rubricRevision": "sha256:f015f21b9c574ed82970fc58bfdd2ef088ef6d31bdec3308db7a5ab30f1cc212",
+            "fingerprint": "sha256:f0e52d8836d7e5716d5be19e1a373a360db6c9cc8a0c8349e3d4a106a52a642a",
+            "passedAt": "2026-12-21T09:34:38.771308Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "5f7d61d8-ac7b-520a-a505-5c808d979e4a": "Abschlussaufgabe · Determinanten: Eigenschaften, Elimination und Leibniz-Formel",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 3.0046,
+    "learnerUsd": 1.1655,
+    "totalUsd": 4.1701
+  },
+  "durationSeconds": 466,
+  "startedAt": "2026-12-21T09:27:55.063Z",
+  "finishedAt": "2026-12-21T09:35:41.030Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die drei definierenden Eigenschaften der Determinante anwenden\n\nDie Determinante \\(\\det A\\) einer quadratischen Matrix ist eine Zahl. Sie wird durch genau drei Eigenschaften festgelegt:\n\n1. \\(\\det I = 1\\).\n2. **Zeilentausch:** Vertauschst du zwei Zeilen, wechselt das Vorzeichen.\n3. **Linear in jeder einzelnen Zeile**, solange die anderen Zeilen gleich bleiben:\n   (a) Multiplizierst du eine Zeile mit \\(t\\), wird die Determinante mit \\(t\\) multipliziert.\n   (b) Ist eine Zeile eine Summe \\(\\mathbf v + \\mathbf w\\), dann zerfällt die Determinante in die Summe der Determinanten mit \\(\\mathbf v\\) bzw. \\(\\mathbf w\\) in dieser Zeile.\n\nDaraus folgt unter anderem:\n- Zwei gleiche Zeilen ergeben \\(\\det = 0\\).\n- Eine Permutationsmatrix hat \\(\\det = \\pm 1\\), je nachdem ob man gerade oder ungerade viele Zeilentausche braucht, um zu \\(I\\) zurückzukommen.\n- **Achtung:** \\(\\det(tA) = t^n \\det A\\), denn alle \\(n\\) Zeilen werden mit \\(t\\) multipliziert. Und \\(\\det(A+B)\\) ist im Allgemeinen **nicht** \\(\\det A + \\det B\\).\n\nEin Beispiel dazu: Für \\(A = \\begin{bmatrix} 3 & 1 \\\\ 2 & 3 \\end{bmatrix}\\) gilt \\(\\det A = 7\\). Zerlegst du die erste Zeile als \\((3,1) = (1,3) + (2,-2)\\) und lässt die zweite Zeile \\((2,3)\\) gleich, erhältst du \\(-3 + 10 = 7\\). Das passt.\n\n**Zum Einstieg:** Es gilt \\(\\det A = 7\\) für die \\(2 \\times 2\\)-Matrix oben. Was ergibt sich, ohne dass du neu ausrechnest,\na) wenn du die beiden Zeilen von \\(A\\) vertauschst,\nb) für \\(\\det(3A)\\)?\n\nBegründe beide Antworten kurz mit der passenden Eigenschaft. Wenn du lieber zuerst mehr Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 22.7
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "a) Vertausche ich die beiden Zeilen, wechselt nach Eigenschaft 2 (Zeilentausch) das Vorzeichen. Also ist det = −7.\n\nb) Bei 3A werden beide Zeilen mit 3 multipliziert. Nach Eigenschaft 3a kommt dabei pro Zeile ein Faktor 3 dazu, also insgesamt 3 · 3 = 3² = 9. Damit ist det(3A) = 9 · 7 = 63.\n\nKurzer Check: 3A = [[9, 3], [6, 9]], und 9·9 − 3·6 = 81 − 18 = 63. Das passt.\n\nIst das so richtig begründet?",
+      "coach": [
+        "Ja, beides ist richtig und sauber begründet.\n\n- **a)** Ein Zeilentausch ändert nach Eigenschaft 2 das Vorzeichen, also \\(-7\\). ✔\n- **b)** Du hast den Faktor zeilenweise herausgezogen (3a, zweimal angewendet) und kommst auf \\(3^2 \\cdot 7 = 63\\). Genau hier liegt die typische Falle \\(3 \\cdot 7 = 21\\), und die hast du umgangen. Deine Kontrollrechnung bestätigt das Ergebnis. ✔\n\nDamit ist **diese Aufgabe** erledigt. Für das ganze Lernziel fehlen aber noch zwei Teile:\n\n1. **Permutationsmatrizen:** das Vorzeichen über die Anzahl der Zeilentausche bestimmen.\n2. **Linearität in einer Zeile (3b):** Determinanten von Matrizen bestimmen, deren Zeilen aus den Zeilen anderer Matrizen kombiniert sind. Dazu gehört auch, warum \\(\\det(A+B) \\neq \\det A + \\det B\\) gilt.\n\nSoll ich dir eine Aufgabe stellen, die beides verbindet?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 8.2,
+        "learner": 3.9
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern. Eine Aufgabe, die beides verbindet, passt gut. Ich möchte dabei vor allem verstehen, warum det(A+B) ≠ det A + det B gilt, obwohl die Determinante in jeder einzelnen Zeile linear ist.",
+      "coach": [
+        "Gute Idee. Dann baue ich die Aufgabe so, dass du den Grund für \\(\\det(A+B) \\neq \\det A + \\det B\\) selbst findest.\n\n**Teil 1 – Permutationsmatrix**\n\\(P\\) ist die \\(4\\times4\\)-Matrix, deren Zeilen in der Reihenfolge **3, 1, 4, 2** aus der Einheitsmatrix \\(I\\) stammen. Ihre erste Zeile ist also die dritte Zeile von \\(I\\) und so weiter. Bestimme \\(\\det P\\). Gib dazu konkret an, welche Zeilentausche \\(P\\) in \\(I\\) überführen.\n\n**Teil 2 – Zeilen kombinieren**\nGegeben sind\n\\[\nA = \\begin{bmatrix} 1 & 2 \\\\ 3 & 1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 1 & 2 \\\\ 0 & 4 \\end{bmatrix}.\n\\]\nBeide Matrizen haben dieselbe erste Zeile \\((1,2)\\). Sie unterscheiden sich nur in der zweiten Zeile: \\(u = (3,1)\\) bei \\(A\\), \\(v = (0,4)\\) bei \\(B\\).\n\na) Berechne \\(\\det A\\) und \\(\\det B\\).\n\nb) \\(C\\) hat die erste Zeile \\((1,2)\\) und die zweite Zeile \\(u + v\\). Bestimme \\(\\det C\\) **allein aus \\(\\det A\\) und \\(\\det B\\)** mit der passenden Eigenschaft. Prüfe dein Ergebnis danach direkt mit \\(ad - bc\\).\n\nc) Bestimme jetzt \\(\\det(A+B)\\), ebenfalls zuerst nur mit den Zeilenregeln und erst danach zur Kontrolle direkt. Vergleiche das Ergebnis mit \\(\\det A + \\det B\\).\n\nd) Erkläre in eigenen Worten, was beim Schritt von \\(A, B\\) zu \\(A+B\\) anders ist als beim Schritt zu \\(C\\). Begründe damit, warum die Linearität in jeder einzelnen Zeile **nicht** zu \\(\\det(A+B) = \\det A + \\det B\\) führt.\n\nLass dir Zeit. Wenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 14.9,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Teil 1**\nDie Zeilen von P sind der Reihe nach e₃, e₁, e₄, e₂. Ich tausche, bis die Reihenfolge 1, 2, 3, 4 erreicht ist:\n(3,1,4,2) → Zeile 1 ↔ Zeile 2: (1,3,4,2) → Zeile 2 ↔ Zeile 4: (1,2,4,3) → Zeile 3 ↔ Zeile 4: (1,2,3,4) = I.\nDas sind 3 Zeilentausche, also ungerade. Damit ist det P = (−1)³ = −1.\nKontrolle: Die Permutation 1→3→4→2→1 ist ein 4er-Zyklus. Der braucht 3 Transpositionen, das passt.\n\n**Teil 2**\na) det A = 1·1 − 2·3 = −5 und det B = 1·4 − 2·0 = 4.\n\nb) C hat die erste Zeile (1,2) und die zweite Zeile u+v = (3,5). Nur die zweite Zeile ist eine Summe, die erste Zeile bleibt gleich. Mit Eigenschaft 3b gilt det C = det A + det B = −5 + 4 = −1.\nKontrolle: det C = 1·5 − 2·3 = 5 − 6 = −1. ✔\n\nc) A+B = [[2,4],[3,5]]. Die erste Zeile ist (2,4) = 2·(1,2). Mit 3a ziehe ich den Faktor 2 heraus: det(A+B) = 2·det[[1,2],[3,5]] = 2·det C = 2·(−1) = −2.\nKontrolle: 2·5 − 4·3 = 10 − 12 = −2. ✔\nDagegen ist det A + det B = −5 + 4 = −1. Es gilt also −2 ≠ −1.\n\nd) Bei C ändert sich nur die zweite Zeile, die erste bleibt (1,2). Genau dafür gilt 3b, und det C = det A + det B. Bei A+B sind beide Zeilen Summen: Zeile 1 ist a₁+b₁ und Zeile 2 ist a₂+b₂. Die Linearität gilt immer nur für eine Zeile, während die anderen fest bleiben. Ich muss sie also nacheinander anwenden, und es entstehen vier Determinanten:\ndet(A+B) = det[a₁,a₂] + det[a₁,b₂] + det[b₁,a₂] + det[b₁,b₂].\nHier ist det[a₁,a₂] = det A = −5 und det[b₁,b₂] = det B = 4. Dazu kommen zwei gemischte Terme: det[(1,2),(0,4)] = 4 und det[(1,2),(3,1)] = −5. Die Summe ist −5 + 4 + 4 − 5 = −2. ✔\nDie gemischten Terme (zusammen −1) fehlen in det A + det B. Deshalb ist det(A+B) im Allgemeinen nicht det A + det B. Nur wenn sich A und B in einer einzigen Zeile unterscheiden, gibt es keine gemischten Terme, wie bei C.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Sehr stark. Deine Abgabe ist vollständig und stimmt inhaltlich.\n\n- **Teil 1:** Du hast drei konkrete Tausche angegeben, also gilt \\(\\det P = -1\\). Die Gegenprobe über den 4er-Zyklus mit 3 Transpositionen ist ein schöner zweiter Weg. ✔\n- **Teil 2 a–c:** Alle Werte stimmen. Du hast Eigenschaft 3b bei \\(C\\) richtig eingesetzt. Bei \\(A+B\\) hast du 3a und 3b geschickt verbunden: Faktor 2 aus Zeile 1 ziehen, dann bleibt \\(\\det C\\). ✔\n- **Teil 2 d:** Das ist genau der Kern. Die Linearität gilt immer nur für eine Zeile auf einmal. Sind zwei Zeilen Summen, entstehen beim Zerlegen \\(2^2 = 4\\) Determinanten, und die beiden gemischten Terme fehlen in \\(\\det A + \\det B\\). Deine Rechnung \\(-5+4+4-5=-2\\) bestätigt das. ✔\n\nEine kleine Präzisierung zu deinem letzten Satz: Bei \\(C\\) wird nur **eine** Zeile zerlegt. Bei \\(A+B\\) gibt es dagegen auch dann gemischte Terme, wenn \\(A\\) und \\(B\\) eine gemeinsame Zeile haben, denn diese Zeile verdoppelt sich ja. In deinem Beispiel sind die gemischten Terme gerade \\(\\det B\\) und \\(\\det A\\). Deshalb gilt hier \\(\\det(A+B) = 2(\\det A + \\det B)\\), genau wie in deinem Teil c. Deine Rechnung zeigt das schon richtig, nur der Schlusssatz war etwas zu kurz gefasst.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach geht es mit dem nächsten Determinanten-Thema weiter, zum Beispiel mit der Berechnung über Elimination und Pivots.\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 13.7,
+        "learner": 14.6
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Präzisierung, die leuchtet mir ein: Die gemeinsame Zeile (1,2) verdoppelt sich, deshalb gibt es auch hier gemischte Terme, und sie sind gerade det A und det B. Daher gilt in meinem Beispiel det(A+B) = 2(det A + det B) = 2·(−1) = −2.\n\nIch mache gern mit der Karteikarte weiter, und danach würde ich gern mit dem nächsten Thema, der Berechnung über Elimination und Pivots, anfangen.",
+      "coach": [
+        "Genau so ist es: Weil die Zeile \\((1,2)\\) doppelt vorkommt, sind die gemischten Terme hier gerade \\(\\det A\\) und \\(\\det B\\). Daraus folgt \\(\\det(A+B) = 2 \\cdot (-1) = -2\\). 👍\n\nDie Karteikarte ist jetzt für dich in der Übungsansicht bereit. Bearbeite und bewerte sie dort. Sag mir danach kurz Bescheid, dann starten wir mit **„Eine Determinante durch Elimination berechnen“**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "d59125b9-4788-55fd-9835-8b60fa0c25e4",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 5.4,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Karteikarte habe ich geübt und bewertet. Ich bin bereit für das nächste Thema und würde gern mit „Eine Determinante durch Elimination berechnen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Determinante durch Elimination berechnen\n\n**Die Idee:** Für eine Dreiecksmatrix kannst du die Determinante sofort ablesen, sie ist das Produkt der Diagonaleinträge. Die Elimination bringt jede Matrix in so eine Dreiecksform \\(U\\). Wir müssen also nur wissen, wie sich die Determinante bei den einzelnen Eliminationsschritten verändert:\n\n- **Das \\(\\ell\\)-Fache einer Zeile von einer anderen abziehen:** Die Determinante bleibt gleich (Regel 5).\n- **Zwei Zeilen vertauschen:** Das Vorzeichen kehrt sich um.\n\nDaraus folgt\n\\[\n\\det A = \\pm\\, d_1 d_2 \\cdots d_n \\quad (\\text{Produkt der Pivots}),\n\\]\nmit \\(+\\) bei einer geraden und \\(-\\) bei einer ungeraden Anzahl von Vertauschungen. Bleibt am Ende eine Nullzeile übrig, gilt \\(\\det A = 0\\), und die Matrix ist singulär.\n\n**Zum Einstieg zwei Teile:**\n\na) **Warum gilt Regel 5?** Du ziehst das \\(\\ell\\)-Fache von Zeile 1 von Zeile 2 ab. Begründe mit den Eigenschaften aus dem letzten Lernziel, warum die Determinante dabei gleich bleibt.\n\nb) Berechne die Determinante von\n\\[\nA = \\begin{bmatrix} 0 & 1 & 2 \\\\ 2 & 4 & 2 \\\\ 1 & 3 & 4 \\end{bmatrix}\n\\]\ndurch Elimination. Gib dabei die Pivots an und wie viele Zeilen du vertauscht hast. Entscheide danach, ob \\(A\\) invertierbar ist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+              "frontierGoalIds": [
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 18.5,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich ziehe das ℓ-Fache von Zeile 1 von Zeile 2 ab. Die neue Zeile 2 ist dann z₂ − ℓ·z₁, eine Summe aus zwei Zeilen. Nach Eigenschaft 3b zerfällt die Determinante in zwei Teile, die Zeile 1 bleibt dabei gleich:\ndet[z₁; z₂ − ℓz₁] = det[z₁; z₂] + det[z₁; −ℓz₁].\nIm zweiten Term ziehe ich mit 3a den Faktor −ℓ heraus: −ℓ · det[z₁; z₁]. Diese Matrix hat zwei gleiche Zeilen, also ist ihre Determinante 0. Damit bleibt det[z₁; z₂], die Determinante ändert sich nicht.\n\n**b)** A = [[0,1,2],[2,4,2],[1,3,4]]\n\nDer erste Eintrag ist 0, also brauche ich einen Zeilentausch.\nSchritt 1: Zeile 1 ↔ Zeile 2 (1 Vertauschung):\n[[2,4,2],[0,1,2],[1,3,4]]\n\nSchritt 2: Zeile 3 − ½·Zeile 1 = (1,3,4) − (1,2,1) = (0,1,3):\n[[2,4,2],[0,1,2],[0,1,3]]\n\nSchritt 3: Zeile 3 − 1·Zeile 2 = (0,1,3) − (0,1,2) = (0,0,1):\nU = [[2,4,2],[0,1,2],[0,0,1]]\n\nDie Pivots sind 2, 1, 1. Ich habe genau 1 Zeilentausch gemacht, also ungerade und damit Vorzeichen −.\ndet A = −(2·1·1) = −2.\n\nKontrolle mit Entwicklung nach der ersten Zeile: det A = 0·(…) − 1·(2·4 − 2·1) + 2·(2·3 − 4·1) = −1·6 + 2·2 = −6 + 4 = −2. ✔\n\nDa es drei Pivots gibt, keine Nullzeile entsteht und det A = −2 ≠ 0 ist, ist A invertierbar.\n\nIst das so richtig begründet?",
+      "coach": [
+        "Ja, beides ist richtig und sauber begründet.\n\n- **a)** Genau so funktioniert es. Mit 3b zerlegst du die Determinante, mit 3a ziehst du den Faktor \\(-\\ell\\) heraus, und der Rest ist eine Matrix mit zwei gleichen Zeilen, also \\(0\\). Das ist der vollständige Beweis von Regel 5. ✔\n- **b)** Alle drei Schritte stimmen. Die Pivots sind \\(2, 1, 1\\), du hast einmal getauscht, also gilt \\(\\det A = -2\\). Die Gegenprobe über die Entwicklung bestätigt das. Auch der Schluss ist richtig: Es gibt drei Pivots ungleich null, also ist \\(A\\) invertierbar. ✔\n\nDamit ist **diese Aufgabe** erledigt. Für das ganze Lernziel fehlen noch zwei Teile:\n\n1. **Der singuläre Fall:** Die Elimination endet mit einer Nullzeile, und du erkennst daran \\(\\det A = 0\\). Dazu gehört auch, bei einer Matrix mit Parameter zu entscheiden, für welchen Wert sie singulär wird.\n2. **Ein zweiter Weg ohne Zeilentausch:** Steht an der Pivotstelle eine Null, kannst du statt zu tauschen eine geeignete andere Zeile addieren. Die Determinante bleibt dabei gleich, und es muss derselbe Wert herauskommen.\n\nSoll ich dir eine Aufgabe stellen, die beides verbindet?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 7.2,
+        "learner": 6.9
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern. Eine Aufgabe, die beides verbindet, passt gut. Mich interessiert dabei besonders, wie ich bei einer Matrix mit Parameter erkenne, für welchen Wert sie singulär wird, und wie ich bei einer Null an der Pivotstelle ohne Zeilentausch auf dasselbe Ergebnis komme.",
+      "coach": [
+        "Gern. Die folgende Matrix hat oben links eine Null und unten rechts einen Parameter \\(k\\):\n\n\\[\nA = \\begin{bmatrix} 0 & 1 & 3 \\\\ 1 & 2 & 1 \\\\ 2 & 5 & k \\end{bmatrix}\n\\]\n\n**a) Weg mit Zeilentausch:** Berechne \\(\\det A\\) als Ausdruck in \\(k\\) durch Elimination. Gib die Pivots an und wie viele Zeilen du vertauscht hast.\n\n**b) Weg ohne Zeilentausch:** Rechne noch einmal von vorn und tausche diesmal keine Zeilen. Mach die Pivotstelle oben links stattdessen ungleich null, indem du eine geeignete andere Zeile zu Zeile 1 addierst. Gib die Diagonale deiner Dreiecksform an und zeige, dass du denselben Wert wie in a) erhältst. Erkläre auch, warum diesmal kein Vorzeichenwechsel nötig ist.\n\n**c) Singulärer Fall:** Für welchen Wert von \\(k\\) ist \\(A\\) singulär? Setze diesen Wert ein und führe die Elimination vollständig durch, bis die Nullzeile sichtbar wird. Erkläre kurz, was die Nullzeile über die Pivots und über die Invertierbarkeit aussagt.\n\n**d) Kurze Zusatzfrage:** Angenommen, du hättest in einem der Wege zwischendurch eine Zeile mit \\(2\\) multipliziert, um Brüche zu vermeiden. Was musst du dann mit dem Produkt der Diagonaleinträge tun, um \\(\\det A\\) zu erhalten, und warum?\n\nLass dir Zeit. Wenn du hängen bleibst, frag einfach nach."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Weg mit Zeilentausch**\nZeile 1 ↔ Zeile 2 (1 Vertauschung):\n[[1,2,1],[0,1,3],[2,5,k]]\nZeile 3 − 2·Zeile 1 = (0,1,k−2):\n[[1,2,1],[0,1,3],[0,1,k−2]]\nZeile 3 − Zeile 2 = (0,0,k−5):\nU = [[1,2,1],[0,1,3],[0,0,k−5]]\n\nDie Pivots sind 1, 1, k−5, und ich habe 1-mal getauscht, also gilt das Vorzeichen −.\ndet A = −(1·1·(k−5)) = 5 − k.\nKontrolle mit Entwicklung nach Zeile 1: 0 − 1·(1·k − 1·2) + 3·(1·5 − 2·2) = −(k−2) + 3 = 5 − k ✔\n\n**b) Weg ohne Zeilentausch**\nIch addiere Zeile 2 zu Zeile 1: (0,1,3) + (1,2,1) = (1,3,4). Das ist nach Regel 5 erlaubt, die Determinante bleibt gleich.\n[[1,3,4],[1,2,1],[2,5,k]]\nZeile 2 − Zeile 1 = (0,−1,−3)\nZeile 3 − 2·Zeile 1 = (0,−1,k−8)\nZeile 3 − Zeile 2 = (0,0,k−8+3) = (0,0,k−5)\nU' = [[1,3,4],[0,−1,−3],[0,0,k−5]]\n\nDie Diagonale ist 1, −1, k−5. Ihr Produkt ist −(k−5) = 5 − k, also derselbe Wert wie in a) ✔\nEs ist kein extra Vorzeichenwechsel nötig, weil ich nicht getauscht habe. Das Minus steckt hier schon im Pivot −1. In a) kam es vom Zeilentausch. Beide Male entsteht dasselbe Vorzeichen.\n\n**c) Singulärer Fall**\nEs gilt det A = 5 − k = 0 genau für k = 5.\nMit k = 5 liefert die Elimination aus a):\n[[1,2,1],[0,1,3],[0,0,0]]\nDie letzte Zeile ist eine Nullzeile. Es gibt also nur 2 Pivots statt 3, und das Produkt der Pivots enthält den Faktor 0, daher ist det A = 0. Ohne volle Pivotanzahl ist A nicht invertierbar, sondern singulär. Für alle k ≠ 5 gibt es drei Pivots ungleich null, und A ist invertierbar.\n\n**d) Zeile mit 2 multipliziert**\nMultipliziere ich eine Zeile mit 2, dann wird nach Eigenschaft 3a auch die Determinante mit 2 multipliziert. Das Produkt der Diagonaleinträge gehört dann zur veränderten Matrix, also muss ich es durch 2 teilen, um det A zu erhalten (dazu kommt weiterhin das Vorzeichen −, falls ich getauscht habe). Im Unterschied dazu ändert das Abziehen eines Vielfachen einer anderen Zeile nichts am Wert.",
+      "coach": [
+        "Hervorragend. Alle vier Teile sind richtig und gut begründet.\n\n- **a)** Ein Tausch, die Pivots sind \\(1, 1, k-5\\), also \\(\\det A = 5-k\\). Die Gegenprobe über die Entwicklung passt. ✔\n- **b)** Du hast Zeile 2 zu Zeile 1 addiert und damit nach Regel 5 die Determinante nicht verändert. Die Diagonale \\(1, -1, k-5\\) liefert denselben Wert. Deine Beobachtung ist genau richtig: Das Minus „wandert“ vom Zeilentausch in den Pivot \\(-1\\). ✔\n- **c)** Für \\(k = 5\\) entsteht eine Nullzeile. Dann gibt es nur 2 Pivots, also ist \\(\\det A = 0\\) und \\(A\\) singulär. Für \\(k \\neq 5\\) ist \\(A\\) invertierbar. ✔ (Bei \\(k = 5\\) gilt übrigens Zeile 3 = 2·Zeile 2 + Zeile 1. Genau diese Abhängigkeit macht die Elimination sichtbar.)\n- **d)** Richtig. Wegen 3a wird die Determinante beim Skalieren einer Zeile mit dem Faktor multipliziert, also musst du am Ende durch 2 teilen. Das Abziehen von Zeilenvielfachen ändert dagegen nichts. ✔\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes ist wieder **1 Karteikarte** aus dieser Einheit fällig. Danach kannst du mit einem der beiden nächsten Themen weitermachen:\n- **\\(\\det AB = (\\det A)(\\det B)\\) und \\(\\det A^{\\mathrm T} = \\det A\\) anwenden**\n- **Eine Determinante mit der Leibniz-Formel entwickeln**\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.6,
+        "learner": 12.2
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! Deine beiden Lernziele sind gespeichert. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 1.2
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! In deinem Kurs **Lineare Algebra (angelehnt an MIT 18.06)** ist gerade kein Lernziel aktiv.\n\n**Zuerst:** In dieser Einheit ist **1 Karteikarte** fällig. Möchtest du sie kurz wiederholen?\n\n**Danach kannst du eines dieser beiden Lernziele wählen:**\n\n1. **det(AB) = (det A)(det B) und det Aᵀ = det A anwenden**: Produkt- und Transpositionsregel für Determinanten. Damit berechnest du zum Beispiel schnell det A⁻¹, det Aᵏ oder die Determinante orthogonaler Matrizen.\n2. **Eine Determinante mit der Leibniz-Formel entwickeln**: Die Determinante als Summe von n! Termen, besonders praktisch bei Matrizen mit vielen Nullen.\n\nWomit willst du anfangen: mit der Karteikarte, mit Ziel 1 oder mit Ziel 2?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 8.3
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich fange gern mit der Karteikarte an und mache danach mit Ziel 1 weiter: **det(AB) = (det A)(det B) und det Aᵀ = det A anwenden**.",
+      "coach": [
+        "Die Karteikarten-Übung ist bereit (**Lernkarten · Determinanten: Eigenschaften, Elimination und Leibniz-Formel**). Die fällige Karte erscheint im Übungsfenster. Dort deckst du sie auf und bewertest dich selbst.\n\nSag einfach Bescheid, wenn du fertig bist. Dann machen wir mit Ziel 1 weiter: **det(AB) = (det A)(det B) und det Aᵀ = det A anwenden**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "d59125b9-4788-55fd-9835-8b60fa0c25e4",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 5.8,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Die Karteikarte habe ich geübt und bewertet. Ich bin bereit und würde gern mit dem Ziel **det(AB) = (det A)(det B) und det Aᵀ = det A anwenden** weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: $\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden\n\nElimination und $PA = LU$ hast du schon gelernt. Darauf bauen die zwei neuen Regeln direkt auf.\n\n**Die beiden Regeln**\n\n- **Regel 9 (Produktregel):** $\\det(AB) = (\\det A)(\\det B)$ für gleich große quadratische Matrizen. Sie gilt auch, wenn eine der Matrizen singulär ist. Dann sind beide Seiten $0$.\n- **Regel 10 (Transposition):** $\\det A^{\\mathrm T} = \\det A$. Deshalb gelten alle Zeilenregeln auch für Spalten: Eine Nullspalte ergibt $0$, das Vertauschen zweier Spalten kehrt das Vorzeichen um, und die Determinante ist linear in jeder Spalte.\n\n**Direkte Folgerungen**\n\n- $\\det A^{-1} = \\dfrac{1}{\\det A}$, denn $\\det A^{-1}\\cdot\\det A = \\det I = 1$.\n- $\\det A^k = (\\det A)^k$.\n\n**Beispiel:** Nimm $A = \\begin{bmatrix} 3 & 1 \\\\ 2 & 3 \\end{bmatrix}$ mit $\\det A = 7$ und $B = \\begin{bmatrix} 1 & 1 \\\\ 3 & 1 \\end{bmatrix}$ mit $\\det B = -2$. Dann gilt\n$\\det(A^{\\mathrm T}B^{-1}) = \\det A^{\\mathrm T}\\cdot \\det B^{-1} = 7\\cdot\\left(-\\tfrac12\\right) = -\\tfrac72$.\nDu musst dafür kein einziges Produkt ausmultiplizieren.\n\n**Deine erste Aufgabe:**\nEs seien $A$ und $B$ zwei $3\\times 3$-Matrizen mit $\\det A = 2$ und $\\det B = -3$. Berechne:\n\na) $\\det(AB)$\nb) $\\det(A^{-1}B^{\\mathrm T})$\nc) $\\det(B^2 A^{\\mathrm T})$\nd) $\\det(2A)$. Achtung: Hier steckt eine kleine Falle drin. Überleg dir, was der Faktor 2 mit **jeder Zeile** macht.\n\nSchreib kurz deine Rechenwege dazu. Wenn du bei einem Teil hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+              "frontierGoalIds": [
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 16.3,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Nach der Produktregel gilt det(AB) = det A · det B = 2 · (−3) = −6.\n\n**b)** Es gilt det A⁻¹ = 1/det A = 1/2 und det Bᵀ = det B = −3. Also ist det(A⁻¹Bᵀ) = (1/2)·(−3) = −3/2.\n\n**c)** Es gilt det(B²) = (det B)² = (−3)² = 9 und det Aᵀ = det A = 2. Also ist det(B²Aᵀ) = 9 · 2 = 18.\n\n**d)** A ist eine 3×3-Matrix, also werden bei 2A alle drei Zeilen mit 2 multipliziert. Nach Eigenschaft 3a kommt pro Zeile ein Faktor 2 dazu, also insgesamt 2³ = 8. Damit ist det(2A) = 8 · 2 = 16. Die Falle wäre 2 · 2 = 4.\n\nKurzer Check: Alle Matrizen haben nach den Angaben det ≠ 0, also sind A und B invertierbar und die Rechnungen mit A⁻¹ sind erlaubt.\n\nIst das so richtig begründet?",
+      "coach": [
+        "Ja, alles richtig und sauber begründet.\n\n- **a)** $-6$ ✔️\n- **b)** $-\\tfrac32$ ✔️ Du hast Inverse und Transposition korrekt kombiniert.\n- **c)** $18$ ✔️\n- **d)** $16$ ✔️ Die Falle hast du erkannt: Für eine $n\\times n$-Matrix gilt allgemein $\\det(cA) = c^n \\det A$.\n\nDein Hinweis zur Invertierbarkeit ist auch gut, denn $A^{-1}$ gibt es nur, wenn $\\det A \\neq 0$ ist.\n\nDamit ist **diese Aufgabe** erledigt. Du kannst die Regeln sicher **ausrechnend anwenden**. Zum Lernziel gehört aber noch, sie zum **Argumentieren** zu nutzen. Dafür bekommst du eine zweite Aufgabe:\n\n**Aufgabe 2**\n\na) $Q$ ist eine quadratische Matrix mit $Q^{\\mathrm T}Q = I$. Welche Werte kann $\\det Q$ annehmen? Begründe mit den beiden Regeln.\n\nb) Gibt es eine reelle $2\\times 2$-Matrix $S$ mit\n$$S^2 = \\begin{bmatrix} -2 & 0 \\\\ 0 & 3 \\end{bmatrix}?$$\nBegründe mit Determinanten.\n\nc) Gibt es eine reelle $2\\times 2$-Matrix $S$ mit $S^2 = -I_2$? Hier ist $\\det(-I_2) = 1 > 0$. Reicht das schon als Antwort? Entscheide und begründe. Wenn es ein solches $S$ gibt, gib eines konkret an und rechne $S^2$ nach.\n\nd) $A$ ist invertierbar und $B$ ist eine gleich große Matrix. Es gibt einen Vektor $\\mathbf{x} \\neq \\mathbf{0}$ mit $B\\mathbf{x} = \\mathbf{0}$. Begründe **ohne** die Produktregel, dass $AB$ singulär ist. Was sagt das über $\\det(AB)$ und $(\\det A)(\\det B)$?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 13.7,
+        "learner": 4.6
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 2**\n\n**a)** Aus QᵀQ = I folgt det(Qᵀ)·det Q = det I = 1. Mit det Qᵀ = det Q (Regel 10) ist (det Q)² = 1, also det Q = 1 oder det Q = −1. Beide Werte kommen vor: I hat det 1, und eine Spiegelung wie [[0,1],[1,0]] hat det −1 (und QᵀQ = I).\n\n**b)** Nach der Produktregel wäre det(S²) = (det S)² ≥ 0, weil det S eine reelle Zahl ist. Es gilt aber det[[−2,0],[0,3]] = −6 < 0. Das ist ein Widerspruch, also gibt es kein solches reelles S.\n\n**c)** Nein, det(−I₂) = 1 > 0 reicht noch nicht als Antwort. Aus (det S)² = 1 folgt nur, dass ein Widerspruch fehlt, es zeigt aber keine Existenz. Ich probiere die Drehung um 90°:\nS = [[0,−1],[1,0]].\nS² = [[0·0 + (−1)·1, 0·(−1) + (−1)·0],[1·0 + 0·1, 1·(−1) + 0·0]] = [[−1,0],[0,−1]] = −I₂ ✔\nDazu det S = 0·0 − (−1)·1 = 1, und (det S)² = 1 = det(−I₂). Es passt.\n\n**d)** Es gilt (AB)x = A(Bx) = A·0 = 0 mit x ≠ 0. Also hat AB einen nichttrivialen Kern, und damit ist AB nicht invertierbar, also singulär. Folglich ist det(AB) = 0. Auf der anderen Seite ist B singulär, weil Bx = 0 mit x ≠ 0 gilt, also ist det B = 0 und (det A)(det B) = 0. Beide Seiten sind 0, die Produktregel gilt also auch hier.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Sehr stark, Aufgabe 2 ist komplett richtig:\n\n- **a)** Du hast $(\\det Q)^2 = 1$ sauber aus beiden Regeln hergeleitet. Mit $I$ und der Vertauschungsmatrix hast du sogar gezeigt, dass beide Werte $1$ und $-1$ tatsächlich vorkommen.\n- **b)** Der Widerspruch ist klar: $(\\det S)^2 \\ge 0$, aber $-6 < 0$. Also gibt es kein solches $S$.\n- **c)** Das ist der wichtigste Punkt. Du hast erkannt, dass die Determinante hier nur ein *notwendiges* Kriterium ist und keinen Existenzbeweis liefert. Die Drehung um 90° hast du korrekt nachgerechnet.\n- **d)** Das ist ein sauberes Kern-Argument ohne Produktregel: Beide Seiten sind $0$.\n\nMit beiden Aufgaben hast du alles gezeigt, was zu diesem Lernziel gehört: Produktregel, Transpositionsregel, Inverse und Potenzen, orthogonale Matrizen, das Existenzargument und den singulären Fall. Nach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt, und es ist als gemeistert gespeichert. 🎉\n\n**Wie geht es weiter?** In dieser Einheit ist **1 Karteikarte** fällig. Danach wäre das nächste Lernziel **Eine Determinante mit der Leibniz-Formel entwickeln** dran.\n\nMöchtest du so weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 9.4,
+        "learner": 6.6
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung, die Aufgaben waren hilfreich. Ich habe keine offene Frage und möchte gern weitermachen: zuerst mit der Karteikarte und danach mit dem nächsten Lernziel **Eine Determinante mit der Leibniz-Formel entwickeln**.",
+      "coach": [
+        "Die Karteikarten-Übung ist wieder bereit. Die fällige Karte findest du im Übungsfenster, dort deckst du sie auf und bewertest dich selbst.\n\nSag Bescheid, wenn du fertig bist. Dann starten wir mit **Eine Determinante mit der Leibniz-Formel entwickeln**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "d59125b9-4788-55fd-9835-8b60fa0c25e4",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 12,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 4,
+        "learner": 3
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Karteikarte habe ich geübt und bewertet. Ich bin bereit und würde gern mit dem Lernziel **Eine Determinante mit der Leibniz-Formel entwickeln** weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Determinante mit der Leibniz-Formel entwickeln\n\nDie drei definierenden Eigenschaften der Determinante kennst du schon. Genau aus ihnen entsteht diese Formel.\n\n**Die Idee**\n\nBei der $2\\times2$-Matrix hast du jede Zeile in Zeilen mit nur einem Eintrag zerlegt. Von den vier Summanden blieben $ad$ und $-bc$ übrig. Dasselbe machst du jetzt bei einer $n\\times n$-Matrix:\n\n- Ein Summand, der zwei Einträge aus **derselben Spalte** nimmt, gehört zu einer Matrix mit zwei proportionalen Zeilen oder einer Nullzeile. Er ist also $0$.\n- Übrig bleiben nur Summanden mit **genau einem Eintrag aus jeder Zeile und jeder Spalte**. Ihre Spaltenreihenfolge $(\\alpha, \\beta, \\dots, \\omega)$ ist eine Permutation.\n\n$$\\det A = \\sum (\\det P)\\; a_{1\\alpha}\\,a_{2\\beta}\\cdots a_{n\\omega}$$\n\nDie Summe läuft über alle $n!$ Spaltenreihenfolgen. Das **Vorzeichen** ist $\\det P$: $+1$ bei einer geraden Anzahl von Vertauschungen, $-1$ bei einer ungeraden.\n\n**Warum das praktisch ist:** Jeder Summand mit einem Nulleintrag fällt weg. Bei vielen Nullen bleiben nur wenige Summanden übrig.\n\n**Beispiel:** Nimm die Matrix\n$$M = \\begin{bmatrix} 0 & 2 & 0 & 1 \\\\ 3 & 0 & 0 & 0 \\\\ 0 & 1 & 4 & 0 \\\\ 0 & 0 & 2 & 5 \\end{bmatrix}.$$\n\n- Zeile 2 *muss* Spalte 1 nehmen, weil dort ihr einziger Eintrag ungleich null steht.\n- Zeile 1 nimmt Spalte 2: Dann bleibt die Reihenfolge $(2,1,3,4)$ mit einer Vertauschung. Der Summand ist $-2\\cdot3\\cdot4\\cdot5 = -120$.\n- Zeile 1 nimmt Spalte 4: Dann folgt die Reihenfolge $(4,1,2,3)$ mit drei Vertauschungen. Der Summand ist $-1\\cdot3\\cdot1\\cdot2 = -6$.\n- Die übrigen 22 Summanden sind $0$. Also ist $\\det M = -126$.\n\nAchtung: Die „Diagonalenregel“ (Sarrus) funktioniert nur bei $3\\times3$-Matrizen. Bei $4\\times4$ zählt allein das Vorzeichen der Permutation.\n\n**Deine Aufgabe:**\n\n$$N = \\begin{bmatrix} 0 & 0 & 3 & 0 \\\\ 2 & 0 & 0 & 1 \\\\ 0 & 4 & 0 & 0 \\\\ 1 & 0 & 0 & 5 \\end{bmatrix}$$\n\na) Aus wie vielen Summanden besteht die Leibniz-Formel für eine $4\\times4$-Matrix insgesamt?\nb) Finde alle Spaltenreihenfolgen, deren Produkt nicht $0$ ist. Begründe, warum es keine weiteren gibt.\nc) Bestimme für jede dieser Reihenfolgen das Vorzeichen, mit Anzahl der Vertauschungen, und den Summanden. Berechne damit $\\det N$.\nd) Erkläre in eigenen Worten: Warum liefert ein Summand, der zwei Einträge aus derselben Spalte nimmt, den Wert $0$?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 24.2,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Leibniz-Formel für eine 4×4-Matrix hat 4! = 24 Summanden.\n\n**b)** Ich schaue, in welchen Spalten jede Zeile einen Eintrag ungleich null hat:\n- Zeile 1: nur Spalte 3 (Eintrag 3)\n- Zeile 2: Spalte 1 (Eintrag 2) oder Spalte 4 (Eintrag 1)\n- Zeile 3: nur Spalte 2 (Eintrag 4)\n- Zeile 4: Spalte 1 (Eintrag 1) oder Spalte 4 (Eintrag 5)\n\nZeile 1 muss Spalte 3 nehmen und Zeile 3 muss Spalte 2 nehmen. Für die Zeilen 2 und 4 bleiben die Spalten 1 und 4. Jede Spalte darf nur einmal vorkommen, also gibt es genau zwei Möglichkeiten:\n- (3, 1, 2, 4): Zeile 2 nimmt Spalte 1, Zeile 4 nimmt Spalte 4.\n- (3, 4, 2, 1): Zeile 2 nimmt Spalte 4, Zeile 4 nimmt Spalte 1.\n\nAlle anderen 22 Reihenfolgen enthalten mindestens einen Nulleintrag, ihr Produkt ist also 0.\n\n**c)** Vorzeichen und Summanden:\n\n(3,1,2,4) → (1,3,2,4) → (1,2,3,4). Das sind 2 Vertauschungen, also gerade und Vorzeichen +.\nSummand: +3·2·4·5 = +120.\n\n(3,4,2,1) → Spalte 1 ↔ Spalte 4: (1,4,2,3) → (1,2,4,3) → (1,2,3,4). Das sind 3 Vertauschungen, also ungerade und Vorzeichen −.\nSummand: −3·1·4·1 = −12.\n\nDamit ist det N = 120 − 12 = 108.\n\nKontrolle: Ich entwickle nach Zeile 1 und Zeile 3. Die Einträge 3 und 4 liefern den Faktor 3·4 = 12. Übrig bleibt die Teilmatrix aus den Zeilen 2, 4 und den Spalten 1, 4, nämlich [[2,1],[1,5]] mit Determinante 10 − 1 = 9. Das Vorzeichen ist + (wie in der ersten Reihenfolge). Also 12·9 = 108 ✔\n\n**d)** Nehmen zwei Zeilen ihren Eintrag aus derselben Spalte j, dann sind beide Zeilen in diesem Summanden Vielfache desselben Einheitsvektors: Zeile r ist a·eⱼ und Zeile s ist b·eⱼ. Mit Eigenschaft 3a ziehe ich a und b heraus, übrig bleibt eine Matrix mit zwei gleichen Zeilen eⱼ. Zwei gleiche Zeilen ergeben die Determinante 0, der ganze Summand ist also 0. Deshalb zählen nur Summanden mit genau einem Eintrag aus jeder Spalte, und das sind genau die Permutationen.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Sehr sauber, alles richtig:\n\n- **a)** $4! = 24$ ✔️\n- **b)** Du hast zuerst die erzwungenen Spalten festgelegt und dann die verbleibenden Möglichkeiten vollständig abgezählt. Genau so geht man vor ✔️\n- **c)** Beide Vorzeichen und Summanden stimmen, $\\det N = 108$ ✔️ Deine Kontrolle mit einer zweiten Methode ist richtig gut. Eine kleine Formsache: Beim zweiten Ordnen tauschst du im ersten Schritt die *Werte* 3 und 1 und nicht „Spalte 1 ↔ Spalte 4“. Die Anzahl von drei Vertauschungen stimmt trotzdem.\n- **d)** Eine präzise Begründung: zwei Vielfache desselben $\\mathbf{e}_j$, Faktoren herausziehen, zwei gleiche Zeilen, also $0$ ✔️\n\nDamit ist **diese Aufgabe** erledigt. Zum Lernziel fehlt noch ein Aspekt: Summanden mit einem **Parameter**. Hier musst du unterscheiden, ob ein Summand *wegen eines festen Nulleintrags* immer $0$ ist oder nur *bei einem bestimmten Wert* verschwindet.\n\n**Aufgabe 2**\n\n$$K = \\begin{bmatrix} 0 & t & 1 \\\\ 2 & 0 & t \\\\ 0 & 3 & 1 \\end{bmatrix}, \\qquad t \\in \\mathbb{R}$$\n\na) Geh alle $3! = 6$ Spaltenreihenfolgen durch. Markiere die, deren Produkt einen **vorgegebenen Nulleintrag** enthält. Gib für die übrigen das Vorzeichen (gerade oder ungerade) und den symbolischen Beitrag an.\nb) Schreib $\\det K$ als Ausdruck in $t$.\nc) Ein Beitrag enthält zwar zweimal $t$, ist aber trotzdem für *jedes* $t$ gleich $0$. Welcher ist das, und warum?\nd) Für welches $t$ verschwindet der Beitrag mit $t$? Für welches $t$ ist $\\det K = 0$? Erkläre den Unterschied zwischen diesen beiden Situationen."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 19.6,
+        "learner": 12.2
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich gehe die Spaltenreihenfolgen (Spalte für Zeile 1, 2, 3) durch. Die festen Nulleinträge sind a₁₁, a₂₂, a₃₁.\n\n- (1,2,3): a₁₁·a₂₂·a₃₃ enthält a₁₁ = 0 und a₂₂ = 0, also fest 0.\n- (1,3,2): a₁₁·a₂₃·a₃₂ enthält a₁₁ = 0, also fest 0.\n- (2,1,3): a₁₂·a₂₁·a₃₃ = t·2·1 = 2t. Eine Vertauschung (1↔2), also ungerade und Vorzeichen −. Beitrag: −2t.\n- (2,3,1): a₁₂·a₂₃·a₃₁ = t·t·0 enthält a₃₁ = 0, also fest 0.\n- (3,1,2): a₁₃·a₂₁·a₃₂ = 1·2·3 = 6. Aus (3,1,2) wird durch (1,3,2) und dann (1,2,3) die Identität, das sind 2 Vertauschungen, also gerade und Vorzeichen +. Beitrag: +6.\n- (3,2,1): a₁₃·a₂₂·a₃₁ enthält a₂₂ = 0 und a₃₁ = 0, also fest 0.\n\n**b)** det K = −2t + 6 = 6 − 2t.\nKontrolle: Entwicklung nach Spalte 1. Nur a₂₁ = 2 ist ungleich 0, mit Vorzeichen −. Die Teilmatrix aus den Zeilen 1, 3 und den Spalten 2, 3 ist [[t,1],[3,1]] mit Determinante t − 3. Also det K = −2·(t − 3) = 6 − 2t ✔\n\n**c)** Das ist (2,3,1) mit dem Produkt a₁₂·a₂₃·a₃₁ = t·t·0. Der Faktor a₃₁ = 0 ist ein fester Nulleintrag, der nicht von t abhängt. Deshalb ist der Beitrag für jedes t gleich 0, auch wenn t² darin vorkommt.\n\n**d)** Der Beitrag −2t verschwindet für t = 0. Es gilt det K = 0 genau für 6 − 2t = 0, also t = 3.\nDer Unterschied:\n- Bei t = 0 wird nur ein einzelner Summand 0. Der andere Summand +6 bleibt, also ist det K = 6 ≠ 0, und K ist invertierbar.\n- Bei t = 3 sind beide Summanden ungleich 0 (−6 und +6), sie heben sich aber gegenseitig auf. Dann ist det K = 0, und K ist singulär.\n\nEin Summand, der verschwindet, macht die Determinante also nicht automatisch 0. Entscheidend ist die Summe aller Beiträge.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Ausgezeichnet, auch Aufgabe 2 ist vollständig richtig:\n\n- **a)** Alle sechs Reihenfolgen hast du systematisch durchgegangen und die festen Nullen sauber markiert. Beide Vorzeichen stimmen ✔️\n- **b)** $\\det K = 6 - 2t$ ✔️ Die Kontrolle über die Entwicklung nach Spalte 1 ist wieder ein gutes zweites Standbein.\n- **c)** Genau der Punkt: $t\\cdot t\\cdot 0$ enthält zwar $t^2$, aber der feste Nulleintrag macht den Beitrag für *jedes* $t$ zu $0$ ✔️\n- **d)** Sehr klar unterschieden: Bei $t = 0$ verschwindet nur ein einzelner Beitrag. Bei $t = 3$ heben sich zwei Beiträge auf, die beide ungleich null sind. Dein Schlusssatz trifft den Kern ✔️\n\nInsgesamt hast du gezeigt, dass du die Leibniz-Formel aufstellen, Vorzeichen über Vertauschungen bestimmen und dünn besetzte Matrizen effizient auswerten kannst. Außerdem kannst du begründen, warum Summanden mit doppelter Spalte wegfallen, und feste Nullen von parameterabhängigen Nullen unterscheiden. Nach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt, und es ist als gemeistert gespeichert. 🎉\n\n**Wie geht es weiter?** Als Nächstes steht die **Abschlussaufgabe · Determinanten: Eigenschaften, Elimination und Leibniz-Formel** an. Sie fasst die ganze Einheit zusammen und läuft wie eine schriftliche Prüfung: Du bearbeitest sie allein und gibst einmal ab.\n\nMöchtest du mit der Abschlussaufgabe weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+            "savedMastery": 1,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "5f7d61d8-ac7b-520a-a505-5c808d979e4a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 11.3
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe keine offene Frage und möchte gern mit der Abschlussaufgabe weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n\nDie Abschlussaufgabe läuft wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren. Es gibt keine Zeitvorgabe. **Maximal erreichbar: 20 Punkte.**\n\n---\n\n**1.** Die $3 \\times 3$-Matrix $A$ hat die Zeilen $\\mathbf{r}_1$, $\\mathbf{r}_2$ und $\\mathbf{r}_3$. Es gilt $\\det A = 4$. Für die Matrix $W$ mit den Zeilen $\\mathbf{r}_1$, $\\mathbf{w}$ und $\\mathbf{r}_3$ gilt $\\det W = -3$. Berechne die Determinanten der Matrix mit den Zeilen $\\mathbf{r}_1$, $\\mathbf{r}_2 + 2\\mathbf{w}$, $\\mathbf{r}_3$ und der Matrix mit den Zeilen $\\mathbf{r}_1$, $3\\mathbf{r}_2 - \\mathbf{w}$, $\\mathbf{r}_3$. Für welche Zahl $t$ hat die Matrix mit den Zeilen $\\mathbf{r}_1$, $\\mathbf{r}_2 + t\\mathbf{w}$, $\\mathbf{r}_3$ die Determinante $0$? Bestimme $\\det(A + W)$, vergleiche mit $\\det A + \\det W$ und erkläre das Ergebnis anhand der Zeilen. Berechne schließlich die Determinante der Matrix mit den Zeilen $\\mathbf{r}_3$, $\\mathbf{r}_1$, $3\\mathbf{r}_2$.\n\n**2.** Gegeben sei\n$$M = \\begin{bmatrix} 0 & 2 & 1 & 1 \\\\ 2 & 1 & 0 & 3 \\\\ 4 & 2 & 3 & 1 \\\\ 2 & 5 & q & 1 \\end{bmatrix}$$\nBeginne die erste Elimination mit einer geeigneten Zeilenvertauschung und überführe $M$ in eine obere Dreiecksmatrix $U$. Gib bei jedem Schritt an, wie er auf die Determinante wirkt, und bestimme $\\det M$ als Funktion von $q$ aus $U$. Lies am Produkt der Diagonaleinträge von $U$ ab, für welches $q$ die Gleichung $\\det M = 0$ gilt. Warum ist $M$ für genau dieses $q$ singulär? Bringe $M$ ein zweites Mal in obere Dreiecksform, diesmal ohne Zeilenvertauschung und mit unveränderter Determinante. Bestimme daraus erneut $\\det M$ und begründe, warum deine Umformungen die Determinante insgesamt erhalten. Vergleiche deine beiden Dreiecksformen. Mit welchen Vorzeichen liefern ihre Diagonalprodukte jeweils $\\det M$? Addiere nun bei $M$ das $5$-Fache der ersten Zeile zur vierten und vertausche anschließend Zeile 2 und 3. Gib die Determinante der entstandenen Matrix ohne erneute Elimination an und begründe deinen Wert.\n\n**3.** Es sei $A$ die Matrix aus Teilaufgabe 1 und $B$ eine $3 \\times 3$-Matrix mit $\\det B = -2$. Bestimme $\\det AB$, $\\det(A^{\\mathrm T}B^2)$ und $\\det(A^{-1}B^{\\mathrm T})$. Berechne die Determinante der Matrix, die entsteht, wenn du die Spalten von $A$ in umgekehrter Reihenfolge anordnest, und begründe deinen Wert. Erkläre, weshalb es keine reelle $3 \\times 3$-Matrix $S$ mit $S^2 = B$ gibt. Weshalb schließt dieses Argument eine reelle $2 \\times 2$-Matrix $S$ mit $S^2 = -I$ nicht aus? Gib ein Beispiel an. Welche Werte kann $\\det Q$ für eine orthogonale $3 \\times 3$-Matrix $Q$ annehmen? Begründe und gib für jeden Wert eine passende Matrix $Q$ an.\n\n**4.** Gegeben sei\n$$N = \\begin{bmatrix} 5 & 0 & 0 & 2 \\\\ 0 & 3 & 1 & 0 \\\\ 0 & 1 & x & 0 \\\\ 4 & 0 & 0 & 1 \\end{bmatrix}$$\nVerwende die Leibniz-Formel. Elimination und Entwicklung nach Kofaktoren sind hier ausgeschlossen. Eine Umordnung in Blöcke zählt nur, wenn du sie aus den Summanden der Leibniz-Formel mit ihren Vorzeichen herleitest. Liste die als Polynome nicht identisch verschwindenden Summanden mit ihrer Spaltenreihenfolge und ihrem Vorzeichen auf. Bilde aus diesen Summanden $\\det N$ als Funktion von $x$ und bestimme daraus das $x$, für das $\\det N = 0$ gilt. Wie viele Summanden hat die Leibniz-Formel für eine $4 \\times 4$-Matrix? Mit welchem Vorzeichen geht das Produkt der Einträge von rechts oben nach links unten bei einer $4 \\times 4$-Matrix in die Summe ein, mit welchem bei einer $3 \\times 3$-Matrix? Begründe beide Vorzeichen.\n\nBegründe deine Schritte anhand der konkreten Daten. Nenne dabei die betreffenden Zeilen, Spalten, Einträge oder Matrizen der Aufgabe. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Bearbeitung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Dann bewerte ich die Abgabe so, wie sie ist. Du kannst die Prüfung auch ohne Bewertung verlassen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 22,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nZerlegung nach Zeile 2 (Eigenschaften 3a und 3b, Zeilen 1 und 3 bleiben gleich). Dabei ist det[r₁, r₂, r₃] = 4 und det[r₁, w, r₃] = −3.\n\n- Zeilen r₁, r₂+2w, r₃: det = 4 + 2·(−3) = −2.\n- Zeilen r₁, 3r₂−w, r₃: det = 3·4 − (−3) = 12 + 3 = 15.\n- Zeilen r₁, r₂+t·w, r₃: det = 4 − 3t = 0, also t = 4/3.\n- A+W hat die Zeilen 2r₁, r₂+w, 2r₃. Ich ziehe 2 aus Zeile 1 und 2 aus Zeile 3 heraus (3a). Dann ist det(A+W) = 4·det[r₁, r₂+w, r₃] = 4·(4 − 3) = 4.\n  Dagegen ist det A + det W = 4 − 3 = 1, also 4 ≠ 1. In A+W sind alle drei Zeilen Summen. Die Linearität gilt aber nur für eine Zeile auf einmal, deshalb treten gemischte Terme auf. Außerdem ist die gemeinsame Zeile r₁ in A+W doppelt, ebenso r₃. Daher kommt der Faktor 4.\n- Zeilen r₃, r₁, 3r₂: Ich ziehe 3 aus Zeile 3 heraus, das ergibt 3·det[r₃, r₁, r₂]. Aus (r₃, r₁, r₂) wird (r₁, r₂, r₃) durch 2 Zeilentausche, das Vorzeichen ist also +. Damit ist det = 3·4 = 12.\n\n**Aufgabe 2**\n\nSchritte, jeweils mit Wirkung auf die Determinante:\n\n1. Zeile 1 ↔ Zeile 2 (wegen M₁₁ = 0): Vorzeichen −. Das ergibt [[2,1,0,3],[0,2,1,1],[4,2,3,1],[2,5,q,1]].\n2. Z3 − 2·Z1 = (0,0,3,−5): bleibt gleich.\n3. Z4 − Z1 = (0,4,q,−2): bleibt gleich.\n4. Z4 − 2·Z2 = (0,0,q−2,−4): bleibt gleich.\n5. Z4 − ((q−2)/3)·Z3: letzter Eintrag −4 + 5(q−2)/3 = (5q−22)/3. Die Determinante bleibt gleich.\n\nU = [[2,1,0,3],[0,2,1,1],[0,0,3,−5],[0,0,0,(5q−22)/3]].\n\nDie Pivots sind 2, 2, 3 und (5q−22)/3. Ihr Produkt ist 12·(5q−22)/3 = 20q − 88. Wegen des einen Tauschs gilt det M = −(20q − 88) = 88 − 20q.\n\nEs gilt det M = 0 genau für q = 22/5. Dann ist der letzte Pivot 0, es entsteht eine Nullzeile und es gibt nur 3 Pivots. M ist also nicht invertierbar, sondern singulär.\n\nZweiter Weg ohne Tausch:\n\n1. Z1 ← Z1 + Z2 = (2,3,1,4). Das ist erlaubt, weil man ein Vielfaches einer anderen Zeile addiert (Regel 5). Die Determinante bleibt gleich.\n2. Z2 − Z1 = (0,−2,−1,−1), Z3 − 2Z1 = (0,−4,1,−7), Z4 − Z1 = (0,2,q−1,−3).\n3. Z3 − 2Z2 = (0,0,3,−5), Z4 + Z2 = (0,0,q−2,−4).\n4. Z4 − ((q−2)/3)·Z3 ergibt als letzten Eintrag (5q−22)/3.\n\nU' hat die Diagonale 2, −2, 3, (5q−22)/3. Das Produkt ist −12·(5q−22)/3 = −4(5q−22) = 88 − 20q. Das ist dasselbe det M.\n\nAlle Schritte addieren oder subtrahieren nur Vielfache anderer Zeilen. Deshalb ändert sich die Determinante nicht.\n\nVergleich: Bei U ist das Diagonalprodukt 20q − 88, und det M ergibt sich mit Vorzeichen − (ein Tausch). Bei U' ist das Diagonalprodukt 88 − 20q, und det M ergibt sich mit Vorzeichen +. Das Minus steckt dort im Pivot −2.\n\nLetzte Frage: Das 5-Fache von Zeile 1 zu Zeile 4 zu addieren ändert nichts. Der Tausch von Zeile 2 und 3 ändert das Vorzeichen. Die Determinante ist −(88 − 20q) = 20q − 88.\n\n**Aufgabe 3**\n\n- det AB = 4·(−2) = −8.\n- det(AᵀB²) = det A · (det B)² = 4·4 = 16.\n- det(A⁻¹Bᵀ) = (1/4)·(−2) = −2/4 = −1/4.\n- Spalten von A umgekehrt (Spalte 3, 2, 1): Das ist AP mit einer Permutationsmatrix P, die Spalte 1 und 3 vertauscht. Das ist ein Tausch, also det P = −1. Damit ist det = −4. Alternativ gilt: Spaltentausch ändert nach det Aᵀ = det A das Vorzeichen.\n- Kein reelles S mit S² = B: Es wäre det B = (det S)² ≥ 0, aber det B = −2 < 0. Das ist ein Widerspruch.\n- Für S² = −I (2×2) ist det(−I₂) = 1 > 0. Das Argument liefert also keinen Widerspruch, und die Determinante ist nur ein notwendiges Kriterium. Beispiel: S = [[0,−1],[1,0]]. Dann ist S² = [[−1,0],[0,−1]] = −I. ✔\n- Orthogonales Q: QᵀQ = I ergibt (det Q)² = 1, also det Q = ±1. Beide Werte kommen vor. Für +1 nimmt man Q = I₃. Für −1 nimmt man Q = diag(1,1,−1), das ist eine Spiegelung. Es gilt QᵀQ = I.\n\n**Aufgabe 4**\n\nNicht-Null-Einträge:\n\n- Zeile 1 hat Spalte 1 (5) und Spalte 4 (2).\n- Zeile 4 hat Spalte 1 (4) und Spalte 4 (1).\n- Zeile 2 hat Spalte 2 (3) und Spalte 3 (1).\n- Zeile 3 hat Spalte 2 (1) und Spalte 3 (x).\n\nZeilen 1 und 4 benutzen also die Spalten 1 und 4, Zeilen 2 und 3 die Spalten 2 und 3. Es bleiben vier Summanden:\n\n| Spaltenreihenfolge | Produkt | Tausche | Vorzeichen | Summand |\n|---|---|---|---|---|\n| (1,2,3,4) | 5·3·x·1 | 0 | + | +15x |\n| (1,3,2,4) | 5·1·1·1 | 1 | − | −5 |\n| (4,2,3,1) | 2·3·x·4 | 1 | − | −24x |\n| (4,3,2,1) | 2·1·1·4 | 2 | + | +8 |\n\ndet N = 15x − 5 − 24x + 8 = −9x + 3.\n\nEs gilt det N = 0 genau für x = 1/3.\n\nKontrolle: Die Summanden faktorisieren zu (5·1 − 2·4)·(3x − 1) = (−3)(3x − 1) = −9x + 3. ✔\n\nAnzahl der Summanden: Die Leibniz-Formel hat für eine 4×4-Matrix 4! = 24 Summanden.\n\nVorzeichen der Gegendiagonale:\n\n- 4×4: Die Spaltenreihenfolge (4,3,2,1) braucht 2 Tausche (1↔4 und 2↔3). Das ist gerade, also Vorzeichen +.\n- 3×3: Die Reihenfolge (3,2,1) braucht 1 Tausch (1↔3). Das ist ungerade, also Vorzeichen −.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Bestanden: 19,5 von 20 Punkten 🎉\n\nDu hast die **Abschlussaufgabe · Determinanten: Eigenschaften, Elimination und Leibniz-Formel** bestanden. Sie ist als gemeistert gespeichert.\n\n**Bewertung im Einzelnen**\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| **1** | $-2$, $15$, $t = \\tfrac43$ aus der Linearität in Zeile 2 | 0,75 / 0,75 |\n| | $\\det(A+W) = 4$: Faktoren 2 aus Zeile 1 und 3, Zerlegung $4-3$, Erklärung der Abweichung | 3,5 / 3,5 |\n| | Zeilen $\\mathbf r_3, \\mathbf r_1, 3\\mathbf r_2$: $12$ mit zwei Vertauschungen | 0,25 / 0,25 |\n| **2** | $U$ mit Wirkung jedes Schritts erklärt | 0,5 / 0,5 |\n| | Beide Wege ausgewertet und Vorzeichen verglichen ($-2$ statt $2$ gleicht den Tausch aus) | 3,5 / 3,5 |\n| | $q = \\tfrac{22}{5}$ mit Begründung (vierter Pivot fehlt, Nullzeile) | 0,5 / 0,5 |\n| | Zweite Dreiecksform ohne Tausch, Erhalt der Determinante begründet | 0,25 / 0,25 |\n| | $20q - 88$ ohne erneute Elimination | 0,25 / 0,25 |\n| **3** | $\\det AB = -8$, $\\det(A^{\\mathrm T}B^2) = 16$ | 2,25 / 2,25 |\n| | $\\det(A^{-1}B^{\\mathrm T})$ | **1,0 / 1,5** |\n| | Spalten umgekehrt: $-4$ | 0,25 / 0,25 |\n| | Kein reelles $S$ mit $S^2 = B$; Beispiel für $S^2 = -I$ nachgerechnet | 0,5 / 0,5 |\n| | Orthogonales $Q$: $\\pm 1$ mit Beispielen $I_3$ und $\\operatorname{diag}(1,1,-1)$ | 0,25 / 0,25 |\n| **4** | Vier Summanden mit Spaltenreihenfolgen | 0,75 / 0,75 |\n| | Vorzeichen $+,-,-,+$ aus 0, 1, 1, 2 Vertauschungen | 0,5 / 0,5 |\n| | $\\det N = 3 - 9x$ | 3,75 / 3,75 |\n| | $x = \\tfrac13$ | 0,5 / 0,5 |\n| | 24 Summanden, Gegendiagonale $+$ bei 4×4 und $-$ bei 3×3, begründet | 0,25 / 0,25 |\n\n**Der einzige Abzug (−0,5):** In Teil 3 ist dein Ansatz $\\det(A^{-1}B^{\\mathrm T}) = \\tfrac14 \\cdot (-2)$ richtig. Danach ist dir ein Kürzungsfehler passiert: $-\\tfrac24 = -\\tfrac12$, nicht $-\\tfrac14$. Das ist ein kleiner Rechenfehler bei richtigem fachlichem Kern.\n\n**Was besonders stark war**\n- In Teil 1 hast du sauber erklärt, warum $\\det(A+W) \\neq \\det A + \\det W$ ist: Die Linearität gilt nur für eine Zeile, während die anderen fest bleiben. Die gemeinsamen Zeilen werden verdoppelt und liefern den Faktor 4.\n- In Teil 2 hast du den Vergleich der beiden Dreiecksformen genau auf den Punkt gebracht.\n- In Teil 4 ist deine Faktorisierung $(5\\cdot1 - 2\\cdot4)(3x-1)$ eine schöne Kontrolle. Sie entspricht der Blockstruktur und ist korrekt aus den vier Summanden hergeleitet.\n\nZur Musterlösung: Für $S^2 = -I$ verwendet sie $S = \\begin{bmatrix} 1 & -2 \\\\ 1 & -1 \\end{bmatrix}$. Deine Drehung um 90° ist genauso gültig.\n\nDamit hast du die gesamte Determinanten-Einheit abgeschlossen. In deinem aktuellen Lernbereich ist kein weiteres Lernziel mehr offen. Für das nächste Thema müsstest du einen neuen Lernbereich wählen.\n\nMöchtest du, dass ich dir die verfügbaren Lernbereiche zeige, oder hast du vorher noch Fragen zur Abschlussaufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+            "expectedStateVersion": 16,
+            "earnedPoints": 19.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+            "savedMastery": 1,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "In Aufgabe 3 ist det(A⁻¹Bᵀ) = −1/4 falsch, richtig wäre −1/2.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 28.7,
+        "learner": 33.2
+      }
+    },
+    {
+      "index": 21,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung und die ausführliche Rückmeldung. Den Kürzungsfehler sehe ich jetzt: −2/4 = −1/2, nicht −1/4. Ich hatte beim Kürzen nur den Nenner halbiert und den Zähler nicht mitgekürzt.\n\nEine offene Frage habe ich noch zu Teil 2: Ich habe bei U' die Diagonale 2, −2, 3, (5q−22)/3 mit Produkt 88 − 20q angegeben. Ist es dann richtig, dass hier kein zusätzliches Vorzeichen mehr nötig ist, weil das Minus schon im Pivot −2 steckt?\n\nDanach würde ich heute gern mit dem nächsten Thema weitermachen. Bitte zeige mir die verfügbaren Lernbereiche.",
+      "coach": [
+        "## Zu deiner Frage zu Teil 2\n\nJa, genau. Bei $U'$ hast du **keine Zeile vertauscht** und nur Vielfache anderer Zeilen addiert. Diese Schritte lassen die Determinante unverändert, also gilt direkt\n\n$$\\det M = \\det U' = 2 \\cdot (-2) \\cdot 3 \\cdot \\tfrac{5q-22}{3} = 88 - 20q.$$\n\nEin zusätzliches Vorzeichen ist nicht nötig. Das Minus kommt allein aus dem Pivot $-2$. Bei $U$ war es umgekehrt: Alle Pivots sind positiv ($2, 2, 3, \\dots$), und das Minus kommt von außen über den einen Zeilentausch. Beide Wege führen zum selben Ergebnis, nur steckt das Vorzeichen an einer anderen Stelle.\n\nAllgemein gilt: $\\det M = (\\pm 1)\\cdot(\\text{Produkt der Pivots})$. Das Vorzeichen ist $+$ bei einer geraden und $-$ bei einer ungeraden Anzahl von Zeilenvertauschungen.\n\nDeine Erklärung zum Kürzungsfehler stimmt auch: $-\\tfrac{2}{4}$ kürzt du, indem du Zähler **und** Nenner durch 2 teilst. Das ergibt $-\\tfrac12$.\n\n---\n\n## Verfügbare Lernbereiche\n\n**Große Teile**\n- Lineare Algebra (gesamter Kurs)\n- Teil I · Lineare Gleichungssysteme und die vier Unterräume\n- Teil II · Orthogonalität, Determinanten und Eigenwerte\n- Teil III · Eigenwerte, Singulärwerte und Basiswechsel\n\n**Teil I: Einzelthemen**\n- Auffrischung: Rechnen mit Vektoren\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II: Einzelthemen**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- **Kofaktoren, Inverse, cramersche Regel und Volumen**\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III: Einzelthemen**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\n**Mein Vorschlag:** Am direktesten an die Determinanten-Einheit schließt **Kofaktoren, Inverse, cramersche Regel und Volumen** an. Dort nutzt du die Leibniz-Formel weiter und siehst, wofür Determinanten in der Praxis gebraucht werden. Danach würden die Eigenwerte gut folgen.\n\nWelchen Lernbereich möchtest du wählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 14.3,
+        "learner": 4.2
+      }
+    },
+    {
+      "index": 22,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, damit ist mir das Vorzeichen bei U' klar. Ich möchte gern weiterlernen und wähle deinen Vorschlag: **Kofaktoren, Inverse, cramersche Regel und Volumen**.",
+      "coach": [
+        "Der neue Lernbereich ist eingerichtet, und wir starten mit dem ersten Lernziel.\n\nDein aktives Lernziel: Eine Determinante nach Kofaktoren entwickeln\n\nDie Leibniz-Formel kennst du schon. Die Kofaktor-Entwicklung ist nichts anderes als eine geschickte **Gruppierung ihrer Summanden**.\n\n**Die Idee**\n\nSammle in der Leibniz-Formel alle Summanden, die den Eintrag $a_{1j}$ enthalten. Ihre übrigen Faktoren nehmen genau einen Eintrag aus jeder *anderen* Zeile und Spalte. Bis auf ein Vorzeichen ist das die Leibniz-Formel der kleineren Matrix $M_{1j}$, die beim Streichen von Zeile 1 und Spalte $j$ übrig bleibt.\n\n**Begriffe**\n\n- Der **Minor** ist $\\det M_{ij}$, die Determinante nach Streichen von Zeile $i$ und Spalte $j$.\n- Der **Kofaktor** ist $C_{ij} = (-1)^{i+j}\\det M_{ij}$.\n- Der Vorzeichenfaktor bildet ein Schachbrettmuster, links oben steht $+$:\n$$\\begin{bmatrix} + & - & + \\\\ - & + & - \\\\ + & - & + \\end{bmatrix}$$\n\n**Entwicklung** entlang einer beliebigen Zeile $i$:\n$$\\det A = a_{i1}C_{i1} + a_{i2}C_{i2} + \\dots + a_{in}C_{in}.$$\nWegen $\\det A^{\\mathrm T} = \\det A$ geht das genauso entlang jeder **Spalte**.\n\n**Tipp:** Wähle die Zeile oder Spalte mit den meisten Nullen. Für einen Nulleintrag brauchst du keinen Kofaktor.\n\n**Beispiel:** Nimm $A = \\begin{bmatrix} 2 & 1 & 3 \\\\ 0 & 4 & 1 \\\\ 4 & 0 & 2 \\end{bmatrix}$ und entwickle entlang Zeile 2. Der Eintrag $0$ fällt weg, es bleiben zwei Kofaktoren:\n\n- $C_{22} = +\\begin{vmatrix} 2 & 3 \\\\ 4 & 2 \\end{vmatrix} = 4 - 12 = -8$\n- $C_{23} = -\\begin{vmatrix} 2 & 1 \\\\ 4 & 0 \\end{vmatrix} = -(0-4) = 4$\n\nDamit ist $\\det A = 4\\cdot(-8) + 1\\cdot 4 = -28$.\n\nAchte darauf: Das Vorzeichen des Kofaktors hängt vom Schachbrett-Faktor **und** vom Vorzeichen des Minors ab. Bei $C_{23}$ ergeben zwei Minuszeichen ein Plus.\n\n**Deine erste Aufgabe:**\n\n$$K = \\begin{bmatrix} 1 & 0 & 2 \\\\ 3 & 0 & -1 \\\\ 2 & 5 & 4 \\end{bmatrix}$$\n\na) Welche Zeile oder Spalte eignet sich am besten für die Entwicklung, und warum? Berechne $\\det K$ entlang dieser Zeile oder Spalte. Gib dabei Minor, Vorzeichenfaktor und Kofaktor jeweils einzeln an.\nb) Kontrolliere dein Ergebnis mit einer Entwicklung entlang **Zeile 1**.\nc) Welchen Vorzeichenfaktor $(-1)^{i+j}$ haben bei einer $4\\times4$-Matrix die Positionen $(2,3)$, $(3,3)$ und $(4,1)$?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "953f3fe3-b26a-5c34-9fa7-37266310f4d9"
+            ],
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 18
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "dbad4786-edc2-5056-a590-97dda2f80606"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 19
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 19,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+            "expectedStateVersion": 19,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 19
+      },
+      "seconds": {
+        "coach": 25.9,
+        "learner": 2.7
+      }
+    }
+  ]
+}

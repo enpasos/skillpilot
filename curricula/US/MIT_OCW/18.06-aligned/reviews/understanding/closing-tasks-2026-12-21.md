@@ -12,6 +12,8 @@ The 38 closing tasks, their solutions and rubrics were revised for M9. Five less
 
 After these readings one English sentence of the lesson on complex numbers was brought into line with the German one, as the language comparison of its path reading asked: going through every exponent modulo 8 tests whether a list is complete. It had said that this proves the lists complete. No reason or profile speaks of this sentence. A new language comparison of the whole block in a fresh session then found no difference. It binds `136d1ba1`.
 
+Later the same day the rubrics of four closing tasks were made unambiguous: `929ac461`, `f42a6733`, `5f7d61d8` and `5077499c`. Their tasks, solutions and points and all lessons stayed the same. The recorded reasons speak of the tasks, so they hold unchanged.
+
 The path readings of the 38 building blocks in [reviews/building-blocks](../building-blocks/README.md) cover the same tasks, solutions, rubrics and lessons in full.
 
 ## Corrected reasons
