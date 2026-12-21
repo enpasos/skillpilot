@@ -797,7 +797,7 @@ function submitted(turn) {
   const tail = answer.slice(marker.index + marker[0].length)
   const [suffix] = tail.split(/(?<!\d)\.|[:!;\n]/u, 1)
   const qualifier = suffix.trim()
-  if (qualifier && (!/^(?:(?:für|zu|zur|zum|mit|for|to|with)\b|ab$|ein$|\(.+\)$)/iu.test(qualifier)
+  if (qualifier && (!/^(?:(?:für|zu|zur|zum|mit|for|to|with)\b|(?:der|dieser|of (?:the|this))\s+(?:Abschlussaufgabe|Prüfung|Aufgabe|closing task|exam|task)\b|ab$|ein$|\(.+\)$)/iu.test(qualifier)
       || /\?|\b(?:nicht|nur|erst|später|folgt|kommt|fehlt|unfertig|unvollständig|not|only|later|will|incomplete)\b/iu.test(qualifier))) return false
   // Every closing task in this course needs actual mathematical work, beyond the declaration itself.
   const work = (prefix + tail.slice(suffix.length))
