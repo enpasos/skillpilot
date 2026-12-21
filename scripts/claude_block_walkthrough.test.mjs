@@ -717,6 +717,11 @@ test('host warnings stop further work near the limit and stay outside conversati
     monitor.onRateLimit(info)
     assert.equal(monitor.stopRequested, true)
   }
+  const raised = usageMonitor(() => {}, 0.98)
+  raised.onRateLimit({ status: 'allowed_warning', utilization: 0.97, surpassedThreshold: 0.9 })
+  assert.equal(raised.stopRequested, false)
+  raised.onRateLimit({ status: 'allowed_warning', utilization: 0.98, surpassedThreshold: 0.9 })
+  assert.equal(raised.stopRequested, true)
 })
 
 test('an overage signal stops both actors before another model call', async () => {

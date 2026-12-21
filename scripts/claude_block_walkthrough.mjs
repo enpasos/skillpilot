@@ -52,6 +52,8 @@ export const MODES = { manual: false, autopilot: true }
 export const CARD_RATING = 'known'
 const MAX_CARDS = 20
 export const DEFAULT_MAX_LOAD = 13
+/** Share of the host's usage limit at which a run stops by itself. A higher one is the owner's decision for that run. */
+export const DEFAULT_USAGE_LIMIT = 0.9
 const MAX_PARALLEL = 6
 const USAGE = 'Usage: node scripts/claude_block_walkthrough.mjs check [--block ID|LABEL]'
   + ' | run --block ID|LABEL [--mode manual|autopilot|both] [--model ID] [--learner-model ID] [--claude-bin PATH] [--out-dir tmp/PATH] [--no-evidence]'
@@ -1122,7 +1124,7 @@ export class WalkthroughBackend extends BackendClient {
 }
 
 /** Keep an approaching host limit out of the next conversation. The current turn still has to pass all checks. */
-export function usageMonitor(log) {
+export function usageMonitor(log, stopAt = DEFAULT_USAGE_LIMIT) {
   let stopRequested = false
   let overage = false
   return {
@@ -1136,7 +1138,7 @@ export function usageMonitor(log) {
       if (stopRequested || !['allowed_warning', 'rejected'].includes(status)) return
       const fraction = Number.isFinite(utilization) && utilization >= 0 && utilization <= 1 ? utilization : null
       const threshold = Number.isFinite(surpassedThreshold) && surpassedThreshold <= 1 ? surpassedThreshold : null
-      stopRequested = status === 'rejected' || fraction === null || fraction >= 0.9 || threshold >= 0.9
+      stopRequested = status === 'rejected' || fraction === null || fraction >= stopAt || threshold >= stopAt
       const window = /^[a-z_]+$/u.test(rateLimitType ?? '') ? rateLimitType : 'unknown'
       const used = fraction === null ? 'unknown' : (100 * fraction).toFixed(1) + '%'
       const reset = Number.isFinite(resetsAt) ? resetsAt : 'unknown'

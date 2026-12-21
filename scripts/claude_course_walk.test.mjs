@@ -447,6 +447,9 @@ test('a run checks every walk before any starts: an existing, a missing, a runni
     assert.throws(() => preflight(resume, walkthrough), /registered in review\.json/u)
     preflight(walkArguments(['--mode', 'manual', '--state-dir', relative(root, state), '--resume', '--no-evidence']), walkthrough)
     assert.throws(() => walkArguments(['--mode', 'both', '--state-dir', relative(root, state)]), /needs exactly one mode/u)
+    assert.equal(fresh.usageLimit, 0.9)
+    assert.equal(walkArguments(['--mode', 'both', '--usage-limit', '0.98']).usageLimit, 0.98)
+    for (const value of ['1', '0', '98', 'x']) assert.throws(() => walkArguments(['--usage-limit', value]), /Invalid --usage-limit/u)
   } finally {
     rmSync(base, { recursive: true, force: true })
   }

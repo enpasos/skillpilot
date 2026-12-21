@@ -425,7 +425,9 @@ The programs log [host usage warnings](https://code.claude.com/docs/en/agent-sdk
 when either model stream emits a `rate_limit_event`. A warning at 90% usage
 or higher, a warning without usable utilization data or a rejection stops
 both course walks after their current turns. A batch lets its active blocks
-finish and starts no more. If the host reports overage, both actors stop
+finish and starts no more. `--usage-limit 0.98` moves the stop of one course
+walk to another share; going above 90% is the decision of the account owner.
+If the host reports overage, both actors stop
 before the next model call. Advance warning is not guaranteed.
 
 The host stores an oversized connector result in a file of its own and hands

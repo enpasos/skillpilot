@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url'
 import { checkedSources, childEnvironment, compareVersions, readBackendState, resolveCli, sanitizeReport, toolInputDifferences } from './claude_plugin_e2e.mjs'
 import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY } from './claude_plugin_e2e_assertions.mjs'
 import {
-  CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
+  CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, DEFAULT_USAGE_LIMIT, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
   backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
   evidenceDirectoryOf, examPass, examProblems, examReview, examSnippets, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation, namedGoalIds,
   learnerContinues, mastered, readCourse, readJson, recoveredCall, registeredFiles, root, runBindings, scoreStated, sha, turnContext, unique, usageMonitor,
@@ -40,7 +40,7 @@ export const WALK_HARNESS = [...HARNESS, 'scripts/claude_course_walk.mjs']
 const RECALL_RECORD = 'record_skillpilot_verified_recall_results'
 const MAX_HOST_FAILURES = 3
 const USAGE = 'Usage: node scripts/claude_course_walk.mjs check'
-  + ' | run --mode manual|autopilot|both [--resume] [--state-dir tmp/PATH (one mode)] [--detach] [--manage-backend] [--max-load N] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
+  + ' | run --mode manual|autopilot|both [--resume] [--state-dir tmp/PATH (one mode)] [--detach] [--manage-backend] [--max-load N] [--usage-limit SHARE] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
   + ' | status [--mode manual|autopilot|both] [--state-dir tmp/PATH (one mode)]'
 
 /** The evidence file of a mode, named as the evaluator accepts it (^[a-z0-9][a-z0-9.-]*\.(?:md|json)$). */
@@ -567,8 +567,8 @@ export function walkEvidenceDocument({ mode, course, plan, evaluation, bindings,
 }
 
 export function walkArguments(args) {
-  const options = { evidence: true, resume: false, detach: false, manageBackend: false, maxLoad: String(DEFAULT_MAX_LOAD) }
-  const names = { '--mode': 'mode', '--state-dir': 'stateDir', '--max-load': 'maxLoad', '--model': 'model', '--learner-model': 'learnerModel', '--claude-bin': 'claudeBin' }
+  const options = { evidence: true, resume: false, detach: false, manageBackend: false, maxLoad: String(DEFAULT_MAX_LOAD), usageLimit: String(DEFAULT_USAGE_LIMIT) }
+  const names = { '--mode': 'mode', '--state-dir': 'stateDir', '--max-load': 'maxLoad', '--usage-limit': 'usageLimit', '--model': 'model', '--learner-model': 'learnerModel', '--claude-bin': 'claudeBin' }
   const flags = { '--no-evidence': ['evidence', false], '--resume': ['resume', true], '--detach': ['detach', true], '--manage-backend': ['manageBackend', true] }
   for (let index = 0; index < args.length; index++) {
     if (flags[args[index]]) { const [key, value] = flags[args[index]]; options[key] = value; continue }
@@ -580,6 +580,8 @@ export function walkArguments(args) {
   }
   options.maxLoad = Number(options.maxLoad)
   assert.ok(Number.isFinite(options.maxLoad) && options.maxLoad > 0, 'Invalid --max-load')
+  options.usageLimit = Number(options.usageLimit)
+  assert.ok(options.usageLimit > 0 && options.usageLimit < 1, 'Invalid --usage-limit')
   options.modes = options.mode === 'both' ? ['manual', 'autopilot'] : options.mode ? [options.mode] : []
   assert.ok(options.modes.every(mode => mode in MODES), USAGE)
   assert.ok(!options.stateDir || options.modes.length === 1, '--state-dir needs exactly one mode')
@@ -772,7 +774,7 @@ async function runWalks(rest) {
   const cli = resolveCli(options.claudeBin)
   assert.ok(compareVersions(cli.version, sources.config.minimumCliVersion) >= 0, `Claude Code ${cli.version} is too old; ${sources.config.minimumCliVersion} or newer is required`)
   const log = line => console.log(`${new Date().toISOString()} ${line}`)
-  const shared = { stopRequested: false, drivers: new Set(), usage: usageMonitor(log) }
+  const shared = { stopRequested: false, drivers: new Set(), usage: usageMonitor(log, options.usageLimit) }
   let signals = 0
   const stop = signal => {
     signals++
