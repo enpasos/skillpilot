@@ -171,16 +171,15 @@ Der Product Owner hat am Abend des 8. Dezember 2026 entschieden:
 Die Datenschutzerklärung mit den Aufbewahrungsfristen und dem Prüfzugang steht
 seit einem Deployment nach dem 9. Dezember 2026 online, also vor ihrer
 Freigabe. Der Product Owner hat ihren Wortlaut am 21. Dezember 2026
-freigegeben. Am selben Tag wurde das Systemjournal auf 30 Tage begrenzt. Ihre
-Frist für das Protokoll der Anwendung gilt, sobald die älteren Einträge des
-Journals gelöscht sind.
+freigegeben. Am selben Tag wurde das Systemjournal auf 30 Tage begrenzt, und
+seine älteren Einträge wurden gelöscht. Damit gilt ihre Frist für das
+Protokoll der Anwendung. Seit diesem Tag hält das Zugriffsprotokoll von nginx
+keine Anfrage mehr fest, deren Pfad die ID einer Lernperson trägt.
 
-Offen sind das Löschen der Journaleinträge, die älter als 30 Tage sind, das
-Herausnehmen der ID einer Lernperson aus dem Zugriffsprotokoll von nginx, das
-jede Anfragezeile festhält, die Frage, ob der Kundenbereich des Hosters von
-Hand angelegte Snapshots zeigt (eine Sicherung des Servers ist nicht gebucht),
-die Freigabe des Wortlauts zum Alter durch den Product Owner und die
-rechtlichen Bestätigungen im Portal. Auch das Deployment des
+Offen sind die Frage, ob der Kundenbereich des Hosters von Hand angelegte
+Snapshots zeigt (eine Sicherung des Servers ist nicht gebucht), die Freigabe
+des Wortlauts zum Alter durch den Product Owner und die rechtlichen
+Bestätigungen im Portal. Auch das Deployment des
 Prüf-Logins, seine Einrichtung und Prüfung, Hostabnahme, Demoaufnahme,
 Portalprüfung, Einreichung und Veröffentlichung stehen aus.
 

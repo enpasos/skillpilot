@@ -1681,14 +1681,27 @@ submitted to OpenAI. The same day Claude found that production had served the
 privacy notice of (3), dated 9 December 2026, since a deployment after that
 date and before his approval: Vite copies `app/public/privacy/index.html`
 over the tracked backend copy dated 6 October 2026, so that copy was never
-served. He approved the wording that day. The same day he installed the
-journal limit of (1). The journal still reached back to 27 November 2025, so
-the notice's period for the application log holds once those older entries
-are deleted. For (4), the access log of skillpilot.com records every request
-line, and the Cockpit's calls carry the learner's ID in the path; the switch is
-prepared as a server step. For (5), the hoster's panel shows that no backup of
-the server is booked; whether it lists snapshots made by hand is still to be
-learned. The wording of (2) still waits for his approval and the next terms
+served. He approved the wording that day.
+
+The same day he ran the server steps himself. For (1) he installed the
+journal limit. One file still reached
+back to 27 November 2025: the volatile journal of the server's first start in
+`/run/log/journal`. journald no longer writes there, so it never cleans that
+directory, and its age-based cleanup never removes a file with an active name
+such as `system.journal`. He deleted that file. Since then the oldest entry is
+from 25 November 2026, and the notice's period for the application log holds.
+For (4), the access log of skillpilot.com held every request line, and the
+Cockpit's calls carry the learner's ID in the path. Since that evening a `map`
+keeps requests to `/api/ui/learners/` and to `/api/ai/<language>/learners/`
+out of it; the second path also carries the ID. Clicks in the Cockpit left
+the count of such lines unchanged. The lines written before leave with the log
+rotation by 1 January 2027. The error log still records the request line of a
+failed request. For (5), the hoster's panel shows that no backup of the server
+is booked; whether it lists snapshots made by hand is still to be learned. The
+build has reported `"dirty": true`: it changed tracked files, and the server
+checkout kept 32 retired per-unit deck files of the Linear Algebra course.
+Pull request #601 and the removal of those files that day make the next build
+clean. The wording of (2) still waits for his approval and the next terms
 version.
 
 **The context of a saved result hides the other goals (5 December 2026).** The

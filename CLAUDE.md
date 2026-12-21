@@ -1428,11 +1428,13 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   after the flashcard correction; Claude plugin 1.2.3 published only after
   Anthropic's decision; no static `/legal` and `/imprint` pages now. On
   21 December 2026 he approved the privacy notice, which production had
-  already served since a deployment after 9 December 2026; its period for the
-  application log holds once the journal entries older than 30 days are
-  deleted. Open: the age
-  wording, the server steps, host acceptance with the demo recording, the
-  portal attestations. See "ChatGPT Coach 1.2.3" in `AGENTS.md`.
+  already served since a deployment after 9 December 2026. The same day he
+  limited the journal and deleted its older entries, so the notice's period
+  for the application log holds, and switched the access log off for
+  `/api/ui/learners/` and `/api/ai/<language>/learners/`. Open: the age
+  wording, whether the hoster keeps snapshots made by hand (no backup is
+  booked), host acceptance with the demo recording, the portal attestations.
+  See "ChatGPT Coach 1.2.3" in `AGENTS.md`.
 - **ChatGPT flashcard practice stays usable while the conversation goes on
   (8 December 2026)**: the start result hands the practice over (the coach
   replies with at most one short sentence and waits; thinking aloud or silence

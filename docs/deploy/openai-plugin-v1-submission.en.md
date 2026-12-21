@@ -147,14 +147,13 @@ The Product Owner decided on the evening of 8 December 2026:
 The privacy notice with the retention periods and the review entrance has been
 online since a deployment after 9 December 2026, before its approval. The
 Product Owner approved its wording on 21 December 2026. The same day the
-system journal was limited to 30 days. Its period for the application log
-holds once the older journal entries are deleted.
+system journal was limited to 30 days and its older entries were deleted, so
+the period for the application log holds. Since that day the nginx access log
+no longer records requests whose path carries a learner's ID.
 
-Still open are deleting the journal entries older than 30 days, keeping the
-learner's ID out of the nginx access log, which records every request line,
-whether the hoster's panel lists snapshots made by hand (no backup of the
-server is booked), the Product Owner's approval of the age wording, and the
-portal legal attestations. The deployment of the review login, its configuration and
+Still open are whether the hoster's panel lists snapshots made by hand (no
+backup of the server is booked), the Product Owner's approval of the age
+wording, and the portal legal attestations. The deployment of the review login, its configuration and
 verification, host acceptance, the demo recording, portal checks, submission
 and publication also remain open.
 
