@@ -56,7 +56,7 @@ For new level readings the reference set comprises all three [MIT quizzes and th
 
 ## Readings, chats and approvals, 21 December 2026
 
-All 38 closing tasks had been revised, so every block was read and walked again. The files of this day carry the date in their name; the two chats of a block are `<block>-chat-manual.json` and `<block>-chat-autopilot.json`. The central report stands at 37 of 38 blocks on M9.
+All 38 closing tasks had been revised, so every block was read and walked again. The files of this day carry the date in their name; the two chats of a block are `<block>-chat-manual.json` and `<block>-chat-autopilot.json`. The central report stands at 38 of 38 blocks on M9. The course itself still needs the walk of the whole path in both modes.
 
 **Path and level (criteria 1 and 3).** All 76 readings are confirmed. The level is comparable in 26 blocks and above in 12. The first level answer for `u9-properties` called the task comparable, named no blocking finding and still did not confirm it, because the prompt left open what its rule on connecting blocks asks of other blocks. The prompt was clarified for every block, and the question was asked once more with the approval of the Product Owner. The second answer confirms the level.
 
@@ -70,4 +70,4 @@ All 38 closing tasks had been revised, so every block was read and walked again.
 | Another error of the coach in a chat | `u9-properties`, `u10-diagonalization`, `u10-eigenvalues` | new chats; further rules for due cards before a closing task and for the return after a pause |
 | A scoring step was ambiguous or gave credit without the proof | `u8-least-squares-trial`, `u8-gram-schmidt-trial`, `u9-properties`, `u11-markov` | a shorter rule; new readings and chats |
 
-**Open: `u1-elimination`.** Its second approval was withheld because the English goal text on elimination does not define the augmented matrix and the multiplier, while the German text does. The correction is written. It changes the prior knowledge of 33 later blocks, whose path readings must then be made again. Both follow together before the walk of the whole course.
+**The last block, `u1-elimination`.** Its second approval was withheld because the English lesson on elimination did not define the augmented matrix and the multiplier, while the German text did. Both definitions were added. The lesson is prior knowledge of 33 later blocks. The Product Owner decided not to read them again in full. The reader answered [one question on the change](u1-elimination-english-definitions-2026-12-21.md): the editions are equivalent, the later paths are unaffected, and the block is approved. The readings and chats concerned are carried over on this basis, and each path file says so.

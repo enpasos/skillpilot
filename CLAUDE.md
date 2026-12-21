@@ -81,7 +81,7 @@ computed from the indispensable performances named beside the course
 (`indispensable-performances.json`, never in the course JSON, which would
 change the M7 and M8 fingerprints), the other criteria are records in
 `reviews/building-blocks/` bound to the block's digest, and CI keeps only the
-report current (Linear Algebra: "M8 · 37 of 38 blocks at M9"). Linear Algebra
+report current (Linear Algebra: "M8 · 38 of 38 blocks at M9"). Linear Algebra
 is the lead course brought to M9 first; the dashboard
 (`?kurs=lineare-algebra`) shows per block what is there and what is missing.
 Earlier decisions that name M8 as the target

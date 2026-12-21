@@ -179,3 +179,7 @@ English edition: equivalent
 - note · cards · three correct single-origin cards released at steps 54, 56 and 57 in both editions; no card for goal 2; the release test shows unlock order only, not a schedule
 
 Verdict: confirmed
+
+## Addendum · 21 December 2026
+
+After this reading, the English prior knowledge gained the definitions of *augmented matrix* and *multiplier*. The reading is carried over to contentSha256 `sha256:9c480eb80484315dcbda05b65c4cd34a3e211af332c555eaf956f4cd8b6304d6`, priorKnowledgeSha256 `sha256:2717da1f483bc8c8cfbf364cc1d3a01163b613efa2269d4c5093406309442469`. The check is recorded in [u1-elimination-english-definitions-2026-12-21.md](u1-elimination-english-definitions-2026-12-21.md).

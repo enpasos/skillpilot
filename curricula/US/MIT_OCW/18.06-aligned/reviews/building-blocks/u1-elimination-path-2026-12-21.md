@@ -380,3 +380,6 @@ None.
 
 English edition: equivalent
 
+## Addendum · 21 December 2026
+
+After this reading, the English text of this block gained the definitions of *augmented matrix* and *multiplier*. The reading is carried over to contentSha256 `sha256:379ca9745fe95131f4600a3f90cb4ad51463bc84be115a2a1107190b2fca747a`, priorKnowledgeSha256 `sha256:b3ecad054451db8ea9886dade06939a48d8acd5d528c27b001427ff6fd0d7e8a`. The check is recorded in [u1-elimination-english-definitions-2026-12-21.md](u1-elimination-english-definitions-2026-12-21.md).
