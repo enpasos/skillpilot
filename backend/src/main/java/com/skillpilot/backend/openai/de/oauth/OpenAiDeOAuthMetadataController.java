@@ -2,6 +2,7 @@ package com.skillpilot.backend.openai.de.oauth;
 
 import com.skillpilot.backend.openai.de.OpenAiDeProperties;
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1ContractMetadata;
+import java.net.URI;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +32,10 @@ public class OpenAiDeOAuthMetadataController {
             OpenAiDeOAuthConfiguration.ISSUER_PATH + "/.well-known/openid-configuration";
 
     private static final String SELF_FORM_ACTION = "'self'";
+    // The native client's loopback callback on the port its desktop app chose, as
+    // OpenAiNativeCimdValidator admits it. A browser ignores the path after a redirect.
+    private static final String NATIVE_LOOPBACK_FORM_ACTION = "http://127.0.0.1:*"
+            + URI.create(OpenAiDeProperties.OAuth.NativeCimd.REDIRECT_URI).getRawPath();
 
     private final String issuer;
     private final OpenAiDeProperties properties;
@@ -168,11 +173,16 @@ public class OpenAiDeOAuthMetadataController {
                 .append("<button class=\"button\" type=\"submit\">Authorize app</button>")
                 .append("</form>");
         var portal = properties.getOauth().getPortalCimd();
-        // The allowlist above validated this configured callback. The form still posts
-        // locally, while Chromium also checks the registered target of Spring's redirect.
-        String formAction = portal.isEnabled() && requestedClientId.equals(portal.getClientId())
-                ? SELF_FORM_ACTION + " " + portal.getRedirectUri()
-                : SELF_FORM_ACTION;
+        var nativeClient = properties.getOauth().getNativeCimd();
+        // The allowlist above validated this client. The form still posts locally, while
+        // Chromium also checks the target of Spring's redirect to the client's callback:
+        // without it the browser stops after the consent was stored and the code issued.
+        String formAction = SELF_FORM_ACTION;
+        if (portal.isEnabled() && requestedClientId.equals(portal.getClientId())) {
+            formAction = SELF_FORM_ACTION + " " + portal.getRedirectUri();
+        } else if (nativeClient.isEnabled() && requestedClientId.equals(nativeClient.getClientId())) {
+            formAction = SELF_FORM_ACTION + " " + NATIVE_LOOPBACK_FORM_ACTION;
+        }
         return htmlPage("Authorize SkillPilot Coach", form.toString(), formAction);
     }
 
@@ -199,7 +209,16 @@ public class OpenAiDeOAuthMetadataController {
     }
 
     private ResponseEntity<String> htmlPage(String title, String body, String formAction) {
-        String html = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+        return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_HTML)
+                .header("Content-Security-Policy", contentSecurityPolicy(formAction))
+                .header("X-Content-Type-Options", "nosniff")
+                .body(pageHtml(title, body));
+    }
+
+    /** One look for every OAuth page a learner sees; the body is trusted, escaped HTML. */
+    static String pageHtml(String title, String body) {
+        return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
                 + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
                 + "<title>" + HtmlUtils.htmlEscape(title) + "</title>"
                 + "<style>body{font-family:system-ui,sans-serif;max-width:42rem;margin:4rem auto;padding:0 1.25rem;"
@@ -207,12 +226,9 @@ public class OpenAiDeOAuthMetadataController {
                 + "background:#172033;color:white;padding:.8rem 1.1rem;text-decoration:none;font:inherit;cursor:pointer}"
                 + "li{margin:.45rem 0}</style></head><body><h1>"
                 + HtmlUtils.htmlEscape(title) + "</h1>" + body + "</body></html>";
-        return ResponseEntity.ok()
-                .contentType(MediaType.TEXT_HTML)
-                .header(
-                        "Content-Security-Policy",
-                        "default-src 'none'; style-src 'unsafe-inline'; form-action " + formAction + "; base-uri 'none'")
-                .header("X-Content-Type-Options", "nosniff")
-                .body(html);
+    }
+
+    static String contentSecurityPolicy(String formAction) {
+        return "default-src 'none'; style-src 'unsafe-inline'; form-action " + formAction + "; base-uri 'none'";
     }
 }

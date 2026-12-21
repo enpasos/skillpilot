@@ -115,6 +115,30 @@ refresh rotation includes durable token-family reuse protection. A native
 token cannot authorize a different resource or provider. OAuth never selects a
 learner, and learner IDs or answers never belong in client metadata.
 
+### Consent page in the browser
+
+The consent page posts its form to SkillPilot's own authorization endpoint.
+The server then stores the consent, issues the code and redirects to the
+loopback callback. Chromium also checks that redirect against the page's
+`form-action`. The native consent page therefore names
+`http://127.0.0.1:*/callback/<callback_id>` beside `'self'`. The port stays
+open because the desktop app chooses it, and the validator still admits only
+that host and path.
+
+Until 21 December 2026 the native consent page allowed only `'self'`. Chrome
+and Edge then stopped after **Authorize app** without reaching the callback,
+although the server had already stored the consent. A second click found no
+open request and answered 400. The sign-in of the Codex CLI on that day showed
+this, and a Chromium probe against production confirmed it. The hosted portal
+client had the same fix on 27 November 2026.
+
+An authorization error that cannot be redirected shows a readable page,
+"Sign-in could not be completed", instead of Spring Boot's Whitelabel page.
+The page names the OAuth error code and asks the learner to start the
+connection again from ChatGPT. `OpenAiDePortalConsentBrowserIntegrationTest`
+sends one real consent in Chromium for both the portal and the native client.
+It runs in the OAuth client authentication workflow.
+
 ## Configuration and mTLS
 
 Native CIMD is disabled by default. The deployment configuration for the
