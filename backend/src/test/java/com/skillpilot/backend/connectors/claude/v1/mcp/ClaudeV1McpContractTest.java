@@ -1311,6 +1311,10 @@ class ClaudeV1McpContractTest {
         assertTrue(ClaudeV1McpContractAdapter.MASTERY_CONTINUATION_INSTRUCTION.contains("do not reload it just to confirm"));
         assertTrue(ClaudeV1McpContractAdapter.MASTERY_CONTINUATION_INSTRUCTION.contains(
                 "check the full choices with get_skillpilot_coach_context"));
+        // Due cards come before the next goal and before the closing exam (issue #85): without this
+        // sentence the coach named the exam at the last goal of a unit and left the cards out.
+        assertTrue(ClaudeV1McpContractAdapter.MASTERY_CONTINUATION_INSTRUCTION.contains(
+                "offer them first and name a next goal or exam only as what follows them"));
         assertTrue(ClaudeV1McpContractAdapter.MASTERY_CONTINUATION_INSTRUCTION.contains("presentationInstruction"));
         assertTrue(ClaudeV1McpContractAdapter.MASTERY_CONTINUATION_INSTRUCTION.contains("active goal or next action"));
         assertTrue(ClaudeV1McpContractAdapter.MASTERY_CONTINUATION_INSTRUCTION.contains("concise evidence-based feedback for an ordinary goal"));

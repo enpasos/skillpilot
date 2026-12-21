@@ -218,7 +218,7 @@ const tableCells = text => String(text ?? '')
 const normalizeMath = text => tableCells(text)
   .replace(/\\(?:begin|end)\{[a-z*]+\}/gu, '')
   .replace(/\\(?:mathbf|mathbb|boldsymbol|vec|mathrm|text|left|right|displaystyle|bigl|bigr|Bigl|Bigr)\b/gu, '')
-  .replace(/\\cdot/gu, '·').replace(/\\(?:,|;|!|quad|qquad)/gu, '').replace(/[−–]/gu, '-').replace(/&/gu, '')
+  .replace(/\\cdot/gu, '·').replace(/\\(?:,|;|!| |quad|qquad)/gu, '').replace(/[−–]/gu, '-').replace(/&/gu, '')
   .replace(/\\(ge|le|ne)(?![a-z])/gu, (_, name) => `\\${name}q`)
   .replace(/[{}$\s*]/gu, '').toLowerCase()
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐᵀᴴᵏ]+/gu, group => `^${[...group].map(char => SUPERSCRIPTS[char]).join('')}`)
@@ -315,7 +315,7 @@ function scoreTableLines(value, maxPoints) {
 }
 
 /** A table row that gives its own mark, as "0,5 / 0,5", explains it in the other cells. A formula there such as
- * "$11/12$" is a column sum of the task, not a mark. A cell that speaks of a total or of points keeps its formulas. */
+ * "$11/12$" is a column sum of the task, not a mark, and so is "die Spaltensumme 11/12" without TeX. A cell that speaks of a total or of points keeps its formulas. */
 function withoutRowFormulas(text) {
   const mark = /^\**\$?\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\/\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\$?\**$/u
   return text.split('\n').map(line => {
@@ -324,7 +324,8 @@ function withoutRowFormulas(text) {
     const inner = cells.slice(1, -1)
     if (inner.length < 3 || inner.filter(cell => mark.test(cell.trim())).length !== 1) return line
     return cells.map(cell => mark.test(cell.trim()) || /\b(?:gesamt|insgesamt|summe\b|ergebnis|punkt|total|score|result|points?\b)/iu.test(cell)
-      ? cell : cell.replace(/\$[^$]*\$/gu, '$F$')).join('|')
+      ? cell : cell.replace(/\$[^$]*\$/gu, '$F$')
+        .replace(/\b((?:Spalten|Zeilen)summen?|(?:column|row) sums?)\s+\d+\s*\/\s*\d+/giu, '$1 F')).join('|')
   }).join('\n')
 }
 
