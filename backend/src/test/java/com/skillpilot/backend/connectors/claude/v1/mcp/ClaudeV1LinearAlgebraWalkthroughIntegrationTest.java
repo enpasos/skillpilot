@@ -235,7 +235,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             String subject = goal.getDescription();
             if (goal.getExamData() != null) {
                 // In the German catalog, some blocks describe what passing proves before naming the mark.
-                subject = subject.split(" Beim Bestehen | Die Bestehensgrenze ", 2)[0];
+                subject = subject.split(" (?:Beim|Zum) Bestehen | Die Bestehensgrenze ", 2)[0];
                 assertThat(subject).isNotBlank();
             }
             assertThat(active.path("description").asText()).as("teaching material for %s", goal.getShortKey())
@@ -436,12 +436,16 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             }
             case "linear-algebra-u1-closing-task-elimination" -> {
                 if (autoPilot) {
-                    // For s = 5, infinitely many solutions are justified in the row picture alone.
-                    missing = Set.of("classification-consistent");
-                    partialCredits = Map.of("classification-consistent", 0.25);
+                    // For s = 5, only the row picture is justified. Only the other case
+                    // earns its share of the interpretation of the reduced equation.
+                    missing = Set.of("classification-consistent", "classification-elimination-cases");
+                    partialCredits = Map.of("classification-consistent", 0.5, "classification-elimination-cases", 0.75);
                     expected = 11.75;
                 } else {
-                    missing = Set.of("classification-inconsistent");
+                    // Only the count is given for s != 5. The reduced equation is
+                    // interpreted in both pictures for s = 5 alone.
+                    missing = Set.of("classification-inconsistent", "classification-elimination-cases");
+                    partialCredits = Map.of("classification-inconsistent", 0.25, "classification-elimination-cases", 0.75);
                     expected = 11.5;
                 }
             }
@@ -451,8 +455,9 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             }
             case "linear-algebra-u2-closing-task-inverses" -> {
                 if (autoPilot) {
-                    // Both products are computed, but no condition on s is given. The example G
-                    // commuting with itself and the rectangular shape comparison are correct.
+                    // Gives both products without comparing them and all three sizes. For s = 0,
+                    // verifies B = (5I - FC)/2 in both equations for every admissible C and F.
+                    // No argument excludes other values of s.
                     missing = Set.of("order-products", "order-condition", "order-construction", "order-shapes");
                     partialCredits = Map.of("order-products", 0.25, "order-construction", 0.25, "order-shapes", 0.25);
                     expected = 11.75;
@@ -553,20 +558,20 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     // Computes the solution, p and e, but compares only sample vectors instead of arguing for an arbitrary x,
                     // so neither the minimum value nor where it is reached follows.
                     missing = Set.of("ls-split", "ls-inequality", "ls-minimum", "ls-equality");
-                    expected = 7;
+                    expected = 8.25;
                 } else {
-                    // States the residual conditions without checking either on the fitted data.
+                    // States both residual conditions without interpreting them or checking either on the fitted data.
                     missing = Set.of("fit-sums");
                     partialCredits = Map.of("fit-sums", 0.25);
-                    expected = 7.75;
+                    expected = 8.5;
                 }
             }
             case "linear-algebra-u8-closing-task-orthonormal-directions-trial" -> {
                 if (autoPilot) {
-                    // Gives a projector formula and a candidate first column without computing the components.
+                    // Gives a projector formula and the correct first column without computing the components.
                     missing = Set.of("onp-column");
                     partialCredits = Map.of("onp-column", 0.5);
-                    expected = 6.75;
+                    expected = 7.75;
                 } else {
                     // Finds x and the weight by elimination instead of with the transpose, and checks lengths on one example.
                     missing = Set.of("onc-inverse", "onc-length", "onc-weight");
@@ -701,7 +706,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             }
             case "linear-algebra-u13-closing-task-svd" -> {
                 if (autoPilot) {
-                    // The positive direction and shapes do not constitute a full numerical SVD of R.
+                    // Both numerical SVDs are correct. Nothing justifies the free choice
+                    // of an orthonormal basis for the right nullspace of R.
                     missing = Set.of("fs-shapes");
                     partialCredits = Map.of("fs-shapes", 0.25);
                     expected = 11.75;
@@ -742,25 +748,27 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
                     missing = Set.of("judge-column", "judge-four", "judge-even");
-                    expected = 14.75;
+                    expected = 14.25;
                 } else {
                     // Proves the right-hand side and exact solution set for the whole family of
                     // admissible third columns without selecting a concrete matrix B.
                     missing = Set.of("rebuild-choose");
-                    partialCredits = Map.of("rebuild-choose", 0.5);
-                    expected = 16.75;
+                    partialCredits = Map.of("rebuild-choose", 0.25);
+                    expected = 16.5;
                 }
             }
             case "linear-algebra-u14-closing-task-transformations" -> {
                 if (autoPilot) {
-                    // A representation without evidence for all four columns earns bounded setup credit.
-                    missing = Set.of("mat-matrix");
+                    // States the correct matrix and uses it later, but never derives all four
+                    // columns in the required output basis. The basis images earn no credit.
+                    missing = Set.of("mat-matrix", "mat-outputs");
                     partialCredits = Map.of("mat-matrix", 0.75);
-                    expected = 16.75;
+                    expected = 16.5;
                 } else {
-                    // The single input is evaluated correctly but the full operator T is absent.
+                    // Derives T(2, 7) from both given images but never derives the full action of T.
                     missing = Set.of("lin-standard");
-                    expected = 16;
+                    partialCredits = Map.of("lin-standard", 0.75);
+                    expected = 16.75;
                 }
             }
             case "linear-algebra-u14-closing-task-compression" -> {
@@ -793,7 +801,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 if (autoPilot) {
                     // One general Hermitian claim has no derivation, though the other argument is present.
                     missing = Set.of("he-orth");
-                    partialCredits = Map.of("he-orth", 0.25);
+                    partialCredits = Map.of("he-orth", 0.5);
                 } else {
                     // An inverse is written down, but the adjoint rows never act on the measurement.
                     missing = Set.of("un-inverse");

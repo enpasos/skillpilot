@@ -396,8 +396,8 @@ node scripts/claude_course_walk.mjs check
 # One block in both modes against a running test backend.
 node scripts/claude_block_walkthrough.mjs run --block u1 --mode both
 
-# Every block, detached and resumable: at most two runs at once, waiting
-# while the one-minute load is above 13 (--max-load).
+# Every block, detached and resumable: two runs at once here, at most six,
+# waiting while the one-minute load is above 13 (--max-load).
 node scripts/claude_block_walkthrough.mjs batch --blocks all --modes manual,autopilot \
   --parallel 2 --detach --manage-backend --batch-dir tmp/claude-block-walkthrough/batches/<name>
 node scripts/claude_block_walkthrough.mjs batch-status --batch-dir tmp/claude-block-walkthrough/batches/<name>
@@ -408,6 +408,9 @@ node scripts/claude_course_walk.mjs status
 ```
 
 The same `batch` command with the same `--batch-dir` resumes a batch.
+Run one batch at a time per test backend: a finished batch writes its evidence
+below `curricula/`, and the running backend then offers no goals until its
+restart.
 A run stays done while the harness, the block's digest and its evidence
 file are unchanged. A retry of an error keeps the previous attempt under
 `runs/previous/`. A walk stops after the current turn on the first `SIGTERM`.
@@ -419,11 +422,16 @@ only one mode with state, resume that mode and start the other separately.
 Use `--no-evidence` on all runs that share a live backend.
 
 The programs log [host usage warnings](https://code.claude.com/docs/en/agent-sdk/typescript#sdkratelimitevent)
-when either model stream emits a `rate_limit_event`. A warning at 95% usage
+when either model stream emits a `rate_limit_event`. A warning at 90% usage
 or higher, a warning without usable utilization data or a rejection stops
 both course walks after their current turns. A batch lets its active blocks
 finish and starts no more. If the host reports overage, both actors stop
 before the next model call. Advance warning is not guaranteed.
+
+The host stores an oversized connector result in a file of its own and hands
+the model the path, as observed with Claude Code 2.1.332 for the coach context
+of Part III. The coach may read exactly the files that the host named earlier
+in the same conversation. Any other read outside the plugin fails the run.
 
 Each recorded turn names the model that issued the coach's text and tool
 calls, and the model that wrote the learner reply. Prepared starts and fixed

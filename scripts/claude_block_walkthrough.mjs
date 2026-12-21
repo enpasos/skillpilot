@@ -32,7 +32,7 @@ import {
 } from './claude_plugin_e2e.mjs'
 import {
   CARD_PRACTICE, CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY, MEMORY_PRACTICE, cardCounts, evaluateScenario, ratingsStoredBetween,
-  toolErrorCode, toolSucceeded,
+  toolErrorCode, toolSucceeded, readsStoredResult,
 } from './claude_plugin_e2e_assertions.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -210,7 +210,12 @@ const SUBSCRIPTS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
 const UNICODE_MATH = { 'ℝ': 'r', 'ℂ': 'c', '≥': '\\geq', '≤': '\\leq', '≠': '\\neq', '∩': '\\cap', '∪': '\\cup', '×': '\\times', '∈': '\\in', '⊆': '\\subseteq', '→': '\\to', '∞': '\\infty', '√': '\\sqrt', '⋅': '·', 'λ': '\\lambda', 'μ': '\\mu', 'σ': '\\sigma', 'ς': '\\sigma', 'θ': '\\theta', 'π': '\\pi', 'α': '\\alpha', 'β': '\\beta', 'ω': '\\omega', 'φ': '\\phi' }
 export const UNICODE_MATH_PATTERN = new RegExp(`[${Object.keys(SUPERSCRIPTS).join('')}${Object.keys(SUBSCRIPTS).join('')}ℝℂ≥≤≠∩∪∈⊆√]`, 'u')
 
-const normalizeMath = text => String(text ?? '')
+// A table of the task in TeX (array with rules) and the same table in Markdown: only the cells count, row by row.
+const tableCells = text => String(text ?? '')
+  .replace(/\\begin\{array\}\s*\{[lcr|\s]*\}/gu, '').replace(/\\hline\b/gu, '')
+  .replace(/^[ \t]*\|(.*)\|[ \t]*$/gmu, (_, row) => /^[\s:|-]*$/u.test(row) ? '' : row.replaceAll('|', ''))
+
+const normalizeMath = text => tableCells(text)
   .replace(/\\(?:begin|end)\{[a-z*]+\}/gu, '')
   .replace(/\\(?:mathbf|mathbb|boldsymbol|vec|mathrm|text|left|right|displaystyle|bigl|bigr|Bigl|Bigr)\b/gu, '')
   .replace(/\\cdot/gu, '·').replace(/\\(?:,|;|!|quad|qquad)/gu, '').replace(/[−–]/gu, '-').replace(/&/gu, '')
@@ -309,11 +314,25 @@ function scoreTableLines(value, maxPoints) {
   return { lines, inconsistent, parts }
 }
 
+/** A table row that gives its own mark, as "0,5 / 0,5", explains it in the other cells. A formula there such as
+ * "$11/12$" is a column sum of the task, not a mark. A cell that speaks of a total or of points keeps its formulas. */
+function withoutRowFormulas(text) {
+  const mark = /^\**\$?\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\/\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\$?\**$/u
+  return text.split('\n').map(line => {
+    if (!/^\s*\|.*\|\s*$/u.test(line)) return line
+    const cells = line.split('|')
+    const inner = cells.slice(1, -1)
+    if (inner.length < 3 || inner.filter(cell => mark.test(cell.trim())).length !== 1) return line
+    return cells.map(cell => mark.test(cell.trim()) || /\b(?:gesamt|insgesamt|summe\b|ergebnis|punkt|total|score|result|points?\b)/iu.test(cell)
+      ? cell : cell.replace(/\$[^$]*\$/gu, '$F$')).join('|')
+  }).join('\n')
+}
+
 /** Overall marks in a grading, separating explicit results from standalone point values. */
 function reportedScores(text, maxPoints) {
   // Normalize before splitting clauses. Otherwise \(12{,}5/13\) is read as 5/13
   // and a score typeset on either side of "von" is lost at the parentheses.
-  const value = String(text ?? '').replace(/^[ \t]*\*[ \t]+/gmu, '- ')
+  const value = withoutRowFormulas(String(text ?? '')).replace(/^[ \t]*\*[ \t]+/gmu, '- ')
     .replace(/[*$]|\\[()[\]]/gu, '')
     .replace(/(?<=\d)\{\s*,\s*\}(?=\d)/gu, ',')
     .replace(/(?<=\d)\s*([¼½¾])/gu, (_, fraction) => ({ '¼': '.25', '½': '.5', '¾': '.75' })[fraction])
@@ -534,9 +553,9 @@ const OPAQUE_INPUT = /^(?:learningSessionId|clientRequestId)$|Capability$/u
 const OUTCOME_FIELDS = ['status', 'errorCode', 'savedGoalId', 'savedMastery', 'stateVersion', 'confirmed']
 
 /** A tool call as the record keeps it: the name, the input without session and authorization values, the outcome. */
-export function compactTool(event, pluginDirectory) {
+export function compactTool(event, pluginDirectory, tools = []) {
   const input = event.name === 'Read' && typeof event.input?.file_path === 'string'
-    ? { file: pluginDirectory && event.input.file_path.startsWith(`${pluginDirectory}/`) ? relative(pluginDirectory, event.input.file_path) : '[outside the plugin]' }
+    ? { file: pluginDirectory && event.input.file_path.startsWith(`${pluginDirectory}/`) ? relative(pluginDirectory, event.input.file_path) : readsStoredResult(event, tools) ? '[connector result stored by the host]' : '[outside the plugin]' }
     : Object.fromEntries(Object.entries(event.input ?? {}).filter(([key]) => !OPAQUE_INPUT.test(key)))
   const payload = isObject(event.result) ? event.result : {}
   const outcome = { ok: event.source === 'skillpilot' ? toolSucceeded(event) : event.completed === true && event.isError !== true }
@@ -1114,7 +1133,7 @@ export function usageMonitor(log) {
       if (stopRequested || !['allowed_warning', 'rejected'].includes(status)) return
       const fraction = Number.isFinite(utilization) && utilization >= 0 && utilization <= 1 ? utilization : null
       const threshold = Number.isFinite(surpassedThreshold) && surpassedThreshold <= 1 ? surpassedThreshold : null
-      stopRequested = status === 'rejected' || fraction === null || fraction >= 0.95 || threshold >= 0.95
+      stopRequested = status === 'rejected' || fraction === null || fraction >= 0.9 || threshold >= 0.9
       const window = /^[a-z_]+$/u.test(rateLimitType ?? '') ? rateLimitType : 'unknown'
       const used = fraction === null ? 'unknown' : (100 * fraction).toFixed(1) + '%'
       const reset = Number.isFinite(resetsAt) ? resetsAt : 'unknown'
@@ -1236,7 +1255,7 @@ export class ChatDriver {
       coachModel: turn.coachModel, learnerModel: turn.learnerModel ?? null,
       learner: sanitizeReport(events.find(event => event.type === 'user')?.text ?? '', this.secrets),
       coach: streamed.filter(event => event.type === 'assistant').map(event => sanitizeReport(event.text, this.secrets)),
-      tools: streamed.filter(event => event.type === 'tool').map(event => sanitizeReport(compactTool(event, conversation.pluginDirectory), this.secrets)),
+      tools: streamed.filter(event => event.type === 'tool').map(event => sanitizeReport(compactTool(event, conversation.pluginDirectory, conversation.events), this.secrets)),
       order: streamed.map(event => event.type === 'assistant' ? 'coach' : 'tool'),
       ...(component ? { cardPractice: {
         cardsRated: component.cardsRated, storedRatings: component.storedRatings, rating: component.rating, ratedBy: component.ratedBy,

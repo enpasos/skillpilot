@@ -1,5 +1,7 @@
 # Assessment omissions
 
+> **Edition of 21 December 2026.** The closing tasks were revised after the independent path and level readings recorded in [building-blocks](building-blocks/README.md). The [course test](../../../../../app/scripts/testLinearAlgebraUnitsOnClusters.ts) checks the omissions against the current rubrics. The tables below and [cases.json](units/cases.json) describe the editions of their dates.
+
 ## Recheck of the current edition · 20 December 2026
 
 The [register](../indispensable-performances.json) names 152 indispensable performances in 38 assessments covering 115 understanding goals. The [rubrics](../json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json) determine how many points a learner can still earn when some of the required work is missing. The [course test](../../../../../app/scripts/testLinearAlgebraUnitsOnClusters.ts) checks the arithmetic for 211 omission cases. It adds the stated partial credit to full marks for all other steps.

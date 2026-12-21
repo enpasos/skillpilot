@@ -231,6 +231,9 @@ export function createEventCollector(candidateName, onRateLimit) {
         event.isError = block.is_error === true
         event.resultLength = text.length
         event.resultPreview = text.slice(0, 1200)
+        // The host keeps an oversized connector result in a file and hands the model its path.
+        const stored = event.source === 'skillpilot' ? HOST_STORED_RESULT.exec(text)?.[1] : undefined
+        if (stored) event.storedResultPath = stored
         try {
           const parsed = JSON.parse(text)
           if (isObject(parsed)) event.result = Object.fromEntries(RESULT_FIELDS.filter(key => key in parsed).map(key => [key, parsed[key]]))
@@ -259,6 +262,8 @@ export function createEventCollector(candidateName, onRateLimit) {
 /** One headless Claude Code process per scenario; turns arrive as stream-json user messages. */
 /** Claude Code moves a tool result above its own token limit into a file, claude.ai shows it to the model. The higher
  * limit keeps the coach context of a long closing task inside the conversation, as in the real host. */
+// Observed with Claude Code 2.1.332: the notice stands at the start of the result, before any connector text.
+const HOST_STORED_RESULT = /^<persisted-output>\nOutput too large \([^)\n]*\)\. Full output saved to: (\/[^\n]*\/tool-results\/[A-Za-z0-9_-]+\.(?:json|txt))\n/u
 const HOST_ENVIRONMENT = { ENABLE_CLAUDEAI_MCP_SERVERS: 'false', MAX_MCP_OUTPUT_TOKENS: '120000' }
 
 export class HostSession {

@@ -134,7 +134,9 @@ class VerifiedExamPassIntegrationTest {
             }
         }
         assertThat(histories).hasSize(40);
-        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(225);
+        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(263);
+        assertThat(histories.values().stream().flatMap(List::stream)
+                .filter(edition -> edition.commit().equals("0cbfe52568")).count()).isEqualTo(38);
         assertThat(histories.values().stream().flatMap(List::stream)
                 .filter(edition -> edition.commit().equals("dfa23e03d5")).count()).isEqualTo(33);
         assertThat(histories.values().stream().flatMap(List::stream)
@@ -150,7 +152,7 @@ class VerifiedExamPassIntegrationTest {
         // The rescoring of both U6 closing tasks (19 December 2026) keeps 17 of 20 points; their earlier editions stay receipts.
         // The findings fix (18 December 2026) rescored the LU closing task from 13 of 16 to 17 of 20 points.
         assertThat(histories.get("fe8293ee-9cc5-59d9-af13-26694e631bc8")).extracting(HistoricalEdition::maximum)
-                .containsExactly(16.0, 16.0, 16.0, 20.0, 20.0, 20.0, 20.0, 20.0);
+                .containsExactly(16.0, 16.0, 16.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0);
         // The cut into building blocks (17 December 2026) removed two exams of U8; their editions stay receipts.
         var removed = RecutGoalIds.removedGoalIds("3bdc6a37-9468-50ab-aee4-0a6180db477b");
         assertThat(histories.keySet().stream().filter(removed::contains))
