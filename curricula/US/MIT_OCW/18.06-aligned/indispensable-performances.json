@@ -17,21 +17,21 @@
             "space-components",
             "component-order"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "displacement-both-directions",
           "goalIds": [
             "9e3c9b4b-15fc-5f23-a093-99740da70dc2"
           ],
-          "label": "Verschiebung als Endpunkt minus Startpunkt berechnen, umkehren und den Startpunkt bestimmen",
-          "labelEn": "Compute a displacement as end minus start, reverse it and find the start point",
+          "label": "Die Beziehung zwischen Startpunkt, Verschiebung und Endpunkt an mindestens zwei der drei Fälle zeigen (Hinweg, Rückweg, unbekannter Startpunkt)",
+          "labelEn": "Show how start point, displacement and end point are related in at least two of the three cases (outward trip, return trip, unknown start point)",
           "steps": [
             "displacement-forward",
             "displacement-reverse",
             "displacement-start"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "linear-combination-and-weight",
@@ -45,7 +45,7 @@
             "subtract-vectors",
             "combination-weight"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "dot-product-both-directions",
@@ -59,7 +59,7 @@
             "dot-product-sum",
             "dot-product-unknown"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         }
       ]
     },
@@ -71,8 +71,8 @@
           "goalIds": [
             "52d2d088-ed2e-5908-9864-e257918a6c49"
           ],
-          "label": "Gleichungen als Geraden und Ebenen deuten und einen gemeinsamen Punkt durch Einsetzen prüfen",
-          "labelEn": "Read equations as lines and planes and check a common point by substitution",
+          "label": "An mindestens einer Geraden durch Einsetzen und an mindestens einer Ebene die Lage des Punktes prüfen und für mindestens eines der beiden Systeme das gemeinsame Urteil begründen",
+          "labelEn": "Check point membership for at least one line by substitution and for at least one plane, and justify the joint conclusion for at least one of the two systems",
           "steps": [
             "row-planar-construction",
             "row-planar-check",
@@ -86,8 +86,8 @@
           "goalIds": [
             "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
           ],
-          "label": "Das System als $A\\mathbf{x} = \\mathbf{b}$ mit Koeffizientenzeilen, Unbekanntenspalte und rechter Seite schreiben",
-          "labelEn": "Write the system as $A\\mathbf{x} = \\mathbf{b}$ with coefficient rows, unknown column and right-hand side",
+          "label": "Aus den Messungen eindeutig $A$ herleiten und das System als $A\\mathbf{x}=\\mathbf{b}$ mit geordneten Koeffizienten, Unbekannten und rechter Seite angeben. Beide Nachweise sind erforderlich.",
+          "labelEn": "Derive $A$ uniquely from the measurements and give the system as $A\\mathbf{x}=\\mathbf{b}$ with ordered coefficients, unknowns and right-hand side. Both demonstrations are required.",
           "steps": [
             "matrix-coefficients",
             "matrix-row-order",
@@ -101,15 +101,15 @@
           "goalIds": [
             "8c747481-401b-5a5d-aaf7-735e7749a2ec"
           ],
-          "label": "Die Lösung als Gewichte der Spalten deuten, die $\\mathbf{b}$ ergeben",
-          "labelEn": "Read the solution as column weights that give $\\mathbf{b}$",
+          "label": "Begründen, warum genau die angegebenen $t$ möglich sind, und den Zusammenhang zwischen Lösbarkeit und passenden Spaltengewichten in mindestens einer Richtung erklären. Eine einzelne passende Spaltensumme allein liefert keine der beiden Begründungen.",
+          "labelEn": "Justify why exactly the stated values of $t$ are possible and explain at least one direction of the link between solvability and suitable column weights. One successful column sum by itself gives neither justification.",
           "steps": [
             "column-vectors",
             "column-weights",
             "column-target",
             "column-interpretation"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "product-by-rows",
@@ -120,10 +120,12 @@
           "labelEn": "Compute $A\\mathbf{v}$ by row dot products and compare with the column calculation",
           "steps": [
             "product-row-setup",
+            "product-column-setup",
             "product-row-values",
+            "product-column-values",
             "product-method-check"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "product-by-columns",
@@ -133,11 +135,13 @@
           "label": "$A\\mathbf{v}$ als gewichtete Summe der Spalten berechnen und mit der Zeilenrechnung abgleichen",
           "labelEn": "Compute $A\\mathbf{v}$ as a weighted column sum and compare with the row calculation",
           "steps": [
+            "product-row-setup",
             "product-column-setup",
+            "product-row-values",
             "product-column-values",
             "product-method-check"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         }
       ]
     },
@@ -158,7 +162,7 @@
             "elimination-triangular-system",
             "elimination-pivot-labels"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.25
         },
         {
           "id": "back-substitution-upward",
@@ -183,9 +187,10 @@
           "label": "Für $s = 5$ unendlich viele Lösungen in beiden Bildern begründen",
           "labelEn": "Explain infinitely many solutions for $s = 5$ in both pictures",
           "steps": [
-            "classification-consistent"
+            "classification-consistent",
+            "classification-elimination-cases"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 1.25
         },
         {
           "id": "no-solution-case",
@@ -195,9 +200,10 @@
           "label": "Für $s \\ne 5$ die Unlösbarkeit in beiden Bildern begründen",
           "labelEn": "Explain why there is no solution for $s \\ne 5$ in both pictures",
           "steps": [
-            "classification-inconsistent"
+            "classification-inconsistent",
+            "classification-elimination-cases"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 1.25
         },
         {
           "id": "second-picture",
@@ -208,9 +214,23 @@
           "labelEn": "Explain both cases of $s$ in both pictures, not in one alone",
           "steps": [
             "classification-consistent",
-            "classification-inconsistent"
+            "classification-inconsistent",
+            "classification-elimination-cases"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 1
+        },
+        {
+          "id": "variant-elimination",
+          "goalIds": [
+            "de79c37e-0a8c-5035-9c66-6e8a74de795c"
+          ],
+          "label": "Die Variante weiter eliminieren und die letzte Gleichung aus konkreten Zeilenumformungen gewinnen",
+          "labelEn": "Continue elimination in the variant and derive the last equation from concrete row operations",
+          "steps": [
+            "classification-missing-pivot",
+            "classification-elimination-cases"
+          ],
+          "partialPoints": 0.75
         }
       ]
     },
@@ -236,8 +256,8 @@
           "goalIds": [
             "ca5fadbe-bc02-5b8f-93f6-260d282567d6"
           ],
-          "label": "Eine Spalte und eine Zeile von $AB$ als Linearkombination aufbauen und eine passende Eingabespalte begründen",
-          "labelEn": "Build a column and a row of $AB$ as combinations and justify a matching input column",
+          "label": "Eine Spalte und eine Zeile von $AB$ als Linearkombinationen aufbauen und die Wahl von $\\mathbf{w}$ mit der geforderten Spaltensumme verknüpfen. Fehlt eine der beiden Sichtweisen oder der Summenbezug, fehlt die gemeinsame Leistung. Der zusätzliche Erklärungssatz wird gesondert bewertet.",
+          "labelEn": "Build a column and a row of $AB$ as linear combinations and connect the choice of $\\mathbf{w}$ to the required column sum. The combined performance is absent if either viewpoint or the link to the sum is missing. The additional sentence of explanation is scored separately.",
           "steps": [
             "by-columns-combination",
             "by-rows-combination",
@@ -251,8 +271,8 @@
           "goalIds": [
             "1e5dd502-17e1-515f-b70a-635c2bbe0f1c"
           ],
-          "label": "$AB$ als Summe von Spalte-mal-Zeile-Produkten schreiben und eine Matrix als Spalte mal Zeile erkennen",
-          "labelEn": "Write $AB$ as a sum of column-times-row products and recognize a column times a row",
+          "label": "$AB$ in drei Spalte-mal-Zeile-Produkte zerlegen, die vorgegebene $2\\times3$-Matrix als Spalte mal Zeile darstellen und diese Darstellung für die vorgegebene $2\\times2$-Matrix mit einem konkreten Zahlenvergleich ausschließen. Die gemeinsame Leistung fehlt, sobald einer der drei Nachweise fehlt.",
+          "labelEn": "Decompose $AB$ into three column-times-row products, factor the given $2\\times3$ matrix as a column times a row and use a specific numerical comparison to show why the given $2\\times2$ matrix has no such factorization. The combined performance is absent if any one of the three demonstrations is missing.",
           "steps": [
             "outer-terms",
             "outer-sum",
@@ -266,8 +286,8 @@
           "goalIds": [
             "2110ccc4-c980-5557-8ed4-ae8c058f107d"
           ],
-          "label": "$M^2$ blockweise in der richtigen Reihenfolge bilden und einen unbekannten Block bestimmen",
-          "labelEn": "Form $M^2$ by blocks in the right order and find an unknown block",
+          "label": "$M^2$ in der richtigen Faktorenfolge blockweise ausrechnen und zeigen, wie der unbekannte Block den oberen rechten Block des Produkts zu null macht",
+          "labelEn": "Evaluate $M^2$ by blocks in the correct factor order and show how the unknown block makes the upper right block of the product zero",
           "steps": [
             "blocks-square",
             "blocks-values",
@@ -285,8 +305,8 @@
           "goalIds": [
             "d78472df-ce6a-5946-a9e8-b03ab6f81082"
           ],
-          "label": "Die beiden Reihenfolgen bei quadratischen Matrizen vergleichen und begründen, wann die Produkte übereinstimmen",
-          "labelEn": "Compare both orders for square matrices and justify when the products agree",
+          "label": "Begründen, wann $HG$ und $GH$ übereinstimmen, für alle anderen Werte von $s$ eine gemeinsame Lösung ausschließen und für den möglichen Fall ein allgemeines $B$ mit Nachweis beider Gleichungen konstruieren",
+          "labelEn": "Justify when $HG$ and $GH$ agree, rule out a common solution for all other values of $s$ and construct a general $B$ for the possible case, proving both equations",
           "steps": [
             "order-products",
             "order-condition",
@@ -364,12 +384,12 @@
           "goalIds": [
             "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089"
           ],
-          "label": "Die Pivots als $D$ abspalten und $A = LDU$ zusammensetzen",
-          "labelEn": "Split off the pivots as $D$ and assemble $A = LDU$",
+          "label": "Die Pivots als $D$ abspalten und die Abspaltung mit der Produktdarstellung von $A$ in der richtigen Reihenfolge verbinden",
+          "labelEn": "Split off the pivots as $D$ and relate that split to the product for $A$ in the correct order",
           "steps": [
             "lu-ldu"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.25
         },
         {
           "id": "lower-factor",
@@ -485,8 +505,8 @@
           "goalIds": [
             "5ea8daa5-6479-510d-9c4d-ba48d7635f63"
           ],
-          "label": "Schnitt und Vereinigung zweier Unterräume untersuchen und passende Geraden durch $\\mathbf{0}$ angeben",
-          "labelEn": "Examine intersection and union of two subspaces and give suitable lines through $\\mathbf{0}$",
+          "label": "Begründen, warum der Schnitt zweier Unterräume ein Unterraum ist und ihre Vereinigung es im Allgemeinen nicht ist, und dies an Ebenen und Geraden untersuchen",
+          "labelEn": "Prove why the intersection of two subspaces is a subspace and why their union need not be, and investigate both operations with planes and lines",
           "steps": [
             "subspace-intersection",
             "subspace-line",
@@ -494,7 +514,7 @@
             "subspace-construct",
             "subspace-zero"
           ],
-          "partialPoints": 0
+          "partialPoints": 1.75
         },
         {
           "id": "column-space-construction",
@@ -542,8 +562,8 @@
           "goalIds": [
             "34155562-0cfc-54e7-b6e4-29b65670497e"
           ],
-          "label": "Den ganzen Nullraum $N(B)$ durch Elimination bestimmen und als Gerade beschreiben",
-          "labelEn": "Find all of $N(B)$ by elimination and describe it as a line",
+          "label": "Den ganzen Nullraum $N(B)$ durch Elimination mit zwei frei wählbaren Parametern bestimmen und alle Lösungen für die rechte Seite $(5,1,-2)$ begründen",
+          "labelEn": "Find the entire nullspace $N(B)$ by elimination with two freely chosen parameters and justify all solutions for the right-hand side $(5,1,-2)$",
           "steps": [
             "nullspace-line"
           ],
@@ -594,7 +614,7 @@
             "reduced-pivots",
             "reduced-backward"
           ],
-          "partialPoints": 0.75
+          "partialPoints": 1.75
         }
       ]
     },
@@ -602,12 +622,25 @@
       "shortKey": "linear-algebra-u5-closing-task-complete-solution",
       "performances": [
         {
+          "id": "solvability-and-family",
+          "goalIds": [
+            "0340b3b5-2b1c-5663-86b5-0ae8033eb626"
+          ],
+          "label": "Für $A$ die notwendige und hinreichende Bedingung an $\\mathbf{b}$ begründen und für $(4,1,5)$ alle Lösungen herleiten",
+          "labelEn": "For $A$, justify the necessary and sufficient condition on $\\mathbf{b}$ and derive all solutions for $(4,1,5)$",
+          "steps": [
+            "complete-condition",
+            "complete-family"
+          ],
+          "partialPoints": 0.75
+        },
+        {
           "id": "solution-structure",
           "goalIds": [
             "0340b3b5-2b1c-5663-86b5-0ae8033eb626"
           ],
-          "label": "Ohne Elimination aus einer Lösung und dem Nullraum alle Lösungen angeben, begründen, dass es keine weiteren gibt, und so über einzelne Vektoren entscheiden",
-          "labelEn": "Without elimination, give all solutions from one solution and the nullspace, justify that there are no others, and decide on that basis about single vectors",
+          "label": "Aus einer Lösung und dem Nullraum ohne Elimination die ganze Lösungsfamilie in beiden Richtungen begründen",
+          "labelEn": "Given one solution and the nullspace, justify the entire solution family in both directions without elimination",
           "steps": [
             "structure-solves",
             "structure-all",
@@ -650,8 +683,8 @@
           "goalIds": [
             "0d15a74e-b8ec-5613-8f6d-371e9ef7229a"
           ],
-          "label": "Abhängigkeit mit einer Kombination zu $\\mathbf{0}$ belegen und Unabhängigkeit über den Nullraum begründen",
-          "labelEn": "Show dependence by a combination giving $\\mathbf{0}$ and independence through the nullspace",
+          "label": "Für die drei gegebenen Spalten durch Elimination den Ausnahmefall mit einer nichttrivialen Nullkombination herleiten und für alle übrigen $k$ den trivialen Kern begründen",
+          "labelEn": "For the three given columns, derive the exceptional case and a nontrivial relation by elimination and justify the trivial kernel for all other $k$",
           "steps": [
             "independence-dependent",
             "independence-other",
@@ -666,8 +699,8 @@
           "goalIds": [
             "d0f11a75-a3a3-59e8-96ee-25af8818b5a2"
           ],
-          "label": "Basen an beiden Eigenschaften prüfen: aufspannen und linear unabhängig sein",
-          "labelEn": "Test bases by both properties: spanning and independence",
+          "label": "Am Paar oder an den vier Vektoren aus Teilaufgabe 2 begründen, welche Basiseigenschaft in $\\mathbf{R}^3$ gilt und welche fehlt",
+          "labelEn": "For the pair or the four vectors in item 2, justify which basis property holds in $\\mathbf{R}^3$ and which fails",
           "steps": [
             "basis-plane",
             "basis-outside",
@@ -682,8 +715,8 @@
           "goalIds": [
             "5f240566-e802-56df-8a49-cb317cf5b360"
           ],
-          "label": "Dimensionen bestimmen und Basisfragen mit der Dimension statt durch Lösen entscheiden",
-          "labelEn": "Find dimensions and settle basis questions by dimension rather than by solving",
+          "label": "Mit der Dimension von $\\mathbf{P}$ begründen, warum $\\mathbf{u}_1+\\mathbf{u}_2$ und $\\mathbf{u}_1-\\mathbf{u}_2$ eine Basis bilden",
+          "labelEn": "Use the dimension of $\\mathbf{P}$ to explain why $\\mathbf{u}_1+\\mathbf{u}_2$ and $\\mathbf{u}_1-\\mathbf{u}_2$ form a basis",
           "steps": [
             "dimension-plane",
             "dimension-basis",
@@ -727,8 +760,8 @@
           "goalIds": [
             "4913d74a-0d6a-585d-9cfa-156828bd6d0c"
           ],
-          "label": "Eine Basis und die Dimension von $N(A)$ bestimmen und mit $n - r$ begründen",
-          "labelEn": "Find a basis and the dimension of $N(A)$ and justify them with $n - r$",
+          "label": "Die Basislösungen von $A$ herleiten, an den freien Koordinaten Unabhängigkeit und Erzeugung zeigen und die Kerndimension $n-r$ begründen",
+          "labelEn": "Derive the special solutions for $A$, show independence and spanning using the free coordinates and justify the nullity $n-r$",
           "steps": [
             "null-basis",
             "null-dimension",
@@ -760,8 +793,8 @@
           "goalIds": [
             "9b60e5d2-d49f-5eaf-81e3-9753b05683f3"
           ],
-          "label": "Eine Basis des Zeilenraums aus $R$ ablesen, begründen und Gewichte an den Pivotspalten ablesen",
-          "labelEn": "Read a row-space basis from $R$, justify it and read weights at the pivot columns",
+          "label": "Die Basis aus $R$ mit dem Nachweis des gleichen Zeilenraums und dem Ablesen der Gewichte für Zeile 2 in den Pivotspalten verbinden. Alle drei Teile sind nötig.",
+          "labelEn": "Connect the basis from $R$ with a proof that the row space is preserved and a reading of the weights for row 2 from the pivot columns. All three parts are required.",
           "steps": [
             "row-reduce",
             "row-same",
@@ -805,8 +838,8 @@
           "goalIds": [
             "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4"
           ],
-          "label": "Eine Basis von $\\mathbf{W}$ begründet angeben und zu einer Basis von $\\mathbf{M}$ ergänzen",
-          "labelEn": "Give a justified basis of $\\mathbf{W}$ and extend it to a basis of $\\mathbf{M}$",
+          "label": "Eine Basis von $\\mathbf W$ begründen und über Schnitt und Dimensionsformel alle Ergänzungen zu einer Basis von $\\mathbf M$ mit $C(A)=C(K)$ bestimmen.",
+          "labelEn": "Justify a basis of $\\mathbf W$ and use the intersection and dimension formula to find all matrices $A$ with $C(A)=C(K)$ that extend it to a basis of $\\mathbf M$.",
           "steps": [
             "matrix-basis",
             "matrix-extend"
@@ -824,15 +857,15 @@
             "sum-dimension",
             "sum-diagonal"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.25
         },
         {
           "id": "rank-one-factors",
           "goalIds": [
             "42c9307e-3f57-5a10-adb2-056a04d1263d"
           ],
-          "label": "$K$ als Spalte mal Zeile schreiben und die vier Unterräume aus den Faktoren ablesen",
-          "labelEn": "Write $K$ as a column times a row and read its four subspaces from the factors",
+          "label": "$K$ als Spalte mal Zeile schreiben und alle vier Unterräume bestimmen. Dazu beide Bildgeraden aus den Faktoren ablesen und beide Kernbedingungen daraus herleiten.",
+          "labelEn": "Write $K$ as a column times a row and determine all four subspaces. Read both image lines from the factors and derive both nullspace conditions from them.",
           "steps": [
             "rank-backward",
             "rank-spaces"
@@ -844,8 +877,8 @@
           "goalIds": [
             "42c9307e-3f57-5a10-adb2-056a04d1263d"
           ],
-          "label": "$G$ als Summe zweier Spalte-mal-Zeile-Produkte schreiben und die Summe prüfen",
-          "labelEn": "Write $G$ as a sum of two column-times-row products and check the sum",
+          "label": "Die Gleichheit von $G$ mit der Summe zweier Außenprodukte nachweisen. Ein einzelner Summand belegt sie nicht.",
+          "labelEn": "Verify that $G$ equals the sum of two outer products. One summand alone does not establish this equality.",
           "steps": [
             "rank-split"
           ],
@@ -861,8 +894,8 @@
           "goalIds": [
             "4980bdc0-004f-595e-bfec-fd8cc9d04514"
           ],
-          "label": "Die Inzidenzmatrix aufstellen und nach dem Erden die Unabhängigkeit der übrigen Spalten begründen",
-          "labelEn": "Build the incidence matrix and justify independence of the remaining columns after grounding",
+          "label": "Die Inzidenzmatrix aufstellen und die Unabhängigkeit der ersten vier Spalten nach dem Erden begründen. Fehlt einer der beiden Nachweise, fehlt die Gesamtleistung. Ohne Erdungsbeweis zählt der vollständige Matrixschritt mit 0,25 Punkten.",
+          "labelEn": "Build the incidence matrix and justify independence of the first four columns after grounding. The joint performance is absent if either part is missing. Without the grounding proof, the complete matrix step earns 0.25 points.",
           "steps": [
             "inc-matrix",
             "inc-ground"
@@ -874,8 +907,8 @@
           "goalIds": [
             "4980bdc0-004f-595e-bfec-fd8cc9d04514"
           ],
-          "label": "$N(A)$ aus den Potentialdifferenzen bestimmen und nach dem Erden die Unabhängigkeit der Spalten begründen",
-          "labelEn": "Find $N(A)$ from the potential differences and justify column independence after grounding",
+          "label": "$N(A)$ aus den Potentialdifferenzen bestimmen und die Unabhängigkeit der ersten vier Spalten nach dem Erden begründen. Fehlt einer der beiden Nachweise, fehlt die Gesamtleistung. Ohne Erdungsbeweis zählt der vollständige Nachweis von Kern und Rang 0,25 Punkte.",
+          "labelEn": "Find $N(A)$ from potential differences and justify independence of the first four columns after grounding. The joint performance is absent if either part is missing. Without the grounding proof, the complete nullspace step including rank earns 0.25 points.",
           "steps": [
             "inc-nullspace",
             "inc-ground"
@@ -913,8 +946,8 @@
           "goalIds": [
             "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
           ],
-          "label": "Die eulersche Formel auf beide Graphen anwenden und die neuen Kanten in Baum- und Kreiskanten aufteilen",
-          "labelEn": "Apply Euler's formula to both graphs and split the new edges into tree and loop edges",
+          "label": "Die eulersche Formel auf beide Graphen anwenden und die Aufteilung der neuen Kanten in Baum- und Kreiskanten anhand der Spannbäume begründen",
+          "labelEn": "Apply Euler’s formula to both graphs and justify the split of the new edges into tree and loop edges using the spanning trees",
           "steps": [
             "tree-euler"
           ],
@@ -930,8 +963,8 @@
           "goalIds": [
             "68515080-0b1c-5a80-9da0-45254a211c8c"
           ],
-          "label": "Zulässige Matrizen $B$ bauen und nachweisen, dass ihre Lösungsmenge genau die vorgegebene Gerade ist",
-          "labelEn": "Build admissible matrices $B$ and prove that their solution set is exactly the given line",
+          "label": "Nachweisen, dass verschiedene Matrizen $B$ genau die vorgegebene Lösungsgerade haben. Der Nachweis fehlt bei nur einer belegten Wahl oder ohne konkrete Matrix.",
+          "labelEn": "Prove that distinct matrices $B$ have exactly the prescribed solution line. This proof is absent if only one choice is verified or none is specified concretely.",
           "steps": [
             "rebuild-choose"
           ],
@@ -942,21 +975,21 @@
           "goalIds": [
             "0203cfa6-afc4-5a18-9ca3-362f85c727c1"
           ],
-          "label": "$\\mathbf{c} = C^{-1}\\mathbf{b}$ allgemein bestimmen und die Lösbarkeitsbedingung aus den Faktoren in beiden Richtungen begründen",
-          "labelEn": "Find $\\mathbf{c} = C^{-1}\\mathbf{b}$ in general and justify the solvability condition from the factors in both directions",
+          "label": "Die Lösbarkeit aus den Faktoren allgemein charakterisieren. Ohne vollständige Herleitung von $\\mathbf{c}=C^{-1}\\mathbf{b}$ oder ohne eine der beiden Beweisrichtungen fehlt der Gesamtnachweis.",
+          "labelEn": "Characterize consistency from the factors for arbitrary right-hand sides. The joint proof is absent if the full derivation of $\\mathbf{c}=C^{-1}\\mathbf{b}$ or either implication is missing.",
           "steps": [
             "factor-general",
             "factor-condition"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0.5
         },
         {
           "id": "solution-through-factors",
           "goalIds": [
             "0203cfa6-afc4-5a18-9ca3-362f85c727c1"
           ],
-          "label": "Die allgemeine Lösung von $B\\mathbf{x} = \\mathbf{b}$ über die Faktoren $C$ und $D$ bestimmen, ohne $CD$ auszumultiplizieren",
-          "labelEn": "Find the complete solution of $B\\mathbf{x} = \\mathbf{b}$ through the factors $C$ and $D$ without multiplying out $CD$",
+          "label": "Die Lösungsfamilie für $(6,-4,11)$ über $C$ und $D$ ohne Ausmultiplizieren von $CD$ herleiten. Sie fehlt auch dann, wenn nur Zwischenvektor und Nullraum vorliegen.",
+          "labelEn": "Derive the solution family for $(6,-4,11)$ through $C$ and $D$ without multiplying out $CD$. The family is absent even if the intermediate vector and nullspace alone are given.",
           "steps": [
             "factor-reason",
             "factor-special",
@@ -972,13 +1005,41 @@
           "goalIds": [
             "dac07628-86fb-5280-8764-a414cc136b59"
           ],
-          "label": "Die falschen Aussagen (b) und (e) mit geprüften Gegenbeispielen widerlegen",
-          "labelEn": "Refute the false statements (b) and (e) with checked counterexamples",
+          "label": "Die Methode des Gegenbeispiels in beiden Fällen (b) und (e) nachweisen. Der gemeinsame Nachweis fehlt, sobald auch nur eine vollständige Widerlegung fehlt.",
+          "labelEn": "Demonstrate the counterexample method in both (b) and (e). This joint performance is absent if even one of the two refutations is missing or incomplete.",
           "steps": [
             "judge-column",
             "judge-four"
           ],
-          "partialPoints": 1.5
+          "partialPoints": 2.25
+        },
+        {
+          "id": "block-transfer",
+          "goalIds": [
+            "0203cfa6-afc4-5a18-9ca3-362f85c727c1"
+          ],
+          "label": "Die Blockzeilenumformung mit $F$ prüfen, ihre Umkehrbarkeit begründen und damit den Nullraum von $M$ auf zwei Kopien von $N(A)$ zurückführen.",
+          "labelEn": "Verify the block row operation with $F$, justify its reversibility and use it to reduce the nullspace of $M$ to two copies of $N(A)$.",
+          "steps": [
+            "factor-condition",
+            "factor-block",
+            "factor-block-special"
+          ],
+          "partialPoints": 0.75
+        },
+        {
+          "id": "incidence-proof",
+          "goalIds": [
+            "dac07628-86fb-5280-8764-a414cc136b59"
+          ],
+          "label": "Für alle Matrizen in (c) die Rangschranke und die Unterraumaussage einschließlich Dimension beweisen. Eine der beiden Begründungen allein genügt nicht.",
+          "labelEn": "Prove the rank bound and the subspace claim including dimension for all matrices in (c). Either argument alone is insufficient.",
+          "steps": [
+            "judge-column",
+            "judge-product",
+            "judge-four"
+          ],
+          "partialPoints": 3
         }
       ]
     },
@@ -1018,8 +1079,8 @@
           "goalIds": [
             "78cd130e-e9fe-5f15-81f9-1291833533fe"
           ],
-          "label": "Begründen, dass der Nullraum zum ganzen Zeilenraum und der linke Nullraum zum ganzen Spaltenraum orthogonal ist",
-          "labelEn": "Show that the nullspace is orthogonal to the whole row space and the left nullspace to the whole column space",
+          "label": "Für jede reelle Matrix beide Orthogonalitäten beweisen (Kern zum ganzen Zeilenraum und linker Kern zum ganzen Spaltenraum). Der Beweis für nur ein Paar reicht nicht aus.",
+          "labelEn": "Prove both orthogonality relations for every real matrix (nullspace to the entire row space and left nullspace to the entire column space). A proof for just one pair is insufficient.",
           "steps": [
             "perp-row",
             "perp-left",
@@ -1070,15 +1131,15 @@
           "steps": [
             "line-error"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0
         },
         {
           "id": "column-space-projection-and-error",
           "goalIds": [
             "9fe43b35-ead9-56c0-b51f-a49955ab9074"
           ],
-          "label": "Projektion und Fehler auf $C(A)$ mit den Normalgleichungen konkret bestimmen und an beiden Spalten prüfen",
-          "labelEn": "Compute the projection onto $C(A)$ and the error using the normal equations and check the error against both columns",
+          "label": "Die eindeutige Lösung der Normalgleichungen nachweisen, Projektion auf $C(A)$ und Fehler berechnen und den Fehler an beiden Spalten prüfen",
+          "labelEn": "Establish the unique solution of the normal equations, compute the projection onto $C(A)$ and the error, and check the error against both columns",
           "steps": [
             "plane-normal",
             "plane-error"
@@ -1129,19 +1190,31 @@
             "ls-minimum",
             "ls-equality"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.5
         },
         {
           "id": "fitted-residual-checks",
           "goalIds": [
             "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
           ],
-          "label": "Fehler der Ausgleichsgerade konkret mit $\\sum e_i = 0$ und $\\sum t_ie_i = 0$ prüfen",
-          "labelEn": "Check the errors of the fitted line with $\\sum e_i = 0$ and $\\sum t_ie_i = 0$",
+          "label": "An den Fehlern der eigenen Ausgleichsgeraden beide Bedingungen $\\sum e_i = 0$ und $\\sum t_i e_i = 0$ konkret prüfen. Eine Probe allein reicht nicht aus.",
+          "labelEn": "Check both $\\sum e_i = 0$ and $\\sum t_i e_i = 0$ numerically on the residuals of the fitted line. One check alone is insufficient.",
           "steps": [
             "fit-sums"
           ],
-          "partialPoints": 1.25
+          "partialPoints": 0.5
+        },
+        {
+          "id": "fit-data-family",
+          "goalIds": [
+            "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+          ],
+          "label": "Aus zwei Vorhersagen alle möglichen Messvektoren mit freien Parametern herleiten und begründen, dass genau diese Messreihen beide Vorhersagen liefern.",
+          "labelEn": "Derive all possible measurement vectors from two predictions using free parameters and prove that exactly these data sets give both predictions.",
+          "steps": [
+            "fit-backward"
+          ],
+          "partialPoints": 0.75
         }
       ]
     },
@@ -1153,26 +1226,39 @@
           "goalIds": [
             "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
           ],
-          "label": "$Q$ zur orthogonalen Matrix ergänzen, mit $Q^{-1} = Q^{\\mathrm T}$ lösen und ein Gewicht per Skalarprodukt bestimmen",
-          "labelEn": "Complete $Q$ to an orthogonal matrix, solve with $Q^{-1} = Q^{\\mathrm T}$ and find a weight by one dot product",
+          "label": "$Q$ begründet zur orthogonalen Matrix ergänzen, mit ihren orthonormalen Spalten alle drei Lösungskoordinaten begründet bestimmen und $w_3$ mit einem Skalarprodukt gewinnen. Fehlt einer der drei Nachweise, fehlt die gemeinsame Leistung.",
+          "labelEn": "Justify the completion of $Q$ to an orthogonal matrix, justify all three solution coordinates using its orthonormal columns and obtain $w_3$ with one dot product. The combined performance is absent if any one demonstration is missing.",
           "steps": [
             "onc-backward",
             "onc-inverse",
             "onc-weight"
           ],
-          "partialPoints": 1.5
+          "partialPoints": 1
         },
         {
           "id": "projector-column-from-components",
           "goalIds": [
             "d7420c0d-a0b1-547f-aadb-55047cc51350"
           ],
-          "label": "Komponenten des ersten Koordinatenvektors längs $\\mathbf{q}_1$ und $\\mathbf{q}_2$ zur ersten Spalte von $P$ zusammensetzen",
-          "labelEn": "Combine the components of the first coordinate vector along $\\mathbf{q}_1$ and $\\mathbf{q}_2$ into column 1 of $P$",
+          "label": "Die erste Spalte von $P$ aus beiden hergeleiteten Komponenten von $\\mathbf{e}_1$ entlang $\\mathbf{q}_1$ und $\\mathbf{q}_2$ zusammensetzen. Die Gewichte allein zeigen diese Anwendung nicht.",
+          "labelEn": "Build the first column of $P$ from both derived components of $\\mathbf{e}_1$ along $\\mathbf{q}_1$ and $\\mathbf{q}_2$. The weights alone do not show this application.",
           "steps": [
             "onp-column"
           ],
-          "partialPoints": 1
+          "partialPoints": 0.5
+        },
+        {
+          "id": "projected-data-family",
+          "goalIds": [
+            "d7420c0d-a0b1-547f-aadb-55047cc51350"
+          ],
+          "label": "Aus Steigung und Längenquadrat alle möglichen Höhenvektoren der Ausgleichsgeraden herleiten. Alle passenden Messreihen mit freien Parametern angeben und begründen, dass genau diese Messreihen beide Vorgaben erfüllen.",
+          "labelEn": "Derive all possible vectors of fitted heights from the slope and squared length. Give all possible measurement vectors using free parameters and prove that exactly these vectors satisfy both conditions.",
+          "steps": [
+            "onp-length",
+            "onp-backward"
+          ],
+          "partialPoints": 0.5
         }
       ]
     },
@@ -1191,7 +1277,7 @@
             "gs-third",
             "gs-unit"
           ],
-          "partialPoints": 0
+          "partialPoints": 1
         },
         {
           "id": "triangular-factor",
@@ -1204,20 +1290,20 @@
             "qr-r",
             "qr-scale"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0.5
         },
         {
           "id": "triangular-least-squares",
           "goalIds": [
             "7c59107d-6dfb-596a-9d7c-9532891b36ed"
           ],
-          "label": "$R\\hat{\\mathbf{x}} = Q^{\\mathrm T}\\mathbf{d}$ herleiten und durch Rückwärtseinsetzen lösen",
-          "labelEn": "Derive $R\\hat{\\mathbf{x}} = Q^{\\mathrm T}\\mathbf{d}$ and solve it by back substitution",
+          "label": "Die Ausgleichslösung aus $A=QR$ gewinnen. Der gemeinsame Nachweis fehlt, wenn die Herleitung von $R\\hat{\\mathbf{x}}=Q^{\\mathrm T}\\mathbf d$ oder das Rückwärtseinsetzen am konkreten System bis zur ersten Zeile fehlt. Das vollständig hergeleitete, ungelöste System ist der stärkste Teilnachweis.",
+          "labelEn": "Obtain the least squares solution from $A=QR$. The joint demonstration is absent if either the derivation of $R\\hat{\\mathbf{x}}=Q^{\\mathrm T}\\mathbf d$ or back substitution through the first row of the concrete system is missing. The fully derived but unsolved system earns the most credit possible without this demonstration.",
           "steps": [
             "qr-derive",
             "qr-least"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 1.5
         }
       ]
     },
@@ -1269,7 +1355,8 @@
           "label": "$\\det N$ als Summe der vorzeichenbehafteten Terme der Leibniz-Formel bilden",
           "labelEn": "Assemble $\\det N$ as the sum of the signed terms of the big formula",
           "steps": [
-            "big-value"
+            "big-value",
+            "big-backward"
           ],
           "partialPoints": 0.5
         }
@@ -1320,8 +1407,8 @@
           "goalIds": [
             "7436cd38-d45c-556a-a5f2-232db16f5dc4"
           ],
-          "label": "Begründen, warum die cramersche Regel $x_3$ liefert",
-          "labelEn": "Explain why Cramer's rule gives $x_3$",
+          "label": "Begründen, warum die cramersche Regel $x_3$ für jede rechte Seite liefert",
+          "labelEn": "Explain why Cramer's rule gives $x_3$ for any right-hand side",
           "steps": [
             "cramer-reason"
           ],
@@ -1332,8 +1419,8 @@
           "goalIds": [
             "7436cd38-d45c-556a-a5f2-232db16f5dc4"
           ],
-          "label": "$x_3$ und $x_1$ mit ihren Ersatzdeterminanten berechnen und die Regel für $x_3$ begründen",
-          "labelEn": "Compute $x_3$ and $x_1$ with their replacement determinants and justify the rule for $x_3$",
+          "label": "$x_3$ und $x_1$ mit ihren Ersatzdeterminanten berechnen und die Regel für $x_3$ bei beliebiger rechter Seite begründen",
+          "labelEn": "Compute $x_3$ and $x_1$ with their replacement determinants and justify the rule for $x_3$ for any right-hand side",
           "steps": [
             "cramer-x3",
             "cramer-x1",
@@ -1366,8 +1453,8 @@
           "goalIds": [
             "30cb20ef-76da-5c34-a777-fe936c986660"
           ],
-          "label": "Eigenvektoren der Rang-eins-Abbildung $M$ aus ihrer Wirkung bestimmen",
-          "labelEn": "Find the eigenvectors of the rank-one map $M$ from its action",
+          "label": "Aus der Wirkung von $M$ die Bildrichtung als Eigenrichtung begründen und zwei unabhängige Kernrichtungen bestimmen",
+          "labelEn": "Use the action of $M$ to justify the image direction as an eigendirection and find two independent kernel directions",
           "steps": [
             "eig-rank-u",
             "eig-rank-plane"
@@ -1391,8 +1478,8 @@
           "goalIds": [
             "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
           ],
-          "label": "Nullstellen der charakteristischen Gleichung über Nullräume zu Eigenpaaren verbinden",
-          "labelEn": "Link the roots of the characteristic equation to eigenpairs through nullspaces",
+          "label": "Mindestens eine Nullstelle der charakteristischen Gleichung mit einer nachgewiesenen Nullraumrichtung zu einem Eigenpaar verbinden",
+          "labelEn": "Link at least one root of the characteristic equation to a verified nullspace direction to obtain an eigenpair",
           "steps": [
             "char-poly",
             "char-vectors"
@@ -1404,21 +1491,21 @@
           "goalIds": [
             "28654f60-be3f-51e6-aeec-0d35aa63bb07"
           ],
-          "label": "In den $2 \\times 2$-Umkehrfragen Eigenwerte und Eintrag aus Spur und Determinante bestimmen",
-          "labelEn": "Find the eigenvalues and the entry from trace and determinant in the $2 \\times 2$ reverse questions",
+          "label": "Aus Spur, Determinante und dem Eigenwert $8$ eine Beziehung herleiten, die $b$ eindeutig festlegt",
+          "labelEn": "Use trace, determinant and eigenvalue $8$ to derive a relation determining $b$ uniquely",
           "steps": [
             "trace-pair",
             "trace-backward"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.25
         },
         {
           "id": "shift-by-ci",
           "goalIds": [
             "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
           ],
-          "label": "Eigenwerte und Eigenvektoren von $B_{-2} + 4I$ durch Verschieben angeben und begründen",
-          "labelEn": "Give and justify the eigenvalues and eigenvectors of $B_{-2} + 4I$ by the shift",
+          "label": "An der Verschiebung von $B_{-2}$ um $4I$ begründen, warum zur selben Eigenrichtung der um $4$ erhöhte Eigenwert gehört",
+          "labelEn": "For the shift from $B_{-2}$ to $B_{-2}+4I$, justify why the same eigendirection has its eigenvalue increased by $4$",
           "steps": [
             "shift-values",
             "shift-vectors"
@@ -1430,8 +1517,8 @@
           "goalIds": [
             "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
           ],
-          "label": "Zwei Paare mit gleichen Einzelspektren und nachweislich verschiedenen Summenspektren vergleichen",
-          "labelEn": "Compare two pairs with equal single spectra and verified different sum spectra",
+          "label": "Das nachgewiesene Gegenbeispiel mit einem zweiten Paar gleicher Einzelspektren vergleichen und den Unterschied der Summenspektren belegen",
+          "labelEn": "Compare the verified counterexample with a second pair with matching individual spectra and establish that the sum spectra differ",
           "steps": [
             "shift-reason"
           ],
@@ -1442,8 +1529,8 @@
           "goalIds": [
             "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
           ],
-          "label": "$F$ und $G$ mit einem Summeneigenwert außerhalb von $2$, $3$, $4$ prüfen und mit einem zweiten Paar vergleichen",
-          "labelEn": "Verify $F$ and $G$ with a sum eigenvalue outside $2$, $3$, $4$ and compare them with a second pair",
+          "label": "Für $F$ und $G$ jeweils die Eigenwerte $1,2$ und für $F+G$ einen Eigenwert außerhalb von $\\{2,3,4\\}$ nachweisen",
+          "labelEn": "Verify that $F$ and $G$ each have eigenvalues $1,2$ and that $F+G$ has an eigenvalue outside $\\{2,3,4\\}$",
           "steps": [
             "shift-pair",
             "shift-reason"
@@ -1463,17 +1550,19 @@
           "label": "Beide Hindernisse für eine reelle Eigenbasis an den Daten nachweisen und vergleichen",
           "labelEn": "Establish and compare both obstructions to a real eigenbasis from the data",
           "steps": [
-            "rep-geometric"
+            "rot-none",
+            "rep-geometric",
+            "diag-decide"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 1
         },
         {
           "id": "checked-diagonalization",
           "goalIds": [
             "c5edbcd4-7568-569a-9981-682d356c0f13"
           ],
-          "label": "$A = S\\Lambda S^{-1}$ mit zwei geprüften Eigenrichtungen zu den Faktoren $2$ und $3$ nachweisen",
-          "labelEn": "Establish $A = S\\Lambda S^{-1}$ with two checked eigendirections for the factors $2$ and $3$",
+          "label": "Für beide Spalten von $S$ ohne $S^{-1}$ die Zuordnung zu den Eigenwerten $2$ und $3$ an $A$ prüfen",
+          "labelEn": "Check both columns of $S$ against $A$ for the matching eigenvalues $2$ and $3$ without using $S^{-1}$",
           "steps": [
             "diag-check"
           ],
@@ -1487,7 +1576,9 @@
           "label": "$A^k$ für allgemeines $k$ als konkrete Matrix aus den Eigenwerten herleiten",
           "labelEn": "Derive $A^k$ for general $k$ as a concrete matrix from the eigenvalues",
           "steps": [
-            "pow-formula"
+            "pow-formula",
+            "pow-entry",
+            "pow-steady"
           ],
           "partialPoints": 0.25
         },
@@ -1496,8 +1587,8 @@
           "goalIds": [
             "c2835cd9-1fa9-572f-b063-16375517c62b"
           ],
-          "label": "$A^k$ konkret herleiten und für den Eintrag von $A^5$ und den Grenzwert von $(cA)^k$ nutzen",
-          "labelEn": "Derive $A^k$ concretely and use it for the entry of $A^5$ and the limit of $(cA)^k$",
+          "label": "Am positiven Rand von $(cA)^k$ begründen, welcher Eigenanteil verschwindet und welcher erhalten bleibt",
+          "labelEn": "Justify which eigenmode vanishes and which persists at the positive boundary for $(cA)^k$",
           "steps": [
             "pow-formula",
             "pow-entry",
@@ -1510,8 +1601,8 @@
           "goalIds": [
             "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
           ],
-          "label": "$y_k$ aus den beiden Anfangsmoden herleiten und damit $y_{10}$ berechnen",
-          "labelEn": "Derive $y_k$ from the two initial modes and compute $y_{10}$ with it",
+          "label": "Für den gegebenen Start beide Eigenanteile bis zum allgemeinen Schritt $k$ entwickeln und so die Folge bestimmen",
+          "labelEn": "Evolve both eigenmodes of the given start to general step $k$ to determine the sequence",
           "steps": [
             "de-formula"
           ],
@@ -1556,7 +1647,9 @@
           "label": "$U_n$ der Familie mit geänderter Ecke über eine Kofaktorrelation und die Eigenmoden lösen",
           "labelEn": "Solve $U_n$ of the family with the changed corner through a cofactor relation and the eigenmodes",
           "steps": [
-            "rec-corner-split"
+            "rec-corner",
+            "rec-corner-split",
+            "rec-corner-growth"
           ],
           "partialPoints": 0.25
         },
@@ -1596,9 +1689,10 @@
           "labelEn": "Trace $\\det(G^{\\mathrm T}G)$ and $|\\det K|$ back to the orthogonal lengths through $QR$",
           "steps": [
             "vol-gram",
+            "vol-height",
             "vol-qr"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 1
         }
       ]
     },
@@ -1623,12 +1717,13 @@
           "goalIds": [
             "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
           ],
-          "label": "$d\\mathbf{u}/dt = A\\mathbf{u}$ zum Anfangswert $\\mathbf{u}(0) = (4, 1)$ lösen: beide Gewichte, beide Komponenten und ihr Grenzwert",
-          "labelEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ from $\\mathbf{u}(0) = (4, 1)$: both weights, both components and their limit",
+          "label": "Für $(4,1)$ beide Gewichte, beide Komponenten und den Grenzwert der Lösung von $\\mathbf{u}'=A\\mathbf{u}$ herleiten und begründen, für welche Starts $(c,2)$ die Lösung auf einer Ursprungsgeraden bleibt",
+          "labelEn": "Derive both weights, both components and the limit of the solution of $\\mathbf{u}'=A\\mathbf{u}$ from $(4,1)$ and prove which initial vectors $(c,2)$ give solutions that stay on a line through the origin",
           "steps": [
-            "sys-solution"
+            "sys-solution",
+            "sys-line"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0.5
         },
         {
           "id": "matrix-exponential-entries",
@@ -1688,8 +1783,8 @@
           "goalIds": [
             "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
           ],
-          "label": "Den erwarteten Bestandsvektor $\\mathbf{u}_k$ für jedes $k$ aus dem Start $\\mathbf{u}_0 = (300, 900)$ herleiten",
-          "labelEn": "Derive the expected-count vector $\\mathbf{u}_k$ for every $k$ from the start $\\mathbf{u}_0 = (300, 900)$",
+          "label": "Für alle zulässigen $a,f$ den erwarteten Bestandsvektor $\\mathbf{u}_k$ aus $\\mathbf{u}_0=(300,900)$ herleiten und alle Paare bestimmen, die den stationären Anteil $2/3$ in Hill und $h_2=780$ ergeben",
+          "labelEn": "Derive the expected-count vector $\\mathbf{u}_k$ from $\\mathbf{u}_0=(300,900)$ for all admissible $a,f$ and find all pairs giving a stationary share of $2/3$ at Hill and $h_2=780$",
           "steps": [
             "chain-uk"
           ],
@@ -1842,8 +1937,8 @@
           "goalIds": [
             "dc750adf-de41-529b-8eb0-cd96d85253dc"
           ],
-          "label": "$A = U\\Sigma V^{\\mathrm T}$ mit gepaarten orthonormalen Singulärvektoren konkret bestimmen und an einer Spalte prüfen",
-          "labelEn": "Find $A = U\\Sigma V^{\\mathrm T}$ concretely with paired orthonormal singular vectors and check it on one column",
+          "label": "Für $A=U\\Sigma V^{\\mathrm T}$ beide Orthonormalbasen und die Streckungen bestimmen und die Zuordnung einschließlich der Vorzeichen durch die Wirkung von $A$ auf die Spalten belegen",
+          "labelEn": "For $A=U\\Sigma V^{\\mathrm T}$, find both orthonormal bases and the stretches and justify the pairing, including signs, by the action of $A$ on the columns",
           "steps": [
             "sv-factor"
           ],
@@ -1867,7 +1962,7 @@
             "099771da-10b1-57e1-9948-019c9341be2f"
           ],
           "label": "Eine Matrix $C$ vom Rang $2$ mit den Singulärwerten $6$ und $3$ und dem linken Nullraum durch $(8, 9, 12)$ konstruieren und prüfen",
-          "labelEn": "Construct and check a rank-two $C$ with the singular values $6$ and $3$ and the left nullspace through $(8, 9, 12)$",
+          "labelEn": "Construct and check a matrix $C$ of rank $2$ with the singular values $6$ and $3$ and the left nullspace through $(8, 9, 12)$",
           "steps": [
             "fs-build"
           ],
@@ -1910,7 +2005,8 @@
           "label": "Die Matrix von $G$ in den Basen $E_{11}, E_{12}, E_{21}, E_{22}$ und $\\mathbf{z}_1, \\mathbf{z}_2$ vollständig herleiten",
           "labelEn": "Derive the whole matrix of $G$ in the bases $E_{11}, E_{12}, E_{21}, E_{22}$ and $\\mathbf{z}_1, \\mathbf{z}_2$",
           "steps": [
-            "mat-matrix"
+            "mat-matrix",
+            "mat-outputs"
           ],
           "partialPoints": 0.75
         },
@@ -1925,6 +2021,55 @@
             "mat-new"
           ],
           "partialPoints": 0.75
+        },
+        {
+          "id": "basis-images-and-consistency",
+          "goalIds": [
+            "9d5cda6e-e53f-59ae-887e-256de2f51f11"
+          ],
+          "label": "Basisbilder auf einen Vektor anwenden und für abhängige Eingaben die möglichen Bilder samt Existenz der Abbildung begründen",
+          "labelEn": "Apply basis images to a vector and justify which images of dependent inputs are possible and why the map exists",
+          "steps": [
+            "lin-standard",
+            "lin-coords",
+            "lin-value",
+            "lin-consistent",
+            "lin-possible"
+          ],
+          "partialPoints": 1.75
+        },
+        {
+          "id": "kernel-and-composition",
+          "goalIds": [
+            "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+          ],
+          "label": "Die Darstellung von $G$ anwenden, eine Kernbasis samt Dimension herleiten und die Verkettung mit $S$ in passenden Koordinaten bilden",
+          "labelEn": "Apply the matrix of $G$, derive a kernel basis and its size and compose with $S$ in matching coordinates",
+          "steps": [
+            "mat-matrix",
+            "mat-outputs",
+            "mat-use",
+            "mat-null",
+            "mat-compose"
+          ],
+          "partialPoints": 1.75
+        },
+        {
+          "id": "basis-change-and-reconstruction",
+          "goalIds": [
+            "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+          ],
+          "label": "Den Basiswechsel anwenden, Spur und Determinante erklären, eine Eigenbasis finden und Matrizen und Koordinaten zurückrechnen",
+          "labelEn": "Apply the change of basis, explain trace and determinant, find an eigenbasis, recover a standard matrix and convert coordinates between bases",
+          "steps": [
+            "mat-new",
+            "mat-image",
+            "mat-similar",
+            "mat-eigen",
+            "mat-backward",
+            "mat-bases"
+          ],
+          "partialPoints": 2
         }
       ]
     },
@@ -1936,8 +2081,8 @@
           "goalIds": [
             "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
           ],
-          "label": "In der orthogonalen Basis die zwei zu behaltenden Koeffizienten über die quadrierten Längen der Anteile begründet wählen",
-          "labelEn": "In the orthogonal basis, choose the two coefficients to keep from the squared lengths of the pieces, with the reason",
+          "label": "In der orthogonalen Basis ein konkretes Paar wählen und mit den quadrierten Längen der Anteile oder durch einen gleichwertigen Fehlervergleich als optimal nachweisen",
+          "labelEn": "In the orthogonal basis, choose a specific pair and prove it optimal using the squared lengths of the pieces or an equivalent error comparison",
           "steps": [
             "comp-orth-keep"
           ],
@@ -1960,8 +2105,8 @@
           "goalIds": [
             "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
           ],
-          "label": "Mit dem Kreuzterm $120$ erklären, warum der Fehler $381$ und nicht $261$ ist und warum orthogonale Basen keine Kreuzterme haben",
-          "labelEn": "Explain with the cross term $120$ why the error is $381$ and not $261$, and why orthogonal bases have no cross terms",
+          "label": "Den Kreuzterm $120$ für die Differenz zwischen $381$ und $261$ rechnerisch belegen und erklären, warum er in der orthogonalen Basis entfällt",
+          "labelEn": "Show how the cross term $120$ accounts for the difference between $381$ and $261$ and explain why it vanishes in the orthogonal basis",
           "steps": [
             "comp-single",
             "comp-why"
@@ -2002,12 +2147,13 @@
           "goalIds": [
             "ba4e43fb-ca69-545c-b20d-5821e155e99c"
           ],
-          "label": "Die Wirkung von $C^+$ auf beliebige Daten herleiten und für $\\mathbf{d}$ die Vorhersage, das senkrechte Residuum und die eindeutige Lösung kleinster Norm begründen",
-          "labelEn": "Derive the action of $C^+$ on arbitrary data and justify the prediction, perpendicular residual and unique minimum-norm least-squares solution for $\\mathbf{d}$",
+          "label": "Die hergeleitete allgemeine Wirkung von $C^+$ mit der Vorhersage, dem senkrechten Residuum und dem Beweis der eindeutigen Lösung kleinster Norm für $\\mathbf{d}$ verbinden",
+          "labelEn": "Connect the derived general action of $C^+$ with the prediction, perpendicular residual and proof of the unique minimum-norm least-squares solution for $\\mathbf{d}$",
           "steps": [
+            "pinv-matrix",
             "pinv-solve"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 2
         }
       ]
     },
@@ -2031,25 +2177,23 @@
           "goalIds": [
             "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
           ],
-          "label": "Mit $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ rechnen: Längen, Orthogonalität, Projektion und $\\lvert\\lambda\\rvert = 1$ für das unitäre $V$",
-          "labelEn": "Work with $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$: lengths, orthogonality, projection and $\\lvert\\lambda\\rvert = 1$ for the unitary $V$",
+          "label": "Das komplexe Skalarprodukt bei $\\mathbf{x}$ und $\\mathbf{y}$ auswerten oder für $c$ eine konkrete Gleichung daraus aufstellen",
+          "labelEn": "Evaluate the complex inner product of $\\mathbf{x}$ and $\\mathbf{y}$ or set up a specific equation for $c$ from it",
           "steps": [
             "cv-orth",
-            "cv-backward",
-            "cv-project",
-            "un-eigen"
+            "cv-backward"
           ],
           "partialPoints": 0.25
         },
         {
-          "id": "build-unitary-matrices",
+          "id": "complex-eigenvectors",
           "goalIds": [
             "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
           ],
-          "label": "Die unitären Matrizen $V$ und $W$ aus der Orthogonalitätsbedingung ihrer Spalten konstruieren",
-          "labelEn": "Construct the unitary matrices $V$ and $W$ from the orthogonality condition of their columns",
+          "label": "Zu einem nichtreellen Eigenwert der reellen Matrix $R$ einen Eigenvektor in $\\mathbf{C}^2$ bestimmen und belegen",
+          "labelEn": "Find and justify an eigenvector in $\\mathbf{C}^2$ for a nonreal eigenvalue of the real matrix $R$",
           "steps": [
-            "un-backward"
+            "cv-eigen"
           ],
           "partialPoints": 0.25
         },
@@ -2058,8 +2202,8 @@
           "goalIds": [
             "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
           ],
-          "label": "$V^{-1}$ und $W^{-1}$ ohne Elimination als konjugiert Transponierte angeben und damit $W\\mathbf{x} = (7, 7i)$ lösen",
-          "labelEn": "Give $V^{-1}$ and $W^{-1}$ as conjugate transposes without elimination and solve $W\\mathbf{x} = (7, 7i)$ with them",
+          "label": "$V^{-1}$ aus der Unitarität ohne Elimination als konjugiert Transponierte angeben und damit $V\\mathbf{s} = (7, 7i)$ lösen",
+          "labelEn": "Give $V^{-1}$ from unitarity as the conjugate transpose without elimination and solve $V\\mathbf{s} = (7, 7i)$ with it",
           "steps": [
             "un-inverse"
           ],
@@ -2075,7 +2219,7 @@
           "steps": [
             "he-orth"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0.5
         }
       ]
     },
@@ -2164,12 +2308,32 @@
           "goalIds": [
             "ae0c2615-ca17-54bd-911f-55202d1046d8"
           ],
-          "label": "Gepaarte Orthonormalbasen konstruieren, in denen $T$ die Matrix $\\Sigma_N$ hat, und sie vom Fall einer einzigen Basis abgrenzen",
-          "labelEn": "Construct the paired orthonormal bases in which $T$ has the matrix $\\Sigma_N$, and set them apart from a single basis",
+          "label": "Für $N$ konkrete gepaarte Orthonormalbasen konstruieren und beide Bildgleichungen $Nv_j=\\sigma_j u_j$ nachweisen",
+          "labelEn": "Construct specific paired orthonormal bases for $N$ and establish both image equations $Nv_j=\\sigma_j u_j$",
           "steps": [
-            "bas-sigma"
+            "bas-none",
+            "bas-sigma",
+            "bas-similar",
+            "bas-inverse",
+            "bas-pinv"
           ],
-          "partialPoints": 0.75
+          "partialPoints": 2
+        },
+        {
+          "id": "common-basis-distinction-for-n",
+          "goalIds": [
+            "ae0c2615-ca17-54bd-911f-55202d1046d8"
+          ],
+          "label": "An $N$ begründen, warum die Diagonaldarstellung mit zwei Singulärbasen durch keinen gemeinsamen Basiswechsel entsteht",
+          "labelEn": "Prove for $N$ why no common change of basis gives the diagonal representation obtained with two singular bases",
+          "steps": [
+            "bas-none",
+            "bas-sigma",
+            "bas-similar",
+            "bas-inverse",
+            "bas-pinv"
+          ],
+          "partialPoints": 5
         },
         {
           "id": "pseudoinverse-in-reversed-bases",

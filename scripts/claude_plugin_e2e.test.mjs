@@ -132,6 +132,15 @@ test('negative controls: each broken fact fails its own check', () => {
   expectFailure(run => { run.events.splice(4, 0, { type: 'tool', turnId: 'start', source: 'foreign', name: 'mcp__claude_ai_skillpilot__set_skillpilot_mastery', input: {}, completed: true }) }, 'tools-known')
   expectFailure(run => { run.events[2].input.file_path = '/home/someone/.claude/CLAUDE.md' }, 'host-read-inside-plugin')
   expectFailure(run => { run.events[2].input.file_path = `${PLUGIN}/../secret` }, 'host-read-inside-plugin')
+  // A stored connector result counts only at the path the host named, and only after it named it.
+  const stored = '/home/someone/.claude/projects/-w/s/tool-results/toolu_1.json'
+  const read = path => ({ type: 'tool', turnId: 'start', source: 'host', name: 'Read', input: { file_path: path }, completed: true })
+  const context = run => run.events.findIndex(event => event.source === 'skillpilot')
+  const storedRead = (run, path) => { const at = context(run); run.events[at].storedResultPath = stored; run.events.splice(at + 1, 0, read(path)) }
+  assert.ok(!failuresOf(journey, run => storedRead(run, stored)).includes('host-read-inside-plugin'))
+  expectFailure(run => storedRead(run, stored.replace('toolu_1', 'toolu_2')), 'host-read-inside-plugin')
+  expectFailure(run => run.events.splice(context(run) + 1, 0, read(stored)), 'host-read-inside-plugin')
+  expectFailure(run => { const at = context(run); run.events[at].storedResultPath = stored; run.events.splice(at, 0, read(stored)) }, 'host-read-inside-plugin')
   expectFailure(run => { run.events.splice(1, 1) }, 'skill-loaded-first-turn')
   expectFailure(run => { run.events[1].turnId = 'learn'; run.events.splice(6, 0, run.events.splice(1, 1)[0]) }, 'skill-loaded-first-turn')
   expectFailure(run => { [run.events[3], run.events[6]] = [run.events[6], run.events[3]] }, 'first-connector-tool')
@@ -284,6 +293,22 @@ test('host stream events become the checked event model', () => {
   // A second init of the same process must not replace the first host description.
   collector.push({ type: 'system', subtype: 'init', model: 'other' }, 't2')
   assert.equal(collector.host.model, 'claude-opus-5-5')
+})
+
+test('the path of a stored result comes only from the host notice at the start of a connector result', () => {
+  const path = '/home/someone/.claude/projects/-w/s/tool-results/toolu_1.json'
+  const notice = `<persisted-output>\nOutput too large (168.9KB). Full output saved to: ${path}\n\nPreview (first 2KB):\n[]`
+  const storedPath = (name, content) => {
+    const collector = createEventCollector('skillpilot-coach')
+    collector.push({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 'u', name, input: {} }] } }, 't1')
+    collector.push({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'u', content }] } }, 't1')
+    return collector.events[0].storedResultPath
+  }
+  const connector = 'mcp__plugin_skillpilot-coach_skillpilot__get_skillpilot_coach_context'
+  assert.equal(storedPath(connector, notice), path)
+  assert.equal(storedPath(connector, JSON.stringify({ note: notice })), undefined)
+  assert.equal(storedPath(connector, notice.replace(path, '/etc/passwd')), undefined)
+  assert.equal(storedPath('mcp__other__tool', notice), undefined)
 })
 
 test('a coach context keeps what it offers next, so a check can tell the backend\'s AutoPilot choice from the coach\'s', () => {

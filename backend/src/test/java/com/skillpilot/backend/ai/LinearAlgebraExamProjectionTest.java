@@ -36,7 +36,7 @@ class LinearAlgebraExamProjectionTest {
             var task = english ? exam.getTaskContentEn() : exam.getTaskContent();
             // The two blocks on bases and the four subspaces explain what a pass proves before giving the mark.
             var subject = description.split(
-                    " Beim Bestehen | Passing establishes | Die Bestehensgrenze | The pass mark ", 2)[0];
+                    " (?:Beim|Zum) Bestehen | Passing establishes | Die Bestehensgrenze | The pass mark | You need 8 out of 10 points ", 2)[0];
             assertThat(subject).isNotBlank();
             var summary = frontierGoal(goal, false);
             var active = frontierGoal(goal, true);
@@ -57,7 +57,7 @@ class LinearAlgebraExamProjectionTest {
             assertThat(authoredMath(shown.getTaskContent())).as("%s (%s)", title, language)
                     .isEqualToNormalizingWhitespace(task);
             assertThat(shown.getScoring().getMaxPoints()).isEqualTo(exam.getScoring().getMaxPoints());
-            assertThat(mapper.writeValueAsString(state)).doesNotContain("Bestehensgrenze", "pass mark",
+            assertThat(mapper.writeValueAsString(state)).doesNotContain("Bestehensgrenze", "pass mark", "points to pass",
                     "passingPoints", "solutionContent", "\"steps\"");
         }
     }

@@ -148,9 +148,18 @@ test('formulas are compared without their typesetting, systems line by line, and
   assert.deepEqual(mathSnippets('$x$ und $\\mathbf{p} = (1, 3, -2)$ und $$3\\mathbf{p} - 2\\mathbf{q}$$'), ['p=(1,3,-2)', '3p-2q'])
   assert.deepEqual(mathSnippets('$$\\begin{aligned} 2x - y &= 0 \\\\ -x + 2y &= 3 \\end{aligned}$$'), ['2x-y=0', '-x+2y=3'])
   assert.equal(snippetShare(['p=(1,3,-2)', '3p-2q'], 'Berechne $\\mathbf p=(1,\\,3,\\,-2)$ und $3\\vec{p} − 2\\vec{q}$.'), 1)
+  // "\ " is a space in TeX, as in "(1 + i,\ 2)"; another entry is another vector.
+  assert.equal(snippetShare(['x=(1+i,2-i,3i)'], 'Gegeben sei $\\mathbf{x} = (1 + i,\\ 2 - i,\\ 3i)$.'), 1)
+  assert.equal(snippetShare(['x=(1+i,2-i,3i)'], 'Gegeben sei $\\mathbf{x} = (1 + i,\\ 2 + i,\\ 3i)$.'), 0)
   assert.equal(snippetShare(['2x-y=0', '-x+2y=3'], 'Löse $2x - y = 0$ und $-x + 2y = 3$.'), 1)
   assert.equal(snippetShare(['p=(1,3,-2)', '3p-2q'], 'Berechne $p$.'), 0)
   assert.equal(snippetShare([], 'egal'), 0)
+  // A TeX table shown as a Markdown table is the same table; a missing or changed row is not.
+  const table = mathSnippets('$$\\begin{array}{c|c} \\mathbf{x} & A\\mathbf{x} \\\\ \\hline (2, 0, 0) & (4, 0, 4) \\\\ (1, 1, 0) & (2, 1, 4) \\end{array}$$')
+  assert.deepEqual(table, ['xax', '(2,0,0)(4,0,4)', '(1,1,0)(2,1,4)'])
+  assert.equal(snippetShare(table, '| **x** | A**x** |\n|---|---|\n| (2, 0, 0) | (4, 0, 4) |\n| (1, 1, 0) | (2, 1, 4) |'), 1)
+  assert.equal(snippetShare(table, '| $\\mathbf{x}$ | $A\\mathbf{x}$ |\n|:--|--:|\n| $(2, 0, 0)$ | $(4, 0, 4)$ |\n| $(1, 1, 0)$ | $(2, 1, 5)$ |'), 2 / 3)
+  assert.equal(snippetShare(mathSnippets('$|\\det A| = 2$'), 'Zeige $|\\det A| = 2$.'), 1)
   // The same formulas written with Unicode symbols count as shown; the notation is a finding of its own.
   const unicodeTask = mathSnippets('$\\mathbf{R}^3$, $z \\geq 0$, $z = k^2 - k$, $P \\cap Q$, $\\mathbf{c}_1$, $3 \\times 2$, $\\mathbb{R}^m$, $A^{-1}$, $A^T$, $x \\ne 0$')
   assert.equal(snippetShare(unicodeTask, 'Ein Unterraum von ℝ³ mit z ≥ 0 und z = k² − k; **P** ∩ **Q**, **c₁**, eine 3×2-Matrix in ℝᵐ, A⁻¹, Aᵀ und x ≠ 0.'), 1)
@@ -158,6 +167,19 @@ test('formulas are compared without their typesetting, systems line by line, and
   assert.deepEqual(unicodeMathTurns([{ index: 3, coach: ['Ein Unterraum von ℝ³ und $\\mathbf{c}_1$.'] }, { index: 4, coach: ['Nur $x^2 \\geq 0$ in TeX.'] }]), [{ turn: 3, symbols: 'ℝ ³' }])
   for (const text of ['Du hast 11 von 12 Punkten.', 'Ergebnis: **11/12**', '11 / 12 Punkte', 'Score: 11 out of 12']) assert.ok(scoreStated(text, 12), text)
   assert.ok(scoreStated('Du hast 11 Punkte erreicht.', 12, 11))
+  // The observed heading of the exam on part I. A part named i of a task stays a part.
+  assert.ok(scoreStated('# Ergebnis: Prüfung zu Teil I: **20 von 20 Punkten, bestanden**', 20, 20))
+  assert.ok(!scoreStated('# Ergebnis: Prüfung zu Teil I: **19 von 20 Punkten, bestanden**', 20, 20))
+  assert.ok(!scoreStated('Teil i: 20 von 20 Punkten', 20, 20))
+  // The observed grading of a Markov task: column sums in the explanation have the denominator of the point scale.
+  const markov = (note, head = '# Ergebnis: 12 von 12 Punkten') => `${head}\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| Markov-Test $P, Q$ | 0,5 / 0,5 | ${note} |\n| Fixvektor | 11,5 / 11,5 | geprüft |`
+  assert.ok(scoreStated(markov('Die Spaltensummen sind $11/12$ und $13/12$.'), 12, 12))
+  assert.ok(!scoreStated(markov('Die Spaltensummen sind $11/12$ und $13/12$.', '# Fertig'), 12, 12))
+  assert.ok(!scoreStated(markov('Insgesamt $11/12$.'), 12, 12))
+  assert.ok(scoreStated(markov('Bei Q ist die Spaltensumme 11/12.'), 12, 12))
+  assert.ok(!scoreStated(markov('Das ergibt 11/12.'), 12, 12))
+  assert.ok(!scoreStated(markov('Bei Q ist die Spaltensumme 11/12, das ergibt 11/12.'), 12, 12))
+  assert.ok(!scoreStated(markov('Die Spaltensummen sind $11/12$.', '# Ergebnis: 11 von 12 Punkten'), 12, 12))
   assert.ok(!scoreStated('Gut gemacht!', 12, 11))
   assert.ok(!scoreStated('Du hast 111 Punkte.', 12, 11))
   assert.ok(scoreStated('Bestehensgrenze: 10 von 12. Du hast **11,50 / 12** Punkte.', 12, 11.5))
@@ -235,6 +257,10 @@ test('a recorded tool call keeps name, input and outcome without session or auth
   assert.deepEqual(refused.outcome, { ok: false, status: 'ERROR', errorCode: 'STALE_STATE', message: 'm', offer: { frontierGoalIds: ['n1'] } })
   assert.deepEqual(compactTool({ type: 'tool', source: 'host', name: 'Read', completed: true, input: { file_path: '/p/skills/x/SKILL.md' } }, '/p').input, { file: 'skills/x/SKILL.md' })
   assert.deepEqual(compactTool({ type: 'tool', source: 'host', name: 'Read', completed: true, input: { file_path: '/etc/passwd' } }, '/p').input, { file: '[outside the plugin]' })
+  const storedAt = '/h/tool-results/toolu_1.json'
+  const storedRead = { type: 'tool', source: 'host', name: 'Read', completed: true, input: { file_path: storedAt } }
+  assert.deepEqual(compactTool(storedRead, '/p', [{ ...event, storedResultPath: storedAt }, storedRead]).input, { file: '[connector result stored by the host]' })
+  assert.deepEqual(compactTool(storedRead, '/p', [storedRead, { ...event, storedResultPath: storedAt }]).input, { file: '[outside the plugin]' })
 })
 
 test('a connector error is recovered only by the same tool in the same turn, and only STALE_STATE right after a card practice is the protocol', () => {
@@ -499,7 +525,7 @@ test('a block requires the learner’s work on each goal and a complete hand-in 
   for (const message of [
     'weiter', '', 'Das ist meine vollständige Abgabe.', 'Nur Teil 1: x = -4. Noch keine vollständige Abgabe.',
     'x=5. Meine vollständige Abgabe ist noch nicht fertig.', 'x=5. Ist das meine vollständige Abgabe?',
-    'x=5. Meine vollständige Abgabe für Teil 2 folgt noch.', 'My final answer is not ready. x=5.',
+    'x=5. Meine vollständige Abgabe für Teil 2 folgt noch.', 'x=5. Meine vollständige Abgabe zur Prüfung folgt noch.', 'My final answer is not ready. x=5.',
     'x=5. Ich schicke dir später meine vollständige Abgabe.', 'Teil 1 fehlt. Meine vollständige Abgabe.',
     'Das ist meine vollständige Abgabe für 1. bis 4.',
   ]) {
@@ -518,7 +544,7 @@ test('a block requires the learner’s work on each goal and a complete hand-in 
 test('a learner may name the tasks covered by the submission and present the work first or last', () => {
   for (const message of [
     'Das ist meine vollständige Abgabe für die Teilaufgaben 1 bis 2.',
-    'Meine Abgabe ist damit vollständig.', 'Das ist meine vollständige Abgabe für 1. bis 2.',
+    'Vollständige Abgabe zur Prüfung Teil I', 'Meine Abgabe ist damit vollständig.', 'Das ist meine vollständige Abgabe für 1. bis 2.',
     'Hiermit gebe ich meine vollständige Lösung ab.', 'Das ist meine vollständige Abgabe (alle Aufgaben).',
   ]) {
     const run = manualRun()
@@ -674,8 +700,10 @@ test('host warnings stop further work near the limit and stay outside conversati
   emit({ status: 'allowed_warning', utilization: 0.8, rateLimitType: 'five_hour' })
   assert.match(log[0], /five_hour/u)
   assert.equal(usage.stopRequested, false)
-  emit({ status: 'allowed_warning', utilization: 0.95, rateLimitType: 'seven_day', resetsAt: 1234 })
-  assert.match(log[1], /seven_day.*1234.*stop requested/u)
+  emit({ status: 'allowed_warning', utilization: 0.89, rateLimitType: 'seven_day' })
+  assert.equal(usage.stopRequested, false)
+  emit({ status: 'allowed_warning', utilization: 0.9, rateLimitType: 'seven_day', resetsAt: 1234 })
+  assert.match(log[2], /seven_day.*1234.*stop requested/u)
   emit({ status: 'allowed' })
   assert.equal(usage.stopRequested, true)
   emit({ status: 'allowed', isUsingOverage: true })
@@ -684,7 +712,7 @@ test('host warnings stop further work near the limit and stay outside conversati
   assert.equal(host.results.length, 0)
   assert.doesNotMatch(log.join(' '), /private/u)
   for (const info of [{ status: 'allowed', isUsingOverage: true }, { status: 'allowed_warning' }, { status: 'rejected', utilization: 0.8 },
-    { status: 'allowed_warning', utilization: 0.94, surpassedThreshold: 0.95 }]) {
+    { status: 'allowed_warning', utilization: 0.89, surpassedThreshold: 0.9 }]) {
     const monitor = usageMonitor(() => {})
     monitor.onRateLimit(info)
     assert.equal(monitor.stopRequested, true)

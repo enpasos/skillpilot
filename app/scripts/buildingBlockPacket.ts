@@ -9,7 +9,7 @@
  * goal images, idea comics, lecture segments and the prior knowledge that the knowledge context secures, and the
  * closing task as the learner reads it. Part B gives the grader the catalog description of the task, the model solution,
  * the scoring steps, the pass mark, the named indispensable performances and the block's cards. A third file holds
- * the full texts of the prior goals, which part A summarizes. The label of a block is the short key of
+ * the full texts of the prior goals indexed by title in part A. The label of a block is the short key of
  * its closing task as scripts/progress_linear_algebra.py derives it.
  *
  * The digests printed for each block are those of the central report (generateBuildingBlockQualityStatus), so a
@@ -49,15 +49,6 @@ export const blockLabel = (shortKey: string | undefined) =>
   (shortKey ?? '').replace(/^linear-algebra-/, '').replace('-closing-task', '').toLowerCase()
 
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(join(root, path), 'utf8')) as T
-
-/** The competence sentence of a description: its first paragraph, cut after the first sentence when that is long. */
-export function shortDescription(description: string | undefined): string {
-  const paragraph = (description ?? '').trim().split(/\n\s*\n/u)[0].replace(/\s+/gu, ' ').trim()
-  if (paragraph.length <= 320) return paragraph
-  // A sentence ends at ". " before a capital, a formula or a digit, never after an abbreviation such as "z. B.".
-  const end = /(?<![\s(][a-zäöüA-ZÄÖÜ]|\b(?:bzw|vgl|etc|ca|Nr|Abschn|ggf|usw|e\.g|i\.e|resp))[.!?](?=\s+[A-ZÄÖÜ$(0-9*])/u.exec(paragraph)
-  return end && end.index >= 60 ? paragraph.slice(0, end.index + 1) : paragraph
-}
 
 /** Goals in contains order, each after the goals of the same block it requires. */
 function learningOrder(ids: string[], goals: Map<string, Goal>): string[] {
@@ -173,26 +164,28 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
     const ordering = new Map(course.goals.map((goal, position) => [goal.id, position]))
     const inCourseOrder = (ids: string[]) => [...ids].sort((x, y) => (ordering.get(x) ?? 0) - (ordering.get(y) ?? 0))
     const priorInOrder = inCourseOrder(priorIds)
-    const summary = (id: string) => `- **${field(goals.get(id), 'title', language)}**: ${shortDescription(field(goals.get(id), 'description', language))}`
+    // A length cut can end before a formula in one language and after the proof in the other.
+    // Index the complete, separately supplied texts by goal and retain the two scopes.
+    const priorEntry = (id: string) => `- **${field(goals.get(id), 'title', language)}** (\`${id}\`)`
     if (!priorIds.length) a.push('None: the goals of this block require no goal of the course outside the block.')
     else {
       a.push('These goals of earlier blocks are required, directly or transitively, by the goals of this block. A learner',
         'may use what they develop. Rule of the knowledge context: what a goal of the course develops may be used only if',
         'that goal is secured; what no goal of the course develops counts as baseline knowledge and is judged by review.', '')
-      a.push(...priorInOrder.map(summary))
+      a.push(...priorInOrder.map(priorEntry))
     }
     const fullPrior = [`# Prior knowledge in full · ${field(cluster, 'title', language)}`, '',
-      'The complete goal texts of the prior knowledge that part A summarizes, in course order.']
+      'The complete texts of the goals listed in part A, in course order.']
     if (!priorIds.length) fullPrior.push('', 'None.')
-    for (const id of priorInOrder) fullPrior.push('', `## ${field(goals.get(id), 'title', language)}`, '', field(goals.get(id), 'description', language).trim())
+    for (const id of priorInOrder) fullPrior.push('', `## ${field(goals.get(id), 'title', language)} (\`${id}\`)`, '', field(goals.get(id), 'description', language).trim())
     if (assessmentOnlyGoalIds.length) {
       const heading = 'Additional prior knowledge for the closing task only'
       const scope = 'The closing task requires these earlier goals directly or transitively. Assume them only when solving the task. '
         + 'The learning goals of this block must be teachable without them.'
       const additional = inCourseOrder(assessmentOnlyGoalIds)
-      a.push('', `### ${heading}`, '', scope, '', ...additional.map(summary))
+      a.push('', `### ${heading}`, '', scope, '', ...additional.map(priorEntry))
       fullPrior.push('', `## ${heading}`, '', scope)
-      for (const id of additional) fullPrior.push('', `### ${field(goals.get(id), 'title', language)}`, '', field(goals.get(id), 'description', language).trim())
+      for (const id of additional) fullPrior.push('', `### ${field(goals.get(id), 'title', language)} (\`${id}\`)`, '', field(goals.get(id), 'description', language).trim())
     }
     // The catalog description can contain the pass mark and the weighting of the parts.
     a.push('', `## Closing task · ${field(task, 'title', language)}`, '',

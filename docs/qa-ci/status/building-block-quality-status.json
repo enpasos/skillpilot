@@ -9,13 +9,13 @@
       "blocks": 38,
       "awardedBlocks": 0,
       "metPerCriterion": {
-        "path": 0,
+        "path": 38,
         "closing": 38,
-        "level": 0,
+        "level": 38,
         "chat": 0,
         "acceptance": 0
       },
-      "courseSha256": "sha256:2245f3a8968c84945452d72bd7e6786913789da45a92d01556f88f04fd357497",
+      "courseSha256": "sha256:808169c996bf79d497cca38b5d27271196f514de057c1f32f16aa12602dc0128",
       "walk": {
         "met": false,
         "findings": [
@@ -46,7 +46,7 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:fe19b704904ffcdfa0ae5970ec5f59b7240387535d81b3523357f8050a96593e",
+          "contentSha256": "sha256:d9faca2c497081ea593bb301f373457d822dc5fb11a313f606eeccdcbdc71a44",
           "priorKnowledgeSha256": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
           "performances": [
             {
@@ -61,8 +61,8 @@
                 "space-components",
                 "component-order"
               ],
-              "partialPoints": 0,
-              "ceiling": 9,
+              "partialPoints": 0.75,
+              "ceiling": 9.75,
               "holds": true
             },
             {
@@ -70,15 +70,15 @@
               "goalIds": [
                 "9e3c9b4b-15fc-5f23-a093-99740da70dc2"
               ],
-              "label": "Verschiebung als Endpunkt minus Startpunkt berechnen, umkehren und den Startpunkt bestimmen",
-              "labelEn": "Compute a displacement as end minus start, reverse it and find the start point",
+              "label": "Die Beziehung zwischen Startpunkt, Verschiebung und Endpunkt an mindestens zwei der drei Fälle zeigen (Hinweg, Rückweg, unbekannter Startpunkt)",
+              "labelEn": "Show how start point, displacement and end point are related in at least two of the three cases (outward trip, return trip, unknown start point)",
               "steps": [
                 "displacement-forward",
                 "displacement-reverse",
                 "displacement-start"
               ],
-              "partialPoints": 0,
-              "ceiling": 9,
+              "partialPoints": 0.75,
+              "ceiling": 9.75,
               "holds": true
             },
             {
@@ -93,8 +93,8 @@
                 "subtract-vectors",
                 "combination-weight"
               ],
-              "partialPoints": 0,
-              "ceiling": 9,
+              "partialPoints": 0.75,
+              "ceiling": 9.75,
               "holds": true
             },
             {
@@ -109,33 +109,23 @@
                 "dot-product-sum",
                 "dot-product-unknown"
               ],
-              "partialPoints": 0,
-              "ceiling": 9,
+              "partialPoints": 0.75,
+              "ceiling": 9.75,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u0-check-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u0-check-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -177,7 +167,7 @@
           ],
           "maxPoints": 16,
           "passingPoints": 13,
-          "contentSha256": "sha256:f97570a6813a94b4d909b2837e4b55b9d49107a3a3858d5131defb5703649d47",
+          "contentSha256": "sha256:774c01d07d90e83b081a3872105fd8867e40423ec55520d36146352ac7b09eb7",
           "priorKnowledgeSha256": "sha256:fe443d65da35713717f0781707290df13a5add5925364a729599a0ba9bb9a348",
           "performances": [
             {
@@ -185,8 +175,8 @@
               "goalIds": [
                 "52d2d088-ed2e-5908-9864-e257918a6c49"
               ],
-              "label": "Gleichungen als Geraden und Ebenen deuten und einen gemeinsamen Punkt durch Einsetzen prüfen",
-              "labelEn": "Read equations as lines and planes and check a common point by substitution",
+              "label": "An mindestens einer Geraden durch Einsetzen und an mindestens einer Ebene die Lage des Punktes prüfen und für mindestens eines der beiden Systeme das gemeinsame Urteil begründen",
+              "labelEn": "Check point membership for at least one line by substitution and for at least one plane, and justify the joint conclusion for at least one of the two systems",
               "steps": [
                 "row-planar-construction",
                 "row-planar-check",
@@ -202,8 +192,8 @@
               "goalIds": [
                 "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
               ],
-              "label": "Das System als $A\\mathbf{x} = \\mathbf{b}$ mit Koeffizientenzeilen, Unbekanntenspalte und rechter Seite schreiben",
-              "labelEn": "Write the system as $A\\mathbf{x} = \\mathbf{b}$ with coefficient rows, unknown column and right-hand side",
+              "label": "Aus den Messungen eindeutig $A$ herleiten und das System als $A\\mathbf{x}=\\mathbf{b}$ mit geordneten Koeffizienten, Unbekannten und rechter Seite angeben. Beide Nachweise sind erforderlich.",
+              "labelEn": "Derive $A$ uniquely from the measurements and give the system as $A\\mathbf{x}=\\mathbf{b}$ with ordered coefficients, unknowns and right-hand side. Both demonstrations are required.",
               "steps": [
                 "matrix-coefficients",
                 "matrix-row-order",
@@ -219,16 +209,16 @@
               "goalIds": [
                 "8c747481-401b-5a5d-aaf7-735e7749a2ec"
               ],
-              "label": "Die Lösung als Gewichte der Spalten deuten, die $\\mathbf{b}$ ergeben",
-              "labelEn": "Read the solution as column weights that give $\\mathbf{b}$",
+              "label": "Begründen, warum genau die angegebenen $t$ möglich sind, und den Zusammenhang zwischen Lösbarkeit und passenden Spaltengewichten in mindestens einer Richtung erklären. Eine einzelne passende Spaltensumme allein liefert keine der beiden Begründungen.",
+              "labelEn": "Justify why exactly the stated values of $t$ are possible and explain at least one direction of the link between solvability and suitable column weights. One successful column sum by itself gives neither justification.",
               "steps": [
                 "column-vectors",
                 "column-weights",
                 "column-target",
                 "column-interpretation"
               ],
-              "partialPoints": 0,
-              "ceiling": 12,
+              "partialPoints": 0.75,
+              "ceiling": 12.75,
               "holds": true
             },
             {
@@ -240,10 +230,12 @@
               "labelEn": "Compute $A\\mathbf{v}$ by row dot products and compare with the column calculation",
               "steps": [
                 "product-row-setup",
+                "product-column-setup",
                 "product-row-values",
+                "product-column-values",
                 "product-method-check"
               ],
-              "partialPoints": 0,
+              "partialPoints": 0.75,
               "ceiling": 12.75,
               "holds": true
             },
@@ -255,36 +247,29 @@
               "label": "$A\\mathbf{v}$ als gewichtete Summe der Spalten berechnen und mit der Zeilenrechnung abgleichen",
               "labelEn": "Compute $A\\mathbf{v}$ as a weighted column sum and compare with the row calculation",
               "steps": [
+                "product-row-setup",
                 "product-column-setup",
+                "product-row-values",
                 "product-column-values",
                 "product-method-check"
               ],
-              "partialPoints": 0,
+              "partialPoints": 0.75,
               "ceiling": 12.75,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "noRecord"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u1-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -325,7 +310,7 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:e1ccec5ab346e8d7fdcba75410741658df6847ce4c5b62472401dce1fc1e2564",
+          "contentSha256": "sha256:a7912f96bb8b5fbdf81ee429a103ef39c217d5fedf583787d266e02634dec9ca",
           "priorKnowledgeSha256": "sha256:b3ecad054451db8ea9886dade06939a48d8acd5d528c27b001427ff6fd0d7e8a",
           "performances": [
             {
@@ -342,8 +327,8 @@
                 "elimination-triangular-system",
                 "elimination-pivot-labels"
               ],
-              "partialPoints": 0,
-              "ceiling": 11.5,
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
               "holds": true
             },
             {
@@ -371,9 +356,10 @@
               "label": "Für $s = 5$ unendlich viele Lösungen in beiden Bildern begründen",
               "labelEn": "Explain infinitely many solutions for $s = 5$ in both pictures",
               "steps": [
-                "classification-consistent"
+                "classification-consistent",
+                "classification-elimination-cases"
               ],
-              "partialPoints": 0.25,
+              "partialPoints": 1.25,
               "ceiling": 11.75,
               "holds": true
             },
@@ -385,9 +371,10 @@
               "label": "Für $s \\ne 5$ die Unlösbarkeit in beiden Bildern begründen",
               "labelEn": "Explain why there is no solution for $s \\ne 5$ in both pictures",
               "steps": [
-                "classification-inconsistent"
+                "classification-inconsistent",
+                "classification-elimination-cases"
               ],
-              "partialPoints": 0.25,
+              "partialPoints": 1.25,
               "ceiling": 11.75,
               "holds": true
             },
@@ -400,39 +387,41 @@
               "labelEn": "Explain both cases of $s$ in both pictures, not in one alone",
               "steps": [
                 "classification-consistent",
-                "classification-inconsistent"
+                "classification-inconsistent",
+                "classification-elimination-cases"
               ],
-              "partialPoints": 0.5,
-              "ceiling": 8.5,
+              "partialPoints": 1,
+              "ceiling": 10,
+              "holds": true
+            },
+            {
+              "id": "variant-elimination",
+              "goalIds": [
+                "de79c37e-0a8c-5035-9c66-6e8a74de795c"
+              ],
+              "label": "Die Variante weiter eliminieren und die letzte Gleichung aus konkreten Zeilenumformungen gewinnen",
+              "labelEn": "Continue elimination in the variant and derive the last equation from concrete row operations",
+              "steps": [
+                "classification-missing-pivot",
+                "classification-elimination-cases"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 11.5,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u1-elimination-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u1-elimination-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u1-elimination-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -474,7 +463,7 @@
           ],
           "maxPoints": 16,
           "passingPoints": 13,
-          "contentSha256": "sha256:c0bc19633325972648dcc10d5e44c8273033f41a75a66eac91d66d1804b2b9b4",
+          "contentSha256": "sha256:a8f9093f506141740f0a47f9b1dcc11660989e2573109ff1055951dcbf98c467",
           "priorKnowledgeSha256": "sha256:dd8aca2979f0312c1ce1d641ee6de463b3c392108398f6d14fa137c317e22729",
           "performances": [
             {
@@ -498,8 +487,8 @@
               "goalIds": [
                 "ca5fadbe-bc02-5b8f-93f6-260d282567d6"
               ],
-              "label": "Eine Spalte und eine Zeile von $AB$ als Linearkombination aufbauen und eine passende Eingabespalte begründen",
-              "labelEn": "Build a column and a row of $AB$ as combinations and justify a matching input column",
+              "label": "Eine Spalte und eine Zeile von $AB$ als Linearkombinationen aufbauen und die Wahl von $\\mathbf{w}$ mit der geforderten Spaltensumme verknüpfen. Fehlt eine der beiden Sichtweisen oder der Summenbezug, fehlt die gemeinsame Leistung. Der zusätzliche Erklärungssatz wird gesondert bewertet.",
+              "labelEn": "Build a column and a row of $AB$ as linear combinations and connect the choice of $\\mathbf{w}$ to the required column sum. The combined performance is absent if either viewpoint or the link to the sum is missing. The additional sentence of explanation is scored separately.",
               "steps": [
                 "by-columns-combination",
                 "by-rows-combination",
@@ -515,8 +504,8 @@
               "goalIds": [
                 "1e5dd502-17e1-515f-b70a-635c2bbe0f1c"
               ],
-              "label": "$AB$ als Summe von Spalte-mal-Zeile-Produkten schreiben und eine Matrix als Spalte mal Zeile erkennen",
-              "labelEn": "Write $AB$ as a sum of column-times-row products and recognize a column times a row",
+              "label": "$AB$ in drei Spalte-mal-Zeile-Produkte zerlegen, die vorgegebene $2\\times3$-Matrix als Spalte mal Zeile darstellen und diese Darstellung für die vorgegebene $2\\times2$-Matrix mit einem konkreten Zahlenvergleich ausschließen. Die gemeinsame Leistung fehlt, sobald einer der drei Nachweise fehlt.",
+              "labelEn": "Decompose $AB$ into three column-times-row products, factor the given $2\\times3$ matrix as a column times a row and use a specific numerical comparison to show why the given $2\\times2$ matrix has no such factorization. The combined performance is absent if any one of the three demonstrations is missing.",
               "steps": [
                 "outer-terms",
                 "outer-sum",
@@ -532,8 +521,8 @@
               "goalIds": [
                 "2110ccc4-c980-5557-8ed4-ae8c058f107d"
               ],
-              "label": "$M^2$ blockweise in der richtigen Reihenfolge bilden und einen unbekannten Block bestimmen",
-              "labelEn": "Form $M^2$ by blocks in the right order and find an unknown block",
+              "label": "$M^2$ in der richtigen Faktorenfolge blockweise ausrechnen und zeigen, wie der unbekannte Block den oberen rechten Block des Produkts zu null macht",
+              "labelEn": "Evaluate $M^2$ by blocks in the correct factor order and show how the unknown block makes the upper right block of the product zero",
               "steps": [
                 "blocks-square",
                 "blocks-values",
@@ -546,30 +535,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u2-products-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u2-products-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u2-products-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -610,16 +585,16 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:86a14a712a61e8a6694e6c132bf9c5a30257a087259f087d3b77ef060ec83fbb",
-          "priorKnowledgeSha256": "sha256:b14def2d68a493239c7ae9c920c64e58347133136e173690cda67a2717f2db6e",
+          "contentSha256": "sha256:c1fc27dbebe413d6912636c7d1f828abab24e866ce600facec3de9593939dc66",
+          "priorKnowledgeSha256": "sha256:12e0c15bbe26e5902f4eb4e66d6aae0a8b9711720e9bcbadbdcbbd5ee8eac4d6",
           "performances": [
             {
               "id": "order-of-factors",
               "goalIds": [
                 "d78472df-ce6a-5946-a9e8-b03ab6f81082"
               ],
-              "label": "Die beiden Reihenfolgen bei quadratischen Matrizen vergleichen und begründen, wann die Produkte übereinstimmen",
-              "labelEn": "Compare both orders for square matrices and justify when the products agree",
+              "label": "Begründen, wann $HG$ und $GH$ übereinstimmen, für alle anderen Werte von $s$ eine gemeinsame Lösung ausschließen und für den möglichen Fall ein allgemeines $B$ mit Nachweis beider Gleichungen konstruieren",
+              "labelEn": "Justify when $HG$ and $GH$ agree, rule out a common solution for all other values of $s$ and construct a general $B$ for the possible case, proving both equations",
               "steps": [
                 "order-products",
                 "order-condition",
@@ -666,30 +641,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u2-inverses-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u2-inverses-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u2-inverses-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -731,8 +692,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:906a0a0abfbcb08b00ab92d763e08014f611bac78d3b21ce1f9fe0f76aa7be44",
-          "priorKnowledgeSha256": "sha256:961bb362e518689d4946a5235502db9114c95d341eaf22f5febb7eadb79f5694",
+          "contentSha256": "sha256:86bbc672ad9d6b6fee534340dfd06fbfb4e1a6350dd06e87ddcd75b4aea03b5c",
+          "priorKnowledgeSha256": "sha256:c6b8d237aadb28fdcd0c3125e9e1972982bc5066e2cefaf8625ecc36b7e4d696",
           "performances": [
             {
               "id": "elimination-matrices",
@@ -773,13 +734,13 @@
               "goalIds": [
                 "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089"
               ],
-              "label": "Die Pivots als $D$ abspalten und $A = LDU$ zusammensetzen",
-              "labelEn": "Split off the pivots as $D$ and assemble $A = LDU$",
+              "label": "Die Pivots als $D$ abspalten und die Abspaltung mit der Produktdarstellung von $A$ in der richtigen Reihenfolge verbinden",
+              "labelEn": "Split off the pivots as $D$ and relate that split to the product for $A$ in the correct order",
               "steps": [
                 "lu-ldu"
               ],
-              "partialPoints": 0,
-              "ceiling": 16.5,
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
               "holds": true
             },
             {
@@ -818,30 +779,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u3-lu-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u3-lu-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u3-lu-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -883,8 +830,8 @@
           ],
           "maxPoints": 16,
           "passingPoints": 13,
-          "contentSha256": "sha256:bb6afb8fc05ae77424938a07080a7a5652cd97cfb3a9f0e90f32c96256d10001",
-          "priorKnowledgeSha256": "sha256:4e012bda6be62d41277bfc6c5922b1dada32cb7df5fd5de4a3ce8f4788abc143",
+          "contentSha256": "sha256:f0b18d9d5163be576e4ad87d4052d645de1c8f54563443c0211d738f5208fa5d",
+          "priorKnowledgeSha256": "sha256:7c529a6b85b1cd59b2294202e030b096c8b31608f67c6679491695f8ee261a9d",
           "performances": [
             {
               "id": "transpose-rules",
@@ -955,30 +902,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u3-permutations-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u3-permutations-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u3-permutations-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -1019,7 +952,7 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:000534ed83258dea50000d0ff5f858d28af80665b9d10e989309b240af9c98a5",
+          "contentSha256": "sha256:1d15a295bf0975297127fba52e2080c6da26704ab84c1d2e1bad9788f8f06202",
           "priorKnowledgeSha256": "sha256:d9d4678ab0d76ed721f0ac9f2eca8b8025d38d1eb8982c56100351f87fc84c1d",
           "performances": [
             {
@@ -1041,8 +974,8 @@
               "goalIds": [
                 "5ea8daa5-6479-510d-9c4d-ba48d7635f63"
               ],
-              "label": "Schnitt und Vereinigung zweier Unterräume untersuchen und passende Geraden durch $\\mathbf{0}$ angeben",
-              "labelEn": "Examine intersection and union of two subspaces and give suitable lines through $\\mathbf{0}$",
+              "label": "Begründen, warum der Schnitt zweier Unterräume ein Unterraum ist und ihre Vereinigung es im Allgemeinen nicht ist, und dies an Ebenen und Geraden untersuchen",
+              "labelEn": "Prove why the intersection of two subspaces is a subspace and why their union need not be, and investigate both operations with planes and lines",
               "steps": [
                 "subspace-intersection",
                 "subspace-line",
@@ -1050,8 +983,8 @@
                 "subspace-construct",
                 "subspace-zero"
               ],
-              "partialPoints": 0,
-              "ceiling": 10,
+              "partialPoints": 1.75,
+              "ceiling": 11.75,
               "holds": true
             },
             {
@@ -1071,30 +1004,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u4-subspaces-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u4-subspaces-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u4-subspaces-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -1134,8 +1053,8 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:c94d4a0c1e24b3b8508502f1f79f43dc175349ab106376136dcbaf2ccf790d57",
-          "priorKnowledgeSha256": "sha256:b2213fde87c51ce687d0b2a24c79c2c0eff175b0e2fd2a89bc6bf70b7f286b09",
+          "contentSha256": "sha256:045f5b4f542a8db41bf7e59aa2a3c4ec3ee127f3c77955fa5b99f6f7b93e0ba6",
+          "priorKnowledgeSha256": "sha256:095da31084fc55f1e5cdff05ad55e58fdbe860af272b676bca41303a4f6a6a7d",
           "performances": [
             {
               "id": "solvability-condition",
@@ -1170,8 +1089,8 @@
               "goalIds": [
                 "34155562-0cfc-54e7-b6e4-29b65670497e"
               ],
-              "label": "Den ganzen Nullraum $N(B)$ durch Elimination bestimmen und als Gerade beschreiben",
-              "labelEn": "Find all of $N(B)$ by elimination and describe it as a line",
+              "label": "Den ganzen Nullraum $N(B)$ durch Elimination mit zwei frei wählbaren Parametern bestimmen und alle Lösungen für die rechte Seite $(5,1,-2)$ begründen",
+              "labelEn": "Find the entire nullspace $N(B)$ by elimination with two freely chosen parameters and justify all solutions for the right-hand side $(5,1,-2)$",
               "steps": [
                 "nullspace-line"
               ],
@@ -1182,42 +1101,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u4-nullspace-path-w3.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u4-nullspace-path-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u4-nullspace-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u4-nullspace-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u4-nullspace-level-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u4-nullspace-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -1258,8 +1151,8 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:a960ad78ac69225f906beeffe41502db9cf4280f97bb2b90d2b934fdfcce048f",
-          "priorKnowledgeSha256": "sha256:ced6accdb730fcfe1e7043cac8903535b08f280fe2f887cee8e86b9813925103",
+          "contentSha256": "sha256:b79a6cabc37a7eaeb6f855cb00a7c1abd14f2ae3d05cd838661533e45aac8e45",
+          "priorKnowledgeSha256": "sha256:e06f841c2be27f5f6667f422b7a0d9cf25dcb424c1b6700c468896a94bbcc8d9",
           "performances": [
             {
               "id": "echelon-form",
@@ -1305,37 +1198,23 @@
                 "reduced-pivots",
                 "reduced-backward"
               ],
-              "partialPoints": 0.75,
-              "ceiling": 10.75,
+              "partialPoints": 1.75,
+              "ceiling": 11.75,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u5-special-solutions-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u5-special-solutions-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u5-special-solutions-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -1375,16 +1254,31 @@
           ],
           "maxPoints": 13,
           "passingPoints": 11,
-          "contentSha256": "sha256:48fce59d4eed5524fd53eb76fbea2fc6829af3c07e24dff629a782dfc64e6456",
-          "priorKnowledgeSha256": "sha256:9ddfd1a5d87ef33fc904ca03416b12e0ef273c7859cdecb59139bd927ae51d27",
+          "contentSha256": "sha256:98e42e227eba7aa554cd87d1fa3aa23ad11ad145652905d482ce50f0e9c2cd9f",
+          "priorKnowledgeSha256": "sha256:8f4097405873150416dc03f5279a5dbd246c33ea9354c47646a0012c0031453d",
           "performances": [
+            {
+              "id": "solvability-and-family",
+              "goalIds": [
+                "0340b3b5-2b1c-5663-86b5-0ae8033eb626"
+              ],
+              "label": "Für $A$ die notwendige und hinreichende Bedingung an $\\mathbf{b}$ begründen und für $(4,1,5)$ alle Lösungen herleiten",
+              "labelEn": "For $A$, justify the necessary and sufficient condition on $\\mathbf{b}$ and derive all solutions for $(4,1,5)$",
+              "steps": [
+                "complete-condition",
+                "complete-family"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 10.75,
+              "holds": true
+            },
             {
               "id": "solution-structure",
               "goalIds": [
                 "0340b3b5-2b1c-5663-86b5-0ae8033eb626"
               ],
-              "label": "Ohne Elimination aus einer Lösung und dem Nullraum alle Lösungen angeben, begründen, dass es keine weiteren gibt, und so über einzelne Vektoren entscheiden",
-              "labelEn": "Without elimination, give all solutions from one solution and the nullspace, justify that there are no others, and decide on that basis about single vectors",
+              "label": "Aus einer Lösung und dem Nullraum ohne Elimination die ganze Lösungsfamilie in beiden Richtungen begründen",
+              "labelEn": "Given one solution and the nullspace, justify the entire solution family in both directions without elimination",
               "steps": [
                 "structure-solves",
                 "structure-all",
@@ -1426,30 +1320,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u5-complete-solution-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u5-complete-solution-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u5-complete-solution-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -1491,16 +1371,16 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:0860cad0d7fff914f71432f0a58e58db26c2c10680fed8a82b49e4f7cbdfd7c5",
-          "priorKnowledgeSha256": "sha256:6c7434bf6c6874a5ded237c4d78297fe06ead058873b70dce0050a21c50536dc",
+          "contentSha256": "sha256:8d4e1bb5f2a39cb0ef0dbea311e507c7f246bb3379293116304546d9097c37ce",
+          "priorKnowledgeSha256": "sha256:786b0cec3d6a173deb67ab1c0c75c15d8998781d93fe4ad5a2b852f586b547c6",
           "performances": [
             {
               "id": "independence",
               "goalIds": [
                 "0d15a74e-b8ec-5613-8f6d-371e9ef7229a"
               ],
-              "label": "Abhängigkeit mit einer Kombination zu $\\mathbf{0}$ belegen und Unabhängigkeit über den Nullraum begründen",
-              "labelEn": "Show dependence by a combination giving $\\mathbf{0}$ and independence through the nullspace",
+              "label": "Für die drei gegebenen Spalten durch Elimination den Ausnahmefall mit einer nichttrivialen Nullkombination herleiten und für alle übrigen $k$ den trivialen Kern begründen",
+              "labelEn": "For the three given columns, derive the exceptional case and a nontrivial relation by elimination and justify the trivial kernel for all other $k$",
               "steps": [
                 "independence-dependent",
                 "independence-other",
@@ -1517,8 +1397,8 @@
               "goalIds": [
                 "d0f11a75-a3a3-59e8-96ee-25af8818b5a2"
               ],
-              "label": "Basen an beiden Eigenschaften prüfen: aufspannen und linear unabhängig sein",
-              "labelEn": "Test bases by both properties: spanning and independence",
+              "label": "Am Paar oder an den vier Vektoren aus Teilaufgabe 2 begründen, welche Basiseigenschaft in $\\mathbf{R}^3$ gilt und welche fehlt",
+              "labelEn": "For the pair or the four vectors in item 2, justify which basis property holds in $\\mathbf{R}^3$ and which fails",
               "steps": [
                 "basis-plane",
                 "basis-outside",
@@ -1535,8 +1415,8 @@
               "goalIds": [
                 "5f240566-e802-56df-8a49-cb317cf5b360"
               ],
-              "label": "Dimensionen bestimmen und Basisfragen mit der Dimension statt durch Lösen entscheiden",
-              "labelEn": "Find dimensions and settle basis questions by dimension rather than by solving",
+              "label": "Mit der Dimension von $\\mathbf{P}$ begründen, warum $\\mathbf{u}_1+\\mathbf{u}_2$ und $\\mathbf{u}_1-\\mathbf{u}_2$ eine Basis bilden",
+              "labelEn": "Use the dimension of $\\mathbf{P}$ to explain why $\\mathbf{u}_1+\\mathbf{u}_2$ and $\\mathbf{u}_1-\\mathbf{u}_2$ form a basis",
               "steps": [
                 "dimension-plane",
                 "dimension-basis",
@@ -1579,24 +1459,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "noRecord"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "noRecord"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -1638,16 +1510,16 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:b4566e0ad2f441c4772545d4de470550ed5def52d43e34333fe645ed01288f18",
-          "priorKnowledgeSha256": "sha256:d9bc62886dba641dbdda499805ba1df0594fbef6e61cf777bfd89699a514d3ef",
+          "contentSha256": "sha256:a4b1861ef18e1b7ed9797d6bce570afcfc40b9df3b6ef0209dad74b1c32ef6f5",
+          "priorKnowledgeSha256": "sha256:1bafafd91604a441eda2e26927d265d9b240abd2562b1ead68bba5efe6e4fa48",
           "performances": [
             {
               "id": "nullspace-basis",
               "goalIds": [
                 "4913d74a-0d6a-585d-9cfa-156828bd6d0c"
               ],
-              "label": "Eine Basis und die Dimension von $N(A)$ bestimmen und mit $n - r$ begründen",
-              "labelEn": "Find a basis and the dimension of $N(A)$ and justify them with $n - r$",
+              "label": "Die Basislösungen von $A$ herleiten, an den freien Koordinaten Unabhängigkeit und Erzeugung zeigen und die Kerndimension $n-r$ begründen",
+              "labelEn": "Derive the special solutions for $A$, show independence and spanning using the free coordinates and justify the nullity $n-r$",
               "steps": [
                 "null-basis",
                 "null-dimension",
@@ -1683,8 +1555,8 @@
               "goalIds": [
                 "9b60e5d2-d49f-5eaf-81e3-9753b05683f3"
               ],
-              "label": "Eine Basis des Zeilenraums aus $R$ ablesen, begründen und Gewichte an den Pivotspalten ablesen",
-              "labelEn": "Read a row-space basis from $R$, justify it and read weights at the pivot columns",
+              "label": "Die Basis aus $R$ mit dem Nachweis des gleichen Zeilenraums und dem Ablesen der Gewichte für Zeile 2 in den Pivotspalten verbinden. Alle drei Teile sind nötig.",
+              "labelEn": "Connect the basis from $R$ with a proof that the row space is preserved and a reading of the weights for row 2 from the pivot columns. All three parts are required.",
               "steps": [
                 "row-reduce",
                 "row-same",
@@ -1727,24 +1599,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "noRecord"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "noRecord"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -1785,16 +1649,16 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:af6c844ec8c87722931f49043d8ebd3c6747459987459c02e7e681ee82450640",
-          "priorKnowledgeSha256": "sha256:3a15d2cb835e02909cd84f2652a9cb7c5a615be3ce0346d9b44a96df8af6bfef",
+          "contentSha256": "sha256:02134a66dacbf55d96004eb56176320f5e75cac1d45eea98a5b399f2262bc9b6",
+          "priorKnowledgeSha256": "sha256:ed8aed8961b6e2a5bca996453fd490428bfc98a2462a3208ade5a538050ed61a",
           "performances": [
             {
               "id": "trace-zero-basis",
               "goalIds": [
                 "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4"
               ],
-              "label": "Eine Basis von $\\mathbf{W}$ begründet angeben und zu einer Basis von $\\mathbf{M}$ ergänzen",
-              "labelEn": "Give a justified basis of $\\mathbf{W}$ and extend it to a basis of $\\mathbf{M}$",
+              "label": "Eine Basis von $\\mathbf W$ begründen und über Schnitt und Dimensionsformel alle Ergänzungen zu einer Basis von $\\mathbf M$ mit $C(A)=C(K)$ bestimmen.",
+              "labelEn": "Justify a basis of $\\mathbf W$ and use the intersection and dimension formula to find all matrices $A$ with $C(A)=C(K)$ that extend it to a basis of $\\mathbf M$.",
               "steps": [
                 "matrix-basis",
                 "matrix-extend"
@@ -1814,8 +1678,8 @@
                 "sum-dimension",
                 "sum-diagonal"
               ],
-              "partialPoints": 0,
-              "ceiling": 9.5,
+              "partialPoints": 0.25,
+              "ceiling": 9.75,
               "holds": true
             },
             {
@@ -1823,8 +1687,8 @@
               "goalIds": [
                 "42c9307e-3f57-5a10-adb2-056a04d1263d"
               ],
-              "label": "$K$ als Spalte mal Zeile schreiben und die vier Unterräume aus den Faktoren ablesen",
-              "labelEn": "Write $K$ as a column times a row and read its four subspaces from the factors",
+              "label": "$K$ als Spalte mal Zeile schreiben und alle vier Unterräume bestimmen. Dazu beide Bildgeraden aus den Faktoren ablesen und beide Kernbedingungen daraus herleiten.",
+              "labelEn": "Write $K$ as a column times a row and determine all four subspaces. Read both image lines from the factors and derive both nullspace conditions from them.",
               "steps": [
                 "rank-backward",
                 "rank-spaces"
@@ -1838,8 +1702,8 @@
               "goalIds": [
                 "42c9307e-3f57-5a10-adb2-056a04d1263d"
               ],
-              "label": "$G$ als Summe zweier Spalte-mal-Zeile-Produkte schreiben und die Summe prüfen",
-              "labelEn": "Write $G$ as a sum of two column-times-row products and check the sum",
+              "label": "Die Gleichheit von $G$ mit der Summe zweier Außenprodukte nachweisen. Ein einzelner Summand belegt sie nicht.",
+              "labelEn": "Verify that $G$ equals the sum of two outer products. One summand alone does not establish this equality.",
               "steps": [
                 "rank-split"
               ],
@@ -1850,30 +1714,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u6b-matrix-spaces-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u6b-matrix-spaces-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u6b-matrix-spaces-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -1914,16 +1764,16 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:28e9d73f15a857b2d124561ad713d89e4064e70acabbd55dd0770eb48d396be3",
-          "priorKnowledgeSha256": "sha256:00a538e472b659f26e6e8606235ddb5b2c0df14b5354cc07f9a1d3e2304b9449",
+          "contentSha256": "sha256:ed001dd2c6e0cef82e443dc26b0b0603608c8ffb034fc945e4444b6cad345641",
+          "priorKnowledgeSha256": "sha256:a3a2ac9aa56cb27c7ae952164ba3780ef060b4a6864e0e2023fd272e87fc8010",
           "performances": [
             {
               "id": "incidence-and-grounding",
               "goalIds": [
                 "4980bdc0-004f-595e-bfec-fd8cc9d04514"
               ],
-              "label": "Die Inzidenzmatrix aufstellen und nach dem Erden die Unabhängigkeit der übrigen Spalten begründen",
-              "labelEn": "Build the incidence matrix and justify independence of the remaining columns after grounding",
+              "label": "Die Inzidenzmatrix aufstellen und die Unabhängigkeit der ersten vier Spalten nach dem Erden begründen. Fehlt einer der beiden Nachweise, fehlt die Gesamtleistung. Ohne Erdungsbeweis zählt der vollständige Matrixschritt mit 0,25 Punkten.",
+              "labelEn": "Build the incidence matrix and justify independence of the first four columns after grounding. The joint performance is absent if either part is missing. Without the grounding proof, the complete matrix step earns 0.25 points.",
               "steps": [
                 "inc-matrix",
                 "inc-ground"
@@ -1937,8 +1787,8 @@
               "goalIds": [
                 "4980bdc0-004f-595e-bfec-fd8cc9d04514"
               ],
-              "label": "$N(A)$ aus den Potentialdifferenzen bestimmen und nach dem Erden die Unabhängigkeit der Spalten begründen",
-              "labelEn": "Find $N(A)$ from the potential differences and justify column independence after grounding",
+              "label": "$N(A)$ aus den Potentialdifferenzen bestimmen und die Unabhängigkeit der ersten vier Spalten nach dem Erden begründen. Fehlt einer der beiden Nachweise, fehlt die Gesamtleistung. Ohne Erdungsbeweis zählt der vollständige Nachweis von Kern und Rang 0,25 Punkte.",
+              "labelEn": "Find $N(A)$ from potential differences and justify independence of the first four columns after grounding. The joint performance is absent if either part is missing. Without the grounding proof, the complete nullspace step including rank earns 0.25 points.",
               "steps": [
                 "inc-nullspace",
                 "inc-ground"
@@ -1982,8 +1832,8 @@
               "goalIds": [
                 "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
               ],
-              "label": "Die eulersche Formel auf beide Graphen anwenden und die neuen Kanten in Baum- und Kreiskanten aufteilen",
-              "labelEn": "Apply Euler's formula to both graphs and split the new edges into tree and loop edges",
+              "label": "Die eulersche Formel auf beide Graphen anwenden und die Aufteilung der neuen Kanten in Baum- und Kreiskanten anhand der Spannbäume begründen",
+              "labelEn": "Apply Euler’s formula to both graphs and justify the split of the new edges into tree and loop edges using the spanning trees",
               "steps": [
                 "tree-euler"
               ],
@@ -1994,30 +1844,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u6b-graph-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u6b-graph-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u6b-graph-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -2058,16 +1894,16 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:a2969797d0a0fd1ec9ddf26d80bd38a46c31af28fac815b4ac1d2b83438b6c4e",
-          "priorKnowledgeSha256": "sha256:d104062786e2109267e480130c2d06c23932495b6df0272b91c7756b4a11bb82",
+          "contentSha256": "sha256:58fc320e291b87e40faef781c0075a2fdb57a2d435efc7766f5086b0776be214",
+          "priorKnowledgeSha256": "sha256:5b44942bad16112c6c81898c9f176bb200d4bbb27fa736e0a27cc801d683f9be",
           "performances": [
             {
               "id": "admissible-b",
               "goalIds": [
                 "68515080-0b1c-5a80-9da0-45254a211c8c"
               ],
-              "label": "Zulässige Matrizen $B$ bauen und nachweisen, dass ihre Lösungsmenge genau die vorgegebene Gerade ist",
-              "labelEn": "Build admissible matrices $B$ and prove that their solution set is exactly the given line",
+              "label": "Nachweisen, dass verschiedene Matrizen $B$ genau die vorgegebene Lösungsgerade haben. Der Nachweis fehlt bei nur einer belegten Wahl oder ohne konkrete Matrix.",
+              "labelEn": "Prove that distinct matrices $B$ have exactly the prescribed solution line. This proof is absent if only one choice is verified or none is specified concretely.",
               "steps": [
                 "rebuild-choose"
               ],
@@ -2080,13 +1916,13 @@
               "goalIds": [
                 "0203cfa6-afc4-5a18-9ca3-362f85c727c1"
               ],
-              "label": "$\\mathbf{c} = C^{-1}\\mathbf{b}$ allgemein bestimmen und die Lösbarkeitsbedingung aus den Faktoren in beiden Richtungen begründen",
-              "labelEn": "Find $\\mathbf{c} = C^{-1}\\mathbf{b}$ in general and justify the solvability condition from the factors in both directions",
+              "label": "Die Lösbarkeit aus den Faktoren allgemein charakterisieren. Ohne vollständige Herleitung von $\\mathbf{c}=C^{-1}\\mathbf{b}$ oder ohne eine der beiden Beweisrichtungen fehlt der Gesamtnachweis.",
+              "labelEn": "Characterize consistency from the factors for arbitrary right-hand sides. The joint proof is absent if the full derivation of $\\mathbf{c}=C^{-1}\\mathbf{b}$ or either implication is missing.",
               "steps": [
                 "factor-general",
                 "factor-condition"
               ],
-              "partialPoints": 0.25,
+              "partialPoints": 0.5,
               "ceiling": 16.75,
               "holds": true
             },
@@ -2095,8 +1931,8 @@
               "goalIds": [
                 "0203cfa6-afc4-5a18-9ca3-362f85c727c1"
               ],
-              "label": "Die allgemeine Lösung von $B\\mathbf{x} = \\mathbf{b}$ über die Faktoren $C$ und $D$ bestimmen, ohne $CD$ auszumultiplizieren",
-              "labelEn": "Find the complete solution of $B\\mathbf{x} = \\mathbf{b}$ through the factors $C$ and $D$ without multiplying out $CD$",
+              "label": "Die Lösungsfamilie für $(6,-4,11)$ über $C$ und $D$ ohne Ausmultiplizieren von $CD$ herleiten. Sie fehlt auch dann, wenn nur Zwischenvektor und Nullraum vorliegen.",
+              "labelEn": "Derive the solution family for $(6,-4,11)$ through $C$ and $D$ without multiplying out $CD$. The family is absent even if the intermediate vector and nullspace alone are given.",
               "steps": [
                 "factor-reason",
                 "factor-special",
@@ -2114,55 +1950,61 @@
               "goalIds": [
                 "dac07628-86fb-5280-8764-a414cc136b59"
               ],
-              "label": "Die falschen Aussagen (b) und (e) mit geprüften Gegenbeispielen widerlegen",
-              "labelEn": "Refute the false statements (b) and (e) with checked counterexamples",
+              "label": "Die Methode des Gegenbeispiels in beiden Fällen (b) und (e) nachweisen. Der gemeinsame Nachweis fehlt, sobald auch nur eine vollständige Widerlegung fehlt.",
+              "labelEn": "Demonstrate the counterexample method in both (b) and (e). This joint performance is absent if even one of the two refutations is missing or incomplete.",
               "steps": [
                 "judge-column",
                 "judge-four"
               ],
-              "partialPoints": 1.5,
+              "partialPoints": 2.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "block-transfer",
+              "goalIds": [
+                "0203cfa6-afc4-5a18-9ca3-362f85c727c1"
+              ],
+              "label": "Die Blockzeilenumformung mit $F$ prüfen, ihre Umkehrbarkeit begründen und damit den Nullraum von $M$ auf zwei Kopien von $N(A)$ zurückführen.",
+              "labelEn": "Verify the block row operation with $F$, justify its reversibility and use it to reduce the nullspace of $M$ to two copies of $N(A)$.",
+              "steps": [
+                "factor-condition",
+                "factor-block",
+                "factor-block-special"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "incidence-proof",
+              "goalIds": [
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "label": "Für alle Matrizen in (c) die Rangschranke und die Unterraumaussage einschließlich Dimension beweisen. Eine der beiden Begründungen allein genügt nicht.",
+              "labelEn": "Prove the rank bound and the subspace claim including dimension for all matrices in (c). Either argument alone is insufficient.",
+              "steps": [
+                "judge-column",
+                "judge-product",
+                "judge-four"
+              ],
+              "partialPoints": 3,
               "ceiling": 16.75,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "part-1-exam-path-w3.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "part-1-exam-path-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "part-1-exam-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "part-1-exam-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "part-1-exam-level-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "part-1-exam-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -2204,8 +2046,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:c21d64467e521ccc83d914ea0e151601d17dee39be57faa73f59363389291184",
-          "priorKnowledgeSha256": "sha256:61ce3a76f770278b5e9b26c46fe848c5fffc8015fcc65df78419457883900d9f",
+          "contentSha256": "sha256:9c480eb80484315dcbda05b65c4cd34a3e211af332c555eaf956f4cd8b6304d6",
+          "priorKnowledgeSha256": "sha256:3634b906c7c4c38163cc92ed0c445d60f6a0f0b74a3eeb152913ae7ba165f49e",
           "performances": [
             {
               "id": "vector-orthogonality-and-lengths",
@@ -2244,8 +2086,8 @@
               "goalIds": [
                 "78cd130e-e9fe-5f15-81f9-1291833533fe"
               ],
-              "label": "Begründen, dass der Nullraum zum ganzen Zeilenraum und der linke Nullraum zum ganzen Spaltenraum orthogonal ist",
-              "labelEn": "Show that the nullspace is orthogonal to the whole row space and the left nullspace to the whole column space",
+              "label": "Für jede reelle Matrix beide Orthogonalitäten beweisen (Kern zum ganzen Zeilenraum und linker Kern zum ganzen Spaltenraum). Der Beweis für nur ein Paar reicht nicht aus.",
+              "labelEn": "Prove both orthogonality relations for every real matrix (nullspace to the entire row space and left nullspace to the entire column space). A proof for just one pair is insufficient.",
               "steps": [
                 "perp-row",
                 "perp-left",
@@ -2272,30 +2114,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u7-orthogonality-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u7-orthogonality-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u7-orthogonality-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -2337,8 +2165,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:ae312af34c48bebd932399294b62f3b8636541570c9cd1b56df9f6181212cd2f",
-          "priorKnowledgeSha256": "sha256:a7bb14ef79ccf05fd9d060217ee960b25bf3461ffb69574c5a1f2d1c2f687d5f",
+          "contentSha256": "sha256:3f88c87321cfafcd7985754832809af0ef2556d438dd13fabcfc5abff706e1bc",
+          "priorKnowledgeSha256": "sha256:3613f02036a21c59614980a37b0c0611f1b28a9ee00c6c7d12db527f6fb4b322",
           "performances": [
             {
               "id": "gram-invertibility-and-rank",
@@ -2368,8 +2196,8 @@
               "steps": [
                 "line-error"
               ],
-              "partialPoints": 0.25,
-              "ceiling": 16.75,
+              "partialPoints": 0,
+              "ceiling": 16.5,
               "holds": true
             },
             {
@@ -2377,8 +2205,8 @@
               "goalIds": [
                 "9fe43b35-ead9-56c0-b51f-a49955ab9074"
               ],
-              "label": "Projektion und Fehler auf $C(A)$ mit den Normalgleichungen konkret bestimmen und an beiden Spalten prüfen",
-              "labelEn": "Compute the projection onto $C(A)$ and the error using the normal equations and check the error against both columns",
+              "label": "Die eindeutige Lösung der Normalgleichungen nachweisen, Projektion auf $C(A)$ und Fehler berechnen und den Fehler an beiden Spalten prüfen",
+              "labelEn": "Establish the unique solution of the normal equations, compute the projection onto $C(A)$ and the error, and check the error against both columns",
               "steps": [
                 "plane-normal",
                 "plane-error"
@@ -2420,30 +2248,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u7-projections-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u7-projections-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u7-projections-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -2483,8 +2297,8 @@
           ],
           "maxPoints": 11,
           "passingPoints": 9,
-          "contentSha256": "sha256:e0f9d8c5e2a3cc940c62506797d5397be05370ad6d56e4b4802af8f822ced688",
-          "priorKnowledgeSha256": "sha256:bbe9587ea9b2a99d836ce6b50698ab6100910d46fa07f8a40122fa1f39bbfb1b",
+          "contentSha256": "sha256:5e391eb9d047e43f853bc092a398207cd823d6971bfe37c1c5f47dbadc4cccd8",
+          "priorKnowledgeSha256": "sha256:a401d9e9c9a7a184b6e162c6f611e77c63140c01546952e052c87851f3c97161",
           "performances": [
             {
               "id": "minimality-proof",
@@ -2499,8 +2313,8 @@
                 "ls-minimum",
                 "ls-equality"
               ],
-              "partialPoints": 0,
-              "ceiling": 7,
+              "partialPoints": 0.5,
+              "ceiling": 8.75,
               "holds": true
             },
             {
@@ -2508,54 +2322,42 @@
               "goalIds": [
                 "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
               ],
-              "label": "Fehler der Ausgleichsgerade konkret mit $\\sum e_i = 0$ und $\\sum t_ie_i = 0$ prüfen",
-              "labelEn": "Check the errors of the fitted line with $\\sum e_i = 0$ and $\\sum t_ie_i = 0$",
+              "label": "An den Fehlern der eigenen Ausgleichsgeraden beide Bedingungen $\\sum e_i = 0$ und $\\sum t_i e_i = 0$ konkret prüfen. Eine Probe allein reicht nicht aus.",
+              "labelEn": "Check both $\\sum e_i = 0$ and $\\sum t_i e_i = 0$ numerically on the residuals of the fitted line. One check alone is insufficient.",
               "steps": [
                 "fit-sums"
               ],
-              "partialPoints": 1.25,
+              "partialPoints": 0.5,
+              "ceiling": 8.75,
+              "holds": true
+            },
+            {
+              "id": "fit-data-family",
+              "goalIds": [
+                "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+              ],
+              "label": "Aus zwei Vorhersagen alle möglichen Messvektoren mit freien Parametern herleiten und begründen, dass genau diese Messreihen beide Vorhersagen liefern.",
+              "labelEn": "Derive all possible measurement vectors from two predictions using free parameters and prove that exactly these data sets give both predictions.",
+              "steps": [
+                "fit-backward"
+              ],
+              "partialPoints": 0.75,
               "ceiling": 8.75,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u8-least-squares-trial-path-w3.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u8-least-squares-trial-path-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u8-least-squares-trial-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u8-least-squares-trial-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u8-least-squares-trial-level-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u8-least-squares-trial-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -2595,22 +2397,22 @@
           ],
           "maxPoints": 10,
           "passingPoints": 8,
-          "contentSha256": "sha256:6c130e1b7b2b1d823d27378e9fc3418db6786115f2dee9d27ef9533571e84c31",
-          "priorKnowledgeSha256": "sha256:ff2ca4c2ae8cafbb87a8c7eb903649d1d50b7752bb8e8c5e4249347f7cc4a128",
+          "contentSha256": "sha256:a4c033ec5b4fff11c57be61b5ed4f3daefd94e17374a6f03f0972e8b554a6f59",
+          "priorKnowledgeSha256": "sha256:760625ea4ee6ff0ae9a2779894a3ba4ea54482bb6dad914a7ce6a1accec25d2c",
           "performances": [
             {
               "id": "orthogonal-matrix-use",
               "goalIds": [
                 "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
               ],
-              "label": "$Q$ zur orthogonalen Matrix ergänzen, mit $Q^{-1} = Q^{\\mathrm T}$ lösen und ein Gewicht per Skalarprodukt bestimmen",
-              "labelEn": "Complete $Q$ to an orthogonal matrix, solve with $Q^{-1} = Q^{\\mathrm T}$ and find a weight by one dot product",
+              "label": "$Q$ begründet zur orthogonalen Matrix ergänzen, mit ihren orthonormalen Spalten alle drei Lösungskoordinaten begründet bestimmen und $w_3$ mit einem Skalarprodukt gewinnen. Fehlt einer der drei Nachweise, fehlt die gemeinsame Leistung.",
+              "labelEn": "Justify the completion of $Q$ to an orthogonal matrix, justify all three solution coordinates using its orthonormal columns and obtain $w_3$ with one dot product. The combined performance is absent if any one demonstration is missing.",
               "steps": [
                 "onc-backward",
                 "onc-inverse",
                 "onc-weight"
               ],
-              "partialPoints": 1.5,
+              "partialPoints": 1,
               "ceiling": 7.75,
               "holds": true
             },
@@ -2619,42 +2421,43 @@
               "goalIds": [
                 "d7420c0d-a0b1-547f-aadb-55047cc51350"
               ],
-              "label": "Komponenten des ersten Koordinatenvektors längs $\\mathbf{q}_1$ und $\\mathbf{q}_2$ zur ersten Spalte von $P$ zusammensetzen",
-              "labelEn": "Combine the components of the first coordinate vector along $\\mathbf{q}_1$ and $\\mathbf{q}_2$ into column 1 of $P$",
+              "label": "Die erste Spalte von $P$ aus beiden hergeleiteten Komponenten von $\\mathbf{e}_1$ entlang $\\mathbf{q}_1$ und $\\mathbf{q}_2$ zusammensetzen. Die Gewichte allein zeigen diese Anwendung nicht.",
+              "labelEn": "Build the first column of $P$ from both derived components of $\\mathbf{e}_1$ along $\\mathbf{q}_1$ and $\\mathbf{q}_2$. The weights alone do not show this application.",
               "steps": [
                 "onp-column"
               ],
-              "partialPoints": 1,
-              "ceiling": 7.25,
+              "partialPoints": 0.5,
+              "ceiling": 7.75,
+              "holds": true
+            },
+            {
+              "id": "projected-data-family",
+              "goalIds": [
+                "d7420c0d-a0b1-547f-aadb-55047cc51350"
+              ],
+              "label": "Aus Steigung und Längenquadrat alle möglichen Höhenvektoren der Ausgleichsgeraden herleiten. Alle passenden Messreihen mit freien Parametern angeben und begründen, dass genau diese Messreihen beide Vorgaben erfüllen.",
+              "labelEn": "Derive all possible vectors of fitted heights from the slope and squared length. Give all possible measurement vectors using free parameters and prove that exactly these vectors satisfy both conditions.",
+              "steps": [
+                "onp-length",
+                "onp-backward"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 7.75,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u8-orthonormal-directions-trial-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u8-orthonormal-directions-trial-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u8-orthonormal-directions-trial-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -2694,8 +2497,8 @@
           ],
           "maxPoints": 11,
           "passingPoints": 9,
-          "contentSha256": "sha256:15dfc606af177bc2c5bc0ce044d34d99b3b56165a5371f3779856943d04d3c20",
-          "priorKnowledgeSha256": "sha256:8e752a0164a2d83a59701719ff0ae8f698adeb577f78a2b4235a938365559a03",
+          "contentSha256": "sha256:aa618e1a5fb28f644a34210da6d017b9972a687ca5c33f91bea78e2c462e82d1",
+          "priorKnowledgeSha256": "sha256:0ba38393e32b1b35d5dc50f19066be1784633fa05fe556b99eb489e804ca3c91",
           "performances": [
             {
               "id": "gram-schmidt-process",
@@ -2709,8 +2512,8 @@
                 "gs-third",
                 "gs-unit"
               ],
-              "partialPoints": 0,
-              "ceiling": 7.75,
+              "partialPoints": 1,
+              "ceiling": 8.75,
               "holds": true
             },
             {
@@ -2724,8 +2527,8 @@
                 "qr-r",
                 "qr-scale"
               ],
-              "partialPoints": 0.25,
-              "ceiling": 8,
+              "partialPoints": 0.5,
+              "ceiling": 8.25,
               "holds": true
             },
             {
@@ -2733,55 +2536,29 @@
               "goalIds": [
                 "7c59107d-6dfb-596a-9d7c-9532891b36ed"
               ],
-              "label": "$R\\hat{\\mathbf{x}} = Q^{\\mathrm T}\\mathbf{d}$ herleiten und durch Rückwärtseinsetzen lösen",
-              "labelEn": "Derive $R\\hat{\\mathbf{x}} = Q^{\\mathrm T}\\mathbf{d}$ and solve it by back substitution",
+              "label": "Die Ausgleichslösung aus $A=QR$ gewinnen. Der gemeinsame Nachweis fehlt, wenn die Herleitung von $R\\hat{\\mathbf{x}}=Q^{\\mathrm T}\\mathbf d$ oder das Rückwärtseinsetzen am konkreten System bis zur ersten Zeile fehlt. Das vollständig hergeleitete, ungelöste System ist der stärkste Teilnachweis.",
+              "labelEn": "Obtain the least squares solution from $A=QR$. The joint demonstration is absent if either the derivation of $R\\hat{\\mathbf{x}}=Q^{\\mathrm T}\\mathbf d$ or back substitution through the first row of the concrete system is missing. The fully derived but unsolved system earns the most credit possible without this demonstration.",
               "steps": [
                 "qr-derive",
                 "qr-least"
               ],
-              "partialPoints": 0.5,
-              "ceiling": 7.75,
+              "partialPoints": 1.5,
+              "ceiling": 8.75,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u8-gram-schmidt-trial-path-w3.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u8-gram-schmidt-trial-path-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u8-gram-schmidt-trial-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u8-gram-schmidt-trial-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u8-gram-schmidt-trial-level-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u8-gram-schmidt-trial-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -2823,8 +2600,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:c89210f9d20121a15c84f9c842f34e65975b08a681c5b5ef81e8e87ff53c01f8",
-          "priorKnowledgeSha256": "sha256:b998cbae896d4b8e209454609cf16bd8e4ca009a0c4527a5a11a68ae345abc11",
+          "contentSha256": "sha256:d19ae7d53a2ab60c809527a67800c990dbc1dc39c03a5f7ca0fceb1e7499a3ac",
+          "priorKnowledgeSha256": "sha256:d1f6a2b958b007ca7f5270771fc1a96c3a0a4c45d76d622e655fb75152fe7726",
           "performances": [
             {
               "id": "row-linearity-sum",
@@ -2877,39 +2654,26 @@
               "label": "$\\det N$ als Summe der vorzeichenbehafteten Terme der Leibniz-Formel bilden",
               "labelEn": "Assemble $\\det N$ as the sum of the signed terms of the big formula",
               "steps": [
-                "big-value"
+                "big-value",
+                "big-backward"
               ],
               "partialPoints": 0.5,
-              "ceiling": 16.75,
+              "ceiling": 16.25,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u9-properties-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u9-properties-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u9-properties-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -2951,8 +2715,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:22625d7598aa2bd7b2b2e0ba62352deefa3d7d1a2eb894f7a4672847ffb3aaa1",
-          "priorKnowledgeSha256": "sha256:78e3e775f611b2c54ada8048a11ead762313fe1b387cd1313cce32d2bcaeb7b7",
+          "contentSha256": "sha256:fbcf5734f7379035d75cee988b516dd3e27f80987b74564a9935a0868beb08bc",
+          "priorKnowledgeSha256": "sha256:f85af9566f6788b8363d949bc6aa8c7aababbc0c6bd15e5bf574660250ab578b",
           "performances": [
             {
               "id": "column-cofactor-expansion",
@@ -3002,8 +2766,8 @@
               "goalIds": [
                 "7436cd38-d45c-556a-a5f2-232db16f5dc4"
               ],
-              "label": "Begründen, warum die cramersche Regel $x_3$ liefert",
-              "labelEn": "Explain why Cramer's rule gives $x_3$",
+              "label": "Begründen, warum die cramersche Regel $x_3$ für jede rechte Seite liefert",
+              "labelEn": "Explain why Cramer's rule gives $x_3$ for any right-hand side",
               "steps": [
                 "cramer-reason"
               ],
@@ -3016,8 +2780,8 @@
               "goalIds": [
                 "7436cd38-d45c-556a-a5f2-232db16f5dc4"
               ],
-              "label": "$x_3$ und $x_1$ mit ihren Ersatzdeterminanten berechnen und die Regel für $x_3$ begründen",
-              "labelEn": "Compute $x_3$ and $x_1$ with their replacement determinants and justify the rule for $x_3$",
+              "label": "$x_3$ und $x_1$ mit ihren Ersatzdeterminanten berechnen und die Regel für $x_3$ bei beliebiger rechter Seite begründen",
+              "labelEn": "Compute $x_3$ and $x_1$ with their replacement determinants and justify the rule for $x_3$ for any right-hand side",
               "steps": [
                 "cramer-x3",
                 "cramer-x1",
@@ -3047,30 +2811,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u9-cofactors-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u9-cofactors-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u9-cofactors-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -3112,16 +2862,16 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:c335212c36bd246a6cb0b927499e5f970bfcdb23f7c312c688222a0a420a44d3",
-          "priorKnowledgeSha256": "sha256:9c52d0a8cb5d271f2176abfc305539e36c857c4987997e1eedf8163ae0f19973",
+          "contentSha256": "sha256:948ad503efa49c17a3901db2e1e752757b97ccf29301880dbe82d7aacc48ac96",
+          "priorKnowledgeSha256": "sha256:8986c59f0ed6a29dfedcd4c48bd7354358ffd1b7035078bf2ba46ec995d4d3c0",
           "performances": [
             {
               "id": "rank-one-eigenvectors",
               "goalIds": [
                 "30cb20ef-76da-5c34-a777-fe936c986660"
               ],
-              "label": "Eigenvektoren der Rang-eins-Abbildung $M$ aus ihrer Wirkung bestimmen",
-              "labelEn": "Find the eigenvectors of the rank-one map $M$ from its action",
+              "label": "Aus der Wirkung von $M$ die Bildrichtung als Eigenrichtung begründen und zwei unabhängige Kernrichtungen bestimmen",
+              "labelEn": "Use the action of $M$ to justify the image direction as an eigendirection and find two independent kernel directions",
               "steps": [
                 "eig-rank-u",
                 "eig-rank-plane"
@@ -3149,8 +2899,8 @@
               "goalIds": [
                 "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
               ],
-              "label": "Nullstellen der charakteristischen Gleichung über Nullräume zu Eigenpaaren verbinden",
-              "labelEn": "Link the roots of the characteristic equation to eigenpairs through nullspaces",
+              "label": "Mindestens eine Nullstelle der charakteristischen Gleichung mit einer nachgewiesenen Nullraumrichtung zu einem Eigenpaar verbinden",
+              "labelEn": "Link at least one root of the characteristic equation to a verified nullspace direction to obtain an eigenpair",
               "steps": [
                 "char-poly",
                 "char-vectors"
@@ -3164,13 +2914,13 @@
               "goalIds": [
                 "28654f60-be3f-51e6-aeec-0d35aa63bb07"
               ],
-              "label": "In den $2 \\times 2$-Umkehrfragen Eigenwerte und Eintrag aus Spur und Determinante bestimmen",
-              "labelEn": "Find the eigenvalues and the entry from trace and determinant in the $2 \\times 2$ reverse questions",
+              "label": "Aus Spur, Determinante und dem Eigenwert $8$ eine Beziehung herleiten, die $b$ eindeutig festlegt",
+              "labelEn": "Use trace, determinant and eigenvalue $8$ to derive a relation determining $b$ uniquely",
               "steps": [
                 "trace-pair",
                 "trace-backward"
               ],
-              "partialPoints": 0,
+              "partialPoints": 0.25,
               "ceiling": 16.75,
               "holds": true
             },
@@ -3179,8 +2929,8 @@
               "goalIds": [
                 "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
               ],
-              "label": "Eigenwerte und Eigenvektoren von $B_{-2} + 4I$ durch Verschieben angeben und begründen",
-              "labelEn": "Give and justify the eigenvalues and eigenvectors of $B_{-2} + 4I$ by the shift",
+              "label": "An der Verschiebung von $B_{-2}$ um $4I$ begründen, warum zur selben Eigenrichtung der um $4$ erhöhte Eigenwert gehört",
+              "labelEn": "For the shift from $B_{-2}$ to $B_{-2}+4I$, justify why the same eigendirection has its eigenvalue increased by $4$",
               "steps": [
                 "shift-values",
                 "shift-vectors"
@@ -3194,8 +2944,8 @@
               "goalIds": [
                 "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
               ],
-              "label": "Zwei Paare mit gleichen Einzelspektren und nachweislich verschiedenen Summenspektren vergleichen",
-              "labelEn": "Compare two pairs with equal single spectra and verified different sum spectra",
+              "label": "Das nachgewiesene Gegenbeispiel mit einem zweiten Paar gleicher Einzelspektren vergleichen und den Unterschied der Summenspektren belegen",
+              "labelEn": "Compare the verified counterexample with a second pair with matching individual spectra and establish that the sum spectra differ",
               "steps": [
                 "shift-reason"
               ],
@@ -3208,8 +2958,8 @@
               "goalIds": [
                 "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
               ],
-              "label": "$F$ und $G$ mit einem Summeneigenwert außerhalb von $2$, $3$, $4$ prüfen und mit einem zweiten Paar vergleichen",
-              "labelEn": "Verify $F$ and $G$ with a sum eigenvalue outside $2$, $3$, $4$ and compare them with a second pair",
+              "label": "Für $F$ und $G$ jeweils die Eigenwerte $1,2$ und für $F+G$ einen Eigenwert außerhalb von $\\{2,3,4\\}$ nachweisen",
+              "labelEn": "Verify that $F$ and $G$ each have eigenvalues $1,2$ and that $F+G$ has an eigenvalue outside $\\{2,3,4\\}$",
               "steps": [
                 "shift-pair",
                 "shift-reason"
@@ -3221,30 +2971,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u10-eigenvalues-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u10-eigenvalues-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u10-eigenvalues-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -3286,8 +3022,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:9d86a6635ae5b3f366d36d7d5162bef4f76e98f08e2079b65eba53dda5943e29",
-          "priorKnowledgeSha256": "sha256:e8a380f5cd965cd24da2c0cdf06e06caf2315bc87896e85f9f136c3bcfa9977d",
+          "contentSha256": "sha256:8730e1f522f73be8950c719498e4e12873eed2c8f86838d53ba12f793f9196b2",
+          "priorKnowledgeSha256": "sha256:586f4616fb99c798accdb67b7175dfb566bdb9199951470391f12abe1c47864f",
           "performances": [
             {
               "id": "two-obstructions",
@@ -3297,10 +3033,12 @@
               "label": "Beide Hindernisse für eine reelle Eigenbasis an den Daten nachweisen und vergleichen",
               "labelEn": "Establish and compare both obstructions to a real eigenbasis from the data",
               "steps": [
-                "rep-geometric"
+                "rot-none",
+                "rep-geometric",
+                "diag-decide"
               ],
-              "partialPoints": 0.25,
-              "ceiling": 16.75,
+              "partialPoints": 1,
+              "ceiling": 16.5,
               "holds": true
             },
             {
@@ -3308,8 +3046,8 @@
               "goalIds": [
                 "c5edbcd4-7568-569a-9981-682d356c0f13"
               ],
-              "label": "$A = S\\Lambda S^{-1}$ mit zwei geprüften Eigenrichtungen zu den Faktoren $2$ und $3$ nachweisen",
-              "labelEn": "Establish $A = S\\Lambda S^{-1}$ with two checked eigendirections for the factors $2$ and $3$",
+              "label": "Für beide Spalten von $S$ ohne $S^{-1}$ die Zuordnung zu den Eigenwerten $2$ und $3$ an $A$ prüfen",
+              "labelEn": "Check both columns of $S$ against $A$ for the matching eigenvalues $2$ and $3$ without using $S^{-1}$",
               "steps": [
                 "diag-check"
               ],
@@ -3325,10 +3063,12 @@
               "label": "$A^k$ für allgemeines $k$ als konkrete Matrix aus den Eigenwerten herleiten",
               "labelEn": "Derive $A^k$ for general $k$ as a concrete matrix from the eigenvalues",
               "steps": [
-                "pow-formula"
+                "pow-formula",
+                "pow-entry",
+                "pow-steady"
               ],
               "partialPoints": 0.25,
-              "ceiling": 16.75,
+              "ceiling": 16,
               "holds": true
             },
             {
@@ -3336,8 +3076,8 @@
               "goalIds": [
                 "c2835cd9-1fa9-572f-b063-16375517c62b"
               ],
-              "label": "$A^k$ konkret herleiten und für den Eintrag von $A^5$ und den Grenzwert von $(cA)^k$ nutzen",
-              "labelEn": "Derive $A^k$ concretely and use it for the entry of $A^5$ and the limit of $(cA)^k$",
+              "label": "Am positiven Rand von $(cA)^k$ begründen, welcher Eigenanteil verschwindet und welcher erhalten bleibt",
+              "labelEn": "Justify which eigenmode vanishes and which persists at the positive boundary for $(cA)^k$",
               "steps": [
                 "pow-formula",
                 "pow-entry",
@@ -3352,8 +3092,8 @@
               "goalIds": [
                 "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
               ],
-              "label": "$y_k$ aus den beiden Anfangsmoden herleiten und damit $y_{10}$ berechnen",
-              "labelEn": "Derive $y_k$ from the two initial modes and compute $y_{10}$ with it",
+              "label": "Für den gegebenen Start beide Eigenanteile bis zum allgemeinen Schritt $k$ entwickeln und so die Folge bestimmen",
+              "labelEn": "Evolve both eigenmodes of the given start to general step $k$ to determine the sequence",
               "steps": [
                 "de-formula"
               ],
@@ -3364,30 +3104,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u10-diagonalization-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u10-diagonalization-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u10-diagonalization-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -3428,8 +3154,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:1fc83a06aa7eee79271677e134557119a3cddb2e5c51f083a1de787bdd7a9760",
-          "priorKnowledgeSha256": "sha256:78ce72c4ac910af50ae07fdfc87e10bee3f6673c2bfc79df3dbe26fec38d4b2f",
+          "contentSha256": "sha256:eb644a644ee29678c0ba9febb93d83955c63f6620aa4eb0c4e16394f90b2fdcb",
+          "priorKnowledgeSha256": "sha256:afb5d7db9dafd8e3e7e2ffc4ca2f1873cc84af976e01081da50772018b5427fe",
           "performances": [
             {
               "id": "idempotent-eigenvalues",
@@ -3469,10 +3195,12 @@
               "label": "$U_n$ der Familie mit geänderter Ecke über eine Kofaktorrelation und die Eigenmoden lösen",
               "labelEn": "Solve $U_n$ of the family with the changed corner through a cofactor relation and the eigenmodes",
               "steps": [
-                "rec-corner-split"
+                "rec-corner",
+                "rec-corner-split",
+                "rec-corner-growth"
               ],
               "partialPoints": 0.25,
-              "ceiling": 16.75,
+              "ceiling": 16,
               "holds": true
             },
             {
@@ -3515,51 +3243,26 @@
               "labelEn": "Trace $\\det(G^{\\mathrm T}G)$ and $|\\det K|$ back to the orthogonal lengths through $QR$",
               "steps": [
                 "vol-gram",
+                "vol-height",
                 "vol-qr"
               ],
-              "partialPoints": 0.5,
-              "ceiling": 16.75,
+              "partialPoints": 1,
+              "ceiling": 15.5,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "part-2-exam-path-w3.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "part-2-exam-path-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "part-2-exam-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "part-2-exam-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "part-2-exam-level-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "part-2-exam-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -3601,8 +3304,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:b3e4b7a5d11e87f5cd83827d3ec16d4b05a7b16c81a076172b5167721d3580d1",
-          "priorKnowledgeSha256": "sha256:3e39a23624107959a13a9014f07ad87420795feb7ae0146b1f60036660a47db1",
+          "contentSha256": "sha256:b7a132f88b8d09ab0c2a1d03527eaf34fd5d4192679836dd17cc559fbcf21a26",
+          "priorKnowledgeSha256": "sha256:fd61d19ea3fee2cdf5b39a98e7d1d1df830df82701d8ba845fe6fbd869b3c612",
           "performances": [
             {
               "id": "exponential-rate-and-backward",
@@ -3624,12 +3327,13 @@
               "goalIds": [
                 "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
               ],
-              "label": "$d\\mathbf{u}/dt = A\\mathbf{u}$ zum Anfangswert $\\mathbf{u}(0) = (4, 1)$ lösen: beide Gewichte, beide Komponenten und ihr Grenzwert",
-              "labelEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ from $\\mathbf{u}(0) = (4, 1)$: both weights, both components and their limit",
+              "label": "Für $(4,1)$ beide Gewichte, beide Komponenten und den Grenzwert der Lösung von $\\mathbf{u}'=A\\mathbf{u}$ herleiten und begründen, für welche Starts $(c,2)$ die Lösung auf einer Ursprungsgeraden bleibt",
+              "labelEn": "Derive both weights, both components and the limit of the solution of $\\mathbf{u}'=A\\mathbf{u}$ from $(4,1)$ and prove which initial vectors $(c,2)$ give solutions that stay on a line through the origin",
               "steps": [
-                "sys-solution"
+                "sys-solution",
+                "sys-line"
               ],
-              "partialPoints": 0.25,
+              "partialPoints": 0.5,
               "ceiling": 16.75,
               "holds": true
             },
@@ -3664,30 +3368,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u11-differential-equations-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u11-differential-equations-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u11-differential-equations-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -3727,8 +3417,8 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:b2fbfc32eb99f9d72329787689e622aa381b906b9a5d744fd15ab2402f9df6bc",
-          "priorKnowledgeSha256": "sha256:10a4e22a678c092369f64db638e43a8aa7fe91b43df67fd5cb32ef8dc8346a2c",
+          "contentSha256": "sha256:3c74f19ca20f5ee675149687ad25a2c688dc8afc0ebabf324af30b89cd72f602",
+          "priorKnowledgeSha256": "sha256:533b76c58d311afd902f4ca9c64d4505219a520713bedb78f9a356e61ec829aa",
           "performances": [
             {
               "id": "markov-eigenvalue-bound",
@@ -3763,8 +3453,8 @@
               "goalIds": [
                 "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
               ],
-              "label": "Den erwarteten Bestandsvektor $\\mathbf{u}_k$ für jedes $k$ aus dem Start $\\mathbf{u}_0 = (300, 900)$ herleiten",
-              "labelEn": "Derive the expected-count vector $\\mathbf{u}_k$ for every $k$ from the start $\\mathbf{u}_0 = (300, 900)$",
+              "label": "Für alle zulässigen $a,f$ den erwarteten Bestandsvektor $\\mathbf{u}_k$ aus $\\mathbf{u}_0=(300,900)$ herleiten und alle Paare bestimmen, die den stationären Anteil $2/3$ in Hill und $h_2=780$ ergeben",
+              "labelEn": "Derive the expected-count vector $\\mathbf{u}_k$ from $\\mathbf{u}_0=(300,900)$ for all admissible $a,f$ and find all pairs giving a stationary share of $2/3$ at Hill and $h_2=780$",
               "steps": [
                 "chain-uk"
               ],
@@ -3775,30 +3465,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u11-markov-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u11-markov-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u11-markov-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -3839,8 +3515,8 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:b6d2e320ba853cc86d0fc5f49b82a8bbacae5df9520bda735357b5526f5d4625",
-          "priorKnowledgeSha256": "sha256:0f437cc8b22606d43b89e628d461358fa06d57472ff289670e88171b6f8402ba",
+          "contentSha256": "sha256:beca2e806b2e6a25dc35426d728b7875bc6650b20c6851af03d38c59a60e4a5f",
+          "priorKnowledgeSha256": "sha256:28054a1f8f92064b3fae5dba7e8f4d6789caad394d4ca2cd442e488fd07e938d",
           "performances": [
             {
               "id": "orthonormal-eigenbasis-proof",
@@ -3887,30 +3563,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u12-symmetric-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u12-symmetric-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u12-symmetric-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -3951,8 +3613,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:c656ce454f5e13d25a8637c9304498923694fbf3dfa54dc72eda023feaba4f1a",
-          "priorKnowledgeSha256": "sha256:a3563295d5af9e6fd4726e34c89f5ba74f2fabd05f48b9474e7af2b7ce82b8d4",
+          "contentSha256": "sha256:39fa540f979fc6bf92c88dc2480d90ec682064b586a9c88c95e263f377a33a33",
+          "priorKnowledgeSha256": "sha256:4b4fb6620db36634b8ec7d313a2ac3c6f260554aec21127051ae10781bcc66ab",
           "performances": [
             {
               "id": "weighted-squares-of-k2",
@@ -4013,42 +3675,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u12-positive-definite-path-w3.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u12-positive-definite-path-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u12-positive-definite-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u12-positive-definite-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u12-positive-definite-level-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u12-positive-definite-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -4088,8 +3724,8 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:79f53d7b28c9b50d9efbfcd05fdd6b24e39714500e94deeb2cc569184458d695",
-          "priorKnowledgeSha256": "sha256:10707fa5060d028e69cfbe40a8c94a04cfe4ae4595ec3fd96c77ef80c95dc882",
+          "contentSha256": "sha256:3a80203585c7500668bd157f99342602b3ccec81735f9ffc2c912de03387bcb4",
+          "priorKnowledgeSha256": "sha256:1006ebe97f8759b3fbd41a7585d88c1b54d99ceb83ff0c4553f4cc78249f4f02",
           "performances": [
             {
               "id": "connecting-matrix-for-p-and-r",
@@ -4138,42 +3774,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u13-similar-path-w3.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u13-similar-path-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u13-similar-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u13-similar-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u13-similar-level-w3.md"
-                },
-                {
-                  "code": "contentChanged",
-                  "file": "u13-similar-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -4213,16 +3823,16 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:b1be787f8c10f0ef8ed151de8c281d68b8a03355b2edcf1c9e579be6c3f9e303",
-          "priorKnowledgeSha256": "sha256:bd9ba3b64df200b2145173b3a47d311f3fc47d3f707acdb6f7f5c4293706a429",
+          "contentSha256": "sha256:11604898ec5005031ecfaa0cdf697f86d02ae62a6500369985b57c5bb1636305",
+          "priorKnowledgeSha256": "sha256:29cd9cb6cd3686f09d738371f668206a8a33604d62c2f3a2f728aabd4461ec5b",
           "performances": [
             {
               "id": "svd-of-a",
               "goalIds": [
                 "dc750adf-de41-529b-8eb0-cd96d85253dc"
               ],
-              "label": "$A = U\\Sigma V^{\\mathrm T}$ mit gepaarten orthonormalen Singulärvektoren konkret bestimmen und an einer Spalte prüfen",
-              "labelEn": "Find $A = U\\Sigma V^{\\mathrm T}$ concretely with paired orthonormal singular vectors and check it on one column",
+              "label": "Für $A=U\\Sigma V^{\\mathrm T}$ beide Orthonormalbasen und die Streckungen bestimmen und die Zuordnung einschließlich der Vorzeichen durch die Wirkung von $A$ auf die Spalten belegen",
+              "labelEn": "For $A=U\\Sigma V^{\\mathrm T}$, find both orthonormal bases and the stretches and justify the pairing, including signs, by the action of $A$ on the columns",
               "steps": [
                 "sv-factor"
               ],
@@ -4250,7 +3860,7 @@
                 "099771da-10b1-57e1-9948-019c9341be2f"
               ],
               "label": "Eine Matrix $C$ vom Rang $2$ mit den Singulärwerten $6$ und $3$ und dem linken Nullraum durch $(8, 9, 12)$ konstruieren und prüfen",
-              "labelEn": "Construct and check a rank-two $C$ with the singular values $6$ and $3$ and the left nullspace through $(8, 9, 12)$",
+              "labelEn": "Construct and check a matrix $C$ of rank $2$ with the singular values $6$ and $3$ and the left nullspace through $(8, 9, 12)$",
               "steps": [
                 "fs-build"
               ],
@@ -4261,25 +3871,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "noRecord"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u13-svd-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -4319,8 +3920,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:9b344321ef3c58c4a9517c7f812cbbfc100d050e0ced403698fa6174e1b69e2a",
-          "priorKnowledgeSha256": "sha256:1b83f54cec52a8dad689e0787badcbafc6cfdd6747fbdeadb6876670b82550a1",
+          "contentSha256": "sha256:8502fd17a4bedfe51aad7374694a3f79982b702df03c3e479a72fc7e6327fc51",
+          "priorKnowledgeSha256": "sha256:4fc703ac492ee86af42afc89d71794f2e5a3b16083f6a7e3b6a703c8089f2938",
           "performances": [
             {
               "id": "linearity-proof-and-refutation",
@@ -4358,10 +3959,11 @@
               "label": "Die Matrix von $G$ in den Basen $E_{11}, E_{12}, E_{21}, E_{22}$ und $\\mathbf{z}_1, \\mathbf{z}_2$ vollständig herleiten",
               "labelEn": "Derive the whole matrix of $G$ in the bases $E_{11}, E_{12}, E_{21}, E_{22}$ and $\\mathbf{z}_1, \\mathbf{z}_2$",
               "steps": [
-                "mat-matrix"
+                "mat-matrix",
+                "mat-outputs"
               ],
               "partialPoints": 0.75,
-              "ceiling": 16.75,
+              "ceiling": 16.5,
               "holds": true
             },
             {
@@ -4377,34 +3979,75 @@
               "partialPoints": 0.75,
               "ceiling": 16.75,
               "holds": true
+            },
+            {
+              "id": "basis-images-and-consistency",
+              "goalIds": [
+                "9d5cda6e-e53f-59ae-887e-256de2f51f11"
+              ],
+              "label": "Basisbilder auf einen Vektor anwenden und für abhängige Eingaben die möglichen Bilder samt Existenz der Abbildung begründen",
+              "labelEn": "Apply basis images to a vector and justify which images of dependent inputs are possible and why the map exists",
+              "steps": [
+                "lin-standard",
+                "lin-coords",
+                "lin-value",
+                "lin-consistent",
+                "lin-possible"
+              ],
+              "partialPoints": 1.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "kernel-and-composition",
+              "goalIds": [
+                "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+              ],
+              "label": "Die Darstellung von $G$ anwenden, eine Kernbasis samt Dimension herleiten und die Verkettung mit $S$ in passenden Koordinaten bilden",
+              "labelEn": "Apply the matrix of $G$, derive a kernel basis and its size and compose with $S$ in matching coordinates",
+              "steps": [
+                "mat-matrix",
+                "mat-outputs",
+                "mat-use",
+                "mat-null",
+                "mat-compose"
+              ],
+              "partialPoints": 1.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "basis-change-and-reconstruction",
+              "goalIds": [
+                "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+              ],
+              "label": "Den Basiswechsel anwenden, Spur und Determinante erklären, eine Eigenbasis finden und Matrizen und Koordinaten zurückrechnen",
+              "labelEn": "Apply the change of basis, explain trace and determinant, find an eigenbasis, recover a standard matrix and convert coordinates between bases",
+              "steps": [
+                "mat-new",
+                "mat-image",
+                "mat-similar",
+                "mat-eigen",
+                "mat-backward",
+                "mat-bases"
+              ],
+              "partialPoints": 2,
+              "ceiling": 16.75,
+              "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u14-transformations-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u14-transformations-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u14-transformations-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -4443,16 +4086,16 @@
           ],
           "maxPoints": 10,
           "passingPoints": 8,
-          "contentSha256": "sha256:f6d60648f47fa69421ce4901a8c1d96b2cac61823f28207d3256a7d2096a6411",
-          "priorKnowledgeSha256": "sha256:132368ce4376cd66769948e9084be6ddb113c33d7f170aa7be0127542fa90b62",
+          "contentSha256": "sha256:0dcb59b455d8fb13a06ddc598d3d93765d196194f2d186f7f4bf9c7c39fe7667",
+          "priorKnowledgeSha256": "sha256:2c0cb603210dde8e3934d76948fe72454a53c12b612f91144ed46984e910a049",
           "performances": [
             {
               "id": "keep-pair-in-orthogonal-basis",
               "goalIds": [
                 "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
               ],
-              "label": "In der orthogonalen Basis die zwei zu behaltenden Koeffizienten über die quadrierten Längen der Anteile begründet wählen",
-              "labelEn": "In the orthogonal basis, choose the two coefficients to keep from the squared lengths of the pieces, with the reason",
+              "label": "In der orthogonalen Basis ein konkretes Paar wählen und mit den quadrierten Längen der Anteile oder durch einen gleichwertigen Fehlervergleich als optimal nachweisen",
+              "labelEn": "In the orthogonal basis, choose a specific pair and prove it optimal using the squared lengths of the pieces or an equivalent error comparison",
               "steps": [
                 "comp-orth-keep"
               ],
@@ -4479,8 +4122,8 @@
               "goalIds": [
                 "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
               ],
-              "label": "Mit dem Kreuzterm $120$ erklären, warum der Fehler $381$ und nicht $261$ ist und warum orthogonale Basen keine Kreuzterme haben",
-              "labelEn": "Explain with the cross term $120$ why the error is $381$ and not $261$, and why orthogonal bases have no cross terms",
+              "label": "Den Kreuzterm $120$ für die Differenz zwischen $381$ und $261$ rechnerisch belegen und erklären, warum er in der orthogonalen Basis entfällt",
+              "labelEn": "Show how the cross term $120$ accounts for the difference between $381$ and $261$ and explain why it vanishes in the orthogonal basis",
               "steps": [
                 "comp-single",
                 "comp-why"
@@ -4492,30 +4135,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u14-compression-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u14-compression-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u14-compression-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -4554,8 +4183,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:2fdd76d999d9fe3bd4351b9f08a28328b106bb65d2110400aebfae88816881bc",
-          "priorKnowledgeSha256": "sha256:677904ddc0239a1d97188627386cf2b1a05372b0be4300ac540f9047e3437626",
+          "contentSha256": "sha256:54e626ad21fc893a0adb1f8591a0453aa55ef26090734ae17d60aa21a791bf39",
+          "priorKnowledgeSha256": "sha256:d6aaf4d397e7e962d61a008e580262a9b1a98749aadf5a87730487fdc5ddfba4",
           "performances": [
             {
               "id": "least-squares-left-inverse",
@@ -4590,42 +4219,29 @@
               "goalIds": [
                 "ba4e43fb-ca69-545c-b20d-5821e155e99c"
               ],
-              "label": "Die Wirkung von $C^+$ auf beliebige Daten herleiten und für $\\mathbf{d}$ die Vorhersage, das senkrechte Residuum und die eindeutige Lösung kleinster Norm begründen",
-              "labelEn": "Derive the action of $C^+$ on arbitrary data and justify the prediction, perpendicular residual and unique minimum-norm least-squares solution for $\\mathbf{d}$",
+              "label": "Die hergeleitete allgemeine Wirkung von $C^+$ mit der Vorhersage, dem senkrechten Residuum und dem Beweis der eindeutigen Lösung kleinster Norm für $\\mathbf{d}$ verbinden",
+              "labelEn": "Connect the derived general action of $C^+$ with the prediction, perpendicular residual and proof of the unique minimum-norm least-squares solution for $\\mathbf{d}$",
               "steps": [
+                "pinv-matrix",
                 "pinv-solve"
               ],
-              "partialPoints": 0.5,
+              "partialPoints": 2,
               "ceiling": 16,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u14-compression-pseudoinverse-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u14-compression-pseudoinverse-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u14-compression-pseudoinverse-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -4666,8 +4282,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:0e91907cd507a8389be2caea700c90ce1359d4eba6e820a90838d5b411223aa0",
-          "priorKnowledgeSha256": "sha256:b7a9331ed3e8fb452de5d76b6964deee50bb492976625c655e47726a7f26ecda",
+          "contentSha256": "sha256:aecf107d3cc7e32dadb061e5208b4475fd208477018b6bd86936e4e365ffef3e",
+          "priorKnowledgeSha256": "sha256:7cc6eaadc43b2792dd31435b143324085f0707c233acd86efdbdd38c552160cd",
           "performances": [
             {
               "id": "roots-of-z6-as-family",
@@ -4688,27 +4304,25 @@
               "goalIds": [
                 "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
               ],
-              "label": "Mit $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ rechnen: Längen, Orthogonalität, Projektion und $\\lvert\\lambda\\rvert = 1$ für das unitäre $V$",
-              "labelEn": "Work with $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$: lengths, orthogonality, projection and $\\lvert\\lambda\\rvert = 1$ for the unitary $V$",
+              "label": "Das komplexe Skalarprodukt bei $\\mathbf{x}$ und $\\mathbf{y}$ auswerten oder für $c$ eine konkrete Gleichung daraus aufstellen",
+              "labelEn": "Evaluate the complex inner product of $\\mathbf{x}$ and $\\mathbf{y}$ or set up a specific equation for $c$ from it",
               "steps": [
                 "cv-orth",
-                "cv-backward",
-                "cv-project",
-                "un-eigen"
+                "cv-backward"
               ],
               "partialPoints": 0.25,
               "ceiling": 16.75,
               "holds": true
             },
             {
-              "id": "build-unitary-matrices",
+              "id": "complex-eigenvectors",
               "goalIds": [
                 "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
               ],
-              "label": "Die unitären Matrizen $V$ und $W$ aus der Orthogonalitätsbedingung ihrer Spalten konstruieren",
-              "labelEn": "Construct the unitary matrices $V$ and $W$ from the orthogonality condition of their columns",
+              "label": "Zu einem nichtreellen Eigenwert der reellen Matrix $R$ einen Eigenvektor in $\\mathbf{C}^2$ bestimmen und belegen",
+              "labelEn": "Find and justify an eigenvector in $\\mathbf{C}^2$ for a nonreal eigenvalue of the real matrix $R$",
               "steps": [
-                "un-backward"
+                "cv-eigen"
               ],
               "partialPoints": 0.25,
               "ceiling": 16.75,
@@ -4719,8 +4333,8 @@
               "goalIds": [
                 "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
               ],
-              "label": "$V^{-1}$ und $W^{-1}$ ohne Elimination als konjugiert Transponierte angeben und damit $W\\mathbf{x} = (7, 7i)$ lösen",
-              "labelEn": "Give $V^{-1}$ and $W^{-1}$ as conjugate transposes without elimination and solve $W\\mathbf{x} = (7, 7i)$ with them",
+              "label": "$V^{-1}$ aus der Unitarität ohne Elimination als konjugiert Transponierte angeben und damit $V\\mathbf{s} = (7, 7i)$ lösen",
+              "labelEn": "Give $V^{-1}$ from unitarity as the conjugate transpose without elimination and solve $V\\mathbf{s} = (7, 7i)$ with it",
               "steps": [
                 "un-inverse"
               ],
@@ -4738,37 +4352,23 @@
               "steps": [
                 "he-orth"
               ],
-              "partialPoints": 0.25,
+              "partialPoints": 0.5,
               "ceiling": 16.75,
               "holds": true
             }
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u15-complex-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u15-complex-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u15-complex-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -4809,8 +4409,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:2e16442d401cdbc72bc6b2d5dbcd8dec8adaa2d3e7c0f6f715b9c47f5ecb892d",
-          "priorKnowledgeSha256": "sha256:a051cd9adad3113bec27d55d8cebe319e83662fc9a46d932677a0524b9c770bd",
+          "contentSha256": "sha256:4de0384219c08eb863b785832b6cb54109d4dce8bcd93acb5f45e104b4c1dc94",
+          "priorKnowledgeSha256": "sha256:193c2ddca91b8e2d066f227ed612e85c999b26dbea58b5aa12e52a1d09a75292",
           "performances": [
             {
               "id": "closest-trigonometric-combination",
@@ -4871,30 +4471,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u15-fourier-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "u15-fourier-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "u15-fourier-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -4935,8 +4521,8 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:f69bb8b6ca3de9fe7d311a5b7e2fcf81c244afc6e986984b58757f177f636cfb",
-          "priorKnowledgeSha256": "sha256:f55f421b23aaaa4e78d16b1040dbee961093a3748d91c2445624925f46ac1e03",
+          "contentSha256": "sha256:4b48a700c7872d18004444545f9c8722255f60ad4e2274ba409dd40dcc8106e3",
+          "priorKnowledgeSha256": "sha256:41be404b6312ddbd38844d581b2c84007d6091b5b93f9284941a25a2045eba01",
           "performances": [
             {
               "id": "eigenvalue-range-from-singular-values",
@@ -4971,13 +4557,35 @@
               "goalIds": [
                 "ae0c2615-ca17-54bd-911f-55202d1046d8"
               ],
-              "label": "Gepaarte Orthonormalbasen konstruieren, in denen $T$ die Matrix $\\Sigma_N$ hat, und sie vom Fall einer einzigen Basis abgrenzen",
-              "labelEn": "Construct the paired orthonormal bases in which $T$ has the matrix $\\Sigma_N$, and set them apart from a single basis",
+              "label": "Für $N$ konkrete gepaarte Orthonormalbasen konstruieren und beide Bildgleichungen $Nv_j=\\sigma_j u_j$ nachweisen",
+              "labelEn": "Construct specific paired orthonormal bases for $N$ and establish both image equations $Nv_j=\\sigma_j u_j$",
               "steps": [
-                "bas-sigma"
+                "bas-none",
+                "bas-sigma",
+                "bas-similar",
+                "bas-inverse",
+                "bas-pinv"
               ],
-              "partialPoints": 0.75,
-              "ceiling": 16.75,
+              "partialPoints": 2,
+              "ceiling": 13.25,
+              "holds": true
+            },
+            {
+              "id": "common-basis-distinction-for-n",
+              "goalIds": [
+                "ae0c2615-ca17-54bd-911f-55202d1046d8"
+              ],
+              "label": "An $N$ begründen, warum die Diagonaldarstellung mit zwei Singulärbasen durch keinen gemeinsamen Basiswechsel entsteht",
+              "labelEn": "Prove for $N$ why no common change of basis gives the diagonal representation obtained with two singular bases",
+              "steps": [
+                "bas-none",
+                "bas-sigma",
+                "bas-similar",
+                "bas-inverse",
+                "bas-pinv"
+              ],
+              "partialPoints": 5,
+              "ceiling": 16.25,
               "holds": true
             },
             {
@@ -4997,30 +4605,16 @@
           ],
           "criteria": {
             "path": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "part-3-exam-path.md"
-                },
-                {
-                  "code": "priorKnowledgeChanged",
-                  "file": "part-3-exam-path.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "closing": {
               "met": true,
               "findings": []
             },
             "level": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "contentChanged",
-                  "file": "part-3-exam-level.md"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "chat": {
               "met": false,
@@ -5060,108 +4654,100 @@
         "curricula/US/MIT_OCW/18.06-aligned/comics/u10/oer-handouts.json": "sha256:455eff449548ea3f1d7174f837e37630351021c8998e088b50e9901e3f83205e",
         "curricula/US/MIT_OCW/18.06-aligned/comics/u11/oer-handouts.json": "sha256:64edf39522af13b26ec47cc7851d6d4d7a33b76b9ab83df8d032bca7c7d51b43",
         "curricula/US/MIT_OCW/18.06-aligned/comics/u2/oer-handouts.json": "sha256:ccc3830fa2d7ea224f17520ba3c6232c38f7f2385f4ea777533dcc6a9ac35f8d",
-        "curricula/US/MIT_OCW/18.06-aligned/comics/u3/oer-handouts.json": "sha256:f15d89dff29f7e04eb4814d0094ca73de799e1260a568b7584356bbacaf9b2f4",
-        "curricula/US/MIT_OCW/18.06-aligned/comics/u4/oer-handouts.json": "sha256:5e72b7d1161d0d9fce472a91ad416e1d7f41f8274ffbcc2ca135accdca5e25c0",
+        "curricula/US/MIT_OCW/18.06-aligned/comics/u3/oer-handouts.json": "sha256:267922e355db3f0d141e572ecc73b7837ea1afc2f36934fcc7979fd25083e130",
+        "curricula/US/MIT_OCW/18.06-aligned/comics/u4/oer-handouts.json": "sha256:b64306bcb33e2864934f2a1077bd7c2d9a69cc17800e76d0a52dc70a7b27e0dd",
         "curricula/US/MIT_OCW/18.06-aligned/comics/u5/oer-handouts.json": "sha256:37570449c0240f1d37920c4b9d2cb91d407a8eecc3d46bd3025c477297c1b5a3",
         "curricula/US/MIT_OCW/18.06-aligned/comics/u6/oer-handouts.json": "sha256:77e484d37a5b48f1efc762bee27b08febe329f9fdc109a95b5203318595b2c3c",
-        "curricula/US/MIT_OCW/18.06-aligned/comics/u6b/oer-handouts.json": "sha256:b91ef1feb79dca2c2e0df4886138ba56b7775b9a3e7ebebc8bd6fe0cbbaea8c6",
-        "curricula/US/MIT_OCW/18.06-aligned/comics/u7/oer-handouts.json": "sha256:e062a1bf6514b9a542d09435da7f41e770d552506709629618df33f3fdfde230",
+        "curricula/US/MIT_OCW/18.06-aligned/comics/u6b/oer-handouts.json": "sha256:bd595f471d458ae512d80ff661c2926ce0c70ca240b9b0559d847f0f7a63c39a",
+        "curricula/US/MIT_OCW/18.06-aligned/comics/u7/oer-handouts.json": "sha256:3a455e88db7a1d967f79142af2e6a3c2568a226cbcaa46c0fe10a539cd78603e",
         "curricula/US/MIT_OCW/18.06-aligned/comics/u8/oer-handouts.json": "sha256:e489c657ed11fd93b1ef2d334873be6d822484be2217a332831c697701ada6aa",
         "curricula/US/MIT_OCW/18.06-aligned/comics/u9/oer-handouts.json": "sha256:f420c82156427d79e035cf648d9ebf1dbf083817f7560bd3f6460a76d1a178c2",
-        "curricula/US/MIT_OCW/18.06-aligned/indispensable-performances.json": "sha256:bf1aa24fde9cf5d182dafbc8f336a9e32191793fe054e8de424307862c31108d",
-        "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json": "sha256:f927bc7746d09fd99d65b397cc4ca81bf6f076856b69dd466406b2c31d4b9310",
+        "curricula/US/MIT_OCW/18.06-aligned/indispensable-performances.json": "sha256:d657aa9597808a504615efa9812676b6a199293c0406ddc4f38970f38518e42f",
+        "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json": "sha256:e75929c76fe4d15845fdaa9e98b74daeb784d42c0fec69c62e8e3bc362d66791",
         "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part1_deck.de.json": "sha256:e8c91dd75eb33099d7fbfb644a55605c69478f2090bf2fc62114b8285f29c5f4",
         "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part1_deck.en.json": "sha256:92f13abfa46119d380f8697465af8b82ca773e759ee416bbc4e3b7f1c98c46ef",
         "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part2_deck.de.json": "sha256:76c5e9cd7b922096de2ac56838cec8a843db3c736c2cfb10bc45ef4dd1b7ecdd",
         "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part2_deck.en.json": "sha256:23fcb5ff6e9f1201e2186b65916ed884e7bc220ae73ed09016843622796fafd4",
-        "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part3_deck.de.json": "sha256:b4735c4b37ea4f565006f7bf99bbf4d3de167cd1ee49db4e629636439201477d",
-        "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part3_deck.en.json": "sha256:9b2d0d583ae85ad228543db68bd68c94f7b4415de4949f32706697c24f8ae118",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-1-exam-level-w3.md": "sha256:6e79816f9734c52ef327a8b118c6c340a71d846d8022474d78926a742bc13a7e",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-1-exam-level.md": "sha256:277790a3f87cd8864651e441a82ef96a60974e596da686077db9184b18e9fa12",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-1-exam-path-w3.md": "sha256:38be91826e49accebb9e380b9963c8c16d751876bd58a99e8e26b289760db9f0",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-1-exam-path.md": "sha256:88f45a7b91d67b992a101f4182e16f2b49b41428cb48154eff1859764c5444e9",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-2-exam-level-w3.md": "sha256:f95ab2bf0c4da3e6ba6d4ad5081ac42ed60c1ddbd672f34ddedb2dfe45e0590f",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-2-exam-level.md": "sha256:19902d26ca7dd102813166bccc5a24dee995a3dae0a6c6f1063edfd139a2647b",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-2-exam-path-w3.md": "sha256:3395667a26e9ca45cef49443560a390b642ddb8344854dcdbb45fe83d14efad9",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-2-exam-path.md": "sha256:187339c03773619571882008a9cafaa3621482029d20cca74c2e86881aeac767",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-3-exam-level.md": "sha256:f29bfdd5c51940e6227d0e72cac191af89ceaac1dcaf546ced7d0f45d5d1d7df",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-3-exam-path.md": "sha256:78957f2614c5da6ab0c4858c553c40678cd5f5cb5294a8f3bf9e35d7b68e330c",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/review.json": "sha256:d84452175ba8c6e6f340e3b00a86961eace5a2af541a0065d1f11da49eebad98",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u0-check-level.md": "sha256:11bcaea54e50fca169371eec94e31a572cbb93e4ddd355ee57299db975db919e",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u0-check-path.md": "sha256:1f63e93a8068741b521cec4270988caa6d139774b1cc28c08e1a6a0177cffbec",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u1-elimination-level.md": "sha256:79db8cfb7f96c1567da516908733f44c506c70c0e00e940d29c9342c02e1b80c",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u1-elimination-path.md": "sha256:710bc7d8daa0d6ddb7dada71c50d907c14d51b7f3d60a5e2808c87db65a04505",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u1-level.md": "sha256:57376fea804399f5517bffb59bbb833d7f8d77844fe71fa36fc746536334ccfe",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u10-diagonalization-level.md": "sha256:12554b73d41631abf32d98ab168ec30b06345eda91474b0bb36cbc35f319ee67",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u10-diagonalization-path.md": "sha256:e702d59bcd4ac26aff226be3776ebbc87dfab62d0d35cbf574345a5825b9a00d",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u10-eigenvalues-level.md": "sha256:eded0265115655309ce9b4ad7ec54efa4f0f70610bacbcebc4e81d55dfbd4d25",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u10-eigenvalues-path.md": "sha256:a68546fb3703678998560c718aeae1717df67e10dceb50af0c415b17f60314bf",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u11-differential-equations-level.md": "sha256:a79eb6b7dea1b7bc3ddaf232b343240e7e0218a00b452db4f87ff680b800aee2",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u11-differential-equations-path.md": "sha256:8deaecaab41d77cdcb4f56a3a4075a3fcd4090721c79e4d080da7fdde1291854",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u11-markov-level.md": "sha256:6a2e11d370aa706e4f1ab87555ffa29897fd9c0cd109a77855c8e42fd4118eae",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u11-markov-path.md": "sha256:3e4f1d20a22ac166f8b8d6af6d5dbc07561a9e3b28d238dd7704cf15267b3e5d",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-positive-definite-level-w3.md": "sha256:12a97d05dabf37769e7941bbbb10877b401dd8b0fff4a8b40a9dba6599d591c9",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-positive-definite-level.md": "sha256:ee993037aac8719ed0c971cae97db85e593a991e177313d87e8e60d0f2da9116",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-positive-definite-path-w3.md": "sha256:20c01d7ca480da94755318e410c2a139452d8f2bfd43e7c4e0d64a5946914741",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-positive-definite-path.md": "sha256:baf1a76b133f6464f519e29392fe6674498464b2311bff8fe9ca66f51cc3295d",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-symmetric-level.md": "sha256:2494c57b970a31e1ef16444eb0e70737a7eb73190444682add90c564a47708ad",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-symmetric-path.md": "sha256:9b22bcdd4956fa8ff670b0609bd293f76b2aeaf32819c83e3dac355ca7171ce4",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u13-similar-level-w3.md": "sha256:990229e9b9e49cc813775111dada6982f58c2b3f84144c39edbfd380f4a087b5",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u13-similar-level.md": "sha256:a93272983012758e82772ba5c1f84cc7bda12be808017d2d653d7fbf98d4dcfe",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u13-similar-path-w3.md": "sha256:3dc9d02e6e839854ff3dbc4864ea351cb3f9ae7e36e8ac0e7a4ddd2877c64229",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u13-similar-path.md": "sha256:c55a7d714be73bcc4855f371ba68ffe8c9f2d2d6de67cee51e7e44330fee61ae",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u13-svd-level.md": "sha256:666dbdb3b66ad7c958b26ac2e67d720c55e6d9c52afa4ac3ef19732fca9b7ca0",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-compression-level.md": "sha256:f44da96c74f053e199ae78eefda7ee91dc082dc5d011834c1811aa7c304c0e1b",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-compression-path.md": "sha256:d31b6ef21b39cfee4e017768202028ca0c0c41dd0133e5036b3b53dcab1883b4",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-compression-pseudoinverse-level.md": "sha256:401ab52c3bdd34d00d7b5a659bdc236a69b41304f391cae02faddc0d774e7c4e",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-compression-pseudoinverse-path.md": "sha256:f950b45692bfe3eb055171a2207b83b9a33ec4e2c632cf79dcf07f1eb1accbe0",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-transformations-level.md": "sha256:33a4204b44d600b237b4f41a2c57409c1b127ee43249f5b3e6054844ee26bc0b",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-transformations-path.md": "sha256:4a503544e151d791051f73b1ce4bad371f65a576558c3b203ca817053ff5cde7",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u15-complex-level.md": "sha256:519a1e79a9751b569f60fcc0dbd8193bc0f926f03f094c88af33c44cb73a89e1",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u15-complex-path.md": "sha256:7a47adff86d89cfcf1cd2b6be46097e84bee405f97c58294bba160c4b46663c2",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u15-fourier-level.md": "sha256:db1d5e57d57dd10bfba6c7cb5c72930ed2d3ccad37583042c7dfe1af342d611b",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u15-fourier-path.md": "sha256:d3ecadeca0abef3704a73e4d807d5e95effd005f9232c1cb0827170f4800f1a4",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u2-inverses-level.md": "sha256:891db18c71c9f21a4ee511bd4bb9234f5fd34c04d2dd5224088d74328a1daab4",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u2-inverses-path.md": "sha256:0bd6f297f4083eb83064dbd502a094ef580c25b8a2b49b278753e451746d296e",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u2-products-level.md": "sha256:8e247eaa92c026dd48e349b7a02c9e8caeb27a43cffc81a891c073e5d852d7a5",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u2-products-path.md": "sha256:43688b97ac3f903044a7bae2b27bc73e78b188c90a156ea7121972ce586ceb1b",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u3-lu-level.md": "sha256:7016bbc4d7d08c64b982cab3a946fe86a18d32951d5d0d24aa54c82b51b1d484",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u3-lu-path.md": "sha256:fd7bcad837cfb65580045de609c50dfb1922ee270e4805f4d163cfcfc2d2659f",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u3-permutations-level.md": "sha256:484668e23029af6935d0f33864b2ff7c788fd3373ef88f8c7a2ac8d35b6c338f",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u3-permutations-path.md": "sha256:66a4522ad993dde891f9354083b116522785612c299663681516872748b79a3b",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-nullspace-level-w3.md": "sha256:90bf5981926f81bc0cd88d3b31fa39ddff73dc260137c05e79d17f8754ae23b0",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-nullspace-level.md": "sha256:cd83bae69b25526dde17703287735787c29ea9da9fd35356dc62eba21265543d",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-nullspace-path-w3.md": "sha256:5c21cdd03b6c2cff31a310f9bcdfef6bbd78a0cef8a4f8abbddc8b0fb6b4e08d",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-nullspace-path.md": "sha256:4d0cc894ffa4f479eb91897c51c99cb54f7112c676f42038140f90fbfa2661f2",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-subspaces-level.md": "sha256:341a1cb155912903dcb4e0f17d38595d3f81c30aacdd02043f9afaa63352f1d2",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-subspaces-path.md": "sha256:2652795b87f7fbcb20897c330f3edada5e276e0611b8cdafce54738ffaee5fe4",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u5-complete-solution-level.md": "sha256:5d319ba324a30f2dd1fb7a82bb9e55bb2ac95fbc1526382b09bc2babd773c3a1",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u5-complete-solution-path.md": "sha256:cc162ddc54154936182414663f7868266e3541b17ba8c126e9ac6c17f711f3a7",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u5-special-solutions-level.md": "sha256:21434b37e444e2d289ad0e46d573188b8f2b35222408b589d4ef8f6c15c13017",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u5-special-solutions-path.md": "sha256:fc4c46343d7c82fee3ad025816855d5961fbb0812d66637dfaeed992d81f552a",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6b-graph-level.md": "sha256:b6e079227ba92e4166203d895326035be76bbeff8585468b14b5a164b9bcdde2",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6b-graph-path.md": "sha256:b716a51c941da735bb35c0dc2279b7c75a86ffe1b99d2cfad196f1c96e56c725",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6b-matrix-spaces-level.md": "sha256:cec520021d63455efe19666c516ef2507daf80e1bb34087eb6744236f2f93ac7",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6b-matrix-spaces-path.md": "sha256:966da4b5f50a74d92686e33639e4bccb4dde93f64fa89249c502823d06367846",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u7-orthogonality-level.md": "sha256:5f6c36ca4aa787c0abc937738fefcb7eabeb165f965a944bdba2081db2071021",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u7-orthogonality-path.md": "sha256:8bb93dbb7db6e7c020fc7650195769a6732f5cfc456db69db3a15cadc1147672",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u7-projections-level.md": "sha256:6648521f0ac7af7e5310551e6fe2bbde761a89b5e2d1ff62346140ef62681013",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u7-projections-path.md": "sha256:8898a39bf5f07d0c221197b7c7d218ca8d6f07ae1be63775fcb5b46c22f3e7ad",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-gram-schmidt-trial-level-w3.md": "sha256:d02f0cacc09b70acbadbae0db55503bd548405c481ef15485a6183bdfa3401f0",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-gram-schmidt-trial-level.md": "sha256:fe642dd568cd15e370822682f3f124f598909560940a5ca99f977d9880fab846",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-gram-schmidt-trial-path-w3.md": "sha256:9f13e5174b9c1720e40bbc75f6002afdaa339e2cb0f769edb2105aa89c58ea7c",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-gram-schmidt-trial-path.md": "sha256:03a75a25f0b8a323780dbc4bd9099a0c5669fa9bf1d1d67cfd1d43185d1a4b27",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-least-squares-trial-level-w3.md": "sha256:2b1486e8cf7993c7f7575a801a6007419a7bcf2263f202142b45228072bdda7a",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-least-squares-trial-level.md": "sha256:d8e60c66016d0002202592cc78a84d5ee67c263a8ef8c911cb7f6b080c738ee2",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-least-squares-trial-path-w3.md": "sha256:f66082b09f46980c8d61dfa2da6fc0b723f8dbf6f1728aae290fa02e568d31ee",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-least-squares-trial-path.md": "sha256:a1d9c49ecb3e101ae7aa7feda014f4cb36fd2231e171bff259fb80d054565cc9",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-orthonormal-directions-trial-level.md": "sha256:95feb857297ac7b462ceac9e2a90c3419ca0204dbfaed8a92e0f43daa05e73b1",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-orthonormal-directions-trial-path.md": "sha256:2b71bdccd0b718bc11901a28d9a431215d92fbba32ff00d8ebc978354aaaeea4",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-cofactors-level.md": "sha256:353b1ec2a91f202d323d843f2790b34b27dfba261434616c348f90a088844cb2",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-cofactors-path.md": "sha256:8b398a031d80f378f5fa4391a2491b61d36ee1ce62867baeb2f7b8ba345acba5",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-properties-level.md": "sha256:cc8ada8994d80e597113dff413cdb9a94876cefda57a73dbbc5e8111eaca8ae6",
-        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-properties-path.md": "sha256:5ac12a1ffac2381af24c0ddb122d5b80c7a833af06f70cdb042896cd74288c01",
-        "docs/qa-ci/status/learning-unit-quality-status.json": "sha256:a10494f4dfbaba3d11441bcf2d672c63e00134dd326f49c714ce3efbb883119e",
+        "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part3_deck.de.json": "sha256:1abedc4fcad579d60d72c7ec76b0154c887b2dc1b64aa05b43081e5484f283af",
+        "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part3_deck.en.json": "sha256:719e541402c605bbab21163466a051b476cc7bf3e5e21d0a01707f9e4eecf516",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-1-exam-level-2026-12-21.md": "sha256:192f58969a26467cb66f81412e6c3a814035d0e6f6909b1247303fc2a7844fd8",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-1-exam-path-2026-12-21.md": "sha256:051a0a0263fe147c4b393946e6abd05a84c18c2197e42ed636ca762936001a01",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-2-exam-level-2026-12-21.md": "sha256:e838888a658013d150e1aa78b2bca01ca442bdb99cd05a498f44981ad38ea4e7",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-2-exam-path-2026-12-21.md": "sha256:09ef9e9158aa4e21e920725ca47560de295816c102cdffdaf094ce321bc79151",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-3-exam-level-2026-12-21.md": "sha256:d3cbbc4daeef683c704554605034694022043953a498fdbbfc7f6dd6acfd14dd",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/part-3-exam-path-2026-12-21.md": "sha256:1a73c1bd27c488507a015d675d7354ea14d2d7d5378b4280ead83a1c22fb0251",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/review.json": "sha256:2f0806bb5f97b1848e27f76a549a8db8605483b63778d304238d35e1e4d1ff10",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u0-check-level-2026-12-21.md": "sha256:96b547fe2af5291365b81c2e442f0e2e217d4ba852302d38e580d4e2c880123b",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u0-check-path-2026-12-21.md": "sha256:2a5eca6bd0475fedfe9b8100d5e4fa169c21c99d9d6b19020c6a249284504541",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u1-elimination-level-2026-12-21.md": "sha256:dfcfe9843ba6d4ff5d5d21b3a0a4de4f30eb5fd178faf52735e1a9687ce9690c",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u1-elimination-path-2026-12-21.md": "sha256:2068a49a4dfa25176609b3b3c3d2204bf99298140fcc0ffcf451b4f4a153dc6d",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u1-level-2026-12-21.md": "sha256:2a3361400f0a1073de4d97c3365c10f9d58eed22d6bc5533c642b6d7c63b6ec3",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u1-path-2026-12-21.md": "sha256:6be678fc956a45745c0d4e73e34b82da185829db3a4d92ef0f70a14a5adf7522",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u10-diagonalization-level-2026-12-21.md": "sha256:00987f7f1788e1037e26c93d2b026db0f334a3e3a0db9ea61c3ee202a922aaf8",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u10-diagonalization-path-2026-12-21.md": "sha256:b065f935fd69270ce6a4c222e9846ea1495bb4ea332ab39624d56a2be648d8d0",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u10-eigenvalues-level-2026-12-21.md": "sha256:ab4b8aff137d13dc151fd1950239c2fab5efc18b05c3b60f82e7c332e0ecb17e",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u10-eigenvalues-path-2026-12-21.md": "sha256:9e02a2369d5d96a64c12a07f1956231856dd792675c9779535dd8b9f595d85d6",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u11-differential-equations-level-2026-12-21.md": "sha256:ebd988417d17741cac626d7992dd9dfa3d20914741ea251b60a8af3b466b4140",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u11-differential-equations-path-2026-12-21.md": "sha256:9c2c9b32f8228c88bcb8a6efa9c268835043807726bb8c8ad83c535505b71041",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u11-markov-level-2026-12-21.md": "sha256:97215058a267fcef13046d111d955b86fe3d960508fb3269bca9d198846a6ff7",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u11-markov-path-2026-12-21.md": "sha256:5e32dd194b59ab30e5df76c12cbde9199def250233d0bb1c902650ac49260fba",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-positive-definite-level-2026-12-21.md": "sha256:4676e3f40293bb4513fd1bc9d746549a3a57043d03545c83e25977647501ae6c",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-positive-definite-path-2026-12-21.md": "sha256:5932583f6ab56f6c561d6d5407367cb7a202029e1a0ba9b8201fcff0dbdcb36b",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-symmetric-level-2026-12-21.md": "sha256:65fc4c1c08ed0edcbf5c0e1cc8cede789716a9284fec43c435fb3ee09875743e",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u12-symmetric-path-2026-12-21.md": "sha256:c62668b6e3684339e6308ad85de7e667486ddf0796939cfbb07f708f54c13841",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u13-similar-level-2026-12-21.md": "sha256:36b27bb93f5b4264a4b19b6ea131aeca332bad051132924af74dd44c46336d35",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u13-similar-path-2026-12-21.md": "sha256:6d3490df9ba9bbefac492d515d337bd5c4c4f66851ccbd395369b62a0b9e88e1",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u13-svd-level-2026-12-21.md": "sha256:c84b253b23646c427a050919b58a14c8929384beea501bf7617aea0012fc90f7",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u13-svd-path-2026-12-21.md": "sha256:67f0eafe7e2fcf5af2766cf7ba51137345d10b7a9d89ba9f16bc9a60306bc806",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-compression-level-2026-12-21.md": "sha256:793e2a79472a70c9d761492e824994fb92fe66c31e743a14b7befa18ae906493",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-compression-path-2026-12-21.md": "sha256:133f794bd3c0e8ec63f8931b2d8183146f419f860f905e6334d1f5d97cf85293",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-compression-pseudoinverse-level-2026-12-21.md": "sha256:c983dd54d2bbf87527ed88599dc3459c0918cda45ad6613d2172d1b592381da9",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-compression-pseudoinverse-path-2026-12-21.md": "sha256:dd9d3905220ec2cfeda1a420e4012cad054a523248bfd5ae238eb21b1e10c1ae",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-transformations-level-2026-12-21.md": "sha256:36b4f84e59a325c4941d5d9c0524062b9aa5ba62c78f7d53296b4eaaf754c5fe",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u14-transformations-path-2026-12-21.md": "sha256:35bc6de814a299d80470775bf8cfa7be279954dcf3b517161585226fe73d1435",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u15-complex-level-2026-12-21.md": "sha256:a789edb4e2e7d2bf9563007214f5e22046f9b430880e7dbe86d061ffa107613a",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u15-complex-path-2026-12-21.md": "sha256:fa6a0480964e861b66d95fa1ab5ef11859d36a661f6bd160f4b3d666b9b1511f",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u15-fourier-level-2026-12-21.md": "sha256:7dfa57e6ab2311d8c8d7469bd1bd2f2357afbf85837e76718283b6b52678800e",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u15-fourier-path-2026-12-21.md": "sha256:db4583a14a2f1d2ba3b207a40bb0adaf798ae18a1f51fda03182b789ec5d2251",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u2-inverses-level-2026-12-21.md": "sha256:2c9bd23a9e0856b9bc74b5f456aa6cc18c703ae826356eca6b3247db28808df7",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u2-inverses-path-2026-12-21.md": "sha256:ca9505dff750579a4462a583f222179dde5e428e9b60515f1fb1c0da8934f413",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u2-products-level-2026-12-21.md": "sha256:7626a4d9b52036e060393a91de5fc84c022a2690ec3f9087f6c516b69880eeee",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u2-products-path-2026-12-21.md": "sha256:afe5019de8ed624078dc7c08537c164fe701f179ef03090933c866a6edbcb8e4",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u3-lu-level-2026-12-21.md": "sha256:5970afa989fb9148026ec702ec2a8ab984a22ff564ff97af65104fd271b897c4",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u3-lu-path-2026-12-21.md": "sha256:e4a632d00d4b8ee3b2b642358bf02e2f9812e99755e8e8c858549d93da2445d9",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u3-permutations-level-2026-12-21.md": "sha256:8f151c3b289026cdc319190fff66fa102a690acf2137cd55383b19aea424a702",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u3-permutations-path-2026-12-21.md": "sha256:400c833bc13ebc01de835e3a8b8e496a2ef6f562348b1f7a2f5bb0e01130c406",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-nullspace-level-2026-12-21.md": "sha256:a00d227d6a78be6f3cacc727f11a7fe133644dd36cc110e063614a2118e994d6",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-nullspace-path-2026-12-21.md": "sha256:4b17e4447bccc0c0fdde2c4c7d9a840325de06a3bbc5a1c1a192f35561ec9fcb",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-subspaces-level-2026-12-21.md": "sha256:f6af43e37afee8911739d0b091342624640d2d01ebc09dfc8c92375f2f6a70ed",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u4-subspaces-path-2026-12-21.md": "sha256:b3e7380b9746f66cd213a7f78530f3ab05d41aa8807cba01b1683fddb7f045f6",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u5-complete-solution-level-2026-12-21.md": "sha256:52fb47cc464fe6568c8a1d5cbc5cda88a5217f408007b854f726a12e9dcf63b9",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u5-complete-solution-path-2026-12-21.md": "sha256:76b4ec1182272329bc751ec5cb0d84aabbfdead2a1cf2b4dcfe13fffab9adb2d",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u5-special-solutions-level-2026-12-21.md": "sha256:5719c749912cf859fd1e193b9f38d771ea201951e44acd2536f2a1c3c89d3715",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u5-special-solutions-path-2026-12-21.md": "sha256:e3a59de7ec58cfd45f59633f6660de94c693f7dfeefc5272c50c6739029062db",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6-four-subspaces-level-2026-12-21.md": "sha256:d4332b265fee3c24702908c584a4596d5c24d7bab03d328fb603541a1a973acc",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6-four-subspaces-path-2026-12-21.md": "sha256:da89cf1d934efe950c9cd66e9d526e0931e97a9fd5bb1f2a5dc0f58125d61d3c",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6-independence-level-2026-12-21.md": "sha256:a49caa337739eb82a4954a3686abbdd640d2ad3f4ec3c2c692764ceaef4b97c6",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6-independence-path-2026-12-21.md": "sha256:91c84fb1124f4e6d29dfd697b5e0080c8b57c70fb3b1e1b7b6813bc715e610b6",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6b-graph-level-2026-12-21.md": "sha256:9cf896f33c73928f422ce8447c45697b378510dc8117c356fc840643ce07affb",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6b-graph-path-2026-12-21.md": "sha256:754aa7a43654951d677bfc546784526a11b852d2a392f253e6ad63535360d09a",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6b-matrix-spaces-level-2026-12-21.md": "sha256:ea5541804746f77760e26c7da9e304880129c22916bf1b69b803620d01d7c4f7",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u6b-matrix-spaces-path-2026-12-21.md": "sha256:cc99048af9060439eeabab3d777e527efdd90a8c2fac11867034c5e72d010c72",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u7-orthogonality-level-2026-12-21.md": "sha256:cde3f8737817c11155c7845251e12b284512a7924f21752f749ac49faf940fd3",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u7-orthogonality-path-2026-12-21.md": "sha256:8950d41807d35136a94bb6a1bf0e5dbdab30c09be7e949eca10c59da5844c7f0",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u7-projections-level-2026-12-21.md": "sha256:0511ab6eae0c764b75ff58f4fcdd5525bd0096cfef0f257e7154ce96dc093490",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u7-projections-path-2026-12-21.md": "sha256:aa79ab60ec9c51ba40571b9c944a680231b963e0cd32e40adce2548d8d1daceb",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-gram-schmidt-trial-level-2026-12-21.md": "sha256:4fec94886183c7cbc62e3f946570d28385cfc6ea1c50e2368e2584955e3ccd4d",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-gram-schmidt-trial-path-2026-12-21.md": "sha256:82f4484fafe46f3155f4287fe8f5dd15981ce2409d4f8daa81af38c1d83a649a",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-least-squares-trial-level-2026-12-21.md": "sha256:eb9d445add8c155a7ed346f88be79d11744b4f3ec14d511e4a91040d82a4562f",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-least-squares-trial-path-2026-12-21.md": "sha256:5d2f586ea3d3d4189db8e3cb4e0dea4cbc30368cda1c23208d5274a956440b5b",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-orthonormal-directions-trial-level-2026-12-21.md": "sha256:a85bda5b99e4d2cb478119eb11b5d744b44392e8833178791c3c5044d84e3c90",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u8-orthonormal-directions-trial-path-2026-12-21.md": "sha256:d532defae8a3081530519d93a0a9f9f89b443c003404a32ec0c70bd57f8b3933",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-cofactors-level-2026-12-21.md": "sha256:6a9d696f8f3e3a920aa374b73a2214864e09b967d3809eb49230dc7fe775faa9",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-cofactors-path-2026-12-21.md": "sha256:894cd1c0d57fddd9a5b0b7bd02b9ad55a2d5866751cb158b1e31ec6967e1e177",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-properties-level-2026-12-21.md": "sha256:85579b84573bae3478e19dab05823485bb550ed182af67ff45ff4dd2107d0ded",
+        "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-properties-path-2026-12-21.md": "sha256:74d4023a386323756798f881522c0738ab5b7e0990954cfd0ee408b47043341c",
+        "docs/qa-ci/status/learning-unit-quality-status.json": "sha256:28864277e42a9f61dd4ea8f54312746de1f35e54b5df2447247b638581b0bd00",
         "scripts/config/comic-sets.json": "sha256:ea617a93caace74ad976aa3d4759faafe57e9077cb71aa2d70ad5c57e82f7ad5"
       }
     }

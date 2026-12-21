@@ -1,0 +1,30 @@
+package com.skillpilot.backend.ai;
+
+import com.skillpilot.backend.api.FrontierGoal;
+import java.util.List;
+
+/**
+ * What an ordinary goal needs before a coach saves it, stated beside the goal's own description.
+ *
+ * <p>A description often names several abilities or cases. In the chat walkthroughs of 21 December 2026
+ * a coach saved such a goal after one strong task that left a named case out. The rule therefore stands
+ * where the coach reads the goal, as the rule of an exam attempt does.</p>
+ */
+public final class GoalEvidenceGuidance {
+    private GoalEvidenceGuidance() {}
+
+    public static final String EN =
+            "The description is the checklist of this goal. Before saving it, match silently each ability and each "
+            + "case the description names with work the learner did alone. An explanation or example of yours is "
+            + "no evidence, and one strong task proves only what it asked for. If a named ability or case is "
+            + "missing, do not save: set the next task on exactly that. If all are shown, save at once and ask "
+            + "for nothing more.";
+
+    /** Only an ordinary goal: exams, orientation and memory goals follow completion rules of their own. */
+    public static boolean applies(FrontierGoal goal) {
+        if (goal == null || goal.examData() != null || !"tutor".equals(goal.nodeKind())) return false;
+        List<String> kinds = goal.semanticKind() != null && !goal.semanticKind().isBlank()
+                ? List.of(goal.semanticKind()) : goal.tags() == null ? List.of() : goal.tags();
+        return kinds.stream().noneMatch(kind -> "orientation".equalsIgnoreCase(kind) || "motivation".equalsIgnoreCase(kind));
+    }
+}

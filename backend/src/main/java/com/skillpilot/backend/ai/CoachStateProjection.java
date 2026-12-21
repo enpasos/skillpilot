@@ -40,7 +40,8 @@ public final class CoachStateProjection {
     // to the subject summary. This text is also present on selectable summaries without ExamData.
     private static final Pattern EXAM_GRADING_SECTION = Pattern.compile(
             "(?iuU)\\b(?:(?:die\\s+)?Bestehensgrenze|(?:beim|zum)\\s+Bestehen"
-                    + "|(?:the\\s+)?pass\\s+mark|passing\\s+(?:score|threshold|establishes))\\b");
+                    + "|(?:the\\s+)?pass\\s+mark|passing\\s+(?:score|threshold|establishes)"
+                    + "|you\\s+need\\s+\\d+(?:\\.\\d+)?\\s+(?:out\\s+)?of\\s+\\d+\\s+points|to\\s+pass(?=,))\\b");
 
     public enum ExamImages { LEADING_PATH, INLINE }
 

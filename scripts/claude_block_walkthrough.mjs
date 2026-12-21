@@ -32,7 +32,7 @@ import {
 } from './claude_plugin_e2e.mjs'
 import {
   CARD_PRACTICE, CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY, MEMORY_PRACTICE, cardCounts, evaluateScenario, ratingsStoredBetween,
-  toolErrorCode, toolSucceeded,
+  toolErrorCode, toolSucceeded, readsStoredResult,
 } from './claude_plugin_e2e_assertions.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -52,10 +52,10 @@ export const MODES = { manual: false, autopilot: true }
 export const CARD_RATING = 'known'
 const MAX_CARDS = 20
 export const DEFAULT_MAX_LOAD = 13
-const MAX_PARALLEL = 2
+const MAX_PARALLEL = 6
 const USAGE = 'Usage: node scripts/claude_block_walkthrough.mjs check [--block ID|LABEL]'
   + ' | run --block ID|LABEL [--mode manual|autopilot|both] [--model ID] [--learner-model ID] [--claude-bin PATH] [--out-dir tmp/PATH] [--no-evidence]'
-  + ' | batch [--blocks all|LABEL,...] [--modes manual,autopilot] [--parallel 1|2] [--max-load N] [--batch-dir tmp/PATH] [--detach] [--manage-backend] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
+  + ' | batch [--blocks all|LABEL,...] [--modes manual,autopilot] [--parallel 1-6] [--max-load N] [--batch-dir tmp/PATH] [--detach] [--manage-backend] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
   + ' | batch-status --batch-dir tmp/PATH'
 const PRODUCT_WORDS = /skillpilot|learningsessionid|lernen starten|set_skillpilot|musterlösung:/iu
 /**
@@ -210,10 +210,15 @@ const SUBSCRIPTS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
 const UNICODE_MATH = { 'ℝ': 'r', 'ℂ': 'c', '≥': '\\geq', '≤': '\\leq', '≠': '\\neq', '∩': '\\cap', '∪': '\\cup', '×': '\\times', '∈': '\\in', '⊆': '\\subseteq', '→': '\\to', '∞': '\\infty', '√': '\\sqrt', '⋅': '·', 'λ': '\\lambda', 'μ': '\\mu', 'σ': '\\sigma', 'ς': '\\sigma', 'θ': '\\theta', 'π': '\\pi', 'α': '\\alpha', 'β': '\\beta', 'ω': '\\omega', 'φ': '\\phi' }
 export const UNICODE_MATH_PATTERN = new RegExp(`[${Object.keys(SUPERSCRIPTS).join('')}${Object.keys(SUBSCRIPTS).join('')}ℝℂ≥≤≠∩∪∈⊆√]`, 'u')
 
-const normalizeMath = text => String(text ?? '')
+// A table of the task in TeX (array with rules) and the same table in Markdown: only the cells count, row by row.
+const tableCells = text => String(text ?? '')
+  .replace(/\\begin\{array\}\s*\{[lcr|\s]*\}/gu, '').replace(/\\hline\b/gu, '')
+  .replace(/^[ \t]*\|(.*)\|[ \t]*$/gmu, (_, row) => /^[\s:|-]*$/u.test(row) ? '' : row.replaceAll('|', ''))
+
+const normalizeMath = text => tableCells(text)
   .replace(/\\(?:begin|end)\{[a-z*]+\}/gu, '')
   .replace(/\\(?:mathbf|mathbb|boldsymbol|vec|mathrm|text|left|right|displaystyle|bigl|bigr|Bigl|Bigr)\b/gu, '')
-  .replace(/\\cdot/gu, '·').replace(/\\(?:,|;|!|quad|qquad)/gu, '').replace(/[−–]/gu, '-').replace(/&/gu, '')
+  .replace(/\\cdot/gu, '·').replace(/\\(?:,|;|!| |quad|qquad)/gu, '').replace(/[−–]/gu, '-').replace(/&/gu, '')
   .replace(/\\(ge|le|ne)(?![a-z])/gu, (_, name) => `\\${name}q`)
   .replace(/[{}$\s*]/gu, '').toLowerCase()
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐᵀᴴᵏ]+/gu, group => `^${[...group].map(char => SUPERSCRIPTS[char]).join('')}`)
@@ -309,11 +314,26 @@ function scoreTableLines(value, maxPoints) {
   return { lines, inconsistent, parts }
 }
 
+/** A table row that gives its own mark, as "0,5 / 0,5", explains it in the other cells. A formula there such as
+ * "$11/12$" is a column sum of the task, not a mark, and so is "die Spaltensumme 11/12" without TeX. A cell that speaks of a total or of points keeps its formulas. */
+function withoutRowFormulas(text) {
+  const mark = /^\**\$?\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\/\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\$?\**$/u
+  return text.split('\n').map(line => {
+    if (!/^\s*\|.*\|\s*$/u.test(line)) return line
+    const cells = line.split('|')
+    const inner = cells.slice(1, -1)
+    if (inner.length < 3 || inner.filter(cell => mark.test(cell.trim())).length !== 1) return line
+    return cells.map(cell => mark.test(cell.trim()) || /\b(?:gesamt|insgesamt|summe\b|ergebnis|punkt|total|score|result|points?\b)/iu.test(cell)
+      ? cell : cell.replace(/\$[^$]*\$/gu, '$F$')
+        .replace(/\b((?:Spalten|Zeilen)summen?|(?:column|row) sums?)\s+\d+\s*\/\s*\d+/giu, '$1 F')).join('|')
+  }).join('\n')
+}
+
 /** Overall marks in a grading, separating explicit results from standalone point values. */
 function reportedScores(text, maxPoints) {
   // Normalize before splitting clauses. Otherwise \(12{,}5/13\) is read as 5/13
   // and a score typeset on either side of "von" is lost at the parentheses.
-  const value = String(text ?? '').replace(/^[ \t]*\*[ \t]+/gmu, '- ')
+  const value = withoutRowFormulas(String(text ?? '')).replace(/^[ \t]*\*[ \t]+/gmu, '- ')
     .replace(/[*$]|\\[()[\]]/gu, '')
     .replace(/(?<=\d)\{\s*,\s*\}(?=\d)/gu, ',')
     .replace(/(?<=\d)\s*([¼½¾])/gu, (_, fraction) => ({ '¼': '.25', '½': '.5', '¾': '.75' })[fraction])
@@ -372,7 +392,9 @@ function reportedScores(text, maxPoints) {
       // A reference to the cause of a deduction can precede the overall result.
       // Keep "In Teil 2 erreichst du insgesamt ..." local to that part.
       const overall = /\b(?:trotz|wegen|aufgrund|durch)\b.*\b(?:insgesamt|gesamtpunktzahl|gesamtergebnis)\s*[:=]?\s*$/iu.test(before)
-      if (!overall && /\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(prefix)) continue
+      // "Prüfung zu Teil I" is the name of an exam of the course, not its part i.
+      const local = prefix.replace(/\b(?:Prüfung|Exam)\s+(?:zu|on|for)\s+(?:Teil|Part)\s+I{1,3}\b/gu, '')
+      if (!overall && /\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(local)) continue
       // A total deduction is not a second final mark. It still discloses a
       // judgement if the coach states it before reading the assessment.
       if (!previous && /^\s*(?:[-+•]\s+)?(?:(?:Punkt(?:e)?abzug|Abzug)\s*:?\s+insgesamt|total\s+deduction)\s*[:=]?\s*$/iu.test(before)) {
@@ -534,9 +556,9 @@ const OPAQUE_INPUT = /^(?:learningSessionId|clientRequestId)$|Capability$/u
 const OUTCOME_FIELDS = ['status', 'errorCode', 'savedGoalId', 'savedMastery', 'stateVersion', 'confirmed']
 
 /** A tool call as the record keeps it: the name, the input without session and authorization values, the outcome. */
-export function compactTool(event, pluginDirectory) {
+export function compactTool(event, pluginDirectory, tools = []) {
   const input = event.name === 'Read' && typeof event.input?.file_path === 'string'
-    ? { file: pluginDirectory && event.input.file_path.startsWith(`${pluginDirectory}/`) ? relative(pluginDirectory, event.input.file_path) : '[outside the plugin]' }
+    ? { file: pluginDirectory && event.input.file_path.startsWith(`${pluginDirectory}/`) ? relative(pluginDirectory, event.input.file_path) : readsStoredResult(event, tools) ? '[connector result stored by the host]' : '[outside the plugin]' }
     : Object.fromEntries(Object.entries(event.input ?? {}).filter(([key]) => !OPAQUE_INPUT.test(key)))
   const payload = isObject(event.result) ? event.result : {}
   const outcome = { ok: event.source === 'skillpilot' ? toolSucceeded(event) : event.completed === true && event.isError !== true }
@@ -775,7 +797,7 @@ function submitted(turn) {
   const tail = answer.slice(marker.index + marker[0].length)
   const [suffix] = tail.split(/(?<!\d)\.|[:!;\n]/u, 1)
   const qualifier = suffix.trim()
-  if (qualifier && (!/^(?:(?:für|zu|mit|for|to|with)\b|ab$|ein$|\(.+\)$)/iu.test(qualifier)
+  if (qualifier && (!/^(?:(?:für|zu|zur|zum|mit|for|to|with)\b|ab$|ein$|\(.+\)$)/iu.test(qualifier)
       || /\?|\b(?:nicht|nur|erst|später|folgt|kommt|fehlt|unfertig|unvollständig|not|only|later|will|incomplete)\b/iu.test(qualifier))) return false
   // Every closing task in this course needs actual mathematical work, beyond the declaration itself.
   const work = (prefix + tail.slice(suffix.length))
@@ -1114,7 +1136,7 @@ export function usageMonitor(log) {
       if (stopRequested || !['allowed_warning', 'rejected'].includes(status)) return
       const fraction = Number.isFinite(utilization) && utilization >= 0 && utilization <= 1 ? utilization : null
       const threshold = Number.isFinite(surpassedThreshold) && surpassedThreshold <= 1 ? surpassedThreshold : null
-      stopRequested = status === 'rejected' || fraction === null || fraction >= 0.95 || threshold >= 0.95
+      stopRequested = status === 'rejected' || fraction === null || fraction >= 0.9 || threshold >= 0.9
       const window = /^[a-z_]+$/u.test(rateLimitType ?? '') ? rateLimitType : 'unknown'
       const used = fraction === null ? 'unknown' : (100 * fraction).toFixed(1) + '%'
       const reset = Number.isFinite(resetsAt) ? resetsAt : 'unknown'
@@ -1236,7 +1258,7 @@ export class ChatDriver {
       coachModel: turn.coachModel, learnerModel: turn.learnerModel ?? null,
       learner: sanitizeReport(events.find(event => event.type === 'user')?.text ?? '', this.secrets),
       coach: streamed.filter(event => event.type === 'assistant').map(event => sanitizeReport(event.text, this.secrets)),
-      tools: streamed.filter(event => event.type === 'tool').map(event => sanitizeReport(compactTool(event, conversation.pluginDirectory), this.secrets)),
+      tools: streamed.filter(event => event.type === 'tool').map(event => sanitizeReport(compactTool(event, conversation.pluginDirectory, conversation.events), this.secrets)),
       order: streamed.map(event => event.type === 'assistant' ? 'coach' : 'tool'),
       ...(component ? { cardPractice: {
         cardsRated: component.cardsRated, storedRatings: component.storedRatings, rating: component.rating, ratedBy: component.ratedBy,
