@@ -54,8 +54,21 @@ class OpenAiDeOAuthMetadataControllerTest {
     }
 
     @Test
+    void nativeConsentAllowsItsLoopbackCallbackOnAnyPortAndStillPostsToSkillPilot() {
+        var response = controller.consent(
+                OpenAiDeProperties.OAuth.NativeCimd.CLIENT_ID, OpenAiDeOAuthConfiguration.READ_SCOPE, "fixture-state");
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getHeaders().getFirst(CONTENT_SECURITY_POLICY)).isEqualTo(
+                "default-src 'none'; style-src 'unsafe-inline'; form-action 'self' http://127.0.0.1:*/callback/7yTcOAOqrumX"
+                        + "; base-uri 'none'");
+        assertThat(response.getBody()).contains(
+                "<form method=\"post\" action=\"" + OpenAiDeOAuthConfiguration.AUTHORIZATION_ENDPOINT + "\">");
+    }
+
+    @Test
     void existingConsentAndConnectRequiredKeepSameOriginPolicy() {
-        for (String clientId : List.of(PRIMARY_CLIENT, BASIC_CLIENT, OpenAiDeProperties.OAuth.NativeCimd.CLIENT_ID)) {
+        for (String clientId : List.of(PRIMARY_CLIENT, BASIC_CLIENT)) {
             var response = controller.consent(clientId, OpenAiDeOAuthConfiguration.READ_SCOPE, "fixture-state");
 
             assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);

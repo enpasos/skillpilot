@@ -165,6 +165,33 @@ class OpenAiDeNativeOAuthFlowIntegrationTest {
         assertThat(introspector.introspect(token.path("access_token").asText())).isNotNull();
     }
 
+    // A browser that blocked the redirect after the consent lets the learner send the form again.
+    @Test void consentAllowsTheLoopbackCallbackAndASecondSubmissionShowsAReadablePage() throws Exception {
+        var started = authorize(CALLBACK, "S256", RESOURCE, NATIVE);
+        assertThat(started.statusCode()).isEqualTo(302);
+        var consentPage = URI.create(started.headers().firstValue("Location").orElseThrow());
+        assertThat(consentPage.getPath()).isEqualTo(OpenAiDeOAuthConfiguration.CONSENT_ENDPOINT);
+        assertThat(get(consentPage.toString()).headers().firstValue("Content-Security-Policy")).contains(
+                "default-src 'none'; style-src 'unsafe-inline'; form-action 'self' http://127.0.0.1:*/callback/7yTcOAOqrumX; base-uri 'none'");
+        var submission = List.of(Map.entry("client_id", NATIVE), Map.entry("state", query(consentPage).get("state")),
+                Map.entry("scope", READ), Map.entry("scope", "offline_access"));
+        var approval = post(OpenAiDeOAuthConfiguration.AUTHORIZATION_ENDPOINT, submission);
+        assertThat(approval.statusCode()).isEqualTo(302);
+        assertThat(approval.headers().firstValue("Location").orElseThrow()).startsWith(CALLBACK + "?");
+
+        var again = post(OpenAiDeOAuthConfiguration.AUTHORIZATION_ENDPOINT, submission);
+        assertThat(again.statusCode()).isEqualTo(400);
+        assertThat(again.headers().firstValue("Location")).isEmpty();
+        assertThat(again.headers().firstValue("Content-Type").orElseThrow()).startsWith("text/html");
+        assertThat(again.headers().firstValue("Cache-Control")).contains("no-store");
+        assertThat(again.headers().firstValue("Content-Security-Policy")).contains(
+                "default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'");
+        assertThat(again.body()).contains("Sign-in could not be completed", "start the connection again from ChatGPT",
+                "<code>invalid_request</code>").doesNotContain("Whitelabel", "spoa_", NATIVE);
+        assertThat(authorize(CALLBACK, "S256", RESOURCE, NATIVE.replace("7yTcOAOqrumX", "foreign")).body())
+                .contains("Sign-in could not be completed");
+    }
+
     @Test void nativeMetadataOutageDoesNotDisableHostedAuthorize() throws Exception {
         doThrow(new IllegalStateException("unavailable")).when(metadata).verify();
         var nativeFailure = authorize(CALLBACK, "S256", RESOURCE, NATIVE);

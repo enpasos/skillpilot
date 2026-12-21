@@ -75,6 +75,14 @@ shows `OAuth` for `skillpilot-coach`. The way back is the same command with
 `mcp logout skillpilot-coach`. The address is given with `-c` only, so the
 user's Codex configuration file is not changed.
 
+Until production carries the fix of the
+[native consent page](../deploy/openai-native-cimd.md#consent-page-in-the-browser)
+of 21 December 2026, Chrome and Edge stop after "Authorize app" without
+reaching the CLI. The server has already stored the consent then, so a second
+click shows Spring Boot's Whitelabel page with status 400. The command ends
+with "deadline has elapsed". Started again, it signs in within seconds without
+a page, because the consent is stored.
+
 The case runner takes the coach address from the checked ZIP; for the
 current plugin it is the address above.
 

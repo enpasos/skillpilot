@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { createServer as createHttpServer } from 'node:http'
 import { createServer } from 'node:https'
 import { join } from 'node:path'
+
+// One real consent in Chromium, for a hosted portal client (registered HTTPS callback)
+// or the native desktop client (HTTP loopback callback on a port of its own choice).
 
 const authorizationPath = '/api/openai/v1/oauth2/authorize'
 const consentPath = '/api/openai/v1/oauth/consent'
@@ -22,19 +26,16 @@ async function readFixture() {
   const state = authorization.searchParams.get('state')
   assert.ok(authorization.protocol === 'http:' && authorization.hostname === '127.0.0.1'
     && authorization.port && authorization.pathname === authorizationPath && state)
-  assert.ok(/^https:\/\/chatgpt\.com\/connector\/oauth\/synthetic-[A-Za-z0-9_-]+$/u.test(callback.href))
+  const portal = /^https:\/\/chatgpt\.com\/connector\/oauth\/synthetic-[A-Za-z0-9_-]+$/u.test(callback.href)
+  const native = /^http:\/\/127\.0\.0\.1:[0-9]{1,5}\/callback\/[A-Za-z0-9_-]+$/u.test(callback.href)
+  assert.ok(portal || native)
   assert.ok(authorization.searchParams.get('redirect_uri') === callback.href)
-  return { authorization, callback, state }
+  return { authorization, callback, state, native }
 }
 
-async function listenForCallback(directory, callback, state) {
-  const cert = join(directory, 'cert.pem')
-  const key = join(directory, 'key.pem')
-  const generated = spawnSync('openssl', ['req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:P-256',
-    '-nodes', '-subj', '/CN=chatgpt.com', '-days', '1', '-keyout', key, '-out', cert], { stdio: 'ignore', timeout: 5000 })
-  assert.equal(generated.status, 0)
+async function listenForCallback(directory, callback, state, native) {
   let callbacks = 0
-  const server = createServer({ cert: await readFile(cert), key: await readFile(key) }, (request, response) => {
+  const collect = (request, response) => {
     const received = new URL(request.url, callback.origin)
     if (received.pathname !== callback.pathname) {
       response.writeHead(404).end()
@@ -47,9 +48,23 @@ async function listenForCallback(directory, callback, state) {
       return
     }
     response.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }).end(callbackReply)
-  })
+  }
+  let server
+  if (native) {
+    server = createHttpServer(collect)
+  } else {
+    const cert = join(directory, 'cert.pem')
+    const key = join(directory, 'key.pem')
+    const generated = spawnSync('openssl', ['req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:P-256',
+      '-nodes', '-subj', '/CN=chatgpt.com', '-days', '1', '-keyout', key, '-out', cert], { stdio: 'ignore', timeout: 5000 })
+    assert.equal(generated.status, 0)
+    server = createServer({ cert: await readFile(cert), key: await readFile(key) }, collect)
+  }
   await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve))
-  return { port: server.address().port, count: () => callbacks, close: () => server.close() }
+  const port = server.address().port
+  // The native client's callback is the collector itself, on the port it just took.
+  if (native) callback.port = String(port)
+  return { port, count: () => callbacks, close: () => server.close() }
 }
 
 let phase = 'read_fixture'
@@ -58,17 +73,20 @@ let formActionBlocked = false
 let consentStatus = 0
 let approvalStatus = 0
 try {
-  const { authorization, callback, state } = await readFixture()
+  const { authorization, callback, state, native } = await readFixture()
   phase = 'start_loopback_callback'
   directory = await mkdtemp('/tmp/skillpilot-portal-consent-')
-  collector = await listenForCallback(directory, callback, state)
+  collector = await listenForCallback(directory, callback, state, native)
+  if (native) authorization.searchParams.set('redirect_uri', callback.href)
 
   phase = 'launch_chromium'
   const { chromium } = await import('../app/node_modules/playwright/index.mjs')
   // Preserve the registered HTTPS destination and the real 302. Chromium sends
   // it to the loopback collector while DNS for every other origin is disabled.
-  browser = await chromium.launch({ args: ['--no-proxy-server',
-    `--host-resolver-rules=MAP ${callback.hostname} 127.0.0.1:${collector.port}, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1`], timeout: 10000 })
+  // A native callback already is the loopback collector.
+  const resolverRules = native ? 'MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'
+    : `MAP ${callback.hostname} 127.0.0.1:${collector.port}, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1`
+  browser = await chromium.launch({ args: ['--no-proxy-server', `--host-resolver-rules=${resolverRules}`], timeout: 10000 })
   const context = await browser.newContext({ ignoreHTTPSErrors: true, serviceWorkers: 'block' })
   const page = await context.newPage()
   page.on('console', message => {
