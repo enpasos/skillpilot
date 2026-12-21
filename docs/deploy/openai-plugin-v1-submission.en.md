@@ -144,10 +144,17 @@ The Product Owner decided on the evening of 8 December 2026:
 - Host acceptance and the demo recording follow the correction of the
   flashcard component (pull request #440).
 
-Still open are the server step for the system journal, what the nginx access
-log holds of a learner's requests, whether the hoster takes snapshots, the
-Product Owner's approval of the retention and age wording, and the portal
-legal attestations. The deployment of the review login, its configuration and
+The privacy notice with the retention periods and the review entrance has been
+online since a deployment after 9 December 2026, before its approval. The
+Product Owner approved its wording on 21 December 2026. The same day the
+system journal was limited to 30 days. Its period for the application log
+holds once the older journal entries are deleted.
+
+Still open are deleting the journal entries older than 30 days, keeping the
+learner's ID out of the nginx access log, which records every request line,
+whether the hoster's panel lists snapshots made by hand (no backup of the
+server is booked), the Product Owner's approval of the age wording, and the
+portal legal attestations. The deployment of the review login, its configuration and
 verification, host acceptance, the demo recording, portal checks, submission
 and publication also remain open.
 
