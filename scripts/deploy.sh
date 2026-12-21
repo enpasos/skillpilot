@@ -486,6 +486,7 @@ require_goal_book_browser
 echo "Baue Anwendung..."
 npm run build
 
+echo "Deploying Vocabulary Decks..."
 # Vite has finished replacing static/. Publish the curriculum decks into the artifact.
 python3 ../scripts/deploy_decks.py --backend-only
 

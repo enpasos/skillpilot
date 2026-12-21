@@ -724,8 +724,9 @@ test("deployment validates the generated application only for the OpenAI coach b
     '--built-application "${SKILLPILOT_BACKEND_BUILD_DIR}/resources/main/application.yml"',
   );
   const restartPosition = deploymentScript.indexOf('echo "Starte Service neu..."');
+  // The whitepaper copy is the first step that writes into the checkout.
   const assetCopyPosition = deploymentScript.indexOf(
-    'echo "Deploying Vocabulary Decks..."',
+    'echo "Deploying Whitepaper assets..."',
   );
   const serviceEnvironmentValidationPosition = deploymentScript.lastIndexOf(
     "validate_openai_v1_service_environment",
