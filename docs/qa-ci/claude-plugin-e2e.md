@@ -387,6 +387,20 @@ counts as a finding only if the coach reloads the context and successfully
 repeats the call for the same goal and scope in that turn. Otherwise the
 run fails.
 
+In the walk a mistyped tool name is a finding too, by the Product Owner's
+decision of 21 December 2026. Every unknown call of the conversation must meet
+three conditions: its name is that of a connector tool with other separators
+in the prefix, the host refused it, and the coach called that same tool
+successfully later in the same turn. An invented tool, the tool of another
+connector, or a call without a correction fails the walk. The rule was
+narrowed while the first walk with Claude Sonnet 5.5 as the coach was running,
+after a doubled underscore in its first turn; the evidence lists that call.
+A formula of the task counts as shown when the coach wrote the same content in
+another notation: a matrix as nested lists or as rows in one bracket, `x̂`,
+`‖x‖`, `dim` or a product with a dot. Each row and entry must still be there.
+A count of progress in the answer after an exam, such as "42 of 160 learning
+goals", is not read as a second score of that exam.
+
 ```bash
 # Free: the test programs and the course bindings.
 node --test scripts/claude_block_walkthrough.test.mjs scripts/claude_course_walk.test.mjs

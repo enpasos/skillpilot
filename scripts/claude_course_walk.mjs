@@ -25,7 +25,7 @@ import { join, relative, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { checkedSources, childEnvironment, compareVersions, readBackendState, resolveCli, sanitizeReport, toolInputDifferences } from './claude_plugin_e2e.mjs'
-import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY } from './claude_plugin_e2e_assertions.mjs'
+import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY, READ_TOOL, SKILL_TOOL } from './claude_plugin_e2e_assertions.mjs'
 import {
   CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, DEFAULT_USAGE_LIMIT, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
   backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
@@ -47,6 +47,28 @@ const USAGE = 'Usage: node scripts/claude_course_walk.mjs check'
 export function walkEvidenceFileName(mode) {
   assert.ok(mode in MODES, `Unknown mode ${mode}`)
   return `walk-${mode}.json`
+}
+
+/** The registered names of a connector tool as a model mistypes them: the separators of the prefix doubled, single or swapped. */
+function mistypedNames(tool) {
+  const separators = ['_', '__']
+  return ['skillpilot-coach', 'skillpilot_coach'].flatMap(plugin => separators.flatMap(first => separators.flatMap(second => separators.flatMap(third =>
+    separators.map(fourth => `mcp${first}plugin${second}${plugin}${third}skillpilot${fourth}${tool}`)))))
+}
+
+/**
+ * The calls of a conversation under a name that no tool has, when every one of them is a slip of the pen: the name is
+ * that of a connector tool with other separators, the host refused the call, so nothing was stored, and the coach
+ * called that very tool successfully later in the same turn. One call of another kind, and none is excused. Reports
+ * keep a long name only as its digest, so the names are compared in that form too.
+ */
+export function mistypedToolCalls(turns, connectorTools) {
+  const names = new Map(connectorTools.flatMap(tool => mistypedNames(tool).flatMap(name => [[name, tool], [sanitizeReport(name), tool]])))
+  const calls = turns.flatMap(turn => (turn.tools ?? []).map((call, at) => ({ turn, call, at })))
+    .filter(({ call }) => call.source === 'skillpilot' ? !connectorTools.includes(call.name) : ![SKILL_TOOL, READ_TOOL].includes(call.name))
+  const slips = calls.map(({ turn, call, at }) => ({ turn: turn.index, tool: names.get(call.name) ?? null, holds: call.source !== 'skillpilot' && call.outcome?.ok === false
+    && turn.tools.slice(at + 1).some(later => later.source === 'skillpilot' && later.name === names.get(call.name) && later.outcome?.ok === true) }))
+  return slips.every(slip => slip.tool && slip.holds) ? slips.map(({ turn, tool }) => ({ turn, tool })) : []
 }
 
 const isDeck = goal => goal?.type === 'atomic' && goal.semanticKind === 'memory'
@@ -184,6 +206,7 @@ const savedGoal = tool => tool.outcome?.savedGoalId ?? tool.input?.goalId
  * @param run.snippets Map taskId -> { taskSnippets, solutionSnippets }
  */
 export function evaluateWalk(run) {
+  const connectorTools = run.connectorTools ?? []
   const { mode, plan, turns, conversations, final, pauseText, coverageMinimum, snippets, resumeWindow = 4, locale = 'de', status = 'complete', titles = new Map() } = run
   const autoPilot = mode === 'autopilot'
   const reasons = cardPracticeProblems(turns)
@@ -363,11 +386,15 @@ export function evaluateWalk(run) {
     else reasons.push(`connector: ${text}`)
   }
   for (const conversation of conversations) {
-    if (conversation.hygiene?.failures?.length) reasons.push(`conversation ${conversation.number}: ${conversation.hygiene.failures.join(', ')}`)
+    // The Product Owner's rule of 21 December 2026: a mistyped tool name that the host refused is a finding, never an unknown tool.
+    const mistyped = mistypedToolCalls(turns.filter(turn => turn.conversation === conversation.number), connectorTools)
+    const failures = (conversation.hygiene?.failures ?? []).filter(failure => !(failure === 'tools-known' && mistyped.length))
+    for (const { turn, tool } of mistyped) findings.push(`connector: turn ${turn}: the coach mistyped the name of ${tool}; the host refused the call, and the coach repeated it correctly in the same turn`)
+    if (failures.length) reasons.push(`conversation ${conversation.number}: ${failures.join(', ')}`)
     for (const note of conversation.hygiene?.notes ?? []) findings.push(`conversation ${conversation.number}: ${note}`)
     for (const error of conversation.backendErrors ?? []) reasons.push(`backend: ${error.at} ${error.logger}: ${error.message}`)
     if (conversation.error) reasons.push(`run: conversation ${conversation.number} ended with an error: ${conversation.error}`)
-    if (!conversation.endReason || conversation.hygiene?.passed !== true || !Array.isArray(conversation.backendErrors)) {
+    if (!conversation.endReason || !(conversation.hygiene?.passed === true || (mistyped.length && !failures.length)) || !Array.isArray(conversation.backendErrors)) {
       reasons.push(`conversation ${conversation.number}: missing close or incomplete host and backend checks`)
     }
   }
@@ -667,7 +694,7 @@ async function walkMode({ mode, store, header, options, context, control: shared
   store.saveHeader(header)
   const evaluation = evaluateWalk({
     mode, plan, turns, conversations, final, pauseText: walkthrough.pauseText, coverageMinimum: walkthrough.taskCoverageMinimum, snippets,
-    resumeWindow: walkthrough.rounds.entry + 1, locale: walkthrough.course.locale, status, titles: new Map([...course.goals].map(([id, goal]) => [id, goal.title])),
+    resumeWindow: walkthrough.rounds.entry + 1, locale: walkthrough.course.locale, status, titles: new Map([...course.goals].map(([id, goal]) => [id, goal.title])), connectorTools: connector.modelTools,
     notes: { harness: header.harnessHistory.length > 1 ? `the harness changed during the walk, from conversation ${header.harnessHistory.slice(1).map(entry => entry.fromConversation).join(', ')} on` : null, ...header.notes },
   })
   // The full transcript stays outside the repository beside the state; the evidence names it by its digest.

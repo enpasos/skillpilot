@@ -935,6 +935,19 @@ class OpenAiDeCoachContextProjectorTest {
                 "de");
     }
 
+    /** The whole lesson text comes with the active goal; at a choice of many goals it would fill the context. */
+    @Test
+    void aGoalOnOfferCarriesItsLeadSentenceInsteadOfTheWholeLessonText() {
+        var projector = new OpenAiDeCoachContextProjector(
+                new CoachStateProjection("https://skillpilot.test"), "https://skillpilot.test", SERVER_BUILD);
+        String lead = "Die lernende Person kann eine Matrix in ihre Singulärwerte zerlegen.";
+        var lesson = new FrontierGoal("long", "Zerlegung", lead + " Ein Beispiel zeigt den Weg.".repeat(200), "atomic",
+                "tutor", "curricularAtomic", "frontier", List.of(), List.of(), null, null, null, null);
+
+        assertThat(projector.frontierGoals(List.of(lesson))).extracting(OpenAiDeCoachContext.Goal::description)
+                .containsExactly(lead);
+    }
+
     private static FrontierGoal contentGoal(String goalId, String title) {
         return new FrontierGoal(
                 goalId,

@@ -1,5 +1,6 @@
 package com.skillpilot.backend.openai.mcp.de;
 
+import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1McpContractAdapter;
 import com.skillpilot.backend.ai.CoachStateProjection;
 import com.skillpilot.backend.ai.ExamTaskFigures;
@@ -765,7 +766,7 @@ public final class OpenAiDeCoachContextProjector {
                 .map(goal -> new OpenAiDeCoachContext.Goal(
                         goal.id(),
                         goal.title(),
-                        goal.description(),
+                        CoachGoalOffer.choiceDescription(goal.description()),
                         goal.type(),
                         visibleNodeKind(goal),
                         goal.semanticKind(),

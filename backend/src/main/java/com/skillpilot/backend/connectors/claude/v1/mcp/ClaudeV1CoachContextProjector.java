@@ -340,6 +340,7 @@ public class ClaudeV1CoachContextProjector {
     /** An offered frontier goal; the backend's AutoPilot choice carries {@code autopilotChoice=true}. */
     private Map<String, Object> formatFrontierGoal(FrontierGoal goal, boolean autopilotChoice) {
         Map<String, Object> formatted = formatGoal(goal);
+        formatted.put("description", CoachGoalOffer.choiceDescription(goal.description()));
         if (autopilotChoice) formatted.put("autopilotChoice", true);
         return formatted;
     }
@@ -782,6 +783,7 @@ public class ClaudeV1CoachContextProjector {
     public Map<String, Object> formatNavigationGoal(FrontierGoal goal) {
         Map<String, Object> formatted = formatGoal(goal);
         if (formatted != null) {
+            formatted.put("description", CoachGoalOffer.choiceDescription(goal.description()));
             formatted.put("goalIds", goal.selectionGoalIds());
         }
         return formatted;
