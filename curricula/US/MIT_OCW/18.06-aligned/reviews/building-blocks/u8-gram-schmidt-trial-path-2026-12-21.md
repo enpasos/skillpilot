@@ -4,7 +4,7 @@
 |---|---|
 | Block | Gram-Schmidt-Verfahren und $A = QR$ (`f79ba00e-9ff6-5e49-b51e-a11dd07b4841`) |
 | Criterion | M9 criterion 1 · the path can be walked |
-| contentSha256 | `sha256:aa618e1a5fb28f644a34210da6d017b9972a687ca5c33f91bea78e2c462e82d1` |
+| contentSha256 | `sha256:a046d2f877759c4607ed0a01e92dd331d0dc99c69e6f42d0807d9ec22ac61ead` |
 | priorKnowledgeSha256 | `sha256:0ba38393e32b1b35d5dc50f19066be1784633fa05fe556b99eb489e804ca3c91` |
 | Reader | Claude Sonnet 5.5 (claude-sonnet-5-5); took no part in building the course |
 | Date | 2026-12-21 |
@@ -20,262 +20,316 @@ The reader’s answers follow unedited.
 
 ## 1. The path
 
-**Big question.** The block asks how to turn independent vectors into pairwise perpendicular ones, and what that saves in computation. The first half is answered by goal 1 and the second by goal 2 (the triangular system for least squares).
+**Big question → Goal 1 (orthonormalise by Gram-Schmidt).**
+- **What it teaches.** The recipe is A = a, B = b − (AᵀbAᵀA)A, C = c − … − …, and q_i = (vector)/‖vector‖ at the end. It builds on the line-projection goal and the orthonormal-columns goal.
+- **What carries it.**
+  - The general formulas are given first, with the check AᵀB = 0.
+  - The explicit worked example uses a = (1,2,0,2), b = (3,2,1,1) and c = (1,0,0,0). It shows the projection coefficients, the check of orthogonality, and the normalisation. I re-checked its arithmetic and it is correct.
+  - The span argument is stated: each new vector is a combination of the given ones, and vice versa.
+  - Breakdown is shown with a parametric example, the columns (1,0,1), (0,2,0), (h,2,3). The remainder is (h−3)(1,0,−1)/2, so it vanishes only at h = 3. I re-checked this and it is correct.
+- **What the learner can do afterwards.** Run the procedure for three vectors in R⁴, justify the unchanged span, and find the parameter value at which the remainder is 0.
+- **General method made explicit?** Yes. The formulas come before the example, and the example follows the formulas step by step. The hint to keep integers until the end of the procedure helps the arithmetic.
+- **Order.** Good. Projection onto a line and orthonormal columns are already available. The parametric breakdown example prepares the "replace c" part of the closing task directly.
 
-**Goal 1: orthonormalising with Gram-Schmidt.**
-- *What it teaches.* The recipe A = a, B = b − (AᵀB-type projection onto A), and C = c minus the projections onto A and onto B. Then normalise at the end. It also teaches why the span is unchanged and why the process stops (remainder 0) when a vector depends on its predecessors.
-- *What carries it.*
-  - The integer example a = (1,2,0,2), b = (3,2,1,1), c = (1,0,0,0). It includes the orthogonality checks and q₁, q₂, q₃.
-  - The parametrised breakdown example with columns (1,0,1), (0,2,0), (h,2,3). It gives the remainder (h−3)(1,0,−1)/2 and the dependence at h = 3.
-  - The comic adds the stumbling-block question "why A and B, not a and b?".
-- *Prior knowledge.* Line projection and orthonormal columns are listed, so the formula for B is covered.
-- *Example to method.* The general recipe comes first and the example follows. The step from example to method is explicit for B (the check AᵀB = 0 is done generally). For C the general orthogonality to A and B is only checked numerically in the example, not shown in general. The comic asserts it and answers the "A, B rather than a, b" question.
-- *What the learner can do afterwards.* Run the process by hand on three vectors, carry a parameter through it (the h example), and detect dependence. The span argument is stated both ways.
-- *Ordering.* It helps that everything stays integer until the last step. The alternative of normalising immediately is offered as well.
+**Goal 2 (A = QR, R = QᵀA, least squares).**
+- **What it teaches.**
+  - r_ij = q_iᵀa_j, so R is upper triangular because q_i was built orthogonal to the earlier columns.
+  - The diagonal entries are the lengths of the unnormalised vectors, hence positive, and R is invertible.
+  - Scaling a column of A by a positive number scales the same column of R and leaves Q unchanged (in matrix form, A·D = Q(RD)).
+  - Aᵀ A = RᵀR gives the system Rx̂ = Qᵀb, which is solved by back substitution.
+- **What carries it.**
+  - The 4×2 example reuses the vectors of Goal 1 and includes a column check.
+  - The new 3×2 example computes R, solves Rx̂ = Qᵀd, gives the prediction and the residual, and checks that the residual is orthogonal to the columns.
+  - The last sentence of that example gives the geometric reading. Ax̂ = Q(Rx̂) has the weights Rx̂ in the orthonormal basis, and the nearest point to d has the weights Qᵀd.
+- **What the learner can do afterwards.** Read off R, justify the zeros and the positive diagonal, derive and solve the triangular system, and predict how Q and R change when a column is rescaled.
+- **General method made explicit?** Yes, in the running text. The step from example to method is clear. Two points are only stated rather than proved:
+  - that Gram-Schmidt "finds the same directions" after rescaling a column;
+  - that the nearest point to d has weights Qᵀd, i.e. the display formula Q Qᵀ y. This appears only in the final sentence of the worked example.
+- **Order.** Good. Goal 2 needs the Goal 1 output and the normal-equations material. It is dense (triangularity, positivity, invertibility, scaling, least squares and the Q-only projection), but the order itself is sensible.
 
-**Goal 2: A = QR.**
-- *What it teaches.* R = QᵀA with rᵢⱼ = qᵢᵀaⱼ. It explains why R is upper triangular (qᵢ is orthogonal to the earlier columns), why the diagonal is positive (lengths of A, B, C), and why R is invertible. It teaches the effect of scaling a column (Q unchanged, R's column scaled, i.e. RD). Finally it derives R x̂ = Qᵀb from the normal equations by cancelling Rᵀ.
-- *What carries it.* The 4×2 example continuing goal 1, with the column-2 check. A second small example (columns (1,0,1), (1,2,1)) does the full back-substitution for a data vector. The closing paragraph gives the projection reading: weights Qᵀd on the orthonormal basis.
-- *Example to method.* Explicit. The general statement is followed by a worked case that reads off R and solves the system.
-- *What the learner can do afterwards.* Build R, justify its zeros and signs, and solve the least-squares problem by back-substitution. They can also see that the prediction is Q(Qᵀd).
-- *Ordering.* Goal 2 correctly needs goal 1's span equality and the orthonormal-column goal. The order is natural and nothing is used before it is taught.
-
-## 2. Solution of the closing task
+## 2. My solution of the closing task
 
 ### Task 1
 
-**Step A = a.** Here A = (1,1,0,1), and AᵀA = 1+1+0+1 = 3.
+a = (1,1,0,1), b = (2,0,1,1), c = (2,1,2,3).
 
-**Step B.**
-- AᵀB-type numerator: Aᵀb = 2+0+0+1 = 3, so the coefficient is 3/3 = 1.
-- B = b − A = (2,0,1,1) − (1,1,0,1) = (1,−1,1,0), and BᵀB = 3.
+**A.** A = a = (1,1,0,1) and AᵀA = 3.
 
-**Step C.**
-- Aᵀc = 2+1+0+3 = 6, so the coefficient is 6/3 = 2.
-- Bᵀc = 2−1+2+0 = 3, so the coefficient is 3/3 = 1.
-- C = c − 2A − B = (2,1,2,3) − (2,2,0,2) − (1,−1,1,0) = (−1,0,1,1), and CᵀC = 3.
+**B.**
+- Aᵀb = 2 + 0 + 0 + 1 = 3.
+- The coefficient is 3/3 = 1, so B = b − A = (1,−1,1,0).
+- Check: AᵀB = 1 − 1 + 0 + 0 = 0. Also BᵀB = 3.
+
+**C.**
+- Aᵀc = 2 + 1 + 0 + 3 = 6, so the coefficient is 6/3 = 2.
+- Bᵀc = 2 − 1 + 2 + 0 = 3, so the coefficient is 3/3 = 1.
+- C = c − 2A − B = (2,1,2,3) − (2,2,0,2) − (1,−1,1,0) = (−1,0,1,1).
 
 **Orthogonality check.**
-- AᵀB = 1−1+0+0 = 0.
-- AᵀC = −1+0+0+1 = 0.
-- BᵀC = −1+0+1+0 = 0.
+- AᵀB = 0.
+- AᵀC = −1 + 0 + 0 + 1 = 0.
+- BᵀC = −1 + 0 + 1 + 0 = 0.
 
-**Normalisation.** All three lengths are √3, so
-- q₁ = (1,1,0,1)/√3,
-- q₂ = (1,−1,1,0)/√3,
-- q₃ = (−1,0,1,1)/√3.
+**Normalisation.** All three have squared length 3, so ‖·‖ = √3.
+- q₁ = (1,1,0,1)/√3
+- q₂ = (1,−1,1,0)/√3
+- q₃ = (−1,0,1,1)/√3
 
-**Same span.** Each of A, B, C is a combination of a, b, c (A = a, B = b − a, C = c − 2a − (b − a) = c − a − b). Conversely a = A, b = A + B, c = 2A + B + C. Dividing by the nonzero lengths changes nothing. So both sets span the same space, and q₁, q₂, q₃ lie in span(a, b, c) and are independent.
+**Same span.**
+- A = a, B = b − a and C = c − 2a − B = c − 2a − (b − a) = c − a − b. Each new vector is a combination of the given ones.
+- Conversely a = A, b = A + B and c = 2A + B + C.
+- Dividing by non-zero lengths does not change the span, so span(q₁,q₂,q₃) = span(a,b,c).
 
-**c replaced by (s,1,2,3).**
-- Aᵀc = s+4 and Bᵀc = s+1.
-- C = c − ((s+4)/3)A − ((s+1)/3)B.
-- Components: (s−5)/3, 0, (5−s)/3, (5−s)/3.
-- So C = ((s−5)/3)·(1,0,−1,−1).
-- C = 0 exactly when s = 5. Then c = (5,1,2,3) = a + 2b, which is dependent on a and b (the remainder is 0), so no third unit vector exists and the process stops.
+**Replace c by (s,1,2,3).**
+- Aᵀc = s + 4 and Bᵀc = s − 1 + 2 = s + 1.
+- C = c − ((s+4)/3)A − ((s+1)/3)B. Componentwise:
+  - first: s − (s+4)/3 − (s+1)/3 = (s−5)/3
+  - second: 1 − (s+4)/3 + (s+1)/3 = 0
+  - third: 2 − (s+1)/3 = (5−s)/3
+  - fourth: 3 − (s+4)/3 = (5−s)/3
+- So C = ((s−5)/3)(1,0,−1,−1).
+- C = 0 exactly for **s = 5**. The process then stops at the third step, because no unit vector can be made from 0.
+- Reason: (5,1,2,3) = 3A + 2B = a + 2b, so c is a combination of its predecessors.
 
 ### Task 2
 
-**R from Q.** Each entry is rᵢⱼ = qᵢᵀaⱼ.
-- Column 1: √3, 0, 0, since q₁ᵀa = 3/√3, q₂ᵀa = 0 and q₃ᵀa = (−1+0+0+1)/√3 = 0.
-- Column 2 (b): q₁ᵀb = 3/√3 = √3, q₂ᵀb = (2+0+1+0)/√3 = √3, q₃ᵀb = (−2+0+1+1)/√3 = 0.
-- Column 3 (c): q₁ᵀc = 6/√3 = 2√3, q₂ᵀc = 3/√3 = √3, q₃ᵀc = (−2+0+2+3)/√3 = √3.
+**R.** R = QᵀA, with r_ij = q_iᵀa_j.
 
-Hence R = [[√3, √3, 2√3], [0, √3, √3], [0, 0, √3]].
+| Column | Entries | Check |
+|---|---|---|
+| 1 | q₁ᵀa = 3/√3 = √3; q₂ᵀa = (1−1+0+0)/√3 = 0; q₃ᵀa = (−1+0+0+1)/√3 = 0 | a = √3 q₁ |
+| 2 | q₁ᵀb = 3/√3 = √3; q₂ᵀb = (2+0+1+0)/√3 = √3; q₃ᵀb = (−2+0+1+1)/√3 = 0 | b = √3 q₁ + √3 q₂ = (1,1,0,1) + (1,−1,1,0) = (2,0,1,1) ✓ |
+| 3 | q₁ᵀc = 6/√3 = 2√3; q₂ᵀc = 3/√3 = √3; q₃ᵀc = (−2+0+2+3)/√3 = √3 | 2√3 q₁ + √3 q₂ + √3 q₃ = (2,2,0,2) + (1,−1,1,0) + (−1,0,1,1) = (2,1,2,3) ✓ |
 
-**Checks.**
-- Column 2: √3q₁ + √3q₂ = (1,1,0,1) + (1,−1,1,0) = (2,0,1,1) = b.
-- Column 3: 2(1,1,0,1) + (1,−1,1,0) + (−1,0,1,1) = (2,1,2,3) = c.
+R = √3·[[1,1,2],[0,1,1],[0,0,1]].
 
-**The three zeros.**
-- The vector qᵢ was built orthogonal to all earlier columns, so qᵢᵀaⱼ = 0 for i > j.
-- For r₂₁: q₂ ⟂ a.
-- For r₃₁ and r₃₂: q₃ ⟂ a and q₃ ⟂ b.
-- For row 3, column 2 specifically: r₃₂ = q₃ᵀb = 0. The vectors are q₃ and b. Equivalently q₃ ⟂ A and q₃ ⟂ B, and b = A + B.
+**The three zeros.** The zeros are r₂₁, r₃₁ and r₃₂.
+- q₂ ⟂ a, because B was built orthogonal to A = a.
+- q₃ is orthogonal to A and B, hence to everything in span(a,b) = span(A,B). That gives r₃₁ = q₃ᵀa = 0 and r₃₂ = q₃ᵀb = 0.
+- Row 3, column 2: r₃₂ = q₃ᵀb. It is 0 because q₃ ⟂ q₁, q₂, and b = √3 q₁ + √3 q₂ lies in their span. Equivalently, q₃ ⟂ A, B and b = A + B.
 
 **Positive diagonal.**
-- rⱼⱼ = qⱼᵀaⱼ.
-- aⱼ equals the remainder plus projections onto earlier directions, and qⱼ is orthogonal to those. So rⱼⱼ = qⱼᵀ(remainder) = ‖remainder‖ (A, B, C before normalisation). Here that is √3 each time, which is positive.
-- Normalising by a positive length is what makes it positive.
+- a_j = A_j + (earlier directions), and q_j ⟂ those earlier directions. So r_jj = q_jᵀa_j = q_jᵀA_j = ‖A_j‖.
+- Here the diagonal is √3 three times.
+- It is positive because A_j ≠ 0 (the columns are independent) and q_j = A_j/‖A_j‖.
 
-**Invertibility of R.** R is upper triangular with three nonzero diagonal entries, so elimination gives three pivots and R is invertible.
+**Invertibility of R.** R is triangular with non-zero diagonal, so it has 3 pivots and back substitution of Rx = 0 gives x = 0. Hence R is invertible.
 
 **Triangular system.**
-- The normal equations are AᵀAx̂ = Aᵀy, i.e. RᵀQᵀQRx̂ = RᵀQᵀy.
-- With QᵀQ = I this is RᵀRx̂ = RᵀQᵀy.
-- Rᵀ is invertible (transpose of an invertible matrix), so Rx̂ = Qᵀy.
-- This is the least-squares solution because the system is equivalent to the normal equations. Equivalently, Aᵀ(y − Ax̂) = RᵀQᵀ(y − QRx̂) = Rᵀ(Qᵀy − Rx̂) = 0. The error is therefore orthogonal to all columns, and Ax̂ is the projection of y.
+- Aᵀ A = RᵀQᵀQR = RᵀR, because QᵀQ = I (orthonormal columns).
+- Aᵀy = RᵀQᵀy.
+- The normal equations become RᵀRx̂ = RᵀQᵀy. Multiply by (Rᵀ)⁻¹, which exists because Rᵀ is invertible (the transpose of an invertible matrix). The result is **Rx̂ = Qᵀy**.
+- This is equivalent to the normal equations, since Rᵀ is invertible. So it has the same unique solution, and that solution is the least-squares solution.
 - No entry of AᵀA is computed.
 
-**Solving for d = (2,2,0,−1).**
-- Qᵀd = (3/√3, 0, −3/√3) = (√3, 0, −√3).
-- Dividing by √3: [[1,1,2],[0,1,1],[0,0,1]]x = (1,0,−1).
-- Back-substitution: x₃ = −1, then x₂ = 0 − x₃ = 1, then x₁ = 1 − x₂ − 2x₃ = 1 − 1 + 2 = 2.
-- So x̂ = (2,1,−1).
-- Prediction: p = 2a + b − c = (2,2,0,2) + (2,0,1,1) − (2,1,2,3) = (2,1,−1,0).
-- Error: e = d − p = (0,1,1,−1).
-- Check: eᵀa = 0+1+0−1 = 0, eᵀb = 0+0+1−1 = 0, eᵀc = 0+1+2−3 = 0.
+**For d = (2,2,0,−1).**
+- Qᵀd: q₁ᵀd = 3/√3 = √3, q₂ᵀd = (2−2+0+0)/√3 = 0, q₃ᵀd = (−2+0+0−1)/√3 = −√3.
+- After cancelling √3 the system is [[1,1,2],[0,1,1],[0,0,1]]x̂ = (1,0,−1).
+- Back substitution: x̂₃ = −1; x̂₂ = 0 − x̂₃ = 1; x̂₁ = 1 − x̂₂ − 2x̂₃ = 1 − 1 + 2 = 2.
+- **x̂ = (2,1,−1).**
+- Prediction: 2a + b − c = (2,2,0,2) + (2,0,1,1) − (2,1,2,3) = (2,1,−1,0).
+- Error e = d − p = (0,1,1,−1).
+  - eᵀa = 0 + 1 + 0 − 1 = 0.
+  - eᵀb = 0 + 0 + 1 − 1 = 0.
+  - eᵀc = 0 + 1 + 2 − 3 = 0.
 
-**Recalibration (2a, b, c).**
-- Q′ = Q, since scaling a column by a positive number leaves the directions unchanged.
-- R′ = R·diag(2,1,1) = [[2√3, √3, 2√3], [0, √3, √3], [0, 0, √3]] (column 1 of R doubled). This is again upper triangular with positive diagonal.
-- Gram-Schmidt delivers exactly these factors. The first step gives A′ = 2A, so q₁ is unchanged. B and C are unaffected, because projections do not depend on the scaling of the direction, and r₁₁ doubles. This is the stated column-scaling rule.
-- Weights: R′x′ = Qᵀd gives x′ = D⁻¹x̂ = (1,1,−1).
-- Check: 2√3·1 + √3·1 + 2√3·(−1) = √3, row 2 gives 1 − 1 = 0, row 3 gives −√3. Same prediction 1·(2a) + b − c.
+**Recalibration to 2a, b, c.**
+- A' = AD with D = diag(2,1,1).
+- Q' = Q and R' = RD = √3·[[2,1,2],[0,1,1],[0,0,1]]. The first column of R is doubled.
+- Why Gram-Schmidt gives exactly these (without repeating it):
+  - A' = Q(RD), where RD is upper triangular with positive diagonal (as stated in the goal).
+  - Directly: the line through 2A is the line through A, so all projections are unchanged. B and C are therefore unchanged, and so are q₂, q₃.
+  - Only q₁ᵀ(2a) = 2·√3 changes, i.e. only column 1 of R is doubled.
+- Weights from R'x' = Qᵀd: [[2,1,2],[0,1,1],[0,0,1]]x' = (1,0,−1).
+  - x'₃ = −1 and x'₂ = 1.
+  - 2x'₁ + 1 − 2 = 1, so x'₁ = 1.
+  - **x' = (1,1,−1).**
+- Prediction: 1·(2a) + b − c = (2,1,−1,0), the same as before. This is consistent, because the weight of the first signal halves.
 
-**Display.** The device shows p = QQᵀy.
-- Derivation: p = Ax̂ = QRx̂ = Q(Qᵀy).
-- It holds for both calibrations. In the second, p = Q′R′x′ = QQᵀy, because Q′ = Q and the column space is the same. The weights change but the projection does not.
-- For d: QQᵀd = √3q₁ − √3q₃ = (1,1,0,1) − (−1,0,1,1) = (2,1,−1,0).
-- This equals the prediction from both weight sets (2a + b − c, and 1·(2a) + b − c). The error vector is (0,1,1,−1) for both.
-
-**Method note.** I used the A, B, C formula with unnormalised vectors. The variant of normalising immediately is equivalent and is taught in goal 1.
+**Display.**
+- Formula: **p = QQᵀy**.
+- Justification: Q has orthonormal columns and C(Q) = C(A). The normal equations for Q alone read QᵀQx̂ = Qᵀy, so x̂ = Qᵀy and p = QQᵀy. Equivalently p = Ax̂ = QRx̂ = Q Qᵀy.
+- It holds for both calibrations, because Q' = Q and C(A') = C(A).
+- At d: QQᵀd = √3 q₁ + 0·q₂ − √3 q₃ = (1,1,0,1) − (−1,0,1,1) = (2,1,−1,0).
+- This equals both predictions.
+- Error vector: (0,1,1,−1).
 
 ## 3. Gaps
 
-I found no blocking gap. Three minor points:
+I found **no blocking gaps**. Minor points:
 
-1. **Goal 1 / task 1, orthogonality of C.** The text proves AᵀB = 0 in general, but the orthogonality of C to A and B is only checked numerically (in the example) or asserted (comic). The task only asks for a numeric check, so a learner can bridge this. *Minor.*
-2. **Task 2, positive diagonal "from the normalisation".** The goal says rⱼⱼ = qⱼᵀaⱼ is the length of the unnormalised vector and hence positive, but the one-line reason (aⱼ = remainder + earlier projections, and qⱼ is orthogonal to those) is not spelled out. The goal 1 remark about re-adding remainder and projections, plus the worked example, allows the bridge. *Minor.*
-3. **Task 2, display QQᵀy.** The formula is not stated as a rule in the prior knowledge. QQᵀ appears only as a rank-n m×m matrix. The block does supply the derivation p = Q(Rx̂) = QQᵀy through the system and the projection remark in the goal 2 text, so this can be derived. *Minor.*
+1. **Task 2, the scaled calibration** ("why Gram-Schmidt gives exactly Q', R'").
+   - Goal 2 states this (the column-scaling rule and the matrix form Q(RD)) without proof.
+   - The learner can bridge it with a short argument from the line-projection goal, namely that a non-zero multiple of the direction gives the same line and the same projection. Both a matrix argument and a direct argument are available.
+   - Severity: **minor**.
 
-Everything else is covered. The recalibration rule, back-substitution, the least-squares equivalence, invertibility via pivots and the parametrised breakdown pattern are all taught in this block or in the listed prior knowledge.
+2. **Task 2, the display p = QQᵀy.**
+   - No goal states QQᵀ as the projection formula. It appears only in the final sentence of the Goal 2 example ("nearest point has the weights Qᵀd").
+   - The learner can derive it from the normal equations with Q in place of A (a goal-listed skill), or from Ax̂ = Q(Rx̂) = QQᵀy.
+   - Severity: **minor**. Both derivations use only taught material.
+
+3. **Task 2, "why r_jj = ‖A_j‖".**
+   - The goal asserts the diagonal equals the lengths but does not spell out that q_jᵀa_j = q_jᵀA_j.
+   - The last sentence of the Goal 1 example (add the remainder and the subtracted projections to get back the input column) supplies the missing step.
+   - Severity: **minor**.
+
+4. **Task 2, invertibility of R.**
+   - The goal states "triangular with non-zero diagonal ⇒ invertible". The prior goal on invertibility gives "n pivots ⇒ invertible", and the back-substitution goal covers the case of non-zero diagonal.
+   - The link is easy to make, so this is not a gap.
+
+5. **Task 1, the Gram-Schmidt steps themselves.**
+   - The Gram-Schmidt steps, the span argument and the breakdown at a parameter value are all covered by Goal 1 and its parametric example.
+   - The task's checks ("show how you determine the projections", orthogonality checks) use only the goal's method.
+   - No gap.
 
 ## Call 2 · part A, the answer of call 1 and part B
 
-# Review of building block 21: Gram-Schmidt and A = QR (part B)
+# Second-stage review of block 21, Gram-Schmidt and A = QR
 
-## 1. Comparison with the official solution
+## 1. Comparison of my first solution with the official one
 
-I recomputed every number of the official solution and of my first answer. They agree item by item, and I found no error in either.
+I checked the official solution independently. All its numbers are correct:
+- B = (1,−1,1,0).
+- C = (−1,0,1,1), with the coefficients 6/3 and 3/3.
+- The parametric C = ((s−5)/3)(1,0,−1,−1), which is zero exactly at s = 5.
+- The dependence (5,1,2,3) = a + 2b.
+- R = √3·[[1,1,2],[0,1,1],[0,0,1]].
+- Qᵀd = √3(1,0,−1), x̂ = (2,1,−1), x̂′ = (1,1,−1).
+- p = (2,1,−1,0) and e = (0,1,1,−1).
 
-| Item | First answer | Official | Verdict |
-|---|---|---|---|
-| A, B, C | (1,1,0,1), (1,−1,1,0), (−1,0,1,1) | same | official correct |
-| Coefficients | Aᵀb/AᵀA = 3/3, Aᵀc/AᵀA = 6/3, Bᵀc/BᵀB = 3/3 | same | official correct |
-| Orthogonality | all three inner products 0 | same | official correct |
-| q₁, q₂, q₃ | each divided by √3 | same | official correct |
-| Span | C = c − a − b; c = 2A + B + C | same | official correct |
-| s | C = ((s−5)/3)(1,0,−1,−1); s = 5, since c = a + 2b | same | official correct |
-| R | √3·[[1,1,2],[0,1,1],[0,0,1]] | same | official correct |
-| Zeros, entry (3,2) | q₃ᵀb = 0 via q₃ ⟂ A, B and b = A + B | same | official correct |
-| System | Qᵀd = √3(1,0,−1); x̂ = (2,1,−1) | same | official correct |
-| Recalibration | Q′ = Q; R′ = R·diag(2,1,1); x̂′ = (1,1,−1) | same | official correct |
-| Display | QQᵀd = (2,1,−1,0); e = (0,1,1,−1) | same | official correct |
+I also verified that e is orthogonal to a, b and c.
 
-I also checked the error vector against the original columns: eᵀa = 0, eᵀb = 0 and eᵀc = 0. The step totals sum to 11, and the ceilings match the declared ones (see 3c). Every item the task asks for carries at least one scoring step, and I found nothing in the task text that conflicts with the rubric.
+My first solution agrees with the official one item by item. The only differences are in wording:
+- I wrote (5,1,2,3) = 3A + 2B = a + 2b. Both forms are correct and equal, since A + 2(A+B) = 3A + 2B.
+- I justified Q′ = Q both directly and through A·D = Q(RD). The official solution gives the same two routes.
+- I gave p = QQᵀy through the normal equations for Q. The official solution gives the same formula.
+
+The rubric's point sum is 0.5 + 2.25 + 0.5 + 0.25 + 0.25 + 3 + 0.25 + 0.25 + 1.5 + 2.25 = 11. The three declared ceilings are arithmetically correct:
+- gram-schmidt-process: 11 − 3.25 + 1 = 8.75.
+- triangular-factor: 11 − 3.25 + 0.5 = 8.25.
+- triangular-least-squares: 11 − 3.75 + 1.5 = 8.75.
+
+I found no mathematical error in the official solution or in any step text.
 
 ## 2. My grade
 
-| Step | Earned | Evidence in my first answer |
+| Step | Points | Basis |
 |---|---|---|
-| `gs-second` | 0.5 | numerators and denominators shown: 3/3 |
-| `gs-third` | 2.25 | C derived with both coefficients (1.75); three checks (0.5) |
-| `gs-unit` | 0.5 | lengths √3 |
-| `gs-span` | 0.25 | both directions |
-| `gs-backward` | 0.25 | s = 5, remainder 0, c = a + 2b |
-| `qr-r` | 3 | six inner products (1.5); zeros (1); entry (3,2) with q₃, A, B and b = A + B (0.5) |
-| `qr-diagonal` | 0.25 | diagonal = lengths, so positive; triangular with nonzero diagonal, so invertible |
-| `qr-scale` | 0.25 | Q′ = Q; R′ = RD; the rule is justified |
-| `qr-derive` | 1.5 | derivation 0.5; concrete system with Qᵀd 1.0 |
-| `qr-least` | 2.25 | back-substitution to the first row 1.75; display for both calibrations 0.25; weights (1,1,−1), comparison and error vector 0.25 |
+| `gs-second` | 0.5 | B = b − (3/3)A, with the coefficient derived |
+| `gs-third` | 2.25 | 1.75 for C with coefficients 6/3 and 3/3, plus 0.5 for the three orthogonality checks |
+| `gs-unit` | 0.5 | |
+| `gs-span` | 0.25 | Both directions of the identities |
+| `gs-backward` | 0.25 | s = 5, C = 0, the dependence, and no unit vector from 0 |
+| `qr-r` | 3 | Source of the entries stated (R = QᵀA); zeros 1; entry (3,2) 0.5 |
+| `qr-diagonal` | 0.25 | |
+| `qr-scale` | 0.25 | Both the direct argument and the A·D = Q(RD) argument |
+| `qr-derive` | 1.5 | 0.5 for the derivation, 1 for the concrete system |
+| `qr-least` | 2.25 | 1.75 for back substitution; 0.25 for the display formula; 0.25 for the new weights, comparison and error vector |
 
-Total: 0.5 + 2.25 + 0.5 + 0.25 + 0.25 + 3 + 0.25 + 0.25 + 1.5 + 2.25 = **11 of 11**. A learner who followed the path and worked as I did passes.
+Total: 11/11. A learner who followed the path and worked as I did would pass.
 
 ## 3. Fair grading
 
-### (c) Omission probes
+### (a) Alternative correct methods
 
-**`gram-schmidt-process`.** The script gives bare, correct A, B, C with no coefficients and no projection labelling. Everything else is perfect, and the span is shown by the decomposition without identifying projections.
+- **Immediate normalisation** (q₁ = a/√3, then subtract (q₁ᵀb)q₁, and so on) is expressly credited in `gs-unit`.
+  - Ledger: gs-second 0.5, gs-third 2.25, gs-unit 0.5, rest unchanged, total 11.
+- **Projection onto the plane of a and b** by normal equations:
+  - [[3,3],[3,6]]x = (6,9) gives x = (1,1) and C = c − a − b.
+  - This route is taught through prior knowledge and gives the same C, but no step text names it.
+  - A grader who reads the task as "apply Gram-Schmidt" literally could withhold the 1.75 for the derivation, and the group cap would then bring the three gs steps down to ≤ 1.
+  - The general equivalence sentence and the task wording ("wie du die Projektionen bestimmst") support full credit, but it is unnamed (see Findings).
+- **R by decomposition or by Rückweg coefficients** is credited in full in `qr-r`.
+- **Invertibility of R via Rx = 0 ⇒ Ax = 0** is credited in `qr-diagonal`.
+- **Derivation by minimisation in orthonormal coordinates** is credited in `qr-derive`.
+- **Solving through AᵀA** is not credited, which is consistent with the task wording.
 
-| Step | Earned | Note |
-|---|---|---|
-| `gs-second` | 0 | no derivation (−0.5) |
-| `gs-third` | 0.5 | checks only (−1.75) |
-| `gs-unit` | 0.5 | |
-| Joint cap | 0 + 0.5 + 0.5 = 1.0 | cap of 1 not binding further |
-| `gs-span` | 0.25 | |
-| `gs-backward` | 0.25 | |
-| `qr-r` | 3 | |
-| `qr-diagonal` | 0.25 | |
-| `qr-scale` | 0.25 | |
-| `qr-derive` | 1.5 | |
-| `qr-least` | 2.25 | |
+### (b) Small slips
 
-Total 8.75, which is 11 − 0.5 − 1.75. The declared ceiling is 11 − 3.25 + 1 = 8.75, so it is attainable and exact. The joint cap makes it robust: even a correctly derived B cannot lift the three steps above 1 if C lacks its derivation. The script fails.
+All three slip probes are single errors propagated correctly. None is a persistent misconception, and none simplifies later work.
 
-**`triangular-factor`.** The script gives a bare correct R, shows the span by the dimension argument (not the two-way decomposition), and justifies the scaling rule.
+- **gs slip:** the fourth component of C is written as 2 instead of 1, so C′ = (−1,0,1,2).
+  - The own checks honestly give AᵀC′ = 1 ≠ 0.
+  - Ledger: gs-third 2.25 − 0.5 = 1.75; all other steps unchanged by the "own values" rules.
+  - Total: 10.5.
+  - Residual doubt: with such a Q, QᵀA is no longer triangular. The rubric allows the triangular factor to be taken from the residual equations, so back substitution stays possible. The clause is only just sufficient.
+- **R slip:** r₂₃ = 2√3 instead of √3.
+  - Ledger: qr-r entries 1.5 − 0.5 = 1.0; qr-scale, qr-derive and qr-least follow with the own R, all unchanged.
+  - Total: 10.5.
+- **Back-substitution slip:** x̂₁ = 1 − 1 − 2 = −2.
+  - Ledger: qr-least 1.75 − 0.5 = 1.25. The probe is evaluated with own values, so it stays 0.5.
+  - Total: 10.5.
 
-| Step | Earned | Note |
-|---|---|---|
-| `qr-r` | 0.25 | cap for no recognisable approach to all six coefficients (−2.75) |
-| `qr-scale` | 0.25 | justified scaling counts even with a bare R |
-| All other steps | full | |
+For the 0.25 and 0.5 steps, a slip costs the whole step. This is harsh but consistent with the stated cap.
 
-Total 11 − 2.75 = 8.25. The declared ceiling is 11 − 3.25 + 0.5 = 8.25. The script fails. If the script also states the two-way decomposition, see finding 1.
+### (c) Omitting an indispensable performance
 
-**`triangular-least-squares`.**
-- **Derivation and system, no back-substitution (strongest partial).** `qr-derive` earns 1.5. `qr-least` earns 0, because the zero rule also removes the probe. Total 11 − 2.25 = 8.75, which equals the declared 11 − 3.75 + 1.5. The script fails.
-- **Back-substitution without derivation.** `qr-derive` and `qr-least` together earn at most 0.5, so the total is at most 7.75.
-- **Solving via AᵀA.** This earns neither the derivation nor the back-substitution. The task forbids it expressly ("ohne die Einträge von AᵀA"), and the back-substitution is expressly required.
+For each performance I built the omission script and scored it with the actual step texts.
 
-Nothing in the ceilings is overstated or false, and none of the three can be passed. Both goals have a failing performance: goal 1 has `gram-schmidt-process`, and goal 2 has the other two.
+**gram-schmidt-process.**
+- Script: bare correct A, B, C with the orthogonality checks and normalisation, the span identities, and s = 5 explained by dependence and C = 0 without any projection calculation; item 2 complete.
+- Ledger:
+  - gs-second 0 (no derivation).
+  - gs-third 0.5 (checks only).
+  - gs-unit 0.5.
+  - These three are capped together at 1.0.
+  - gs-span 0.25 and gs-backward 0.25.
+  - qr-r 3, qr-diagonal 0.25, qr-scale 0.25, qr-derive 1.5, qr-least 2.25.
+- Total: 1 + 0.25 + 0.25 + 3 + 0.25 + 0.25 + 1.5 + 2.25 = 8.75.
+- This equals the declared ceiling, is attainable, and is below 9.
+- If the projections for general s are derived, the rest C for s = 2 is the original C, and "in der gesamten Abgabe" then credits it. The ceiling is therefore only reachable by really omitting the mechanism everywhere.
+- The cited partial evidence (checks plus b = A + B and c = 2A + B + C) is close to the Rückweg. The rubric expressly withholds the credit without the sentence identifying the summands as projections. This is a deliberate rule, not an ambiguity.
 
-### (a) Alternative methods
+**triangular-factor.**
+- Script: bare correct R with no source for the entries; scaling to R′ justified; everything else complete.
+- Ledger:
+  - qr-r ≤ 0.25 (bare R).
+  - qr-scale 0.25.
+  - All other steps are worth 7.75 and are fully earned.
+- Total: 8.25. This equals the declared ceiling and is below 9.
+- The zero justifications cannot be added to this script without supplying the source of the entries, because the cap overrides them.
 
-- **Immediate normalisation.** Compute q₁, then subtract (q₁ᵀb)q₁ and so on. `gs-unit` and `gs-third` accept this explicitly, so it scores 11: `gs-second` 0.5, `gs-third` 2.25 and `gs-unit` 0.5, with the same A, B, C as remainders.
-- **Modified Gram-Schmidt.** For example c′ = c − 2A, then subtract (Bᵀc′/BᵀB)B. It is accepted and gives the same C.
-- **R from the A, B, C combinations.** With the normalisation factor stated, this scores `qr-r` 3.
-- **The (3,2) entry.** Either "q₃ ⟂ plane(a,b)" or "q₃ ⟂ A, B and b = A + B" scores 0.5.
-- **Derivation by orthogonality or minimisation.** This is accepted as an alternative to the normal equations.
-- **R⁻¹ instead of back-substitution.** This is penalised, but legitimately, because the task expressly asks for back-substitution.
+**triangular-least-squares.**
+- Script: derivation, concrete system with Qᵀd, and stop.
+- Ledger:
+  - qr-derive 0.5 + 1 = 1.5.
+  - qr-least 0, including the probe (whole step zero without back substitution).
+  - All other steps are worth 7.25 and are fully earned.
+- Total: 8.75. This equals the declared ceiling and is below 9.
+- The inverse variant (back substitution present, derivation missing) gives at most 0.5 across both steps, so 1.5 really is the strongest partial work.
+- A scoring script for the opposite omission (back substitution done only on R′) is discussed in the findings.
 
-I found no correct taught route that a grader following the step texts would penalise unfairly. A residual ambiguity is finding 1.
+All three ceilings are exact and attainable, and a script missing an indispensable performance cannot pass. Every goal has such a performance: goal 1 has `gram-schmidt-process`, and goal 2 has `triangular-factor` and `triangular-least-squares`.
 
-### (b) Small errors
+Sub-skills inside the goals can still be dropped while passing. For example, a numerically complete script that omits the justification of the zeros (1.5) and the diagonal and invertibility argument (0.25) scores 9.25 and passes. The same script that also omits the span argument and the breakdown explanation scores 8.75 and fails. See the general finding.
 
-**Slip in `gs-third`.** The slip is Bᵀc = 2 instead of 3.
-- C = (−2/3, −1/3, 4/3, 1), and the candidate's own check gives BᵀC = 1.
-- The derivation loses at most 0.5, so `gs-third` earns 1.25 + 0.5 = 1.75, because a correctly evaluated check counts even when it exposes the slip.
-- Everything downstream runs on the candidate's own values and earns full credit.
-- Total 10.5.
+## 4. Gaps again
 
-**Slip in `qr-r`.** The slip is r₁₃ = √3 instead of 2√3.
-- `qr-r` loses 0.5.
-- The system uses the candidate's own R and gives x̂ = (1,1,−1).
-- A mismatch between display and prediction is allowed, because the probe is "korrekt ausgewertet".
-- Total 10.5.
-
-**Slip in `qr-derive`.** The slip is q₃ᵀd = +√3.
-- The concrete-system part of `qr-derive` earns 0.5 instead of 1.
-- Back-substitution (1.75) and the probe (0.5) follow consistently, giving x̂ = (0,−1,1).
-- Total 10.5.
-
-Each case is one failure propagated correctly, and the cost is 0.5 in the step where it arises. A persistent misconception, such as subtracting projections onto a and b, is a different case. It correctly falls under the "ausdrücklich vertretener und beibehaltener Irrtum" rule (the task text and the grading principle) and removes the dependent steps.
-
-## 4. Gaps revisited
-
-Part B changes my gap list:
-- **Gap 1 (general orthogonality of C) is withdrawn.** The rubric asks only for the numerical checks.
-- **Gap 2 (positive diagonal) is withdrawn.** The rubric requires only the taught statement that the diagonal entries are the lengths of the unnormalised vectors.
-- **Gap 3 (display QQᵀy) remains minor.** The rubric accepts "unchanged column space" and "sum of projections", and goal 2's closing paragraph supports both.
-
-Part B does use one concept the path does not teach: the uniqueness of the QR factorisation, which `qr-scale` accepts as a justification. The taught scaling rule is accepted as well, so no learner is disadvantaged. The dimension argument, the transposed inverse, the pivot argument and the back-substitution are all taught or listed prior knowledge. Nothing is reserved for a later goal.
+- **Eindeutigkeit der QR-Zerlegung** is accepted in `qr-scale` but is taught nowhere. The taught scaling rule in goal 2 suffices, so the path can be walked without it.
+- **p = QQᵀy** is only derivable. It follows from the normal equations of the prior-knowledge projection goal with Q in place of A, and from the last sentence of goal 2's worked example. No goal states it, but nothing else is missing.
+- **My first-answer gap about the scaling rule** is resolved. Goal 2 states the rule and the matrix form, and the rubric accepts it.
+- **My first-answer gap about r_jj = ‖A_j‖** is resolved. Goal 2 states it, and the goal 1 sentence about adding back the subtracted parts supplies the missing step.
+- **My first-answer gap about invertibility of R** was already a non-gap.
+- **Nothing else** in the rubric goes beyond the path. Transposing an invertible matrix, the dimension argument and the orthonormal-columns facts are all available.
 
 ## 5. Cards
 
-- **Card 1** is correct and matches goal 1. The formula for B is right, and the option of normalising immediately and subtracting (q₁ᵀb)q₁ is what the goal teaches.
-- **Card 2** is correct. The entries qᵢᵀaⱼ vanish for i > j because qᵢ is orthogonal to the earlier columns.
-- Both cards are within this block's own origins, so no deferral condition is triggered.
+Both cards are mathematically correct and consistent with the goal texts.
+- The sequential-normalisation remark on card 1 matches goal 1.
+- The orthogonality statement on card 2 matches goal 2.
+
+The origin goals and release conditions are not shown in part B, so the release condition cannot be checked. Card 2 rests on goal 1's output, which is available earlier in the same block.
 
 ## Findings
 
-- **listed (E)** · step `qr-r` · A script with the two-way decomposition (needed for `gs-span`), q = A/√3 and lengths √3 (from `gs-unit` and `qr-diagonal`), plus a bare R, can be read two ways. Read as "unnormierte Zerlegung … ohne diesen Zusammenhang … genügt nicht", it earns the 0.25 cap. Read through the principle "Nachweise an jeder Stelle der Abgabe", it earns up to 3, a swing of 2.75 and a pass/fail difference · Reason for the label: the global grading principle and the task's "Zeige für jede Spalte" let a careful grader resolve it without a wrong result, and the case is not a counterexample to the ceiling, because its evidence already contains the core by another route.
-- **listed (E)** · step `gs-third` · The 0.5 for "die Prüfungen … zusammen" does not say how to split it when only one or two of the three orthogonality checks are present, so two graders may give 0.25 or 0.33 · Reason for the label: the difference is at most 0.25, and the ceiling scripts all include the checks. It could only flip a script sitting exactly at the pass mark.
-- **note** · step `qr-scale` · The route via uniqueness of the QR factorisation is accepted as a justification although the path never states uniqueness · Reason for the label: the taught scaling rule is accepted too, so no learner is disadvantaged.
-- **note** · general · Three asked sub-results (the span argument, the abort criterion for s, and the positivity and invertibility of R) carry only 0.25 each and sit outside every indispensable performance. A script omitting all three still scores 10.25 and passes, although the abort criterion is explicit goal-1 content with its own worked example · Reason for the label: this concerns the distribution of points and does not break the declared ceilings.
-- **note** · task item 2, display · QQᵀy for general y is not stated as a rule in the prior knowledge. It is derivable from the normal equations for projection and from goal 2's closing paragraph (my first gap 3), and the rubric accepts equivalent justifications · Reason for the label: a derivable step, not a missing taught step.
-- **note** · cards · The two cards are correct but cover only the formula for B and the zeros of R. Card 2's back stops at the orthogonality statement without the explicit conclusion "so the entries below the diagonal are 0" · Reason for the label: a wish about wording and coverage, with no wrong content.
+- **listed (E)** · step `gs-third` · The plane-projection route (normal equations for span(a,b), giving C = c − a − b) is correct and taught through prior knowledge, but no step text names it. A literal reader of "apply Gram-Schmidt" could withhold the 1.75 and trigger the cap. · Reason for the label: the general equivalence sentence, the goal text ("Projektionen auf die Geraden") and the task wording "wie du die Projektionen bestimmst" lead a careful grader to credit it, so no wrong result is forced.
+- **listed (E)** · step `gs-backward` · The text ties the 0.25 to C = 0 "weil (5,1,2,3) = a + 2b". A script that finds s = 5 from the parametric C and explains the abort by "no unit vector from 0" but never mentions the dependence is not clearly covered. · Reason for the label: the step text and goal 1 present the dependence as the reason for the zero remainder, and the task's "warum" is met by the zero remainder, so a careful grader credits it. The effect is at most 0.25.
+- **listed (E)** · step `qr-least` · The performance text says back substitution "am konkreten System", while the step text zeros the whole step, including the probe, if back substitution is missing "im ursprünglichen System mit R". A script that back-substitutes fully only on R′ gets 0. · Reason for the label: the task orders the original system first ("Löse es für d"), so a careful learner solves it first and a careful grader reads "ursprünglich" as that system.
+- **note** · step `qr-scale` · The step accepts a reference to the "Eindeutigkeit der QR-Zerlegung", which no goal teaches. Credit is given for an untaught fact, though the taught scaling rule alone is sufficient. · Reason for the label: it affects no learner path and at most 0.25 points, and it is only an accepted alternative, not a requirement.
+- **note** · general · Explanatory sub-skills carry little weight. A script that omits the zero justification (1.5) and the positivity and invertibility argument (0.25) still scores 9.25 and passes. One that omits the span argument and the breakdown (0.25 each) scores 10.5 and passes. The central question of goal 2 ("why triangular") and the breakdown of goal 1 therefore cannot decide the pass on their own. · Reason for the label: no declared ceiling is wrong, and the weights are a design choice about the distribution of points, not an error.
+- **note** · steps `gs-second`, `gs-third`, `gs-unit` · The cap of 1 point for a missing derivation of any rest is steep, since it removes up to 2.25 points at once. For example, a derived C with a bare B (or the reverse) loses everything beyond 1 point. · Reason for the label: it matches the declared ceiling of 8.75 and the stated rule; it is a wish about proportion.
+- **note** · step `qr-least` · The p = QQᵀy formula is credited, but no goal states QQᵀ as the projection. It is only derivable from the normal equations for Q and from one closing sentence of goal 2's example. · Reason for the label: the derivation uses only taught material, so the path can be walked.
+- **note** · card 2 and the card set · Card 2's back never states the conclusion "r_ij = 0 for i > j". Only two cards exist, so the breakdown, the positive diagonal and the triangular least-squares system have none. The origin goals cannot be checked in part B. · Reason for the label: both cards are correct, and the gaps concern only completeness.
 
 Verdict: confirmed
 
@@ -283,48 +337,58 @@ Verdict: confirmed
 
 ## Audit
 
-**Goal 1, Gram–Schmidt**
-- The formulas for B, C, the q's and the Check line match.
-- The worked example matches in both editions (a=(1,2,0,2), b=(3,2,1,1), B=(2,0,1,−1), lengths 3 and √6). C=(2,−2,−3,1)/9 and q₃ with 3√2 also match, and I recomputed C in both.
-- The breakdown example matches. With columns (1,0,1), (0,2,0), (h,2,3) the residual is (h−3)(1,0,−1)/2 in both. At h=3 the third column is 3·first + second in both. For h≠3 the sign depends on h−3 in both.
-- The goal image, the lecture links and the time stamps match.
-- The comic matches in its numbers: a=(1,2,2), b=(3,3,0), c=(5,1,1) give lengths 3, and k=8 with (6,2,8)=2(3,0,4)+2(0,1,0). One wording differs in panel 3. German says projecting onto b "hits A twice", while English says it "would spoil orthogonality to A". Both are consequences of b=A+B, so I count this as wording, not content.
+**Goal 1, Gram–Schmidt orthonormalisation.**
+- The formulas for B and C, the check A^T B = 0, the normalisation and the span argument are the same in both editions.
+- The worked example is the same: a=(1,2,0,2), b=(3,2,1,1), A^T b = A^T A = 9, B=(2,0,1,−1), lengths 3 and √6.
+- The third vector gives A^T c = 1, B^T c = 2 and C = (1/9)(2,−2,−3,1). I recomputed this, and both orthogonality sums (2−4+0+2 and 4+0−3−1) come out 0 in both editions.
+- The breakdown example is the same: columns (1,0,1), (0,2,0), (h,2,3). I recomputed the residual (h−3)(1,0,−1)/2, and both editions state the same dependence at h=3, 3·first + second, and the same sign remark.
+- The goal image, the comic panels, the alt text (a=(1,2,2), b=(3,3,0), c=(5,1,1), all lengths 3) and the pilot question are the same. The answer to the pilot question is k=8 in both, since (6,2,8)=2(3,0,4)+2(0,1,0).
+- The lecture segment times are the same in both editions.
+- Comic panel 3 says the double-counting point as "doppelt treffen" in German and "spoil orthogonality" in English. This is wording only, because the panel title and the content (A ⊥ B, dependent input leaves 0) agree.
 
-**Goal 2, A=QR**
-- The statements on R=QᵀA, the zeros below the diagonal, positive diagonal and invertibility match.
-- The scaling rule matches: AD=Q(RD) with positive D, and Q is unchanged.
-- The reduction to Rx̂=Qᵀb matches.
-- The 4×2 example matches: the R entries 3, 3, √6 and the zero are the same.
-- The 3×2 example matches: R rows (√2,√2) and (0,2), d=(4,4,2), weights (1,2), prediction (3,4,3), residual (1,0,−1).
-- The comic numbers match: R=[[3,3],[0,3]], x̂=(1,2) for b=(9,6,3), and (1,1) for the system with right side (6,3). I recomputed QᵀA and Qᵀb.
+**Goal 2, A = QR.**
+- Upper triangularity, positive diagonal, invertibility of R, positive column scaling (A·D = Q(RD)) and the reduction to Rx̂ = Q^T b are the same in both editions.
+- The 4×2 example has the same Q and R=[[3,3],[0,√6]]. Both editions give the same inner products, and the same column-2 check (3,2,1,1).
+- The second calculation is the same. Columns (1,0,1), (1,2,1) give R rows (√2,√2) and (0,2). With d=(4,4,2), Q^T d=(3√2,4), weights (1,2), prediction (3,4,3) and residual (1,0,−1). I recomputed all of these, and both editions agree.
+- The comic alt text and panels are the same: R=[[3,3],[0,3]], Q^T b=(9,6) with x̂=(1,2) for b=(9,6,3), and (1,1) for the pilot system with right side (6,3).
 
-**Prior knowledge**
-- The 37 ids and titles match. I compared every full text against the other edition and found the same numbers, parameters, signs and examples. The checks included:
-  - the parameter examples (h=3, h=2, h=−1, s=2, t=−1/2, 2x−z=a);
-  - the matrices in the nullspace, rank, basis and four-subspace texts;
-  - the least-squares data (p=(3,1,5), e=(3,1,−2), error squared 14);
-  - the orthonormal examples.
+**Closing task.**
+- Item 1 asks the same things: the projections for B and C, the orthogonality check, normalising, the span argument, and the value of s with the reason.
+- Item 2 has the same sub-requests: R per column, three zeros, entry (3,2), positive diagonal, invertibility, the triangular system without A^T A, why it is the least squares solution, d=(2,2,0,−1), the factors for 2a,b,c with new weights, and the display formula with the comparison and residual vector.
+- The slip rule is the same: at most 0.5 points, only in the step where it arises. The follow-through rule and the rule for a maintained misconception are the same.
 
-**Closing task**
-- Item 1 matches: the vectors, the projection prompts and the s question are the same.
-- Item 2 matches in every sub-ask. These are R and its zeros, the (3,2) entry, the triangular system without AᵀA, d=(2,2,0,−1), the 2a recalibration, and the display formula with its comparison and residual.
-- The grading paragraph matches: 0.5 cap per slip, follow-through, a maintained misconception costs dependent steps, no time limit.
-- The practice links match, including the problem numbers and the exam parts routed elsewhere.
+**Model solution (numbers recomputed).**
+- A=(1,1,0,1), B=(1,−1,1,0), C=(−1,0,1,1).
+- For c=(s,1,2,3), C=(s−5)/3·(1,0,−1,−1), so s=5 and (5,1,2,3)=a+2b.
+- R=√3·[[1,1,2],[0,1,1],[0,0,1]], Q^T d=√3(1,0,−1), x̂=(2,1,−1).
+- R′ has first row √3·(2,1,2), the new weights are (1,1,−1), and R′x̂′=Q^T d.
+- The display is (2,1,−1,0)=A−C=2a+b−c, and the residual is (0,1,1,−1).
+- All of these are identical in both editions.
 
-**Solution and scoring**
-- I recomputed the model-solution numbers for both editions:
-  - C=(−1,0,1,1) and the s=5 case, with C=(s−5)/3·(1,0,−1,−1);
-  - R=√3[[1,1,2],[0,1,1],[0,0,1]] and R′;
-  - Qᵀd=√3(1,0,−1), x̂=(2,1,−1) and x̂′=(1,1,−1);
-  - p=(2,1,−1,0) and e=(0,1,1,−1).
-- Step points match in both editions: gs-second 0.5, gs-third 2.25 (1.75+0.5), gs-unit 0.5, gs-span 0.25, gs-backward 0.25, qr-r 3 (1.5+1+0.5), qr-diagonal 0.25, qr-scale 0.25, qr-derive 1.5 (0.5+1), qr-least 2.25 (1.75+0.25+0.25). The total is 11 in both and the pass mark is 9 in both.
-- The ceilings match:
-  - gs-third: at most 1 point for the remainder steps, checks and normalization if a derivation is missing.
-  - qr-r: 0.25 without a visible method for all six coefficients.
-  - qr-derive and qr-least: 1.5 without back substitution or without a derivation, 0.5 without a derivation, and 0.25 for the check parts when only the derivation is missing. Zero for qr-least without back substitution through row 1.
-- The omitted-performance behaviour matches, since the ceilings 8.75, 8.25 and 8.75 with partial points 1, 0.5 and 1.5 are identical in both editions.
-- A correct alternative (normalizing at once, the dimension argument, uniqueness of QR, the Rx=0 route) gets the same credit in both. A minor slip costs at most 0.5, with follow-through, in both.
-- The two cards match.
+**Scoring rules, with the numerical and ceiling checks.**
+- The step points are identical in both editions: gs-second 0.5, gs-third 2.25 (1.75 + 0.5), gs-unit 0.5, gs-span 0.25, gs-backward 0.25, qr-r 3 (1.5 + 1 + 0.5), qr-diagonal 0.25, qr-scale 0.25, qr-derive 1.5 (0.5 + 1), qr-least 2.25 (1.75 + 0.25 + 0.25). These sum to 11, and the pass mark is 9 in both.
+- The caps are identical:
+  - gs-third: at most 1 point for the remainder steps plus normalisation when a derivation is missing.
+  - qr-r: 0.25 when the source of the R entries is missing.
+  - qr-derive: derivation plus back substitution together at most 1.5, or at most 0.5 if the derivation is missing.
+  - qr-least: zero without back substitution through the first row, and at most 0.25 for the check if the derivation is missing.
+- The rules for an omitted performance, an equivalent alternative route and a minor slip read the same in both editions.
+
+**Indispensable performances.** The ceilings follow from the step sums in both editions, and the three performances are identical.
+
+| Performance | Step sum | Ceiling |
+|---|---|---|
+| gram-schmidt-process | 3.25 | 11 − 3.25 + 1 = 8.75 |
+| triangular-factor | 3.25 | 11 − 3.25 + 0.5 = 8.25 |
+| triangular-least-squares | 3.75 | 11 − 3.75 + 1.5 = 8.75 |
+
+**Cards.** Both cards have the same content in both editions: normalising at the end or after each step with (q_1^T b)q_1, and the orthogonality of each q_i to the earlier columns for the triangular R.
+
+**Prior knowledge (37 goals).**
+- The list and the texts are the same. I checked every number, equation and negation in the examples, including pivots, special solutions, projections, least squares and orthonormal completion.
+- Examples checked include the least squares values (p=(3,1,5), e=(3,1,−2), squared error 14), the normal equation data ((17,4) and (14,7)), and the orthogonal 3×3 Q example.
+- The parameter cases in the later paragraphs, such as h=−1, h=0, h=2, h=3 and t=−1/2, are also the same.
+- I found no divergence.
 
 ## Divergences
 None.

@@ -4,7 +4,7 @@
 |---|---|
 | Block | Gram-Schmidt-Verfahren und $A = QR$ (`f79ba00e-9ff6-5e49-b51e-a11dd07b4841`) |
 | Criterion | M9 criterion 3 · the level is right |
-| contentSha256 | `sha256:aa618e1a5fb28f644a34210da6d017b9972a687ca5c33f91bea78e2c462e82d1` |
+| contentSha256 | `sha256:a046d2f877759c4607ed0a01e92dd331d0dc99c69e6f42d0807d9ec22ac61ead` |
 | Reader | Claude Sonnet 5.5 (claude-sonnet-5-5); took no part in building the course |
 | Date | 2026-12-21 |
 | Verdict | confirmed |
@@ -15,87 +15,88 @@ The reader’s answers follow unedited.
 
 ## Answer
 
-# Review: closing task "Gram-Schmidt-Verfahren und A = QR" (block 21)
+# Independent level review: closing task "Gram-Schmidt-Verfahren und A = QR"
 
-I checked all of the task's arithmetic by hand. The task's own data are consistent:
-- A, B, C = (1,1,0,1), (1,−1,1,0), (−1,0,1,1). All three have length √3 and are pairwise orthogonal.
-- The remainder for the s-variant is a multiple of (1,0,−1,−1), so the procedure stops at s = 5.
-- R = √3·[[1,1,2],[0,1,1],[0,0,1]].
-- Q^T d = √3(1,0,−1), giving weights (2,1,−1).
-- The recalibrated weights are (1,1,−1).
-- The display value is (2,1,−1,0), and the error vector d − p is (0,1,1,−1). It is orthogonal to a, b and c.
+I recomputed the task data independently.
+- A, B, C, the three norms and the orthogonality checks are correct.
+- The breakdown value s = 5 is the only one where C vanishes.
+- R is correct, and so are Q^T d, the back-substitution result, R′, the weights x̂′ and the display vector.
+- The scoring points sum to 11.
+- The three caps and ceilings (8.75, 8.25, 8.75) are consistent with the step weights.
+- I found no mathematical error in the task, solution or rubric.
 
-The rubric also adds up: 3.75 + 3.5 + 3.75 = 11. The three ceilings are 11 − 3.25 + 1 = 8.75, 11 − 3.25 + 0.5 = 8.25 and 11 − 3.75 + 1.5 = 8.75, all below the pass mark of 9. The worked examples in the German texts are also correct. No German/English divergence can be checked, because only the German edition was supplied.
+## 1. Skills and mapped exam problems
 
-## 1. Skills and mapped MIT problems
+| Skill in the task | Closest MIT items |
+|---|---|
+| S1. Full Gram-Schmidt on three vectors in R⁴: projections shown, orthogonality check, normalisation, span equality | Final, Problem 6(b) (small two-column application). Quiz 2, Problem 3(c) (orthogonal pair; the key makes Gram-Schmidt optional) |
+| S2. Breakdown of the process for a parameter value, with reason (reverse question) | Final, Problem 6(b) (probes when the process can continue) |
+| S3. Construct R in A = QR, justify the zeros, the entry (3,2), the positive diagonal and invertibility | No direct item. Quiz 2, Problem 2(b) uses QR with R given as invertible triangular |
+| S4. Triangular system from A = QR, justified as the least-squares solution, solved numerically | Quiz 2, Problem 2(b) (symbolic) and 2(a) (orthogonal error). Final, Problem 2(b) (numeric, normal equations) |
+| S5. Effect of scaling a column on Q and R, and the new weights | No direct item |
+| S6. Display formula for the best approximation, validity under recalibration, comparison and error vector | Quiz 2, Problem 2(b) (projection from Q), 2(c) (projection on an orthonormal span) and 1(a) (projection). Final, Problem 2(c) is only loosely related (reverse question on data) |
 
-| Skill in the task | Closest MIT items | Direct item? |
-|---|---|---|
-| S1. Gram-Schmidt on three vectors in R⁴: projections, orthogonality check, normalising, same span | Final 6(b) (output of the procedure for a given small matrix); Quiz 2, Problem 3(c) (orthogonal pair, Gram-Schmidt only optional) | Partial. Neither item asks for a full three-vector run with justification. |
-| S2. Stop condition of the procedure, found from a parameter | Final 6(b), at most at recognition level | Weak. |
-| S3. Build R in A = QR from q_iᵀa_j; justify the zeros, positive diagonal and invertibility | Quiz 2, Problem 2(b) uses R as a given upper triangular invertible factor | **No.** No exam asks for computing or justifying R. |
-| S4. Derive the triangular system for least squares and solve it by back substitution | Quiz 2, Problem 2(b) (symbolic, QR factors only); Quiz 2, Problem 2(a); Final, Problem 2(b) (concrete normal equations) | Yes, partly. |
-| S5. Effect of scaling a column on Q, R and the weights (reverse question) | none | **No.** |
-| S6. Display formula Q Qᵀ y and its check against both weight sets | Quiz 2, Problem 2(b) (projection from the QR factors); Quiz 2, Problem 2(c) (projection onto an orthonormal pair) | Yes. |
+The two course links are accurate. Quiz 2, Problem 2(b) matches S4 and S6 symbolically. Final, Problem 6(b) matches S1 and S2 only partly, as a small two-column case. Final, Problem 3(c) is a weak analogue for "invertible because of independence" in S3.
 
-The two links the course gives are accurate. Quiz 2, Problem 2(b) matches S4 and S6. Final, Problem 6(b) matches only S1 and S2, and only loosely. Neither link covers S3 or S5.
+## 2. Demand per skill
 
-## 2. Demand
-
-| Skill | Task | MIT comparator |
-|---|---|---|
-| S1 | Routine computation with justification. Two nested projections, three orthogonality checks, normalising, and a two-direction span argument. | Final 6(b) is a short output-level task. Quiz 2, Problem 3(c) allows the method without requiring it. The task is more extensive. |
-| S2 | Light transfer: a parameter has to be determined, and the zero remainder explained. | Final 6(b) is at best a recognition step. The task asks for a computed parameter and a reason. |
-| S3 | Routine computation (6 dot products) plus justification of 3 zeros, the positive diagonal and invertibility. | Quiz 2, Problem 2(b) only uses R. No exam demands the construction or the proof. |
-| S4 | Justification (derivation) plus routine back substitution on a 3×3 triangular system. | Quiz 2, Problem 2(b) is a symbolic derivation, with no numbers and no solving. Final 2(b) is a concrete solve without a derivation. The task asks for both. |
-| S5 | Reverse question, answered by recalling a rule the goal text states explicitly. | No comparator. |
-| S6 | Transfer. Choose a QQᵀ formula, say whether it holds for both calibrations, and compare predictions and the error vector. | Quiz 2, Problem 2(b)/(c) give the same formula. The task adds the check on concrete data. |
+- **S1.** This is routine computation (B, C, norms) plus justification (showing the projections, span in both directions). The MIT items are lighter. Final 6(b) is a two-column application. In Quiz 2, Problem 3(c) a valid guess avoids the procedure. No MIT item requires a full three-vector run in R⁴ with checks.
+- **S2.** This is a reverse and transfer question: find the parameter and explain. Final 6(b) probes the same phenomenon on a given matrix and does not ask for a parameter.
+- **S3.** This combines computation with justification and proof-like explanation: zeros, a named pair for (3,2), positivity from normalisation, invertibility. Quiz 2, Problem 2(b) supplies these properties as givens. The exams never ask for R to be constructed or its structure explained.
+- **S4.** It requires derivation (the paper-level demand of Quiz 2, Problem 2(b)) plus a concrete 3×3 triangular back-substitution. Final 2(b) is numeric but uses normal equations with two unknowns. The task is comparable on the derivation and above on the numeric and justification load.
+- **S5.** This is a reverse and uniqueness argument ("why exactly these factors without recomputing"). No exam item does this. By step-level use, the exams only meet QR as given.
+- **S6.** The formula is a routine result, as in Quiz 2, Problem 2(b) and 2(c). Validity under recalibration is a transfer step (unchanged column space). Comparing predictions and giving the error vector is routine.
 
 ## 3. Steps and workload
 
-I estimate the steps and times for a well-prepared student working by hand. The time ranges are uncertain.
+My estimate for a well-prepared student, with uncertainty on every item:
 
-| Item | Independent steps | Estimated time |
+| Item | Minutes |
+|---|---|
+| 1: B and C with projections | 8–12 |
+| 1: checks and normalisation | 3–5 |
+| 1: span | 2–3 |
+| 1: parameter s | 5–8 |
+| 2: R, zeros, diagonal, invertibility | 10–15 |
+| 2: derivation and solve for d | 8–12 |
+| 2: recalibration | 5–8 |
+| 2: display, comparison, error vector | 6–10 |
+| **Sum** | **47–73** |
+
+That is about 50 written steps in total. The low sum is 8+3+2+5+10+8+5+6 = 47, and the high sum is 12+5+3+8+15+12+8+10 = 73.
+
+The proportional MIT scale is as follows.
+- Quiz 2, Problem 2 carries 30 points on the paper, about 18 min proportionally. The key shows 34 points, which does not reconcile.
+- Final, Problem 6 and Final, Problem 2 each carry 11 points, about 19.8 min proportionally.
+- Allocations for the individual subparts are not given on the papers.
+
+The task is therefore roughly 2.4–3.7 times a single final problem and 2.6–4.1 times Quiz 2, Problem 2. The exam times are proportional estimates under no-notes, no-calculator conditions. The task states no time limit, and I have no data on the learner's available time. The pass mark is 9 of 11.
+
+## 4. Judgement
+
+| Skill | Judgement | Why |
 |---|---|---|
-| 1 | about 12: A·b, B, two dot products for C, C, 3 checks, normalising, span argument, s-variant (2 dot products, remainder, s = 5 and reason) | 12–20 min |
-| 2 | about 15: 6 entries of R, zeros, diagonal and invertibility, derivation, Qᵀd, back substitution, scaling (Q′, R′, x′), display formula, comparison, error vector | 25–38 min |
-| Total | | about 37–58 min |
-
-For scale:
-- A whole MIT quiz is 60 minutes.
-- Quiz 2, Problem 2 is worth 30 points on the paper (a–c as one group, proportional ≈18 min). The key shows 34.
-- Final problems are worth 11 points each (≈19.8 min proportional). Final 6 and Final 2 are both 11-point problems.
-
-The task is therefore about one full quiz-hour for two goals, or two to three final-problem equivalents. The two point scales differ, so I do not convert them. It is at the heavy end, but the task states no time limit.
-
-## 4. Judgement per skill
-
-- **S1:** above the exam level. No exam asks for a full three-vector run with checks and a span argument.
-- **S2:** comparable to above in demand. Its weight in the rubric is negligible (see the note below).
-- **S3:** no direct exam item. Against the exams' use of R as a given, the task is above. The comparison is inferred from constituent steps, not from a direct item.
-- **S4:** comparable to above. It combines Quiz 2, Problem 2(b)'s derivation with Final 2(b)'s concrete solving.
-- **S5:** no exam benchmark. It is the task's lowest demand, since it recalls a taught rule.
-- **S6:** comparable.
+| S1 | above | Full three-vector run in R⁴ with checks, which no MIT item demands |
+| S2 | above (demand); weakly proven (see findings) | Reverse parameter question, whereas Final 6(b) probes the same phenomenon on a given matrix |
+| S3 | above | No exam item constructs R or justifies its structure; Quiz 2, Problem 2(b) gives it as given |
+| S4 | comparable to above | Derivation on a par with Quiz 2, Problem 2(b); numeric solve and justification add to it |
+| S5 | above | No exam item; judged by exam use of QR as a given step |
+| S6 | comparable | Matches Quiz 2, Problem 2(b) and 2(c) plus a modest transfer |
 
 No skill is below the exam level.
 
-## 5. Integration
+## 5. Connecting block
 
-This is a single-block closing task, not a connecting part exam. The data thread from item 1 to item 2 is genuine, because Q is reused. The "Messgerät" setting is a thin wrapper. Most patterns repeat taught examples with new numbers:
-- the parameter breakdown test;
-- back substitution for the weights;
-- the column-scaling rule.
-
-The real novelty is the display formula QQᵀy, the check across two calibrations, and the written justifications. For S3 and S5 no exam item exists. Only the constituent comparisons above are supported, so confirmation for these two rests on the step-level inference.
+The block is a single-topic block (Gram-Schmidt and QR), not evidenced as a part exam, so the connecting-block condition does not trigger. It does draw on projection, least squares, independence, span and invertibility. Within MIT, the direct items cover only S4 and S6 (Quiz 2, Problem 2) and part of S2 (Final 6(b)). No MIT item integrates Gram-Schmidt computation, QR construction, least squares and rescaling. Integration at exam level is therefore an inferred benchmark, not an evidenced one.
 
 ## Findings
 
-- **note** · general · Estimated workload is about 37–58 minutes of hand work, roughly a full MIT quiz-hour (60 min) and two to three final-problem equivalents (≈19.8 min each, 11 points). That is heavy for a two-goal block. No time limit is set, so it is not clearly unfair. · Reason for the label: the load is a wish about time, not a demonstrable unfairness. L requires a clearly unfair workload.
-- **note** · general · No MIT item asks for a full three-vector Gram-Schmidt run (only Final, Problem 6(b) is close), for computing R (Quiz 2, Problem 2(b) only uses it), or for the column-scaling reverse question. The course's two links are accurate but cover only part of the task, so the "above" benchmark for these skills is inferred from steps, not shown by a direct exam item. · Reason for the label: this is a limitation of the evidence, not an error in the task.
-- **note** · steps `gs-backward` and `gs-span` · Recognising the stop condition and the span argument carry only 0.25 each and are not indispensable, so a learner can skip both and still pass (10.5 of 11). The skill is asked at a level above the closest exam item but barely affects the result. · Reason for the label: this concerns the distribution of points, which the note category covers, not the level of demand.
-- **note** · steps `qr-least` (probe) and `qr-scale` · The task asks for many separate results: the display formula with justification for both calibrations, the new weights, the comparison with the display, the error vector, and Q′/R′ with a reason. These share two 0.25-point blocks in `qr-least` and one in `qr-scale`. The reverse question in `qr-scale` merely recalls a rule stated in the goal text. · Reason for the label: every result earns some credit, so none is unpointed (not D). The thin weighting is only a distribution wish.
-- **note** · general · The task closely follows the taught examples: the parametric breakdown, back substitution on a small system, and the scaling rule. Transfer is modest, mainly the QQᵀ display and the cross-check across calibrations. · Reason for the label: this is a remark on novelty, not an error or level defect.
-- **listed (F)** · task item 2, last paragraph · The sign convention of the error vector is not stated in the task; the rubric expects d − p = (0,1,1,−1). · Reason for the label: the goal text defines e = b − Ax̂ and the task refers to "Fehlervektor". A careful learner using that definition lands on the rubric answer. A sign slip would cost at most 0.5 under the general error rule, so no wrong result follows.
+- **note** · general · The estimated workload (47–73 min) is about 2.4–3.7 times a single final problem and more than a whole quiz problem, with a pass mark of 9 of 11 and many strict caps. The task states no time limit and the learner's available time is unknown, so the workload cannot be shown to be unfair · Reason for the label: unfairness is not demonstrable (L needs a clear case), so this is a remark about demand and time.
+- **note** · steps `gs-backward`, `gs-span`, `qr-diagonal` · Each is worth only 0.25 of 11 and none is indispensable, so a learner can reach 10.75 and pass without the breakdown explanation, the span argument or the diagonal/invertibility reasoning. The breakdown skill is the one with a direct MIT comparator (Final 6(b)) · Reason for the label: this concerns the distribution of points, since the demanded task itself is above the exam level, so it is not L.
+- **listed (E)** · step `gs-backward` · The rubric says C = 0 together with the in-plane reason earns the point. It is unclear whether the point is earned with only "C becomes 0" and no mention of the dependence on a and b · Reason for the label: the task asks "warum", the rubric spells out both parts, and at most 0.25 is affected, so a careful grader will not reach a wrong pass or fail result.
+- **note** · step `qr-r` · A correct R with full zero-justification drops from 3 to at most 0.25 if the submission never says where the entries come from. That is up to 2.75 of 11 for a missing sentence, although the task explicitly asks "zeige für jede Spalte" and the rubric accepts a very short statement · Reason for the label: the cap follows an explicit task requirement and does not grade down a script that meets it, but it is disproportionate.
+- **listed (F)** · task item 2, step `qr-least` · The sign convention of the "Fehlervektor" (d − p versus p − d) is not stated, and the rubric lists only (0,1,1,−1) · Reason for the label: a consistently stated opposite convention falls under the sign-slip rule and affects at most a fraction of 0.25, so it would not change a pass decision.
+- **note** · general · Constructing R and the effect of column scaling have no direct MIT item. They are judged only by the exams' use of QR as a given step (Quiz 2, Problem 2(b)), and the integration level is an inferred benchmark rather than an evidenced one · Reason for the label: this is a limitation of the evidence, not a defect of the task.
 
 Overall level: above
 
