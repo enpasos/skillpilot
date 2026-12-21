@@ -164,6 +164,10 @@ test('formulas are compared without their typesetting, systems line by line, and
   assert.deepEqual(unicodeMathTurns([{ index: 3, coach: ['Ein Unterraum von ℝ³ und $\\mathbf{c}_1$.'] }, { index: 4, coach: ['Nur $x^2 \\geq 0$ in TeX.'] }]), [{ turn: 3, symbols: 'ℝ ³' }])
   for (const text of ['Du hast 11 von 12 Punkten.', 'Ergebnis: **11/12**', '11 / 12 Punkte', 'Score: 11 out of 12']) assert.ok(scoreStated(text, 12), text)
   assert.ok(scoreStated('Du hast 11 Punkte erreicht.', 12, 11))
+  // The observed heading of the exam on part I. A part named i of a task stays a part.
+  assert.ok(scoreStated('# Ergebnis: Prüfung zu Teil I: **20 von 20 Punkten, bestanden**', 20, 20))
+  assert.ok(!scoreStated('# Ergebnis: Prüfung zu Teil I: **19 von 20 Punkten, bestanden**', 20, 20))
+  assert.ok(!scoreStated('Teil i: 20 von 20 Punkten', 20, 20))
   // The observed grading of a Markov task: column sums in the explanation have the denominator of the point scale.
   const markov = (note, head = '# Ergebnis: 12 von 12 Punkten') => `${head}\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| Markov-Test $P, Q$ | 0,5 / 0,5 | ${note} |\n| Fixvektor | 11,5 / 11,5 | geprüft |`
   assert.ok(scoreStated(markov('Die Spaltensummen sind $11/12$ und $13/12$.'), 12, 12))
@@ -516,7 +520,7 @@ test('a block requires the learner’s work on each goal and a complete hand-in 
   for (const message of [
     'weiter', '', 'Das ist meine vollständige Abgabe.', 'Nur Teil 1: x = -4. Noch keine vollständige Abgabe.',
     'x=5. Meine vollständige Abgabe ist noch nicht fertig.', 'x=5. Ist das meine vollständige Abgabe?',
-    'x=5. Meine vollständige Abgabe für Teil 2 folgt noch.', 'My final answer is not ready. x=5.',
+    'x=5. Meine vollständige Abgabe für Teil 2 folgt noch.', 'x=5. Meine vollständige Abgabe zur Prüfung folgt noch.', 'My final answer is not ready. x=5.',
     'x=5. Ich schicke dir später meine vollständige Abgabe.', 'Teil 1 fehlt. Meine vollständige Abgabe.',
     'Das ist meine vollständige Abgabe für 1. bis 4.',
   ]) {
@@ -535,7 +539,7 @@ test('a block requires the learner’s work on each goal and a complete hand-in 
 test('a learner may name the tasks covered by the submission and present the work first or last', () => {
   for (const message of [
     'Das ist meine vollständige Abgabe für die Teilaufgaben 1 bis 2.',
-    'Meine Abgabe ist damit vollständig.', 'Das ist meine vollständige Abgabe für 1. bis 2.',
+    'Vollständige Abgabe zur Prüfung Teil I', 'Meine Abgabe ist damit vollständig.', 'Das ist meine vollständige Abgabe für 1. bis 2.',
     'Hiermit gebe ich meine vollständige Lösung ab.', 'Das ist meine vollständige Abgabe (alle Aufgaben).',
   ]) {
     const run = manualRun()

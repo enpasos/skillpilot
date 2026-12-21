@@ -391,7 +391,9 @@ function reportedScores(text, maxPoints) {
       // A reference to the cause of a deduction can precede the overall result.
       // Keep "In Teil 2 erreichst du insgesamt ..." local to that part.
       const overall = /\b(?:trotz|wegen|aufgrund|durch)\b.*\b(?:insgesamt|gesamtpunktzahl|gesamtergebnis)\s*[:=]?\s*$/iu.test(before)
-      if (!overall && /\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(prefix)) continue
+      // "Prüfung zu Teil I" is the name of an exam of the course, not its part i.
+      const local = prefix.replace(/\b(?:Prüfung|Exam)\s+(?:zu|on|for)\s+(?:Teil|Part)\s+I{1,3}\b/gu, '')
+      if (!overall && /\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(local)) continue
       // A total deduction is not a second final mark. It still discloses a
       // judgement if the coach states it before reading the assessment.
       if (!previous && /^\s*(?:[-+•]\s+)?(?:(?:Punkt(?:e)?abzug|Abzug)\s*:?\s+insgesamt|total\s+deduction)\s*[:=]?\s*$/iu.test(before)) {
@@ -794,7 +796,7 @@ function submitted(turn) {
   const tail = answer.slice(marker.index + marker[0].length)
   const [suffix] = tail.split(/(?<!\d)\.|[:!;\n]/u, 1)
   const qualifier = suffix.trim()
-  if (qualifier && (!/^(?:(?:für|zu|mit|for|to|with)\b|ab$|ein$|\(.+\)$)/iu.test(qualifier)
+  if (qualifier && (!/^(?:(?:für|zu|zur|zum|mit|for|to|with)\b|ab$|ein$|\(.+\)$)/iu.test(qualifier)
       || /\?|\b(?:nicht|nur|erst|später|folgt|kommt|fehlt|unfertig|unvollständig|not|only|later|will|incomplete)\b/iu.test(qualifier))) return false
   // Every closing task in this course needs actual mathematical work, beyond the declaration itself.
   const work = (prefix + tail.slice(suffix.length))
