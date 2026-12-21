@@ -316,3 +316,6 @@ None.
 
 English edition: equivalent
 
+## Addendum · 21 December 2026
+
+After this reading, the English prior knowledge gained the definitions of *augmented matrix* and *multiplier*. The reading is carried over to contentSha256 `sha256:b79a6cabc37a7eaeb6f855cb00a7c1abd14f2ae3d05cd838661533e45aac8e45`, priorKnowledgeSha256 `sha256:6c618280a7bbe4ddc9c2e4afb9fe33913b1a86bdfd8d4364c21e21aa26d9e21d`. The check is recorded in [u1-elimination-english-definitions-2026-12-21.md](u1-elimination-english-definitions-2026-12-21.md).

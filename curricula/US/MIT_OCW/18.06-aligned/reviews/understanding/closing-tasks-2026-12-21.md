@@ -14,6 +14,8 @@ After these readings one English sentence of the lesson on complex numbers was b
 
 Later the same day the rubrics of four closing tasks were made unambiguous: `929ac461`, `f42a6733`, `5f7d61d8` and `5077499c`. Their tasks, solutions and points and all lessons stayed the same. The recorded reasons speak of the tasks, so they hold unchanged.
 
+The English lesson `de79c37e` then gained the definitions of *augmented matrix* and *multiplier*, which its German text already had. No skill, reason or prerequisite changed. The reader compared both editions again and found them equivalent; the [answer](../building-blocks/u1-elimination-english-definitions-2026-12-21.md) is recorded with the building blocks.
+
 The path readings of the 38 building blocks in [reviews/building-blocks](../building-blocks/README.md) cover the same tasks, solutions, rubrics and lessons in full.
 
 ## Corrected reasons
