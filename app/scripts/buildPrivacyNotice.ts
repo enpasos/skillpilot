@@ -61,13 +61,19 @@ ${renderLanguage('en')}
 </html>
 `
 
-const destination = new URL('../public/privacy/index.html', import.meta.url)
+// The backend also serves the notice when built independently of Vite.
+const destinations = [
+  new URL('../public/privacy/index.html', import.meta.url),
+  new URL('../../backend/src/main/resources/static/privacy/index.html', import.meta.url),
+]
 if (process.argv.includes('--check')) {
-  if (readFileSync(destination, 'utf8') !== html) {
-    throw new Error('Static privacy notice is stale. Run npm run build:privacy-notice.')
+  for (const destination of destinations) {
+    if (readFileSync(destination, 'utf8') !== html) {
+      throw new Error(`Stale privacy notice at ${destination.pathname}. Run npm run build:privacy-notice.`)
+    }
   }
-  console.log('Static DE/EN privacy notice matches the application copy.')
+  console.log('Static DE/EN privacy notices match the application copy.')
 } else {
-  writeFileSync(destination, html)
-  console.log('Generated static DE/EN privacy notice.')
+  for (const destination of destinations) writeFileSync(destination, html)
+  console.log('Generated static DE/EN privacy notices.')
 }

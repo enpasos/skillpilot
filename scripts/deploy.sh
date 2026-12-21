@@ -463,10 +463,6 @@ node scripts/openai_plugin_release.mjs verify
 echo "Prüfe die vorbereitete Claude-Direct-Install-Beta..."
 node scripts/claude_direct_install_beta_release.mjs verify
 
-echo "Deploying Vocabulary Decks..."
-# Führt das Python-Skript aus, um die Decks von curricula/../json nach app/public/data zu kopieren
-python3 scripts/deploy_decks.py
-
 echo "Deploying Whitepaper assets..."
 # Kopiert Whitepaper-Markdown und Bilder in app/public
 python3 scripts/deploy_whitepaper.py
@@ -489,6 +485,10 @@ require_goal_book_browser
 
 echo "Baue Anwendung..."
 npm run build
+
+echo "Deploying Vocabulary Decks..."
+# Vite has finished replacing static/. Publish the curriculum decks into the artifact.
+python3 ../scripts/deploy_decks.py --backend-only
 
 echo "Prüfe freigegebenes OpenAI-Reviewvideo in der Backend-Ressource..."
 node ../scripts/verify_openai_review_video.mjs \

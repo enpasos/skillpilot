@@ -514,7 +514,8 @@ class PublicEdgeDeploymentContractTest(unittest.TestCase):
     def test_cutover_preflight_precedes_build_and_reload_follows_backend_readiness(self) -> None:
         script = (ROOT / "scripts/deploy.sh").read_text()
         prepare = script.rindex("prepare_openai_stable_origin_cutover")
-        build = script.index('echo "Deploying Vocabulary Decks..."')
+        # The whitepaper copy is the first step of the build.
+        build = script.index('echo "Deploying Whitepaper assets..."')
         ready = script.rindex('wait_for_public_readiness "${SMOKE_BASE_URL}"')
         activate = script.rindex("activate_openai_stable_origin_cutover")
         smoke = script.rindex("verify_openai_v1_mtls_edge.sh --runtime")
