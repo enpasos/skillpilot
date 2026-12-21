@@ -15,9 +15,9 @@ public final class GoalEvidenceGuidance {
     private GoalEvidenceGuidance() {}
 
     public static final String EN =
-            "The description is the checklist of this goal. Before saving it, match silently each ability and each "
-            + "case the description names with work the learner did alone. An explanation or example of yours is "
-            + "no evidence, and one strong task proves only what it asked for. If a named ability or case is "
+            "The description is the checklist of this goal. Before saving it, match silently each ability, each "
+            + "case and each second method the description names with work the learner did alone. An explanation or example of yours is "
+            + "no evidence, and one strong task proves only what it asked for. If one of them is "
             + "missing, do not save: set the next task on exactly that. If all are shown, save at once and ask "
             + "for nothing more. Work from an earlier conversation is not visible to you. When the learner returns "
             + "to a goal in progress, say so, ask in one question what they already solved, and set a new task "
