@@ -354,6 +354,10 @@ public final class CoachStateProjection {
         return grading.find() ? text.substring(0, grading.start()).stripTrailing() : text;
     }
 
+    /** The note after the description of a preparation: which goal of the course it serves. */
+    static final String PREPARATION_NOTE_DE = " Diese Vorbereitung hilft dir beim Kursziel „";
+    static final String PREPARATION_NOTE_EN = " This preparation helps you with the course goal “";
+
     private static String courseDescription(FrontierGoal goal, FrontierGoal.PreparationTarget target, String language) {
         String description = coachDescription(goal, goal.description());
         if (target == null || description == null || description.isBlank()) return description;
@@ -361,8 +365,8 @@ public final class CoachStateProjection {
         String title = english ? target.titleEn() : target.title();
         if (title == null || title.isBlank()) return description;
         return description + (english
-                ? " This preparation helps you with the course goal “" + title + "”."
-                : " Diese Vorbereitung hilft dir beim Kursziel „" + title + "“.");
+                ? PREPARATION_NOTE_EN + title + "”."
+                : PREPARATION_NOTE_DE + title + "“.");
     }
 
     private FrontierGoal rewriteGoal(FrontierGoal source, String language) {

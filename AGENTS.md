@@ -1431,8 +1431,9 @@ learning steps the backend had not offered).
 - **A goal on offer carries its lead sentence (21 December 2026).** The
   `frontier` entries of the Claude and ChatGPT contexts and Claude's navigation
   options hold a description of up to 400 characters whole and only the first
-  sentence of a longer one (`CoachGoalOffer.choiceDescription`). The active
-  goal carries the whole lesson text. With all texts the context at the start
+  sentence of a longer one (`CoachGoalOffer.choiceDescription`). The note
+  which course goal a preparation serves always stays. The active goal carries
+  the whole lesson text. With all texts the context at the start
   of Part III of Linear Algebra had 61,389 characters and the coach could not
   read it; it has 14,446 now. Gemini is unchanged.
 - **Direct entry into a child unit is offered.** A unit whose opening is bound

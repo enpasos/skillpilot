@@ -1343,6 +1343,11 @@ class ClaudeV1CoachContextProjectorTest {
         assertEquals(open, CoachGoalOffer.choiceDescription(open + "\n\n" + lesson));
         String brief = "Winkel im Bogenmaß verstehen. Und anwenden.";
         assertEquals(brief, CoachGoalOffer.choiceDescription(brief));
+        for (String note : List.of(" Diese Vorbereitung hilft dir beim Kursziel „Extremstellen nachweisen“.",
+                " This preparation helps you with the course goal “Prove extrema”.")) {
+            assertEquals(lead + note, CoachGoalOffer.choiceDescription(lead + lesson + note));
+            assertEquals(brief + note, CoachGoalOffer.choiceDescription(brief + note));
+        }
         assertNull(CoachGoalOffer.choiceDescription(null));
     }
 
