@@ -27,6 +27,11 @@ const deniesCompletion = [
   /\bpausier(?:e|en|st|t)\s+(?:\p{L}+\s+){0,2}(?:nicht|nie)\b/iu,
 ]
 
+// The code mode host's `exec` item that carries the model's tool calls (Codex CLI 0.179 and later).
+function isCodeModeTransport(item) {
+  return item?.type === 'tool_call' && item.tool === 'exec'
+}
+
 async function readRequest(request) {
   const chunks = []
   let size = 0
@@ -145,6 +150,9 @@ function createBridge(forward) {
     }
     if (!event.type?.startsWith('item.')) return
     const item = event.item
+    // Since Codex CLI 0.179 tool calls can run inside the code mode host: an `exec` item wraps the
+    // MCP calls checked below. It is transport, not an action of its own; shell and exec tools stay disabled.
+    if (isCodeModeTransport(item)) return
     if (!['reasoning', 'agent_message', 'mcp_tool_call'].includes(item?.type)) {
       fail('Codex attempted an action outside the isolated MCP tools')
       return

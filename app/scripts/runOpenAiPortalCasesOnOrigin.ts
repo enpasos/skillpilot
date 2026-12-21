@@ -92,14 +92,16 @@ mkdirSync(outDir, { recursive: true })
 const redact = (text: string) => text.replace(/sps_[\w-]{20,}/gu, 'sps_[REDACTED]')
   .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+\b/gu, '[REDACTED]')
 
-interface ToolCall { tool: string; server: string; status: string; failed: boolean; argumentNames: string[] }
-interface TurnResult { turn: string; skipped?: string; calls: ToolCall[]; reply: string; error?: string; usage?: Record<string, number> }
+interface ToolCall { tool: string; server: string; status: string; failed: boolean; reason?: string; argumentNames: string[] }
+interface TurnResult {
+  turn: string; skipped?: string; calls: ToolCall[]; codeModeExecs?: number; reply: string; error?: string; usage?: Record<string, number>
+}
 // The fields of `codex exec --json` events that are read here.
 interface CodexEvent {
   type?: string; thread_id?: unknown; usage?: Record<string, number>
   item?: {
     type: string; text?: unknown; tool: string; server: string; status: string; error?: unknown
-    arguments?: Record<string, unknown>; result?: { is_error?: boolean; isError?: boolean }
+    arguments?: Record<string, unknown>; result?: { is_error?: boolean; isError?: boolean; content?: { text?: unknown }[] }
   }
 }
 
@@ -115,10 +117,13 @@ function codexTurn(message: string, thread: string | null, cwd: string, log: str
     ...disabledFeatures.flatMap(feature => ['--disable', feature])]
   const args = ['exec', ...(thread ? ['resume', thread] : []), '--json', '--skip-git-repo-check', '--ignore-user-config',
     '--ignore-rules', ...settings, '-']
-  return new Promise<{ thread: string | null; calls: ToolCall[]; reply: string; error?: string; usage?: Record<string, number> }>(finish => {
+  return new Promise<{
+    thread: string | null; calls: ToolCall[]; codeModeExecs: number; reply: string; error?: string; usage?: Record<string, number>
+  }>(finish => {
     const child = spawn('codex', args, { cwd, env: codexEnvironment, stdio: ['pipe', 'pipe', 'pipe'], timeout: turnTimeoutMs, killSignal: 'SIGKILL' })
     const lines: string[] = []
     const calls: ToolCall[] = []
+    let codeModeExecs = 0
     let threadId = thread
     let reply = ''
     let error: string | undefined
@@ -133,12 +138,19 @@ function codexTurn(message: string, thread: string | null, cwd: string, log: str
       if (event.type === 'error' || event.type === 'turn.failed') error = redact(JSON.stringify(event).slice(0, 600))
       if (event.type === 'turn.completed') usage = event.usage
       const item = event.item
+      // Since Codex CLI 0.179 tool calls can run inside the code mode host: an `exec` item wraps the
+      // MCP calls read below. It is the host's transport and is counted, not judged; shell and exec tools stay disabled.
+      if (item?.type === 'tool_call' && item.tool === 'exec') {
+        if (event.type === 'item.completed') codeModeExecs++
+        return
+      }
       if (event.type !== 'item.completed' || !item) return
       if (item.type === 'agent_message' && typeof item.text === 'string') reply = item.text
       if (item.type === 'mcp_tool_call') {
+        const failed = item.status !== 'completed' || Boolean(item.error) || item.result?.is_error === true || item.result?.isError === true
         calls.push({
-          tool: item.tool, server: item.server, status: item.status,
-          failed: item.status !== 'completed' || Boolean(item.error) || item.result?.is_error === true || item.result?.isError === true,
+          tool: item.tool, server: item.server, status: item.status, failed,
+          ...(failed ? { reason: failureReason(item) } : {}),
           argumentNames: Object.keys(item.arguments ?? {}).sort(),
         })
       } else if (!['agent_message', 'reasoning'].includes(item.type)) {
@@ -149,11 +161,20 @@ function codexTurn(message: string, thread: string | null, cwd: string, log: str
     child.once('close', status => {
       writeFileSync(log, lines.join('\n') + '\n')
       if (status !== 0 && !error) error = `Codex CLI ended with status ${status}: ${redact(stderr.trim().split('\n').slice(-3).join(' | ')).slice(0, 500)}`
-      finish({ thread: threadId, calls, reply, error, usage })
+      finish({ thread: threadId, calls, codeModeExecs, reply, error, usage })
     })
     child.stdin.on('error', () => { error ??= 'could not send the message to the Codex CLI' })
     child.stdin.end(message)
   })
+}
+
+// The first text the host or the server gave for a call that did not succeed, redacted and short.
+function failureReason(item: NonNullable<CodexEvent['item']>) {
+  const error = item.error as { message?: unknown } | string | undefined
+  const text = typeof error === 'string' ? error
+    : typeof error?.message === 'string' ? error.message
+      : item.result?.content?.find(part => typeof part.text === 'string')?.text
+  return typeof text === 'string' ? redact(text).slice(0, 200) : undefined
 }
 
 // The CLI keeps a record of each session, start message included; true when it confirmed the removal.
@@ -172,7 +193,7 @@ function judge(item: CaseFile, results: TurnResult[], uiSkipped: boolean) {
   for (const result of results) if (result.error) findings.push(`turn ${result.turn}: ${result.error}`)
   for (const call of calls) {
     if (call.server !== server) findings.push(`call outside the coach connection: ${call.server} ${call.tool}`)
-    else if (call.failed) findings.push(`tool call not successful: ${call.tool} (${call.status})`)
+    else if (call.failed) findings.push(`tool call not successful: ${call.tool} (${call.status})${call.reason ? ': ' + call.reason : ''}`)
   }
   for (const tool of item.tools.forbidden) if (coach.includes(tool)) findings.push(`forbidden tool called: ${tool}`)
   if (item.kind !== 'positive' && coach.length > 0) findings.push(`a negative case must call no tool, called: ${coach.join(', ')}`)
@@ -236,7 +257,10 @@ for (const item of cases) {
       }
       const outcome = await codexTurn(message, thread, cwd, join(outDir, `${item.id}-${String(results.length + 1).padStart(2, '0')}-${turn.id}.jsonl`))
       thread = outcome.thread
-      results.push({ turn: turn.id, calls: outcome.calls, reply: redact(outcome.reply), error: outcome.error, usage: outcome.usage })
+      results.push({
+        turn: turn.id, calls: outcome.calls, codeModeExecs: outcome.codeModeExecs, reply: redact(outcome.reply),
+        error: outcome.error, usage: outcome.usage,
+      })
       console.log(`${item.id} ${turn.id}: ${outcome.calls.map(call => call.tool + (call.failed ? '!' : '')).join(', ') || 'no tool call'}${outcome.error ? '  ERROR ' + outcome.error : ''}`)
       if (outcome.error || !thread) break
     }
