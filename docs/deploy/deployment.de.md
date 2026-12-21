@@ -227,9 +227,6 @@ fi
 echo "Pruefe unveraenderten OpenAI-Plugin-V1-Snapshot..."
 node scripts/openai_plugin_release.mjs verify
 
-echo "Deploying Vocabulary Decks..."
-python3 scripts/deploy_decks.py
-
 echo "Deploying Whitepaper assets..."
 python3 scripts/deploy_whitepaper.py
 
@@ -249,6 +246,7 @@ fi
 
 echo "Baue Anwendung..."
 npm run build
+python3 ../scripts/deploy_decks.py --backend-only
 
 echo "Pruefe KI-Transparenznachweis..."
 npm run check:ai-transparency-inventory
@@ -498,9 +496,7 @@ separate Betriebsentscheidungen.
 
 - `scripts/deploy_decks.py`
   - durchsucht `curricula/**/json/` nach Dateien mit dem Namenssuffix `_deck.json` oder `_deck.<sprache>.json` beziehungsweise `_deck_<sprache>.json` (Regex `_deck([._][a-z]{2})?\.json$`)
-  - kopiert sie nach:
-    - `app/public/data/`
-    - `backend/src/main/resources/static/data/`
+  - In Produktion kopiert das Skript die Decks nach dem Vite-Build nach `backend/src/main/resources/static/data/`. Der lokale Standardaufruf aktualisiert zusätzlich `app/public/data/`.
 - `scripts/deploy_whitepaper.py`
   - kopiert `docs/whitepaper/` nach `app/public/whitepaper/`
   - kopiert Comic-Assets für `comic1`, `comic2` und `comic3`

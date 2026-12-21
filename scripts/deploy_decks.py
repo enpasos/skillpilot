@@ -1,3 +1,4 @@
+import argparse
 import os
 import re
 import shutil
@@ -9,52 +10,43 @@ RETIRED_DECK_FILES = {
     for chapter in range(1, 11)
     for suffix in ("", "_en")
 }
+DECK_PATTERN = re.compile(r"_deck([._][a-z]{2})?\.json$", re.IGNORECASE)
 
 
-def deploy_decks():
-    # Root of the project (assuming script is in scripts/)
-    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    curricula_dir = os.path.join(project_root, "curricula")
-    target_dirs = [
-        os.path.join(project_root, "app", "public", "data"),
-        os.path.join(project_root, "backend", "src", "main", "resources", "static", "data"),
-    ]
-    
-    print(f"Deploying decks from {curricula_dir} to {', '.join(target_dirs)}...")
-    
-    for target_dir in target_dirs:
-        if not os.path.exists(target_dir):
-            os.makedirs(target_dir, exist_ok=True)
-            print(f"Created target directory: {target_dir}")
-        for filename in RETIRED_DECK_FILES:
-            (Path(target_dir) / filename).unlink(missing_ok=True)
+def deploy_decks(backend_only=False):
+    project_root = Path(__file__).resolve().parents[1]
+    curricula_dir = project_root / "curricula"
+    targets = [project_root / "backend/src/main/resources/static/data"]
+    if not backend_only:
+        targets.append(project_root / "app/public/data")
 
-    count = 0
-    deck_pattern = re.compile(r"_deck([._][a-z]{2})?\.json$", re.IGNORECASE)
-
+    # Match DeckResourceService: skip evidence trees and take the first live
+    # source path in lexical order when several courses use the same filename.
+    sources = {}
     for root, dirs, files in os.walk(curricula_dir):
-        # We only care about 'json' directories directly under a curriculum folder usually, 
-        # but walking everything is safe as long as filename matches.
-        # Strict rule: Source of truth = 'json' folder.
-        if os.path.basename(root) != 'json':
+        if "quality" in dirs:
+            dirs.remove("quality")
+        directory = Path(root)
+        if directory.name != "json":
             continue
-            
-        for file in files:
-            if file in RETIRED_DECK_FILES or not deck_pattern.search(file):
+        for name in files:
+            if name in RETIRED_DECK_FILES or not DECK_PATTERN.search(name):
                 continue
+            source = directory / name
+            if name not in sources or source.as_posix() < sources[name].as_posix():
+                sources[name] = source
 
-            source_path = os.path.join(root, file)
-            for target_dir in target_dirs:
-                dest_path = os.path.join(target_dir, file)
+    for target in targets:
+        target.mkdir(parents=True, exist_ok=True)
+        for name in RETIRED_DECK_FILES:
+            (target / name).unlink(missing_ok=True)
+        for name, source in sorted(sources.items()):
+            shutil.copy2(source, target / name)
+        print(f"Deployed {len(sources)} curriculum decks to {target}")
 
-                try:
-                    shutil.copy2(source_path, dest_path)
-                    print(f"Deployed: {file} -> {target_dir}")
-                    count += 1
-                except Exception as e:
-                    print(f"Error deploying {file} to {target_dir}: {e}")
-
-    print(f"Deployment complete. {count} decks deployed.")
 
 if __name__ == "__main__":
-    deploy_decks()
+    parser = argparse.ArgumentParser(description="Publish curriculum decks")
+    parser.add_argument("--backend-only", action="store_true",
+                        help="Publish directly into the built backend static assets")
+    deploy_decks(backend_only=parser.parse_args().backend_only)

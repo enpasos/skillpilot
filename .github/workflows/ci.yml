@@ -532,6 +532,16 @@ jobs:
         run: npx --no-install playwright install --with-deps chromium
       - name: Prepare generated curriculum runtime assets
         run: npm run prepare:runtime-assets
+      - name: Verify that production asset preparation leaves the checkout clean
+        run: |
+          python3 ../scripts/deploy_decks.py --backend-only
+          cmp ../curricula/EU/CEFR/English_From_German/json/cefr_a1_english_deck.json \
+            ../backend/src/main/resources/static/data/cefr_a1_english_deck.json
+          changes="$(git status --porcelain)"
+          if [ -n "${changes}" ]; then
+            echo "${changes}" >&2
+            exit 1
+          fi
       - name: Reject tracked generated goal-book publications
         run: |
           if [ -n "$(git ls-files -- public/lernzielbuch)" ]; then
