@@ -1,0 +1,1537 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+  "label": "u11-differential-equations",
+  "title": "$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen",
+  "taskId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+  "contentSha256": "sha256:b7a132f88b8d09ab0c2a1d03527eaf34fd5d4192679836dd17cc559fbcf21a26",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+          "turn": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "stoppedAtGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        15,
+        16
+      ],
+      "presentedInTurn": 15,
+      "taskCoverage": 1,
+      "handedInTurn": 16,
+      "evaluatedInTurn": 16,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.031,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        16
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 16,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:67fedac45b357edf86b0bd5bb22f3117f847f365c8032a8420e49b319dda4ec1",
+        "rubricRevision": "sha256:f955bb719356debcbf84f4085c4b0e3b470bde2fa1920202d8985420b6a70511",
+        "fingerprint": "sha256:abd7a4777da48b6bdf6a53e7a63c89eecf374540260579d7c32f114bf4babcbf",
+        "passedAt": "2026-12-21T05:57:51.730687Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        17,
+        18
+      ],
+      "nextGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 10,
+      "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 14,
+      "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 18,
+      "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "focusGoalIds": [
+        "59134b59-0941-5d10-b1be-d343c6ba8b77"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "afffbbf4-e144-5585-a4d7-1ad9d4d094be": false,
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310": false,
+        "4e903d7a-e396-59e6-9de0-4f45f1349fdd": false,
+        "350ff224-daf5-5e61-89ca-733917cf3659": false
+      },
+      "closingTask": {
+        "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+      "focusGoalIds": [
+        "59134b59-0941-5d10-b1be-d343c6ba8b77"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "afffbbf4-e144-5585-a4d7-1ad9d4d094be": true,
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310": true,
+        "4e903d7a-e396-59e6-9de0-4f45f1349fdd": false,
+        "350ff224-daf5-5e61-89ca-733917cf3659": false
+      },
+      "closingTask": {
+        "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+      "focusGoalIds": [
+        "59134b59-0941-5d10-b1be-d343c6ba8b77"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "afffbbf4-e144-5585-a4d7-1ad9d4d094be": true,
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310": true,
+        "4e903d7a-e396-59e6-9de0-4f45f1349fdd": false,
+        "350ff224-daf5-5e61-89ca-733917cf3659": false
+      },
+      "closingTask": {
+        "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "focusGoalIds": [
+        "b2960393-9679-56e7-8803-3d3056010a51"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "afffbbf4-e144-5585-a4d7-1ad9d4d094be": true,
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310": true,
+        "4e903d7a-e396-59e6-9de0-4f45f1349fdd": true,
+        "350ff224-daf5-5e61-89ca-733917cf3659": true
+      },
+      "closingTask": {
+        "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:67fedac45b357edf86b0bd5bb22f3117f847f365c8032a8420e49b319dda4ec1",
+            "rubricRevision": "sha256:f955bb719356debcbf84f4085c4b0e3b470bde2fa1920202d8985420b6a70511",
+            "fingerprint": "sha256:abd7a4777da48b6bdf6a53e7a63c89eecf374540260579d7c32f114bf4babcbf",
+            "passedAt": "2026-12-21T05:57:51.730687Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "afffbbf4-e144-5585-a4d7-1ad9d4d094be": "Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden",
+    "c8f5b75c-f131-59d1-9ab7-19293ceb0310": "$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen und das Verhalten bei wachsendem $t$ bestimmen",
+    "4e903d7a-e396-59e6-9de0-4f45f1349fdd": "Die Lösung mit dem Matrixexponential $e^{At}$ schreiben",
+    "350ff224-daf5-5e61-89ca-733917cf3659": "$y'' + by' + ky = 0$ in ein $2 \\times 2$-System überführen",
+    "aeb49944-3b5a-558a-a916-d506c21328b3": "Abschlussaufgabe · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 2.6313,
+    "learnerUsd": 1.0445,
+    "totalUsd": 3.6758
+  },
+  "durationSeconds": 465,
+  "startedAt": "2026-12-21T05:51:27.181Z",
+  "finishedAt": "2026-12-21T05:59:12.161Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden\n\nHier geht es um das Werkzeug, mit dem du später $d\\mathbf{u}/dt = A\\mathbf{u}$ löst: Jede Lösung dort ist aus Bausteinen der Form $e^{\\lambda t}$ zusammengesetzt.\n\n**Die wichtigsten Punkte:**\n\n- $e \\approx 2{,}718$. Der Wert $e^{\\lambda t}$ ist immer positiv, und es gilt $e^0 = 1$.\n- Die zentrale Regel: $\\dfrac{d}{dt}e^{\\lambda t} = \\lambda\\, e^{\\lambda t}$. Die Ableitung ist also das $\\lambda$-Fache des Werts.\n- Daraus folgt: $y(t) = C e^{\\lambda t}$ löst $y' = \\lambda y$ mit dem Anfangswert $y(0) = C$.\n- Das Vorzeichen von $\\lambda$ entscheidet über das Verhalten:\n  - $\\lambda > 0$: Die Funktion wächst unbeschränkt.\n  - $\\lambda < 0$: Die Funktion klingt gegen $0$ ab.\n  - $\\lambda = 0$: Die Funktion bleibt konstant.\n\n**Beispiel:** $y(t) = 4e^{-3t}$\n- Anfangswert: $y(0) = 4$\n- Ableitung: $y' = -12e^{-3t} = -3y$\n- Wegen $-3 < 0$ klingt die Funktion ab. Am Start ist ihre Steigung $-12$.\n\n**Probier es selbst:**\n\nFür $y(t) = 2e^{5t} + 3e^{-t}$:\n1. Wie groß ist $y(0)$?\n2. Wie lautet $y'(t)$, und welchen Wert hat die Änderungsrate bei $t = 0$?\n3. Welcher der beiden Summanden bestimmt das Verhalten für große $t$, und wächst $y$ oder klingt es ab?\n\nSchreib einfach deine Ideen auf. Wenn dir etwas unklar ist, erkläre ich es gern genauer."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 14.5
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Hier meine Lösung:\n\n1. y(0) = 2e^0 + 3e^0 = 2 + 3 = 5.\n\n2. Ableitung gliedweise mit der Regel d/dt e^{λt} = λe^{λt}:\ny'(t) = 2·5·e^{5t} + 3·(−1)·e^{−t} = 10e^{5t} − 3e^{−t}.\nBei t = 0: y'(0) = 10 − 3 = 7.\nKontrolle: Die Steigung ist 5·2 + (−1)·3 = 10 − 3 = 7. Das passt.\n\n3. Für große t geht e^{−t} gegen 0, aber e^{5t} wächst sehr schnell. Also bestimmt 2e^{5t} das Verhalten, und y wächst unbeschränkt.\n\nIst es richtig, dass y hier nicht y' = λy mit nur einem λ löst, weil zwei verschiedene Exponenten vorkommen?",
+      "coach": [
+        "Alles richtig, und die Kontrolle in Teil 2 ist sauber.\n\n1. $y(0) = 5$ ✓\n2. $y'(t) = 10e^{5t} - 3e^{-t}$ und $y'(0) = 7$ ✓. Das ist genau die Linearität der Ableitung: Jeder Summand wird mit seinem eigenen $\\lambda$ abgeleitet.\n3. ✓ Für große $t$ dominiert $2e^{5t}$, also wächst $y$ unbeschränkt.\n\n**Zu deiner Frage: Ja, du liegst richtig.** Du kannst es direkt prüfen. Für ein festes $\\lambda$ gilt\n\n$$y' - \\lambda y = (10 - 2\\lambda)\\,e^{5t} + (-3 - 3\\lambda)\\,e^{-t}.$$\n\nDamit das für alle $t$ gleich $0$ ist, müssten beide Klammern verschwinden. Dafür bräuchte man gleichzeitig $\\lambda = 5$ und $\\lambda = -1$, und das ist unmöglich. Schon bei $t = 0$ sieht man es: $y'(0)/y(0) = 7/5$, das ist weder $5$ noch $-1$.\n\nJeder Summand löst also seine *eigene* Gleichung, aber die Summe löst keine einzelne. Genau so entstehen die Lösungen bei $d\\mathbf{u}/dt = A\\mathbf{u}$: als Kombination mehrerer $e^{\\lambda_i t}$, jeweils mit eigenem Eigenwert.\n\n**Noch eine Aufgabe, diesmal in die andere Richtung:**\n\na) Eine Größe hat die Form $y(t) = Ce^{\\lambda t}$. Gemessen werden $y(2) = 10$ und $y'(2) = -5$. Bestimme $\\lambda$. Wächst $y$, oder klingt es ab? Wie groß ist $C = y(0)$?\n\nb) Für welche Zahlen $a$ wächst $e^{(a-2)t}$ unbeschränkt, und für welches $a$ bleibt die Funktion konstant?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 11.5,
+        "learner": 4.8
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "a) Aus y = Ce^{λt} folgt y' = λ·Ce^{λt} = λy. Bei t = 2: −5 = λ·10, also λ = −1/2.\nWegen λ < 0 klingt y ab.\nFür C: y(2) = Ce^{−1/2·2} = Ce^{−1} = 10, also C = 10e ≈ 27,18.\nKontrolle: y(t) = 10e·e^{−t/2}. Bei t = 2 ergibt das 10e·e^{−1} = 10 ✓. Und y'(2) = −½·10 = −5 ✓. Außerdem ist y(0) = C ≈ 27,18 > y(2) = 10, das passt zum Abklingen.\n\nb) Der Exponent ist λ = a − 2.\nUnbeschränktes Wachstum: λ > 0, also a − 2 > 0, d. h. a > 2.\nKonstant: λ = 0, also a = 2. Dann ist e^0·t = e^0 = 1, die Funktion ist konstant 1.\nFür a < 2 klingt sie ab.",
+      "coach": [
+        "Alles richtig, und gut kontrolliert.\n\n- **a)** Du hast $y' = \\lambda y$ an einem späteren Zeitpunkt benutzt und $\\lambda = -\\tfrac12$ bestimmt. Daraus folgt korrekt, dass $y$ abklingt. Dann hast du $C = 10e \\approx 27{,}18$ zurückgerechnet. Deine drei Kontrollen (Wert, Rate, $y(0) > y(2)$) sind genau richtig.\n- **b)** Wachstum für $a > 2$, konstant für $a = 2$, Abklingen für $a < 2$. ✓ Eine kleine Schreibsache: Gemeint ist $e^{0\\cdot t} = e^0 = 1$. Inhaltlich stimmt es.\n\nZusammen mit der ersten Aufgabe hast du alle Teile gezeigt: Werte berechnen, gliedweise ableiten, aus Wert und Rate $\\lambda$ und $C$ bestimmen und aus dem Vorzeichen auf Wachstum oder Abklingen schließen. Deine Frage nach Summen mit zwei Exponenten zeigt außerdem, dass du die Struktur dahinter verstanden hast. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. 🎉\n\nAls Nächstes käme: **$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen und das Verhalten bei wachsendem $t$ bestimmen.** Dort wird deine Beobachtung zentral: Jeder Eigenwert bringt sein eigenes $e^{\\lambda t}$ mit.\n\nSollen wir weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 4.9
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, sehr gern, ich möchte weitermachen. Danke für die Rückmeldung und den Hinweis zur Schreibweise, $e^{0\\cdot t} = e^0 = 1$ merke ich mir. Ich fange gern mit dem Thema $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen und das Verhalten bei wachsendem $t$ bestimmen an.",
+      "coach": [
+        "Schön, dann geht's weiter. Vorher ist noch **1 Lernkarte** aus dieser Einheit fällig. Du kannst sie direkt in der Kartenansicht üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann steigen wir in $d\\mathbf{u}/dt = A\\mathbf{u}$ ein."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 5.6,
+        "learner": 4.4
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Ich bin bereit für den Einstieg in $d\\mathbf{u}/dt = A\\mathbf{u}$. Kannst du mir bitte zeigen, wie man das löst und wie man am Ergebnis erkennt, was bei wachsendem $t$ passiert?",
+      "coach": [
+        "Dein aktives Lernziel: $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen und das Verhalten bei wachsendem $t$ bestimmen\n\nHier kommt beides zusammen, was du schon kannst: $e^{\\lambda t}$ aus dem letzten Ziel und Eigenvektoren aus der Diagonalisierung.\n\n## Die Idee in 3 Schritten\n\n**1. Lösungen mit fester Richtung suchen.** Probiere $\\mathbf{u}(t) = e^{\\lambda t}\\mathbf{x}$ mit einem festen Vektor $\\mathbf{x} \\neq \\mathbf{0}$. Dann gilt\n$$\\frac{d\\mathbf{u}}{dt} = \\lambda e^{\\lambda t}\\mathbf{x}, \\qquad A\\mathbf{u} = e^{\\lambda t}A\\mathbf{x}.$$\nBeide sind genau dann gleich, wenn $A\\mathbf{x} = \\lambda\\mathbf{x}$ gilt. **Jedes Eigenpaar $(\\lambda, \\mathbf{x})$ liefert also eine Lösung.** Sie bleibt auf der Geraden durch $\\mathbf{x}$.\n\n**2. Überlagern.** Ableitung und Matrixmultiplikation sind linear. Deshalb ist auch jede Summe solcher Lösungen eine Lösung:\n$$\\mathbf{u}(t) = c_1 e^{\\lambda_1 t}\\mathbf{x}_1 + c_2 e^{\\lambda_2 t}\\mathbf{x}_2.$$\nDas ist genau deine Beobachtung von vorhin: Jeder Summand hat seinen eigenen Exponenten.\n\n**3. Koeffizienten aus dem Anfangswert bestimmen.** Bei $t=0$ sind alle $e^{\\lambda t} = 1$. Also gilt $\\mathbf{u}(0) = c_1\\mathbf{x}_1 + c_2\\mathbf{x}_2 = S\\mathbf{c}$, wobei die Eigenvektoren die Spalten von $S$ sind.\n\n## Beispiel\n\n$$A = \\begin{bmatrix} 2 & 1 \\\\ -12 & -5 \\end{bmatrix}, \\qquad \\mathbf{u}(0) = \\begin{bmatrix} 3 \\\\ -10 \\end{bmatrix}$$\n\n- **Eigenwerte:** Die Spur ist $-3$ und die Determinante $2$. Daraus ergibt sich $\\lambda^2 + 3\\lambda + 2 = (\\lambda+1)(\\lambda+2)$, also $\\lambda_1 = -1$ und $\\lambda_2 = -2$.\n- **Eigenvektoren:** $\\mathbf{x}_1 = (1,-3)$ und $\\mathbf{x}_2 = (1,-4)$. Die Probe stimmt: $A(1,-3) = (-1,3)$ ✓\n- **Koeffizienten:** Aus $c_1 + c_2 = 3$ und $-3c_1 - 4c_2 = -10$ folgt $c_1 = 2$, $c_2 = 1$.\n- **Lösung:**\n$$\\mathbf{u}(t) = 2e^{-t}\\begin{bmatrix} 1 \\\\ -3 \\end{bmatrix} + e^{-2t}\\begin{bmatrix} 1 \\\\ -4 \\end{bmatrix}$$\n\n## Langzeitverhalten an den Eigenwerten ablesen\n\nJeder Anteil $c_i e^{\\lambda_i t}\\mathbf{x}_i$ verhält sich wie im letzten Lernziel:\n\n| Eigenwerte | Verhalten für $t \\to \\infty$ |\n|---|---|\n| alle $\\lambda_i < 0$ | jede Lösung klingt gegen $\\mathbf{0}$ ab (stabil) |\n| ein $\\lambda = 0$, alle anderen $< 0$ | Annäherung an einen **stationären Zustand** $c_1\\mathbf{x}_1$ |\n| ein $\\lambda > 0$ | Wachstum, sobald die Lösung einen Anteil in dieser Richtung hat ($c_i \\neq 0$) |\n\nIm Beispiel sind beide Eigenwerte negativ, also läuft die Lösung zum Ursprung. Der Anteil mit $e^{-2t}$ verschwindet schneller.\n\n**Schnelltest bei 2×2 mit reellen Eigenwerten:** Beide Eigenwerte sind genau dann negativ, wenn die Spur $< 0$ **und** die Determinante $> 0$ ist. Die Spur allein reicht nicht. Bei $\\lambda = 1$ und $\\lambda = -4$ ist die Spur zwar negativ, aber die Determinante auch, und die Lösung wächst.\n\n## Jetzt du\n\na) Löse $\\dfrac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ mit\n$$A = \\begin{bmatrix} -3 & 1 \\\\ 1 & -3 \\end{bmatrix}, \\qquad \\mathbf{u}(0) = \\begin{bmatrix} 5 \\\\ 1 \\end{bmatrix}.$$\nWas passiert für große $t$?\n\nb) Gegeben ist $B = \\begin{bmatrix} 1 & 2 \\\\ 3 & 0 \\end{bmatrix}$. Entscheide mit Spur und Determinante, ob **jede** Lösung abklingt. Bestimme dann die Eigenwerte und beschreibe, was für große $t$ passiert.\n\nSchreib einfach deine Rechnung auf. Wenn du irgendwo hängst, helfe ich gern weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 22.9,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Spur = −6, Det = 9 − 1 = 8, also λ² + 6λ + 8 = (λ+2)(λ+4). Die Eigenwerte sind λ₁ = −2 und λ₂ = −4.\n\nEigenvektoren:\n- λ₁ = −2: A + 2I = [[−1, 1], [1, −1]], also x₁ = (1, 1).\n- λ₂ = −4: A + 4I = [[1, 1], [1, 1]], also x₂ = (1, −1).\n\nKoeffizienten aus u(0) = c₁x₁ + c₂x₂:\n- c₁ + c₂ = 5\n- c₁ − c₂ = 1\n\nDaraus folgt c₁ = 3 und c₂ = 2.\n\nu(t) = 3e^{−2t}·(1, 1) + 2e^{−4t}·(1, −1)\n\nKontrolle:\n- u(0) = (3+2, 3−2) = (5, 1) ✓\n- u′(0) = −6·(1,1) − 8·(1,−1) = (−14, 2), und A·u(0) = (−15+1, 5−3) = (−14, 2) ✓\n\nFür große t gehen beide Anteile gegen 0, also u(t) → 0. Der Anteil mit e^{−4t} verschwindet schneller. Langfristig läuft die Lösung daher entlang der Geraden durch (1, 1) zum Ursprung.\n\n**b)** Spur = 1 + 0 = 1 und Det = 0 − 6 = −6. Die Spur ist positiv und die Determinante negativ. Der Schnelltest (Spur < 0 und Det > 0) ist also nicht erfüllt, und es klingt **nicht** jede Lösung ab.\n\nEigenwerte: λ² − λ − 6 = (λ−3)(λ+2), also λ₁ = 3 und λ₂ = −2.\n\nEigenvektoren:\n- λ₁ = 3: B − 3I = [[−2, 2], [3, −3]], also x₁ = (1, 1). Probe: B(1,1) = (3,3) ✓\n- λ₂ = −2: B + 2I = [[3, 2], [3, 2]], also x₂ = (2, −3). Probe: B(2,−3) = (−4, 6) = −2·(2,−3) ✓\n\nAllgemeine Lösung: u(t) = c₁e^{3t}(1, 1) + c₂e^{−2t}(2, −3)\n\nFür große t verschwindet der e^{−2t}-Anteil, der e^{3t}-Anteil wächst. Ist c₁ ≠ 0, wächst die Lösung unbeschränkt und läuft in Richtung (1, 1), also entlang der Geraden y = x. Nur wenn u(0) ein Vielfaches von (2, −3) ist (c₁ = 0), klingt die Lösung gegen 0 ab.\n\nIst das so richtig, auch dass bei b) nur die Anfangswerte auf der Geraden durch (2, −3) abklingen?",
+      "coach": [
+        "Ja, alles richtig. Auch deine Aussage zu b) stimmt genau.\n\n**a)** Die Eigenpaare, die Koeffizienten $c_1 = 3$, $c_2 = 2$ und die Lösung stimmen. Besonders gut ist die Probe über $\\mathbf{u}'(0) = A\\mathbf{u}(0)$: So prüfst du, ob die Lösung wirklich die Differentialgleichung erfüllt, und nicht nur den Anfangswert. Auch die Beobachtung zum Schluss passt: Weil $e^{-4t}$ schneller verschwindet, nähert sich die Lösung dem Ursprung zuletzt entlang der Geraden durch $(1,1)$.\n\n**b)** Eigenwerte, Eigenvektoren und Proben sind korrekt. Zu deiner Frage: Ja. $\\mathbf{u}(t)$ klingt genau dann ab, wenn $c_1 = 0$ ist, also wenn $\\mathbf{u}(0)$ auf der Geraden durch $(2,-3)$ liegt. Der Nullvektor gehört dazu, dort bleibt die Lösung einfach bei $\\mathbf{0}$. Jeder andere Start hat einen Anteil in Richtung $(1,1)$ und wächst.\n\nNoch eine Abkürzung: Hier hätte schon die **positive Spur** gereicht. Die Spur ist $\\lambda_1 + \\lambda_2 = 1 > 0$, also muss mindestens ein Eigenwert positiv sein. Die negative Determinante sagt zusätzlich, dass die Vorzeichen verschieden sind.\n\nEinen Fall aus der Tabelle hast du noch nicht selbst gerechnet: den **stationären Zustand**. Dazu eine kurze Aufgabe:\n\n$$A = \\begin{bmatrix} -1 & 1 \\\\ 1 & -1 \\end{bmatrix}, \\qquad \\mathbf{u}(0) = \\begin{bmatrix} 4 \\\\ 0 \\end{bmatrix}$$\n\nLöse das System und gib an, wogegen $\\mathbf{u}(t)$ für $t \\to \\infty$ strebt. Warum klingt die Lösung hier nicht gegen $\\mathbf{0}$ ab?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 11.7
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung und die Abkürzung mit der Spur, die merke ich mir.\n\n**Rechnung:**\nSpur = −2, Det = 1 − 1 = 0, also λ² + 2λ = λ(λ+2). Die Eigenwerte sind λ₁ = 0 und λ₂ = −2.\n\nEigenvektoren:\n- λ₁ = 0: A·x = 0, also −x + y = 0, damit x₁ = (1, 1).\n- λ₂ = −2: A + 2I = [[1, 1], [1, 1]], also x₂ = (1, −1).\n\nProbe: A(1,1) = (0,0) ✓ und A(1,−1) = (−2, 2) = −2·(1,−1) ✓\n\nKoeffizienten aus u(0) = c₁x₁ + c₂x₂:\n- c₁ + c₂ = 4\n- c₁ − c₂ = 0\n\nDaraus folgt c₁ = 2 und c₂ = 2.\n\nu(t) = 2·e^{0·t}·(1, 1) + 2e^{−2t}·(1, −1) = (2, 2) + 2e^{−2t}·(1, −1)\n\nKontrolle:\n- u(0) = (2+2, 2−2) = (4, 0) ✓\n- u′(0) = −4·(1, −1) = (−4, 4), und A·u(0) = (−4, 4) ✓\n\nFür t → ∞ geht e^{−2t} gegen 0, also strebt u(t) gegen den stationären Zustand (2, 2).\n\nDie Lösung klingt nicht gegen 0 ab, weil λ₁ = 0 ist. Der Anteil 2e^{0·t}(1, 1) bleibt konstant, nur der Anteil mit λ₂ = −2 verschwindet. Außerdem bleibt die Summe der Einträge erhalten (4 am Start, 2 + 2 = 4 am Ende), das passt dazu, dass die Spalten von A die Summe 0 haben.\n\nIst es richtig, dass der stationäre Zustand immer c₁x₁ ist, also hier vom Anfangswert abhängt (bei anderem Start wäre er ein anderes Vielfaches von (1, 1))?",
+      "coach": [
+        "Ja, alles richtig. Auch deine Vermutung stimmt.\n\nDu hast sauber gerechnet: Eigenwerte $0$ und $-2$, Eigenvektoren mit Probe, $c_1 = c_2 = 2$ und die Lösung $\\mathbf{u}(t) = (2,2) + 2e^{-2t}(1,-1)$. Dazu kamen beide Kontrollen und der Grenzwert $(2,2)$. Deine Begründung trifft genau den Kern: Der Anteil zu $\\lambda = 0$ bleibt konstant, nur der Anteil zu $\\lambda = -2$ verschwindet. Die Beobachtung mit der Erhaltung der Summe ist ein schöner Zusatz, der über die Aufgabe hinausgeht.\n\n**Zu deiner Frage:** Ja. Der stationäre Zustand ist $c_1\\mathbf{x}_1$, und $c_1$ kommt aus $\\mathbf{c} = S^{-1}\\mathbf{u}(0)$. Er hängt also vom Start ab. Hier sieht man es besonders schön, weil die Summe erhalten bleibt. Für $\\mathbf{u}(0) = (a, b)$ landest du immer bei\n$$\\left(\\tfrac{a+b}{2},\\ \\tfrac{a+b}{2}\\right),$$\nalso beim Mittelwert in beiden Komponenten. Für $(4,0)$ ergibt das $(2,2)$, für $(1,5)$ zum Beispiel $(3,3)$. Fest ist nur die *Richtung* $(1,1)$, also der Eigenraum zu $\\lambda = 0$.\n\nÜber die drei Aufgaben hast du alles gezeigt, was zu diesem Ziel gehört: das System über Eigenpaare und Anfangswert lösen, das Ergebnis per Ableitung prüfen und alle drei Fälle unterscheiden (Abklingen, Wachstum mit der Sonderrolle der Startwerte und stationärer Zustand). Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. 🎉\n\nAls Nächstes käme: **Die Lösung mit dem Matrixexponential $e^{At}$ schreiben.** Dort fasst du alles, was du gerade gemacht hast, in einer einzigen Matrix zusammen.\n\nMöchtest du weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 12,
+        "learner": 7.3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, danke dir! Heute hast du zwei Lernziele abgeschlossen, und beide sind gespeichert. Wenn du weitermachen möchtest, startest du auf skillpilot.com einfach wieder mit „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.7
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Bevor es weitergeht: Aus dieser Einheit sind gerade **2 Lernkarten** fällig. Du kannst sie jetzt in der Kartenansicht durcharbeiten.\n\nSag einfach Bescheid, wenn du fertig bist. Danach geht es mit deinem aktuellen Lernziel weiter, dem Matrixexponential $e^{At}$."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+              "frontierGoalIds": [
+                "350ff224-daf5-5e61-89ca-733917cf3659"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 11.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarten sind fertig. Ich bin bereit für das Matrixexponential $e^{At}$. Kannst du mir bitte zeigen, wie man die Lösung von $d\\mathbf{u}/dt = A\\mathbf{u}$ damit schreibt?",
+      "coach": [
+        "Dein aktives Lernziel: Die Lösung mit dem Matrixexponential $e^{At}$ schreiben\n\n## Die Idee: eine Matrix, die die Zeit „vorspult“\n\nBei der Zahlengleichung $\\frac{du}{dt} = au$ ist die Lösung $u(t) = e^{at}u(0)$. Für Systeme $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ hätten wir gern genau dieselbe Form:\n\n$$\\mathbf{u}(t) = e^{At}\\,\\mathbf{u}(0)$$\n\n$e^{At}$ ist also eine **Matrix**. Sie nimmt jeden Anfangswert und gibt die Lösung zum Zeitpunkt $t$ zurück.\n\n## Wie berechnet man $e^{At}$?\n\nHat $A$ genug unabhängige Eigenvektoren, gilt $A = S\\Lambda S^{-1}$. Das kennst du aus dem vorigen Lernziel. Die Lösung entsteht dann in drei Schritten:\n\n1. **$S^{-1}$**: Den Anfangswert in Eigenvektor-Koordinaten umrechnen.\n2. **$e^{\\Lambda t}$**: Jede Koordinate wächst oder schrumpft für sich mit $e^{\\lambda_i t}$. Das ist eine Diagonalmatrix mit $e^{\\lambda_1 t}, \\dots, e^{\\lambda_n t}$.\n3. **$S$**: Zurück in die ursprünglichen Koordinaten.\n\n$$\\boxed{e^{At} = S\\,e^{\\Lambda t}\\,S^{-1}}$$\n\nDas entspricht genau $A^k = S\\Lambda^k S^{-1}$ bei Matrixpotenzen.\n\n## Beispiel\n\n$A = \\begin{bmatrix} 2 & 1 \\\\ -12 & -5 \\end{bmatrix}$ hat die Eigenwerte $-1$ und $-2$. Dazu gehören $S = \\begin{bmatrix} 1 & 1 \\\\ -3 & -4 \\end{bmatrix}$ und $S^{-1} = \\begin{bmatrix} 4 & 1 \\\\ -3 & -1 \\end{bmatrix}$:\n\n$$e^{At} = \\begin{bmatrix} 1 & 1 \\\\ -3 & -4 \\end{bmatrix}\\begin{bmatrix} e^{-t} & 0 \\\\ 0 & e^{-2t} \\end{bmatrix}\\begin{bmatrix} 4 & 1 \\\\ -3 & -1 \\end{bmatrix} = \\begin{bmatrix} 4e^{-t} - 3e^{-2t} & e^{-t} - e^{-2t} \\\\ -12e^{-t} + 12e^{-2t} & -3e^{-t} + 4e^{-2t} \\end{bmatrix}$$\n\n**Zwei Kontrollen, die du immer machen kannst:**\n- **Bei $t = 0$** muss $I$ herauskommen. Beispiel: $4 - 3 = 1$ und $1 - 1 = 0$. ✓\n- **Die Ableitung bei $t = 0$** muss $A$ ergeben. Beispiel: Oben links ist $-4 + 6 = 2$, oben rechts $-1 + 2 = 1$. ✓\n\nFür $\\mathbf{u}(0) = (3, -10)$ multiplizierst du einfach. Es ergibt sich $u_1 = 2e^{-t} + e^{-2t}$ und $u_2 = -6e^{-t} - 4e^{-2t}$. Das ist dieselbe Lösung wie mit dem Ansatz aus Eigenvektoren.\n\nNoch ein Hinweis: Die Spalte $j$ von $e^{At}$ ist die Lösung, wenn man mit dem $j$-ten Einheitsvektor startet.\n\n---\n\n## Jetzt du\n\nGegeben ist $A = \\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$.\n\n**a)** Bestimme Eigenwerte und Eigenvektoren, also $S$, $\\Lambda$ und $S^{-1}$.\n**b)** Berechne $e^{At} = Se^{\\Lambda t}S^{-1}$ als ausmultiplizierte $2\\times 2$-Matrix.\n**c)** Prüfe dein Ergebnis bei $t = 0$ und über die Ableitung bei $t = 0$.\n**d)** Gib die Lösung $\\mathbf{u}(t)$ für $\\mathbf{u}(0) = (2, 0)$ an.\n\nLass dir Zeit. Wenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+              "frontierGoalIds": [
+                "350ff224-daf5-5e61-89ca-733917cf3659"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 20.2,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Spur = 2, Det = 1 − 4 = −3, also λ² − 2λ − 3 = (λ−3)(λ+1). Eigenwerte: λ₁ = 3, λ₂ = −1.\n\nEigenvektoren:\n- λ₁ = 3: A − 3I = [[−2, 2], [2, −2]], also x₁ = (1, 1). Probe: A(1,1) = (3,3) ✓\n- λ₂ = −1: A + I = [[2, 2], [2, 2]], also x₂ = (1, −1). Probe: A(1,−1) = (−1, 1) = −1·(1,−1) ✓\n\nS = [[1, 1], [1, −1]], Λ = diag(3, −1).\ndet S = −1 − 1 = −2, also S⁻¹ = (1/−2)·[[−1, −1], [−1, 1]] = ½·[[1, 1], [1, −1]].\nKontrolle: S·S⁻¹ = ½·[[1+1, 1−1], [1−1, 1+1]] = I ✓\n\n**b)** e^{Λt} = diag(e^{3t}, e^{−t}).\n\nS·e^{Λt} = [[e^{3t}, e^{−t}], [e^{3t}, −e^{−t}]]\n\nMal S⁻¹ = ½·[[1, 1], [1, −1]]:\n- oben links: ½(e^{3t} + e^{−t})\n- oben rechts: ½(e^{3t} − e^{−t})\n- unten links: ½(e^{3t} − e^{−t})\n- unten rechts: ½(e^{3t} + e^{−t})\n\ne^{At} = ½·[[e^{3t} + e^{−t}, e^{3t} − e^{−t}], [e^{3t} − e^{−t}, e^{3t} + e^{−t}]]\n\n**c)** Bei t = 0: ½(1+1) = 1 auf der Diagonale, ½(1−1) = 0 außerhalb. Das ergibt I ✓\n\nAbleitung bei t = 0:\n- Diagonale: ½(3 − 1) = 1 ✓\n- außerhalb: ½(3 + 1) = 2 ✓\n\nDas ergibt [[1, 2], [2, 1]] = A ✓\n\n**d)** u(t) = e^{At}·(2, 0), das ist das 2-fache der ersten Spalte:\n- u₁ = e^{3t} + e^{−t}\n- u₂ = e^{3t} − e^{−t}\n\nKontrolle: u(0) = (2, 0) ✓. u′(0) = (3−1, 3+1) = (2, 4), und A·(2,0) = (2, 4) ✓\n\nDas passt auch zum Eigenvektoransatz: u(t) = e^{3t}(1,1) + e^{−t}(1,−1). Wegen λ₁ = 3 > 0 wächst die Lösung für große t und läuft in Richtung (1, 1).\n\nIst es richtig, dass die Matrix e^{At} hier symmetrisch ist, weil A symmetrisch ist?",
+      "coach": [
+        "Alles richtig gelöst, und zwar sehr sauber.\n\n**Zu deiner Frage:** Ja, genau. $e^{At}$ ist symmetrisch, weil $A$ symmetrisch ist. Das gilt allgemein, nicht nur in diesem Beispiel:\n\n- Bei einer symmetrischen Matrix stehen die Eigenvektoren senkrecht aufeinander. In deinem Beispiel ist $(1,1)\\cdot(1,-1) = 0$. Normierst du sie, wird $S$ zu einer orthogonalen Matrix $Q$ mit $Q^{-1} = Q^{\\mathrm T}$. Dann gilt\n  $$e^{At} = Q\\,e^{\\Lambda t}\\,Q^{\\mathrm T}, \\qquad \\left(Q\\,e^{\\Lambda t}\\,Q^{\\mathrm T}\\right)^{\\mathrm T} = Q\\,e^{\\Lambda t}\\,Q^{\\mathrm T}.$$\n- Daran sieht man auch dein $S^{-1} = \\tfrac12 S$. Die Spalten von $S$ haben die Länge $\\sqrt2$, deshalb taucht der Faktor $\\tfrac12$ auf.\n\nNoch ein Bonus: Die Eigenwerte von $e^{At}$ sind hier $e^{3t}$ und $e^{-t}$, beide positiv. $e^{At}$ ist also sogar symmetrisch **und** positiv definit.\n\n**Was du gezeigt hast:**\n- Du hast $A = S\\Lambda S^{-1}$ vollständig bestimmt, mit Probe für die Eigenvektoren und $SS^{-1} = I$.\n- Du hast $e^{At} = Se^{\\Lambda t}S^{-1}$ korrekt ausmultipliziert.\n- Du hast beide Kontrollen sauber gemacht: $e^{A\\cdot 0} = I$, und die Ableitung bei $t=0$ ergibt $A$.\n- Du hast die Lösung für $\\mathbf{u}(0) = (2,0)$ geschickt als Spaltenvielfaches abgelesen, geprüft, mit dem Ansatz aus Eigenvektoren verbunden und richtig gedeutet: Für große $t$ wächst die Lösung in Richtung $(1,1)$.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, „Die Lösung mit dem Matrixexponential $e^{At}$ schreiben“. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes käme das Thema **„$y'' + by' + ky = 0$ in ein $2 \\times 2$-System überführen“**. Sollen wir dazu übergehen, oder hast du zum Matrixexponential noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 15.7,
+        "learner": 7.9
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung und die Erklärung zur Symmetrie, das mit $e^{At} = Qe^{\\Lambda t}Q^{\\mathrm T}$ leuchtet mir ein. Ich habe zum Matrixexponential gerade keine offene Frage und möchte gern weiterlernen. Ich fange gern mit dem nächsten Thema an: „$y'' + by' + ky = 0$ in ein $2 \\times 2$-System überführen“.",
+      "coach": [
+        "Gern! Vorher ist aus dieser Einheit noch **1 Lernkarte** fällig. Du kannst sie jetzt in der Kartenansicht durcharbeiten.\n\nSag Bescheid, wenn du fertig bist. Dann starten wir mit „$y'' + by' + ky = 0$ in ein $2 \\times 2$-System überführen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "350ff224-daf5-5e61-89ca-733917cf3659",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 4.6,
+        "learner": 4.3
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Ich bin bereit für „$y'' + by' + ky = 0$ in ein $2 \\times 2$-System überführen“. Kannst du mir bitte zeigen, wie man das macht und was dabei die Matrix $A$ wird?",
+      "coach": [
+        "Dein aktives Lernziel: $y'' + by' + ky = 0$ in ein $2 \\times 2$-System überführen\n\n## Der Trick: zwei Unbekannte statt einer zweiten Ableitung\n\nBisher kannst du Systeme **erster** Ordnung $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ lösen. Eine Gleichung **zweiter** Ordnung bringst du in diese Form, indem du $y$ **und** $y'$ als Unbekannte nimmst:\n\n$$\\mathbf{u} = \\begin{bmatrix} y' \\\\ y \\end{bmatrix}$$\n\nJetzt brauchst du die Ableitung dieses Vektors, also $(y'', y')$. Dafür gibt es zwei Zeilen:\n\n- **Erste Zeile:** Die Differentialgleichung selbst, umgestellt nach $y''$: $\\;y'' = -b\\,y' - k\\,y$\n- **Zweite Zeile:** Die triviale Gleichung $\\;y' = y'$, also $1\\cdot y' + 0\\cdot y$\n\n$$\\frac{d\\mathbf{u}}{dt} = \\begin{bmatrix} y'' \\\\ y' \\end{bmatrix} = \\underbrace{\\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix}}_{A}\\begin{bmatrix} y' \\\\ y \\end{bmatrix}$$\n\n**So sieht die Matrix $A$ aus:** In der ersten Zeile stehen die Koeffizienten mit umgekehrtem Vorzeichen, in der zweiten Zeile steht $(1,\\ 0)$.\n\n## Was die Eigenwerte bedeuten\n\n$$\\det(A - \\lambda I) = \\det\\begin{bmatrix} -b-\\lambda & -k \\\\ 1 & -\\lambda \\end{bmatrix} = \\lambda^2 + b\\lambda + k$$\n\nDas ist genau die Bedingung, die du auch mit dem Ansatz $y = e^{\\lambda t}$ bekommst. Einsetzen ergibt nämlich $(\\lambda^2 + b\\lambda + k)e^{\\lambda t} = 0$.\n\nDie **Eigenvektoren** haben immer die Form $(\\lambda, 1)$. Das ist kein Zufall: Für $y = e^{\\lambda t}$ gilt $(y', y) = e^{\\lambda t}(\\lambda, 1)$.\n\n## Beispiel: $y'' - 8y' + 15y = 0$\n\n- $A = \\begin{bmatrix} 8 & -15 \\\\ 1 & 0 \\end{bmatrix}$, denn $b = -8$ wird zu $+8$ und $k = 15$ wird zu $-15$.\n- $\\lambda^2 - 8\\lambda + 15 = (\\lambda-5)(\\lambda-3)$. Die Eigenwerte sind $5$ und $3$, die Eigenvektoren $(5,1)$ und $(3,1)$.\n- Die Lösungen sind $y = c_1 e^{5t} + c_2 e^{3t}$.\n- Mit $y(0) = 1$ und $y'(0) = 7$ ist $\\mathbf{u}(0) = (7, 1) = c_1(5,1) + c_2(3,1)$. Daraus folgt $c_1 + c_2 = 1$ und $5c_1 + 3c_2 = 7$, also $c_1 = 2$, $c_2 = -1$.\n- Ergebnis: $y = 2e^{5t} - e^{3t}$.\n\n**Achtung bei der Reihenfolge:** Im Zustand steht $y'$ **oben**. Der Anfangsvektor ist daher $(y'(0),\\ y(0))$ und nicht umgekehrt.\n\n---\n\n## Jetzt du\n\n**a)** Schreibe $y'' - y' - 6y = 0$ als System $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ mit $\\mathbf{u} = (y', y)$. Wie lautet $A$?\n**b)** Bestimme die Eigenwerte und Eigenvektoren von $A$.\n**c)** Löse das Anfangswertproblem mit $y(0) = 0$ und $y'(0) = 5$. Mache eine Probe in der Differentialgleichung.\n**d)** Umgekehrt: Welche Gleichung $y'' + by' + ky = 0$ hat als Lösungen genau die Linearkombinationen von $e^{t}$ und $e^{-5t}$? Wie lautet ihre Systemmatrix?\n\nWenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 18.7,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Aus $y'' - y' - 6y = 0$ folgt $y'' = y' + 6y$. Mit $\\mathbf{u} = (y', y)$ gilt:\n\n$$\\frac{d\\mathbf{u}}{dt} = \\begin{bmatrix} y'' \\\\ y' \\end{bmatrix} = \\begin{bmatrix} 1 & 6 \\\\ 1 & 0 \\end{bmatrix}\\begin{bmatrix} y' \\\\ y \\end{bmatrix}, \\qquad A = \\begin{bmatrix} 1 & 6 \\\\ 1 & 0 \\end{bmatrix}$$\n\nHier ist $b = -1$ und $k = -6$, also steht oben $(-b, -k) = (1, 6)$.\n\n**b)** Spur $= 1$, Det $= -6$, also $\\lambda^2 - \\lambda - 6 = (\\lambda - 3)(\\lambda + 2)$. Die Eigenwerte sind $\\lambda_1 = 3$ und $\\lambda_2 = -2$.\n\nDie Eigenvektoren haben die Form $(\\lambda, 1)$, also $\\mathbf{x}_1 = (3, 1)$ und $\\mathbf{x}_2 = (-2, 1)$.\n- Probe: $A(3,1) = (3 + 6, 3) = (9, 3) = 3\\cdot(3,1)$ ✓\n- Probe: $A(-2,1) = (-2 + 6, -2) = (4, -2) = -2\\cdot(-2,1)$ ✓\n\n**c)** Der Anfangsvektor ist $\\mathbf{u}(0) = (y'(0), y(0)) = (5, 0)$. Aus $(5, 0) = c_1(3,1) + c_2(-2,1)$ folgt:\n- $3c_1 - 2c_2 = 5$\n- $c_1 + c_2 = 0$\n\nAus der zweiten Gleichung ist $c_2 = -c_1$. Damit wird die erste zu $5c_1 = 5$, also $c_1 = 1$ und $c_2 = -1$.\n\n$$y(t) = e^{3t} - e^{-2t}$$\n\nProbe:\n- Anfangswerte: $y(0) = 1 - 1 = 0$ ✓ und $y'(0) = 3 + 2 = 5$ ✓\n- Ableitungen: $y' = 3e^{3t} + 2e^{-2t}$ und $y'' = 9e^{3t} - 4e^{-2t}$\n- Einsetzen: $y'' - y' - 6y = (9 - 3 - 6)e^{3t} + (-4 - 2 + 6)e^{-2t} = 0$ ✓\n\nFür große $t$ dominiert $e^{3t}$, also wächst $y$ unbeschränkt.\n\n**d)** Die Lösungen $e^{t}$ und $e^{-5t}$ gehören zu den Eigenwerten $\\lambda = 1$ und $\\lambda = -5$. Das charakteristische Polynom ist also\n$$(\\lambda - 1)(\\lambda + 5) = \\lambda^2 + 4\\lambda - 5.$$\nDamit ist $b = 4$ und $k = -5$, und die Gleichung lautet\n$$y'' + 4y' - 5y = 0.$$\n\nDie Systemmatrix ist\n$$A = \\begin{bmatrix} -4 & 5 \\\\ 1 & 0 \\end{bmatrix}.$$\n\nProbe:\n- Spur $= -4 = 1 + (-5)$ ✓\n- Det $= -5 = 1\\cdot(-5)$ ✓\n- $A(1,1) = (1, 1)$ ✓\n- $A(-5,1) = (20 + 5, -5) = (25, -5) = -5\\cdot(-5,1)$ ✓\n\nIst es richtig, dass bei dieser Umformung immer Spur $= -b$ und Det $= k$ gilt, und dass man deshalb $b$ und $k$ direkt aus den Eigenwerten als $b = -(\\lambda_1 + \\lambda_2)$ und $k = \\lambda_1\\lambda_2$ ablesen kann?",
+      "coach": [
+        "Wieder alles richtig, auch die Probe in d) ist vorbildlich.\n\n**Zu deiner Frage:** Ja, das stimmt immer. Es folgt direkt aus der Matrix:\n\n$$A = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix}: \\qquad \\operatorname{Spur} A = -b + 0 = -b, \\qquad \\det A = (-b)\\cdot 0 - (-k)\\cdot 1 = k$$\n\nDa die Spur die Summe der Eigenwerte ist und die Determinante ihr Produkt, folgt\n\n$$b = -(\\lambda_1 + \\lambda_2), \\qquad k = \\lambda_1 \\lambda_2.$$\n\nDas ist nichts anderes als der Satz von Vieta für $\\lambda^2 + b\\lambda + k = (\\lambda - \\lambda_1)(\\lambda - \\lambda_2)$. Bei d) siehst du es sofort: Aus $1 + (-5) = -4$ folgt $b = 4$, aus $1 \\cdot (-5) = -5$ folgt $k = -5$. ✓\nDer Zusammenhang gilt übrigens auch bei doppelten oder komplexen Nullstellen. Nur die Diagonalisierung mit zwei verschiedenen Eigenvektoren braucht verschiedene Nullstellen.\n\n**Was du gezeigt hast:**\n- Du hast die Systemmatrix korrekt aufgestellt, mit sauberer Zuordnung der Vorzeichen.\n- Du hast die Eigenwerte bestimmt und die Eigenvektoren direkt als $(\\lambda, 1)$ abgelesen, beide mit Probe.\n- Du hast den Anfangsvektor in der richtigen Reihenfolge $(y'(0), y(0))$ gebildet, die Koeffizienten bestimmt, die Lösung vollständig in der Differentialgleichung geprüft und das Langzeitverhalten gedeutet.\n- Du hast die Umkehrung geschafft: von den Lösungen zur Gleichung und zur Matrix.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, „$y'' + by' + ky = 0$ in ein $2 \\times 2$-System überführen“. Es ist als gemeistert gespeichert. 🎉\n\nDamit hast du alle Lernziele dieser Einheit erarbeitet. Als Nächstes steht die **Abschlussaufgabe · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen** an. Sie läuft wie eine kleine schriftliche Prüfung über die ganze Einheit. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "aeb49944-3b5a-558a-a916-d506c21328b3"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 13.2,
+        "learner": 13.3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, ich möchte gern weitermachen. Ich habe zum Thema keine offene Frage mehr und fange gern mit der Abschlussaufgabe „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\" an.",
+      "coach": [
+        "Gern! Vor dem Start ist aus dieser Einheit noch **1 Lernkarte** fällig. Du kannst sie jetzt in der Kartenansicht durcharbeiten.\n\nSag Bescheid, wenn du fertig bist. Dann starten wir die Abschlussaufgabe „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 11,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 4.8,
+        "learner": 8.5
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Ich bin bereit für die Abschlussaufgabe „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“. Du kannst sie gern stellen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n\nDiese Abschlussaufgabe läuft wie eine schriftliche Prüfung. Du bearbeitest alle Teile selbstständig und gibst am Ende einmal alles zusammen ab. Vorher prüfe oder bespreche ich keine Teile und gebe keine Hinweise. Es gibt keine Zeitvorgabe. Insgesamt sind **20 Punkte** erreichbar.\n\n---\n\n**1.** Du kennst nur den Anfangswert und die Änderungsrate zur Zeit $t=0$. Für welche reellen $s$ kann man damit das Signal $f_s(t)=-3e^{-3t}-s e^{3t}$ von jedem Signal der Form $g(t)=Ce^{\\lambda t}$ unterscheiden? Bestimme für jedes $s$ alle reellen Paare $(C,\\lambda)$, die dieselben Messwerte liefern wie $f_s$. Gib dabei $f_s(0)$, $f_s'(t)$ und $f_s'(0)$ an. Nenne beide Messwerte und das passende Paar auch für $s=1$.\nFür welche $s$ geht $f_s$ gegen null, für welche das passende $g$? Entscheiden die beiden Messwerte allein, ob das gemessene Signal abklingt? Kläre außerdem für ein Signal der Form $g$, welche Paare $(C,\\lambda)$ möglich wären, wenn beide Messwerte null wären.\n\n**2.** Bestimme die Lösung des Systems\n$$\\frac{du_1}{dt} = 4u_1 - 15u_2, \\qquad \\frac{du_2}{dt} = 2u_1 - 7u_2$$\nmit $\\mathbf{u}(0)=(4,1)$ und ihren Grenzwert für $t\\to\\infty$. Zeige, welche Anteile die Lösung hat. Du kannst sie aus dem Start herleiten oder eine Lösung mit ablesbaren Anteilen vorschlagen und vollständig prüfen. Prüfe dafür den Anfangswert und beide Gleichungen für alle Zeiten. Wegen der Eindeutigkeit sind beide Wege gleichwertig.\nFür welche reellen $c$ bleibt die Lösung mit Start $(c,2)$ für alle $t$ auf einer Ursprungsgeraden? Begründe, warum du alle Möglichkeiten erfasst hast. Wähle außerdem eine nichttriviale Lösung mit fester Richtung und prüfe sie direkt in beiden Gleichungen. Für diese Probe ist der Start frei wählbar.\nBetrachte nun ein anderes System\n$$\\mathbf{u}'=\\begin{bmatrix} k & 4 \\\\ 1 & -6 \\end{bmatrix}\\mathbf{u}.$$\nFür welche reellen $k$ gehen alle Lösungen gegen null? Bestimme am Rand dieses Bereichs den Grenzwert für den Start $(10,5)$.\n\n**3.** Leite für die Koeffizientenmatrix $A$ des ersten Systems aus Teil 2 das Matrixexponential $e^{At}$ her. Begründe, warum deine Darstellung für jeden Anfangsvektor gilt. Gib alle vier Einträge als Funktionen der Zeit an. Gib die Koeffizienten als Zahlen an. Zwei numerisch bestimmte Koeffizientenmatrizen vor den Zeitfaktoren sind gleichwertig. Eine vorgeschlagene Matrix darfst du auch durch vollständige Prüfung für alle Zeiten begründen. Werte die Matrix zur Kontrolle für den Zeitpunkt mit $e^t=2$ aus. Wähle einen Eigenvektor $\\mathbf{v}$ zu dem Eigenwert von $A$, der auf der Zahlengeraden weiter links liegt. Gib $e^{At}\\mathbf{v}$ an und begründe das Ergebnis, ohne $e^{At}$ dafür mit dem Vektor auszumultiplizieren. Eine zusätzliche Probe durch Ausmultiplizieren ist erlaubt. Gib die Inverse von $e^{At}$ an, ohne $e^{At}$ selbst zu invertieren, und begründe, warum sie für jedes $t$ existiert.\nZwei Lösungsverläufe eines anderen, unbekannten Systems bilden die Spalten einer $2\\times2$-Matrix $Y(t)$. Für ein festes $t>0$ kennst du nur $Y(0)$ und $Y(t)$. Du weißt, dass eine $2\\times2$-Matrix $T$ die beiden Starts in die zugehörigen Werte zur Zeit $t$ überführt. Wann ist $T$ unter allen solchen Matrizen eindeutig bestimmt? Leite eine Formel her und begründe auch, wann die Daten nicht genügen.\nEine $2 \\times 2$-Matrix $B$ ist über $\\mathbb{R}$ diagonalisierbar und erfüllt\n$$e^{Bt} = \\begin{bmatrix} 5 - 4e^{-t} & 1 - e^{-t} \\\\ -20 + 20e^{-t} & -4 + 5e^{-t} \\end{bmatrix}$$\nBestimme $B$ und ihre Eigenwerte.\n\n**4.** Löse $y'' + y' - 30y = 0$ mit $y(0) = 1$ und $y'(0) = -17$ über ein System erster Ordnung. Wähle die Zustandsgrößen selbst. Gib Systemmatrix und Anfangszustand an und bestimme beide Eigenwerte mit je einer Eigenrichtung. Setze beide Anfangswerte ein und gib den vollständigen Zustandsverlauf mit $y(t)$ und $y'(t)$ an. Du kannst die Gewichte aus beiden Anfangswerten herleiten oder eine Lösung mit ablesbaren Gewichten vorschlagen und vollständig prüfen. Bei der Probe musst du beide Anfangswerte prüfen und für alle Zeiten zeigen, dass die Differentialgleichung oder das gleichwertige System erfüllt ist. Wegen der Eindeutigkeit sind beide Wege gleichwertig. Du kannst auch skalar beginnen, wenn du den Bezug zum System zeigst.\nFür welche Anfangsdaten $(y'(0),y(0))$ gilt für die Lösung dieser Gleichung $y(t)\\to0$ bei $t\\to\\infty$? Begründe, warum du alle erfasst hast.\nSchreibe dann die Matrix des Systems für $\\mathbf{u} = (y', y)$ zu $y'' + 2y' + ky = 0$ auf und bestimme die Zahl $k$, für die diese Matrix den Eigenvektor $(3, 1)$ hat. Gib zum anderen Eigenwert einen Eigenvektor und eine zugehörige nichttriviale Exponentiallösung $y(t)$ an. Die Normierung ist frei. Bestimme schließlich die charakteristische Gleichung der Systemmatrix zu $y'' + by' + ky = 0$ mit den Koeffizienten $b$ und $k$. Begründe, warum ihre reellen Nullstellen genau die reellen Zahlen $\\lambda$ sind, für die $e^{\\lambda t}$ diese Differentialgleichung löst.\n\nBegründe deine Antworten anhand der konkreten Daten. Zeige deinen Rechenweg. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht. Es gibt keine Zeitvorgabe.\n\n---\n\nViel Erfolg! Gib alles zusammen ab, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 22.5,
+        "learner": 8.4
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abgabe: Abschlussaufgabe d**u**/dt = A**u** lösen\n\n## Aufgabe 1\n\nFür f_s(t) = −3e^{−3t} − s·e^{3t} gilt:\n- f_s(0) = −3 − s\n- f_s′(t) = 9e^{−3t} − 3s·e^{3t}\n- f_s′(0) = 9 − 3s\n\nFür g(t) = Ce^{λt} gilt g(0) = C und g′(0) = λC. Gleiche Messwerte heißt also C = −3 − s und λC = 9 − 3s.\n\n**Fall s ≠ −3:** Dann ist C ≠ 0, und λ ist eindeutig bestimmt. Es gibt genau ein Paar:\n$$(C,\\lambda)=\\Big(-3-s,\\ \\tfrac{3s-9}{s+3}\\Big)$$\n\n**Fall s = −3:** Dann ist C = 0, also g′(0) = 0. Aber f′(0) = 18 ≠ 0. Es gibt kein Paar.\n\n**Ergebnis:** Nur für **s = −3** lässt sich f_s von jedem g unterscheiden.\n\n**s = 1:** Die Messwerte sind f(0) = −4 und f′(0) = 6. Das Paar ist C = −4 und λ = −6/4 = −3/2. Probe: λC = 6 ✓.\n\n**Abklingen:**\n- f_s → 0 gilt genau für s = 0. Sonst bleibt der Term e^{3t} stehen, und |f_s| → ∞.\n- Das passende g klingt ab, wenn λ < 0 ist. Das bedeutet (s−3)/(s+3) < 0, also −3 < s < 3. Für s = 3 ist g konstant (−6). Für s < −3 oder s > 3 wächst g.\n- Die beiden Messwerte entscheiden also nicht, ob das Signal abklingt. Für s = 1 klingt g ab (λ = −3/2), aber f_1 wächst. Nur für s = 0 klingen beide ab.\n\n**Beide Messwerte null:** Dann ist C = 0, und λC = 0 gilt automatisch. Möglich sind alle Paare (0, λ) mit beliebigem reellem λ. Es entsteht immer das Nullsignal, und λ ist nicht bestimmbar. Ein Paar mit C ≠ 0 ist unmöglich.\n\n## Aufgabe 2\n\nA = [[4, −15], [2, −7]] hat Spur −3 und Determinante −28 + 30 = 2. Daraus folgt λ² + 3λ + 2 = (λ+1)(λ+2), also λ₁ = −1 und λ₂ = −2.\n\n- λ₁ = −1: A + I = [[5, −15], [2, −6]] liefert x₁ = (3, 1). Probe: A(3,1) = (−3, −1) ✓\n- λ₂ = −2: A + 2I = [[6, −15], [2, −5]] liefert x₂ = (5, 2). Probe: A(5,2) = (−10, −4) = −2·(5,2) ✓\n\n**Koeffizienten:** Aus (4,1) = c₁(3,1) + c₂(5,2) folgt 3c₁ + 5c₂ = 4 und c₁ + 2c₂ = 1. Damit ist c₂ = −1 und c₁ = 3.\n\n**Lösung:**\n$$\\mathbf u(t)=3e^{-t}\\begin{bmatrix}3\\\\1\\end{bmatrix}-e^{-2t}\\begin{bmatrix}5\\\\2\\end{bmatrix}=\\begin{bmatrix}9e^{-t}-5e^{-2t}\\\\ 3e^{-t}-2e^{-2t}\\end{bmatrix}$$\n\n**Probe:**\n- u(0) = (4, 1) ✓\n- u₁′ = −9e^{−t} + 10e^{−2t}, und 4u₁ − 15u₂ = (36−45)e^{−t} + (−20+30)e^{−2t} = −9e^{−t} + 10e^{−2t} ✓\n- u₂′ = −3e^{−t} + 4e^{−2t}, und 2u₁ − 7u₂ = (18−21)e^{−t} + (−10+14)e^{−2t} = −3e^{−t} + 4e^{−2t} ✓\n\n**Grenzwert:** Beide Eigenwerte sind negativ, also gilt u(t) → **0**. Der Anteil mit e^{−2t} verschwindet schneller. Am Ende nähert sich u dem Ursprung entlang der Richtung (3,1).\n\n**Start (c, 2) auf einer Ursprungsgeraden:** Aus (c,2) = c₁(3,1) + c₂(5,2) folgt c₂ = 6 − c und c₁ = 2c − 10.\n- Die Lösung bleibt auf einer Geraden, wenn c₁ = 0 oder c₂ = 0 ist, also **c = 5 oder c = 6**.\n- Warum das alle Möglichkeiten sind: Wenn c₁ und c₂ beide ≠ 0 sind, ist u(t) = c₁e^{−t}x₁ + c₂e^{−2t}x₂. Das Verhältnis der Anteile ist (c₂/c₁)e^{−t} und ändert sich mit t. Die Richtung dreht sich also, und u bleibt nicht auf einer Geraden. Gleichwertig: Aus u(t) = φ(t)u(0) folgt Au(0) = φ′(0)u(0), also muss u(0) ein Eigenvektor sein. Das sind genau (3,1) ↔ (6,2) und (5,2).\n\n**Lösung mit fester Richtung:** u(t) = e^{−t}(3,1) = (3e^{−t}, e^{−t}).\n- u₁′ = −3e^{−t}, und 4·3e^{−t} − 15e^{−t} = −3e^{−t} ✓\n- u₂′ = −e^{−t}, und 2·3e^{−t} − 7e^{−t} = −e^{−t} ✓\n\n**Anderes System** mit Matrix [[k, 4], [1, −6]]:\n- Spur = k − 6, Det = −6k − 4.\n- Die Diskriminante ist (k−6)² + 24k + 16 = (k+6)² + 16 > 0. Die Eigenwerte sind also immer reell.\n- Beide Eigenwerte sind genau dann negativ, wenn Spur < 0 und Det > 0 gilt. Das ergibt k < 6 und k < −2/3, also **k < −2/3**.\n\n**Rand k = −2/3:** Die Determinante ist 0 und die Spur −20/3, also sind die Eigenwerte 0 und −20/3.\n- λ = 0: x − 6y = 0 liefert (6, 1). Probe in Zeile 1: −(2/3)·6 + 4 = 0 ✓\n- λ = −20/3: (A + 20/3·I) = [[6, 4], [1, 2/3]] liefert (−2, 3). Probe in Zeile 1: 6·(−2) + 4·3 = 0 ✓\n- Start (10,5) = c₁(6,1) + c₂(−2,3): 6c₁ − 2c₂ = 10 und c₁ + 3c₂ = 5 liefern c₂ = 1 und c₁ = 2. Probe: (12−2, 2+3) = (10,5) ✓\n\nDer Grenzwert ist 2·(6,1) = **(12, 2)**. Kontrolle: Der Zeilenvektor (3,2) erfüllt (3,2)A = 0, ist also erhalten. Es gilt (3,2)·(10,5) = 40 und (3,2)·(12,2) = 40 ✓.\n\n## Aufgabe 3\n\nS = [[3, 5], [1, 2]] hat det S = 1 und S⁻¹ = [[2, −5], [−1, 3]]. Weiter ist Λ = diag(−1, −2).\n\n$$e^{At}=S\\,e^{\\Lambda t}S^{-1}=\\begin{bmatrix}6e^{-t}-5e^{-2t} & -15e^{-t}+15e^{-2t}\\\\ 2e^{-t}-2e^{-2t} & -5e^{-t}+6e^{-2t}\\end{bmatrix}$$\n\n**Warum das für jeden Anfangsvektor gilt:** Setze M(t) = Se^{Λt}S⁻¹. Dann ist M′ = SΛe^{Λt}S⁻¹ = (SΛS⁻¹)(Se^{Λt}S⁻¹) = AM, und M(0) = I. Also löst M(t)**u**₀ die Gleichung mit Start **u**₀, und wegen der Eindeutigkeit ist das die Lösung.\n\n**Kontrolle:**\n- t = 0 ergibt I ✓.\n- Ableitung bei 0: (1,1) ergibt −6 + 10 = 4, (1,2) ergibt 15 − 30 = −15, (2,1) ergibt −2 + 4 = 2 und (2,2) ergibt 5 − 12 = −7. Das ist A ✓.\n- M(t)(4,1) liefert u₁ = 24e^{−t} − 20e^{−2t} − 15e^{−t} + 15e^{−2t} = 9e^{−t} − 5e^{−2t}, wie in Aufgabe 2 ✓.\n\n**Auswertung bei e^t = 2:** Es ist e^{−t} = 1/2 und e^{−2t} = 1/4.\n$$e^{At}=\\begin{bmatrix}7/4 & -15/4\\\\ 1/2 & -1\\end{bmatrix}$$\nKontrolle: det = −7/4 + 15/8 = 1/8 = e^{−3t} ✓.\n\n**Eigenvektor zum linkeren Eigenwert −2:** v = (5,2) = S·e₂. Dann ist S⁻¹v = e₂, und e^{Λt}e₂ = e^{−2t}e₂. Also gilt\n$$e^{At}\\mathbf v=e^{-2t}\\mathbf v=(5e^{-2t},\\,2e^{-2t}).$$\nProbe durch Ausmultiplizieren: Die erste Zeile ist 30e^{−t} − 25e^{−2t} − 30e^{−t} + 30e^{−2t} = 5e^{−2t}. Die zweite Zeile ist 10e^{−t} − 10e^{−2t} − 10e^{−t} + 12e^{−2t} = 2e^{−2t} ✓.\n\n**Inverse:** (e^{At})⁻¹ = Se^{−Λt}S⁻¹ = e^{−At}. Das ist dieselbe Matrix mit t → −t:\n$$e^{-At}=\\begin{bmatrix}6e^{t}-5e^{2t} & -15e^{t}+15e^{2t}\\\\ 2e^{t}-2e^{2t} & -5e^{t}+6e^{2t}\\end{bmatrix}$$\nSie existiert für jedes t, denn Se^{Λt}S⁻¹·Se^{−Λt}S⁻¹ = I. Außerdem ist det e^{At} = e^{−3t} ≠ 0.\n\n**Eindeutigkeit von T:** Es gilt T·Y(0) = Y(t).\n- Ist Y(0) invertierbar (die beiden Starts sind linear unabhängig), dann ist **T = Y(t)·Y(0)⁻¹** eindeutig.\n- Ist Y(0) singulär, genügen die Daten nicht. Dann gibt es einen Zeilenvektor r ≠ 0 mit rY(0) = 0. Für jeden Spaltenvektor p gilt dann (T + pr)Y(0) = Y(t). Es gibt also unendlich viele Matrizen T, oder gar keine, wenn Y(t) nicht zu den Abhängigkeiten der Starts passt. Nur auf dem Aufspann der Starts ist T festgelegt.\n\n**Bestimmung von B:** Es gilt B = d/dt e^{Bt} bei t = 0. Die Ableitung ist e^{−t}·[[4, 1], [−20, −5]], und bei t = 0 ergibt das\n$$B=\\begin{bmatrix}4&1\\\\-20&-5\\end{bmatrix}.$$\nSpur = −1 und Det = −20 + 20 = 0 liefern λ² + λ = 0. Die Eigenwerte sind **0 und −1**.\n\nDas passt zu e^{Bt} = P₀ + e^{−t}P₁ mit P₀ = [[5, 1], [−20, −4]] und P₁ = I − P₀. Probe: BP₀ = 0 ✓.\n\nDie Eigenvektoren sind (1, −4) zu 0 und (1, −5) zu −1. Probe: B(1,−5) = (−1, 5) ✓.\n\n## Aufgabe 4\n\n**Zustand:** **u** = (y′, y). Die Systemmatrix ist A = [[−1, 30], [1, 0]] und der Anfangszustand **u**(0) = (−17, 1).\n\n**Eigenwerte:** λ² + λ − 30 = (λ−5)(λ+6), also 5 und −6.\n- λ = 5: Eigenvektor (5, 1). Probe: A(5,1) = (25, 5) ✓\n- λ = −6: Eigenvektor (−6, 1). Probe: A(−6,1) = (36, −6) ✓\n\n**Gewichte:** Aus (−17, 1) = c₁(5,1) + c₂(−6,1) folgt 5c₁ − 6c₂ = −17 und c₁ + c₂ = 1. Damit ist c₂ = 2 und c₁ = −1.\n\n**Zustandsverlauf:**\n$$\\mathbf u(t)=-e^{5t}\\begin{bmatrix}5\\\\1\\end{bmatrix}+2e^{-6t}\\begin{bmatrix}-6\\\\1\\end{bmatrix},$$\nalso y(t) = −e^{5t} + 2e^{−6t} und y′(t) = −5e^{5t} − 12e^{−6t}.\n\n**Probe:**\n- y(0) = −1 + 2 = 1 ✓ und y′(0) = −5 − 12 = −17 ✓\n- Das abgeleitete y ist −5e^{5t} − 12e^{−6t}, also gleich der ersten Komponente ✓\n- y″ = −25e^{5t} + 72e^{−6t}\n- y″ + y′ − 30y = (−25 − 5 + 30)e^{5t} + (72 − 12 − 60)e^{−6t} = 0 ✓\n\n**Wann gilt y → 0?** Allgemein ist y = c₁e^{5t} + c₂e^{−6t}, und aus 5c₁ − 6c₂ = y′(0) und c₁ + c₂ = y(0) folgt 11c₁ = y′(0) + 6y(0). Ist c₁ ≠ 0, dann gilt |y| → ∞. Ist c₁ = 0, dann gilt y = c₂e^{−6t} → 0. Das sind genau die Anfangsdaten mit\n$$y'(0)=-6\\,y(0),$$\nalso alle (y′(0), y(0)) auf der Geraden durch (−6, 1). Das schließt den Nullvektor ein. Hier ist c₁ = (−17+6)/11 = −1, die Lösung klingt also nicht ab.\n\n**y″ + 2y′ + ky = 0:** Die Matrix ist A = [[−2, −k], [1, 0]]. Aus A(3,1) = (−6−k, 3) = λ(3,1) folgt λ = 3 und −6 − k = 9, also **k = −15**.\n- Die Eigenwerte lösen λ² + 2λ − 15 = (λ−3)(λ+5), also 3 und −5.\n- Der andere Eigenwert ist −5, mit Eigenvektor (−5, 1). Probe: A(−5,1) = (10+15, −5) = (25, −5) = −5·(−5,1) ✓\n- Die zugehörige Exponentiallösung ist y(t) = e^{−5t} mit **u** = e^{−5t}(−5, 1).\n- Probe: y″ + 2y′ − 15y = (25 − 10 − 15)e^{−5t} = 0 ✓\n\n**Allgemein:** Für y″ + by′ + ky = 0 ist A = [[−b, −k], [1, 0]]. Dann gilt\n$$\\det(A-\\lambda I)=(-b-\\lambda)(-\\lambda)+k=\\lambda^2+b\\lambda+k.$$\nFür y = e^{λt} ist y″ + by′ + ky = (λ² + bλ + k)e^{λt}. Weil e^{λt} ≠ 0 ist, gilt das genau dann gleich 0, wenn λ² + bλ + k = 0. Die reellen Nullstellen der charakteristischen Gleichung sind also genau die reellen λ, für die e^{λt} die Differentialgleichung löst.\n\n---\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 20 von 20 Punkten. Bestanden! 🎉\n\nNach meiner Einschätzung hast du die **Abschlussaufgabe · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen** bestanden. Sie ist als gemeistert gespeichert.\n\n## Bewertung nach Kriterien\n\n**Aufgabe 1: Signale aus zwei Messwerten (4,5 / 4,5)**\n- $f_s(0) = -3-s$, $f_s'(t)$ mit beiden Ableitungstermen und $f_s'(0) = 9-3s$ sind korrekt. ✓\n- Rückrechnung: $C = -3-s$, die Gleichung $\\lambda C = 9-3s$ und $\\lambda = \\frac{3s-9}{s+3}$ sind richtig. Das entspricht $3(s-3)/(s+3)$ in der Musterlösung. ✓\n- $s = 1$ mit $(-4, -3/2)$ und Probe ist richtig. ✓\n- Ausschluss genau von $s=-3$ ist richtig begründet: Ein Wert null mit Rate $18$ ist unmöglich. ✓\n- Abklingen: $f_s$ klingt nur für $s=0$ ab. Das passende $g$ klingt für $-3<s<3$ ab, und das Gegenbeispiel $s=1$ ist gut gewählt. ✓\n- Zwei Nullmessungen: $C = 0$ und $\\lambda$ beliebig. ✓\n\n**Aufgabe 2: System lösen (5,5 / 5,5)**\n- Lösung zu $(4,1)$ hergeleitet, vollständig geprüft, Grenzwert $\\mathbf{0}$. ✓\n- $c = 5$ und $c = 6$ zusammen mit einem vollständigen Ausschluss aller anderen Fälle. Du hast dafür sogar zwei unabhängige Argumente geliefert: das sich ändernde Verhältnis der Anteile und $A\\mathbf{u}(0) \\parallel \\mathbf{u}(0)$. ✓\n- Lösung mit fester Richtung direkt in beiden Gleichungen geprüft. ✓\n- Reelle Eigenwerte über $(k+6)^2+16>0$ gezeigt, Bereich $k<-2/3$ über Spur und Determinante. ✓\n- Am Rand: Zerlegung von $(10,5)$ und Grenzwert $(12,2)$. Die Kontrolle mit der Erhaltungsgröße $3u_1+2u_2 = 40$ ist ein starker Zusatz. ✓\n\n**Aufgabe 3: Matrixexponential (5,25 / 5,25)**\n- $e^{At}$ korrekt hergeleitet, die Gültigkeit für jeden Start über $M' = AM$ und $M(0)=I$ begründet. ✓\n- Auswertung bei $e^t = 2$ ist richtig. Sie stimmt mit $\\tfrac14\\begin{bmatrix}7&-15\\\\2&-4\\end{bmatrix}$ überein, und die Determinantenprobe gibt es obendrauf. ✓\n- $e^{At}(5,2) = e^{-2t}(5,2)$ über $S^{-1}\\mathbf{v} = \\mathbf{e}_2$ begründet, ohne auszumultiplizieren. ✓\n- Inverse $e^{-At}$ mit Produktidentität und $\\det = e^{-3t} \\neq 0$. ✓\n- $T = Y(t)Y(0)^{-1}$ für invertierbares $Y(0)$. Die Nicht-Eindeutigkeit hast du über $T + p\\,r$ sauber gezeigt. ✓\n- $B$ aus den Ableitungen bei $0$ bestimmt, Eigenwerte $0$ und $-1$ begründet. ✓\n\n**Aufgabe 4: Gleichung zweiter Ordnung (4,75 / 4,75)**\n- Systemmatrix, Anfangszustand $(-17,1)$ und beide Eigenpaare mit Probe. ✓\n- Gewichte, vollständiger Zustand mit $y$ und $y'$ sowie vollständige Probe. ✓\n- Abklingende Starts sind genau $y'(0) = -6y(0)$, einschließlich des Nullvektors, und beide Richtungen sind begründet. ✓\n- $k = -15$, anderer Eigenvektor $(-5,1)$ und $y = e^{-5t}$. ✓\n- Charakteristische Gleichung aus der Systemmatrix, Äquivalenz zur Exponentiallösung über $e^{\\lambda t} \\neq 0$. ✓\n\n## Kurzer Vergleich mit der Musterlösung\nDu bist im Wesentlichen den Weg der Musterlösung gegangen. An einigen Stellen hast du mehr gezeigt als verlangt, zum Beispiel das Zerlegen in Projektoren $e^{Bt} = P_0 + e^{-t}P_1$ oder die Erhaltungsgröße am Rand. Die Musterlösung nennt bei Aufgabe 3 noch eine Alternative: $e^{At} = e^{-t}P + e^{-2t}Q$ mit $P = A+2I$ und $Q = -A-I$. Das ist genau die Projektor-Idee, die du bei $B$ selbst benutzt hast.\n\n---\n\nDamit hast du die ganze Einheit „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“ abgeschlossen. In deinem aktuellen Lernbereich ist gerade kein weiteres Ziel freigeschaltet. Zum Weitermachen müsstest du einen neuen Lernbereich wählen. Möchtest du dir die verfügbaren Bereiche anzeigen lassen, oder ist das ein guter Punkt für eine Pause?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+            "expectedStateVersion": 12,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+            "savedMastery": 1,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 30.1,
+        "learner": 77.4
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung, das hilft mir sehr. Ich habe noch eine offene Frage dazu: Bei Aufgabe 3 hast du die Alternative $e^{At} = e^{-t}P + e^{-2t}Q$ mit $P = A+2I$ und $Q = -A-I$ erwähnt. Warum sind $P$ und $Q$ hier genau die Projektoren auf die beiden Eigenräume?\n\nDanach möchte ich gern weiterlernen und mir die verfügbaren Lernbereiche anzeigen lassen.",
+      "coach": [
+        "## Warum $P$ und $Q$ die Projektoren auf die Eigenräume sind\n\nAm einfachsten siehst du es, wenn du prüfst, was $P$ und $Q$ mit den beiden Eigenvektoren machen. Es ist $A\\mathbf{x}_1 = -\\mathbf{x}_1$ mit $\\mathbf{x}_1 = (3,1)$ und $A\\mathbf{x}_2 = -2\\mathbf{x}_2$ mit $\\mathbf{x}_2 = (5,2)$.\n\nAuf einem Eigenvektor wirkt $A$ wie die Zahl $\\lambda$, also wirkt $A + cI$ wie $\\lambda + c$:\n\n| | auf $\\mathbf{x}_1$ ($\\lambda=-1$) | auf $\\mathbf{x}_2$ ($\\lambda=-2$) |\n|---|---|---|\n| $P = A+2I$ | $(-1+2)\\,\\mathbf{x}_1 = \\mathbf{x}_1$ | $(-2+2)\\,\\mathbf{x}_2 = \\mathbf{0}$ |\n| $Q = -A-I$ | $-(-1+1)\\,\\mathbf{x}_1 = \\mathbf{0}$ | $-(-2+1)\\,\\mathbf{x}_2 = \\mathbf{x}_2$ |\n\n$P$ **behält** also den Anteil in Richtung $\\mathbf{x}_1$ und **löscht** den Anteil in Richtung $\\mathbf{x}_2$. Bei $Q$ ist es genau umgekehrt. Zerlegst du einen beliebigen Vektor als $\\mathbf{u} = a\\mathbf{x}_1 + b\\mathbf{x}_2$, dann gilt $P\\mathbf{u} = a\\mathbf{x}_1$ und $Q\\mathbf{u} = b\\mathbf{x}_2$. Genau das macht ein Projektor auf einen Eigenraum, entlang des anderen Eigenraums.\n\n**Woher kommen die Formeln?** Das Rezept ist dasselbe wie bei Lagrange-Interpolation:\n$$P = \\frac{A - \\lambda_2 I}{\\lambda_1 - \\lambda_2} = \\frac{A+2I}{1}, \\qquad Q = \\frac{A - \\lambda_1 I}{\\lambda_2 - \\lambda_1} = \\frac{A+I}{-1}.$$\nDer Zähler löscht den jeweils anderen Eigenvektor, der Nenner sorgt dafür, dass der eigene Eigenvektor den Faktor $1$ bekommt.\n\n**Die typischen Projektor-Eigenschaften folgen direkt:**\n- $P + Q = I$, denn $(A+2I) - (A+I) = I$.\n- $PQ = 0$ und $P^2 = P$. Beides folgt aus $(A+I)(A+2I) = 0$, und das ist genau die charakteristische Gleichung $\\lambda^2 + 3\\lambda + 2 = 0$, eingesetzt für $A$.\n- Als Rang-1-Matrizen gilt $P = \\mathbf{x}_1 \\cdot (\\text{1. Zeile von } S^{-1}) = (3,1)^{\\mathrm T}(2,-5) = \\begin{bmatrix}6&-15\\\\2&-5\\end{bmatrix}$. ✓ Das ist genau der $e^{-t}$-Anteil in deiner Matrix aus Aufgabe 3.\n\n**Daraus folgt die Formel für $e^{At}$:** Die Matrix $e^{-t}P + e^{-2t}Q$ bildet $\\mathbf{x}_1$ auf $e^{-t}\\mathbf{x}_1$ und $\\mathbf{x}_2$ auf $e^{-2t}\\mathbf{x}_2$ ab. Genau das tut $e^{At}$ auf einer Basis, also sind beide Matrizen gleich.\n\n**Bezug zu unserer Symmetrie-Frage:** Weil $A$ hier nicht symmetrisch ist, stehen $\\mathbf{x}_1$ und $\\mathbf{x}_2$ nicht senkrecht aufeinander. $P$ und $Q$ sind deshalb **schiefe** Projektoren, also nicht symmetrisch. Bei symmetrischem $A$ wären sie orthogonale Projektoren $\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$.\n\n---\n\n## Verfügbare Lernbereiche\n\n**Übergreifend**\n- Lineare Algebra (der gesamte Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nThematisch passen nach unserer Diskussion zum Beispiel **Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen** oder **Ähnliche Matrizen und jordansche Normalform** gut als nächster Schritt. Welchen Bereich möchtest du wählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 24.6,
+        "learner": 4.3
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, das ist jetzt klar. Besonders die Tabelle, wie $P$ und $Q$ auf $\\mathbf{x}_1$ und $\\mathbf{x}_2$ wirken, und die Lagrange-Formel machen für mich verständlich, warum es Projektoren sind. Ich habe dazu keine weitere Frage.\n\nIch möchte gern weiterlernen und wähle den Bereich, den du als nächsten Schritt empfiehlst: **Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen**.",
+      "coach": [
+        "Dein aktives Lernziel: Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen\n\nDas passt genau zu deiner Frage von vorhin: Bei $A = \\begin{bmatrix}1&2\\\\2&1\\end{bmatrix}$ standen die Eigenvektoren $(1,1)$ und $(1,-1)$ senkrecht aufeinander. Bei der unsymmetrischen Matrix aus der Abschlussaufgabe war das nicht so. Jetzt sehen wir, **warum** das bei symmetrischen Matrizen immer klappt.\n\nEine reelle Matrix heißt **symmetrisch**, wenn $A^{\\mathrm T} = A$ gilt. Für solche Matrizen gelten zwei Tatsachen.\n\n## 1. Die Eigenwerte sind immer reell\n\nFür $A = \\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix}$ lautet die charakteristische Gleichung $\\lambda^2 - (a+c)\\lambda + (ac - b^2) = 0$. Quadratische Ergänzung ergibt:\n\n$$\\left(\\lambda - \\frac{a+c}{2}\\right)^2 = \\frac{(a+c)^2}{4} - (ac - b^2) = \\left(\\frac{a-c}{2}\\right)^2 + b^2$$\n\nRechts steht eine **Summe von Quadraten**, die nie negativ ist. Also sind beide Nullstellen reell. Sie fallen nur zusammen, wenn beide Quadrate null sind, also bei $a = c$ und $b = 0$, das heißt bei $A = aI$.\nEine Drehmatrix wie $\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$ hat keine reellen Eigenwerte, aber sie ist eben auch nicht symmetrisch.\n\nFür $n \\times n$ gilt das ebenfalls, den Beweis gibt es später bei den hermiteschen Matrizen. Hier nutzen wir die Aussage einfach.\n\n## 2. Eigenvektoren zu verschiedenen Eigenwerten sind orthogonal\n\nEs gelte $A\\mathbf{x} = \\lambda_1\\mathbf{x}$, $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ und $\\lambda_1 \\neq \\lambda_2$. Dann folgt:\n\n$$\\lambda_1\\,\\mathbf{x}^{\\mathrm T}\\mathbf{y} = (A\\mathbf{x})^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A^{\\mathrm T}\\mathbf{y} \\overset{A^{\\mathrm T}=A}{=} \\mathbf{x}^{\\mathrm T}A\\mathbf{y} = \\lambda_2\\,\\mathbf{x}^{\\mathrm T}\\mathbf{y}$$\n\nAlso gilt $(\\lambda_1 - \\lambda_2)\\,\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$. Wegen $\\lambda_1 \\ne \\lambda_2$ folgt $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$. Die Symmetrie steckt in genau **einem** Schritt.\n\n**Bei einem mehrfachen Eigenwert** ist der Eigenraum größer, zum Beispiel eine Ebene. Er steht als Ganzes senkrecht auf den übrigen Eigenvektoren, und **innerhalb** dieses Eigenraums darfst du die Vektoren frei so wählen, dass sie senkrecht aufeinander stehen. Deshalb gibt es immer eine Orthonormalbasis aus Eigenvektoren.\n\n## Beispiel\n\n$A = \\begin{bmatrix} 7 & 14 \\\\ 14 & 52 \\end{bmatrix}$ hat $\\lambda^2 - 59\\lambda + 168 = 0$. Quadratische Ergänzung liefert $\\left(\\lambda - \\tfrac{59}{2}\\right)^2 = \\left(\\tfrac{45}{2}\\right)^2 + 14^2 = \\tfrac{2809}{4}$, also $\\lambda = \\tfrac{59}{2} \\pm \\tfrac{53}{2}$, das heißt $56$ und $3$.\nDie Eigenvektoren sind $(2,7)$ zu $56$ und $(-7,2)$ zu $3$. Ihr Skalarprodukt ist $-14 + 14 = 0$. ✓\n\n**Mehrfacher Eigenwert:** Bei $B = \\begin{bmatrix} 6 & 6 & -6 \\\\ 6 & 11 & -9 \\\\ -6 & -9 & 11 \\end{bmatrix}$ hat $B - 2I$ den Rang $1$, denn alle Zeilen sind Vielfache von $(2, 3, -3)$. Der Eigenraum zu $2$ ist also die Ebene $2x_1 + 3x_2 - 3x_3 = 0$. Über die Spur folgt der dritte Eigenwert: $28 - 2 - 2 = 24$, mit Eigenvektor $(2,3,-3)$. Das ist genau der Normalenvektor der Ebene.\nIn der Ebene wählst du zum Beispiel $(3,-2,0)$. Ein zweiter Vektor, der in der Ebene liegt **und** senkrecht auf $(3,-2,0)$ steht, löst $2x_1 + 3x_2 - 3x_3 = 0$ und $3x_1 - 2x_2 = 0$. Das ergibt etwa $(6, 9, 13)$.\n\n---\n\n## Jetzt du\n\n**a)** Gegeben ist $A = \\begin{bmatrix} 5 & 2 \\\\ 2 & 2 \\end{bmatrix}$. Bestimme die Eigenwerte über quadratische Ergänzung wie oben. Berechne dann Eigenvektoren und prüfe, dass sie orthogonal sind.\n\n**b)** Gegeben ist $C = \\begin{bmatrix} 3 & 1 & 1 \\\\ 1 & 3 & 1 \\\\ 1 & 1 & 3 \\end{bmatrix}$. Bestimme den Eigenraum zum Eigenwert $2$, indem du $C - 2I$ betrachtest. Welche Dimension hat er? Bestimme über die Spur den dritten Eigenwert und einen Eigenvektor dazu. Wähle dann **zwei zueinander orthogonale** Eigenvektoren zum Eigenwert $2$, und prüfe alle drei paarweisen Skalarprodukte.\n\n**c)** Erkläre in eigenen Worten: An welcher Stelle im Beweis der Orthogonalität wird $A^{\\mathrm T} = A$ benutzt? Und warum braucht der Beweis $\\lambda_1 \\neq \\lambda_2$?\n\nWenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "b2960393-9679-56e7-8803-3d3056010a51"
+            ],
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 29.3,
+        "learner": 4.3
+      }
+    }
+  ]
+}

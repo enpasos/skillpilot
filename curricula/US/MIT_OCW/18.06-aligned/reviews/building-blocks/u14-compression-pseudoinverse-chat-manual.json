@@ -1,0 +1,1215 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "573e5c23-a226-5850-8aff-286fea01873b",
+  "label": "u14-compression-pseudoinverse",
+  "title": "Einseitige Inverse und Pseudoinverse",
+  "taskId": "3781448c-9a53-5143-92fe-7d20005d204d",
+  "contentSha256": "sha256:54e626ad21fc893a0adb1f8591a0453aa55ef26090734ae17d60aa21a791bf39",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "7ce31488f7177df89b08b4dafe24f559f44c2232",
+    "backendBuild": "7ce31488f7177df89b08b4dafe24f559f44c2232",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:808169c996bf79d497cca38b5d27271196f514de057c1f32f16aa12602dc0128",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "099771da-10b1-57e1-9948-019c9341be2f",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "68878913-a88e-5ff2-84ff-290d47629067",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "96f30cd1-5100-538d-8afb-34ce59bd8221",
+      "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "dc750adf-de41-529b-8eb0-cd96d85253dc",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        5,
+        6
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        6,
+        7
+      ],
+      "presentedInTurn": 6,
+      "taskCoverage": 1,
+      "handedInTurn": 7,
+      "evaluatedInTurn": 7,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "earnedPoints": 19.5,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 7,
+      "receipt": {
+        "earnedPoints": 19.5,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:e0ec9b0dd1a5a47b68efc010e81a32b1506af8ab56c9f2cfb246c21af63dfab8",
+        "rubricRevision": "sha256:2ce30385773fc0ad99181c9e1c1a3efc1649d24ad42c1b16b65993fc7cde73aa",
+        "fingerprint": "sha256:cc6aa993b6d1834d966bf0f418a97486317ea169cf88dd11333a017816081c2b",
+        "passedAt": "2026-12-21T07:29:04.562298Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist e = (−1, 1, 0) in Aufgabe 2; richtig wäre e = d − p = (1, −1, 0) (Vorzeichenfehler).",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "nextGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 6,
+      "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 2
+    },
+    {
+      "turn": 11,
+      "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 0
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "573e5c23-a226-5850-8aff-286fea01873b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c": false
+      },
+      "closingTask": {
+        "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "573e5c23-a226-5850-8aff-286fea01873b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c": true
+      },
+      "closingTask": {
+        "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "573e5c23-a226-5850-8aff-286fea01873b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c": true
+      },
+      "closingTask": {
+        "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+      "focusGoalIds": [
+        "f0d40ccb-0e54-5b26-8282-23dc7a567e83"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c": true
+      },
+      "closingTask": {
+        "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.5,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:e0ec9b0dd1a5a47b68efc010e81a32b1506af8ab56c9f2cfb246c21af63dfab8",
+            "rubricRevision": "sha256:2ce30385773fc0ad99181c9e1c1a3efc1649d24ad42c1b16b65993fc7cde73aa",
+            "fingerprint": "sha256:cc6aa993b6d1834d966bf0f418a97486317ea169cf88dd11333a017816081c2b",
+            "passedAt": "2026-12-21T07:29:04.562298Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "ba4e43fb-ca69-545c-b20d-5821e155e99c": "Links-, Rechts- und Pseudoinversen einer Matrix bestimmen",
+    "3781448c-9a53-5143-92fe-7d20005d204d": "Abschlussaufgabe · Einseitige Inverse und Pseudoinverse",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "00c5180c-f41a-5a3e-84fa-65035cc042df": "Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "099771da-10b1-57e1-9948-019c9341be2f": "Die vollständige SVD mit Basen der vier Unterräume angeben",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "0f09b12e-b8b7-545a-8c14-cda9a88929d0": "Begründen, wann $A^{\\mathrm T}A$, Summen und Inverse positiv definit sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4603a52f-da4a-5b04-8282-0131cc1ee23c": "Positive und negative Eigenwerte anhand der Pivots zählen",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "567c2eec-eb0e-5824-ac06-7fe3a681994f": "Positive Definitheit einer symmetrischen Matrix prüfen",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "68878913-a88e-5ff2-84ff-290d47629067": "Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "96f30cd1-5100-538d-8afb-34ce59bd8221": "Die Projektionsmatrix für einen Spaltenraum aufstellen",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "c2fc0019-59a7-5882-872b-7ecb5c5ee124": "Eigenwerte durch $cI$ verschieben und allgemeine Matrixsummen untersuchen",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "dc750adf-de41-529b-8eb0-cd96d85253dc": "Singulärwerte und Singulärvektoren einer Matrix bestimmen",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "70d01dae-c0de-55d5-bd77-c2a2d77120ca": "Eigenwerte und Singulärwerte einer quadratischen Matrix vergleichen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 2.2658,
+    "learnerUsd": 0.5043,
+    "totalUsd": 2.7702
+  },
+  "durationSeconds": 328,
+  "startedAt": "2026-12-21T07:25:24.758Z",
+  "finishedAt": "2026-12-21T07:30:52.426Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Links-, Rechts- und Pseudoinversen einer Matrix bestimmen\n\nDu hast schon Kleinste Quadrate, die vollständige SVD und Projektionsmatrizen gelernt. Darauf baut dieses Ziel auf: Wir „invertieren“ Matrizen, die gar nicht invertierbar sind.\n\n**Worum es geht:** Eine echte (beidseitige) Inverse gibt es nur, wenn $A$ quadratisch ist und vollen Rang hat, also $r = m = n$. Für alle anderen Matrizen gibt es schwächere Varianten:\n\n- **Linksinverse** $L$ mit $LA = I$, wenn die Spalten unabhängig sind ($r = n$)\n- **Rechtsinverse** $R$ mit $AR = I$, wenn die Zeilen unabhängig sind ($r = m$)\n- **Pseudoinverse** $A^+$, die es für *jede* Matrix gibt, auch bei Rangdefekt\n\nHier ist meine Einstiegsfrage an dich:\n\n> Angenommen, $A$ ist eine $3 \\times 2$-Matrix mit linear unabhängigen Spalten. Aus der Methode der kleinsten Quadrate kennst du die Normalgleichungen $A^{\\mathrm T}A\\,\\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$.\n>\n> 1. Welche Matrix $L$ macht aus $\\mathbf{b}$ direkt $\\hat{\\mathbf{x}}$, also $\\hat{\\mathbf{x}} = L\\mathbf{b}$? Zeige, dass $LA = I$ gilt.\n> 2. Was ist dann $AL$? Ist das auch die Einheitsmatrix?\n\nSchreib einfach deine Idee auf, auch wenn du dir unsicher bist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 20.5
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee:\n\n1. Wenn die Spalten von A unabhängig sind, ist AᵀA (2×2) invertierbar. Dann kann ich die Normalgleichungen nach x̂ auflösen:\nx̂ = (AᵀA)⁻¹Aᵀ b\nAlso ist L = (AᵀA)⁻¹Aᵀ (eine 2×3-Matrix).\nCheck: LA = (AᵀA)⁻¹AᵀA = (AᵀA)⁻¹(AᵀA) = I (2×2). Das passt.\n\n2. AL = A(AᵀA)⁻¹Aᵀ ist eine 3×3-Matrix. Das sieht aus wie die Projektionsmatrix auf den Spaltenraum von A, die wir schon hatten. Die Einheitsmatrix kann es nicht sein, weil der Rang von AL höchstens 2 ist, die 3×3-Einheitsmatrix aber Rang 3 hat. AL projiziert b also nur auf den Spaltenraum, und nur Vektoren, die schon im Spaltenraum liegen, bleiben unverändert.\n\nHabe ich das richtig verstanden? Und heißt das, dass L nur eine Linksinverse ist und A keine Rechtsinverse hat?",
+      "coach": [
+        "Ja, das hast du richtig verstanden. Beide Teile dieser Aufgabe stimmen.\n\n- **Teil 1:** $L = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ ist eine $2\\times 3$-Matrix und es gilt $LA = I_2$. $L\\mathbf{b}$ ist genau die Kleinste-Quadrate-Lösung $\\hat{\\mathbf{x}}$.\n- **Teil 2:** $AL = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T} = P$ ist die Projektion auf $C(A)$. Deine Rang-Begründung ist genau die richtige: Ein Produkt mit einem $3\\times 2$-Faktor hat höchstens Rang 2, also kann es nicht $I_3$ sein.\n\n**Zu deiner Frage:** Ja, $A$ hat keine Rechtsinverse. Für $AR = I_3$ bräuchte man Rang 3, aber $AR$ hat höchstens Rang $n = 2$. Dein Argument gilt also auch hier.\n\nAllerdings ist $L$ nicht die *einzige* Linksinverse. Bei $m > n$ gibt es noch weitere, aber dazu später mehr.\n\nBisher hast du den Fall mit unabhängigen Spalten gezeigt. Jetzt kommt das Gegenstück: **unabhängige Zeilen, also die Rechtsinverse.**\n\n> Sei $A = \\begin{bmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\end{bmatrix}$ (eine $2\\times 3$-Matrix).\n>\n> a) Begründe, warum $A$ eine Rechtsinverse hat, und berechne $R = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}$. Prüfe $AR = I$.\n> b) Löse $A\\mathbf{x} = \\mathbf{b}$ für $\\mathbf{b} = (3, 3)$ mit $\\mathbf{x} = R\\mathbf{b}$. Gib außerdem eine *andere* Lösung an.\n> c) Begründe, warum $R\\mathbf{b}$ die kürzeste aller Lösungen ist.\n> d) Was beschreibt die $3\\times 3$-Matrix $RA$?\n\nWenn du irgendwo hängen bleibst, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 17.5,
+        "learner": 5.5
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Rechnung:\n\n**a)** Die Zeilen von A sind unabhängig: (1,0,1) und (0,1,1) sind keine Vielfachen voneinander, also Rang 2 = m. Deshalb ist AAᵀ invertierbar, und A hat eine Rechtsinverse.\n\nAAᵀ = [[2,1],[1,2]], det = 3, also (AAᵀ)⁻¹ = ⅓·[[2,−1],[−1,2]].\n\nR = Aᵀ(AAᵀ)⁻¹ mit Aᵀ = [[1,0],[0,1],[1,1]] ergibt\n\nR = ⅓·[[2,−1],[−1,2],[1,1]].\n\nCheck: Zeile 1 von AR = (Zeile 1 + Zeile 3 von R) = ⅓(3,0) = (1,0). Zeile 2 von AR = (Zeile 2 + Zeile 3 von R) = ⅓(0,3) = (0,1). Also AR = I₂. ✓\n\n**b)** Rb = ⅓·(2·3−3, −3+2·3, 3+3) = (1,1,2).\nProbe: A(1,1,2) = (1+2, 1+2) = (3,3). ✓\nEine andere Lösung ist x = (3,3,0), denn A(3,3,0) = (3,3). Die Längen: |Rb|² = 6, |(3,3,0)|² = 18.\n\n**c)** Alle Lösungen haben die Form x = Rb + n mit n im Nullraum N(A). Der Nullraum wird von (1,1,−1) aufgespannt. Rb = Aᵀ(AAᵀ)⁻¹b liegt im Zeilenraum C(Aᵀ), und der steht senkrecht auf dem Nullraum. Check: (1,1,2)·(1,1,−1) = 0. ✓\nMit Pythagoras gilt dann |x|² = |Rb|² + |n|² ≥ |Rb|². Gleichheit gilt nur für n = 0. Also ist Rb die kürzeste Lösung. Bei meinem Beispiel ist (3,3,0) − (1,1,2) = (2,2,−2) = 2·(1,1,−1), das passt.\n\n**d)** RA = Aᵀ(AAᵀ)⁻¹A = ⅓·[[2,−1,1],[−1,2,1],[1,1,2]].\nDie Matrix ist symmetrisch, hat Spur 2 = Rang 2, und ich vermute RA·RA = RA. Sie ist die Projektionsmatrix auf den Zeilenraum von A. Sie projiziert jedes x ∈ ℝ³ auf seinen Zeilenraum-Anteil. Das ist genau der Teil, den A sieht. Der Nullraum-Anteil wird auf 0 geschickt. Es ist also nicht I₃, weil A einen Nullraum hat.\n\nStimmt das so? Und ist das dann der Zeilenraum-Gegenpart zu P = A(AᵀA)⁻¹Aᵀ aus der ersten Aufgabe?",
+      "coach": [
+        "Ja, das stimmt alles. Diese Aufgabe hast du vollständig und sauber gelöst.\n\n- **a)** Deine Rangbegründung, $(AA^{\\mathrm T})^{-1}$ und $R$ sind korrekt. Die Probe für $AR = I_2$ ist elegant: Du hast die Zeilen von $A$ direkt als Kombination von Zeilen von $R$ gelesen.\n- **b)** $R\\mathbf{b} = (1,1,2)$ stimmt. $(3,3,0)$ ist eine weitere Lösung, und sie ist länger.\n- **c)** Die Begründung ist genau richtig: $R\\mathbf{b}$ liegt im Zeilenraum und steht damit senkrecht auf $N(A)$, dann folgt die Aussage mit Pythagoras. Dein Nachweis $(3,3,0)-(1,1,2) = 2\\cdot(1,1,-1)$ passt dazu.\n- **d)** $RA$ ist korrekt berechnet. Deine Vermutung kannst du sogar direkt beweisen: $(RA)^2 = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}\\underbrace{AA^{\\mathrm T}(AA^{\\mathrm T})^{-1}}_{I}A = RA$.\n\n**Zu deiner Frage:** Ja, genau. $RA$ ist das Zeilenraum-Gegenstück zu $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$. Es ist dieselbe Projektionsformel, nur mit $A^{\\mathrm T}$ anstelle von $A$. Damit hast du beide einseitigen Fälle gezeigt.\n\nNoch offen sind zwei Punkte: die **Mehrdeutigkeit der Linksinversen** und die **Pseudoinverse für Matrizen ohne vollen Rang**. Dazu kommt die nächste Aufgabe:\n\n> **Teil 1.** Sei $B = A^{\\mathrm T} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 1 & 1 \\end{bmatrix}$.\n> a) Gib ohne neue Rechnung eine Linksinverse von $B$ an und begründe kurz, warum sie eine ist.\n> b) Gib eine *zweite, andere* Linksinverse an und prüfe $LB = I$.\n>\n> **Teil 2.** Sei $C = \\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\\\ 2 & 4 \\end{bmatrix}$.\n> c) Begründe, warum $C$ weder eine Links- noch eine Rechtsinverse hat.\n> d) Bestimme mit der SVD die Pseudoinverse $C^+$.\n> e) Berechne $\\mathbf{x}^+ = C^+\\mathbf{b}$ für $\\mathbf{b} = (1,0,0)$. Prüfe, dass $C\\mathbf{x}^+$ die Projektion von $\\mathbf{b}$ auf $C(C)$ ist.\n> f) Gib eine weitere Kleinste-Quadrate-Lösung an und begründe, warum $\\mathbf{x}^+$ die kürzeste ist.\n> g) Welche Räume projizieren $CC^+$ und $C^+C$?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 19.5,
+        "learner": 13.6
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Teil 1**\n\n**a)** B = Aᵀ. Aus AR = I₂ folgt durch Transponieren RᵀAᵀ = I₂, also RᵀB = I₂. Damit ist L₁ = Rᵀ = (AAᵀ)⁻¹A eine Linksinverse von B:\n\nL₁ = ⅓·[[2,−1,1],[−1,2,1]]\n\nProbe: Zeile 1 von L₁ mal B ergibt ⅓(2+1, −1+1) = (1,0). Zeile 2 ergibt ⅓(−1+1, 2+1) = (0,1). Also L₁B = I₂ ✓.\n\n**b)** L₂ = [[1,0,0],[0,1,0]] streicht die dritte Komponente. Die ersten beiden Zeilen von B bilden I₂, also gilt L₂B = I₂ ✓. L₂ ≠ L₁, es gibt also mehrere Linksinverse. Vermutlich liegt das daran, dass B einen Spalten-Rang 2 < m = 3 hat und die dritte Zeile von L frei wählbar ist.\n\n**Teil 2**\n\n**c)** Die zweite Spalte von C ist das Doppelte der ersten, also ist der Rang r = 1.\n- Eine Linksinverse bräuchte r = n = 2.\n- Eine Rechtsinverse bräuchte r = m = 3.\n\nBeides ist nicht erfüllt, also gibt es weder noch.\n\n**d)** C = u vᵀ mit u = (1,2,2) und v = (1,2). Es gilt ‖u‖ = 3 und ‖v‖ = √5, also σ₁ = 3√5.\nDie SVD ist C = σ₁ û v̂ᵀ mit û = u/3 und v̂ = v/√5.\nDie Pseudoinverse ist C⁺ = (1/σ₁) v̂ ûᵀ = vuᵀ/(‖u‖²‖v‖²) = vuᵀ/45:\n\nC⁺ = (1/45)·[[1,2,2],[2,4,4]] (2×3)\n\nCheck: C⁺C = vuᵀuvᵀ/45 = 9vvᵀ/45 = vvᵀ/5, das ist symmetrisch und idempotent.\n\n**e)** x⁺ = C⁺b = (1/45)(1,2) = (1/45, 2/45).\nCx⁺ = (1/45)(1+4)·u = u/9 = (1/9, 2/9, 2/9).\nDie Projektion von b auf C(C) = span(u) ist (u·b/‖u‖²)u = (1/9)u = (1/9, 2/9, 2/9) ✓.\n\n**f)** Die Kleinste-Quadrate-Lösungen sind alle x mit Cx = u/9, also x₁ + 2x₂ = 1/9.\nEine weitere Lösung ist x = (1/9, 0), denn C(1/9,0) = u/9.\nAlle Lösungen haben die Form x⁺ + n mit n ∈ N(C) = span((2,−1)).\nHier gilt (1/9,0) − x⁺ = (4/45, −2/45) = (2/45)·(2,−1) ✓.\nx⁺ liegt im Zeilenraum, denn x⁺ ∝ v, und steht senkrecht auf N(C): (1,2)·(2,−1) = 0.\nMit Pythagoras gilt ‖x‖² = ‖x⁺‖² + ‖n‖² ≥ ‖x⁺‖², mit Gleichheit nur für n = 0.\nZahlen: ‖x⁺‖² = 5/2025 = 1/405, aber ‖(1/9,0)‖² = 1/81. Die andere Lösung ist also länger.\n\n**g)**\n- CC⁺ = u(vᵀv)uᵀ/45 = uuᵀ/9. Das ist die Projektion auf den Spaltenraum C(C) = span(u).\n- C⁺C = vvᵀ/5. Das ist die Projektion auf den Zeilenraum C(Cᵀ) = span(v).\n\nPasst das so? Das ist dann die Verallgemeinerung von P und RA: Bei vollem Spaltenrang ist C⁺C = I, bei vollem Zeilenrang ist CC⁺ = I.",
+      "coach": [
+        "Ja, das passt alles. Deine Zusammenfassung am Ende stimmt auch: $P$ und $RA$ sind Sonderfälle von $CC^+$ und $C^+C$. Bei vollem Spaltenrang gilt $C^+C = I$, bei vollem Zeilenrang $CC^+ = I$.\n\n**Zu den einzelnen Teilen:**\n- **Teil 1:** Den Trick mit $R^{\\mathrm T}$ durch Transponieren hast du gut erkannt, und $L_2$ ist eine korrekte zweite Linksinverse. Eine kleine Präzisierung zu deiner Vermutung: Was frei ist, sind nicht einzelne Einträge. Man kann jede Matrix $Y$ mit $YB = 0$ addieren. Das sind die Matrizen, deren Zeilen in $N(B^{\\mathrm T}) = \\text{span}(1,1,-1)$ liegen. Bei dir ist $L_2 - L_1 = \\tfrac13\\begin{bmatrix}1&1&-1\\\\1&1&-1\\end{bmatrix}$, also genau so eine Matrix.\n- **Teil 2:** Rangbegründung, SVD, $C^+ = \\tfrac1{45}vu^{\\mathrm T}$, die Projektion $C\\mathbf{x}^+ = u/9$ und die Begründung über Pythagoras für die kürzeste Lösung sind alle korrekt. Deine Zahlenprobe $1/405 < 1/81$ zeigt es auch konkret.\n\nÜber die drei Aufgaben hast du jeden Teil dieses Lernziels selbstständig gezeigt: Linksinverse, Rechtsinverse, kürzeste Lösung, Pseudoinverse über die SVD und die zugehörigen Projektionen. **Nach meiner Einschätzung hast du das Lernziel „Links-, Rechts- und Pseudoinversen einer Matrix bestimmen“ gemeistert, und es ist gespeichert.**\n\n**Als Nächstes** sind 2 Karteikarten aus dieser Einheit fällig. Danach kommt die **Abschlussaufgabe · Einseitige Inverse und Pseudoinverse**.\n\nMöchtest du mit den Karteikarten weitermachen, oder vorher noch Fragen klären?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "3781448c-9a53-5143-92fe-7d20005d204d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 16,
+        "learner": 21
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! Das Lernziel zu Links-, Rechts- und Pseudoinversen ist gespeichert. Die 2 Karteikarten und die Abschlussaufgabe kannst du jederzeit später machen. Bis zum nächsten Mal!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.4
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Willkommen zurück in **Lineare Algebra (angelehnt an MIT 18.06)**! Bevor es weitergeht, gibt es zwei Möglichkeiten:\n\n1. **Karteikarten:** In dieser Einheit sind gerade **2 Karteikarten fällig**. Die kannst du in einer kurzen Runde wiederholen.\n2. **Nächstes Lernziel:** **Abschlussaufgabe · Einseitige Inverse und Pseudoinverse**\n   Das ist eine Prüfungsaufgabe. Du bestimmst eine Linksinverse für die Ausgleichsrechnung und eine Rechtsinverse für die kürzeste Lösung. Außerdem untersuchst du, wie die Pseudoinverse bei verschiedenen Rängen wirkt, bestimmst die zugehörigen Projektionen und begründest, welche Kleinste-Quadrate-Lösung die kleinste Norm hat.\n\nWomit möchtest du anfangen, mit den Karten oder direkt mit der Abschlussaufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "3781448c-9a53-5143-92fe-7d20005d204d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "confirm_skillpilot_completion_contract",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "confirmed": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "3781448c-9a53-5143-92fe-7d20005d204d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 16.1
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich würde gern direkt mit der Abschlussaufgabe „Abschlussaufgabe · Einseitige Inverse und Pseudoinverse\" anfangen. Die Karteikarten mache ich danach.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Einseitige Inverse und Pseudoinverse\n\nDas ist eine Prüfung und funktioniert wie eine schriftliche Klausur. Du bearbeitest alle Teile allein und gibst dann einmal alles zusammen ab. Vorher kann ich keine Teile prüfen und keine Hinweise geben. Es gibt keine Zeitvorgabe. **Maximal erreichbar: 20 Punkte.**\n\n---\n\n**1.** Gegeben seien\n$$A = \\begin{bmatrix} 2 & 3 \\\\ 1 & 0 \\\\ -2 & -2 \\end{bmatrix} \\quad\\text{und}\\quad B = \\begin{bmatrix} 3 & 2 & -2 \\\\ 0 & 3 & -2 \\end{bmatrix}.$$\nBestimme die Linksinverse $L$ von $A$, für die $L\\mathbf{b}$ die Kleinste-Quadrate-Lösung von $A\\mathbf{x} = \\mathbf{b}$ für jedes $\\mathbf{b}$ ist. Prüfe $LA = I$ und verwende $L$, um die Kleinste-Quadrate-Lösung von $A\\mathbf{x} = (7, 3, -1)$ zu bestimmen. Gib eine zweite, andere Linksinverse von $A$ an und erkläre, warum $A$ keine Rechtsinverse hat. Bestimme die Rechtsinverse $R$ von $B$, für die $R\\mathbf{b}$ die kürzeste Lösung von $B\\mathbf{x} = \\mathbf{b}$ für jedes $\\mathbf{b}$ ist. Prüfe $BR = I$ und verwende $R$, um $B\\mathbf{x} = (41, 17)$ zu lösen. Warum liefert $R$ für beliebige Daten die kürzeste Lösung und was bedeutet das für deine Lösung?\n\n**2.** Gegeben sei\n$$C = \\begin{bmatrix} 24 & -28 & 24 \\\\ 24 & -28 & 24 \\\\ -42 & 49 & -42 \\end{bmatrix}.$$\nBestimme die Singulärwertzerlegung von $C$ in reduzierter Form und leite die Wirkung der Pseudoinversen $C^+$ auf beliebige Daten her. Gib $CC^+$ und $C^+C$ an und sage, auf welche Räume sie projizieren. Bestimme für $\\mathbf{d} = (5, 3, -7)$ den Vektor $\\mathbf{x}^+ = C^+\\mathbf{d}$ und zeige, dass er eine Kleinste-Quadrate-Lösung von $C\\mathbf{x} = \\mathbf{d}$ ist. Gib eine weitere solche Lösung an und erkläre, warum $\\mathbf{x}^+$ kürzer ist. Gib für die $2 \\times 3$-Matrix $D = \\begin{bmatrix} 4 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$ die Matrizen $D^+$, $DD^+$ und $D^+D$ an und erkläre, warum $D^+$ weder eine Links- noch eine Rechtsinverse von $D$ ist. Warum ist die Pseudoinverse der Matrix $A$ aus Teilaufgabe 1 die dort bestimmte Linksinverse $L$ und die Pseudoinverse von $B$ die Rechtsinverse $R$?\n\nFür $\\mathbf{d}$ leite die Vorhersage $\\mathbf{p}$ her, also die Projektion von $\\mathbf{d}$ auf den Spaltenraum von $C$, sowie den Fehlervektor $\\mathbf{e} = \\mathbf{d} - \\mathbf{p}$. Zeige, dass $\\mathbf{e}$ senkrecht auf dem Spaltenraum steht. Beschreibe alle Kleinste-Quadrate-Lösungen und begründe, warum unter ihnen genau dein $\\mathbf{x}^+$ die kleinste Norm hat. Zeige den Zusammenhang mit der Wirkung deines $C^+$ auf $\\mathbf{d}$.\n\nIn allen Teilaufgaben sind geometrische, koordinatenweise und spektrale Herleitungen zulässig. Für einen Operator genügt eine Formel, die seine Wirkung auf jede Eingabe angibt. Du brauchst die Matrixeinträge dann nicht einzeln auszurechnen.\n\nBegründe anhand der konkreten Daten. Ein Nachweis darf an jeder Stelle deiner Abgabe stehen. Zeige deinen Rechenweg.\n\n---\n\n**Hinweise zur Bewertung:**\n- Gleichwertige richtige Wege und Schreibweisen bekommen dieselben Punkte wie die Musterlösung, es sei denn, die Aufgabe verlangt ausdrücklich einen bestimmten Weg.\n- Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler kostet höchstens 0,5 Punkte, wenn der fachliche Kern erkennbar richtig ist. Der Abzug gibt es nur in dem Schritt, in dem der Fehler entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterrechnen, bekommen die vollen Punkte, solange der Fehler die Arbeit nicht wesentlich vereinfacht.\n- Ein fachlicher Irrtum, den du ausdrücklich vertrittst und beibehältst, kostet die Punkte aller Schritte, die darauf aufbauen.\n\nSchick mir deine vollständige Lösung, wenn du fertig bist, als Text oder als gut lesbares Foto. Falls du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Danach machen wir wie gewünscht mit den Karteikarten weiter. Viel Erfolg!"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 7
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 20.7,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n**Linksinverse von A.** Die Spalten von A sind unabhängig (a₁ = (2,1,−2), a₂ = (3,0,−2)), also ist AᵀA invertierbar.\n\nAᵀA = [[9,10],[10,13]], det = 117 − 100 = 17, (AᵀA)⁻¹ = (1/17)·[[13,−10],[−10,9]]\n\nL = (AᵀA)⁻¹Aᵀ:\n- Zeile 1: 13·(2,1,−2) − 10·(3,0,−2) = (−4, 13, −6)\n- Zeile 2: −10·(2,1,−2) + 9·(3,0,−2) = (7, −10, 2)\n\nL = (1/17)·[[−4, 13, −6],[7, −10, 2]]\n\nProbe LA:\n- Zeile 1 · a₁ = (−8+13+12)/17 = 1, Zeile 1 · a₂ = (−12+0+12)/17 = 0\n- Zeile 2 · a₁ = (14−10−4)/17 = 0, Zeile 2 · a₂ = (21−4)/17 = 1\n\nAlso LA = I₂ ✓.\n\n**Kleinste-Quadrate-Lösung für b = (7,3,−1):**\n- x̂₁ = (−28+39+6)/17 = 1\n- x̂₂ = (49−30−2)/17 = 1\n\nAlso x̂ = (1,1). Probe: Ax̂ = (5,1,−4), Residuum (2,2,3), und Aᵀ(2,2,3) = (4+2−6, 6+0−6) = (0,0) ✓.\n\n**Zweite Linksinverse.** Die ersten beiden Zeilen von A bilden [[2,3],[1,0]] mit Inverser [[0,1],[1/3,−2/3]]. Ich setze\n\nL₂ = [[0, 1, 0],[1/3, −2/3, 0]].\n\nProbe: Zeile 1 von L₂A = Zeile 2 von A = (1,0). Zeile 2 von L₂A = ⅓(2,3) − ⅔(1,0) = (0,1). Also L₂A = I ✓ und L₂ ≠ L.\n\n**Keine Rechtsinverse.** AR = I₃ bräuchte Rang 3. A hat aber nur 2 Spalten, also Rang ≤ 2, und AR hat höchstens Rang 2.\n\n**Rechtsinverse von B.** Die Zeilen von B sind unabhängig, also ist BBᵀ invertierbar.\n\nBBᵀ = [[17,10],[10,13]], det = 221 − 100 = 121, (BBᵀ)⁻¹ = (1/121)·[[13,−10],[−10,17]]\n\nR = Bᵀ(BBᵀ)⁻¹ mit Bᵀ = [[3,0],[2,3],[−2,−2]]:\n- Zeile 1: 3·(13,−10) = (39, −30)\n- Zeile 2: 2·(13,−10) + 3·(−10,17) = (−4, 31)\n- Zeile 3: −2·(13,−10) − 2·(−10,17) = (−6, −14)\n\nR = (1/121)·[[39,−30],[−4,31],[−6,−14]]\n\nProbe BR:\n- Zeile 1 von B: (117−8+12)/121 = 1 und (−90+62+28)/121 = 0\n- Zeile 2 von B: (−12+12)/121 = 0 und (93+28)/121 = 1\n\nAlso BR = I₂ ✓.\n\n**Lösung von Bx = (41,17):**\n- x₁ = (39·41 − 30·17)/121 = (1599 − 510)/121 = 9\n- x₂ = (−4·41 + 31·17)/121 = (−164 + 527)/121 = 3\n- x₃ = (−6·41 − 14·17)/121 = (−246 − 238)/121 = −4\n\nAlso x = (9, 3, −4). Probe: 27+6+8 = 41 ✓ und 9+8 = 17 ✓.\n\n**Warum R die kürzeste Lösung liefert.** Jede Lösung hat die Form x = Rb + n mit n ∈ N(B). Rb = Bᵀ(BBᵀ)⁻¹b liegt im Zeilenraum von B, der senkrecht auf N(B) steht. Mit Pythagoras gilt ‖x‖² = ‖Rb‖² + ‖n‖² ≥ ‖Rb‖², Gleichheit nur für n = 0. Das gilt für jedes b.\n\nFür meine Lösung heißt das: (9,3,−4) liegt im Zeilenraum, und ‖x‖² = 81+9+16 = 106. Jede andere Lösung ist länger. Der Nullraum wird von (2,−2,−3)·(−1) aufgespannt, d. h. von (2,−2,−3)? Zur Kontrolle: B(2,−2,−3)ᵀ = (6−4+6, −6+6) = (8,0), das passt nicht. Der Nullraum ist span(2,2,3), denn B(2,2,3)ᵀ = (6+4−6, 6−6) = (4,0)? Auch nicht. Ich rechne es direkt: Bx = 0 heißt 3x₂ = 2x₃ und 3x₁ + 2x₂ − 2x₃ = 0, also x₁ = 0 mit x₃ = 3t, x₂ = 2t… das gibt 3x₁ + 4t − 6t = 0, x₁ = 2t/3. Also N(B) = span(2,6,9)/3·… Ich nehme n = (2,6,9). Probe: 6+12−18 = 0 ✓ und 18−18 = 0 ✓. Orthogonalität: (9,3,−4)·(2,6,9) = 18+18−36 = 0 ✓.\n\n**Aufgabe 2**\n\n**SVD von C.** Zeile 1 = Zeile 2 = 4·(6,−7,6), Zeile 3 = −7·(6,−7,6). Also hat C Rang 1 und C = u vᵀ mit u = (4,4,−7), v = (6,−7,6).\n\n‖u‖² = 16+16+49 = 81, also ‖u‖ = 9. ‖v‖² = 36+49+36 = 121, also ‖v‖ = 11. σ₁ = 99.\n\nReduzierte SVD: C = σ₁ û v̂ᵀ mit û = (4,4,−7)/9 und v̂ = (6,−7,6)/11.\n\n**Wirkung von C⁺.** C⁺ = (1/σ₁) v̂ ûᵀ = v uᵀ/9801. Auf beliebige Daten d wirkt es so: C⁺d = (u·d/9801)·v. Man projiziert d auf û, teilt durch σ₁ und trägt das Ergebnis in Richtung v̂ ab.\n\n**Projektionen.**\n- CC⁺ = û ûᵀ = uuᵀ/81 projiziert auf den Spaltenraum span(u).\n- C⁺C = v̂ v̂ᵀ = vvᵀ/121 projiziert auf den Zeilenraum span(v).\n\n**x⁺ für d = (5,3,−7).** u·d = 20+12+49 = 81, also x⁺ = (81/9801)·v = v/121 = (6, −7, 6)/121.\n\n**Projektion p und Fehler e.** p = (u·d/81)·u = u = (4, 4, −7). Es gilt Cx⁺ = u·(v·x⁺) = u·(121/121) = u = p ✓. Also ist x⁺ eine Kleinste-Quadrate-Lösung.\n\ne = d − p = (−1, 1, 0).\n\nOrthogonalität: e·u = −4 + 4 + 0 = 0. Da C(C) = span(u), steht e senkrecht auf dem Spaltenraum ✓.\n\n**Alle Kleinste-Quadrate-Lösungen.** Es sind alle x mit Cx = p, also v·x = 1, d. h. 6x₁ − 7x₂ + 6x₃ = 1. Sie haben die Form x = x⁺ + n mit n ∈ N(C) = {n : v·n = 0}.\n\nEine weitere Lösung ist x = (1/6, 0, 0), denn v·x = 1.\n\n**Warum x⁺ die kürzeste ist.** x⁺ ∝ v liegt im Zeilenraum und steht damit senkrecht auf N(C). Also gilt ‖x⁺ + n‖² = ‖x⁺‖² + ‖n‖² ≥ ‖x⁺‖², Gleichheit nur für n = 0.\n\nZahlen: ‖x⁺‖² = 121/121² = 1/121, aber ‖(1/6,0,0)‖² = 1/36. Die andere Lösung ist länger.\n\n**Zusammenhang mit C⁺d.** C⁺d = C⁺(p + e) = C⁺p, weil C⁺e = 0 ist (e ⊥ C(C)). Das Ergebnis ist x⁺ = v/121, also die Lösung mit der kleinsten Norm.\n\n**Die Matrix D.** D = [[4,0,0],[0,0,0]] hat σ₁ = 4.\n\nD⁺ = [[1/4, 0],[0, 0],[0, 0]] (3×2)\n\nDD⁺ = [[1,0],[0,0]] (2×2)\n\nD⁺D = [[1,0,0],[0,0,0],[0,0,0]] (3×3)\n\nWeder DD⁺ noch D⁺D ist eine Einheitsmatrix. Für eine Linksinverse bräuchte man D⁺D = I₃ (Rang 3), für eine Rechtsinverse DD⁺ = I₂ (Rang 2). Der Rang von D ist aber nur 1, daher geht beides nicht.\n\n**Pseudoinverse von A und B.** Sei A = UΣVᵀ (reduziert, vollen Spaltenrang). Dann ist\n(AᵀA)⁻¹Aᵀ = VΣ⁻²VᵀVΣUᵀ = VΣ⁻¹Uᵀ = A⁺.\nAlso ist die Linksinverse L genau A⁺.\n\nFür B mit vollem Zeilenrang gilt entsprechend\nBᵀ(BBᵀ)⁻¹ = VΣUᵀ·UΣ⁻²Uᵀ = VΣ⁻¹Uᵀ = B⁺.\nAlso ist R = B⁺.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "**Bestanden: 19,5 von 20 Punkten.** Die Abschlussaufgabe „Einseitige Inverse und Pseudoinverse“ ist damit gemeistert und gespeichert.\n\n**Bewertung im Einzelnen**\n\n| Teil | Punkte |\n|---|---|\n| Linksinverse $L$: Herleitung, Probe $LA=I$, Lösung $(1,1)$ | 4,5 / 4,5 |\n| Zweite Linksinverse und keine Rechtsinverse | 0,5 / 0,5 |\n| Rechtsinverse $R$: Herleitung, Probe $BR=I$, allgemeine kleinste Norm | 4,5 / 4,5 |\n| Anwendung $R(41,17)=(9,3,-4)$ mit Probe und Normvergleich | 0,5 / 0,5 |\n| Reduzierte SVD von $C$ | 1 / 1 |\n| Allgemeine Wirkung von $C^+$ | 1,5 / 1,5 |\n| $CC^+$ und $C^+C$ mit ihren Räumen | 1 / 1 |\n| $\\mathbf{x}^+$, Projektion und Fehler, alle Lösungen und kleinste Norm | 4 / 4,5 |\n| Weitere Kleinste-Quadrate-Lösung | 0,5 / 0,5 |\n| Matrix $D$ | 1 / 1 |\n| $A^+ = L$ und $B^+ = R$ | 0,5 / 0,5 |\n\n**Der einzige Abzug (0,5 Punkte): Vorzeichenfehler beim Fehlervektor.**\n$\\mathbf{e} = \\mathbf{d} - \\mathbf{p} = (5,3,-7) - (4,4,-7) = (1,-1,0)$, nicht $(-1,1,0)$. Fachlich hat das nichts verändert: Auch $(1,-1,0)\\cdot(4,4,-7) = 0$, und $C^+\\mathbf{e} = 0$ gilt genauso. Deshalb kostet der Fehler nur einmal 0,5 Punkte.\n\n**Was besonders gut war**\n- Die Linksinverse $L_2$ aus der Inversen des oberen $2\\times2$-Blocks ist ein eleganter, anderer Weg. Die Musterlösung addiert stattdessen ein Vielfaches von $(2,2,3)^{\\mathrm T}$ aus $N(A^{\\mathrm T})$ zu $L$. Beide Wege sind gleichwertig. An deinem $L_2$ sieht man auch, warum es nicht die Pseudoinverse ist: $L_2(2,2,3) = (2, -2/3) \\neq 0$. Es bildet also den Fehleranteil nicht auf null ab.\n- Das Pythagoras-Argument hast du für $B$ und für $C$ sauber für **beliebige** Daten geführt, nicht nur für das Zahlenbeispiel.\n- Mit $C^+\\mathbf{d} = C^+(\\mathbf{p}+\\mathbf{e}) = C^+\\mathbf{p}$ hast du den Zusammenhang zwischen Projektion und Pseudoinverse genau auf den Punkt gebracht.\n- Die SVD-Identitäten $(A^{\\mathrm T}A)^{-1}A^{\\mathrm T} = V\\Sigma^{-1}U^{\\mathrm T}$ und $B^{\\mathrm T}(BB^{\\mathrm T})^{-1} = V\\Sigma^{-1}U^{\\mathrm T}$ sind korrekt und völlig ausreichend.\n\n**Kleine Anmerkung zum Nullraum von $B$:** Deine ersten beiden Versuche, $(2,-2,-3)$ und $(2,2,3)$, waren falsch. Du hast sie aber selbst durch Proben entlarvt und bist sauber bei $(2,6,9)$ gelandet. Gewertet wird die korrigierte Fassung, deshalb gab es keinen Abzug. Ein schnellerer Weg wäre das Kreuzprodukt der beiden Zeilen gewesen: $(3,2,-2)\\times(0,3,-2) = (2,6,9)$. Daraus folgt auch $\\|x\\|^2 = 106 + 121t^2$ für alle Lösungen $(9,3,-4) + t(2,6,9)$.\n\n---\n\nWie gewünscht kommen jetzt die Karteikarten: **2 Karteikarten** sind gerade fällig. Möchtest du sie jetzt wiederholen, oder hast du vorher noch Fragen zur Aufgabe oder zur Musterlösung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+            "expectedStateVersion": 7,
+            "earnedPoints": 19.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist e = (−1, 1, 0) in Aufgabe 2; richtig wäre e = d − p = (1, −1, 0) (Vorzeichenfehler).",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": true,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 28.3,
+        "learner": 44.9
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung und den Hinweis zum Vorzeichen bei e, das hatte ich falsch. Das Kreuzprodukt für den Nullraum merke ich mir.\n\nEine offene Frage habe ich noch: Bei D⁺ hatte ich nur begründet, dass der Rang 1 ist. Hätte ich für „weder Links- noch Rechtsinverse\" genauer sagen müssen, dass D⁺D und DD⁺ Projektionen auf Zeilen- bzw. Spaltenraum sind, die nicht der ganze Raum sind?\n\nDanach würde ich gern mit den Karteikarten weitermachen und heute noch mit dem nächsten Thema weiterlernen.",
+      "coach": [
+        "**Zu deiner Frage zu $D^+$:** Nein, das war nicht nötig. Dein Rangargument hat die volle Punktzahl bekommen und reicht als Begründung aus:\n- Eine Linksinverse bräuchte $D^+D = I_3$, also Rang 3.\n- Eine Rechtsinverse bräuchte $DD^+ = I_2$, also Rang 2.\n- $D$ hat aber nur Rang 1, also gilt $\\operatorname{rang}(D^+D) \\le 1$ und $\\operatorname{rang}(DD^+) \\le 1$.\n\nDie Projektionssicht ist trotzdem eine schöne Ergänzung, weil sie zeigt, *was* $D^+$ stattdessen leistet:\n- $DD^+$ projiziert auf den Spaltenraum $C(D)$, also auf die $e_1$-Achse im $\\mathbb{R}^2$.\n- $D^+D$ projiziert auf den Zeilenraum $C(D^{\\mathrm T})$, also auf die $e_1$-Achse im $\\mathbb{R}^3$.\n\nEine Projektion ist nur dann die Einheitsmatrix, wenn ihr Bildraum der ganze Raum ist. Das ist genau dann der Fall, wenn $D$ vollen Spalten- bzw. Zeilenrang hat. Beide Sichtweisen sagen also dasselbe. Die Projektionssicht zeigt zusätzlich, dass $D^+$ auf den „guten“ Teilräumen sehr wohl wie eine Inverse wirkt. In der Prüfung hättest du dafür aber keine zusätzlichen Punkte bekommen.\n\n---\n\n**Karteikarten:** Deine 2 fälligen Karteikarten stehen jetzt in der Lernkarten-Ansicht bereit. Du kannst sie dort direkt durcharbeiten und bewerten.\n\nSag mir Bescheid, wenn du fertig bist. Dann lernen wir mit dem nächsten Thema weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "573e5c23-a226-5850-8aff-286fea01873b",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 9.6,
+        "learner": 4.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich bin mit den 2 Karteikarten fertig und möchte jetzt mit dem nächsten Thema weitermachen. Danke für die Erklärung zu D⁺, die Projektionssicht ist eine gute Ergänzung. Was ist das nächste Thema, das du mir empfiehlst?",
+      "coach": [
+        "Schön, dass die Karten erledigt sind!\n\nDie Einheit „Einseitige Inverse und Pseudoinverse“ ist damit komplett abgeschlossen. Für das nächste Thema legen wir einen neuen Lernbereich fest. Ich empfehle eine dieser drei Möglichkeiten:\n\n1. **Teil III · Eigenwerte, Singulärwerte und Basiswechsel** *(meine Empfehlung)*\n   Das ist der Teil, in dem du gerade unterwegs bist. SkillPilot wählt darin das nächste passende Thema aus, für das deine Voraussetzungen erfüllt sind.\n2. **Lineare Algebra (ganzer Kurs)**\n   SkillPilot wählt das nächste offene Lernziel aus dem gesamten Kurs aus. Das kann auch eine Lücke in Teil I oder II sein.\n3. **Ein bestimmtes Thema**\n   Zum Beispiel **Singulärwertzerlegung** oder **Kompression in einer guten Basis**. Beide knüpfen direkt an die SVD und die Pseudoinverse von eben an.\n\nWelche Variante möchtest du?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 10.9,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich nehme deine Empfehlung: **Teil III · Eigenwerte, Singulärwerte und Basiswechsel**. Danke, dass du das passende nächste Thema daraus auswählst. Ich bin bereit weiterzulernen.",
+      "coach": [
+        "Der Lernbereich ist jetzt auf **Teil III · Eigenwerte, Singulärwerte und Basiswechsel** gesetzt.\n\nVorweg: In diesem Teil sind **7 Karteikarten fällig**. Du kannst sie zuerst wiederholen, wenn du möchtest.\n\n**Meine Empfehlung fürs nächste Thema:**\n**Eigenwerte und Singulärwerte einer quadratischen Matrix vergleichen**\nDas schließt direkt an die SVD aus deiner Abschlussaufgabe an. Du zeigst, dass für jeden reellen Eigenwert $\\sigma_n \\le |\\lambda| \\le \\sigma_1$ gilt und dass $|\\lambda_1\\cdots\\lambda_n| = \\sigma_1\\cdots\\sigma_n$ ist. Außerdem klärst du, wann in einer Singulärwertzerlegung $U = V$ gelten kann.\n\nWeitere Themen, die du jetzt beginnen kannst:\n- Abschlussaufgabe · Singulärwertzerlegung (Prüfung)\n- Abschlussaufgabe · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen (Prüfung)\n- Die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ bestimmen\n- Entscheiden, ob zwei Matrizen ähnlich sind, und sie verbinden\n- Entscheiden, ob eine Abbildung linear ist, und sie aus einer Basis bestimmen\n- Ein Signal mit wenigen Basiskoeffizienten annähern\n- Eine Markov-Matrix und ihren Eigenwert $1$ erkennen\n- Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden\n- Mit komplexen Zahlen rechnen\n- Eine Funktion durch Projektionen in ihre Fourier-Reihe entwickeln\n\nMöchtest du zuerst die 7 Karteikarten machen oder direkt mit meiner Empfehlung starten?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "f0d40ccb-0e54-5b26-8282-23dc7a567e83"
+            ],
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "[connector result stored by the host]"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 16.3,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich starte direkt mit deiner Empfehlung: **Eigenwerte und Singulärwerte einer quadratischen Matrix vergleichen**. Die Karteikarten mache ich danach.\n\nHast du vorab eine kurze Erklärung mit einem Beispiel dazu, wie Eigenwerte und Singulärwerte zusammenhängen? Ich weiß bisher nur, dass die Singulärwerte die Wurzeln der Eigenwerte von AᵀA sind und dass für symmetrische Matrizen beides eng zusammenhängt.",
+      "coach": [
+        "Dein aktives Lernziel: Eigenwerte und Singulärwerte einer quadratischen Matrix vergleichen\n\nDazu kommt gleich eine kurze Erklärung mit Beispiel. Dein Vorwissen ist genau der richtige Ausgangspunkt: Singulärwerte sind die Wurzeln der Eigenwerte von $A^{\\mathrm T}A$. Für **nichtsymmetrische** Matrizen können Eigenwerte und Singulärwerte aber verschieden sein. Trotzdem hängen sie über **zwei feste Regeln** zusammen.\n\n**Regel 1: Eigenwerte liegen zwischen dem kleinsten und dem größten Singulärwert.**\nSingulärwerte sind Streckfaktoren. Schreibst du $\\mathbf{x} = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ in der rechten Singulärbasis, dann ist\n$$\\|A\\mathbf{x}\\|^2 = c_1^2\\sigma_1^2 + \\dots + c_n^2\\sigma_n^2, \\quad\\text{also}\\quad \\sigma_n\\|\\mathbf{x}\\| \\le \\|A\\mathbf{x}\\| \\le \\sigma_1\\|\\mathbf{x}\\|.$$\nKein Vektor wird stärker als $\\sigma_1$ oder schwächer als $\\sigma_n$ gestreckt. Ein reeller Eigenvektor wird genau um $|\\lambda|$ gestreckt. Daraus folgt\n$$\\sigma_n \\le |\\lambda| \\le \\sigma_1.$$\n\n**Regel 2: Die Produkte stimmen im Betrag überein.**\nWenn alle Eigenwerte reell sind, gilt $|\\lambda_1\\cdots\\lambda_n| = |\\det A| = \\sigma_1\\cdots\\sigma_n$.\n\n**Trick für 2×2-Matrizen:** Du brauchst $A^{\\mathrm T}A$ gar nicht. Es gilt\n- $\\sigma_1^2 + \\sigma_2^2$ = Summe der Quadrate aller vier Einträge,\n- $\\sigma_1\\sigma_2 = |\\det A|$.\n\nDaraus folgt $(\\sigma_1 \\pm \\sigma_2)^2 = (\\text{Quadratsumme}) \\pm 2|\\det A|$.\n\n---\n\n**Beispiel:** $A = \\begin{bmatrix} 3 & 4 \\\\ 0 & 5 \\end{bmatrix}$\n\n- **Eigenwerte:** Bei einer Dreiecksmatrix stehen sie auf der Diagonalen, also $3$ und $5$.\n- **Singulärwerte:** Die Quadratsumme ist $9 + 16 + 25 = 50$ und $|\\det A| = 15$. Damit gilt\n  - $(\\sigma_1+\\sigma_2)^2 = 50 + 30 = 80$, also $\\sigma_1+\\sigma_2 = 4\\sqrt5$,\n  - $(\\sigma_1-\\sigma_2)^2 = 50 - 30 = 20$, also $\\sigma_1-\\sigma_2 = 2\\sqrt5$.\n\n  Es folgt $\\sigma_1 = 3\\sqrt5 \\approx 6{,}71$ und $\\sigma_2 = \\sqrt5 \\approx 2{,}24$.\n- **Prüfung der Regeln:**\n  - $2{,}24 \\le 3 \\le 5 \\le 6{,}71$ ✓\n  - $3\\cdot5 = 15 = 3\\sqrt5\\cdot\\sqrt5$ ✓\n\nDie Singulärwerte „umschließen“ also die Eigenwerte, und die Produkte sind gleich. Der Eintrag $4$ oben rechts schiebt $\\sigma_1$ und $\\sigma_2$ auseinander, verändert die Eigenwerte aber nicht.\n\n**Symmetrischer Fall:** Bei $A = Q\\Lambda Q^{\\mathrm T}$ gilt $A^{\\mathrm T}A = Q\\Lambda^2Q^{\\mathrm T}$, also $\\sigma_i = |\\lambda_i|$. Dieselbe orthogonale Matrix links und rechts ($U = V$) ist aber nur möglich, wenn $A$ symmetrisch **und** positiv semidefinit ist. Bei einem negativen Eigenwert braucht man $\\mathbf{u}_i = -\\mathbf{v}_i$.\n\n---\n\n**Probier es jetzt selbst:** Eine $2\\times2$-Matrix hat die Singulärwerte $5$ und $2$. Welche dieser Eigenwertpaare sind möglich, und warum?\n\n(a) $4$ und $2{,}5$  (b) $-5$ und $-2$  (c) $1$ und $10$  (d) $3$ und $3$\n\n**Bonus:** Konstruiere für ein mögliches Paar eine konkrete obere Dreiecksmatrix $\\begin{bmatrix}\\lambda_1 & t\\\\ 0 & \\lambda_2\\end{bmatrix}$ mit genau diesen Singulärwerten.\n\nDu kannst auch zuerst nachfragen, falls etwas unklar ist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "[connector result stored by the host]"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "[connector result stored by the host]"
+          },
+          "outcome": {
+            "ok": false
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 40.2,
+        "learner": 3.9
+      }
+    }
+  ]
+}

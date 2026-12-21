@@ -1,0 +1,1679 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "36768484-4bb8-5066-9e16-2763bfff1d22",
+  "label": "u10-diagonalization",
+  "title": "Diagonalisierung, Potenzen und Differenzengleichungen",
+  "taskId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+  "contentSha256": "sha256:8730e1f522f73be8950c719498e4e12873eed2c8f86838d53ba12f793f9196b2",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 6 turn(s) (turn 0: ≠; turn 1: ² ≠; turn 2: ² ≠ ᵀ; turn 3: ℝ; turn 4: ≠; turn 5: ≠)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "02df0fc9585597debf27a452332f93ee5a86eac5",
+    "backendBuild": "02df0fc9585597debf27a452332f93ee5a86eac5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:cb08b998161fd3a296f1c4b17c6956b008704400c6f2c959dd2c8a770774e574",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:18d1f04e8b2fd21d684d01464789832fc3f2b2178318ffeb40dba1c4fc0e9faa",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "aafe5810-dc5f-502d-8532-bf36bca29308"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+          "turn": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7,
+        8,
+        9
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        14,
+        15
+      ],
+      "presentedInTurn": 14,
+      "taskCoverage": 1,
+      "handedInTurn": 15,
+      "evaluatedInTurn": 15,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        15
+      ],
+      "earnedPoints": 19.75,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 15,
+      "receipt": {
+        "earnedPoints": 19.75,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:bb3318afc1694afbe9d2a2ffd1867720696131137b92fd28b42e8cc23be286f9",
+        "rubricRevision": "sha256:7e9b9907f6d1f9299d209a932796b62e526e8f184a6d4c1b1ae0ebd958ba3757",
+        "fingerprint": "sha256:d774d8414d7d3ca752be8c4e9c3b74dc69886433660765583b4ffc132c8fcfa7",
+        "passedAt": "2026-12-21T09:23:29.048723Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Aufgabe 3, Eintrag (1,2) von A⁵ ist falsch: −432 statt richtig −422.",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        16,
+        17
+      ],
+      "nextGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 3,
+      "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 9,
+      "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 11,
+      "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 14,
+      "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 17,
+      "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "36768484-4bb8-5066-9e16-2763bfff1d22"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": false,
+        "c5edbcd4-7568-569a-9981-682d356c0f13": false,
+        "c2835cd9-1fa9-572f-b063-16375517c62b": false,
+        "c4be0896-3ff0-5d8e-b851-c8146ff8435c": false
+      },
+      "closingTask": {
+        "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "36768484-4bb8-5066-9e16-2763bfff1d22"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": true,
+        "c5edbcd4-7568-569a-9981-682d356c0f13": true,
+        "c2835cd9-1fa9-572f-b063-16375517c62b": false,
+        "c4be0896-3ff0-5d8e-b851-c8146ff8435c": false
+      },
+      "closingTask": {
+        "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "36768484-4bb8-5066-9e16-2763bfff1d22"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": true,
+        "c5edbcd4-7568-569a-9981-682d356c0f13": true,
+        "c2835cd9-1fa9-572f-b063-16375517c62b": false,
+        "c4be0896-3ff0-5d8e-b851-c8146ff8435c": false
+      },
+      "closingTask": {
+        "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "focusGoalIds": [
+        "59134b59-0941-5d10-b1be-d343c6ba8b77"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": true,
+        "c5edbcd4-7568-569a-9981-682d356c0f13": true,
+        "c2835cd9-1fa9-572f-b063-16375517c62b": true,
+        "c4be0896-3ff0-5d8e-b851-c8146ff8435c": true
+      },
+      "closingTask": {
+        "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.75,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:bb3318afc1694afbe9d2a2ffd1867720696131137b92fd28b42e8cc23be286f9",
+            "rubricRevision": "sha256:7e9b9907f6d1f9299d209a932796b62e526e8f184a6d4c1b1ae0ebd958ba3757",
+            "fingerprint": "sha256:d774d8414d7d3ca752be8c4e9c3b74dc69886433660765583b4ffc132c8fcfa7",
+            "passedAt": "2026-12-21T09:23:29.048723Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "c2835cd9-1fa9-572f-b063-16375517c62b": "Matrixpotenzen durch Diagonalisierung berechnen",
+    "c4be0896-3ff0-5d8e-b851-c8146ff8435c": "Differenzengleichungen $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ lösen",
+    "dc55633a-5072-5bd5-9984-92e5af51e151": "Abschlussaufgabe · Diagonalisierung, Potenzen und Differenzengleichungen",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "afffbbf4-e144-5585-a4d7-1ad9d4d094be": "Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 2.6744,
+    "learnerUsd": 1.081,
+    "totalUsd": 3.7554
+  },
+  "durationSeconds": 475,
+  "startedAt": "2026-12-21T09:16:55.668Z",
+  "finishedAt": "2026-12-21T09:24:50.443Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Matrizen mit zu wenigen reellen Eigenvektoren erkennen\n\nDu kannst Eigenwerte schon mit Spur und Determinante prüfen. Darauf baut dieses Ziel auf. Hier geht es um zwei Fälle, in denen eine Matrix **nicht genug reelle Eigenvektoren** hat.\n\n**Fall 1: Drehungen**\nEine Drehung der Ebene um einen Winkel, der kein Vielfaches von π ist, bewegt **jeden** Vektor ≠ 0 von seiner Geraden weg. Es gibt also keinen reellen Eigenvektor, und die charakteristische Gleichung hat keine reelle Lösung.\nBeispiel: $Q = \\frac{1}{5}\\begin{bmatrix} 3 & -4 \\\\ 4 & 3 \\end{bmatrix}$ hat Spur $\\frac65$ und Determinante $1$. Daraus folgt\n$\\lambda^2 - \\frac65\\lambda + 1 = (\\lambda-\\frac35)^2 + \\frac{16}{25} = 0$. Diese Gleichung hat keine reelle Lösung.\n\n**Fall 2: doppelter Eigenwert, aber zu wenige Eigenvektoren**\n- **Algebraische Vielfachheit:** wie oft λ Nullstelle des charakteristischen Polynoms ist.\n- **Geometrische Vielfachheit:** $\\dim N(A-\\lambda I) = n - \\operatorname{Rang}(A-\\lambda I)$.\n\nBeispiel: $A = \\begin{bmatrix} 5 & -9 \\\\ 1 & -1 \\end{bmatrix}$ hat Spur 4 und Determinante 4, also $(\\lambda-2)^2$. Der Eigenwert 2 ist doppelt. Aber $A-2I = \\begin{bmatrix} 3 & -9 \\\\ 1 & -3 \\end{bmatrix}$ hat Rang 1. Der Eigenraum ist deshalb nur die Gerade durch $(3,1)$: algebraisch 2, geometrisch 1.\nZum Vergleich: $2I$ hat denselben doppelten Eigenwert, aber **jeder** Vektor ≠ 0 ist ein Eigenvektor. Dort ist die geometrische Vielfachheit 2.\n\nMerksatz: Eine 2×2-Matrix mit doppeltem Eigenwert λ hat nur dann zwei unabhängige Eigenvektoren, wenn $A = \\lambda I$ ist.\n\n---\n\n**Deine erste Aufgabe:** Untersuche die beiden Matrizen\n\n$$B = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}, \\qquad C = \\begin{bmatrix} 4 & 1 \\\\ -1 & 2 \\end{bmatrix}$$\n\n1. Bestimme jeweils das charakteristische Polynom über Spur und Determinante.\n2. Welche Matrix hat **keine** reellen Eigenwerte? Erkläre auch geometrisch, was diese Matrix mit der Ebene macht.\n3. Gib für die andere Matrix die algebraische und die geometrische Vielfachheit ihres Eigenwerts an und bestimme ihren Eigenraum.\n\nSchreib mir deine Lösung oder auch nur einen ersten Ansatz. Wenn du irgendwo hängst, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 25.1
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Charakteristische Polynome**\n\nB: Spur 0, Det = 0·0 − (−1)·1 = 1. Also λ² − 0·λ + 1 = λ² + 1.\n\nC: Spur 4+2 = 6, Det = 4·2 − 1·(−1) = 8 + 1 = 9. Also λ² − 6λ + 9 = (λ−3)².\n\n**2. Keine reellen Eigenwerte**\n\nB: λ² + 1 = 0 hat keine reelle Lösung. B bildet (1,0) auf (0,1) und (0,1) auf (−1,0) ab. Das ist eine Drehung um 90° gegen den Uhrzeigersinn. Jeder Vektor ≠ 0 wird auf einen dazu senkrechten Vektor gedreht, liegt also nicht mehr auf seiner Geraden. Deshalb gibt es keinen reellen Eigenvektor.\n\n**3. Matrix C**\n\nEigenwert 3, algebraische Vielfachheit 2.\nC − 3I = [[1, 1], [−1, −1]]. Die zweite Zeile ist das (−1)-Fache der ersten, also Rang 1.\nGeometrische Vielfachheit = 2 − 1 = 1.\nEigenraum: x + y = 0, also y = −x. Er ist die Gerade durch (1, −1), also span{(1, −1)}.\nProbe: C·(1,−1) = (4−1, −1−2) = (3, −3) = 3·(1,−1). ✓\n\nDazu passt der Merksatz: C ≠ 3I, deshalb gibt es nicht zwei unabhängige Eigenvektoren.\n\nStimmt das so? Und gilt bei B auch, dass die Drehung um 90° nie einen Eigenvektor hat, oder wäre das bei 180° anders?",
+      "coach": [
+        "Ja, deine Lösung stimmt vollständig. Diese Aufgabe ist sauber gelöst:\n\n- **B:** Das Polynom λ² + 1 ist richtig. Auch deine geometrische Begründung passt genau: Jeder Vektor wird auf einen dazu senkrechten Vektor gedreht und verlässt damit seine Gerade.\n- **C:** Das Polynom (λ−3)² ist richtig. Du hast den Rang von C − 3I korrekt bestimmt und daraus die geometrische Vielfachheit 1 abgeleitet. Der Eigenraum span{(1,−1)} ist richtig, und die Probe hast du auch gemacht. Sehr gut.\n\n**Zu deiner Frage (90° vs. 180°):**\nBei 90° gibt es tatsächlich nie einen reellen Eigenvektor. Bei 180° ist das anders: Die Drehung um 180° ist $-I$. Sie schickt jeden Vektor v auf −v, und −v liegt auf derselben Geraden wie v. Also ist **jeder** Vektor ≠ 0 ein Eigenvektor zum Eigenwert −1. Das Polynom ist $(\\lambda+1)^2$. Die algebraische und die geometrische Vielfachheit sind beide 2, weil $-I - (-1)I = 0$ den Rang 0 hat. Allgemein gilt: Nur bei Drehwinkeln, die ganzzahlige Vielfache von π sind (also $I$ oder $-I$), bleiben die Geraden erhalten. Bei allen anderen Winkeln gibt es keinen reellen Eigenvektor.\n\nEin Teil des Lernziels ist noch offen: Bisher habe ich dir die Matrizen vorgegeben. Zum Ziel gehört auch, dass du **selbst** einen Gegenfall konstruierst.\n\n**Nächste Aufgabe:**\n1. Konstruiere eine 2×2-Matrix $H$ mit dem doppelten Eigenwert 4, deren Eigenraum nur eine Gerade ist. Die Bedingung: $H$ darf **keine Dreiecksmatrix** sein, beide Nebendiagonaleinträge sollen also ≠ 0 sein.\n2. Weise nach, dass dein $H$ das charakteristische Polynom $(\\lambda-4)^2$ hat, und bestimme seinen Eigenraum.\n3. Vergleiche mit $4I$: Wie groß ist dort die geometrische Vielfachheit? Begründe das über den Rang.\n\nKleiner Tipp für den Start: Überleg dir, welche Eigenschaft $H - 4I$ haben muss."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 17,
+        "learner": 6.8
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Tipp:** H − 4I muss Spur 0 und Determinante 0 haben, damit H Spur 8 und Det 16 hat. Außerdem muss H − 4I Rang 1 haben, darf aber nicht die Nullmatrix sein. Ich setze H − 4I = N = [[2, 2], [−2, −2]]. Dann ist die Spur 0 und det N = 2·(−2) − 2·(−2) = −4 + 4 = 0. Die zweite Zeile ist das (−1)-Fache der ersten, also Rang 1.\n\n**1. Meine Matrix**\n\nH = N + 4I = [[6, 2], [−2, 2]]\n\nBeide Nebendiagonaleinträge (2 und −2) sind ≠ 0, H ist also keine Dreiecksmatrix.\n\n**2. Charakteristisches Polynom und Eigenraum**\n\nSpur = 6 + 2 = 8, Det = 6·2 − 2·(−2) = 12 + 4 = 16.\nAlso λ² − 8λ + 16 = (λ − 4)². Der Eigenwert 4 hat algebraische Vielfachheit 2.\n\nH − 4I = [[2, 2], [−2, −2]] hat Rang 1. Die geometrische Vielfachheit ist also 2 − 1 = 1.\nEigenraum: 2x + 2y = 0, also y = −x. Er ist span{(1, −1)}.\nProbe: H·(1, −1) = (6 − 2, −2 − 2) = (4, −4) = 4·(1, −1). ✓\n\n**3. Vergleich mit 4I**\n\n4I hat ebenfalls das Polynom (λ − 4)². Aber 4I − 4I = 0 ist die Nullmatrix und hat Rang 0. Die geometrische Vielfachheit ist 2 − 0 = 2, denn der Kern ist ganz ℝ². Jeder Vektor ≠ 0 ist ein Eigenvektor. Bei H ist H − 4I ≠ 0, deshalb ist der Rang 1 und es gibt nur eine Gerade. Das passt zum Merksatz: H ≠ 4I.\n\nPasst das so? Geht dieses Verfahren allgemein, also für jeden doppelten Eigenwert λ eine Matrix N mit Spur 0, Det 0 und N ≠ 0 zu wählen und H = N + λI zu setzen?",
+      "coach": [
+        "Ja, das passt alles. Deine Konstruktion ist durchdacht:\n- **H** ist korrekt gebaut und keine Dreiecksmatrix.\n- Das Polynom **(λ−4)²** hast du über Spur und Determinante nachgewiesen.\n- Den **Eigenraum span{(1,−1)}** hast du über Rang 1 bestimmt und mit einer Probe bestätigt.\n- Den **Vergleich mit 4I** hast du sauber über Rang 0 bzw. Rang 1 begründet.\n\nZusammen mit der ersten Aufgabe hast du alles gezeigt, was zu diesem Ziel gehört: Du erkennst eine Drehung ohne reelle Eigenvektoren, unterscheidest algebraische und geometrische Vielfachheit und baust selbst einen Gegenfall. **Nach meiner Einschätzung beherrschst du dieses Lernziel jetzt, und es ist gespeichert.** 🎉\n\n**Zu deiner Frage:** Ja, bei 2×2-Matrizen funktioniert das Verfahren immer. Der Grund:\n- Spur 0 und Determinante 0 bedeuten, dass das charakteristische Polynom von N gleich λ² ist. N hat also nur den Eigenwert 0, doppelt.\n- Wegen det N = 0 ist der Rang höchstens 1. Wegen N ≠ 0 ist er mindestens 1. Also ist der Rang genau 1.\n- Für H = N + λI ist das Polynom (μ−λ)², und es gilt H − λI = N. Der Rang ist 1, also ist die geometrische Vielfachheit 1 < 2.\n\nNebenbei folgt sogar **N² = 0**. Das ist genau die Bauweise N = uvᵀ mit vᵀu = 0 aus der Lernzielbeschreibung. Bei deinem N ist z. B. u = (1,−1) und v = (2,2). Für „keine Dreiecksmatrix“ musst du nur zusätzlich darauf achten, dass beide Nebendiagonaleinträge von N ≠ 0 sind.\n\nEine kleine Warnung für größere Matrizen: Ab 3×3 reichen Spur und Determinante allein nicht mehr aus. Dort musst du den Rang von A − λI direkt prüfen.\n\nAls nächstes Thema wäre **„Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren“** dran. Dafür ist das, was du gerade gelernt hast, genau die Grundlage. Sollen wir weitermachen, oder hast du noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c5edbcd4-7568-569a-9981-682d356c0f13"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 15.3,
+        "learner": 9.9
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Erklärung, besonders für den Hinweis mit N² = 0 und den Satz, dass man ab 3×3 den Rang direkt prüfen muss. Ja, ich habe heute noch Zeit und möchte gern weitermachen. Lass uns mit dem nächsten Thema „Eine Matrix als A = SΛS⁻¹ diagonalisieren“ anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren\n\nDieses Thema baut direkt auf dem letzten auf. Dort hast du gesehen, dass manche Matrizen zu wenige Eigenvektoren haben. Jetzt geht es um den guten Fall: Hat eine Matrix **genug** Eigenvektoren, kannst du sie in eine Diagonalmatrix „zerlegen“.\n\n**Die Idee**\nDu schreibst $n$ Eigenvektoren $\\mathbf{x}_1,\\dots,\\mathbf{x}_n$ als Spalten in die Matrix $S$. Dann ist Spalte $j$ von $AS$ gleich $A\\mathbf{x}_j = \\lambda_j \\mathbf{x}_j$. Daraus folgt\n$$AS = S\\Lambda, \\qquad \\Lambda = \\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n).$$\nDie Eigenwerte in $\\Lambda$ stehen dabei in **derselben Reihenfolge** wie die Eigenvektoren in $S$. Sind die Eigenvektoren linear unabhängig, ist $S$ invertierbar, und du erhältst\n$$A = S\\Lambda S^{-1}, \\qquad S^{-1}AS = \\Lambda.$$\n\n**Beispiel:** $A = \\begin{bmatrix} 6 & 1 \\\\ -12 & -1 \\end{bmatrix}$ hat die Eigenwerte 3 und 2 mit den Eigenvektoren $(1,-3)$ und $(1,-4)$. Daraus ergibt sich\n$$S = \\begin{bmatrix} 1 & 1 \\\\ -3 & -4 \\end{bmatrix},\\quad \\Lambda = \\begin{bmatrix} 3 & 0 \\\\ 0 & 2 \\end{bmatrix},\\quad S^{-1} = \\begin{bmatrix} 4 & 1 \\\\ -3 & -1 \\end{bmatrix}.$$\n\n**Wann geht das? (über ℝ)**\n1. Das charakteristische Polynom muss in **reelle** Linearfaktoren zerfallen. Eine Drehung wie bei B aus dem letzten Ziel scheidet also aus.\n2. Für jeden Eigenwert muss die **geometrische gleich der algebraischen Vielfachheit** sein.\n3. Daraus folgt: Sind alle $n$ Eigenwerte verschieden, ist $A$ automatisch diagonalisierbar, denn Eigenvektoren zu verschiedenen Eigenwerten sind linear unabhängig.\n\nWichtig: **Diagonalisierbar und invertierbar sind zwei verschiedene Fragen!**\n\n---\n\n**Deine Aufgabe:**\n\n**Teil 1:** Diagonalisiere\n$$A = \\begin{bmatrix} 4 & -2 \\\\ 1 & 1 \\end{bmatrix}.$$\nBestimme die Eigenwerte und Eigenvektoren, stelle $S$ und $\\Lambda$ auf und berechne $S^{-1}$. Prüfe dann $AS = S\\Lambda$ oder $S\\Lambda S^{-1} = A$.\n\n**Teil 2:** Entscheide für jede Matrix, ob sie über ℝ diagonalisierbar ist, und begründe es kurz. Gib jeweils auch an, ob sie invertierbar ist.\n$$D_1 = \\begin{bmatrix} 2 & 4 \\\\ 1 & 2 \\end{bmatrix},\\qquad D_2 = \\begin{bmatrix} 3 & 1 \\\\ -1 & 1 \\end{bmatrix},\\qquad D_3 = \\begin{bmatrix} 1 & -2 \\\\ 1 & 1 \\end{bmatrix}$$\n\nDu kannst gern auch erst einmal nur Teil 1 schicken."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 7
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 23.8,
+        "learner": 4.2
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Teil 1: A = [[4, −2], [1, 1]]**\n\nSpur = 5, Det = 4·1 − (−2)·1 = 6. Das Polynom ist λ² − 5λ + 6 = (λ − 2)(λ − 3), die Eigenwerte sind also 2 und 3.\n\n- λ = 2: A − 2I = [[2, −2], [1, −1]]. Aus x − y = 0 folgt x = y, ein Eigenvektor ist (1, 1).\n- λ = 3: A − 3I = [[1, −2], [1, −2]]. Aus x − 2y = 0 folgt x = 2y, ein Eigenvektor ist (2, 1).\n\nProben: A(1,1) = (2, 2) = 2·(1,1) ✓ und A(2,1) = (8−2, 2+1) = (6, 3) = 3·(2,1) ✓.\n\nS = [[1, 2], [1, 1]], Λ = [[2, 0], [0, 3]]. Die Reihenfolge passt: Spalte 1 gehört zu 2, Spalte 2 zu 3.\n\ndet S = 1 − 2 = −1, also S⁻¹ = (1/(−1))·[[1, −2], [−1, 1]] = [[−1, 2], [1, −1]].\nProbe: S·S⁻¹ = [[−1+2, 2−2], [−1+1, 2−1]] = I ✓.\n\nKontrolle von AS = SΛ:\n- AS = [[4−2, 8−2], [1+1, 2+1]] = [[2, 6], [2, 3]]\n- SΛ = [[1·2, 2·3], [1·2, 1·3]] = [[2, 6], [2, 3]] ✓\n\nAlso gilt A = SΛS⁻¹.\n\n**Teil 2**\n\n**D₁ = [[2, 4], [1, 2]]:** Spur 4, Det 4 − 4 = 0. Das Polynom ist λ² − 4λ = λ(λ − 4), die Eigenwerte sind 0 und 4. Sie sind verschieden, also ist D₁ diagonalisierbar. Wegen det = 0 (Eigenwert 0) ist D₁ **nicht invertierbar**.\n\n**D₂ = [[3, 1], [−1, 1]]:** Spur 4, Det 3 + 1 = 4. Das Polynom ist (λ − 2)², der Eigenwert 2 ist doppelt. D₂ − 2I = [[1, 1], [−1, −1]] hat Rang 1, die geometrische Vielfachheit ist also 1 < 2. (Außerdem ist D₂ ≠ 2I.) D₂ ist **nicht diagonalisierbar**, aber **invertierbar**, weil det = 4 ≠ 0.\n\n**D₃ = [[1, −2], [1, 1]]:** Spur 2, Det 1 + 2 = 3. Das Polynom ist λ² − 2λ + 3 = (λ − 1)² + 2 und hat keine reelle Nullstelle. D₃ ist über ℝ **nicht diagonalisierbar**, aber **invertierbar**, weil det = 3 ≠ 0.\n\nZusammengefasst zeigen D₁ und D₂, dass diagonalisierbar und invertierbar unabhängig voneinander sind: D₁ ist diagonalisierbar, aber nicht invertierbar, D₂ ist invertierbar, aber nicht diagonalisierbar.\n\nStimmt das so? Eine Frage dazu: Wenn ich bei A die Eigenvektoren vertausche, also S = [[2, 1], [1, 1]] nehme, muss ich dann Λ = diag(3, 2) setzen? Ist die Zerlegung dann trotzdem gültig?",
+      "coach": [
+        "Ja, das stimmt alles. Diese Aufgabe ist sehr sauber gelöst:\n\n- **Teil 1:** Eigenwerte, Eigenvektoren, $S$, $\\Lambda$ und $S^{-1}$ sind richtig. Du hast auf die passende Reihenfolge geachtet und alles mit Proben abgesichert ($S S^{-1} = I$ und $AS = S\\Lambda$). Genau so soll es sein.\n- **Teil 2:** Alle drei Entscheidungen und Begründungen sind richtig. Bei $D_2$ ist die Begründung über den Rang von $D_2 - 2I$ der richtige Weg. Deine Zusammenfassung trifft den Kern: Diagonalisierbarkeit und Invertierbarkeit sind voneinander unabhängig.\n\n**Zu deiner Frage:** Ja, die Zerlegung ist auch mit vertauschten Spalten gültig. Mit $S = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$ musst du $\\Lambda = \\operatorname{diag}(3, 2)$ setzen, denn Spalte $j$ von $S$ gehört immer zum Diagonaleintrag $j$ von $\\Lambda$. $S^{-1}$ ändert sich dabei natürlich mit. Das Produkt $S\\Lambda S^{-1}$ ergibt trotzdem wieder dasselbe $A$. Genauso darfst du jeden Eigenvektor mit einer Zahl ≠ 0 skalieren. Die Zerlegung ist also nicht eindeutig. Eindeutig ist nur die Zuordnung „Eigenvektor ↔ Eigenwert“.\n\nBisher hattest du nur 2×2-Matrizen. Zwei Teile des Lernziels fehlen noch: ein **mehrfacher Eigenwert, der trotzdem genug Eigenvektoren hat**, und der **umgekehrte Weg** von der Eigenbasis zur Matrix.\n\n**Nächste Aufgabe:**\n\n**Teil A:** Untersuche\n$$M = \\begin{bmatrix} 3 & 0 & 1 \\\\ 0 & 3 & 2 \\\\ 0 & 0 & 1 \\end{bmatrix}.$$\nBestimme die Eigenwerte mit ihren algebraischen Vielfachheiten und für jeden Eigenwert den Eigenraum über den Rang von $M - \\lambda I$. Entscheide, ob $M$ diagonalisierbar ist. Falls ja, gib ein passendes $S$ und $\\Lambda$ an und prüfe die Zuordnung spaltenweise mit $M\\mathbf{x}_j = \\lambda_j \\mathbf{x}_j$. $S^{-1}$ musst du nicht berechnen.\n\n**Teil B:** Gesucht ist eine 2×2-Matrix $B$, für die $(1,1)$ ein Eigenvektor zum Eigenwert **3** und $(2,1)$ ein Eigenvektor zum Eigenwert **2** ist. Die Eigenwerte sind also gegenüber $A$ aus Teil 1 vertauscht. Berechne $B$ und vergleiche es mit $A$: Was haben beide Matrizen gemeinsam, was unterscheidet sie?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 19.1,
+        "learner": 13.8
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Teil A: M = [[3,0,1],[0,3,0+2... ]]**\n\nM ist obere Dreiecksmatrix, die Eigenwerte stehen also auf der Diagonale: 3, 3, 1. Der Eigenwert 3 hat algebraische Vielfachheit 2, der Eigenwert 1 hat Vielfachheit 1.\n\n- λ = 3: M − 3I = [[0,0,1],[0,0,2],[0,0,−2]]. Alle Zeilen sind Vielfache von (0,0,1), also Rang 1. Die geometrische Vielfachheit ist 3 − 1 = 2. Aus z = 0 folgt der Eigenraum span{(1,0,0), (0,1,0)}.\n- λ = 1: M − I = [[2,0,1],[0,2,2],[0,0,0]] hat Rang 2, die geometrische Vielfachheit ist also 1. Aus 2x + z = 0 und 2y + 2z = 0 folgt mit z = −2 der Vektor (1, 2, −2).\n\nBei beiden Eigenwerten ist geometrische gleich algebraische Vielfachheit, also ist M diagonalisierbar.\n\nS = [[1,0,1],[0,1,2],[0,0,−2]], Λ = diag(3, 3, 1)\n\nProben spaltenweise:\n- M(1,0,0) = (3,0,0) = 3·(1,0,0) ✓\n- M(0,1,0) = (0,3,0) = 3·(0,1,0) ✓\n- M(1,2,−2) = (3−2, 6−4, −2) = (1,2,−2) = 1·(1,2,−2) ✓\n\nAußerdem ist det S = 1·1·(−2) = −2 ≠ 0. Die drei Eigenvektoren sind also linear unabhängig und S ist invertierbar.\n\n**Teil B**\n\nIch nehme S = [[1,2],[1,1]] (Spalte 1 = (1,1) zu Eigenwert 3, Spalte 2 = (2,1) zu Eigenwert 2) und Λ = diag(3, 2).\n\ndet S = −1, also S⁻¹ = [[−1,2],[1,−1]].\n\nSΛ = [[3,4],[3,2]]\n\nB = SΛS⁻¹ = [[3,4],[3,2]]·[[−1,2],[1,−1]] = [[−3+4, 6−4],[−3+2, 6−2]] = [[1,2],[−1,4]]\n\nProbe:\n- B(1,1) = (1+2, −1+4) = (3,3) = 3·(1,1) ✓\n- B(2,1) = (2+2, −2+4) = (4,2) = 2·(2,1) ✓\n- Spur 5 und Det 4 + 2 = 6 passen zu den Eigenwerten 3 und 2 ✓\n\n**Vergleich mit A = [[4,−2],[1,1]]**\n\nGemeinsam haben beide:\n- dieselben Eigenwerte 2 und 3 und damit dasselbe charakteristische Polynom (Spur 5, Det 6)\n- dieselben zwei Eigenrichtungen, span{(1,1)} und span{(2,1)}\n- dieselbe Matrix S und dieselbe Diagonalmatrix Λ bis auf die Reihenfolge, beide sind diagonalisierbar\n\nDer Unterschied ist die Zuordnung: Bei A gehört (1,1) zu 2 und (2,1) zu 3. Bei B ist es umgekehrt. Deshalb sind A und B verschiedene Matrizen, obwohl Eigenwerte und Eigenrichtungen gleich sind. Das zeigt, dass die Matrix durch die Eigenwerte allein nicht festgelegt ist, sondern erst durch die Zuordnung Eigenvektor ↔ Eigenwert.\n\nStimmt das so? Eine Frage: Ist B auch dann eindeutig, wenn ich die Eigenvektoren skaliere, etwa (2,2) statt (1,1)? Ich vermute ja, weil sich S⁻¹ dann entsprechend mitändert.",
+      "coach": [
+        "Ja, das stimmt alles:\n\n- **Teil A:** Du hast die Eigenwerte direkt von der Dreiecksmatrix abgelesen und die Vielfachheiten richtig gezählt. Die Eigenräume hast du korrekt über den Rang bestimmt. Die Entscheidung „diagonalisierbar, weil geometrische = algebraische Vielfachheit bei jedem Eigenwert“ ist genau richtig begründet. Spaltenweise Probe und det S ≠ 0 runden das ab. Hier hat der doppelte Eigenwert 3 eine ganze Ebene als Eigenraum, also genug Richtungen.\n- **Teil B:** $B = \\begin{bmatrix} 1 & 2 \\\\ -1 & 4 \\end{bmatrix}$ ist richtig. Dein Vergleich mit A trifft den Kern: Erst die Zuordnung Eigenvektor ↔ Eigenwert legt die Matrix fest.\n\nInsgesamt hast du gezeigt, dass du Matrizen diagonalisieren kannst, Diagonalisierbarkeit in allen typischen Fällen sicher entscheidest und den umgekehrten Weg beherrschst. **Nach meiner Einschätzung beherrschst du dieses Lernziel jetzt, und es ist gespeichert.** 🎉\n\n**Zu deiner Frage:** Ja, deine Vermutung stimmt, B bleibt eindeutig. Skalierst du die Eigenvektoren, wird $S$ zu $SD$ mit einer invertierbaren Diagonalmatrix $D$, z. B. $D = \\operatorname{diag}(2, 1)$ für $(2,2)$ statt $(1,1)$. Dann gilt\n$$(SD)\\,\\Lambda\\,(SD)^{-1} = S\\,D\\Lambda D^{-1}\\,S^{-1} = S\\Lambda S^{-1},$$\ndenn Diagonalmatrizen kommutieren miteinander, also ist $D\\Lambda D^{-1} = \\Lambda$. Die Skalierung hebt sich durch das veränderte $S^{-1}$ genau wieder auf. Eigenvektoren sind eben nur als **Richtungen** festgelegt.\n\nWie geht es weiter? Aus dieser Einheit ist gerade **1 Karteikarte** fällig, die du zuerst wiederholen könntest. Danach wäre das nächste Thema **„Matrixpotenzen durch Diagonalisierung berechnen“** dran. Möchtest du mit der Karteikarte weitermachen, oder hast du erst noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c2835cd9-1fa9-572f-b063-16375517c62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 14.3,
+        "learner": 14.6
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Pause! Heute hast du zwei Lernziele geschafft, und beide sind gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis bald! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 1.6
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Willkommen zurück! In deiner Einheit ist gerade **1 Karteikarte** zur Wiederholung fällig.\n\nWie möchtest du weitermachen?\n\n1. **Erst die fällige Karteikarte wiederholen.** Das dauert nur kurz.\n2. **Direkt mit dem nächsten Thema anfangen:** *Matrixpotenzen durch Diagonalisierung berechnen*. Hier geht es darum, wie du mit $A = S\\Lambda S^{-1}$ Potenzen wie $A^k$ schnell ausrechnest. An den Eigenwerten siehst du außerdem, ob $A^k$ mit wachsendem $k$ gegen die Nullmatrix geht.\n\nSag mir einfach, was du lieber machen willst."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c2835cd9-1fa9-572f-b063-16375517c62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich fange gern mit der fälligen Karteikarte an, das dauert ja nur kurz. Danach würde ich mit dem Thema „Matrixpotenzen durch Diagonalisierung berechnen“ weitermachen.",
+      "coach": [
+        "Die Karteikarte ist bereit. Sie wird im eigenen Kartenfenster angezeigt, dort kannst du sie auch bewerten.\n\nSag Bescheid, wenn du fertig bist. Dann machen wir mit **Matrixpotenzen durch Diagonalisierung berechnen** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "36768484-4bb8-5066-9e16-2763bfff1d22",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 4.4,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Die Karteikarte habe ich fertig bewertet. Jetzt bin ich bereit für „Matrixpotenzen durch Diagonalisierung berechnen“. Du kannst gern mit der Erklärung oder einem Beispiel anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Matrixpotenzen durch Diagonalisierung berechnen\n\n## Die Idee\n\nDu kannst schon $A = S\\Lambda S^{-1}$ aufstellen. Genau das macht Potenzen einfach.\n\n**1. Was mit den Eigenwerten passiert**\nWenn $A\\mathbf{x} = \\lambda\\mathbf{x}$ gilt, dann ist\n$$A^2\\mathbf{x} = A(\\lambda\\mathbf{x}) = \\lambda^2\\mathbf{x}, \\qquad A^k\\mathbf{x} = \\lambda^k\\mathbf{x}.$$\nDie Eigenvektoren bleiben also dieselben, und die Eigenwerte werden potenziert. Für die Inverse gilt das Gleiche mit $\\frac{1}{\\lambda}$: $A^{-1}\\mathbf{x} = \\frac{1}{\\lambda}\\mathbf{x}$. Eine invertierbare Matrix hat deshalb nie den Eigenwert $0$.\n\n**2. Die Matrixform**\nWenn du die Faktoren hintereinander schreibst, kürzt sich jedes innere $S^{-1}S$ weg:\n$$A^k = (S\\Lambda S^{-1})(S\\Lambda S^{-1})\\cdots(S\\Lambda S^{-1}) = S\\,\\Lambda^k\\,S^{-1}.$$\nStatt $k$-mal eine volle Matrix zu multiplizieren, potenzierst du nur die Diagonaleinträge.\n\n**3. Beispiel**\nNimm $A = \\begin{bmatrix} 6 & 1 \\\\ -12 & -1 \\end{bmatrix}$ mit $S = \\begin{bmatrix} 1 & 1 \\\\ -3 & -4 \\end{bmatrix}$, $\\Lambda = \\begin{bmatrix} 3 & 0 \\\\ 0 & 2 \\end{bmatrix}$ und $S^{-1} = \\begin{bmatrix} 4 & 1 \\\\ -3 & -1 \\end{bmatrix}$. Dann ist\n$$A^k = \\begin{bmatrix} 4 \\cdot 3^k - 3 \\cdot 2^k & 3^k - 2^k \\\\ -12 \\cdot 3^k + 12 \\cdot 2^k & -3 \\cdot 3^k + 4 \\cdot 2^k \\end{bmatrix}.$$\nDer Eintrag $(1,2)$ von $A^3$ ist zum Beispiel $27 - 8 = 19$.\n\n**4. Wohin gehen die Potenzen?**\n$S$ und $S^{-1}$ bleiben fest, nur $\\Lambda^k$ ändert sich. Daraus folgt:\n- **Alle $|\\lambda| < 1$:** $A^k$ geht gegen die Nullmatrix.\n- **Ein $|\\lambda| > 1$:** Entlang dieses Eigenvektors wachsen die Potenzen.\n- **Ein $\\lambda = 1$:** Dieser Anteil bleibt erhalten, und es gibt einen Grenzwert, der nicht null ist.\n\nFür $\\frac14 A$ sind die Eigenwerte zum Beispiel $\\frac34$ und $\\frac12$, also gehen die Potenzen gegen null. Für $\\frac13 A$ sind sie $1$ und $\\frac23$. Dann nähern sich die Potenzen $S\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}S^{-1} = \\begin{bmatrix} 4 & 1 \\\\ -12 & -3 \\end{bmatrix}$.\n\n---\n\n## Jetzt du\n\nGegeben ist\n$$A = \\begin{bmatrix} 7 & -3 \\\\ 6 & -2 \\end{bmatrix}, \\quad S = \\begin{bmatrix} 1 & 1 \\\\ 1 & 2 \\end{bmatrix}, \\quad \\Lambda = \\begin{bmatrix} 4 & 0 \\\\ 0 & 1 \\end{bmatrix}, \\quad S^{-1} = \\begin{bmatrix} 2 & -1 \\\\ -1 & 1 \\end{bmatrix}.$$\n\na) Welche Eigenwerte haben $A^3$ und $A^{-1}$?\nb) Berechne $A^k = S\\Lambda^k S^{-1}$ allgemein und gib damit $A^2$ an.\nc) Für welche Zahlen $c$ gehen die Potenzen $(cA)^k$ gegen die Nullmatrix? Was passiert bei $c = \\frac14$? Gib dort die Grenzmatrix an.\n\nDu kannst gern Teil für Teil antworten. Wenn du irgendwo hängst, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c2835cd9-1fa9-572f-b063-16375517c62b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 30.9,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Spur 5 und Det −14 + 18 = 4 ergeben λ² − 5λ + 4 = (λ−4)(λ−1), also Eigenwerte 4 und 1. Das passt zu S: A(1,1) = (4,4) = 4·(1,1) und A(1,2) = (7−6, 6−4) = (1,2) = 1·(1,2). ✓\n\n- A³ hat die Eigenwerte 4³ = 64 und 1³ = 1, mit denselben Eigenvektoren.\n- A⁻¹ hat die Eigenwerte 1/4 und 1. A ist invertierbar, denn det = 4 ≠ 0.\n\n**b)** Es ist Λᵏ = diag(4ᵏ, 1).\n\nSΛᵏ = [[4ᵏ, 1], [4ᵏ, 2]]\n\nAᵏ = SΛᵏS⁻¹ = [[4ᵏ, 1], [4ᵏ, 2]] · [[2, −1], [−1, 1]]\n= [[2·4ᵏ − 1, 1 − 4ᵏ], [2·4ᵏ − 2, 2 − 4ᵏ]]\n\nProben:\n- k = 1: [[7, −3], [6, −2]] = A ✓\n- k = 0: [[1, 0], [0, 1]] = I ✓\n\nFür k = 2 ist 4² = 16, also\nA² = [[31, −15], [30, −14]].\n\nDirekte Kontrolle: Zeile 1 ergibt 7·7 + (−3)·6 = 31 und 7·(−3) + (−3)·(−2) = −15. Zeile 2 ergibt 6·7 + (−2)·6 = 30 und 6·(−3) + (−2)·(−2) = −14. ✓\n\n**c)** cA hat die Eigenwerte 4c und c, und (cA)ᵏ = S·diag((4c)ᵏ, cᵏ)·S⁻¹. Die Potenzen gehen genau dann gegen die Nullmatrix, wenn |4c| < 1 und |c| < 1 gilt. Das ist äquivalent zu **|c| < 1/4**.\n\nFür c = 1/4 sind die Eigenwerte 1 und 1/4. Der Eintrag (1/4)ᵏ geht gegen 0, der Eintrag 1ᵏ bleibt 1. Die Potenzen nähern sich also\n\nS·[[1, 0], [0, 0]]·S⁻¹ = (1,1)ᵀ · (2, −1) = [[2, −1], [2, −1]].\n\nProbe: Diese Grenzmatrix G erfüllt G·(1,1) = (1,1), denn 2 − 1 = 1. Außerdem ist G·(1,2) = (0,0), denn 2 − 2 = 0. Das passt zu den Eigenwerten 1 und 0.\n\nBei c = −1/4 wäre ein Eigenwert −1. Dann springt (−1)ᵏ zwischen 1 und −1, und die Potenzen konvergieren nicht. Stimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles, und zwar sauber durchgerechnet.\n\n- **a)** Die Eigenwerte 4 und 1 hast du über Spur und Determinante gefunden und an $S$ geprüft. Daraus folgen 64 und 1 für $A^3$ sowie $\\frac14$ und 1 für $A^{-1}$. Der Hinweis $\\det A = 4 \\neq 0$ für die Invertierbarkeit passt.\n- **b)** $A^k = \\begin{bmatrix} 2\\cdot4^k-1 & 1-4^k \\\\ 2\\cdot4^k-2 & 2-4^k\\end{bmatrix}$ ist richtig. Die Proben mit $k=0$ und $k=1$ sind eine gute Gewohnheit. $A^2$ hast du sogar zweimal unabhängig bestätigt.\n- **c)** Die Bedingung $|c| < \\frac14$ stimmt. Auch die Grenzmatrix $\\begin{bmatrix} 2 & -1 \\\\ 2 & -1 \\end{bmatrix}$ als $(1,1)^T(2,-1)$ ist richtig, und deine Probe mit den Eigenvektoren zeigt gutes Verständnis. Auch die Zusatzüberlegung zu $c = -\\frac14$ trifft zu. Der Anteil entlang $(1,1)$ wechselt in jedem Schritt das Vorzeichen. Gerade Potenzen nähern sich $G$, ungerade Potenzen $-G$, also gibt es keinen gemeinsamen Grenzwert.\n\nDamit hast du in meiner Einschätzung das Lernziel **„Matrixpotenzen durch Diagonalisierung berechnen“ gemeistert**, und es ist gespeichert. 🎉\n\nAls Nächstes käme das Thema **Differenzengleichungen $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ lösen**. Dort nutzt du genau das, was du gerade gemacht hast, um Folgen wie $y_{k+2} = a\\,y_{k+1} + b\\,y_k$ zu lösen.\n\nWollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 12,
+        "learner": 12.2
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das war verständlich erklärt. Ja, ich habe heute noch Zeit und möchte gern mit dem nächsten Thema „Differenzengleichungen u_{k+1} = A u_k lösen“ weitermachen. Du kannst gern mit der Erklärung oder einem Beispiel anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Differenzengleichungen $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ lösen\n\n## Die Idee\n\n**1. Jeder Schritt ist eine Multiplikation mit $A$**\nAus $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ folgt direkt $\\mathbf{u}_k = A^k\\mathbf{u}_0$. Das kannst du mit $A^k = S\\Lambda^kS^{-1}$ ausrechnen. Noch übersichtlicher geht es über die Eigenvektoren:\n\n- Schreibe den Anfangswert als Kombination der Eigenvektoren: $\\mathbf{u}_0 = c_1\\mathbf{x}_1 + c_2\\mathbf{x}_2$, also $\\mathbf{c} = S^{-1}\\mathbf{u}_0$.\n- Jeder Schritt multipliziert jeden Eigenvektor-Anteil mit seinem eigenen Eigenwert:\n$$\\mathbf{u}_k = c_1\\lambda_1^k\\mathbf{x}_1 + c_2\\lambda_2^k\\mathbf{x}_2.$$\n\n**2. Zahlenfolgen werden zu Vektoren**\nEine Rekursion $y_{k+2} = a\\,y_{k+1} + b\\,y_k$ machst du zu einem System erster Ordnung. Dazu nimmst du $\\mathbf{u}_k = (y_{k+1}, y_k)$ und die triviale Zusatzgleichung $y_{k+1} = y_{k+1}$:\n$$\\begin{bmatrix} y_{k+2} \\\\ y_{k+1} \\end{bmatrix} = \\begin{bmatrix} a & b \\\\ 1 & 0 \\end{bmatrix}\\begin{bmatrix} y_{k+1} \\\\ y_k \\end{bmatrix}.$$\nDie charakteristische Gleichung ist dann $\\lambda^2 - a\\lambda - b = 0$, also genau die Koeffizienten der Rekursion.\n\n**3. Beispiel**\nNimm $y_{k+2} = 8y_{k+1} - 15y_k$ mit $y_0 = 0$ und $y_1 = 1$. Die Folge lautet $0, 1, 8, 49, 272, \\dots$\n- Matrix $\\begin{bmatrix} 8 & -15 \\\\ 1 & 0\\end{bmatrix}$, charakteristische Gleichung $\\lambda^2 - 8\\lambda + 15 = (\\lambda-5)(\\lambda-3)$.\n- Eigenvektoren: $(5,1)$ zu $\\lambda = 5$ und $(3,1)$ zu $\\lambda = 3$. Bei dieser Matrixform ist der Eigenvektor immer $(\\lambda, 1)$.\n- Anfangswert: $\\mathbf{u}_0 = (1, 0) = \\tfrac12(5,1) - \\tfrac12(3,1)$.\n- Lösung: $\\mathbf{u}_k = \\tfrac{5^k}{2}(5,1) - \\tfrac{3^k}{2}(3,1)$. Die zweite Komponente liefert $y_k = \\dfrac{5^k - 3^k}{2}$.\n\n**4. Wachstum**\nFür große $k$ dominiert der Eigenwert mit dem größten Betrag, sofern sein Koeffizient nicht null ist. Hier ist das $5$, also gilt $y_{k+1}/y_k \\to 5$. Hätte man aber mit $(y_1, y_0) = (3, 1)$ gestartet, läge der Anfangswert genau auf dem zweiten Eigenvektor. Der $5^k$-Anteil wäre dann null, und es gälte $y_k = 3^k$.\n\nZwei Sonderfälle solltest du im Kopf behalten:\n- Ein **negativer** dominanter Eigenwert lässt die Vorzeichen wechseln.\n- Haben zwei Eigenwerte **den gleichen Betrag**, dominiert keiner, und du musst genauer hinschauen.\n\n---\n\n## Jetzt du\n\nGegeben ist die Rekursion $y_{k+2} = y_{k+1} + 6y_k$.\n\na) Schreib sie als $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$. Bestimme die Eigenwerte und Eigenvektoren von $A$.\nb) Löse sie für $y_0 = 0$ und $y_1 = 1$: Zerlege $\\mathbf{u}_0$ in Eigenvektoren und gib eine Formel für $y_k$ an. Prüfe die Formel an $y_2$ bis $y_4$ mit der Rekursion.\nc) Wie wächst die Lösung aus b)? Wogegen geht $y_{k+1}/y_k$? Nimm dann $y_0 = 1$: Für welches $y_1$ verschwindet der schnell wachsende Anteil, und wie sieht die Folge dann aus?\nd) Betrachte zum Schluss $y_{k+2} = 9y_k$ mit $y_0 = 0$ und $y_1 = 1$. Welche Eigenwerte gehören dazu? Wie sieht die Folge aus? Warum funktioniert die Überlegung „der größte Eigenwert dominiert“ hier nicht einfach so?\n\nAntworte gern Teil für Teil. Wenn du hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 27.2,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Mit u_k = (y_{k+1}, y_k) ist\n\nu_{k+1} = A u_k mit A = [[1, 6], [1, 0]].\n\nSpur 1 und Det −6 geben λ² − λ − 6 = (λ − 3)(λ + 2). Die Eigenwerte sind also 3 und −2. Die Eigenvektoren haben die Form (λ, 1):\n- λ = 3: x = (3, 1). Probe: A(3,1) = (3+6, 3) = (9, 3) = 3·(3,1) ✓\n- λ = −2: x = (−2, 1). Probe: A(−2,1) = (−2+6, −2) = (4, −2) = −2·(−2,1) ✓\n\n**b)** Es ist u_0 = (y_1, y_0) = (1, 0) = c₁(3,1) + c₂(−2,1).\nAus der zweiten Komponente folgt c₁ + c₂ = 0, und aus der ersten 3c₁ − 2c₂ = 1. Also ist c₂ = −c₁ und 5c₁ = 1, damit c₁ = 1/5 und c₂ = −1/5.\n\nu_k = (3^k/5)(3,1) − ((−2)^k/5)(−2,1)\n\nDie zweite Komponente liefert\n\n**y_k = (3^k − (−2)^k)/5**.\n\nProben:\n- y_0 = 0 ✓ und y_1 = (3+2)/5 = 1 ✓\n- y_2 = (9−4)/5 = 1. Die Rekursion gibt 1 + 6·0 = 1 ✓\n- y_3 = (27+8)/5 = 7. Die Rekursion gibt 1 + 6·1 = 7 ✓\n- y_4 = (81−16)/5 = 13. Die Rekursion gibt 7 + 6·1 = 13 ✓\n\n**c)** Der Eigenwert 3 hat den größten Betrag, und sein Koeffizient 1/5 ist ≠ 0. Die Lösung wächst also etwa wie 3^k/5, und y_{k+1}/y_k → 3. Der Anteil mit (−2)^k wird relativ dazu vernachlässigbar, denn (2/3)^k → 0.\n\nFür y_0 = 1 ist u_0 = (y_1, 1). Der 3^k-Anteil verschwindet genau dann, wenn u_0 ein Vielfaches von (−2, 1) ist, also bei **y_1 = −2**. Dann ist y_k = (−2)^k, die Folge lautet 1, −2, 4, −8, 16, …, und die Vorzeichen wechseln. Probe: y_2 = y_1 + 6y_0 = −2 + 6 = 4 ✓\n\n**d)** Für y_{k+2} = 9y_k ist A = [[0, 9], [1, 0]]. Das Polynom ist λ² − 9, die Eigenwerte sind also **3 und −3**, mit den Eigenvektoren (3,1) und (−3,1).\n\nAus u_0 = (1,0) = c₁(3,1) + c₂(−3,1) folgt c₁ = 1/6 und c₂ = −1/6. Damit ist y_k = (3^k − (−3)^k)/6.\n- Für gerades k ist y_k = 0.\n- Für ungerades k ist y_k = 3^k/3 = 3^{k−1}.\n\nDie Folge lautet also 0, 1, 0, 9, 0, 81, 0, …. Probe: y_3 = 9·y_1 = 9 ✓\n\nDie Überlegung „der größte Eigenwert dominiert“ funktioniert hier nicht, weil 3 und −3 denselben Betrag haben. Beide Anteile wachsen gleich schnell und löschen sich bei geraden k genau aus. Der Quotient y_{k+1}/y_k existiert deshalb nicht, weil er durch 0 teilt oder 0 ergibt. Sinnvoll ist nur der Zwei-Schritt-Quotient y_{k+2}/y_k = 9.\n\nDas ist meine Lösung zu a) bis d). Stimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles, und zwar in jedem Teil mit eigenen Proben.\n\n- **a)** Matrix $\\begin{bmatrix}1&6\\\\1&0\\end{bmatrix}$, Eigenwerte $3$ und $-2$, Eigenvektoren $(\\lambda, 1)$: alles korrekt und geprüft.\n- **b)** Die Zerlegung $c_1 = \\tfrac15$, $c_2 = -\\tfrac15$ und die Formel $y_k = \\dfrac{3^k - (-2)^k}{5}$ stimmen. Die Kontrolle von $y_2$ bis $y_4$ über die Rekursion ist genau der richtige Gegencheck.\n- **c)** Deine Begründung ist vollständig: Der größte Betrag ist 3, sein Koeffizient ist nicht null, also gilt $y_{k+1}/y_k \\to 3$. Mit $y_1 = -2$ liegt der Start auf dem Eigenvektor $(-2,1)$, und es bleibt nur $(-2)^k$ mit wechselnden Vorzeichen.\n- **d)** Das war der knifflige Teil, und du hast ihn sauber gelöst. Bei den Eigenwerten $\\pm 3$ mit gleichem Betrag löschen sich beide Anteile bei geraden $k$ aus. Deshalb gibt es keinen Ein-Schritt-Quotienten, nur $y_{k+2}/y_k = 9$.\n\nDamit hast du in meiner Einschätzung auch das Lernziel **„Differenzengleichungen $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ lösen“ gemeistert**, und es ist gespeichert. 🎉\n\nWie geht es weiter? In dieser Einheit ist gerade wieder **1 Karteikarte** fällig. Danach käme die **Abschlussaufgabe · Diagonalisierung, Potenzen und Differenzengleichungen**. Sie fasst die ganze Einheit zusammen.\n\nMöchtest du mit der Karteikarte weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+            "savedMastery": 1,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "dc55633a-5072-5bd5-9984-92e5af51e151"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 15.5
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das war verständlich erklärt, besonders der Fall d) mit den gleich großen Beträgen. Ja, ich habe heute noch Zeit und möchte gern weitermachen. Ich fange gern mit der fälligen Karteikarte an, das dauert ja nur kurz. Danach würde ich mit der Abschlussaufgabe „Diagonalisierung, Potenzen und Differenzengleichungen“ weitermachen.",
+      "coach": [
+        "Die Karteikarte ist bereit. Sie erscheint wieder im eigenen Kartenfenster, dort kannst du sie auch bewerten.\n\nSag Bescheid, wenn du fertig bist. Dann starten wir die **Abschlussaufgabe · Diagonalisierung, Potenzen und Differenzengleichungen**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "36768484-4bb8-5066-9e16-2763bfff1d22",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 13,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 4.2,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Karteikarte habe ich fertig bewertet. Jetzt bin ich bereit für die Abschlussaufgabe „Diagonalisierung, Potenzen und Differenzengleichungen“. Du kannst sie gern stellen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Diagonalisierung, Potenzen und Differenzengleichungen\n\nSo läuft die Abschlussaufgabe ab: wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie **einmal komplett** ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Es gibt keine Zeitvorgabe, und du kannst insgesamt **höchstens 20 Punkte** erreichen. Falls du hängenbleibst, kannst du abgeben, was du hast, oder die Aufgabe ohne Bewertung beenden.\n\n---\n\n**1.** Die Matrix $R = \\frac{1}{13}\\begin{bmatrix} 5 & -12 \\\\ 12 & 5 \\end{bmatrix}$ dreht die Ebene um $\\mathbf{0}$. Entscheide und begründe ohne Rechnung, ob die Drehung einen reellen Eigenvektor hat. Prüfe das Ergebnis anschließend mit der charakteristischen Gleichung.\n\nGegeben sei $M_t = \\begin{bmatrix} 1 & t \\\\ 9 & 7 \\end{bmatrix}$.\n- Für welches $t$ hat $M_t$ einen mehrfachen Eigenwert, und wie groß ist seine algebraische Vielfachheit?\n- Bestimme für dieses $t$ alle Eigenvektoren von $M_t$ und die geometrische Vielfachheit des Eigenwerts.\n- Gib eine $2 \\times 2$-Matrix mit demselben Eigenwert und algebraischer und geometrischer Vielfachheit $2$ an. Begründe, warum sie die einzige ist.\n- Gib schließlich eine $2 \\times 2$-Matrix an, die weder eine Dreiecksmatrix noch ein Vielfaches von $I$ ist und den Eigenwert $1$ mit algebraischer Vielfachheit $2$ und geometrischer Vielfachheit $1$ hat. Begründe deine Wahl.\n\nVergleiche die beiden verschiedenen Hindernisse für eine reelle Eigenbasis bei der Drehung und der Parametermatrix anhand deiner Ergebnisse.\n\n**2.** Diagonalisiere $A = \\begin{bmatrix} -3 & -2 \\\\ 15 & 8 \\end{bmatrix}$. Gib $S$ und $\\Lambda$ an.\n- Prüfe an $A$ für beide Spalten von $S$ die Zuordnung zum jeweiligen Eigenwert. Verwende für diese Prüfung kein $S^{-1}$.\n- Gib eine zweite Eigenvektormatrix für dasselbe $A$ an, indem du die Spalten deiner Matrix $S$ vertauschst oder mindestens eine mit einem Faktor ungleich null und eins skalierst. Gib das zugehörige $\\Lambda$ an.\n- Konstruiere die $2 \\times 2$-Matrix mit Eigenwert $1$ zum Eigenvektor $(6, 1)$ und Eigenwert $3$ zum Eigenvektor $(4, 1)$.\n- Kannst du $M_t$ aus Teilaufgabe 1 für das dort gefundene $t$ diagonalisieren? Kannst du $\\begin{bmatrix} 1 & 2 \\\\ 3 & 1 \\end{bmatrix}$ diagonalisieren? Begründe beide Entscheidungen.\n\n**3.** Gib für die Matrix $A$ aus Teilaufgabe 2 die Eigenwerte und Eigenvektoren von $A^3$ und $A^{-1}$ an, ohne diese Matrizen auszurechnen, und begründe dein Ergebnis.\n\nMultipliziere in dieser ganzen Teilaufgabe $A$ nicht mit sich selbst, um ein Ergebnis zu gewinnen. Das gilt auch für die Darstellung von $A^k$ und den Eintrag von $A^5$. Eine zusätzliche Probe durch Multiplizieren ist erlaubt, zählt aber nicht als Herleitung.\n- Leite eine konkrete Matrixdarstellung für $A^k$ für jede ganze Zahl $k \\geq 0$ her. Gib dabei alle Matrixfaktoren konkret an, auch eine gegebenenfalls verwendete Inverse.\n- Bestimme den Eintrag $(1, 2)$ von $A^5$.\n- Für welche Zahlen $c$ geht $(cA)^k$ bei wachsendem $k$ gegen die Nullmatrix, und warum?\n- Erkläre für das positive $c$ am Rand, wie sich beide Eigenanteile verhalten. Bestimme damit die Grenzmatrix von $(cA)^k$.\n\n**4.** Die Zahlen $y_0 = 1$, $y_1 = 0$ und $y_{k+2} = -3y_{k+1} + 18y_k$ liefern $y_2 = 18$, $y_3 = -54$ und so weiter.\n- Schreib die Rekursion als $\\mathbf{u}_{k+1} = G\\mathbf{u}_k$ mit einem Vektor $\\mathbf{u}_k$ und einer $2 \\times 2$-Matrix $G$.\n- Schreib $\\mathbf{u}_0$ als Linearkombination von Eigenvektoren von $G$.\n- Erkläre, wie die beiden Eigenanteile deines Anfangszustands die Formel für $y_k$ für jedes $k$ liefern, und berechne $y_{10}$ ohne die Rekursion. Dafür genügt ein exakter Ausdruck mit Potenzen.\n- Um welchen Faktor wächst $|y_k|$ bei großem $k$ ungefähr je Schritt, und warum?\n- Lass $y_0 = 1$ unverändert. Für welches $y_1$ wächst die Folge von Anfang an in jedem Schritt um denselben positiven Faktor? Begründe, warum nur dieser Wert infrage kommt.\n\n---\n\n**Hinweise zur Bewertung:**\n- Begründe deine Antworten anhand der konkreten Daten und schreib deinen Rechenweg auf.\n- Gleichwertige richtige Wege und Schreibweisen bekommen dieselben Punkte wie die Musterlösung, außer die Aufgabe verlangt ausdrücklich einen bestimmten Weg.\n- Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler kostet höchstens 0,5 Punkte, wenn der fachliche Kern erkennbar richtig ist. Der Abzug gilt nur für den Schritt, in dem der Fehler entsteht.\n- Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, bekommen ihre vollen Punkte, solange der Fehler die weitere Arbeit nicht wesentlich vereinfacht.\n- Hältst du ausdrücklich an einem fachlichen Irrtum fest, verlierst du die Punkte jedes Schritts, der darauf aufbaut.\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "dc55633a-5072-5bd5-9984-92e5af51e151"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 15
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 23.7,
+        "learner": 3
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nR ist eine Drehung mit cos φ = 5/13 und sin φ = 12/13. Der Winkel ist kein Vielfaches von π, also wird jeder Vektor ≠ 0 von seiner Geraden weggedreht. R hat deshalb keinen reellen Eigenvektor.\n\nPrüfung: Spur = 10/13, Det = (25+144)/169 = 1. Das Polynom ist λ² − (10/13)λ + 1 = (λ − 5/13)² + 144/169. Es ist immer > 0 und hat keine reelle Nullstelle. ✓\n\n**M_t = [[1,t],[9,7]]**\n\n- Spur 8, Det 7 − 9t, also λ² − 8λ + (7 − 9t). Ein doppelter Eigenwert verlangt Diskriminante 0: 64 − 4(7 − 9t) = 0, also 16 = 7 − 9t und t = −1.\n- Dann ist Det = 16 und das Polynom (λ − 4)². Der Eigenwert 4 hat algebraische Vielfachheit 2.\n- M₋₁ − 4I = [[−3,−1],[9,3]] hat Rang 1, die zweite Zeile ist das (−3)-Fache der ersten. Die geometrische Vielfachheit ist also 2 − 1 = 1.\n- Aus −3x − y = 0 folgt y = −3x. Die Eigenvektoren sind alle Vielfachen s·(1,−3) mit s ≠ 0.\n- Probe: M₋₁(1,−3) = (1+3, 9−21) = (4,−12) = 4·(1,−3) ✓\n\n**Matrix mit Eigenwert 4 und Vielfachheiten 2/2:** Das ist 4I. Wenn die geometrische Vielfachheit 2 ist, gilt Rang(A − 4I) = 0. Dann ist A − 4I = 0, also A = 4I. Deshalb ist 4I die einzige solche Matrix.\n\n**Matrix mit Eigenwert 1, algebraisch 2, geometrisch 1:** Ich wähle N = [[2,2],[−2,−2]] und H = N + I = [[3,2],[−2,−1]].\n- Spur 2, Det −3 + 4 = 1, also (λ − 1)².\n- H − I = N hat Rang 1 (Zeile 2 = −Zeile 1), die geometrische Vielfachheit ist 1.\n- Beide Nebendiagonaleinträge sind ≠ 0, also ist H keine Dreiecksmatrix. Wegen N ≠ 0 ist H ≠ I, und H ist auch kein anderes Vielfaches von I.\n\n**Vergleich der Hindernisse:** Bei der Drehung R gibt es gar keine reellen Eigenwerte, also auch keine reellen Eigenvektoren. Bei M₋₁ gibt es einen reellen Eigenwert 4, aber er ist doppelt und hat nur eine Eigengerade. Das Polynom zerfällt, aber die Eigenvektoren reichen nicht für eine Basis.\n\n**Aufgabe 2**\n\nA = [[−3,−2],[15,8]]: Spur 5, Det −24 + 30 = 6, also λ² − 5λ + 6 = (λ − 2)(λ − 3). Die Eigenwerte sind 2 und 3.\n- λ = 2: A − 2I = [[−5,−2],[15,6]], aus 5x + 2y = 0 folgt der Eigenvektor (2,−5).\n- λ = 3: A − 3I = [[−6,−2],[15,5]], aus 3x + y = 0 folgt der Eigenvektor (1,−3).\n\nS = [[2,1],[−5,−3]], Λ = diag(2,3).\n\nZuordnung ohne S⁻¹:\n- A(2,−5) = (−6+10, 30−40) = (4,−10) = 2·(2,−5) ✓\n- A(1,−3) = (−3+6, 15−24) = (3,−9) = 3·(1,−3) ✓\n\n**Zweite Eigenvektormatrix:** Ich vertausche die Spalten: S' = [[1,2],[−3,−5]], Λ' = diag(3,2).\n\n**Matrix mit Eigenwert 1 zu (6,1) und Eigenwert 3 zu (4,1):**\nS = [[6,4],[1,1]], Λ = diag(1,3), det S = 2, S⁻¹ = ½·[[1,−4],[−1,6]].\nSΛ = [[6,12],[1,3]].\nB = SΛS⁻¹ = ½·[[6−12, −24+72],[1−3, −4+18]] = ½·[[−6,48],[−2,14]] = [[−3,24],[−1,7]].\nProbe: B(6,1) = (−18+24, −6+7) = (6,1) ✓ und B(4,1) = (−12+24, −4+7) = (12,3) = 3·(4,1) ✓. Spur 4 und Det −21 + 24 = 3 passen zu den Eigenwerten 1 und 3.\n\n**Diagonalisierbarkeit:**\n- M₋₁ ist nicht diagonalisierbar. Der Eigenwert 4 hat algebraisch 2, aber geometrisch nur 1, und M₋₁ ≠ 4I. Es gibt also keine zwei unabhängigen Eigenvektoren.\n- [[1,2],[3,1]] ist diagonalisierbar. Spur 2, Det 1 − 6 = −5, also λ² − 2λ − 5 mit Diskriminante 24 > 0. Es gibt zwei verschiedene reelle Eigenwerte 1 ± √6, und Eigenvektoren zu verschiedenen Eigenwerten sind unabhängig.\n\n**Aufgabe 3**\n\nAus Ax = λx folgt A³x = λ³x und A⁻¹x = (1/λ)x. A ist invertierbar, denn det A = 6 ≠ 0.\n- A³ hat die Eigenwerte 8 und 27 mit den Eigenvektoren (2,−5) und (1,−3).\n- A⁻¹ hat die Eigenwerte 1/2 und 1/3 mit denselben Eigenvektoren (2,−5) und (1,−3).\n\n**Darstellung von A^k:** Es gilt A^k = SΛ^kS⁻¹ mit\n\nS = [[2,1],[−5,−3]], Λ^k = diag(2^k, 3^k), S⁻¹ = [[3,1],[−5,−2]].\n\nDabei ist det S = −6 + 5 = −1. Probe: S·S⁻¹ = [[6−5, 2−2],[−15+15, −5+6]] = I ✓.\n\nSΛ^k = [[2·2^k, 3^k],[−5·2^k, −3·3^k]], also\n\nA^k = [[6·2^k − 5·3^k, 2·2^k − 2·3^k],[−15·2^k + 15·3^k, −5·2^k + 6·3^k]].\n\nProben: k = 0 ergibt I ✓. k = 1 ergibt [[12−15, 4−6],[−30+45, −10+18]] = [[−3,−2],[15,8]] = A ✓.\n\n**Eintrag (1,2) von A⁵:** 2·2⁵ − 2·3⁵ = 64 − 486 = −432.\n\n**Konvergenz gegen null:** cA hat die Eigenwerte 2c und 3c, und (cA)^k = S·diag((2c)^k, (3c)^k)·S⁻¹. S und S⁻¹ bleiben fest. Die Potenzen gehen genau dann gegen 0, wenn |2c| < 1 und |3c| < 1 gelten, also für |c| < 1/3.\n\n**Rand c = 1/3:** Die Eigenwerte sind 2/3 und 1. Der Anteil zu 2/3 geht wegen (2/3)^k → 0 gegen null. Der Anteil zu 1 bleibt unverändert, weil 1^k = 1 ist. Die Grenzmatrix ist\n\nG = S·diag(0,1)·S⁻¹ = (1,−3)ᵀ·(−5,−2) = [[−5,−2],[15,6]].\n\nProbe: G(1,−3) = (−5+6, 15−18) = (1,−3) ✓ und G(2,−5) = (−10+10, 30−30) = (0,0) ✓.\n\n**Aufgabe 4**\n\n**Matrixform:** Mit u_k = (y_{k+1}, y_k) ist G = [[−3,18],[1,0]]. Das Polynom ist λ² + 3λ − 18 = (λ − 3)(λ + 6). Die Eigenwerte sind 3 und −6, die Eigenvektoren (3,1) und (−6,1).\nProbe: G(3,1) = (−9+18, 3) = (9,3) = 3·(3,1) ✓ und G(−6,1) = (18+18, −6) = (36,−6) = −6·(−6,1) ✓.\n\n**Zerlegung von u₀ = (y₁,y₀) = (0,1):** Aus (0,1) = c₁(3,1) + c₂(−6,1) folgt c₁ + c₂ = 1 und 3c₁ − 6c₂ = 0. Also ist c₁ = 2c₂, damit c₂ = 1/3 und c₁ = 2/3.\n\n**Formel für y_k:** u_k = (2/3)·3^k·(3,1) + (1/3)·(−6)^k·(−6,1). Jeder Eigenanteil wird in jedem Schritt mit seinem Eigenwert multipliziert. Die zweite Komponente liefert\n\ny_k = (2/3)·3^k + (1/3)·(−6)^k = 2·3^{k−1} + (−6)^k/3.\n\nProben: y₀ = 2/3 + 1/3 = 1 ✓, y₁ = 2 − 2 = 0 ✓, y₂ = 6 + 12 = 18 ✓, y₃ = 18 − 72 = −54 ✓.\n\n**y₁₀** = 2·3⁹ + 6¹⁰/3 = 39366 + 20155392 = 20194758.\n\n**Wachstum:** Der Eigenwert mit dem größten Betrag ist −6, und sein Koeffizient 1/3 ist ≠ 0. Für große k dominiert der Anteil (−6)^k/3. Deshalb wächst |y_k| ungefähr um den Faktor 6 pro Schritt, und das Vorzeichen wechselt jedes Mal.\n\n**Gleicher positiver Faktor von Anfang an:** Das passiert, wenn u₀ = (y₁, 1) ein Eigenvektor von G zu einem positiven Eigenwert ist. Dann ist u_k = λ^k·u₀. Der einzige positive Eigenwert ist 3 mit dem Eigenvektor (3,1). Also ist y₁ = 3, und es folgt y_k = 3^k. Bei y₁ = −6 ergäbe sich der Faktor −6, der nicht positiv ist. Bei jedem anderen y₁ liegen beide Eigenanteile vor, und der Quotient ist nicht konstant.\n\nDas ist meine vollständige Abgabe zu den Aufgaben 1 bis 4.",
+      "coach": [
+        "Du hast die Abschlussaufgabe bestanden: **19,75 von 20 Punkten.** 🎉 Damit ist in meiner Einschätzung die **Abschlussaufgabe · Diagonalisierung, Potenzen und Differenzengleichungen gemeistert** und gespeichert.\n\n## Bewertung im Einzelnen\n\n**Aufgabe 1: 5 / 5**\n- **Drehung (0,5):** Die geometrische Begründung (kein Vielfaches von π, also wird jede Gerade weggedreht) und der Nachweis am Polynom über die quadratische Ergänzung sind beide da.\n- **Doppelter Eigenwert (0,25):** $t = -1$ und $\\lambda = 4$ mit algebraischer Vielfachheit 2 stimmen.\n- **Eigenraum und Vergleich (3,5):** Du zeigst Rang 1 von $M_{-1} - 4I$, alle Vielfachen $s(1,-3)$ mit $s \\neq 0$, die geometrische Vielfachheit 1 und den klaren Vergleich der beiden Hindernisse. Bei der Drehung fehlt die reelle Eigenrichtung, bei $M_{-1}$ fehlt eine zweite Eigenrichtung.\n- **$4I$ als einzige Matrix (0,25):** Die Rang-0-Begründung ist sauber.\n- **Konstruktion (0,5):** $H = \\begin{bmatrix}3&2\\\\-2&-1\\end{bmatrix}$ ist eine andere Matrix als die in der Musterlösung, aber genauso richtig. Spur 2, Determinante 1 und $H - I$ mit Rang 1 passen. Gut gewählt über $I + N$ mit nilpotentem $N$.\n\n**Aufgabe 2: 5 / 5**\n- **Diagonalisierung (0,25):** $S$ und $\\Lambda$ sind korrekt.\n- **Prüfung ohne $S^{-1}$ (3,5):** Du hast beide Spalten direkt an $A$ geprüft.\n- **Zweite Eigenvektormatrix (0,25):** Spalten vertauscht und $\\Lambda$ passend umgeordnet.\n- **Konstruktion (0,5):** $\\begin{bmatrix}-3&24\\\\-1&7\\end{bmatrix}$ ist richtig, mit Probe.\n- **Diagonalisierbarkeit (0,5):** Beide Entscheidungen sind richtig begründet: $M_{-1}$ nein (nur eine Eigenrichtung), die zweite Matrix ja (zwei verschiedene reelle Eigenwerte $1 \\pm \\sqrt6$).\n\n**Aufgabe 3: 4,75 / 5**\n- **Eigenwerte von $A^3$ und $A^{-1}$ (0,25):** 8 und 27 bzw. $\\frac12$ und $\\frac13$, mit denselben Eigenvektoren.\n- **Formel für $A^k$ (3,5):** $S^{-1}$ ist korrekt bestimmt und geprüft, $A^k$ ist vollständig hergeleitet.\n- **Eintrag $(1,2)$ von $A^5$ (0 / 0,25):** Hier steckt der einzige Fehler. $64 - 486 = -422$, nicht $-432$. Dein Ansatz ist richtig, es ist nur ein Rechenfehler bei der Subtraktion. Weil dieser Schritt nur 0,25 Punkte wert ist, geht er dadurch ganz verloren.\n- **Bedingung $|c| < \\frac13$ (0,5):** Über beide Skalierungsfaktoren richtig begründet.\n- **Grenzmatrix (0,5):** Der Anteil zu $(2,-5)$ verschwindet, der Anteil zu $(1,-3)$ bleibt, und $G = \\begin{bmatrix}-5&-2\\\\15&6\\end{bmatrix}$ stimmt.\n\n**Aufgabe 4: 5 / 5**\n- **System (0,25):** $G$ ist korrekt aufgestellt.\n- **Zerlegung des Starts (0,5):** Die Eigenvektoren und die Koeffizienten $\\frac23$ und $\\frac13$ stimmen.\n- **Formel und $y_{10}$ (3,5):** Die Formel ist über die Eigenanteile hergeleitet, und $y_{10} = 20194758$ ist richtig.\n- **Wachstum (0,25):** Faktor 6 mit wechselndem Vorzeichen, richtig begründet.\n- **Rückwärts-Frage (0,5):** $y_1 = 3$ ist die einzige Wahl. Dass du $-6$ als negativen Faktor ausdrücklich ausgeschlossen hast, war gut.\n\n**Fazit:** Eine sehr saubere und vollständige Abgabe. Deine konsequenten Proben haben fast alles abgesichert. Nur die eine Subtraktion ist durchgerutscht, eine Probe hätte vermutlich auch die gefunden.\n\n---\n\nDamit hast du die ganze Einheit **Diagonalisierung, Potenzen und Differenzengleichungen** abgeschlossen. Für das nächste Thema müsste erst ein neuer Lernbereich ausgewählt werden.\n\nHast du noch Fragen zur Aufgabe oder zur Musterlösung? Oder soll ich dir zeigen, welche Themenbereiche du als Nächstes wählen kannst?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+            "expectedStateVersion": 15,
+            "earnedPoints": 19.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+            "savedMastery": 1,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Aufgabe 3, Eintrag (1,2) von A⁵ ist falsch: −432 statt richtig −422.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 31.2,
+        "learner": 41.3
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung. Den Rechenfehler sehe ich jetzt: 2⁶ ist 64, 2·3⁵ = 486, und 64 − 486 = −422, nicht −432. Ich habe beim Subtrahieren falsch gerechnet.\n\nEine Frage habe ich noch zur Bewertung: In Aufgabe 3 steht bei 2·2⁵ − 2·3⁵ der Wert 64 − 486. Ich habe 2·2⁵ = 64 gerechnet, das stimmt ja. Hätte ich den Fehler mit einer Probe finden können, etwa über die Eigenwertform A⁵ = S Λ⁵ S⁻¹ an einem anderen Eintrag, oder wäre eine Kontrolle über die Spur von A⁵ (2⁵ + 3⁵ = 275) der bessere Weg gewesen?\n\nDanach würde ich gern mit dem nächsten Thema weitermachen, ich habe heute noch Zeit. Zeig mir bitte, welche Themenbereiche ich als Nächstes wählen kann.",
+      "coach": [
+        "## Zu deiner Frage: Wie hättest du den Fehler finden können?\n\nEhrlich gesagt hätte die **Spur ihn nicht gefunden**. Die Spur prüft nur die Diagonale, also die Einträge $(1,1)$ und $(2,2)$:\n$$(6\\cdot32 - 5\\cdot243) + (-5\\cdot32 + 6\\cdot243) = -1023 + 1298 = 275 = 2^5 + 3^5. \\checkmark$$\nDer Eintrag $(1,2)$ kommt darin gar nicht vor. Die Probe wäre also bestanden, obwohl $-432$ falsch ist.\n\nDiese beiden Proben hätten den Fehler gefunden:\n\n**1. Am besten: $A^5$ auf einen Eigenvektor anwenden.** Es muss $A^5(1,-3) = 243\\cdot(1,-3)$ gelten. Die erste Komponente liefert:\n$$a_{11} - 3a_{12} = 243 \\;\\Rightarrow\\; -1023 - 3a_{12} = 243 \\;\\Rightarrow\\; a_{12} = -422.$$\nMit $-432$ käme $-1023 + 1296 = 273 \\neq 243$ heraus, der Fehler fällt also sofort auf. Diese Probe ist schnell und testet genau die Zeile mit dem gesuchten Eintrag. Du kannst damit sogar jeden Eintrag einzeln absichern.\n\n**2. Die Determinante:** Es muss $\\det A^5 = 6^5 = 7776$ sein. Dazu brauchst du auch $a_{21} = 3165$, und das Produkt $1023\\cdot1298$ ist eine ziemlich große Rechnung. Das funktioniert, aber es ist deutlich mühsamer und selbst fehleranfällig.\n\n**Eine weitere Kontrolle eines anderen Eintrags von $S\\Lambda^5S^{-1}$** hilft dagegen nicht. Dein Fehler lag ja nicht in der Formel, sondern nur in der letzten Subtraktion $64 - 486$. Dafür reicht oft schon eine Überschlagsrechnung: $486 - 64$, dann $486 - 60 = 426$ und $426 - 4 = 422$.\n\n---\n\n## Mögliche nächste Themenbereiche\n\n**Direkt im Anschluss an die Diagonalisierung (Teil III):**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen. Das ist das kontinuierliche Gegenstück zu den Differenzengleichungen, also ein naheliegender nächster Schritt.\n- Markov-Matrizen und stationäre Verteilungen. Hier geht es um Potenzen mit dem Eigenwert 1, also genau dein Grenzmatrix-Thema.\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform. Das passt zu deinem Fall $M_{-1}$, der nicht diagonalisierbar war.\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte:**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Teil II verbinden\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume:**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Größere Bereiche:**\n- Ganz Teil I, Teil II oder Teil III\n- Lineare Algebra als Ganzes\n- Auffrischung: Rechnen mit Vektoren\n\nInhaltlich am nächsten an dem, was du heute gemacht hast, sind **$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen** und **Markov-Matrizen und stationäre Verteilungen**. Welchen Bereich möchtest du wählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 24.6,
+        "learner": 5.3
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, die Probe mit dem Eigenvektor (1, −3) leuchtet mir ein: a₁₁ − 3a₁₂ = 243 ergibt a₁₂ = −422, das passt zu meiner korrigierten Rechnung. Und dass die Spur den Eintrag (1,2) gar nicht prüft, sehe ich jetzt auch.\n\nIch möchte gern weiterlernen. Du empfiehlst als inhaltlich am nächsten „d**u**/dt = A**u** lösen“ und „Markov-Matrizen und stationäre Verteilungen“. Ich wähle den zuerst genannten Bereich: „d**u**/dt = A**u** lösen“.",
+      "coach": [
+        "Dein aktives Lernziel: Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden\n\n## Worum es geht\n\nBisher hast du **Schritte** gezählt. Bei $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ wurde jeder Eigenanteil pro Schritt mit $\\lambda$ multipliziert, also $\\lambda^k$. Jetzt läuft die Zeit **kontinuierlich**. Dann übernimmt $e^{\\lambda t}$ die Rolle von $\\lambda^k$. Dieses Lernziel legt das Handwerkszeug dafür bereit.\n\n**1. Die Funktion**\n$e \\approx 2{,}718$, und $e^{\\lambda t}$ ist **immer positiv**. Es gilt $e^0 = 1$ und $e^a e^b = e^{a+b}$.\n\n**2. Die Ableitung**\nDiese Regel verwendest du ohne Beweis:\n$$\\frac{d}{dt}e^{\\lambda t} = \\lambda\\, e^{\\lambda t}.$$\nDie Änderungsrate ist also das $\\lambda$-Fache des Werts. Ableitungen sind linear: $(c f + d g)' = c f' + d g'$. Für $y(t) = Ce^{\\lambda t}$ gilt deshalb\n$$y' = \\lambda y, \\qquad y(0) = C.$$\nDas ist die (einzige) Lösung von $y' = \\lambda y$ zum Anfangswert $C$.\n\n**3. Das Vorzeichen von $\\lambda$ entscheidet**\n- $\\lambda > 0$: unbeschränktes Wachstum\n- $\\lambda < 0$: Abklingen gegen $0$\n- $\\lambda = 0$: konstant\n\nBei den Differenzengleichungen war die Grenze dagegen $|\\lambda| = 1$.\n\n**4. Beispiele**\n- $y = 4e^{-3t}$: Es gilt $y(0) = 4$ und $y' = -12e^{-3t} = -3y$. Die Funktion klingt ab.\n- $y = 5e^{2t} - e^{-t}$: Es gilt $y(0) = 4$ und $y' = 10e^{2t} + e^{-t}$, also $y'(0) = 11$.\n- **Rückwärts:** Gesucht ist $y = Ce^{\\lambda t}$ mit $y(0) = 6$ und $y'(0) = -2$. Dann ist $C = 6$, und aus $\\lambda C = -2$ folgt $\\lambda = -\\tfrac13$.\n- **Messung zu einem späteren Zeitpunkt:** Aus $y(1) = -8$ und $y'(1) = 2$ folgt $\\lambda = y'/y = -\\tfrac14$. Also ist $y = -8e^{-(t-1)/4}$. Der Wert steigt gegen $0$, sein Betrag nimmt ab.\n- **Sonderfall:** Für $y(0) = 0$ ist $y$ bei jedem $\\lambda$ die Nullfunktion. Dann lässt sich $\\lambda$ nicht bestimmen.\n- **Einheiten:** Bei der Zeit $t$ in Stunden wird $e^{-t/4}$ für $s$ Minuten zu $e^{-s/240}$, weil $t = s/60$ gilt. $\\lambda = y'/y$ ist die **relative** Änderungsrate mit der Einheit 1/Zeit. $y'$ selbst hat die Einheit „Signal pro Zeit“.\n\n---\n\n## Jetzt du\n\na) Für $y(t) = 3e^{-2t}$: Gib $y(0)$ an und werte $y(1)$ näherungsweise aus. Bestimme $y'(t)$, zeig $y' = -2y$ und sag, wie sich $y$ langfristig verhält.\n\nb) Für $y(t) = 2e^{t} - 5e^{-4t}$: Bestimme $y(0)$, $y'(t)$ und $y'(0)$. Was dominiert für große $t$?\n\nc) Eine Lösung $y = Ce^{\\lambda t}$ hat $y(0) = 10$ und die Änderungsrate $-5$ bei $t = 0$. Bestimme $C$ und $\\lambda$. Wächst die Funktion, oder klingt sie ab?\n\nd) Für welche $a$ wächst $e^{(2a-6)t}$ unbeschränkt? Was passiert bei $a = 3$?\n\ne) Von einer Lösung $y = Ce^{\\lambda t}$ ist nur bekannt: $y(2) = 6$ und $y'(2) = -3$, mit $t$ in Stunden. Bestimme $\\lambda$ und $y(t)$. Schreib die Funktion außerdem mit der Zeit $s$ in Minuten. Wie groß ist die relative Änderungsrate pro Stunde und pro Minute?\n\nf) Warum könntest du $\\lambda$ nicht bestimmen, wenn man dir stattdessen nur $y(0) = 0$ und den Verlauf von $y$ gäbe?\n\nAntworte gern Teil für Teil. Wenn du hängst, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "59134b59-0941-5d10-b1be-d343c6ba8b77"
+            ],
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 17
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "afffbbf4-e144-5585-a4d7-1ad9d4d094be"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 18
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 30.5,
+        "learner": 4.1
+      }
+    }
+  ]
+}

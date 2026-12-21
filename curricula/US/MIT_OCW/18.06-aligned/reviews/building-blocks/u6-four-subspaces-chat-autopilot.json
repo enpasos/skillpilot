@@ -1,0 +1,1479 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "34250386-73cf-513e-951b-63228f1a5249",
+  "label": "u6-four-subspaces",
+  "title": "Die vier Unterräume",
+  "taskId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+  "contentSha256": "sha256:a4b1861ef18e1b7ed9797d6bce570afcfc40b9df3b6ef0209dad74b1c32ef6f5",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 6 turn(s) (turn 0: ₁ ₂ ₃ ₄; turn 1: ₁ ₂ ₄ ₃; turn 2: ₁ ₂ ₃; turn 3: ᵀ ᵐ ⁿ ⁴ ³ ᵏ; turn 4: ᵏ ₁ ₖ ᵀ ² ₂ ₃; turn 5: ₂ ₁ ²)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendBuild": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "4e361263-14a5-5100-a819-7607d88a0f1f",
+      "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+          "turn": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        16,
+        17
+      ],
+      "presentedInTurn": 16,
+      "taskCoverage": 1,
+      "handedInTurn": 17,
+      "evaluatedInTurn": 17,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.024,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        17
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 17,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:523fa5eb4a5c19123a1ac3d0f9c3ffef5746d8506ddfeeb321cfced3a7c27862",
+        "rubricRevision": "sha256:6444b0bdbd84774cdceeee99c598e3b7f1265ea0c3f82707cc35ed17c984b769",
+        "fingerprint": "sha256:a716512b25177408dbe60676dfd6444fe0b90e1ab82e47d875cc0ffca55ec934",
+        "passedAt": "2026-12-21T08:28:05.258321Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        18,
+        19
+      ],
+      "nextGoalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 5,
+      "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 10,
+      "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 15,
+      "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 19,
+      "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "focusGoalIds": [
+        "34250386-73cf-513e-951b-63228f1a5249"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4913d74a-0d6a-585d-9cfa-156828bd6d0c": false,
+        "eea0eb22-f4bf-5795-becc-3bc6f0a08609": false,
+        "9b60e5d2-d49f-5eaf-81e3-9753b05683f3": false,
+        "8ceef420-8235-525a-9f7c-35ed503b83af": false
+      },
+      "closingTask": {
+        "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+      "focusGoalIds": [
+        "34250386-73cf-513e-951b-63228f1a5249"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4913d74a-0d6a-585d-9cfa-156828bd6d0c": true,
+        "eea0eb22-f4bf-5795-becc-3bc6f0a08609": true,
+        "9b60e5d2-d49f-5eaf-81e3-9753b05683f3": false,
+        "8ceef420-8235-525a-9f7c-35ed503b83af": false
+      },
+      "closingTask": {
+        "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+      "focusGoalIds": [
+        "34250386-73cf-513e-951b-63228f1a5249"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4913d74a-0d6a-585d-9cfa-156828bd6d0c": true,
+        "eea0eb22-f4bf-5795-becc-3bc6f0a08609": true,
+        "9b60e5d2-d49f-5eaf-81e3-9753b05683f3": false,
+        "8ceef420-8235-525a-9f7c-35ed503b83af": false
+      },
+      "closingTask": {
+        "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "focusGoalIds": [
+        "073299b6-59a3-596e-83b0-338a771d4480"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "4913d74a-0d6a-585d-9cfa-156828bd6d0c": true,
+        "eea0eb22-f4bf-5795-becc-3bc6f0a08609": true,
+        "9b60e5d2-d49f-5eaf-81e3-9753b05683f3": true,
+        "8ceef420-8235-525a-9f7c-35ed503b83af": true
+      },
+      "closingTask": {
+        "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:523fa5eb4a5c19123a1ac3d0f9c3ffef5746d8506ddfeeb321cfced3a7c27862",
+            "rubricRevision": "sha256:6444b0bdbd84774cdceeee99c598e3b7f1265ea0c3f82707cc35ed17c984b769",
+            "fingerprint": "sha256:a716512b25177408dbe60676dfd6444fe0b90e1ab82e47d875cc0ffca55ec934",
+            "passedAt": "2026-12-21T08:28:05.258321Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "9b60e5d2-d49f-5eaf-81e3-9753b05683f3": "Eine Basis des Zeilenraums aus $R$ ablesen",
+    "8ceef420-8235-525a-9f7c-35ed503b83af": "Eine Basis des linken Nullraums bestimmen",
+    "3667f9bd-9c24-5db1-9cba-ac13a957bf07": "Abschlussaufgabe · Die vier Unterräume",
+    "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "Die allgemeine Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$ angeben",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "4e361263-14a5-5100-a819-7607d88a0f1f": "Eine Matrix auf $R$ reduzieren und die Basislösungen ablesen",
+    "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": "Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 2.2274,
+    "learnerUsd": 1.0387,
+    "totalUsd": 3.2661
+  },
+  "durationSeconds": 396,
+  "startedAt": "2026-12-21T08:22:26.907Z",
+  "finishedAt": "2026-12-21T08:29:03.071Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Eine Basis und die Dimension des Nullraums bestimmen\n\nDu kannst schon die Dimension eines Raums bestimmen. Jetzt geht es um die Frage: Wie groß ist der Nullraum N(A) genau, und welche Vektoren bilden eine Basis davon?\n\n**Die Kernidee an einem Beispiel:**\nNach der Elimination bleiben von Ux = 0 zwei Gleichungen übrig:\n- x₁ − 3x₂ + 2x₃ = 0\n- x₃ = 0\n\nDie Pivots stehen in den Spalten 1 und 3, also ist **x₂ frei** (n = 3, r = 2).\nSetzt man x₂ = 1, folgt durch Rückwärtseinsetzen x₃ = 0 und x₁ = 3. Die **Basislösung** ist s = (3, 1, 0).\nDaraus folgt: dim N(A) = n − r = 3 − 2 = 1. Der Nullraum ist eine Gerade durch den Ursprung.\n\n**Warum ist das immer eine Basis?** Hier zwei Gedanken:\n1. **Linear unabhängig:** Jede Basislösung hat eine 1 bei ihrer eigenen freien Variablen und eine 0 bei den anderen freien Variablen. In einer Linearkombination steht deshalb jeder Koeffizient direkt an „seiner“ freien Stelle. Die Kombination kann nur dann 0 sein, wenn alle Koeffizienten 0 sind.\n2. **Erzeugend (spannen N(A) auf):** Nimm einen beliebigen Kernvektor x. Zieh davon die Kombination der Basislösungen ab, deren Koeffizienten die freien Werte von x sind. Der Rest liegt wieder im Nullraum, und alle seine freien Variablen sind 0. Das Rückwärtseinsetzen zwingt dann auch alle Pivotvariablen auf 0. Also ist x genau diese Kombination.\n\nWeil es zu jeder freien Variablen genau eine Basislösung gibt, gilt **dim N(A) = n − r**.\n\n---\n\n**Jetzt bist du dran:**\nNach der Elimination lauten die Pivotgleichungen einer Matrix mit 4 Unbekannten:\n- x₁ + 2x₂ − x₄ = 0\n- x₃ + 4x₄ = 0\n\na) Welche Variablen sind frei? Bestimme die Basislösungen und dim N(A).\nb) Begründe in eigenen Worten, warum deine Basislösungen linear unabhängig sind.\n\nProbier es einfach. Wenn du irgendwo hängst, frag gern nach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 17
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Pivots stehen in Spalte 1 und 3, also sind x₂ und x₄ frei (n = 4, r = 2).\n\nBasislösung 1: x₂ = 1, x₄ = 0\n- x₃ + 4·0 = 0, also x₃ = 0\n- x₁ + 2·1 − 0 = 0, also x₁ = −2\n- s₁ = (−2, 1, 0, 0)\n\nBasislösung 2: x₂ = 0, x₄ = 1\n- x₃ + 4 = 0, also x₃ = −4\n- x₁ + 0 − 1 = 0, also x₁ = 1\n- s₂ = (1, 0, −4, 1)\n\nProbe s₂: 1 + 0 − 1 = 0 ✓ und −4 + 4 = 0 ✓. Probe s₁: −2 + 2 − 0 = 0 ✓ und 0 + 0 = 0 ✓.\n\nAlso dim N(A) = n − r = 4 − 2 = 2.\n\n**b)** Ich betrachte c₁s₁ + c₂s₂ = 0. In der 2. Komponente (x₂) steht c₁·1 + c₂·0 = c₁, in der 4. Komponente (x₄) steht c₁·0 + c₂·1 = c₂. Wenn die Kombination der Nullvektor ist, muss also c₁ = 0 und c₂ = 0 sein. Damit sind s₁ und s₂ linear unabhängig. Das klappt, weil jede Basislösung an ihrer eigenen freien Stelle eine 1 hat und die andere dort eine 0.\n\nPasst das so? Und ist die Begründung in b) ausreichend, oder fehlt noch etwas?",
+      "coach": [
+        "Ja, beides passt.\n\n**a)** ist komplett richtig. Du hast die freien Variablen richtig erkannt, beide Basislösungen sauber durch Rückwärtseinsetzen bestimmt und sogar die Probe gemacht. Auch dim N(A) = 4 − 2 = 2 stimmt.\n\n**b)** reicht als Begründung für die Unabhängigkeit völlig aus. Du schaust auf die freien Komponenten, liest dort c₁ und c₂ direkt ab und folgerst daraus c₁ = c₂ = 0. Genau darum geht es.\n\n**Was für eine Basis noch fehlt:** Zu einer Basis gehört auch, dass s₁ und s₂ den ganzen Nullraum **aufspannen**. Jeder Kernvektor muss also eine Kombination von ihnen sein. Das ist der zweite Teil, und den hast du noch nicht gezeigt.\n\n**Nächste Aufgabe** (gleiche Pivotgleichungen: x₁ + 2x₂ − x₄ = 0, x₃ + 4x₄ = 0):\n\nc) Der Vektor x = (−5, 2, 4, −1) liegt in N(A). Schreib ihn als Kombination von s₁ und s₂. Erklär dann allgemein: Warum lässt sich **jeder** Vektor aus N(A) so schreiben? Benutze dabei die freien Variablen und das Rückwärtseinsetzen.\n\nd) Bilden auch a = s₁ + s₂ und b = s₁ − s₂ eine Basis von N(A)? Begründe deine Antwort."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 6.3
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**c)** Die freien Variablen von x = (−5, 2, 4, −1) sind x₂ = 2 und x₄ = −1. Also versuche ich x = 2·s₁ − 1·s₂:\n\n2·(−2, 1, 0, 0) − (1, 0, −4, 1) = (−4 − 1, 2, 0 + 4, −1) = (−5, 2, 4, −1) ✓\n\nProbe, dass x in N(A) liegt: −5 + 4 + 1 = 0 und 4 − 4 = 0 ✓.\n\nAllgemein: Sei x ein beliebiger Vektor aus N(A) mit den freien Werten x₂ = t und x₄ = u. Ich bilde y = x − t·s₁ − u·s₂.\n- y liegt in N(A), weil x, s₁ und s₂ dort liegen und N(A) ein Raum ist.\n- Die freien Komponenten von y sind y₂ = t − t·1 − u·0 = 0 und y₄ = u − t·0 − u·1 = 0.\n- Rückwärtseinsetzen in x₃ + 4x₄ = 0 ergibt y₃ = 0. Dann ergibt x₁ + 2x₂ − x₄ = 0 auch y₁ = 0.\n- Also ist y = 0 und damit x = t·s₁ + u·s₂.\n\nJeder Kernvektor ist also eine Kombination von s₁ und s₂. Zusammen mit der linearen Unabhängigkeit aus b) sind s₁ und s₂ damit eine Basis.\n\n**d)** Es ist a = s₁ + s₂ = (−1, 1, −4, 1) und b = s₁ − s₂ = (−3, 1, 4, −1). Beide liegen in N(A), da sie Kombinationen von Kernvektoren sind. Probe für a: −1 + 2 − 1 = 0 und −4 + 4 = 0 ✓. Probe für b: −3 + 2 + 1 = 0 und 4 − 4 = 0 ✓.\n\nUnabhängigkeit: Aus αa + βb = 0 folgt (α + β)s₁ + (α − β)s₂ = 0. Weil s₁ und s₂ unabhängig sind, gilt α + β = 0 und α − β = 0. Daraus folgt α = β = 0.\n\nAufspannen: s₁ = ½(a + b) und s₂ = ½(a − b). Damit lässt sich jede Kombination von s₁ und s₂ auch aus a und b bilden.\n\nJa, a und b bilden auch eine Basis von N(A). Das passt zu dim N(A) = 2, denn zwei unabhängige Vektoren in einem 2-dimensionalen Raum bilden immer eine Basis. Eine Basis ist also nicht eindeutig. Nur die Anzahl der Vektoren ist festgelegt.\n\nPasst das so?",
+      "coach": [
+        "Das passt, und zwar vollständig. 🎉\n\n**c)** Die Kombination 2·s₁ − s₂ ist richtig. Vor allem dein allgemeines Argument stimmt. Du ziehst von x die Kombination mit seinen freien Werten ab. Bei y = x − t·s₁ − u·s₂ werden dadurch alle freien Komponenten 0, und das Rückwärtseinsetzen zwingt dann auch y₃ und y₁ auf 0. Genau so zeigt man, dass s₁ und s₂ den Nullraum aufspannen. Gut ist auch, dass du ausdrücklich begründest, warum y überhaupt in N(A) liegt.\n\n**d)** Auch hier ist alles richtig. Die Unabhängigkeit führst du sauber auf die von s₁ und s₂ zurück. Mit s₁ = ½(a + b) und s₂ = ½(a − b) zeigst du, dass a und b ebenfalls den Nullraum aufspannen. Dein Fazit trifft den Punkt: Eine Basis ist nicht eindeutig, nur die Dimension ist festgelegt. Die Basislösungen haben einen praktischen Vorteil: Bei ihnen kann man die Koeffizienten direkt an den freien Koordinaten ablesen. Genau das hast du in c) genutzt.\n\nDamit hast du alles selbst gezeigt: Basislösungen bestimmen, ihre Unabhängigkeit begründen, das Aufspannen beweisen, dim N(A) = n − r angeben und eine andere Basis prüfen. Aus meiner Sicht hast du **dieses Lernziel** gemeistert, und es ist **gespeichert**.\n\nAls Nächstes geht es um die vier fundamentalen Unterräume einer Matrix und ihre Dimensionen. Sollen wir damit weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 9.8,
+        "learner": 10.9
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ja, ich möchte gern mit den vier fundamentalen Unterräumen und ihren Dimensionen weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Die vier Unterräume einer Matrix und ihre Dimensionen angeben\n\nZwei dieser Unterräume kennst du schon: den Spaltenraum und den Nullraum. Jetzt kommen ihre „Partner“ dazu, die zu Aᵀ gehören. Für eine m × n-Matrix A vom Rang r gilt:\n\n| Unterraum | Inhalt | liegt in | Dimension |\n|---|---|---|---|\n| Spaltenraum C(A) | Kombinationen der Spalten | **R**ᵐ | r |\n| Nullraum N(A) | Lösungen von Ax = 0 | **R**ⁿ | n − r |\n| Zeilenraum C(Aᵀ) | Kombinationen der Zeilen | **R**ⁿ | r |\n| Linker Nullraum N(Aᵀ) | Lösungen von Aᵀy = 0 | **R**ᵐ | m − r |\n\n**Merkhilfe:** Zeilenraum und Nullraum bestehen aus Vektoren mit n Komponenten, so viele wie x. Sie liegen deshalb in **R**ⁿ, und ihre Dimensionen ergeben zusammen r + (n − r) = n. Spaltenraum und linker Nullraum liegen in **R**ᵐ, und ihre Dimensionen ergeben zusammen r + (m − r) = m.\n\n**Beispiel:** Eine 4 × 3-Matrix vom Rang 2 hat\n- als Spaltenraum eine Ebene in **R**⁴,\n- als Nullraum eine Gerade in **R**³ (3 − 2 = 1),\n- als Zeilenraum eine Ebene in **R**³,\n- als linken Nullraum einen 2-dimensionalen Raum in **R**⁴ (4 − 2 = 2).\n\nNeu ist vor allem, dass der **Zeilenraum ebenfalls die Dimension r** hat. Zeilenraum und Spaltenraum haben also immer dieselbe Dimension, obwohl sie in verschiedenen Räumen liegen.\n\n---\n\n**Deine Aufgabe:**\nGegeben ist eine 3 × 5-Matrix A, deren Stufenform zwei Pivots hat.\n\na) Gib für alle vier Unterräume an, in welchem **R**ᵏ sie liegen und welche Dimension sie haben. Prüf dabei die beiden Summen.\n\nb) Erklär in eigenen Worten, warum der Zeilenraum die Dimension r hat. Tipp: Überleg, was die Elimination mit dem Zeilenraum macht und warum die Pivotzeilen unabhängig sind.\n\nWenn dir bei b) noch der Ansatz fehlt, sag Bescheid, dann erkläre ich den Gedanken genauer."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** A ist eine 3 × 5-Matrix, also m = 3 und n = 5. Die Stufenform hat zwei Pivots, also r = 2.\n\n- Spaltenraum C(A): liegt in **R**³, Dimension r = 2 (eine Ebene)\n- Nullraum N(A): liegt in **R**⁵, Dimension n − r = 5 − 2 = 3\n- Zeilenraum C(Aᵀ): liegt in **R**⁵, Dimension r = 2\n- Linker Nullraum N(Aᵀ): liegt in **R**³, Dimension m − r = 3 − 2 = 1 (eine Gerade)\n\nPrüfung der Summen:\n- In **R**⁵: Zeilenraum + Nullraum = 2 + 3 = 5 = n ✓\n- In **R**³: Spaltenraum + linker Nullraum = 2 + 1 = 3 = m ✓\n\n**b)** Mein Versuch: Bei der Elimination ziehe ich Vielfache von Zeilen von anderen Zeilen ab. Jede neue Zeile ist dann eine Kombination der alten Zeilen. Weil man die Schritte auch rückwärts machen kann, sind die alten Zeilen auch Kombinationen der neuen. Deshalb bleibt der Zeilenraum bei der Elimination gleich. Zeilenvertauschungen ändern ihn ebenfalls nicht.\n\nIn der Stufenform U sind die Nullzeilen unwichtig, denn sie tragen nichts zum Aufspannen bei. Die r Pivotzeilen spannen also den Zeilenraum auf. Sie sind unabhängig, weil jede Pivotzeile an ihrer Pivotstelle eine Zahl ungleich 0 hat, während die Zeilen darunter dort eine 0 haben. Wenn c₁z₁ + c₂z₂ + … = 0 ist, schaue ich zuerst auf die Pivotstelle der ersten Zeile. Nur z₁ hat dort einen Eintrag ungleich 0, also ist c₁ = 0. Dann mache ich mit der zweiten Zeile weiter und so fort, bis alle cᵢ = 0 sind.\n\nAlso bilden die r Pivotzeilen eine Basis des Zeilenraums, und dim C(Aᵀ) = r. Für unser Beispiel sind das 2 Pivotzeilen.\n\nPasst das so? Bei der Unabhängigkeit bin ich nicht sicher, ob das Argument mit „Schritt für Schritt von oben nach unten“ ausreicht.",
+      "coach": [
+        "Ja, das passt alles.\n\n**a)** ist vollständig richtig: Alle vier Räume liegen im richtigen **R**ᵏ, die Dimensionen stimmen, und beide Summen gehen auf.\n\n**b)** Dein Argument stimmt, auch das „Schritt für Schritt von oben nach unten“. Es reicht als Begründung aus. Ein Detail kannst du noch präziser formulieren: Im k-ten Schritt können die Zeilen **oberhalb** in der k-ten Pivotspalte durchaus Einträge ungleich 0 haben. Ihre Koeffizienten c₁, …, cₖ₋₁ hast du aber schon als 0 erkannt. Von den übrigen Zeilen hat nur zₖ dort einen Eintrag ungleich 0, also folgt cₖ = 0. Genau so bist du vorgegangen.\n\nDaraus folgt auch: Weil die Zeilen von A die Spalten von Aᵀ sind, hat Aᵀ ebenfalls den Rang r. Deshalb gilt dim N(Aᵀ) = m − r.\n\n**Diese Aufgabe** ist damit erledigt. Zu diesem Lernziel gehört noch ein Teil: Man soll auch umgekehrt denken können, also aus vorgegebenen Unterräumen eine Matrix bauen.\n\n**Nächste Aufgabe:**\nGesucht ist eine 2 × 3-Matrix A mit diesen beiden Eigenschaften:\n- Ihr Spaltenraum ist die Gerade durch u = (1, 3) in **R**².\n- Ihr Nullraum ist die Ebene mit den Basisvektoren (1, 1, 0) und (0, −2, 1).\n\na) Konstruiere so eine Matrix. Nenne ihre Spalten c₁, c₂, c₃ und überleg, welche Bedingungen die beiden Kernvektoren an sie stellen. Begründe, warum der Nullraum dann **genau** diese Ebene ist und nicht nur in ihr enthalten ist.\n\nb) Könnte es bei derselben Nullraum-Ebene eine 2 × 3-Matrix geben, deren Spaltenraum ganz **R**² ist? Begründe deine Antwort mit den Dimensionen."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 11.7,
+        "learner": 7.4
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Der Spaltenraum soll die Gerade durch u = (1, 3) sein. Also muss jede Spalte ein Vielfaches von u sein, und mindestens eine Spalte darf nicht 0 sein.\n\nBedingungen aus dem Nullraum:\n- A·(1, 1, 0) = 0 heißt c₁ + c₂ = 0, also c₁ = −c₂.\n- A·(0, −2, 1) = 0 heißt −2c₂ + c₃ = 0, also c₃ = 2c₂.\n\nIch wähle c₂ = u = (1, 3). Dann ist c₁ = (−1, −3) und c₃ = (2, 6):\n\nA = [[−1, 1, 2], [−3, 3, 6]]\n\nProbe: A·(1, 1, 0) = (−1 + 1, −3 + 3) = (0, 0) ✓. A·(0, −2, 1) = (−2 + 2, −6 + 6) = (0, 0) ✓.\n\nSpaltenraum: Alle drei Spalten sind Vielfache von u, und c₂ ≠ 0. Also ist C(A) genau die Gerade durch u, und r = 1.\n\nWarum der Nullraum genau die Ebene ist: Beide Basisvektoren liegen in N(A), also liegt die Ebene in N(A). Wegen r = 1 gilt dim N(A) = n − r = 3 − 1 = 2. Die Ebene hat auch Dimension 2, weil (1, 1, 0) und (0, −2, 1) unabhängig sind. Ein 2-dimensionaler Unterraum, der in einem anderen 2-dimensionalen Raum liegt, ist schon gleich diesem. Also ist N(A) genau diese Ebene.\n\n**b)** Nein. Wäre der Spaltenraum ganz **R**², dann wäre r = 2. Dann gälte dim N(A) = 3 − 2 = 1. Die vorgegebene Nullraum-Ebene hat aber Dimension 2. Das passt nicht. Bei dieser Ebene als Nullraum muss r = 3 − 2 = 1 sein. Der Spaltenraum kann daher höchstens eine Gerade sein.\n\nPasst das so?",
+      "coach": [
+        "Ja, das passt genau. 🎉\n\n**a)** Deine Matrix A = [[−1, 1, 2], [−3, 3, 6]] stimmt. Du hast aus den beiden Kernvektoren die Bedingungen an die Spalten richtig aufgestellt, eine gültige Wahl getroffen und die Probe gemacht. Deine Wahl c₂ = u ist genauso richtig wie c₁ = u: Jede Spalte ungleich 0, die ein Vielfaches von u ist, wäre möglich. Besonders gut ist dein Argument, warum der Nullraum **genau** diese Ebene ist. Die Ebene liegt in N(A), und beide haben die Dimension 2, also sind sie gleich. Genau dieser Schritt wird oft vergessen.\n\n**b)** Richtig. Bei dieser Nullraum-Ebene muss r = 3 − 2 = 1 sein. Ein Spaltenraum, der ganz **R**² ist, würde Rang 2 verlangen. Dann wäre der Nullraum nur eine Gerade.\n\nDu hast alle Teile dieses Lernziels selbst gezeigt: die vier Unterräume benennen, angeben, in welchem Raum sie liegen, ihre Dimensionen bestimmen, begründen, warum der Zeilenraum die Dimension r hat, und eine Matrix aus vorgegebenen Unterräumen konstruieren. Aus meiner Sicht hast du **dieses Lernziel** gemeistert, und es ist **gespeichert**.\n\nAls Nächstes ist zu dieser Einheit 1 Lernkarte fällig. Danach geht es weiter mit „Eine Basis des Zeilenraums aus R ablesen“. Wollen wir weitermachen, oder hast du zu den vier Unterräumen noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+            "savedMastery": 1,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 9.4,
+        "learner": 9.1
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Pause! Heute hast du zwei Lernziele gemeistert, und beide sind gespeichert. Für das nächste Mal startest du auf skillpilot.com wieder mit „Lernen starten“."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 1.5
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Für diese Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben. Melde dich danach einfach wieder, dann machen wir mit deinem aktiven Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+              "frontierGoalIds": [
+                "8ceef420-8235-525a-9f7c-35ed503b83af"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "34250386-73cf-513e-951b-63228f1a5249",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 5,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.5
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Ich möchte jetzt mit meinem aktiven Lernziel weitermachen, also mit „Eine Basis des Zeilenraums aus R ablesen“.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Basis des Zeilenraums aus $R$ ablesen\n\nDu kannst schon eine Matrix auf $R$ reduzieren und kennst die vier Unterräume. Jetzt geht es um eine praktische Abkürzung: **Wie bekommt man eine Basis des Zeilenraums $C(A^{\\mathrm T})$, wenn man $R$ schon kennt?**\n\nAls Einstieg eine Frage an dich, bevor ich etwas erkläre:\n\n**Bleibt der Zeilenraum gleich, wenn man $A$ mit Zeilenumformungen in $R$ überführt? Warum oder warum nicht?** Und wie sieht es dabei mit dem Spaltenraum aus?\n\nEin kurzer Gedanke in deinen eigenen Worten genügt. Wenn du dir unsicher bist, sag einfach Bescheid, dann erkläre ich es dir an einem Beispiel."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+              "frontierGoalIds": [
+                "8ceef420-8235-525a-9f7c-35ed503b83af"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 8.9,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Mein Gedanke: Der Zeilenraum bleibt gleich. Bei der Elimination ist jede neue Zeile eine Kombination der alten Zeilen, und weil man die Schritte rückwärts machen kann, sind die alten Zeilen auch Kombinationen der neuen. Deshalb spannen alte und neue Zeilen denselben Raum auf.\n\nBeim Spaltenraum bin ich mir weniger sicher. Ich vermute, dass er sich im Allgemeinen ändert, weil die Spalten durch die Zeilenumformungen andere Vektoren werden. Zum Beispiel wird bei A = [[1, 1], [2, 2]] die Spalte (1, 2) zu (1, 0). Das ist eine andere Gerade. Die Dimension bleibt aber gleich, nämlich r.\n\nPasst das so?",
+      "coach": [
+        "Ja, das passt genau.\n\n- **Zeilenraum:** Deine Begründung ist vollständig. Eine Zeilenumformung bildet nur Linearkombinationen der Zeilen, und weil sie sich rückgängig machen lässt, gilt das auch in die andere Richtung. Deshalb gilt $C(A^{\\mathrm T}) = C(R^{\\mathrm T})$.\n- **Spaltenraum:** Dein Gegenbeispiel stimmt. $C(A)$ ist die Gerade durch $(1,2)$, $C(R)$ die Gerade durch $(1,0)$. Gleich bleibt nur die Dimension $r$. Die Spalten von $R$ eignen sich deshalb nicht als Basis von $C(A)$, die Zeilen von $R$ aber sehr wohl als Basis von $C(A^{\\mathrm T})$.\n\nJetzt wenden wir das an:\n\n$$\nA = \\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 2 & 4 & 1 & 4 \\\\ 3 & 6 & 1 & 5 \\end{bmatrix}\n$$\n\n**a)** Reduziere $A$ auf $R$. Gib eine Basis des Zeilenraums an und seine Dimension. Begründe kurz, warum deine Basisvektoren linear unabhängig sind.\n\n**b)** Bilden die drei Zeilen von $A$ selbst eine Basis des Zeilenraums? Begründe deine Antwort.\n\n**c)** Für welche Werte $s$ und $u$ liegt der Vektor $(3,\\ s,\\ -2,\\ u)$ im Zeilenraum? Gib auch die Linearkombination deiner Basisvektoren an.\n\n**d)** Eine $4 \\times 4$-Matrix hat zwei gleiche Zeilen. Was folgt daraus für ihren Rang und für ihre Spalten?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.4,
+        "learner": 4
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich eliminiere:\n- Z₂ − 2·Z₁ = (0, 0, 1, 2)\n- Z₃ − 3·Z₁ = (0, 0, 1, 2)\n- Dann Z₃ − Z₂ = (0, 0, 0, 0)\n\nAlso R = [[1, 2, 0, 1], [0, 0, 1, 2], [0, 0, 0, 0]]. Die Pivots stehen in Spalte 1 und 3, also ist r = 2.\n\nBasis des Zeilenraums: r₁ = (1, 2, 0, 1) und r₂ = (0, 0, 1, 2). Die Dimension ist 2.\n\nUnabhängigkeit: Aus c₁r₁ + c₂r₂ = 0 folgt in Komponente 1 c₁ = 0, weil r₂ dort eine 0 hat. Dann bleibt c₂r₂ = 0, und in Komponente 3 steht c₂ = 0. Also sind r₁ und r₂ unabhängig.\n\n**b)** Nein. Der Zeilenraum hat Dimension 2, drei Vektoren in einem 2-dimensionalen Raum sind immer abhängig. Das sieht man auch direkt: Z₁ + Z₂ = (1, 2, 0, 1) + (2, 4, 1, 4) = (3, 6, 1, 5) = Z₃. Die drei Zeilen von A sind also keine Basis. Zwei davon (z. B. Z₁ und Z₂) würden aber reichen.\n\n**c)** Ich setze (3, s, −2, u) = a·r₁ + b·r₂ = (a, 2a, b, a + 2b) an.\n- Komponente 1: a = 3\n- Komponente 3: b = −2\n- Komponente 2: s = 2a = 6\n- Komponente 4: u = a + 2b = 3 − 4 = −1\n\nDer Vektor (3, 6, −2, −1) liegt im Zeilenraum, und zwar als 3·r₁ − 2·r₂.\nProbe: (3, 6, 0, 3) + (0, 0, −2, −4) = (3, 6, −2, −1) ✓. Für andere Werte von s und u liegt er nicht im Zeilenraum, denn a und b sind durch die Komponenten 1 und 3 festgelegt.\n\n**d)** Bei zwei gleichen Zeilen sind die Zeilen abhängig. Also ist r ≤ 3 < 4 und die Matrix hat nicht vollen Rang. Daraus folgt für die Spalten:\n- Die 4 Spalten sind linear abhängig.\n- Sie spannen nicht ganz **R**⁴ auf, der Spaltenraum hat höchstens Dimension 3.\n- Es gilt dim N(A) = 4 − r ≥ 1. Es gibt also einen Kernvektor ungleich 0.\n- Die Matrix ist nicht invertierbar.\n\nPasst das so?",
+      "coach": [
+        "Ja, das passt alles. Du hast sauber und selbstständig gearbeitet:\n\n- **a)** $R$ ist richtig berechnet und $r = 2$. Die Unabhängigkeit hast du genau richtig begründet: Jede Zeile hat in ihrer Pivotspalte einen Eintrag ungleich 0, und die andere Zeile hat dort eine 0.\n- **b)** Richtig. Drei Vektoren in einem 2-dimensionalen Raum sind abhängig. Die Beziehung $Z_1 + Z_2 = Z_3$ hast du zusätzlich direkt nachgewiesen.\n- **c)** Richtig. Die Koeffizienten $3$ und $-2$ sind genau die Einträge des Vektors in den Pivotspalten 1 und 3. Damit ist alles Weitere festgelegt: $s = 6$, $u = -1$. Deine Probe stimmt ebenfalls.\n- **d)** Die Folgerung ist vollständig: $r < 4$, also sind die Spalten abhängig und die Matrix ist nicht invertierbar. Dass Zeilen etwas über Spalten aussagen, hast du damit gut gezeigt.\n\nZusammen mit deiner ersten Antwort zu Zeilen- und Spaltenraum hast du alle Aspekte gezeigt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist jetzt als gemeistert gespeichert. 🎉\n\nAls Nächstes ist 1 Lernkarte dieser Einheit fällig. Danach geht es weiter mit dem Lernziel **„Eine Basis des linken Nullraums bestimmen“**.\n\nMöchtest du weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 12.3,
+        "learner": 10.8
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ja, ich möchte gern weitermachen, zuerst mit der fälligen Lernkarte und danach mit dem Lernziel „Eine Basis des linken Nullraums bestimmen“.",
+      "coach": [
+        "Für diese Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben. Melde dich danach wieder, dann starten wir mit „Eine Basis des linken Nullraums bestimmen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "34250386-73cf-513e-951b-63228f1a5249",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "8ceef420-8235-525a-9f7c-35ed503b83af",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 3.4,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die zweite Lernkarte geübt und bewertet. Ich möchte jetzt mit dem Lernziel „Eine Basis des linken Nullraums bestimmen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Basis des linken Nullraums bestimmen\n\nDer linke Nullraum ist $N(A^{\\mathrm T})$, also alle $\\mathbf{y}$ mit $A^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$. Wenn man diese Gleichung transponiert, erhält man\n\n$$\\mathbf{y}^{\\mathrm T}A = \\mathbf{0}^{\\mathrm T}.$$\n\nDer Zeilenvektor $\\mathbf{y}^{\\mathrm T}$ steht also **links** von $A$. Daher kommt der Name.\n\nDu bist diesem Raum in der letzten Aufgabe schon begegnet, ohne ihn so zu nennen. Dort war\n\n$$\nA = \\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 2 & 4 & 1 & 4 \\\\ 3 & 6 & 1 & 5 \\end{bmatrix},\n$$\n\nund du hast $Z_1 + Z_2 = Z_3$ entdeckt.\n\nZum Einstieg zwei Fragen an dich:\n\n1. Was bedeuten die Einträge $y_1, y_2, y_3$ eines Vektors $\\mathbf{y}$ mit $\\mathbf{y}^{\\mathrm T}A = \\mathbf{0}^{\\mathrm T}$ für die Zeilen von $A$? Gib für diese Matrix einen solchen Vektor $\\mathbf{y} \\neq \\mathbf{0}$ an.\n2. Welche Dimension hat $N(A^{\\mathrm T})$ hier? Begründe kurz.\n\nWenn du nicht weiterkommst, sag einfach Bescheid, dann erkläre ich es dir."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 10.4,
+        "learner": 3
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Aus yᵀA = 0ᵀ folgt y₁·Z₁ + y₂·Z₂ + y₃·Z₃ = 0 (Nullvektor). Die Einträge von y sind also die Koeffizienten einer Linearkombination der Zeilen von A, die den Nullvektor ergibt. Das ist eine Abhängigkeitsrelation zwischen den Zeilen.\n\nAus Z₁ + Z₂ = Z₃ folgt Z₁ + Z₂ − Z₃ = 0, also y = (1, 1, −1).\n\nProbe: 1·(1, 2, 0, 1) + 1·(2, 4, 1, 4) − 1·(3, 6, 1, 5) = (1 + 2 − 3, 2 + 4 − 6, 0 + 1 − 1, 1 + 4 − 5) = (0, 0, 0, 0) ✓\n\n**2.** Hier ist m = 3 und r = 2, also dim N(Aᵀ) = m − r = 3 − 2 = 1. Der linke Nullraum ist eine Gerade in **R**³, und y = (1, 1, −1) ist eine Basis davon, weil y ≠ 0 ist.\n\nPasst das so? Und wie finde ich so einen Vektor y systematisch, wenn man die Abhängigkeit nicht sofort sieht?",
+      "coach": [
+        "Ja, beides ist richtig. Du hast die Bedeutung genau getroffen: $\\mathbf{y}$ liefert die Koeffizienten einer Zeilenkombination, die die Nullzeile ergibt. Deine Dimensionsrechnung $m - r = 1$ stimmt auch.\n\n## Das systematische Verfahren: $[\\,A \\mid I\\,] \\to [\\,R \\mid E\\,]$\n\nSchreib die $m \\times m$-Einheitsmatrix neben $A$ und eliminiere wie beim Gauß-Jordan-Verfahren, bis links $R$ steht. Rechts entsteht dabei eine Matrix $E$ mit $EA = R$. Jede Zeile von $E$ zeigt dir also, **welche Kombination der Zeilen von $A$** die entsprechende Zeile von $R$ ergibt.\n\nSteht links eine **Nullzeile**, so ergibt die Zeile von $E$ daneben, mit $A$ multipliziert, die Nullzeile. Sie ist also ein Vektor in $N(A^{\\mathrm T})$.\n\nMit deiner Matrix:\n\n$$\n\\left[\\begin{array}{cccc|ccc} 1 & 2 & 0 & 1 & 1 & 0 & 0 \\\\ 2 & 4 & 1 & 4 & 0 & 1 & 0 \\\\ 3 & 6 & 1 & 5 & 0 & 0 & 1 \\end{array}\\right]\n$$\n\n- $Z_2 - 2Z_1$ ergibt rechts $(-2, 1, 0)$.\n- $Z_3 - 3Z_1$ ergibt rechts $(-3, 0, 1)$.\n- $Z_3 - Z_2$ ergibt links die Nullzeile und rechts $(-3,0,1) - (-2,1,0) = (-1, -1, 1)$.\n\nDas ist $-(1,1,-1)$, also dieselbe Gerade wie bei deinem Vektor. Ein Basisvektor ist nur bis auf ein Vielfaches festgelegt.\n\nDiese Zeilen sind automatisch linear unabhängig, und jedes $\\mathbf{y}$ liefert eine Lösbarkeitsbedingung für $A\\mathbf{x} = \\mathbf{b}$. Beides kannst du jetzt in der Aufgabe selbst begründen.\n\n## Aufgabe\n\n$$\nA = \\begin{bmatrix} 1 & 2 \\\\ 2 & 5 \\\\ 3 & 7 \\\\ 1 & 3 \\end{bmatrix}\n$$\n\n**a)** Überführe $[\\,A \\mid I\\,]$ in $[\\,R \\mid E\\,]$. Gib eine Basis von $N(A^{\\mathrm T})$ und seine Dimension an. Mach für einen Basisvektor die Probe mit den Zeilen von $A$.\n\n**b)** Begründe, warum die Zeilen von $E$, die du als Basis abliest, linear unabhängig sind.\n\n**c)** Welche Bedingungen an $\\mathbf{b} = (b_1, b_2, b_3, b_4)$ müssen gelten, damit $A\\mathbf{x} = \\mathbf{b}$ lösbar ist? Woher kommen sie? Prüfe $\\mathbf{b} = (1, 3, 4, 2)$. Falls dieses System lösbar ist, bestimme $\\mathbf{x}$ mit Hilfe von $E$. Erkläre außerdem, warum die Bedingungen zusammen nicht nur notwendig, sondern auch **hinreichend** sind.\n\n**d)** Was wird aus $R$, $E$ und $N(A^{\\mathrm T})$, wenn $A$ eine quadratische invertierbare Matrix ist?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 18.5,
+        "learner": 5.6
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich eliminiere [A | I]:\n\n- Z₂ − 2Z₁: links (0, 1), rechts (−2, 1, 0, 0)\n- Z₃ − 3Z₁: links (0, 1), rechts (−3, 0, 1, 0)\n- Z₄ − Z₁: links (0, 1), rechts (−1, 0, 0, 1)\n- Z₃ − Z₂: links (0, 0), rechts (−3, 0, 1, 0) − (−2, 1, 0, 0) = (−1, −1, 1, 0)\n- Z₄ − Z₂: links (0, 0), rechts (−1, 0, 0, 1) − (−2, 1, 0, 0) = (1, −1, 0, 1)\n\nAlso ist R = [[1, 2], [0, 1], [0, 0], [0, 0]] und r = 2. Die Matrix E hat die Zeilen (1, 0, 0, 0), (−2, 1, 0, 0), (−1, −1, 1, 0) und (1, −1, 0, 1).\n\nDie Nullzeilen von R gehören zu den letzten beiden Zeilen von E. Eine Basis von N(Aᵀ) ist daher\ny₁ = (−1, −1, 1, 0) und y₂ = (1, −1, 0, 1).\nDie Dimension ist m − r = 4 − 2 = 2.\n\nProbe mit den Zeilen von A:\n- y₁: −Z₁ − Z₂ + Z₃ = (−1 − 2 + 3, −2 − 5 + 7) = (0, 0) ✓\n- y₂: Z₁ − Z₂ + Z₄ = (1 − 2 + 1, 2 − 5 + 3) = (0, 0) ✓\n\n**b)** Aus c₁y₁ + c₂y₂ = 0 folgt in der 3. Komponente c₁ = 0, denn y₂ hat dort eine 0. In der 4. Komponente folgt c₂ = 0, denn y₁ hat dort eine 0. Also sind y₁ und y₂ unabhängig.\n\nAllgemein sind alle Zeilen von E unabhängig, weil E invertierbar ist. Sie ist ein Produkt von Eliminationsschritten, die sich rückgängig machen lassen. Dann sind auch ihre letzten m − r Zeilen unabhängig.\n\nDiese Zeilen spannen außerdem N(Aᵀ) auf. Die Zeilen von E bilden eine Basis von **R**⁴. Ein Vektor y mit yᵀA = 0ᵀ ist eine Kombination der Zeilen von E, y = Σ cᵢeᵢ. Dann ist yᵀA = Σ cᵢ·(Zeile i von R). Die ersten beiden Zeilen von R sind unabhängig, also müssen c₁ = c₂ = 0 sein. Übrig bleiben nur die Kombinationen der letzten beiden Zeilen.\n\n**c)** Die Bedingungen sind yᵀb = 0 für y₁ und y₂:\n- −b₁ − b₂ + b₃ = 0\n- b₁ − b₂ + b₄ = 0\n\nSie kommen daher, dass jede Zeilenkombination, die bei A die Nullzeile ergibt, auch bei b den Wert 0 ergeben muss. Sonst stünde im System 0 = (etwas ≠ 0).\n\nPrüfung für b = (1, 3, 4, 2):\n- −1 − 3 + 4 = 0 ✓\n- 1 − 3 + 2 = 0 ✓\n\nDas System ist also lösbar. Ich löse Rx = Eb. Es ist Eb = (b₁, −2b₁ + b₂, 0, 0) = (1, 1, 0, 0). Daraus folgt x₂ = 1 und x₁ + 2·1 = 1, also x₁ = −1. Also ist x = (−1, 1).\n\nProbe: Z₁·x = −1 + 2 = 1, Z₂·x = −2 + 5 = 3, Z₃·x = −3 + 7 = 4, Z₄·x = −1 + 3 = 2. Das ergibt (1, 3, 4, 2) ✓\n\nHinreichend sind die Bedingungen aus diesem Grund: Weil E invertierbar ist, ist Ax = b äquivalent zu Rx = Eb. Die Bedingungen sagen genau, dass die Nullzeilen von R rechts eine 0 haben. Die übrigen Zeilen haben in jeder Spalte einen Pivot, da r = n = 2 ist. Dort liefert das Rückwärtseinsetzen eine Lösung. Es bleibt also keine Gleichung 0 = c mit c ≠ 0 übrig.\n\n**d)** Ist A quadratisch und invertierbar, dann ist r = m = n und R = I. Aus EA = I folgt E = A⁻¹. Es gibt keine Nullzeilen, also ist N(Aᵀ) = {0} mit Dimension m − r = 0. Es gibt keine Lösbarkeitsbedingungen, und Ax = b ist für jedes b lösbar, nämlich mit x = A⁻¹b = Eb.\n\nDas ist meine vollständige Abgabe zu allen Teilaufgaben.",
+      "coach": [
+        "Sehr stark, deine Abgabe ist vollständig und richtig:\n\n- **a)** Die Elimination stimmt. Die Basis $\\mathbf{y}_1 = (-1,-1,1,0)$, $\\mathbf{y}_2 = (1,-1,0,1)$ und die Dimension $4 - 2 = 2$ sind richtig, und beide Proben gehen auf.\n- **b)** Du hast die Unabhängigkeit doppelt begründet: einmal direkt über die Komponenten und einmal allgemein, weil $E$ invertierbar ist. Dass diese Zeilen ganz $N(A^{\\mathrm T})$ aufspannen, hast du ebenfalls gezeigt. Das ging über die Aufgabe hinaus.\n- **c)** Die Bedingungen, die Prüfung und $\\mathbf{x} = (-1, 1)$ stimmen. Auch die Begründung, warum die Bedingungen hinreichend sind, ist sauber: $A\\mathbf{x}=\\mathbf{b}$ ist äquivalent zu $R\\mathbf{x}=E\\mathbf{b}$, und die Bedingungen prüfen die Nullzeilen.\n- **d)** Richtig: $R = I$, $E = A^{-1}$ und $N(A^{\\mathrm T}) = \\{\\mathbf{0}\\}$.\n\nEine kleine Anmerkung zu a): Deine linke Seite $\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}$ ist eine Zeilenstufenform, aber noch nicht die *reduzierte* Form $R$. Mit $Z_1 - 2Z_2$ entsteht links $\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$, und die erste Zeile von $E$ wird zu $(5,-2,0,0)$. Für die Basis des linken Nullraums spielt das keine Rolle, weil die Zeilen neben den Nullzeilen gleich bleiben. Dein Rückwärtseinsetzen in c) war deshalb auch korrekt.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist jetzt als gemeistert gespeichert. 🎉\n\nAls Nächstes ist wieder 1 Lernkarte dieser Einheit fällig. Danach folgt die **„Abschlussaufgabe · Die vier Unterräume“**.\n\nMöchtest du weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "3667f9bd-9c24-5db1-9cba-ac13a957bf07"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 14.2,
+        "learner": 19
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung und den Hinweis zur reduzierten Form. Ja, ich möchte gern weitermachen, zuerst mit der fälligen Lernkarte und danach mit der „Abschlussaufgabe · Die vier Unterräume“.",
+      "coach": [
+        "Für diese Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben. Melde dich danach wieder, dann starten wir die „Abschlussaufgabe · Die vier Unterräume“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "34250386-73cf-513e-951b-63228f1a5249",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 3.5,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Ich möchte jetzt mit der „Abschlussaufgabe · Die vier Unterräume“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Die vier Unterräume\n\nDiese Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile selbstständig und gibst sie dann gesammelt ab. Bis zur Abgabe kann ich nichts prüfen, bestätigen oder Tipps geben. Es gibt keine Zeitvorgabe. Erreichbar sind **maximal 20 Punkte**.\n\n---\n\nEin Messgerät zeigt für jede Eingabe $\\mathbf{x}\\in\\mathbf{R}^4$ drei Messwerte $\\mathbf{b}=A\\mathbf{x}$ an. In den Aufgaben 1 bis 4 gilt\n\n$$\nA = \\begin{bmatrix} 1 & -1 & 3 & -4 \\\\ 2 & 1 & 3 & 1 \\\\ 0 & 3 & -3 & 9 \\end{bmatrix}\n$$\n\n**1.** Bringe $A$ durch Elimination auf $U$ und bestimme die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$. Begründe an den freien Koordinaten, warum sie unabhängig sind und jeden Vektor aus $N(A)$ erzeugen. Wie groß ist $\\dim N(A)$, und warum? Gib eine zweite Basis von $N(A)$ an, die kein Vielfaches deiner Basislösungen enthält, und begründe, ohne ein Gleichungssystem zu lösen, warum sie eine ist. Für welche Zahlen $c$ und $d$ liegt $(c, d, 2, -1)$ in $N(A)$? Schreibe diesen Vektor als Linearkombination in einer deiner beiden Basen. Benenne deine Wahl.\n\n**2.** Benenne die vier fundamentalen Unterräume von $A$. Wähle für den Spaltenraum eine Basis aus den Originalspalten dieser Matrix und begründe deine Wahl. Gib für jeden der vier Unterräume an, ob er in $\\mathbf{R}^3$ oder in $\\mathbf{R}^4$ liegt, und bestimme seine Dimension aus $r$, $m$ und $n$. Prüfe, dass die Dimensionen der beiden Unterräume in $\\mathbf{R}^4$ zusammen $4$ ergeben und die der beiden in $\\mathbf{R}^3$ zusammen $3$. Eine $5 \\times 8$-Matrix $M$ hat einen Nullraum der Dimension $4$. Welchen Rang hat sie, und welche Dimensionen haben ihre drei anderen Unterräume? Welche vier Dimensionen hat eine invertierbare $4 \\times 4$-Matrix?\n\n**3.** Ein Ersatzgerät zeigt $\\mathbf{z}=R\\mathbf{x}$ an. Bestimme die reduzierte Zeilenstufenform $R$ von $A$ und lies daran eine Basis des Zeilenraums $C(A^{\\mathrm T})$ ab. Warum bleibt der Zeilenraum erhalten?\n- Wie erhältst du aus $\\mathbf{z}$ den ursprünglichen Messwert $b_2$? Schreibe dazu Zeile 2 von $A$ als Kombination deiner Basis und zeige, wie du die Gewichte an den Pivotspalten abliest.\n- Kann das Ersatzgerät für jede Eingabe auch $2x_1+t x_2+5x_3-5x_4$ als feste Linearkombination seiner drei Messwerte anzeigen? Bestimme mit den Zeilen von $R$ alle möglichen Werte von $t$ und gib jeweils eine solche Kombination an.\n- Ist die Menge aller möglichen Messwerttripel bei beiden Geräten gleich? Die Eingaben dürfen dabei verschieden sein. Belege deine Entscheidung mit einer Spalte.\n\n**4.** Für die Umrechnung von $\\mathbf{b}$ in $\\mathbf{z}$ wende dieselben Zeilenumformungen auf die $3 \\times 3$-Einheitsmatrix an, sodass aus $\\begin{bmatrix} A & I \\end{bmatrix}$ die Matrix $\\begin{bmatrix} R & E \\end{bmatrix}$ wird, und prüfe eine Zeile von $EA = R$. Lies aus deinem eigenen vollständigen $E$ eine Basis von $N(A^{\\mathrm T})$ ab. Erkläre, warum sie den ganzen linken Nullraum erfasst. Prüfe, dass sie als Linearkombination der Zeilen von $A$ die Nullzeile ergibt, und erkläre, warum $N(A^{\\mathrm T})$ linker Nullraum heißt. Welche Tripel können vom ursprünglichen Gerät stammen? Leite mit deinem Vektor eine notwendige und hinreichende Bedingung an ein beliebiges Tripel $\\mathbf{b}$ für die Lösbarkeit von $A\\mathbf{x}=\\mathbf{b}$ her. Begründe beide Richtungen und gib ein $\\mathbf{b}$ an, das die Bedingung verletzt. Welche Linearkombination der Zeilen von $A$ mit dem Koeffizienten $6$ bei Zeile 1 ergibt die Nullzeile, und warum gibt es nur eine?\n\n**5.** Konstruiere eine $3 \\times 4$-Matrix, deren Spaltenraum die von $(3, 0, 1)$ und $(0, 2, -1)$ aufgespannte Ebene ist und deren Nullraum die von $(1, -1, 1, 0)$ und $(2, 0, 0, 1)$ aufgespannte Ebene. Prüfe beides und begründe mit Dimensionen, warum der Nullraum keine weiteren Vektoren enthält. Gibt es eine $4 \\times 3$-Matrix, deren Spaltenraum eine Ebene und deren Nullraum eine Ebene ist? Antworte mit einer Abzählung der Dimensionen.\n\nBegründe deine Antworten, indem du die Vektoren, Zeilen, Spalten oder Formate der Aufgabe verwendest. Schreib deinen Rechenweg auf.\n\nGleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Wenn du fertig bist, schick mir deine vollständige Abgabe zu allen fünf Teilen. Du kannst auch einen Teil nach dem anderen schicken. Sag mir dann einfach Bescheid, wenn alles abgegeben ist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 19.6,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nElimination: Z₂ − 2Z₁ = (0, 3, −3, 9), Z₃ − (neue Z₂) = (0, 0, 0, 0). Also\n\nU = [[1, −1, 3, −4], [0, 3, −3, 9], [0, 0, 0, 0]].\n\nPivots stehen in Spalte 1 und 2, also r = 2. Die Variablen x₃ und x₄ sind frei.\n\nRückwärtseinsetzen:\n- Zeile 2: 3x₂ − 3x₃ + 9x₄ = 0, also x₂ = x₃ − 3x₄.\n- Zeile 1: x₁ = x₂ − 3x₃ + 4x₄ = −2x₃ + x₄.\n\nBasislösungen:\n- x₃ = 1, x₄ = 0: s₁ = (−2, 1, 1, 0)\n- x₃ = 0, x₄ = 1: s₂ = (1, −3, 0, 1)\n\nProbe s₁: −2 − 1 + 3 = 0, −4 + 1 + 3 = 0, 3 − 3 = 0 ✓. Probe s₂: 1 + 3 − 4 = 0, 2 − 3 + 1 = 0, −9 + 9 = 0 ✓.\n\nUnabhängigkeit: In c₁s₁ + c₂s₂ steht an der Stelle x₃ genau c₁ und an der Stelle x₄ genau c₂. Ist die Kombination 0, folgt c₁ = c₂ = 0.\n\nErzeugen: Sei x ∈ N(A) mit x₃ = t und x₄ = u. Dann ist y = x − t·s₁ − u·s₂ wieder in N(A). Seine freien Komponenten sind t − t = 0 und u − u = 0. Das Rückwärtseinsetzen zwingt y₂ = 0 und dann y₁ = 0. Also ist y = 0 und x = t·s₁ + u·s₂.\n\ndim N(A) = n − r = 4 − 2 = 2, denn es gibt zu jeder freien Variablen genau eine Basislösung.\n\nZweite Basis: a = s₁ + s₂ = (−1, −2, 1, 1) und b = s₁ − s₂ = (−3, 4, 1, −1). Keiner der beiden Vektoren ist ein Vielfaches von s₁ oder s₂.\n- Beide liegen in N(A), weil N(A) ein Raum ist.\n- Aus αa + βb = 0 folgt (α + β)s₁ + (α − β)s₂ = 0. Mit der Unabhängigkeit von s₁, s₂ folgt α + β = 0 und α − β = 0, also α = β = 0.\n- Zwei unabhängige Vektoren in einem 2-dimensionalen Raum sind eine Basis.\n\nVektor (c, d, 2, −1): Die freien Werte sind x₃ = 2 und x₄ = −1. Ich wähle die Basis s₁, s₂. Dann ist x = 2s₁ − s₂ = (−4 − 1, 2 + 3, 2, −1) = (−5, 5, 2, −1). Also c = −5 und d = 5.\n\nProbe: −5 − 5 + 6 + 4 = 0, −10 + 5 + 6 − 1 = 0, 15 − 6 − 9 = 0 ✓.\n\n**Aufgabe 2**\n\nm = 3, n = 4, r = 2.\n\n| Unterraum | liegt in | Dimension |\n|---|---|---|\n| Spaltenraum C(A) | R³ | r = 2 |\n| Nullraum N(A) | R⁴ | n − r = 2 |\n| Zeilenraum C(Aᵀ) | R⁴ | r = 2 |\n| Linker Nullraum N(Aᵀ) | R³ | m − r = 1 |\n\nSummen: In R⁴ gilt 2 + 2 = 4 = n. In R³ gilt 2 + 1 = 3 = m ✓.\n\nBasis von C(A) aus Originalspalten: Die Pivotspalten 1 und 2 von A, also (1, 2, 0) und (−1, 1, 3).\n- Sie sind unabhängig, denn keine ist ein Vielfaches der anderen. Das passt zu r = 2.\n- Spalte 3 und 4 sind Kombinationen davon. Aus s₁ folgt c₃ = 2c₁ − c₂ = (3, 3, −3) ✓. Aus s₂ folgt c₄ = −c₁ + 3c₂ = (−4, 1, 9) ✓.\n- Die Spalten von U darf ich nicht nehmen, denn die Elimination ändert den Spaltenraum.\n\n5 × 8-Matrix M mit dim N(M) = 4:\n- r = n − 4 = 8 − 4 = 4.\n- dim C(M) = 4 (in R⁵).\n- dim C(Mᵀ) = 4 (in R⁸).\n- dim N(Mᵀ) = m − r = 5 − 4 = 1 (in R⁵).\n\nInvertierbare 4 × 4-Matrix: r = 4. Also dim C(A) = 4, dim N(A) = 0, dim C(Aᵀ) = 4 und dim N(Aᵀ) = 0.\n\n**Aufgabe 3**\n\nIch reduziere weiter. Zeile 2 durch 3 ergibt (0, 1, −1, 3). Dann Z₁ + diese Zeile ergibt (1, 0, 2, −1). Also\n\nR = [[1, 0, 2, −1], [0, 1, −1, 3], [0, 0, 0, 0]].\n\nBasis des Zeilenraums: r₁ = (1, 0, 2, −1) und r₂ = (0, 1, −1, 3). Sie sind unabhängig, weil r₁ an Spalte 1 eine 1 hat und r₂ dort eine 0, und umgekehrt an Spalte 2.\n\nDer Zeilenraum bleibt erhalten, weil jede neue Zeile eine Kombination der alten ist. Da man die Schritte umkehren kann, ist jede alte Zeile auch eine Kombination der neuen.\n\n**b₂ aus z:** Zeile 2 von A ist (2, 1, 3, 1) = 2r₁ + 1r₂, denn (2, 0, 4, −2) + (0, 1, −1, 3) = (2, 1, 3, 1) ✓. Die Gewichte 2 und 1 stehen in Zeile 2 von A an den Pivotspalten 1 und 2. Also gilt b₂ = 2z₁ + z₂ (+ 0·z₃).\n\n**Kombination 2x₁ + t·x₂ + 5x₃ − 5x₄:** Ich setze (2, t, 5, −5) = a·r₁ + b·r₂ = (a, b, 2a − b, −a + 3b) an.\n- Spalte 1 liefert a = 2, Spalte 2 liefert b = t.\n- Spalte 3: 4 − t = 5, also t = −1.\n- Spalte 4: −2 + 3t = −5, also t = −1 ✓.\n\nNur t = −1 ist möglich. Die Kombination ist 2z₁ − z₂ + λ·z₃ mit beliebigem λ, weil z₃ ≡ 0 ist.\n\n**Gleiche Menge der Messwerttripel?** Nein.\n- C(R) ist die Ebene z₃ = 0, denn die Spalten von R haben alle dritte Komponente 0.\n- Die Spalte (−1, 1, 3) von A liegt in C(A), hat aber dritte Komponente 3 ≠ 0.\n- Also liegt sie nicht in C(R), und C(A) ≠ C(R). Nur die Dimension 2 ist gleich.\n\n**Aufgabe 4**\n\n[A | I] mit den Rechenschritten:\n- Z₂ − 2Z₁ ergibt (0, 3, −3, 9 | −2, 1, 0).\n- Z₃ − (neue Z₂) ergibt (0, 0, 0, 0 | 2, −1, 1).\n- Neue Z₂ durch 3 ergibt (0, 1, −1, 3 | −2/3, 1/3, 0).\n- Z₁ + (diese Zeile) ergibt (1, 0, 2, −1 | 1/3, 1/3, 0).\n\nDamit ist R wie in Aufgabe 3 und\n\nE = [[1/3, 1/3, 0], [−2/3, 1/3, 0], [2, −1, 1]].\n\nPrüfung von EA = R, Zeile 1: (1/3)(1, −1, 3, −4) + (1/3)(2, 1, 3, 1) = (1, 0, 2, −1) = r₁ ✓.\n\n**Basis von N(Aᵀ):** Die Nullzeile von R gehört zur 3. Zeile von E. Also y = (2, −1, 1), und dim N(Aᵀ) = m − r = 1.\n- Sie erfasst den ganzen linken Nullraum, weil dim N(Aᵀ) = 3 − 2 = 1 ist und y ≠ 0.\n- Genauer: E ist invertierbar, also sind die Zeilen von E eine Basis von R³. Jedes v mit vᵀA = 0ᵀ ist v = Σcᵢeᵢ, und dann ist vᵀA = c₁r₁ + c₂r₂. Diese sind unabhängig, also c₁ = c₂ = 0. Es bleibt nur v = c₃·y.\n\nProbe: 2Z₁ − Z₂ + Z₃ = (2 − 2 + 0, −2 − 1 + 3, 6 − 3 − 3, −8 − 1 + 9) = (0, 0, 0, 0) ✓.\n\nName: Aus Aᵀy = 0 folgt yᵀA = 0ᵀ. Der Vektor yᵀ steht links von A.\n\n**Lösbarkeit:** Ax = b ist genau dann lösbar, wenn yᵀb = 0, also 2b₁ − b₂ + b₃ = 0.\n- Notwendig: Ist b = Ax, dann ist yᵀb = yᵀAx = 0ᵀx = 0.\n- Hinreichend: Ax = b ist äquivalent zu Rx = Eb, weil E invertierbar ist. Die 3. Zeile von Eb ist yᵀb = 0, also steht dort 0 = 0. Die Zeilen 1 und 2 sind mit x₃ = x₄ = 0 lösbar, nämlich x₁ = (Eb)₁ und x₂ = (Eb)₂. Es entsteht kein Widerspruch.\n\nVerletzendes b: b = (1, 0, 0), denn 2·1 − 0 + 0 = 2 ≠ 0. Dieses Tripel kann nicht vom ursprünglichen Gerät stammen.\n\nKontrolle: Spalte 1 liefert 2 − 2 + 0 = 0 ✓, Spalte 2 liefert −2 − 1 + 3 = 0 ✓.\n\n**Koeffizient 6 bei Zeile 1:** Es ist 3y = (6, −3, 3), also 6Z₁ − 3Z₂ + 3Z₃ = 0. Es gibt nur diese eine Kombination: N(Aᵀ) ist eindimensional, jede Lösung ist c·y, und der erste Eintrag 2c = 6 legt c = 3 fest.\n\n**Aufgabe 5**\n\nGesucht ist A mit Spalten a₁, …, a₄ in der Ebene P = span{(3, 0, 1), (0, 2, −1)}.\n\nDie Kernvektoren stellen diese Bedingungen:\n- A(1, −1, 1, 0) = 0 heißt a₁ − a₂ + a₃ = 0, also a₃ = a₂ − a₁.\n- A(2, 0, 0, 1) = 0 heißt 2a₁ + a₄ = 0, also a₄ = −2a₁.\n\nIch wähle a₁ = (3, 0, 1) und a₂ = (0, 2, −1). Dann ist a₃ = (−3, 2, −2) und a₄ = (−6, 0, −2):\n\nA = [[3, 0, −3, −6], [0, 2, 2, 0], [1, −1, −2, −2]].\n\nPrüfung Spaltenraum: Alle vier Spalten liegen in P, und a₁, a₂ sind unabhängig und spannen P auf. Also C(A) = P und r = 2.\n\nPrüfung Nullraum:\n- A(1, −1, 1, 0) = (3 − 3, −2 + 2, 1 + 1 − 2) = (0, 0, 0) ✓\n- A(2, 0, 0, 1) = (6 − 6, 0, 2 − 2) = (0, 0, 0) ✓\n\nWarum keine weiteren Vektoren: Es ist dim N(A) = n − r = 4 − 2 = 2. Die gegebene Ebene hat Dimension 2, weil (1, −1, 1, 0) und (2, 0, 0, 1) unabhängig sind, und sie liegt in N(A). Ein 2-dimensionaler Raum in einem 2-dimensionalen Raum ist gleich diesem.\n\n**4 × 3-Matrix** mit Spaltenraum-Ebene und Nullraum-Ebene: Nein.\n- Eine Ebene als Spaltenraum heißt r = 2.\n- Dann ist dim N = n − r = 3 − 2 = 1, also eine Gerade und keine Ebene.\n- Für eine Nullraum-Ebene bräuchte man r = 3 − 2 = 1, dann wäre der Spaltenraum nur eine Gerade.\n- Es müsste r + (n − r) = 2 + 2 = 4 gelten, aber n = 3.\n\nDas ist meine vollständige Abgabe zu allen fünf Teilen.",
+      "coach": [
+        "Du hast die Abschlussaufgabe mit **20 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert, und nach meiner Einschätzung beherrschst du die Abschlussaufgabe „Die vier Unterräume“. 🎉\n\n## Bewertung nach Kriterien\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| **1** | Basislösungen aus $U$, Unabhängigkeit und Erzeugung über die freien Koordinaten | 2,5 / 2,5 |\n| | $\\dim N(A) = n - r = 2$ mit nachgewiesenem Rang | 0,25 / 0,25 |\n| | Zweite Basis $\\mathbf{s}_1 \\pm \\mathbf{s}_2$ ohne Gleichungssystem begründet | 0,75 / 0,75 |\n| | $c = -5$, $d = 5$, Darstellung $2\\mathbf{s}_1 - \\mathbf{s}_2$ mit benannter Basis | 0,25 / 0,25 |\n| **2** | Die vier Räume $\\mathbf{R}^3$ bzw. $\\mathbf{R}^4$ zugeordnet | 1 / 1 |\n| | Spaltenbasis aus den Originalspalten 1 und 2, begründet | 0,25 / 0,25 |\n| | Dimensionen aus $r, m, n$ und beide Summenproben | 1,25 / 1,25 |\n| | $5 \\times 8$-Matrix: $r = 4$, Dimensionen $4, 4, 1$ | 1 / 1 |\n| | Invertierbare $4 \\times 4$-Matrix: $4, 0, 4, 0$ | 0,25 / 0,25 |\n| **3** | $R$ und Zeilenraumbasis aus den Nichtnullzeilen | 1,5 / 1,5 |\n| | Gleicher Zeilenraum begründet, verschiedene Tripelmengen mit Spalte $(-1,1,3)$ belegt | 0,25 / 0,25 |\n| | Zeile 2 $= 2\\mathbf{r}_1 + \\mathbf{r}_2$, Gewichte an den Pivotspalten abgelesen, $b_2 = 2z_1 + z_2$ | 1,75 / 1,75 |\n| | $t = -1$ mit beiden Einträgen geprüft, Anzeige $2z_1 - z_2$ | 0,25 / 0,25 |\n| **4** | Vollständiges $E$ mitgeführt, Zeile 1 von $EA = R$ geprüft | 0,25 / 0,25 |\n| | $\\mathbf{y} = (2,-1,1)$ neben der Nullzeile abgelesen, Vollständigkeit begründet | 3,75 / 3,75 |\n| | Zeilenprobe, Name „links“ erklärt, $(6,-3,3)$ und warum es nur diese Kombination gibt | 0,25 / 0,25 |\n| | Bedingung $2b_1 - b_2 + b_3 = 0$, beide Richtungen bewiesen, Gegenbeispiel $(1,0,0)$ | 4 / 4 |\n| **5** | Matrix konstruiert, beides geprüft, Abzählung $4 - 2 = 2$ | 0,25 / 0,25 |\n| | $4 \\times 3$-Matrix abgelehnt mit der Abzählung $3 - 2 = 1$ | 0,25 / 0,25 |\n| | **Summe** | **20 / 20** |\n\n## Anmerkungen zur Musterlösung\n\nDie Musterlösung folgt fast Schritt für Schritt demselben Weg wie du. Drei Punkte zum Vergleich:\n\n- **Aufgabe 1:** Die Musterlösung gibt denselben Vektor zusätzlich in der zweiten Basis an: $\\tfrac12(\\mathbf{s}_1+\\mathbf{s}_2) + \\tfrac32(\\mathbf{s}_1-\\mathbf{s}_2) = 2\\mathbf{s}_1 - \\mathbf{s}_2$. Verlangt war nur eine Basis, und du hast deine Wahl korrekt benannt.\n- **Aufgabe 3:** Bei $t$ hast du bemerkt, dass das Gewicht von $z_3$ beliebig ist, weil $z_3 \\equiv 0$. Das ist genauer als die Musterlösung, die nur $2z_1 - z_2$ nennt.\n- **Aufgabe 4:** Du hast die Vollständigkeit von $N(A^{\\mathrm T})$ doppelt begründet, einmal über die Dimension und einmal über die Basis aus den Zeilen von $E$. Die Musterlösung nutzt nur die Dimension. Dein Zusatzargument ist korrekt.\n\nBemerkenswert sind vor allem deine vollständigen Beweise in beide Richtungen, etwa bei der Erzeugung von $N(A)$ und bei der Lösbarkeitsbedingung.\n\nDamit hast du alle Lernziele dieser Einheit abgeschlossen. Hier dein Stand im Personal Curriculum:\n\n> Eigene Nachweise an Lernzielen (37/160), bestandene Pflichtprüfungen (1/38), fachlich angerechnete Ziele (0), entfallene Vorbereitung (0), offene Zielpflichten (123).\n\nHast du noch Fragen zur Aufgabe oder zur Bewertung? Oder möchtest du einen neuen Lernbereich auswählen, mit dem es weitergeht?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+            "expectedStateVersion": 10,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 28.4,
+        "learner": 47.4
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung, das hilft mir sehr. Eine offene Frage habe ich noch: In Aufgabe 1 hast du bei der zweiten Basis die Darstellung in der Basis s₁, s₂ akzeptiert. Hätte ich für die Darstellung in der zweiten Basis (a, b) die Koeffizienten ½ und 3/2 so direkt ablesen können, ohne ein Gleichungssystem zu lösen, oder gibt es dafür einen schnellen Weg?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen. Ich habe noch Zeit.",
+      "coach": [
+        "## Zu deiner Frage: die Koeffizienten in der Basis $\\mathbf{a}, \\mathbf{b}$\n\nJa, das geht schnell, und zwar mit demselben Trick wie bei den Basislösungen: **Man schaut nur auf die freien Koordinaten $x_3, x_4$.**\n\nJeder Vektor in $N(A)$ ist durch seine freien Koordinaten eindeutig festgelegt. Deshalb reicht es, nur diese beiden Einträge zu vergleichen:\n\n| Vektor | $x_3$ | $x_4$ |\n|---|---|---|\n| $\\mathbf{a} = \\mathbf{s}_1 + \\mathbf{s}_2$ | $1$ | $1$ |\n| $\\mathbf{b} = \\mathbf{s}_1 - \\mathbf{s}_2$ | $1$ | $-1$ |\n| Ziel $(-5,5,2,-1)$ | $2$ | $-1$ |\n\nGesucht sind $\\alpha, \\beta$ mit $\\alpha + \\beta = 2$ und $\\alpha - \\beta = -1$. Summe und Differenz der beiden Gleichungen liefern sofort $\\alpha = \\tfrac12$ und $\\beta = \\tfrac32$.\n\n**Noch schneller geht es mit der Umkehrung der Basisänderung.** Aus $\\mathbf{a} = \\mathbf{s}_1 + \\mathbf{s}_2$ und $\\mathbf{b} = \\mathbf{s}_1 - \\mathbf{s}_2$ folgt durch Addieren und Subtrahieren\n\n$$\\mathbf{s}_1 = \\tfrac12(\\mathbf{a} + \\mathbf{b}), \\qquad \\mathbf{s}_2 = \\tfrac12(\\mathbf{a} - \\mathbf{b}).$$\n\nSetzt du das ein, bekommst du direkt\n\n$$2\\mathbf{s}_1 - \\mathbf{s}_2 = (\\mathbf{a} + \\mathbf{b}) - \\tfrac12(\\mathbf{a} - \\mathbf{b}) = \\tfrac12\\mathbf{a} + \\tfrac32\\mathbf{b}.$$\n\nGanz ohne Rechnung ablesen kann man die Koeffizienten nur in der Basis der **Basislösungen**. Dort sind sie einfach die freien Koordinaten, also $2$ und $-1$. Genau wie beim Zeilenraum (Gewichte an den Pivotspalten) gilt dieses direkte Ablesen nur für die „kanonische“ Basis. Für jede andere Basis braucht man einen kleinen Umrechnungsschritt. Der bleibt aber auf die $2 \\times 2$-Ebene der freien Koordinaten beschränkt.\n\n## Wie es weitergeht\n\nDie Einheit „Die vier Unterräume“ ist abgeschlossen. Wähle einen neuen Lernbereich, zum Beispiel:\n\n- **Lineare Algebra**: der ganze Kurs, das nächste passende Lernziel wird automatisch ausgewählt\n- **Teil I · Lineare Gleichungssysteme und die vier Unterräume**: Teil I weiter abschließen\n- **Räume von Matrizen, Summen und Rang eins**\n- **Ein Graph und seine Inzidenzmatrix**: eine schöne Anwendung der vier Unterräume\n- **Teil II · Orthogonalität, Determinanten und Eigenwerte**: die nächste große Etappe\n- **Orthogonale Vektoren und Unterräume**: der direkte Anschluss, hier wird z. B. gezeigt, dass $N(A)$ senkrecht auf $C(A^{\\mathrm T})$ steht\n\nEs gibt noch weitere Einheiten aus Teil II und III. Wenn du sie sehen möchtest, liste ich sie dir gern auf. Womit möchtest du weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 17.8,
+        "learner": 5
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, die Erklärung hilft mir: Ich lese die Koeffizienten an den freien Koordinaten ab und rechne bei einer anderen Basis nur die kleine 2×2-Umrechnung. Das ist jetzt klar.\n\nIch möchte gern mit „Orthogonale Vektoren und Unterräume“ weitermachen, weil du das als direkten Anschluss genannt hast.",
+      "coach": [
+        "Dein aktives Lernziel: Zwei Vektoren auf Orthogonalität prüfen\n\nDamit beginnt die Einheit „Orthogonale Vektoren und Unterräume“. Sie führt zu der Frage, die ich vorhin angedeutet habe: Warum steht der Nullraum $N(A)$ senkrecht auf dem Zeilenraum $C(A^{\\mathrm T})$? Das Fundament dafür ist der Test, wann zwei einzelne Vektoren senkrecht aufeinander stehen.\n\nDie Definition lautet: $\\mathbf{x}, \\mathbf{y} \\in \\mathbf{R}^n$ heißen **orthogonal**, wenn\n\n$$\\mathbf{x}^{\\mathrm T}\\mathbf{y} = x_1y_1 + \\dots + x_ny_n = 0.$$\n\nDie Länge erhält man aus dem Skalarprodukt mit sich selbst: $\\|\\mathbf{x}\\|^2 = \\mathbf{x}^{\\mathrm T}\\mathbf{x}$.\n\nAls Einstieg eine Frage an dich, bevor ich etwas erkläre:\n\n**Warum ist „Skalarprodukt gleich null“ das richtige Kriterium für „senkrecht“?** Denk an den Satz des Pythagoras im rechtwinkligen Dreieck mit den Katheten $\\mathbf{x}$, $\\mathbf{y}$ und der Hypotenuse $\\mathbf{x} + \\mathbf{y}$. Rechne $\\|\\mathbf{x} + \\mathbf{y}\\|^2$ aus und vergleiche das Ergebnis mit $\\|\\mathbf{x}\\|^2 + \\|\\mathbf{y}\\|^2$.\n\nWenn du nicht weiterkommst, sag einfach Bescheid, dann erkläre ich es dir."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "073299b6-59a3-596e-83b0-338a771d4480"
+            ],
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 14.1,
+        "learner": 3.8
+      }
+    }
+  ]
+}

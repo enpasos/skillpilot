@@ -1,0 +1,1497 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "2cce85f6-12ec-5d6e-b2b1-d4b36741f37d",
+  "label": "u6b-graph",
+  "title": "Ein Graph und seine Inzidenzmatrix",
+  "taskId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+  "contentSha256": "sha256:ed001dd2c6e0cef82e443dc26b0b0603608c8ffb034fc945e4444b6cad345641",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7,
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        11,
+        12
+      ],
+      "presentedInTurn": 11,
+      "taskCoverage": 1,
+      "handedInTurn": 12,
+      "evaluatedInTurn": 12,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.022,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        12
+      ],
+      "earnedPoints": 11.75,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 12,
+      "receipt": {
+        "earnedPoints": 11.75,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:b661c7f1b08c1db590051964b56a155e93c5c7cdf4bb46c4a82ed62a80de4b68",
+        "rubricRevision": "sha256:837e3a8f633a2350bae7bb29a7642bcbb967fde0ccb616141bca520dc47c6ec2",
+        "fingerprint": "sha256:a8c01dea9fe8b2aaaaf99760d395b5d6db46bfc9a85038ed9be5d1ffebd4f531",
+        "passedAt": "2026-12-21T06:38:14.862487Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "b₆ ist falsch (−6 statt −5)",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "nextGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 3,
+      "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 1
+    },
+    {
+      "turn": 8,
+      "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 2
+    },
+    {
+      "turn": 11,
+      "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 3
+    },
+    {
+      "turn": 16,
+      "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 16,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 21
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "2cce85f6-12ec-5d6e-b2b1-d4b36741f37d"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "4980bdc0-004f-595e-bfec-fd8cc9d04514": false,
+        "872326b4-4e60-59d5-be6e-7e46dd40c95c": false,
+        "079e5e62-0525-5a8c-96cb-4c7de9dd08d1": false
+      },
+      "closingTask": {
+        "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "2cce85f6-12ec-5d6e-b2b1-d4b36741f37d"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "4980bdc0-004f-595e-bfec-fd8cc9d04514": true,
+        "872326b4-4e60-59d5-be6e-7e46dd40c95c": true,
+        "079e5e62-0525-5a8c-96cb-4c7de9dd08d1": false
+      },
+      "closingTask": {
+        "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "2cce85f6-12ec-5d6e-b2b1-d4b36741f37d"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "4980bdc0-004f-595e-bfec-fd8cc9d04514": true,
+        "872326b4-4e60-59d5-be6e-7e46dd40c95c": true,
+        "079e5e62-0525-5a8c-96cb-4c7de9dd08d1": false
+      },
+      "closingTask": {
+        "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "focusGoalIds": [
+        "a8a56fa9-3f55-57fc-ab16-963750ebce0e"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "4980bdc0-004f-595e-bfec-fd8cc9d04514": true,
+        "872326b4-4e60-59d5-be6e-7e46dd40c95c": true,
+        "079e5e62-0525-5a8c-96cb-4c7de9dd08d1": true
+      },
+      "closingTask": {
+        "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 11.75,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:b661c7f1b08c1db590051964b56a155e93c5c7cdf4bb46c4a82ed62a80de4b68",
+            "rubricRevision": "sha256:837e3a8f633a2350bae7bb29a7642bcbb967fde0ccb616141bca520dc47c6ec2",
+            "fingerprint": "sha256:a8c01dea9fe8b2aaaaf99760d395b5d6db46bfc9a85038ed9be5d1ffebd4f531",
+            "passedAt": "2026-12-21T06:38:14.862487Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "4980bdc0-004f-595e-bfec-fd8cc9d04514": "Die Inzidenzmatrix eines Graphen aufstellen und ihren Nullraum bestimmen",
+    "872326b4-4e60-59d5-be6e-7e46dd40c95c": "Die Ströme bestimmen, die die kirchhoffsche Knotenregel erfüllen",
+    "079e5e62-0525-5a8c-96cb-4c7de9dd08d1": "Linear unabhängige Kanten mit einem Baum finden und unabhängige Kreise mit der eulerschen Formel zählen",
+    "8a287839-8c48-5e9c-b536-b4970be02b62": "Abschlussaufgabe · Ein Graph und seine Inzidenzmatrix",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "9e3c9b4b-15fc-5f23-a093-99740da70dc2": "Verschiebungsvektor zwischen zwei Punkten berechnen",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I",
+    "7fdb7995-b18f-5e6f-9bc2-b20a63181b24": "Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform",
+    "630c42c7-64d5-56eb-9f17-3071cc31cdb9": "Abschlussaufgabe · Was die Elimination zeigt",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "2110ccc4-c980-5557-8ed4-ae8c058f107d": "Matrizen blockweise multiplizieren",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "53dae120-324b-59bb-a09b-1f4c3a89fa8e": "Abschlussaufgabe · Unterräume und der Spaltenraum",
+    "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": "Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist",
+    "4e361263-14a5-5100-a819-7607d88a0f1f": "Eine Matrix auf $R$ reduzieren und die Basislösungen ablesen",
+    "ec7fa52b-ea83-5d14-a19b-002887c2d941": "Abschlussaufgabe · Lineare Unabhängigkeit, Basis und Dimension",
+    "dac07628-86fb-5280-8764-a414cc136b59": "Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III"
+  },
+  "cost": {
+    "coachUsd": 2.2429,
+    "learnerUsd": 0.7516,
+    "totalUsd": 2.9946
+  },
+  "durationSeconds": 368,
+  "startedAt": "2026-12-21T06:33:36.231Z",
+  "finishedAt": "2026-12-21T06:39:44.603Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die Inzidenzmatrix eines Graphen aufstellen und ihren Nullraum bestimmen\n\nDu kennst schon Nullraum und seine Dimension. Jetzt sehen wir, was ein Netzwerk aus Knoten und Pfeilen damit zu tun hat.\n\n**So entsteht die Inzidenzmatrix \\(A\\):**\n- Jede **Kante** gibt eine **Zeile**, jeder **Knoten** eine **Spalte**.\n- Eine Kante von Knoten \\(i\\) zu Knoten \\(j\\) bekommt in ihrer Zeile **−1 in Spalte \\(i\\)** (Start), **+1 in Spalte \\(j\\)** (Ziel) und sonst 0.\n\nEin kleines Beispiel mit 3 Knoten und den Kanten \\(1\\to2\\), \\(2\\to3\\), \\(1\\to3\\):\n\n\\[\nA=\\begin{bmatrix}-1&1&0\\\\0&-1&1\\\\-1&0&1\\end{bmatrix},\\qquad\nA\\mathbf{x}=\\begin{bmatrix}x_2-x_1\\\\x_3-x_2\\\\x_3-x_1\\end{bmatrix}\n\\]\n\nWenn du an die Knoten Zahlen \\(x_1,x_2,x_3\\) schreibst, die **Potentiale** (z. B. Spannungen), dann liefert \\(A\\mathbf{x}\\) genau die **Differenzen längs der Kanten**.\n\n**Deine erste Überlegung:**\nFür welche Vektoren \\(\\mathbf{x}\\) gilt \\(A\\mathbf{x}=\\mathbf{0}\\) in diesem Beispiel? Was heißt das für \\(\\dim N(A)\\) und den Rang von \\(A\\)?\n\nSag einfach, was du vermutest. Oder schreib „erklär mal“, dann erkläre ich es dir Schritt für Schritt."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "4980bdc0-004f-595e-bfec-fd8cc9d04514"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 20.9
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Vermutung: Aus Ax = 0 folgt x₂ − x₁ = 0, x₃ − x₂ = 0 und x₃ − x₁ = 0, also x₁ = x₂ = x₃. Alle Lösungen sind Vielfache von (1, 1, 1). Der Nullraum wäre also eine Gerade, und dim N(A) = 1.\n\nZum Rang: A hat 3 Spalten, also gilt Rang = 3 − dim N(A) = 3 − 1 = 2. Das passt dazu, dass die dritte Zeile die Summe der ersten beiden ist: (−1, 1, 0) + (0, −1, 1) = (−1, 0, 1).\n\nHeißt das, dass alle Knoten dasselbe Potential haben müssen, weil der Graph zusammenhängt?",
+      "coach": [
+        "Ja, genau, und deine Rechnung stimmt komplett. Besonders gut finde ich die Kontrolle über die Zeilen: Zeile 3 = Zeile 1 + Zeile 2, also gibt es nur 2 unabhängige Zeilen und damit Rang 2.\n\n**Zu deiner Frage:** Ja, das liegt am Zusammenhang. \\(A\\mathbf{x}=\\mathbf{0}\\) bedeutet: Längs **jeder Kante** sind die beiden Potentiale gleich. Im zusammenhängenden Graphen kommst du über einen Weg aus Kanten von jedem Knoten zu jedem anderen. Bei jedem Schritt bleibt das Potential gleich, also haben **alle** Knoten dasselbe Potential. Deshalb gilt allgemein:\n\n\\[\nN(A)=\\{c\\,(1,1,\\dots,1)\\},\\quad \\dim N(A)=1,\\quad r=n-1.\n\\]\n\nAnschaulich: Spannungen kannst du nur bis auf eine Konstante bestimmen. Wenn du alle Potentiale um denselben Wert anhebst, ändern sich die Differenzen nicht.\n\n**Jetzt eine neue Aufgabe zum Selberlösen.** Ein Graph mit 4 Knoten und 5 Kanten:\n\n- Kante 1: \\(1\\to2\\)\n- Kante 2: \\(3\\to2\\)\n- Kante 3: \\(2\\to4\\)\n- Kante 4: \\(4\\to3\\)\n- Kante 5: \\(1\\to4\\)\n\n**a)** Stell die Inzidenzmatrix \\(A\\) auf (5×4).\n**b)** Bestimme \\(N(A)\\) und den Rang von \\(A\\) und begründe kurz.\n**c)** Jetzt wird Knoten 4 **geerdet**, also \\(x_4=0\\). Was passiert mit der Matrix, und warum sind die restlichen Spalten linear unabhängig?\n**d)** Knoten 4 bleibt geerdet. Auf drei Kanten sind diese Differenzen gemessen: Kante 1 hat \\(1\\), Kante 3 hat \\(-3\\), Kante 4 hat \\(5\\). Bestimme \\(x_1, x_2, x_3\\). Welche Werte **müssen** dann auf Kante 2 und Kante 5 stehen?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 12.9,
+        "learner": 5.9
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Zeile = Kante, Spalte = Knoten, −1 beim Start und +1 beim Ziel:\n\nA =\n[−1 1 0 0]\n[ 0 1 −1 0]\n[ 0 −1 0 1]\n[ 0 0 1 −1]\n[−1 0 0 1]\n\n**b)** Ax = 0 heißt: Längs jeder Kante sind die Potentiale gleich.\nKante 1: x₂ = x₁. Kante 2: x₂ = x₃. Kante 3: x₄ = x₂. Damit sind alle vier gleich (Kante 4 und 5 bestätigen das).\nDer Graph ist zusammenhängend, also gilt N(A) = {c·(1,1,1,1)} und dim N(A) = 1.\nRang = 4 − 1 = 3.\nKontrolle über die Zeilen: Zeile 5 = Zeile 1 + Zeile 3, denn (−1,1,0,0) + (0,−1,0,1) = (−1,0,0,1). Außerdem ist Zeile 3 + Zeile 4 = (0,−1,1,0) = −Zeile 2. Es gibt also 5 − 3 = 2 Abhängigkeiten, und der Rang 3 passt dazu.\n\n**c)** Mit x₄ = 0 fällt die Spalte 4 weg. Es bleibt eine 5×3-Matrix mit den Spalten 1 bis 3.\nDiese Spalten sind linear unabhängig. Ein Vektor (x₁,x₂,x₃) mit Ax = 0 hat nämlich nach b) lauter gleiche Einträge, und weil x₄ = 0 ist, sind alle null. Der Nullraum ist also {0}, und der Rang ist 3. Das Erden legt die Konstante fest, die vorher frei war.\n\n**d)** Mit x₄ = 0:\nKante 3: x₄ − x₂ = −3, also x₂ = 3.\nKante 1: x₂ − x₁ = 1, also x₁ = 2.\nKante 4: x₃ − x₄ = 5, also x₃ = 5.\n\nAlso x = (2, 3, 5).\n\nFür die übrigen Kanten gilt:\nKante 2: x₂ − x₃ = 3 − 5 = −2.\nKante 5: x₄ − x₁ = 0 − 2 = −2.\n\nKontrolle über die Zeilenabhängigkeiten: Kante 5 = Kante 1 + Kante 3 = 1 + (−3) = −2 ✓. Kante 3 + Kante 4 = −3 + 5 = 2 = −(Kante 2) ✓.\n\nDie Werte auf Kante 2 und Kante 5 sind also nicht frei wählbar, sie müssen beide −2 sein.",
+      "coach": [
+        "Alles richtig, und zwar sehr sauber gelöst:\n\n- **a)** Die Matrix stimmt Zeile für Zeile. Auch bei den Kanten, die \"rückwärts\" laufen (3→2, 4→3), sitzen die Vorzeichen richtig.\n- **b)** Den Nullraum hast du über eine Kette von Kanten begründet und nicht nur behauptet. Den Rang hast du über die zwei Zeilenabhängigkeiten noch einmal unabhängig geprüft.\n- **c)** Deine Begründung trifft den Kern: Das Erden legt die freie Konstante fest, also bleibt nur der Nullvektor im Nullraum.\n- **d)** Die Potentiale \\((2,3,5)\\) stimmen. Besonders stark ist der Schluss, dass Kante 2 und Kante 5 **nicht frei wählbar** sind, sondern beide \\(-2\\) sein müssen. Den hast du auch noch über die Zeilenabhängigkeiten kontrolliert.\n\nDu kannst jetzt eine Inzidenzmatrix aufstellen, ihren Nullraum und Rang bestimmen und erklären, was das Erden bewirkt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. 🎉\n\nWie geht's weiter? Aus dieser Einheit ist gerade **1 Lernkarte** fällig. Danach wäre das nächste Thema **„Die Ströme bestimmen, die die kirchhoffsche Knotenregel erfüllen“**. Es knüpft direkt an deine Inzidenzmatrix an.\n\nMöchtest du mit der Karte oder dem neuen Thema weitermachen, oder hast du zu dieser Aufgabe noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "872326b4-4e60-59d5-be6e-7e46dd40c95c"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 12.2,
+        "learner": 11.9
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe keine offene Frage zur Aufgabe. Ich möchte gern mit dem neuen Thema „Die Ströme bestimmen, die die kirchhoffsche Knotenregel erfüllen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Die Ströme bestimmen, die die kirchhoffsche Knotenregel erfüllen\n\nDu hast gerade mit \\(A\\mathbf{x}\\) gearbeitet, also mit **Potentialen an den Knoten**. Jetzt drehen wir die Sicht um: **Ströme \\(y_1,\\dots,y_m\\) auf den Kanten**, positiv in Pfeilrichtung. Dafür brauchst du \\(A^{\\mathrm T}\\).\n\n**Die Idee:**\n- Zeile \\(j\\) von \\(A^{\\mathrm T}\\) gehört zu Knoten \\(j\\). Sie hat \\(-1\\) für jede Kante, die den Knoten **verlässt**, und \\(+1\\) für jede Kante, die **hineinführt**.\n- \\(A^{\\mathrm T}\\mathbf{y}=\\mathbf{0}\\) heißt also: An jedem Knoten fließt genauso viel hinein wie heraus. Das ist die **kirchhoffsche Knotenregel**.\n\n**Kleines Beispiel:** das Dreieck vom Anfang mit den Kanten \\(1\\to2\\), \\(2\\to3\\), \\(1\\to3\\).\n\n\\[\nA^{\\mathrm T}\\mathbf{y}=\\begin{bmatrix}-y_1-y_3\\\\ y_1-y_2\\\\ y_2+y_3\\end{bmatrix}=\\mathbf{0}\n\\]\n\nSchick eine Stromeinheit einmal im **Kreis** herum: \\(1\\to2\\to3\\to1\\). Kante 1 und Kante 2 durchläuft sie in Pfeilrichtung (\\(+1\\)), Kante 3 dagegen (\\(-1\\)). Das ergibt \\(\\mathbf{y}=(1,1,-1)\\), und das ist an jedem Knoten ausgeglichen. ✓ So ein Umlaufstrom heißt **Maschenstrom**.\n\nWie viele unabhängige Lösungen gibt es? Für einen zusammenhängenden Graphen gilt\n\\[\n\\dim N(A^{\\mathrm T}) = m - r = m - n + 1.\n\\]\nBeim Dreieck ist das \\(3-2=1\\). Der eine Kreis reicht also als Basis.\n\n**Jetzt du.** Nimm den Graphen aus deiner letzten Aufgabe mit 4 Knoten und den Kanten\n\\(1\\to2,\\ 3\\to2,\\ 2\\to4,\\ 4\\to3,\\ 1\\to4\\).\n\n1. Wie viele unabhängige Kreise erwartest du, also wie groß ist \\(\\dim N(A^{\\mathrm T})\\)?\n2. Finde passend viele Kreise und schreib ihre Maschenströme als Vektoren \\(\\mathbf{y}=(y_1,\\dots,y_5)\\) auf. Achte auf die Vorzeichen.\n3. Prüf an einem Knoten deiner Wahl, dass die Knotenregel erfüllt ist.\n\nWenn du irgendwo hängst, sag Bescheid, dann helfe ich dir weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 7
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 21.1,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Der Graph ist zusammenhängend, mit m = 5 Kanten und Rang r = 3. Also gilt dim N(Aᵀ) = 5 − 3 = 2, und ich erwarte 2 unabhängige Kreise. Das passt auch zu m − n + 1 = 5 − 4 + 1 = 2 und zu den zwei Zeilenabhängigkeiten von vorhin.\n\n**2.** Ich nehme diese zwei Kreise:\n\n- Kreis I: 2→4→3→2. Kante 3 (2→4) und Kante 4 (4→3) laufen in Pfeilrichtung, Kante 2 (3→2) auch. Das ergibt y⁽¹⁾ = (0, 1, 1, 1, 0).\n- Kreis II: 1→2→4→1. Kante 1 (1→2) und Kante 3 (2→4) laufen in Pfeilrichtung. Kante 5 ist 1→4, ich durchlaufe sie aber von 4 nach 1, also gegen den Pfeil (−1). Das ergibt y⁽²⁾ = (1, 0, 1, 0, −1).\n\nDie beiden sind unabhängig: Nur y⁽²⁾ hat einen Eintrag in Kante 1, und nur y⁽¹⁾ hat einen in Kante 2. Also bilden sie eine Basis von N(Aᵀ).\n\n**3.** Aᵀy = 0 lautet Knoten für Knoten:\n\n- Knoten 1: −y₁ − y₅\n- Knoten 2: y₁ + y₂ − y₃\n- Knoten 3: −y₂ + y₄\n- Knoten 4: y₃ − y₄ + y₅\n\nIch prüfe Knoten 2 (hinein: Kante 1 und 2, hinaus: Kante 3):\n\n- y⁽¹⁾: 0 + 1 − 1 = 0 ✓\n- y⁽²⁾: 1 + 0 − 1 = 0 ✓\n\nZur Sicherheit noch Knoten 4 für y⁽²⁾: 1 − 0 + (−1) = 0 ✓. Und Knoten 1 für y⁽²⁾: −1 − (−1) = 0 ✓.\n\nIst die Idee richtig, dass jeder Strom, der die Knotenregel erfüllt, eine Kombination aus diesen beiden Maschenströmen ist, also y = a·y⁽¹⁾ + b·y⁽²⁾?",
+      "coach": [
+        "Ja, alles richtig. Du hast die Dimension doppelt begründet, die Vorzeichen bei Kante 5 sauber gesetzt, die Unabhängigkeit über die \"eigenen\" Kanten gezeigt und die Knotenregel an mehreren Knoten geprüft. 👍\n\n**Zu deiner Frage:** Ja, genau so ist es. \\(N(A^{\\mathrm T})\\) hat die Dimension 2, und \\(\\mathbf{y}^{(1)}, \\mathbf{y}^{(2)}\\) sind zwei unabhängige Vektoren darin. Also bilden sie eine Basis. Jeder Strom, der die Knotenregel erfüllt, hat damit **genau eine** Darstellung\n\\[\n\\mathbf{y}=a\\,\\mathbf{y}^{(1)}+b\\,\\mathbf{y}^{(2)}.\n\\]\nDie Gewichte kannst du direkt an den \"eigenen\" Kanten ablesen: Kante 2 gehört nur zu Kreis I, also ist \\(y_2=a\\). Kante 1 gehört nur zu Kreis II, also ist \\(y_1=b\\). Ein Strom muss dabei keinem einzelnen Kreis folgen, er kann auf beiden gleichzeitig fließen.\n\n**Zum Abschluss noch eine kurze Anwendung**, wieder mit deinem Graphen und deinen beiden Basis-Maschenströmen:\n\n**a)** Der Graph hat noch einen dritten Kreis, den Außenkreis \\(1\\to2\\to3\\to4\\to1\\). Stell seinen Maschenstrom auf (Vorzeichen beachten!) und schreib ihn als Kombination von \\(\\mathbf{y}^{(1)}\\) und \\(\\mathbf{y}^{(2)}\\).\n\n**b)** Ein Strom erfüllt die Knotenregel und hat \\(y_1=3\\) und \\(y_2=-2\\). Bestimme den vollständigen Stromvektor \\(\\mathbf{y}\\) und prüf ihn an einem Knoten."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.9,
+        "learner": 10.9
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich laufe den Außenkreis 1→2→3→4→1 ab und prüfe bei jeder Kante, ob ich mit oder gegen den Pfeil gehe:\n\n- 1→2 ist Kante 1 (1→2), also in Pfeilrichtung: +1.\n- 2→3 ist Kante 2 (3→2), also gegen den Pfeil: −1.\n- 3→4 ist Kante 4 (4→3), also gegen den Pfeil: −1.\n- 4→1 ist Kante 5 (1→4), also gegen den Pfeil: −1.\n- Kante 3 (2→4) kommt im Kreis nicht vor: 0.\n\nDas ergibt y⁽³⁾ = (1, −1, 0, −1, −1).\n\nAls Kombination lese ich die Gewichte an den \"eigenen\" Kanten ab. Kante 2 gehört nur zu Kreis I, also a = y₂ = −1. Kante 1 gehört nur zu Kreis II, also b = y₁ = 1. Damit ist y⁽³⁾ = −y⁽¹⁾ + y⁽²⁾.\n\nKontrolle, Eintrag für Eintrag:\n−(0,1,1,1,0) + (1,0,1,0,−1) = (1, −1, −1+1, −1, −1) = (1, −1, 0, −1, −1) ✓\n\nDie Kante 3 hebt sich auf, weil Kreis I und Kreis II sie in dieselbe Richtung durchlaufen und der Außenkreis sie gar nicht benutzt.\n\n**b)** Aus y₁ = 3 folgt b = 3, und aus y₂ = −2 folgt a = −2. Also:\n\ny = −2·(0,1,1,1,0) + 3·(1,0,1,0,−1)\n= (0,−2,−2,−2,0) + (3,0,3,0,−3)\n= (3, −2, 1, −2, −3)\n\nKontrolle mit der Knotenregel:\n- Knoten 2: y₁ + y₂ − y₃ = 3 − 2 − 1 = 0 ✓\n- Knoten 4: y₃ − y₄ + y₅ = 1 + 2 − 3 = 0 ✓\n- Knoten 1: −y₁ − y₅ = −3 + 3 = 0 ✓\n- Knoten 3: −y₂ + y₄ = 2 − 2 = 0 ✓\n\nDer Strom ist also y = (3, −2, 1, −2, −3). Das ist meine vollständige Abgabe.",
+      "coach": [
+        "Beides ist komplett richtig:\n\n- **a)** Beim Außenkreis hast du jede Kante einzeln geprüft und alle drei \"Gegen-den-Pfeil\"-Kanten richtig mit \\(-1\\) markiert. Die Gewichte \\(a=-1\\), \\(b=1\\) hast du an den eigenen Kanten abgelesen und das Ergebnis Eintrag für Eintrag kontrolliert. Auch deine Erklärung stimmt: Die beiden Basiskreise durchlaufen Kante 3 in derselben Richtung, und mit den Gewichten \\(-1\\) und \\(+1\\) heben sich ihre Beiträge dort auf.\n- **b)** Den Strom \\(\\mathbf{y}=(3,-2,1,-2,-3)\\) hast du sauber aus der Basis zusammengesetzt und an **allen vier** Knoten geprüft.\n\nInsgesamt hast du gezeigt, dass du die Knotenregel als \\(A^{\\mathrm T}\\mathbf{y}=\\mathbf{0}\\) aufstellen kannst. Du bestimmst die Dimension des Kreisraums, baust aus Kreisen eine Basis mit korrekten Vorzeichen auf und stellst weitere Kreise und beliebige ausgeglichene Ströme darin dar. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. 🎉\n\nWie geht's weiter? Aus dieser Einheit sind jetzt **2 Lernkarten** fällig. Danach käme das nächste Thema: **„Linear unabhängige Kanten mit einem Baum finden und unabhängige Kreise mit der eulerschen Formel zählen“**. Es baut direkt auf deinen Kreisen auf.\n\nMöchtest du mit den Karten oder dem neuen Thema weitermachen, oder lieber hier noch etwas fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.7,
+        "learner": 10.7
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, danke fürs Mitmachen und bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 1.2
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! Du hast zwei Möglichkeiten:\n\n1. **Karteikarten:** In dieser Einheit sind 2 Karteikarten fällig.\n2. **Nächstes Lernziel:** *Linear unabhängige Kanten mit einem Baum finden und unabhängige Kreise mit der eulerschen Formel zählen.* Du lernst, wie ein Spannbaum dir linear unabhängige Zeilen einer Inzidenzmatrix liefert. Außerdem siehst du, warum ein zusammenhängender Graph die Gleichung $n - m + \\ell = 1$ erfüllt.\n\nWomit möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.9
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich möchte gern mit dem nächsten Lernziel weitermachen: „Linear unabhängige Kanten mit einem Baum finden und unabhängige Kreise mit der eulerschen Formel zählen“.",
+      "coach": [
+        "Dein aktives Lernziel: Linear unabhängige Kanten mit einem Baum finden und unabhängige Kreise mit der eulerschen Formel zählen\n\nDu kennst schon die kirchhoffsche Knotenregel $A^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$. Ein Strom, der einmal um einen Kreis fließt, erfüllt sie. Heute geht es um zwei Fragen:\n\n- **Welche Zeilen** der Inzidenzmatrix $A$ sind linear unabhängig?\n- **Wie viele unabhängige Kreise** hat ein Graph?\n\nAls Beispiel dient das „Haus“ mit 5 Knoten und 6 Kanten. Das Quadrat besteht aus den Knoten 1, 2, 3 und 4. Das Dach ist das Dreieck über die Knoten 3, 4 und 5. Die Kanten verbinden diese Knotenpaare:\n\n| Kante | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| Knoten | 1–2 | 2–3 | 3–4 | 1–4 | 3–5 | 4–5 |\n\n**Zum Einstieg eine Frage:** Nimm die Kanten 1, 2, 3 und 4. Sie bilden zusammen das Quadrat, also einen Kreis. Was vermutest du: Sind ihre vier Zeilen in $A$ linear unabhängig oder abhängig? Woran könnte das liegen?\n\nSag mir einfach, was du denkst, auch wenn es nur eine Vermutung ist. Wenn dir das Thema neu ist, erkläre ich es dir auch gern direkt."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 13.8,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Vermutung: Die vier Zeilen sind linear abhängig. Wenn ich das Quadrat 1→2→3→4→1 einmal herum durchlaufe und die Kanten mit Vorzeichen nehme (je nach Richtung +1 oder −1), heben sich die Einträge in jeder Spalte auf, weil jeder Knoten einmal erreicht und einmal verlassen wird. Dann gäbe es eine Kombination der Zeilen, die null ergibt, ohne dass alle Faktoren null sind.\n\nDas würde zu dem passen, was wir vorhin bei den Maschenströmen hatten: Ein Kreisstrom y mit Aᵀy = 0 ist genau so eine Abhängigkeit zwischen den Zeilen von A. Ist das richtig gedacht?",
+      "coach": [
+        "Ja, das ist genau richtig gedacht. 👍 Läuft man einmal um das Quadrat, gibt die Richtung jeder Kante ihr Vorzeichen vor: $+1$, wenn sie mit dem Umlauf zeigt, $-1$, wenn sie dagegen zeigt. Dann heben sich an jedem Knoten ein Eintritt und ein Austritt auf. Diese Koeffizienten bilden genau einen Kreisstrom $\\mathbf{y}$ mit $A^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$. Jeder Kreis liefert also eine Abhängigkeit zwischen den Zeilen.\n\n**Die Umkehrung ist der Schlüssel:** Enthält eine Kantenmenge *keinen* Kreis, sind ihre Zeilen unabhängig. Eine solche Menge ist ein Baum, oder ein Wald, wenn sie aus mehreren Teilen besteht. Der Grund liegt bei einem **Blatt**, einem Knoten, an dem nur eine dieser Kanten hängt. In der Spalte dieses Knotens hat nur diese eine Kante einen Eintrag. Soll die Kombination null ergeben, muss ihr Faktor also null sein. Dann streicht man die Kante und wiederholt das Argument mit dem nächsten Blatt.\n\n**Zum Zählen:**\n- Ein **Spannbaum** erreicht alle $n$ Knoten mit $n-1$ Kanten. Seine Zeilen bilden eine Basis von $C(A^{\\mathrm T})$, also gilt $r = n-1$.\n- Jede der übrigen $m-(n-1)$ Kanten schließt mit dem Baum genau einen Kreis, ihren **Fundamentalkreis**. Diese Kreise bilden eine Basis des Kreisraums: $\\ell = m - n + 1$.\n- Daraus folgt die **eulersche Formel**: $n - m + \\ell = 1$. Beim Haus ist das $5 - 6 + 2 = 1$.\n\n---\n\n**Jetzt eine Anwendung an einem neuen Graphen.** Er hat 5 Knoten und diese 7 Kanten (ungerichtet; $ij$ verbindet die Knoten $i$ und $j$):\n\n$$12,\\; 13,\\; 23,\\; 24,\\; 25,\\; 35,\\; 45$$\n\na) Sind die Zeilen der Kanten $12, 13, 23, 45$ linear unabhängig? Begründe mit Kreisen bzw. Bäumen.\nb) Wähle einen Spannbaum. Gib seine Kanten an und begründe, warum er einer ist.\nc) Wie viele unabhängige Kreise hat der Graph? Nenne zu deinem Baum die Fundamentalkreise, also welche Nichtbaumkante welchen Kreis schließt.\nd) Ein zusammenhängender Graph hat 6 Knoten und 4 unabhängige Kreise. Wie viele Kanten hat er?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 11.8,
+        "learner": 4.7
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Nein, die Zeilen sind linear abhängig. Die Kanten 12, 13 und 23 bilden das Dreieck 1–2–3, also einen Kreis. Mit der Orientierung i→j ist Zeile 12 = (−1,1,0,0,0), Zeile 13 = (−1,0,1,0,0) und Zeile 23 = (0,−1,1,0,0). Es gilt Zeile 13 = Zeile 12 + Zeile 23, also Zeile 12 + Zeile 23 − Zeile 13 = 0. Das ist eine Kombination mit Faktoren ungleich null, die null ergibt. Die Kante 45 ändert daran nichts, denn eine Teilmenge mit Kreis macht die ganze Menge abhängig.\n\n**b)** Ich wähle den Spannbaum mit den Kanten 12, 13, 24, 25.\n- Er enthält alle 5 Knoten: 1 und 2 über 12, 3 über 13, 4 und 5 über 24 und 25.\n- Er ist zusammenhängend und hat 4 = n − 1 Kanten, also gibt es keinen Kreis. Ein Kreis würde bei zusammenhängend und n Knoten mindestens n Kanten brauchen.\n- Kontrolle über die Blätter: 3, 4 und 5 sind Blätter. Streicht man sie nacheinander, bleibt die Kante 12, die ebenfalls unabhängig ist.\n\nDamit ist r = n − 1 = 4.\n\n**c)** Es gibt ℓ = m − n + 1 = 7 − 5 + 1 = 3 unabhängige Kreise. Die Nichtbaumkanten sind 23, 35 und 45. Ihre Fundamentalkreise sind:\n- 23 schließt den Kreis 2–3–1–2 mit den Kanten 23, 13, 12 (Baumweg 2–1–3).\n- 35 schließt den Kreis 3–5–2–1–3 mit den Kanten 35, 25, 12, 13 (Baumweg 3–1–2–5).\n- 45 schließt den Kreis 4–5–2–4 mit den Kanten 45, 25, 24 (Baumweg 4–2–5).\n\nJeder Kreis enthält genau eine Nichtbaumkante, die in den anderen beiden nicht vorkommt. Deshalb sind die drei unabhängig.\n\nKontrolle mit Euler: n − m + ℓ = 5 − 7 + 3 = 1 ✓\n\n**d)** Aus n − m + ℓ = 1 folgt m = n + ℓ − 1 = 6 + 4 − 1 = 9. Der Graph hat also 9 Kanten. Kontrolle: Ein Spannbaum hat 5 Kanten, dazu kommen 4 Nichtbaumkanten, die je einen Kreis schließen, also 5 + 4 = 9 ✓.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Starke Abgabe, alles ist korrekt:\n\n- **a)** Du hast das Dreieck 1–2–3 als Kreis erkannt und die Abhängigkeit mit Zeile 12 + Zeile 23 − Zeile 13 = 0 sogar konkret nachgerechnet. Richtig ist auch: Ein Kreis in einer Teilmenge macht die ganze Menge abhängig.\n- **b)** Dein Spannbaum 12, 13, 24, 25 ist gültig. Er ist zusammenhängend, erreicht alle 5 Knoten und hat $n-1$ Kanten. Gut ist auch, dass du zur Kontrolle das Blatt-Argument verwendet hast.\n- **c)** Mit $\\ell = 3$ hast du alle drei Fundamentalkreise richtig bestimmt. Deine Begründung für die Unabhängigkeit passt genau: Jede Nichtbaumkante kommt nur in ihrem eigenen Kreis vor.\n- **d)** $m = n + \\ell - 1 = 9$ ist richtig, mit einer schönen Gegenprobe über Baumkanten und Nichtbaumkanten.\n\nDu hast also gezeigt, dass Kreise Abhängigkeiten erzeugen und Bäume unabhängige Zeilen liefern. Außerdem kannst du mit Spannbäumen und der eulerschen Formel sicher zählen. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und das ist jetzt gespeichert. 🎉\n\nAls Nächstes steht die **Abschlussaufgabe · Ein Graph und seine Inzidenzmatrix** an. Sie deckt die ganze Einheit an einem neuen Graphen ab.\n\nMöchtest du direkt dorthin weitergehen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "8a287839-8c48-5e9c-b536-b4970be02b62"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 3,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 13.6,
+        "learner": 12.5
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe zu diesem Thema keine offene Frage mehr. Ich möchte gern direkt mit der Abschlussaufgabe „Ein Graph und seine Inzidenzmatrix“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Ein Graph und seine Inzidenzmatrix\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile selbstständig und gibst sie einmal vollständig ab. Vorher prüfe oder bestätige ich keine Teile und gebe keine Hinweise. Es gibt **maximal 12 Punkte** und keine Zeitvorgabe.\n\n---\n\n**Aufgabe**\n\nEin Graph hat die Knoten 1 bis 5 und sechs gerichtete Kanten:\n\n| Kante | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| von → nach | 1 → 2 | 1 → 5 | 5 → 2 | 3 → 5 | 3 → 4 | 4 → 5 |\n\nEine eigene Skizze kann dir helfen. Bestimme aus der Kantenliste die beiden Dreiecke und ihre Umlaufrichtungen für deine Rechnung.\n\n**1.** Schreibe die $6 \\times 5$-Inzidenzmatrix $A$ auf. Jede Kante hat $-1$ am Anfangsknoten und $+1$ am Endknoten. Gib auch die sechs Einträge von $A\\mathbf{x}$ für die Potentiale $\\mathbf{x} = (x_1, \\dots, x_5)$ an. Die Potentialdifferenz längs einer Kante ist also das Potential am Endknoten minus das am Anfangsknoten.\n\n- Bestimme $N(A)$ und den Rang von $A$ ohne Elimination aus diesen Potentialdifferenzen und begründe es.\n- Erde Knoten 5, um zu begründen, warum die Spalten 1 bis 4 linear unabhängig sind.\n- Bestimme zum Schluss die Potentiale mit $x_5 = 0$, für die die Potentialdifferenzen längs der Kanten 1, 2, 4 und 5 gleich $3$, $2$, $-1$ und $4$ sind. Bestimme außerdem die Differenzen $b_3$ und $b_6$, die diese Potentiale längs der Kanten 3 und 6 ergeben.\n- Welche anderen Potentiale ergeben dieselben sechs Differenzen? Begründe es ohne Elimination mit den Differenzen.\n\n**2.** Schreibe die kirchhoffsche Knotenregel an Knoten 5 als Ausgleich der hinein- und der hinausfließenden Ströme. Gib an, welche Zeile von $A^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$ sie ist.\n\n- Bestimme den Strom um jedes Dreieck aus den Richtungen seiner Kanten. Zeige, dass die beiden Ströme eine Basis von $N(A^{\\mathrm T})$ bilden.\n- Bestimme mit diesen beiden Maschenströmen alle Ströme mit $y_1 = 2$ und $y_5 = -1$, die die Knotenregel an allen fünf Knoten erfüllen, also $A^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$.\n- Begründe aus den gerichteten Kanten und den zwei Stromvorgaben, warum es genau eine Lösung gibt.\n\n**3.** Wähle vier Kanten, die einen Spannbaum bilden. Deine Auswahl muss sich von beiden folgenden Vierermengen unterscheiden.\n\n- Begründe, warum die gewählten Kanten einen Spannbaum bilden und warum die zugehörigen Zeilen von $A$ eine Basis von $C(A^{\\mathrm T})$ bilden.\n- Bilden die Kanten 1, 3, 4 und 6 einen Spannbaum? Und die Kanten 1, 2, 3 und 4?\n- Welche Linearkombination der Zeilen 1, 2 und 3 von $A$ ist die Nullzeile, und warum?\n- Prüfe die eulersche Formel für den Ausgangsgraphen.\n- Der Graph wird zu einem zusammenhängenden Graphen mit $8$ Knoten und Kreisraumdimension $4$ erweitert. Alle alten Knoten und Kanten bleiben erhalten. Wie viele zusätzliche Kanten sind nötig, und wie viele Kanten hat der größere Graph insgesamt? Du darfst voraussetzen, dass sich dein Spannbaum durch neue Kanten zu einem Spannbaum des größeren Graphen ergänzen lässt.\n- Vergleiche beide Graphen. Wie viele der neuen Kanten gehören zum ergänzten Spannbaum, und wie viele liefern zusätzliche unabhängige Kreise? Begründe beide Zahlen anhand der Spannbäume.\n\nBegründe deine Schritte anhand der gegebenen Matrizen oder des Graphen. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, sobald du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 19.9,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nA (Zeile = Kante, Spalte = Knoten):\n\n```\nK1 (1→2): [−1  1  0  0  0]\nK2 (1→5): [−1  0  0  0  1]\nK3 (5→2): [ 0  1  0  0 −1]\nK4 (3→5): [ 0  0 −1  0  1]\nK5 (3→4): [ 0  0 −1  1  0]\nK6 (4→5): [ 0  0  0 −1  1]\n```\n\nAx = (x₂−x₁, x₅−x₁, x₂−x₅, x₅−x₃, x₄−x₃, x₅−x₄)\n\n**Nullraum und Rang:** Ax = 0 heißt, dass die Potentiale längs jeder Kante gleich sind. Der Graph ist zusammenhängend: 1–2, 1–5, 5–3 und 3–4 verbinden alle Knoten. Also sind alle fünf Potentiale gleich. N(A) = {c·(1,1,1,1,1)}, dim N(A) = 1 und Rang = 5 − 1 = 4.\n\n**Erdung:** Mit x₅ = 0 fällt Spalte 5 weg. Ein x mit Ax = 0 hat lauter gleiche Einträge, und wegen x₅ = 0 sind alle null. Der Nullraum der 6×4-Matrix ist {0}, also sind die Spalten 1 bis 4 linear unabhängig.\n\n**Potentiale mit x₅ = 0:**\n- Kante 2: x₅ − x₁ = 2, also x₁ = −2.\n- Kante 1: x₂ − x₁ = 3, also x₂ = 1.\n- Kante 4: x₅ − x₃ = −1, also x₃ = 1.\n- Kante 5: x₄ − x₃ = 4, also x₄ = 5.\n\nx = (−2, 1, 1, 5, 0)\n\nDie übrigen Differenzen:\n- b₃ = x₂ − x₅ = 1\n- b₆ = x₅ − x₄ = 0 − 5 = −6\n\n**Andere Potentiale mit denselben Differenzen:** Das sind genau x + c·(1,1,1,1,1). Das Anheben aller Potentiale um dieselbe Konstante ändert keine Differenz. Umgekehrt haben zwei Lösungen eine Differenz aus N(A), also lauter gleiche Einträge.\n\n**Aufgabe 2**\n\n**Knoten 5:** Hinein fließen die Kanten 2 (1→5), 4 (3→5) und 6 (4→5). Hinaus fließt Kante 3 (5→2). Die Regel lautet y₂ + y₄ + y₆ = y₃, also y₂ − y₃ + y₄ + y₆ = 0. Das ist die 5. Zeile von Aᵀy = 0.\n\nDie übrigen Zeilen von Aᵀy = 0:\n- Knoten 1: −y₁ − y₂ = 0\n- Knoten 2: y₁ + y₃ = 0\n- Knoten 3: −y₄ − y₅ = 0\n- Knoten 4: y₅ − y₆ = 0\n\n**Maschenströme:**\n- Dreieck 1→5→2→1: Kante 2 (+1), Kante 3 (5→2, +1), Kante 1 (2→1, gegen den Pfeil, −1). Das ergibt y⁽¹⁾ = (−1, 1, 1, 0, 0, 0).\n- Dreieck 3→4→5→3: Kante 5 (+1), Kante 6 (+1), Kante 4 (5→3, gegen den Pfeil, −1). Das ergibt y⁽²⁾ = (0, 0, 0, −1, 1, 1).\n\n**Basis:** dim N(Aᵀ) = m − r = 6 − 4 = 2. Die beiden Vektoren sind unabhängig, weil sie auf getrennten Kanten stehen (y⁽¹⁾ auf 1, 2, 3 und y⁽²⁾ auf 4, 5, 6). Zwei unabhängige Vektoren in einem 2-dimensionalen Raum bilden eine Basis.\n\n**Ströme mit y₁ = 2 und y₅ = −1:** Ansatz y = a·y⁽¹⁾ + b·y⁽²⁾. Kante 1 gehört nur zu Dreieck 1, also y₁ = −a = 2 und a = −2. Kante 5 gehört nur zu Dreieck 2, also y₅ = b = −1.\n\ny = −2·(−1,1,1,0,0,0) − (0,0,0,−1,1,1) = (2, −2, −2, 1, −1, −1)\n\nKontrolle:\n- Knoten 1: −2 + 2 = 0 ✓\n- Knoten 2: 2 − 2 = 0 ✓\n- Knoten 3: −1 + 1 = 0 ✓\n- Knoten 4: −1 + 1 = 0 ✓\n- Knoten 5: −2 + 2 + 1 − 1 = 0 ✓\n\n**Warum genau eine Lösung:** Jeder Strom mit Aᵀy = 0 ist eindeutig a·y⁽¹⁾ + b·y⁽²⁾. Kante 1 kommt nur im ersten Dreieck vor, Kante 5 nur im zweiten. Die Vorgaben y₁ = 2 und y₅ = −1 legen also a und b eindeutig fest.\n\n**Aufgabe 3**\n\n**Spannbaum:** Ich wähle die Kanten 1, 2, 4, 5, also 1–2, 1–5, 3–5, 3–4.\n- Sie verbinden alle 5 Knoten (2–1–5–3–4 als Weg) und sind 4 = n − 1 Kanten. Es gibt also keinen Kreis, und es ist ein Spannbaum.\n- Er unterscheidet sich von {1,3,4,6} und von {1,2,3,4}.\n- Die Zeilen sind unabhängig: Blätter sind 2 und 4. Ihre Spalten haben jeweils nur einen Eintrag aus dem Baum, also muss der Faktor dieser Kante null sein. Dann streicht man die Kante und wiederholt das Argument.\n- Es sind 4 unabhängige Zeilen und der Rang ist 4. Also bilden sie eine Basis von C(Aᵀ).\n\n**Kanten 1, 3, 4, 6:** Das sind 1–2, 5–2, 3–5, 4–5. Sie sind zusammenhängend, erreichen alle 5 Knoten und es sind 4 Kanten ohne Kreis. Ja, das ist ein Spannbaum.\n\n**Kanten 1, 2, 3, 4:** Die Kanten 1, 2, 3 bilden das Dreieck 1–5–2, also einen Kreis. Knoten 4 wird gar nicht erreicht. Nein, das ist kein Spannbaum.\n\n**Nullzeile:** Zeile 1 − Zeile 2 = (0,1,0,0,−1) = Zeile 3. Also gilt Zeile 1 − Zeile 2 − Zeile 3 = 0. Das sind die Koeffizienten des Maschenstroms y⁽¹⁾ (bis aufs Vorzeichen), weil die drei Kanten ein Dreieck bilden.\n\n**Eulersche Formel:** n − m + ℓ = 5 − 6 + 2 = 1 ✓\n\n**Erweiterung auf 8 Knoten mit ℓ = 4:** m = n + ℓ − 1 = 8 + 4 − 1 = 11. Das sind 11 − 6 = 5 zusätzliche Kanten, insgesamt also 11 Kanten.\n\n**Vergleich:** Der Spannbaum des größeren Graphen hat 8 − 1 = 7 Kanten, der alte hat 4. Also gehören 3 neue Kanten zum ergänzten Spannbaum, nämlich eine pro neuem Knoten. Die übrigen 5 − 3 = 2 neuen Kanten sind Nichtbaumkanten und schließen je einen Fundamentalkreis. Das gibt 2 zusätzliche unabhängige Kreise, und ℓ steigt von 2 auf 4.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Herzlichen Glückwunsch: **Bestanden mit 11,75 von 12 Punkten!** 🎉 Damit hast du nach meiner Bewertung die **Abschlussaufgabe · Ein Graph und seine Inzidenzmatrix** gemeistert, und das ist gespeichert.\n\n**Bewertung im Einzelnen**\n\n| Schritt | Punkte |\n|---|---|\n| Inzidenzmatrix und $A\\mathbf{x}$ | 0,25 / 0,25 |\n| $N(A)$ und Rang aus den Differenzen | 0,25 / 0,25 |\n| Erdung: Spalten 1–4 unabhängig | 2,5 / 2,5 |\n| Rückrechnung der Potentiale und Lösungsfamilie | 0,25 / 0,5 |\n| Knotenregel an Knoten 5 | 0,25 / 0,25 |\n| Zwei Maschenströme | 0,5 / 0,5 |\n| Basis von $N(A^{\\mathrm T})$ | 0,5 / 0,5 |\n| Gewichte, Strom und Eindeutigkeit | 1,75 / 1,75 |\n| Eigener Spannbaum und Zeilenbasis | 2,25 / 2,25 |\n| Prüfung der beiden Vierermengen | 0,25 / 0,25 |\n| Nullkombination der Zeilen 1–3 | 0,25 / 0,25 |\n| Eulersche Formel und Erweiterung | 2,75 / 2,75 |\n\n**Der einzige Abzug** betrifft einen kleinen Rechenfehler bei $b_6$. Deine Potentiale $(-2, 1, 1, 5, 0)$ sind richtig, aber es gilt $b_6 = x_5 - x_4 = 0 - 5 = -5$, nicht $-6$. Zur Kontrolle: Um das Dreieck 3–4–5 muss die Summe der orientierten Differenzen null sein, also $b_5 + b_6 - b_4 = 4 + (-5) - (-1) = 0$. ✓ Deine Lösungsfamilie $x + c(1,1,1,1,1)$ ist vollständig richtig begründet.\n\n**Was besonders gut war**\n\n- **Erdung und Nullraum:** Beides hast du sauber aus den Potentialdifferenzen begründet, ganz ohne Elimination. Genau das war gefragt.\n- **Maschenströme:** Dein $\\mathbf{y}^{(1)} = (-1,1,1,0,0,0)$ läuft andersherum als in der Musterlösung, dort ist es $(1,-1,-1,0,0,0)$. Das ist gleichwertig, und damit kommst du auf dasselbe Ergebnis $\\mathbf{y} = (2,-2,-2,1,-1,-1)$. Die Eindeutigkeit hast du elegant über die Kanten begründet, die jeweils nur in einem Dreieck vorkommen.\n- **Spannbaum:** Deinen eigenen Baum aus den Kanten 1, 2, 4 und 5 hast du mit Zusammenhang, Kantenzahl und Blatt-Argument vollständig begründet. Die Musterlösung nimmt den „Stern“ aus den Kanten 2, 3, 4 und 6 um Knoten 5. Beides ist gleich gut.\n- **Erweiterung:** Die Aufteilung $3 + 2 = 5$ ist über die Baumgrößen 4 und 7 und die neuen Fundamentalkreise klar hergeleitet.\n\nDie Einheit „Ein Graph und seine Inzidenzmatrix“ hast du damit abgeschlossen. In dieser Einheit sind noch 3 Karteikarten fällig. Für ein neues Thema wählst du als Nächstes einen neuen Lernbereich.\n\nHast du noch Fragen zur Aufgabe oder Bewertung, oder möchtest du weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+            "expectedStateVersion": 11,
+            "earnedPoints": 11.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 3,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "b₆ ist falsch (−6 statt −5)",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 30.4,
+        "learner": 31.6
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Den Fehler bei b₆ sehe ich ein: Es ist b₆ = x₅ − x₄ = 0 − 5 = −5, ich habe mich verrechnet. Eine Frage dazu habe ich noch: Bei der Lösungsfamilie hatte ich 0,25 von 0,5 Punkten. Lag der Abzug allein an diesem Rechenfehler bei b₆, oder fehlte in meiner Begründung zur Lösungsfamilie noch etwas?\n\nDanach möchte ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+      "coach": [
+        "**Zu deiner Frage:** Der Abzug lag nur an dem Rechenfehler bei $b_6$. Deine Begründung zur Lösungsfamilie war vollständig. Du hast beide Richtungen gezeigt:\n\n- Eine gemeinsame Konstante ändert keine Differenz.\n- Zwei Lösungen unterscheiden sich um einen Vektor aus $N(A)$, also um einen konstanten Vektor.\n\nDafür gab es die vollen 0,25 Punkte. Die anderen 0,25 Punkte dieses Schritts gehören zur Rückrechnung der Potentiale und der beiden fehlenden Differenzen. Dort ist der Fehler bei $b_6$ passiert.\n\n---\n\n**Weiterlernen:** Für ein neues Thema wählst du zuerst einen Lernbereich. Du hast diese Möglichkeiten:\n\n1. **Karteikarten:** In der gerade abgeschlossenen Einheit sind 3 Karteikarten fällig.\n2. **Gesamtes Curriculum „Lineare Algebra“:** SkillPilot wählt dann das nächste offene Lernziel für dich aus.\n3. **Einen bestimmten Bereich**, zum Beispiel:\n   - Teil I · Lineare Gleichungssysteme und die vier Unterräume\n   - Räume von Matrizen, Summen und Rang eins\n   - Teil I verbinden\n   - Teil II · Orthogonalität, Determinanten und Eigenwerte\n   - Orthogonale Vektoren und Unterräume\n\n   Die übrigen Kapitel aus Teil II und Teil III kann ich dir auch nennen.\n\nWas möchtest du?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 4.3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, das beantwortet meine Frage. Dann ist klar, dass der Abzug nur am Rechenfehler bei b₆ lag.\n\nIch möchte gern weiterlernen. Der Coach hat kein Thema ausdrücklich empfohlen, deshalb nehme ich die erste Möglichkeit: **Karteikarten**.",
+      "coach": [
+        "Ich habe die Karteikarten für dich gestartet: **Lernkarten · Ein Graph und seine Inzidenzmatrix**, mit 3 fälligen Karten. Du bearbeitest und bewertest sie direkt in der Kartenansicht.\n\nSag mir Bescheid, wenn du fertig bist. Dann wählen wir den nächsten Lernbereich, zum Beispiel das gesamte Curriculum oder einen bestimmten Teil."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "2cce85f6-12ec-5d6e-b2b1-d4b36741f37d",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 12,
+            "dueCards": 3
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 3,
+        "storedRatings": 3,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 5,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich habe die drei Karten geübt und bewertet. Ich möchte heute noch weiterlernen und mit dem nächsten Thema anfangen. Du hast kein Thema ausdrücklich empfohlen, deshalb nehme ich die zuerst genannte Möglichkeit: **Gesamtes Curriculum „Lineare Algebra“**. Dann wählt SkillPilot das nächste offene Lernziel für mich aus.",
+      "coach": [
+        "Der Lernbereich ist jetzt auf das gesamte Curriculum „Lineare Algebra“ gestellt. SkillPilot legt hier kein einzelnes nächstes Ziel automatisch fest, sondern gibt dir mehrere offene Lernziele zur Auswahl. Bitte wähle eines aus:\n\n**Karteikarten**\n- Im gesamten Curriculum sind 21 Karteikarten fällig.\n\n**Lernziele**\n1. Verschiebungsvektor zwischen zwei Punkten berechnen\n2. Ein Produkt spaltenweise und zeilenweise aufbauen\n3. Ein Produkt als Summe von Spalten mal Zeilen schreiben\n4. Matrizen blockweise multiplizieren\n5. Ein Produkt von Matrizen invertieren\n6. Symmetrische Matrizen erkennen\n7. Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist\n8. Eine Matrix auf $R$ reduzieren und die Basislösungen ablesen\n9. Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen\n\n**Abschlussaufgaben**\n10. Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform\n11. Abschlussaufgabe · Was die Elimination zeigt\n12. Abschlussaufgabe · Unterräume und der Spaltenraum\n13. Abschlussaufgabe · Lineare Unabhängigkeit, Basis und Dimension\n\n**Weiteres**\n14. Lernkarten · Teil I (Kartendeck)\n15. Einstieg in Teil II (Überblick, worauf Teil II hinführt)\n16. Einstieg in Teil III (Überblick, worauf Teil III hinführt)\n\nWomit möchtest du weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "a8a56fa9-3f55-57fc-ab16-963750ebce0e"
+            ],
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+                "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+                "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+                "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+                "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+                "e239cd87-daf7-5096-bddd-a97544f91fb7",
+                "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+                "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+                "4e361263-14a5-5100-a819-7607d88a0f1f",
+                "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+                "dac07628-86fb-5280-8764-a414cc136b59",
+                "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+                "aafe5810-dc5f-502d-8532-bf36bca29308",
+                "40278126-380a-503d-b33d-69461ef8415b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 21,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 13.4,
+        "learner": 9
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich möchte gern weiterlernen. Der Coach hat kein Lernziel ausdrücklich empfohlen, deshalb wähle ich das zuerst genannte: **Verschiebungsvektor zwischen zwei Punkten berechnen**.",
+      "coach": [
+        "Dein aktives Lernziel: Verschiebungsvektor zwischen zwei Punkten berechnen\n\nBei der Inzidenzmatrix hast du die Potentialdifferenz längs einer Kante schon als „Ende minus Anfang“ berechnet. Ein Verschiebungsvektor funktioniert genauso, nur in jeder Koordinate einzeln: Er gibt an, wie weit man in jeder Richtung gehen muss, um vom Startpunkt zum Endpunkt zu kommen.\n\n**Zum Einstieg eine Frage:** Ein Punkt startet bei $P = (2, -1, 4)$ und landet bei $Q = (-3, 5, 4)$.\n\n- Wie lautet der Verschiebungsvektor von $P$ nach $Q$?\n- Woran erkennst du, dass du die richtige Reihenfolge der Subtraktion gewählt hast?\n\nSchreib mir einfach deine Idee. Wenn du lieber erst eine kurze Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 17
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+              "frontierGoalIds": [
+                "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+                "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+                "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+                "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+                "e239cd87-daf7-5096-bddd-a97544f91fb7",
+                "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+                "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+                "4e361263-14a5-5100-a819-7607d88a0f1f",
+                "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+                "dac07628-86fb-5280-8764-a414cc136b59",
+                "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+                "aafe5810-dc5f-502d-8532-bf36bca29308",
+                "40278126-380a-503d-b33d-69461ef8415b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 21,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 19.7,
+        "learner": 8.6
+      }
+    }
+  ]
+}

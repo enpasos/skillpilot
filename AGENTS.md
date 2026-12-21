@@ -52,7 +52,7 @@ course as records in `reviews/building-blocks/`, each bound to the digest of
 its block (goal texts, guiding question, closing task with its scoring and
 named performances, cards; the path reading also to the stated prior
 knowledge). CI keeps only the report current and never stops a change because
-a block loses M9. Linear Algebra stands at "M8 · 0 of 38 blocks at M9" and is
+a block loses M9. Linear Algebra stands at "M8 · 37 of 38 blocks at M9" and is
 the lead course that is brought to M9 first; the dashboard
 (`?kurs=lineare-algebra`) shows per block what is there and what is missing,
 and the home page and its measure stay (18 December 2026). Read an earlier decision

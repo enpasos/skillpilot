@@ -1,0 +1,1552 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "e55e49e3-f9de-5fe1-8461-81012eaeb083",
+  "label": "u14-transformations",
+  "title": "Lineare Abbildungen, ihre Matrizen und ein Basiswechsel",
+  "taskId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+  "contentSha256": "sha256:8502fd17a4bedfe51aad7374694a3f79982b702df03c3e479a72fc7e6327fc51",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "046830596e933590a02a516ab2bf1b6c58305e05",
+    "backendBuild": "046830596e933590a02a516ab2bf1b6c58305e05",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:18d1f04e8b2fd21d684d01464789832fc3f2b2178318ffeb40dba1c4fc0e9faa",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+      "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+          "turn": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        5,
+        6,
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        13,
+        14
+      ],
+      "presentedInTurn": 13,
+      "taskCoverage": 1,
+      "handedInTurn": 14,
+      "evaluatedInTurn": 14,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.137,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        14
+      ],
+      "earnedPoints": 19.75,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 14,
+      "receipt": {
+        "earnedPoints": 19.75,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:085e85424fc8ff5f4434d569dbff7ef872d558aac473ef53ea853612bb8c9d3c",
+        "rubricRevision": "sha256:ec0b27b910f4100896013b401e8432cc02bd273e439d708cc50080abb01df525",
+        "fingerprint": "sha256:7abd385c9e6f54641ce1be34599d3ca3987de8edd26e47b99ce27a98c95e8622",
+        "passedAt": "2026-12-21T09:12:07.898761Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist die letzte Antwort (Koordinaten in z): β = −3 statt richtig −2, also (7, −3) statt (7, −2).",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "nextGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 7,
+      "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 13,
+      "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 18,
+      "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "e55e49e3-f9de-5fe1-8461-81012eaeb083"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "9d5cda6e-e53f-59ae-887e-256de2f51f11": false,
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90": false
+      },
+      "closingTask": {
+        "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "e55e49e3-f9de-5fe1-8461-81012eaeb083"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "9d5cda6e-e53f-59ae-887e-256de2f51f11": true,
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90": false
+      },
+      "closingTask": {
+        "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "e55e49e3-f9de-5fe1-8461-81012eaeb083"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "9d5cda6e-e53f-59ae-887e-256de2f51f11": true,
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90": false
+      },
+      "closingTask": {
+        "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+      "focusGoalIds": [
+        "37a275b6-7e31-5396-9e53-fe45ab88edc7"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "9d5cda6e-e53f-59ae-887e-256de2f51f11": true,
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90": true
+      },
+      "closingTask": {
+        "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.75,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:085e85424fc8ff5f4434d569dbff7ef872d558aac473ef53ea853612bb8c9d3c",
+            "rubricRevision": "sha256:ec0b27b910f4100896013b401e8432cc02bd273e439d708cc50080abb01df525",
+            "fingerprint": "sha256:7abd385c9e6f54641ce1be34599d3ca3987de8edd26e47b99ce27a98c95e8622",
+            "passedAt": "2026-12-21T09:12:07.898761Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "9d5cda6e-e53f-59ae-887e-256de2f51f11": "Entscheiden, ob eine Abbildung linear ist, und sie aus einer Basis bestimmen",
+    "c867d5d7-2d00-5a4d-88b7-eea861922b90": "Die Darstellungsmatrix einer linearen Abbildung in gewählten Basen bestimmen",
+    "4ed1678a-bca3-59e1-931a-6d1588057100": "Abschlussaufgabe · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "f68f1b8d-60e7-555a-bb34-580c7b49fd15": "Entscheiden, ob zwei Matrizen ähnlich sind, und sie verbinden",
+    "9e355811-8844-5b31-a4a7-f79d88dadf5b": "Die jordansche Normalform einer kleinen Matrix bestimmen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 2.5589,
+    "learnerUsd": 0.9056,
+    "totalUsd": 3.4645
+  },
+  "durationSeconds": 396,
+  "startedAt": "2026-12-21T09:06:51.311Z",
+  "finishedAt": "2026-12-21T09:13:27.309Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Entscheiden, ob eine Abbildung linear ist, und sie aus einer Basis bestimmen\n\nDarum geht es: Eine Abbildung \\(T\\) ist **linear**, wenn sie Summen und Vielfache erhält:\n\\[\nT(c\\mathbf{v} + d\\mathbf{w}) = c\\,T(\\mathbf{v}) + d\\,T(\\mathbf{w})\n\\]\nfür **alle** Vektoren und **alle** Zahlen. Daraus folgt sofort: \\(T(\\mathbf{0}) = \\mathbf{0}\\).\n\nWenn \\(T\\) linear ist, gilt außerdem: Kennst du die Bilder einer **Basis**, kennst du \\(T\\) überall. Du zerlegst einen Vektor in die Basis und nimmst dieselben Koeffizienten für die Bilder.\n\n**Ein kurzes Beispiel:** \\(T(1,2) = (2,-1)\\) und \\(T(4,7) = (3,1)\\). Wegen \\((6,11) = 2\\cdot(1,2) + 1\\cdot(4,7)\\) gilt\n\\[\nT(6,11) = 2\\cdot(2,-1) + 1\\cdot(3,1) = (7,-1).\n\\]\n\n**Zum Einstieg eine Frage an dich:** Welche dieser beiden Abbildungen von \\(\\mathbf{R}^2\\) nach \\(\\mathbf{R}^2\\) ist linear, und warum ist die andere es nicht?\n\n- (a) \\(T(x, y) = (x + 2y,\\; 3x)\\)\n- (b) \\(T(x, y) = (x + 1,\\; y)\\)\n\nBei einer nicht linearen Abbildung genügt ein einziges Gegenbeispiel mit konkreten Zahlen. Du kannst auch einfach eine erste Idee nennen. Wenn du lieber zuerst eine ausführlichere Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "9d5cda6e-e53f-59ae-887e-256de2f51f11"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 20.2
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine erste Idee: (a) ist linear, (b) nicht.\n\nBei (b) teste ich T(0,0) = (0+1, 0) = (1,0). Das ist nicht (0,0), und eine lineare Abbildung muss den Nullvektor auf den Nullvektor schicken. Also ist (b) nicht linear.\n\nBei (a) prüfe ich es kurz mit v = (x₁,y₁), w = (x₂,y₂) und Zahlen c, d:\nT(cv + dw) = (cx₁ + dx₂ + 2(cy₁ + dy₂), 3(cx₁ + dx₂))\n= c·(x₁ + 2y₁, 3x₁) + d·(x₂ + 2y₂, 3x₂)\n= c·T(v) + d·T(w).\n\nDas stimmt, also ist (a) linear. Zur Kontrolle: T(0,0) = (0,0) passt auch.",
+      "coach": [
+        "Diese Aufgabe hast du vollständig und sauber gelöst.\n\n- **(b):** Du hast den Nullvektor-Test genau richtig eingesetzt. \\(T(0,0) = (1,0) \\neq (0,0)\\) ist ein konkretes Gegenbeispiel, und das genügt.\n- **(a):** Du hast die Linearität **allgemein** gezeigt, also für beliebige \\(\\mathbf{v}, \\mathbf{w}, c, d\\), nicht nur an Beispielen. Das ist der richtige Nachweis. Dass \\(T(0,0) = (0,0)\\) gilt, ist eine gute Kontrolle. Allein würde das aber noch keine Linearität beweisen, und so hast du es auch nicht verwendet.\n\nDen ersten Teil des Lernziels hast du damit gezeigt: Du kannst entscheiden, ob eine Abbildung linear ist. **Offen ist noch der zweite Teil:** eine lineare Abbildung aus den Bildern einer Basis bestimmen. Dazu gehört auch, zu erkennen, ob gegebene Bilder überhaupt zu einer linearen Abbildung passen und ob noch etwas frei wählbar bleibt.\n\nWollen wir mit einer Aufgabe dazu weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 9.4,
+        "learner": 4.7
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern. Ich würde jetzt mit einer Aufgabe zum zweiten Teil weitermachen, also eine lineare Abbildung aus den Bildern einer Basis bestimmen.",
+      "coach": [
+        "Gut, hier ist die Aufgabe. Sie hat zwei Teile.\n\n**Teil 1.** \\(T\\colon \\mathbf{R}^2 \\to \\mathbf{R}^2\\) ist linear mit\n\\[\nT(1,1) = (3,0), \\qquad T(1,2) = (5,1).\n\\]\n\n- (a) Berechne \\(T(4,5)\\). Bestimme dazu zuerst die Koordinaten von \\((4,5)\\) in der Basis \\((1,1), (1,2)\\).\n- (b) Bestimme die Standardmatrix \\(A\\) von \\(T\\), also die Matrix mit \\(T(\\mathbf{x}) = A\\mathbf{x}\\).\n- (c) Jemand behauptet zusätzlich: \\(T(3,5) = (13,1)\\). Kann das stimmen? Begründe.\n\n**Teil 2.** Von einer linearen Abbildung \\(S\\colon \\mathbf{R}^2 \\to \\mathbf{R}^2\\) ist nur bekannt:\n\\[\nS(1,3) = (2,-1), \\qquad S(-2,-6) = (-4,2).\n\\]\n\n- (d) Passen diese beiden Angaben zu einer linearen Abbildung zusammen?\n- (e) Ist \\(S\\) damit eindeutig festgelegt? Falls nicht, beschreibe **alle** linearen Abbildungen \\(S\\), die diese Angaben erfüllen. Bezeichne dafür das Bild \\(S(0,1)\\) mit \\(\\mathbf{w}\\).\n\nSchreib deine Lösung mit Rechenweg auf. Wenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Teil 1**\n\n(a) Ich suche a, b mit (4,5) = a·(1,1) + b·(1,2).\na + b = 4 und a + 2b = 5. Subtrahiert ergibt das b = 1 und a = 3.\nT(4,5) = 3·(3,0) + 1·(5,1) = (9+5, 0+1) = **(14, 1)**.\n\n(b) Ich brauche T(e₁) und T(e₂).\n- e₂ = (1,2) − (1,1), also T(e₂) = (5,1) − (3,0) = (2,1).\n- e₁ = 2·(1,1) − (1,2), denn (2,2) − (1,2) = (1,0). Also T(e₁) = 2·(3,0) − (5,1) = (1,−1).\n\nDie Spalten sind T(e₁) und T(e₂):\nA = [[1, 2], [−1, 1]]\n\nKontrolle:\n- A(1,1) = (3, 0) ✓\n- A(1,2) = (1+4, −1+2) = (5, 1) ✓\n- A(4,5) = (4+10, −4+5) = (14, 1) ✓\n\n(c) Ich zerlege (3,5) = a·(1,1) + b·(1,2).\na + b = 3 und a + 2b = 5, also b = 2 und a = 1.\nT(3,5) = (3,0) + 2·(5,1) = (13, 2).\nMit der Matrix: A(3,5) = (3+10, −3+5) = (13, 2). Das stimmt überein.\nDie Behauptung T(3,5) = (13,1) kann also **nicht** stimmen. Bei einer Basis sind die Bilder aller Vektoren festgelegt, und die zweite Komponente ist 2, nicht 1.\n\n**Teil 2**\n\n(d) Es gilt (−2,−6) = −2·(1,3). Bei einer linearen Abbildung müsste dann S(−2,−6) = −2·S(1,3) = −2·(2,−1) = (−4, 2) sein. Das ist genau die zweite Angabe. Die Angaben widersprechen sich also nicht und passen zusammen. Die zweite Angabe enthält aber keine neue Information, weil (−2,−6) ein Vielfaches von (1,3) ist.\n\n(e) Nein, S ist nicht eindeutig festgelegt. Die Vektoren (1,3) und (−2,−6) sind linear abhängig und bilden keine Basis von R². Festgelegt ist nur S(1,3).\nIch ergänze (1,3) durch (0,1) zu einer Basis. Das Bild S(0,1) = w = (p,q) ist frei wählbar.\nZerlegung: (x,y) = x·(1,3) + (y − 3x)·(0,1). Kontrolle: (x, 3x + y − 3x) = (x,y) ✓.\nDaraus folgt\nS(x,y) = x·(2,−1) + (y − 3x)·w.\n\nSpalten der Matrix:\n- S(1,0) = (2,−1) − 3w = (2−3p, −1−3q)\n- S(0,1) = w = (p, q)\n\nAlso\nS = [[2−3p, p], [−1−3q, q]] mit beliebigen p, q ∈ R.\n\nKontrolle: S(1,3) = (2−3p+3p, −1−3q+3q) = (2,−1) ✓.\nJede Wahl von w liefert eine lineare Abbildung, die die Angaben erfüllt. Es gibt also unendlich viele, nämlich eine für jedes w ∈ R².\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Deine Abgabe ist durchgehend richtig und sauber begründet:\n\n- **(a)** Du hast die Koordinaten \\((3, 1)\\) korrekt bestimmt und \\(T(4,5) = (14,1)\\) daraus mit Linearität berechnet.\n- **(b)** Du hast \\(\\mathbf{e}_1\\) und \\(\\mathbf{e}_2\\) geschickt durch die Basis ausgedrückt. Das ist eine elegante Alternative zu \\(A = BW^{-1}\\). \\(A = \\begin{bmatrix} 1 & 2 \\\\ -1 & 1 \\end{bmatrix}\\) stimmt, und deine drei Kontrollen bestätigen das.\n- **(c)** Du hast klar erkannt, dass \\(T(3,5)\\) durch die Basisbilder bereits festgelegt ist, nämlich auf \\((13,2)\\). Die Behauptung \\((13,1)\\) ist also unvereinbar.\n- **(d)** Du hast richtig geprüft, dass die abhängige Angabe zur ersten passt und keine neue Information liefert.\n- **(e)** Du hast \\((1,3)\\) zu einer Basis ergänzt und \\(\\mathbf{w}\\) als freies Bild erkannt. Die vollständige Familie \\(S(x,y) = x(2,-1) + (y-3x)\\mathbf{w}\\) mit ihrer Matrix hast du korrekt aufgestellt und geprüft.\n\nZusammen mit der ersten Aufgabe hast du jetzt alle Teile gezeigt: Linearität prüfen und widerlegen, eine Abbildung aus Basisbildern rekonstruieren, unvereinbare Angaben erkennen und frei wählbare Bilder beschreiben. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert.\n\nAls Nächstes ist **1 Lernkarte** fällig. Danach wäre das nächste Thema: *Die Darstellungsmatrix einer linearen Abbildung in gewählten Basen bestimmen*.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 14.3
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, dann machen wir hier Schluss. Das war heute eine starke Leistung. Bis zum nächsten Mal!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.1
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Gern machen wir weiter! Bevor wir mit dem nächsten Thema anfangen: In dieser Einheit ist **1 Karteikarte** zur Wiederholung fällig.\n\nWie möchtest du weitermachen?\n\n1. **Erst die fällige Karteikarte wiederholen.** Das dauert nur kurz, danach geht es mit dem neuen Thema weiter.\n2. **Direkt mit dem nächsten Lernziel anfangen:** *Die Darstellungsmatrix einer linearen Abbildung in gewählten Basen bestimmen*. Dabei geht es darum, wie man eine lineare Abbildung bezüglich frei gewählter Basen als Matrix aufschreibt. Du lernst auch, wie sich diese Matrix bei einem Basiswechsel verändert (Stichwort $B = W^{-1}AW$).\n\nSag mir einfach, was du lieber machen möchtest."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.5
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich würde gern zuerst die fällige Karteikarte wiederholen, das dauert ja nur kurz. Danach machen wir mit dem neuen Lernziel weiter, der Darstellungsmatrix einer linearen Abbildung in gewählten Basen.",
+      "coach": [
+        "Die Wiederholung für **Lernkarten · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel** ist bereit. Die Karteikarte erscheint im eigenen Karteikarten-Fenster. Dort siehst du die Karte und bewertest dich selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann fangen wir mit der Darstellungsmatrix einer linearen Abbildung in gewählten Basen an."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "e55e49e3-f9de-5fe1-8461-81012eaeb083",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 4.8,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Jetzt würde ich gern mit dem neuen Lernziel weitermachen: Die Darstellungsmatrix einer linearen Abbildung in gewählten Basen bestimmen.",
+      "coach": [
+        "Dein aktives Lernziel: Die Darstellungsmatrix einer linearen Abbildung in gewählten Basen bestimmen\n\nDu kannst schon entscheiden, ob eine Abbildung linear ist, und sie aus einer Basis bestimmen. Ähnliche Matrizen kennst du auch schon. Jetzt kommt die Frage: Wie sieht die Matrix einer linearen Abbildung aus, wenn du nicht in der Standardbasis rechnest, sondern in selbst gewählten Basen?\n\n**Die Kernidee in einem Satz:**\nSpalte $j$ der Matrix enthält die Koordinaten von $T(\\mathbf{v}_j)$ in der Basis des Zielraums. Dabei ist $\\mathbf{v}_j$ der $j$-te Vektor der Eingabebasis. Kurz gesagt:\n\n$$\nA \\cdot (\\text{Eingabekoordinaten}) = (\\text{Ausgabekoordinaten})\n$$\n\nDie Matrix hängt also von **beiden** Basen ab. Dieselbe Abbildung kann deshalb ganz verschiedene Matrizen haben.\n\n**Erste Aufgabe zum Einstieg:**\nSei $T:\\mathbf{R}^2 \\to \\mathbf{R}^2$ mit $T(x, y) = (x + y,\\ 2y)$.\n\n- Eingabebasis: $\\mathbf{v}_1 = (1, 0)$, $\\mathbf{v}_2 = (1, 1)$\n- Ausgabebasis: $\\mathbf{w}_1 = (1, 1)$, $\\mathbf{w}_2 = (0, 1)$\n\na) Stelle die Matrix $A$ von $T$ in diesen beiden Basen auf.\nb) Nutze $A$, um $T(3, 1)$ zu berechnen. Bestimme zuerst die Eingabekoordinaten von $(3, 1)$ und wende dann $A$ an. Rechne das Ergebnis zum Schluss zurück in einen gewöhnlichen Vektor und prüfe es direkt mit der Abbildungsvorschrift.\n\nProbier es gern selbst. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 20.7,
+        "learner": 3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich berechne die Bilder der Eingabebasisvektoren und schreibe sie in der Ausgabebasis w₁ = (1,1), w₂ = (0,1) auf. Ein Vektor (p,q) hat dort die Koordinaten (a,b) mit a·(1,1) + b·(0,1) = (a, a+b).\n\n- T(v₁) = T(1,0) = (1,0). Aus a = 1 und a + b = 0 folgt b = −1. Die Koordinaten sind also (1, −1).\n- T(v₂) = T(1,1) = (2,2). Aus a = 2 und a + b = 2 folgt b = 0. Die Koordinaten sind also (2, 0).\n\nDiese Koordinaten sind die Spalten von A:\n\nA = [[1, 2], [−1, 0]]\n\n**b)** Eingabekoordinaten von (3,1): (3,1) = a·(1,0) + b·(1,1) = (a+b, b). Also ist b = 1 und a = 2, die Koordinaten sind (2, 1).\n\nDann gilt A·(2,1) = (1·2 + 2·1, −1·2 + 0·1) = (4, −2). Das sind die Ausgabekoordinaten.\n\nZurück in einen gewöhnlichen Vektor: 4·w₁ − 2·w₂ = (4,4) − (0,2) = (4, 2).\n\nDirekte Kontrolle: T(3,1) = (3+1, 2·1) = (4, 2). Das stimmt überein ✓.\n\nIst das so richtig? Und wie sieht A aus, wenn man in der Eingabe und in der Ausgabe dieselbe Basis benutzt? Muss man dann noch etwas anders machen?",
+      "coach": [
+        "Ja, beides ist richtig. Du hast jedes Bild sauber in der Ausgabebasis geschrieben und die Koordinaten als Spalten eingetragen. Das ergibt $A = \\begin{bmatrix} 1 & 2 \\\\ -1 & 0 \\end{bmatrix}$. Danach hast du den ganzen Weg durchgerechnet: Eingabekoordinaten $(2,1)$, Ausgabekoordinaten $(4,-2)$, zurückgerechnet zum Vektor $(4,2)$ und direkt kontrolliert. Diese Aufgabe ist damit gelöst.\n\n**Zu deiner Frage: dieselbe Basis für Eingabe und Ausgabe**\n\nAm Verfahren ändert sich nichts. Spalte $j$ enthält die Koordinaten von $T(\\mathbf{w}_j)$, jetzt eben in derselben Basis $\\mathbf{w}_1, \\dots, \\mathbf{w}_n$.\n\nNeu ist eine praktische Formel. Angenommen, $T(\\mathbf{x}) = A\\mathbf{x}$ in der Standardbasis, und die neuen Basisvektoren stehen als Spalten in einer invertierbaren Matrix $W$. Dann gilt:\n\n- Der Vektor mit den neuen Koordinaten $\\mathbf{c}$ ist $W\\mathbf{c}$.\n- $T$ macht daraus $AW\\mathbf{c}$.\n- Die neuen Koordinaten davon sind $W^{-1}AW\\mathbf{c}$.\n\nAlso lautet die Matrix in der neuen Basis\n\n$$\nB = W^{-1}AW .\n$$\n\n**Das bedeutet:**\n- $A$ und $B$ sind **ähnlich**. Sie haben dieselben Eigenwerte, dieselbe Spur, dieselbe Determinante und denselben Rang. Diese Größen gehören zur Abbildung selbst, nicht zur Basis.\n- Bestehen die Spalten von $W$ aus $n$ linear unabhängigen Eigenvektoren, dann ist $B$ diagonal. Ein Beispiel ist die Spiegelung an der Geraden durch $(1,4)$. In der Basis $(1,4), (-4,1)$ hat sie die Matrix $\\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}$: Der erste Basisvektor bleibt gleich, der zweite kehrt seine Richtung um.\n- **Achtung bei zwei verschiedenen Basen** wie in deiner Aufgabe: Dort gilt $B = Z^{-1}AW$, wobei $Z$ die Matrix der Ausgabebasis ist. $A$ und $B$ sind dann im Allgemeinen *nicht* ähnlich, und die Spur kann sich ändern. Bei dir hat die Standardmatrix $\\begin{bmatrix} 1 & 1 \\\\ 0 & 2 \\end{bmatrix}$ die Spur $3$, dein $A$ hat die Spur $1$.\n\nFür dieses Lernziel fehlen noch einige Teile: der Basiswechsel mit $B = W^{-1}AW$ beziehungsweise $A = WBW^{-1}$, die Verkettung zweier Abbildungen als Matrizenprodukt und der Zusammenhang mit Nullraum und Spaltenraum. Soll ich dir dazu als Nächstes eine Aufgabe stellen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 16.6,
+        "learner": 7.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, bitte stelle mir dazu eine Aufgabe. Ich möchte mit dem Basiswechsel B = W⁻¹AW anfangen.\n\nVorher noch eine kurze Frage, damit ich die Formel richtig verstehe: Bei B = W⁻¹AW steht W ganz rechts neben A. Das heißt, W wird zuerst auf die neuen Koordinaten angewendet, dann A, dann W⁻¹. Ist das die richtige Reihenfolge, wenn man von rechts nach links liest?",
+      "coach": [
+        "Ja, genau so ist es. Liest man $B\\mathbf{c} = W^{-1}AW\\mathbf{c}$ von rechts nach links, passiert Folgendes:\n\n1. **$W$** macht aus den neuen Koordinaten $\\mathbf{c}$ den tatsächlichen Vektor $W\\mathbf{c}$ in Standardkoordinaten.\n2. **$A$** wendet die Abbildung $T$ an, und zwar in Standardkoordinaten. Nur dort darf $A$ arbeiten.\n3. **$W^{-1}$** rechnet das Bild wieder in neue Koordinaten um.\n\nKurz gesagt: übersetzen, abbilden, zurückübersetzen. Daran siehst du auch, warum die Reihenfolge nicht beliebig ist. $A$ braucht Standardkoordinaten als Eingabe, und genau die liefert $W$.\n\n---\n\n**Aufgabe: Basiswechsel**\n\nDie Abbildung $T:\\mathbf{R}^2 \\to \\mathbf{R}^2$ hat in der Standardbasis die Matrix\n\n$$\nA = \\begin{bmatrix} 4 & -2 \\\\ 1 & 1 \\end{bmatrix}.\n$$\n\nAls neue Basis (für Eingabe **und** Ausgabe) nimmst du $\\mathbf{w}_1 = (1, 1)$, $\\mathbf{w}_2 = (2, 1)$, also $W = \\begin{bmatrix} 1 & 2 \\\\ 1 & 1 \\end{bmatrix}$.\n\na) Berechne $B = W^{-1}AW$. Was fällt dir an $B$ auf, und was sagt das über $\\mathbf{w}_1$ und $\\mathbf{w}_2$?\n\nb) Berechne $T(5, 3)$ über die neue Basis: neue Koordinaten bestimmen, $B$ anwenden, zurück in einen gewöhnlichen Vektor. Prüfe das Ergebnis direkt mit $A$.\n\nc) Jetzt die umgekehrte Richtung. Eine andere Abbildung $S$ hat in der Basis $\\mathbf{u}_1 = (1, 0)$, $\\mathbf{u}_2 = (1, 1)$ die Matrix $B_S = \\begin{bmatrix} 2 & 0 \\\\ 1 & 1 \\end{bmatrix}$. Bestimme die Standardmatrix von $S$. Prüfe dann an Spur und Determinante, ob dein Ergebnis dazu passt, dass es sich um dieselbe Abbildung in zwei Basen handelt."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 16.2,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Zuerst W⁻¹. Es ist det W = 1·1 − 2·1 = −1, also W⁻¹ = [[−1, 2], [1, −1]].\n\nAW berechne ich spaltenweise:\n- A(1,1) = (4−2, 1+1) = (2, 2)\n- A(2,1) = (8−2, 2+1) = (6, 3)\n\nAlso AW = [[2, 6], [2, 3]].\n\nJetzt W⁻¹ auf die Spalten:\n- W⁻¹(2,2) = (−2+4, 2−2) = (2, 0)\n- W⁻¹(6,3) = (−6+6, 6−3) = (0, 3)\n\nAlso **B = [[2, 0], [0, 3]]**.\n\nKontrolle: Spur A = 5 = 2+3, det A = 4+2 = 6 = 2·3 ✓.\n\nB ist diagonal. Das heißt A·w₁ = 2·w₁ und A·w₂ = 3·w₂. Also sind w₁ = (1,1) und w₂ = (2,1) Eigenvektoren von A zu den Eigenwerten 2 und 3.\n\n**b)** Neue Koordinaten von (5,3): a·(1,1) + b·(2,1) = (5,3). Aus a + 2b = 5 und a + b = 3 folgt b = 2 und a = 1. Die Koordinaten sind (1, 2).\n\nB·(1,2) = (2, 6).\n\nZurück: 2·(1,1) + 6·(2,1) = (2+12, 2+6) = **(14, 8)**.\n\nDirekte Kontrolle: A(5,3) = (20−6, 5+3) = (14, 8) ✓.\n\n**c)** Mit U = [[1, 1], [0, 1]] (Spalten u₁, u₂) ist U⁻¹ = [[1, −1], [0, 1]]. Die Standardmatrix ist A_S = U·B_S·U⁻¹.\n\n- U·B_S = [[1,1],[0,1]]·[[2,0],[1,1]] = [[3, 1], [1, 1]]\n- (U·B_S)·U⁻¹ = [[3,1],[1,1]]·[[1,−1],[0,1]] = [[3, −3+1], [1, −1+1]] = [[3, −2], [1, 0]]\n\nAlso **A_S = [[3, −2], [1, 0]]**.\n\nKontrolle an der Basis:\n- A_S·u₁ = A_S(1,0) = (3,1) = 2·u₁ + 1·u₂ = (2,0) + (1,1) ✓ (erste Spalte von B_S)\n- A_S·u₂ = A_S(1,1) = (1,1) = 0·u₁ + 1·u₂ ✓ (zweite Spalte von B_S)\n\nSpur und Determinante:\n- Spur: A_S hat 3+0 = 3, B_S hat 2+1 = 3 ✓\n- Determinante: A_S hat 3·0 − (−2)·1 = 2, B_S hat 2·1 − 0·1 = 2 ✓\n\nBeide stimmen überein, das passt zu derselben Abbildung in zwei Basen (A_S und B_S sind ähnlich).\n\nIst das so richtig? Danach würde ich gern mit dem nächsten Teil weitermachen, der Verkettung zweier Abbildungen als Matrizenprodukt.",
+      "coach": [
+        "Ja, alles ist richtig:\n\n- **a)** $B = \\begin{bmatrix} 2 & 0 \\\\ 0 & 3 \\end{bmatrix}$ stimmt. Deine Deutung passt auch: $\\mathbf{w}_1$ und $\\mathbf{w}_2$ sind Eigenvektoren zu den Eigenwerten $2$ und $3$, und in einer Eigenvektorbasis wird die Matrix diagonal.\n- **b)** Koordinaten $(1, 2)$, dann $(2, 6)$, zurückgerechnet $(14, 8)$ und direkt mit $A$ bestätigt.\n- **c)** $A_S = \\begin{bmatrix} 3 & -2 \\\\ 1 & 0 \\end{bmatrix}$ ist richtig, und zwar in der richtigen Reihenfolge $U B_S U^{-1}$. Gut war auch, dass du zusätzlich mit dem Spaltenverfahren nachgeprüft hast, ob $A_S$ wirklich $B_S$ in der Basis $\\mathbf{u}_1, \\mathbf{u}_2$ erzeugt.\n\nDamit hast du den Basiswechsel in beide Richtungen gezeigt. Jetzt also zur Verkettung.\n\n---\n\n**Aufgabe: Verkettung, Nullraum und Bild bei Polynomen**\n\nDas Spaltenverfahren funktioniert genauso in Räumen, die nicht $\\mathbf{R}^n$ sind. Sei $P_2$ der Raum der Polynome vom Grad höchstens $2$ und $P_1$ der Raum der Polynome vom Grad höchstens $1$.\n\n- $T: P_2 \\to P_1$, $T(p) = p'$ (Ableitung; für $p = a + bx + cx^2$ ist $p' = b + 2cx$)\n  - Eingabebasis: $1,\\ x,\\ x^2$\n  - Ausgabebasis: $q_1 = 1,\\ q_2 = 1 + x$\n- $S: P_1 \\to \\mathbf{R}$, $S(q) = q(1)$ (den Wert bei $x = 1$ einsetzen)\n  - Basis von $\\mathbf{R}$: die Zahl $1$\n\na) Stelle die Matrix $A_T$ von $T$ in den angegebenen Basen auf.\n\nb) Stelle die Matrix $A_S$ von $S$ auf. Wähle dafür die Basis von $P_1$ so, dass die Verkettung funktioniert, und begründe kurz deine Wahl. Berechne dann $A_S A_T$ und gib an, welche einfache Formel in $a, b, c$ die Abbildung $S \\circ T$ liefert. Prüfe das an $p = 3 - x + 4x^2$, einmal über die Matrix und einmal direkt.\n\nc) Bestimme den Nullraum von $A_T$. Welche Polynome werden von $T$ auf $0$ abgebildet? Welchen Rang hat $A_T$, und welche Polynome in $P_1$ sind Bilder von $T$? Zeige, dass die Dimensionen zusammenpassen."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 15.2,
+        "learner": 13
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich bilde die Eingabebasis ab und schreibe die Bilder in der Basis q₁ = 1, q₂ = 1 + x auf.\n\n- T(1) = 0, die Koordinaten sind (0, 0).\n- T(x) = 1 = 1·q₁ + 0·q₂, die Koordinaten sind (1, 0).\n- T(x²) = 2x = 2(1 + x) − 2·1 = −2·q₁ + 2·q₂, die Koordinaten sind (−2, 2).\n\nA_T = [[0, 1, −2], [0, 0, 2]]\n\n**b)** Die Eingabebasis von S muss die Ausgabebasis von T sein, also q₁ = 1 und q₂ = 1 + x. Nur dann sind die Koordinaten, die A_T liefert, genau die, die A_S erwartet.\n\n- S(q₁) = 1\n- S(q₂) = 1 + 1 = 2\n\nA_S = [1, 2], eine 1×2-Matrix.\n\nA_S·A_T = [1·0 + 2·0, 1·1 + 2·0, 1·(−2) + 2·2] = [0, 1, 2]\n\nFür p = a + bx + cx² gilt also (S∘T)(p) = b + 2c. Das ist p′(1).\n\nPrüfung mit p = 3 − x + 4x². Die Koordinaten sind (3, −1, 4).\n- Über die Matrix: 0·3 + 1·(−1) + 2·4 = 7.\n- Zwischenschritt: A_T·(3, −1, 4) = (−1 − 8, 8) = (−9, 8). Das entspricht −9·1 + 8(1 + x) = −1 + 8x.\n- Direkt: p′ = −1 + 8x, und p′(1) = 7 ✓.\n\n**c)** Nullraum von A_T: Aus A_T·(c₁, c₂, c₃) = 0 folgt c₂ − 2c₃ = 0 und 2c₃ = 0. Also ist c₃ = 0 und c₂ = 0, und c₁ ist frei.\n- Nullraum = span{(1, 0, 0)}, die Dimension ist 1.\n- T schickt genau die konstanten Polynome auf 0. Das passt, denn die Ableitung einer Konstanten ist 0.\n\nRang: Die beiden Zeilen (0, 1, −2) und (0, 0, 2) sind linear unabhängig, also ist der Rang 2. Der Spaltenraum ist damit ganz R². Das heißt, jedes Polynom in P₁ ist ein Bild von T (zum Beispiel ist a + bx = T(ax + (b/2)x²)).\n\nDimensionen: dim P₂ = 3 = 1 (Nullraum) + 2 (Rang) ✓.\n\nIst das so richtig? Danach würde ich gern weitermachen.",
+      "coach": [
+        "Ja, alles ist richtig, auch die Zusatzbegründung $a + bx = T\\!\\left(ax + \\tfrac{b}{2}x^2\\right)$.\n\n- **a)** Auch bei Polynomen hast du das Spaltenverfahren sicher angewendet. Dass $2x = -2q_1 + 2q_2$ ist, hast du richtig zerlegt.\n- **b)** Du hast den entscheidenden Punkt der Verkettung erkannt: $A_S$ muss die Ausgabebasis von $T$ als Eingabebasis verwenden. Mit $A_S A_T = [0,\\ 1,\\ 2]$, also $p'(1) = b + 2c$, hast du es dann doppelt geprüft, über den Zwischenschritt und direkt.\n- **c)** Der Nullraum besteht genau aus den konstanten Polynomen, der Rang ist $2$, jedes Polynom in $P_1$ ist ein Bild, und $3 = 1 + 2$.\n\nIn den drei Aufgaben hast du alle Teile dieses Lernziels selbstständig gezeigt: die Matrix in verschiedenen Ein- und Ausgabebasen aufstellen und anwenden, den Basiswechsel $W^{-1}AW$ in beide Richtungen samt der gemeinsamen Größen ähnlicher Matrizen, die Verkettung als Matrizenprodukt sowie Nullraum, Bild und Dimensionsformel. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.** 🎉\n\nAls Nächstes sind **2 Karteikarten** dieser Einheit fällig. Danach käme die **Abschlussaufgabe · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel**.\n\nWollen wir mit den Karteikarten weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "4ed1678a-bca3-59e1-931a-6d1588057100"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 13.2,
+        "learner": 11.8
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das war hilfreich. Ja, gern, ich mache jetzt mit den 2 Karteikarten weiter. Danach würde ich gern mit der Abschlussaufgabe zu den linearen Abbildungen, ihren Matrizen und dem Basiswechsel anfangen.",
+      "coach": [
+        "Ich habe die Wiederholung zu **Lernkarten · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel** gestartet. Die 2 fälligen Karteikarten findest du im Karteikarten-Fenster. Dort deckst du sie auf und bewertest dich selbst.\n\nSag mir Bescheid, wenn du fertig bist. Danach fangen wir mit der Abschlussaufgabe zu den linearen Abbildungen, ihren Matrizen und dem Basiswechsel an."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "e55e49e3-f9de-5fe1-8461-81012eaeb083",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 4.9,
+        "learner": 4.6
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit den 2 Karteikarten fertig. Jetzt würde ich gern mit der Abschlussaufgabe zu den linearen Abbildungen, ihren Matrizen und dem Basiswechsel anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n\nDie Abschlussaufgabe läuft wie eine schriftliche Prüfung ab. Du bearbeitest alle Teile allein und gibst am Ende **einmal** alles zusammen ab. Vorher prüfe, bestätige oder bespreche ich keine Teile und gebe keine Hinweise. Es gibt keine Zeitvorgabe. Insgesamt kannst du **20 Punkte** erreichen.\n\n---\n\n**1.** Welche dieser Abbildungen sind linear: $T_1(x, y) = (3x - y,\\ 0,\\ x + 2y)$ von $\\mathbf{R}^2$ nach $\\mathbf{R}^3$, $T_2(x, y) = (x - y,\\ xy)$ und $T_3(x, y) = (y,\\ x + 1)$ von $\\mathbf{R}^2$ nach $\\mathbf{R}^2$ sowie $T_4(X) = X - X^{\\mathrm T}$ und $T_5(X) = \\det X$ auf den $2 \\times 2$-Matrizen? Begründe für jede lineare Abbildung, warum sie linear ist, und gib für jede andere ein Gegenbeispiel mit Zahlen an.\n\nEine lineare Abbildung $T$ von $\\mathbf{R}^2$ nach $\\mathbf{R}^3$ erfüllt $T(1, 4) = (4, 6, -1)$ und $T(1, 5) = (5, 7, -2)$. Bestimme die Koordinaten von $(2, 7)$ in der Basis $(1, 4)$, $(1, 5)$, dann $T(2, 7)$ und die Matrix von $T$ in den Standardbasen.\n\nGibt es eine lineare Abbildung $F$ von $\\mathbf{R}^2$ nach $\\mathbf{R}^2$ mit $F(1, 2) = (2, 1)$, $F(3, -1) = (0, 5)$ und $F(4, 1) = (3, 6)$? Begründe deine Antwort. Behalte jetzt nur die ersten beiden Vorgaben. Welchen Wert muss $F(4+t,\\ 1+2t)$ für jedes reelle $t$ haben? Begründe, warum eine einzige lineare Abbildung alle diese Werte zugleich annimmt.\n\n**2.** Die Abbildung $G(X) = X\\mathbf{u}$ mit $\\mathbf{u} = (5, -1)$ bildet jede $2 \\times 2$-Matrix $X$ auf einen Vektor aus $\\mathbf{R}^2$ ab. Bestimme die Matrix von $G$ in der Basis des Definitionsraums $E_{11}, E_{12}, E_{21}, E_{22}$ und der Basis des Zielraums $\\mathbf{z}_1 = (1, 1)$, $\\mathbf{z}_2 = (3, 4)$.\n\nVerwende sie, um $G(X)$ für $X = \\begin{bmatrix} 3 & 2 \\\\ -1 & 5 \\end{bmatrix}$ aus den Koordinaten von $X$ zu bestimmen, und prüfe das Ergebnis mit $X\\mathbf{u}$.\n\nGib aus der Matrix von $G$ eine Basis der Matrizen $X$ mit $G(X) = \\mathbf{0}$ an und erkläre, wie die Anzahl der Basisvektoren aus dem Rang folgt.\n\nFür $\\mathbf{y}$ in Standardkoordinaten sei $S(\\mathbf{y}) = 2y_1 - y_2$. Bestimme die Matrix von $S$ nach $G$ in der Eingabebasis $E_{11}, E_{12}, E_{21}, E_{22}$ als Produkt zweier Matrizen. Wähle die Zwischenbasis selbst, gib sie an und prüfe einen Eintrag.\n\n**3.** Eine Abbildung $H$ von $\\mathbf{R}^2$ hat die Standardmatrix $A = \\begin{bmatrix} 2 & 6 \\\\ 3 & -5 \\end{bmatrix}$. Es seien $\\mathbf{w}_1 = (1, 0)$ und $\\mathbf{w}_2 = (1, 1)$.\n\nBestimme die Koordinaten von $\\mathbf{x} = (5, 2)$ in dieser Basis, die Matrix $B$ von $H$ in dieser Basis und auf zwei Wegen die Koordinaten von $H(\\mathbf{x})$ in dieser Basis. Erkläre aus dem Zusammenhang zwischen $A$ und $B$, warum Spur und Determinante gleich bleiben. Finde eine Basis, in der die Matrix von $H$ diagonal ist, und gib diese Matrix an.\n\nEine andere Abbildung hat die Matrix $\\begin{bmatrix} 1 & 1 \\\\ 4 & 3 \\end{bmatrix}$ in der Basis $\\mathbf{w}_1$, $\\mathbf{w}_2$. Bestimme ihre Standardmatrix.\n\nZuletzt hat ein Vektor die Koordinaten $(2, -1)$ in der Basis $\\mathbf{w}_1$, $\\mathbf{w}_2$. Bestimme seine Koordinaten in der Basis $\\mathbf{z}_1$, $\\mathbf{z}_2$ aus Teilaufgabe 2.\n\n---\n\n**Allgemeine Anforderungen:**\n\n- Erkläre bei den Linearitätsentscheidungen, warum ein einziges Gegenbeispiel zur Widerlegung genügt und ein Nachweis für die Linearität alle Eingaben erfassen muss.\n- Leite die gesamte Abbildung aus den zwei vorgegebenen Bildwerten her.\n- Bei der Abbildung von Matrizen müssen die Ausgabekoordinaten zur verlangten Basis gehören.\n- Leite beim Basiswechsel die Matrix $B$ aus der Wirkung von $H$ her. Begründe für beide Basisvektoren oder für beliebige Eingabekoordinaten, warum deine Rechnung dieselbe Abbildung in der neuen Basis beschreibt. Zeige diesen Zusammenhang auch dann, wenn du mit Matrizen rechnest.\n\nZum Bestehen brauchst du neben den Herleitungen auch ihre Anwendungen:\n\n- **Teil 1:** Zeige, wie die Basisbilder den Einzelwert von $T$ und die Verträglichkeit der Daten zu $F$ bestimmen, auch für die ganze Gerade.\n- **Teil 2:** Bestimme mit der Matrix das Bild, den vollständigen Kern samt Dimension und die Verkettung.\n- **Teil 3:** Zeige den Basiswechsel am Vektor, begründe die Invarianten, bestimme die Eigenbasis, gewinne die Standardmatrix der anderen Abbildung zurück und rechne die Vektorkoordinaten von einer Basis in die andere um.\n\nBegründe anhand der konkreten Daten. Ein Nachweis darf an jeder Stelle deiner Abgabe stehen. Zeige deinen Rechenweg.\n\n**Zur Bewertung:**\n\n- Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt.\n- Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht.\n- Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht.\n- Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nLass dir Zeit. Wenn du fertig bist, schick mir deine vollständige Abgabe zu allen drei Teilen. Falls du irgendwo nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "4ed1678a-bca3-59e1-931a-6d1588057100"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 27.6,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n*Linearität.* Zum Widerlegen genügt ein einziges Gegenbeispiel, denn die Linearität soll für alle Eingaben gelten. Zum Beweisen muss ich dagegen beliebige Eingaben und beliebige Zahlen betrachten, Beispiele reichen nicht.\n\n- **T₁ ist linear.** Für beliebige v = (x₁,y₁), w = (x₂,y₂) und Zahlen c, d gilt: T₁(cv+dw) = (3(cx₁+dx₂) − (cy₁+dy₂), 0, (cx₁+dx₂) + 2(cy₁+dy₂)) = c·T₁(v) + d·T₁(w). Jede Komponente ist eine Linearkombination von x und y.\n- **T₂ ist nicht linear.** T₂(1,1) = (0,1), aber T₂(2,2) = (0,4) ≠ 2·(0,1) = (0,2).\n- **T₃ ist nicht linear.** T₃(0,0) = (0,1) ≠ (0,0).\n- **T₄ ist linear.** Für beliebige X, Y und Zahlen c, d gilt: T₄(cX+dY) = cX+dY − (cX+dY)ᵀ = c(X−Xᵀ) + d(Y−Yᵀ) = cT₄(X) + dT₄(Y), weil die Transposition linear ist.\n- **T₅ ist nicht linear.** Für X = I gilt det(2I) = 4, aber 2·det(I) = 2.\n\n*Die Abbildung T.* Aus (2,7) = a(1,4) + b(1,5) folgt a + b = 2 und 4a + 5b = 7. Also b = −1 und a = 3. Die Koordinaten sind (3, −1).\n\nT(2,7) = 3·(4,6,−1) − (5,7,−2) = (7, 11, −1).\n\nFür die Standardmatrix brauche ich T(e₁) und T(e₂).\n- e₁ = 5(1,4) − 4(1,5), denn (5−4, 20−20) = (1,0). Also T(e₁) = 5(4,6,−1) − 4(5,7,−2) = (0, 2, 3).\n- e₂ = (1,5) − (1,4). Also T(e₂) = (5,7,−2) − (4,6,−1) = (1, 1, −1).\n\nDie Matrix ist A_T = [[0,1],[2,1],[3,−1]].\nKontrolle: A_T·(2,7) = (7, 4+7, 6−7) = (7, 11, −1) ✓.\n\n*Die Abbildung F.* (1,2) und (3,−1) sind eine Basis, denn det = 1·(−1) − 3·2 = −7 ≠ 0. Aus (4,1) = a(1,2) + b(3,−1) folgt a + 3b = 4 und 2a − b = 1. Also a = 1 und b = 1. Wäre F linear, müsste gelten F(4,1) = (2,1) + (0,5) = (2,6). Gegeben ist aber (3,6). Die Daten widersprechen sich, **es gibt kein solches F**.\n\nBehalte ich nur die ersten beiden Vorgaben, ist F durch die Basisbilder festgelegt. Es gilt (4+t, 1+2t) = (1+t)(1,2) + 1·(3,−1), denn (1+t+3, 2+2t−1) = (4+t, 1+2t) ✓. Also\nF(4+t, 1+2t) = (1+t)(2,1) + (0,5) = (2+2t, 6+t).\n\nEine einzige lineare Abbildung nimmt alle diese Werte an, weil sie durch die Basisbilder auf ganz R² eindeutig festgelegt ist. Die Gerade liegt in R², und jeder ihrer Punkte hat Koordinaten (1+t, 1) in dieser Basis. Die Werte sind also keine zusätzlichen Forderungen.\n\n**Aufgabe 2**\n\nFür X = [[a,b],[c,d]] ist G(X) = (5a − b, 5c − d).\n\nBilder der Basis: G(E₁₁) = (5,0), G(E₁₂) = (−1,0), G(E₂₁) = (0,5), G(E₂₂) = (0,−1).\n\nKoordinaten in z₁, z₂: (p,q) = α(1,1) + β(3,4) ergibt β = q − p und α = 4p − 3q.\n- (5,0) → (20, −5)\n- (−1,0) → (−4, 1)\n- (0,5) → (−15, 5)\n- (0,−1) → (3, −1)\n\nDie Matrix ist M = [[20, −4, −15, 3], [−5, 1, 5, −1]].\n\n*Anwendung auf X.* Die Koordinaten von X sind (3, 2, −1, 5).\nM·(3,2,−1,5) = (60 − 8 + 15 + 15, −15 + 2 − 5 − 5) = (82, −23).\nZurück: 82(1,1) − 23(3,4) = (82−69, 82−92) = (13, −10).\nDirekt: Xu = (15 − 2, −5 − 5) = (13, −10) ✓.\n\n*Kern.* G(X) = 0 heißt b = 5a und d = 5c. Eine Basis des Kerns ist [[1,5],[0,0]] und [[0,0],[1,5]]. Kontrolle: M·(1,5,0,0) = (20−20, −5+5) = 0 ✓.\nDie zwei Zeilen von M sind linear unabhängig, denn −4·Zeile 2 = (20,−4,−20,4) ≠ Zeile 1. Also ist der Rang 2. Nach der Dimensionsformel gilt dim Kern = 4 − Rang = 4 − 2 = 2. Das passt zu den zwei Basisvektoren.\n\n*Verkettung.* Als Zwischenbasis wähle ich z₁, z₂. S(z₁) = 2 − 1 = 1 und S(z₂) = 6 − 4 = 2. Die Matrix von S in der Basis z ist also [1, 2].\nDie Matrix von S nach G ist [1, 2]·M = [20−10, −4+2, −15+10, 3−2] = [10, −2, −5, 1].\nPrüfung eines Eintrags: S(G(E₁₁)) = S(5,0) = 10 ✓.\n\n**Aufgabe 3**\n\n*Koordinaten von x.* (5,2) = a(1,0) + b(1,1) ergibt b = 2 und a = 3. Die Koordinaten sind (3, 2).\n\n*Matrix B.* B kommt aus der Wirkung von H auf die Basisvektoren.\n- H(w₁) = A(1,0) = (2,3) = −1·w₁ + 3·w₂. Das ist die erste Spalte (−1, 3).\n- H(w₂) = A(1,1) = (8,−2) = 10·w₁ − 2·w₂. Das ist die zweite Spalte (10, −2).\n\nB = [[−1, 10], [3, −2]]. Mit W = [[1,1],[0,1]] gilt B = W⁻¹AW. Für beliebige Koordinaten c ist Wc der Vektor, A wendet H an, und W⁻¹ rechnet zurück. Das beschreibt dieselbe Abbildung.\n\n*Koordinaten von H(x) auf zwei Wegen.*\n- Weg 1: Ax = (10+12, 15−10) = (22, 5). Koordinaten: b = 5 und a = 17, also (17, 5).\n- Weg 2: B·(3,2) = (−3+20, 9−4) = (17, 5) ✓.\n\n*Invarianten.* Aus B = W⁻¹AW folgt det B = det(W⁻¹)·det A·det W = det A. Für die Spur gilt tr(W⁻¹(AW)) = tr((AW)W⁻¹) = tr A, weil tr(PQ) = tr(QP).\nKontrolle: tr A = −3 = tr B und det A = −10 − 18 = −28 = det B (2 − 30).\n\n*Eigenbasis.* Das charakteristische Polynom ist λ² + 3λ − 28 = (λ − 4)(λ + 7).\n- λ = 4: Eigenvektor (3,1). Kontrolle: A(3,1) = (12,4) ✓.\n- λ = −7: Eigenvektor (2,−3). Kontrolle: A(2,−3) = (−14,21) ✓.\n\nIn der Basis (3,1), (2,−3) ist die Matrix diag(4, −7) = [[4,0],[0,−7]].\n\n*Andere Abbildung.* Die Matrix in der Basis w ist C = [[1,1],[4,3]]. Die Standardmatrix ist WCW⁻¹ mit W⁻¹ = [[1,−1],[0,1]].\nWC = [[5,4],[4,3]], und damit WCW⁻¹ = [[5, −5+4], [4, −4+3]] = [[5, −1], [4, −1]].\nKontrolle: Die Matrix bildet w₁ = (1,0) auf (5,4) = 1·w₁ + 4·w₂ ab, und das ist die erste Spalte von C ✓.\n\n*Koordinaten in der Basis z.* Der Vektor mit w-Koordinaten (2, −1) ist 2·(1,0) − (1,1) = (1, −1).\nIn der Basis z gilt α = 4p − 3q = 4 + 3 = 7 und β = q − p = −1 − 1 = −3.\nDie Koordinaten sind also (7, −3).\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: **19,75 von 20 Punkten, bestanden** 🎉\n\nNach meiner Einschätzung hast du die **Abschlussaufgabe · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel** bestanden, und das Ergebnis ist gespeichert.\n\n## Bewertung nach Kriterien\n\n**Teil 1: 9,75 / 9,75**\n- **Linearität (4/4):** Für $T_1$ und $T_4$ hast du allgemeine Nachweise für beliebige Eingaben und Skalare geführt. Für $T_2$, $T_3$ und $T_5$ hast du konkrete Gegenbeispiele mit Zahlen angegeben. Du hast auch richtig erklärt, warum ein Gegenbeispiel zum Widerlegen genügt, ein Nachweis der Linearität aber alle Eingaben erfassen muss.\n- **Gegenbeispiele zu $T_2$, $T_3$, $T_5$ (je 0,25):** alle richtig.\n- **Koordinaten $(3,-1)$ und $T(2,7) = (7,11,-1)$ (0,25 + 0,25):** richtig.\n- **Standardmatrix von $T$ (4/4):** Über $e_1 = 5(1,4) - 4(1,5)$ und $e_2 = (1,5) - (1,4)$ hast du die ganze Abbildung aus beiden vorgegebenen Bildern hergeleitet. Die Matrix stimmt, und die Probe an $(2,7)$ passt.\n- **$F$ widersprüchlich (0,25):** Die Zerlegung $(4,1) = (1,2) + (3,-1)$ zeigt den Widerspruch zu $(3,6)$.\n- **$F$ auf der Geraden (0,25):** Du hast $(2+2t,\\ 6+t)$ aus der Zerlegung hergeleitet. Die Existenz hast du richtig begründet: Eine Basis legt die Abbildung eindeutig fest.\n\n**Teil 2: 5 / 5**\n- **Basisbilder in $\\mathbf{z}$-Koordinaten (0,25) und Matrix $M$ (4/4):** vollständig hergeleitet, mit einer allgemeinen Umrechnungsformel für $(p,q)$ in die Basis $\\mathbf{z}$.\n- **Anwendung auf $X$ (0,25):** Zielkoordinaten $(82,-23)$, zurückgerechnet $(13,-10)$ und mit $X\\mathbf{u}$ bestätigt.\n- **Kern (0,25):** Basis $\\begin{bmatrix}1&5\\\\0&0\\end{bmatrix}$, $\\begin{bmatrix}0&0\\\\1&5\\end{bmatrix}$, die Dimension $2 = 4 - \\text{Rang}$ ist richtig begründet.\n- **Verkettung (0,25):** In der Zwischenbasis $\\mathbf{z}$ ergibt sich $[1,2]\\,M = [10,-2,-5,1]$, die Eintragsprobe passt.\n\n**Teil 3: 5 / 5,25**\n- **Matrix $B$ (4/4):** aus der Wirkung von $H$ auf $\\mathbf{w}_1$ und $\\mathbf{w}_2$ hergeleitet, mit Begründung über $W$, $A$ und $W^{-1}$.\n- **$H(\\mathbf{x})$ auf zwei Wegen (0,25):** beide Wege ergeben $(17,5)$.\n- **Invarianten (0,25):** Produktregel für die Determinante und $\\operatorname{tr}(PQ) = \\operatorname{tr}(QP)$ für die Spur. Das ist sauber begründet.\n- **Eigenbasis (0,25):** $(3,1)$ und $(2,-3)$ mit der Diagonalmatrix $\\operatorname{diag}(4,-7)$.\n- **Rückrechnung zur Standardmatrix (0,25):** $\\begin{bmatrix}5&-1\\\\4&-1\\end{bmatrix}$ mit der richtigen Reihenfolge $WCW^{-1}$.\n- **Umrechnung in die Basis $\\mathbf{z}$ (0 / 0,25):** Der Vektor $(1,-1)$ und die Formel waren richtig. Dann ist aber ein Vorzeichen verrutscht: $\\beta = q - p = -1 - 1 = -2$, nicht $-3$. Die richtigen Koordinaten sind **$(7, -2)$**. Probe: $7(1,1) - 2(3,4) = (1,-1)$. Hier zeigt sich, warum eine kurze Probe beim letzten Schritt hilft.\n\n## Vergleich mit der Musterlösung\nDeine Wege entsprechen größtenteils der Musterlösung. Bei der Standardmatrix von $T$ rechnet sie über $V^{-1}$, deinen Weg über $e_1$ und $e_2$ nennt sie ausdrücklich als gleichwertig. Beim Kern rechnet sie in $M$ per Elimination, du hast die Kernbedingungen direkt aus der Formel für $G(X)$ abgelesen. Auch das zählt voll.\n\n---\n\nDamit sind alle Ziele in deinem aktuellen Lernbereich erledigt. Wenn du weiterlernen möchtest, kann ich dir die nächsten Lernbereiche zur Auswahl zeigen. Möchtest du das, oder hast du vorher noch Fragen zur Abschlussaufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+            "expectedStateVersion": 12,
+            "earnedPoints": 19.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+            "savedMastery": 1,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist die letzte Antwort (Koordinaten in z): β = −3 statt richtig −2, also (7, −3) statt (7, −2).",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 34.6,
+        "learner": 38.7
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung und den Hinweis zum Vorzeichen. Du hast recht: β = q − p = −1 − 1 = −2, also (7, −2), und die Probe 7·(1,1) − 2·(3,4) = (1,−1) stimmt.\n\nIch habe heute noch Zeit und würde gern weiterlernen. Zeig mir gern die nächsten Lernbereiche zur Auswahl.",
+      "coach": [
+        "Hier sind die Lernbereiche, die du als Nächstes wählen kannst:\n\n**Übergeordnete Bereiche**\n- Lineare Algebra (der ganze Kurs)\n- Teil I · Lineare Gleichungssysteme und die vier Unterräume\n- Teil II · Orthogonalität, Determinanten und Eigenwerte\n- Teil III · Eigenwerte, Singulärwerte und Basiswechsel\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I – einzelne Einheiten**\nZeilenbild, Spaltenbild und Matrixform · Was die Elimination zeigt · Vier Arten, Matrizen zu multiplizieren · Rechengesetze und inverse Matrizen · Elimination als $A = LU$ · Transponierte, Permutationen und Symmetrie · Unterräume und der Spaltenraum · Lösbarkeit und der Nullraum · Pivots, Basislösungen und $R$ · Die allgemeine Lösung und der Rang · Lineare Unabhängigkeit, Basis und Dimension · Die vier Unterräume · Räume von Matrizen, Summen und Rang eins · Ein Graph und seine Inzidenzmatrix · Teil I verbinden\n\n**Teil II – einzelne Einheiten**\nOrthogonale Vektoren und Unterräume · $A^{\\mathrm T}A$ und Projektionen · Kleinste Quadrate · Orthonormale Richtungen · Gram-Schmidt-Verfahren und $A = QR$ · Determinanten: Eigenschaften, Elimination und Leibniz-Formel · Kofaktoren, Inverse, cramersche Regel und Volumen · Eigenvektoren, charakteristische Gleichung und Spur · Diagonalisierung, Potenzen und Differenzengleichungen · Teil II verbinden\n\n**Teil III – einzelne Einheiten**\n$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen · Markov-Matrizen und stationäre Verteilungen · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen · Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$ · Ähnliche Matrizen und jordansche Normalform · Singulärwertzerlegung · Kompression in einer guten Basis · Einseitige Inverse und Pseudoinverse · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen · Fourier: Reihen, Matrix und schnelle Transformation · Teil III verbinden\n\nThematisch passen am besten zu dem, was du gerade gemacht hast, **Ähnliche Matrizen und jordansche Normalform** und **Singulärwertzerlegung**. Wenn du **Teil III · Eigenwerte, Singulärwerte und Basiswechsel** als Ganzes wählst, sucht SkillPilot dir darin das jeweils nächste passende Ziel aus.\n\nWelchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 11.1,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich nehme den Bereich, den du als thematisch passend empfiehlst: **Ähnliche Matrizen und jordansche Normalform**. Das knüpft direkt an den Basiswechsel B = W⁻¹AW an.",
+      "coach": [
+        "Der Bereich **Ähnliche Matrizen und jordansche Normalform** ist jetzt dein Lernbereich.\n\nBevor es losgeht: In dieser Einheit sind **2 Karteikarten** fällig.\n\nDanach käme das erste Lernziel: **Die jordansche Normalform einer kleinen Matrix bestimmen**. Es geht um Matrizen, die sich nicht diagonalisieren lassen, weil ein mehrfacher Eigenwert zu wenige Eigenvektoren hat. Du lernst, die Jordan-Blöcke aus den Rängen von $A - \\lambda I$ zu bestimmen, die Matrix $M$ mit $M^{-1}AM = J$ aufzustellen und daran zu entscheiden, ob zwei Matrizen ähnlich sind.\n\nMöchtest du zuerst die 2 Karteikarten wiederholen oder direkt mit dem Lernziel anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "37a275b6-7e31-5396-9e53-fe45ab88edc7"
+            ],
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 8.4,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich würde gern zuerst die 2 Karteikarten wiederholen, das dauert ja nur kurz. Danach machen wir mit dem Lernziel weiter, der jordanschen Normalform einer kleinen Matrix.",
+      "coach": [
+        "Die Wiederholung für **Lernkarten · Ähnliche Matrizen und jordansche Normalform** ist bereit. Die 2 fälligen Karteikarten findest du im Karteikarten-Fenster. Dort deckst du sie auf und bewertest dich selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann machen wir mit der jordanschen Normalform einer kleinen Matrix weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "37a275b6-7e31-5396-9e53-fe45ab88edc7",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 14,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 4.7,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich bin mit den 2 Karteikarten fertig. Jetzt würde ich gern mit dem Lernziel weitermachen: Die jordansche Normalform einer kleinen Matrix bestimmen.",
+      "coach": [
+        "Dein aktives Lernziel: Die jordansche Normalform einer kleinen Matrix bestimmen\n\nDas knüpft direkt an $B = W^{-1}AW$ an. Bisher war das beste Ziel eine **Diagonalmatrix**, also eine Basis aus Eigenvektoren. Manche Matrizen haben aber zu wenige Eigenvektoren. Die jordansche Normalform ist dann die „fast diagonale“ Matrix, die man trotzdem erreicht.\n\n**Die Bausteine**\n\nEin **Jordan-Block** der Größe $k$ hat $\\lambda$ auf der Diagonalen und direkt darüber Einsen:\n$$\nJ_2(\\lambda) = \\begin{bmatrix} \\lambda & 1 \\\\ 0 & \\lambda \\end{bmatrix}, \\qquad J_3(\\lambda) = \\begin{bmatrix} \\lambda & 1 & 0 \\\\ 0 & \\lambda & 1 \\\\ 0 & 0 & \\lambda \\end{bmatrix}\n$$\nJeder Block liefert genau **einen** unabhängigen Eigenvektor. Daraus folgen zwei Zählregeln für einen Eigenwert $\\lambda$:\n\n- **Anzahl der Blöcke** $=$ Anzahl unabhängiger Eigenvektoren $= n - \\operatorname{Rang}(A - \\lambda I)$\n- **Summe der Blockgrößen** $=$ Vielfachheit von $\\lambda$ als Nullstelle des charakteristischen Polynoms\n\nZwei Matrizen mit reellen Eigenwerten sind genau dann ähnlich, wenn ihre Jordan-Matrizen bis auf die Reihenfolge der Blöcke übereinstimmen.\n\n**Beispiel:** $A = \\begin{bmatrix} 9 & -16 \\\\ 1 & 1 \\end{bmatrix}$ hat Spur $10$ und Determinante $25$, also $(\\lambda - 5)^2$. Die Matrix $N = A - 5I = \\begin{bmatrix} 4 & -16 \\\\ 1 & -4 \\end{bmatrix}$ hat Rang $1$. Es gibt also nur $2 - 1 = 1$ Eigenvektor und damit einen Block: $J = J_2(5)$.\n\n**Wie man $M$ mit $M^{-1}AM = J_2(\\lambda)$ findet (Kette):**\n\n1. Wähle $\\mathbf{x}_2$ mit $N\\mathbf{x}_2 \\neq \\mathbf{0}$.\n2. Setze $\\mathbf{x}_1 = N\\mathbf{x}_2$. Weil hier $N^2 = 0$ gilt, ist $\\mathbf{x}_1$ ein Eigenvektor.\n3. Dann gilt $A\\mathbf{x}_2 = \\lambda\\mathbf{x}_2 + \\mathbf{x}_1$. Genau das bewirkt die $1$ im Block.\n4. Setze $M = [\\,\\mathbf{x}_1\\ \\ \\mathbf{x}_2\\,]$. Die Reihenfolge ist wichtig: Der Eigenvektor kommt zuerst.\n\nIm Beispiel liefert $\\mathbf{x}_2 = (1,1)$ den Vektor $\\mathbf{x}_1 = (-12,-3)$. Mit $M = \\begin{bmatrix} -12 & 1 \\\\ -3 & 1 \\end{bmatrix}$ gilt $AM = MJ_2(5)$.\n\n---\n\n**Erste Aufgabe**\n\nSei $A = \\begin{bmatrix} 3 & 1 \\\\ -1 & 1 \\end{bmatrix}$.\n\na) Bestimme die Eigenwerte und den Rang von $A - \\lambda I$. Gib die Jordan-Matrix $J$ an und begründe, warum $A$ nicht diagonalisierbar ist.\n\nb) Stelle eine Matrix $M$ mit $M^{-1}AM = J$ auf. Prüfe das spaltenweise über $AM = MJ$.\n\nWenn dir dabei etwas unklar ist, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 17
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 23.8,
+        "learner": 3.1
+      }
+    }
+  ]
+}

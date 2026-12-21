@@ -53,3 +53,21 @@ The path digest also identifies which goal needs each external prerequisite. Wit
 The card on the Leibniz formula and cofactors needs both of its origins. The first U9 packet shows that it is deferred. Its question and answer are available for review with the cofactor block. This matches the condition for practice in the course.
 
 For new level readings the reference set comprises all three [MIT quizzes and the final](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/exams/). The [syllabus](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/) and [course announcements](https://web.mit.edu/18.06/www/Spring10/announcements.html) establish the time available. Use the marks on the question paper where the solution sheet differs. Distinguish an exam item that tests the skill directly from one that uses it as an intermediate step.
+
+## Readings, chats and approvals, 21 December 2026
+
+All 38 closing tasks had been revised, so every block was read and walked again. The files of this day carry the date in their name; the two chats of a block are `<block>-chat-manual.json` and `<block>-chat-autopilot.json`. The central report stands at 37 of 38 blocks on M9.
+
+**Path and level (criteria 1 and 3).** All 76 readings are confirmed. The level is comparable in 26 blocks and above in 12. The first level answer for `u9-properties` called the task comparable, named no blocking finding and still did not confirm it, because the prompt left open what its rule on connecting blocks asks of other blocks. The prompt was clarified for every block, and the question was asked once more with the approval of the Product Owner. The second answer confirms the level.
+
+**Chats (criterion 4).** `scripts/claude_block_walkthrough.mjs` walks each block without and with AutoPilot: coach Claude Opus 5.5, learner Claude Sonnet 5.5, a local backend. Of the chats that ran to an end, 16 were not confirmed. In some of them the harness misread a correct chat, and its reading was corrected with counter-tests. In others the coach had made an error. All 16 were repeated; the register holds confirmed runs only.
+
+**Approval (criterion 5).** The reader gets both current readings and both chats of a block. It withheld its approval at first in eleven blocks:
+
+| Reason | Blocks | What followed |
+|---|---|---|
+| The coach saved a goal before every named ability was shown | `u1-elimination`, `u4-subspaces`, `u13-similar`, `u14-compression-pseudoinverse`, `u14-transformations` | a rule for the coach beside the active goal; new chats |
+| Another error of the coach in a chat | `u9-properties`, `u10-diagonalization`, `u10-eigenvalues` | new chats; further rules for due cards before a closing task and for the return after a pause |
+| A scoring step was ambiguous or gave credit without the proof | `u8-least-squares-trial`, `u8-gram-schmidt-trial`, `u9-properties`, `u11-markov` | a shorter rule; new readings and chats |
+
+**Open: `u1-elimination`.** Its second approval was withheld because the English goal text on elimination does not define the augmented matrix and the multiplier, while the German text does. The correction is written. It changes the prior knowledge of 33 later blocks, whose path readings must then be made again. Both follow together before the walk of the whole course.

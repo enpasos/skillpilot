@@ -1,0 +1,1468 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "953f3fe3-b26a-5c34-9fa7-37266310f4d9",
+  "label": "u9-cofactors",
+  "title": "Kofaktoren, Inverse, cramersche Regel und Volumen",
+  "taskId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+  "contentSha256": "sha256:fbcf5734f7379035d75cee988b516dd3e27f80987b74564a9935a0868beb08bc",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 6 turn(s) (turn 0: ᵀ; turn 1: ₁ ₂ ³; turn 2: ₁ ₂ ₃ ₄; turn 4: ⁻ ¹ ᵀ ₁ ₂ ≠; turn 5: ᵀ ⁻ ¹; turn 6: ₁ ₂ ⁻ ¹ ᵀ)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "aafe5810-dc5f-502d-8532-bf36bca29308"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+          "turn": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "stoppedAtGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        16,
+        17
+      ],
+      "presentedInTurn": 16,
+      "taskCoverage": 1,
+      "handedInTurn": 17,
+      "evaluatedInTurn": 17,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.023,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        17
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 17,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:ad1f1dc0c48a0c421bb89811e5bfaaadf27df7c28fc9f86c22ab07ea8c7d3305",
+        "rubricRevision": "sha256:09d42eb1ed0378114927829941fe4125ff8c19def63999010a13f90cd6aa4633",
+        "fingerprint": "sha256:93c31b48e69e7ce765d82ace2edae8f2bfe4032c1bdc61cbe2510f9a5da4d5a2",
+        "passedAt": "2026-12-21T06:18:06.043677Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        18,
+        19
+      ],
+      "nextGoalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 10,
+      "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 15,
+      "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 19,
+      "goalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+      "focusGoalIds": [
+        "953f3fe3-b26a-5c34-9fa7-37266310f4d9"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "dbad4786-edc2-5056-a590-97dda2f80606": false,
+        "549c406b-7dfc-547f-b9d7-1aaae650706c": false,
+        "7436cd38-d45c-556a-a5f2-232db16f5dc4": false,
+        "1e83de1e-9574-5e17-8e49-45a9adb7225a": false
+      },
+      "closingTask": {
+        "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+      "focusGoalIds": [
+        "953f3fe3-b26a-5c34-9fa7-37266310f4d9"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "dbad4786-edc2-5056-a590-97dda2f80606": true,
+        "549c406b-7dfc-547f-b9d7-1aaae650706c": true,
+        "7436cd38-d45c-556a-a5f2-232db16f5dc4": false,
+        "1e83de1e-9574-5e17-8e49-45a9adb7225a": false
+      },
+      "closingTask": {
+        "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+      "focusGoalIds": [
+        "953f3fe3-b26a-5c34-9fa7-37266310f4d9"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "dbad4786-edc2-5056-a590-97dda2f80606": true,
+        "549c406b-7dfc-547f-b9d7-1aaae650706c": true,
+        "7436cd38-d45c-556a-a5f2-232db16f5dc4": false,
+        "1e83de1e-9574-5e17-8e49-45a9adb7225a": false
+      },
+      "closingTask": {
+        "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+      "focusGoalIds": [
+        "d344c5d1-365e-5852-84a1-8bab22af31d5"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "dbad4786-edc2-5056-a590-97dda2f80606": true,
+        "549c406b-7dfc-547f-b9d7-1aaae650706c": true,
+        "7436cd38-d45c-556a-a5f2-232db16f5dc4": true,
+        "1e83de1e-9574-5e17-8e49-45a9adb7225a": true
+      },
+      "closingTask": {
+        "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:ad1f1dc0c48a0c421bb89811e5bfaaadf27df7c28fc9f86c22ab07ea8c7d3305",
+            "rubricRevision": "sha256:09d42eb1ed0378114927829941fe4125ff8c19def63999010a13f90cd6aa4633",
+            "fingerprint": "sha256:93c31b48e69e7ce765d82ace2edae8f2bfe4032c1bdc61cbe2510f9a5da4d5a2",
+            "passedAt": "2026-12-21T06:18:06.043677Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "549c406b-7dfc-547f-b9d7-1aaae650706c": "Die Inverse mit Kofaktoren angeben",
+    "7436cd38-d45c-556a-a5f2-232db16f5dc4": "$A\\mathbf{x} = \\mathbf{b}$ mit der cramerschen Regel lösen",
+    "1e83de1e-9574-5e17-8e49-45a9adb7225a": "Flächeninhalte und Volumina mit Determinanten berechnen",
+    "3866d206-17ee-5788-a7a5-f45ab8e304d3": "Abschlussaufgabe · Kofaktoren, Inverse, cramersche Regel und Volumen",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 2.2222,
+    "learnerUsd": 0.9407,
+    "totalUsd": 3.1629
+  },
+  "durationSeconds": 392,
+  "startedAt": "2026-12-21T06:12:28.855Z",
+  "finishedAt": "2026-12-21T06:19:01.274Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Eine Determinante nach Kofaktoren entwickeln\n\nDie Leibniz-Formel kennst du schon. Die Kofaktorentwicklung baut darauf auf: Du sortierst die Leibniz-Terme danach, welchen Eintrag einer festen Zeile sie enthalten. So wird aus einer n×n-Determinante eine Summe kleinerer (n−1)×(n−1)-Determinanten.\n\n**Kurz zur Idee:**\n- **Minor:** Streichst du in A die Zeile i und die Spalte j, bleibt die Teilmatrix M_ij übrig. Ihre Determinante heißt Minor.\n- **Kofaktor:** C_ij = (−1)^(i+j) · det M_ij. Die Vorzeichen bilden ein Schachbrettmuster, das links oben mit + beginnt:\n  ```\n  + − +\n  − + −\n  + − +\n  ```\n- **Entwicklung entlang Zeile i:** det A = a_i1·C_i1 + a_i2·C_i2 + … + a_in·C_in. Wegen det Aᵀ = det A geht das genauso entlang einer Spalte.\n- **Tipp:** Nimm eine Zeile oder Spalte mit vielen Nullen. Für einen Nulleintrag musst du keinen Kofaktor berechnen.\n\n**Zum Einstieg eine Frage an dich:**\nNimm die Matrix\n\n  A = [ 1  2  0 ]\n    [ 3  1  4 ]\n    [ 0  5  2 ]\n\nNach welcher Zeile oder Spalte würdest du entwickeln, und warum? Wenn du magst, rechne det A gleich damit aus. Wenn dir etwas unklar ist, frag einfach, dann rechne ich dir zuerst ein Beispiel Schritt für Schritt vor."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 13.7
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich würde nach der ersten Zeile entwickeln, denn dort steht eine 0 an Position (1,3). Den Kofaktor C₁₃ muss ich also nicht berechnen. Die erste Spalte oder die dritte Zeile hätten auch je eine 0, es gäbe also keinen großen Unterschied.\n\nRechnung nach Zeile 1:\ndet A = 1·C₁₁ + 2·C₁₂ + 0·C₁₃\n\n- M₁₁ = [1 4; 5 2], det M₁₁ = 1·2 − 4·5 = −18, also C₁₁ = (+1)·(−18) = −18\n- M₁₂ = [3 4; 0 2], det M₁₂ = 3·2 − 4·0 = 6, also C₁₂ = (−1)·6 = −6\n\ndet A = 1·(−18) + 2·(−6) = −18 − 12 = **−30**\n\nZur Kontrolle habe ich die Regel von Sarrus benutzt:\n1·1·2 + 2·4·0 + 0·3·5 − 0·1·0 − 1·4·5 − 2·3·2 = 2 − 20 − 12 = −30. \n\nDas passt zusammen. Habe ich das Vorzeichen bei C₁₂ richtig gesetzt? Ich habe (−1)^(1+2) = −1 verwendet.",
+      "coach": [
+        "Deine Rechnung stimmt, und das Vorzeichen bei C₁₂ hast du richtig gesetzt: 1+2 = 3 ist ungerade, also ist (−1)³ = −1. Das passt zum Schachbrettmuster, denn an Position (1,2) steht ein „−\". Damit ist C₁₂ = −6 und det A = −30. Die Kontrolle mit Sarrus ist ein guter Gedanke. Auch deine Begründung für die Wahl der Zeile ist richtig: Mit nur einer Null pro Zeile oder Spalte spart jede Wahl gleich viel Arbeit.\n\n**Diese Aufgabe** ist damit gelöst. Für das ganze Lernziel fehlen mir noch zwei Dinge: eine Entwicklung entlang einer **Spalte** und ein Fall, in dem sich die Kofaktorentwicklung über **mehrere Stufen** zieht. Sarrus funktioniert nämlich nur bei 3×3-Matrizen. Dafür eine Aufgabe:\n\n  B = [ 2  0  1  3 ]\n    [ 1  0  0  2 ]\n    [ 4  3  1  0 ]\n    [ 0  0  2  1 ]\n\nBerechne det B mit Kofaktorentwicklung. Wähle die Zeile oder Spalte geschickt und gib bei jedem Kofaktor das Vorzeichen an. Die Teildeterminante, die dabei übrig bleibt, darfst du wieder nach Kofaktoren entwickeln."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 7.7
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich entwickle nach Spalte 2, weil dort nur ein Eintrag ungleich 0 steht, nämlich a₃₂ = 3.\n\ndet B = a₃₂·C₃₂ mit C₃₂ = (−1)^(3+2)·det M₃₂ = −det M₃₂\n\nM₃₂ entsteht, wenn ich Zeile 3 und Spalte 2 streiche:\n\nM₃₂ = [2 1 3; 1 0 2; 0 2 1]\n\nDiese 3×3-Determinante entwickle ich nach Zeile 2, weil dort eine 0 steht:\n- a₂₁ = 1, Vorzeichen (−1)^(2+1) = −, Minor [1 3; 2 1] = 1 − 6 = −5, Beitrag: 1·(−1)·(−5) = 5\n- a₂₂ = 0, Beitrag 0\n- a₂₃ = 2, Vorzeichen (−1)^(2+3) = −, Minor [2 1; 0 2] = 4, Beitrag: 2·(−1)·4 = −8\n\ndet M₃₂ = 5 − 8 = −3\n\nAlso C₃₂ = −(−3) = 3 und det B = 3·3 = **9**.\n\nKontrolle 1: det M₃₂ mit Sarrus: 2·0·1 + 1·2·0 + 3·1·2 − 3·0·0 − 2·2·2 − 1·1·1 = 6 − 8 − 1 = −3. Das passt.\n\nKontrolle 2: Ich habe B noch einmal nach Zeile 2 entwickelt (Einträge 1 an Position (2,1) und 2 an Position (2,4)):\n- Für (2,1) mit Vorzeichen − ist der Minor [0 1 3; 3 1 0; 0 2 1]. Nach Spalte 1 entwickelt ergibt er 3·(−1)·(−5) = 15. Beitrag: 1·(−1)·15 = −15.\n- Für (2,4) mit Vorzeichen + ist der Minor [2 0 1; 4 3 1; 0 0 2]. Nach Zeile 3 entwickelt ergibt er 2·6 = 12. Beitrag: 2·12 = 24.\n\nSumme: −15 + 24 = 9. Das stimmt mit dem ersten Ergebnis überein.\n\nIst es richtig, dass ich bei dieser Aufgabe nur einen einzigen Kofaktor brauchte, weil die restlichen Einträge der Spalte 0 sind?",
+      "coach": [
+        "Ja, genau. Bei der Entwicklung nach Spalte 2 ist det B = 0·C₁₂ + 0·C₂₂ + 3·C₃₂ + 0·C₄₂. Die drei Summanden mit einer 0 fallen weg, egal welchen Wert ihre Kofaktoren hätten. Du musstest also nur C₃₂ berechnen. Deshalb lohnt es sich, eine Zeile oder Spalte mit möglichst vielen Nullen zu suchen.\n\nDeine Lösung ist richtig:\n- Du hast die Spalte geschickt gewählt und das ungerade Vorzeichen an (3,2) richtig gesetzt.\n- Die 3×3-Teildeterminante hast du in einer zweiten Stufe sauber entwickelt, mit den Vorzeichen an (2,1) und (2,3).\n- Zur Kontrolle hast du die ganze Matrix noch einmal unabhängig nach Zeile 2 entwickelt und dabei Kofaktoren an anderen Positionen berechnet. Beide Wege ergeben det B = 9.\n\nDamit hast du Entwicklungen nach Zeilen und Spalten gezeigt, auch über mehrere Stufen. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist jetzt als gemeistert gespeichert. 🎉\n\nAls nächstes Thema wäre **„Die Inverse mit Kofaktoren angeben“** dran. Dort setzt du die Kofaktoren direkt ein, um eine Matrix zu invertieren. Sollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 11.3,
+        "learner": 11.8
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, lass uns mit „Die Inverse mit Kofaktoren angeben“ weitermachen. Danke für die Rückmeldung! Ich habe vorher keine offene Frage.",
+      "coach": [
+        "Bevor wir anfangen: Aus dieser Einheit ist gerade **1 Lernkarte** zur Wiederholung fällig. Du kannst sie in der Lernkarten-Ansicht üben.\n\nSag mir Bescheid, wenn du fertig bist. Dann geht es mit „Die Inverse mit Kofaktoren angeben“ los."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "953f3fe3-b26a-5c34-9fa7-37266310f4d9",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 5.5,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Wir können jetzt mit „Die Inverse mit Kofaktoren angeben“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Die Inverse mit Kofaktoren angeben\n\nDie Kofaktoren, die du gerade berechnet hast, bilden zusammen auch die Inverse einer Matrix.\n\n**Die Formel:** Schreib alle Kofaktoren C_ij in eine Kofaktormatrix C. Für invertierbares A gilt dann\n\n  A⁻¹ = (1 / det A) · Cᵀ\n\nAchte auf das **Transponieren**. An Position (i, j) von A⁻¹ steht C_ji / det A, also der Kofaktor mit vertauschten Indizes.\n\n**Bekanntes Beispiel 2×2:** Für A = [a b; c d] sind die Kofaktoren C₁₁ = d, C₁₂ = −c, C₂₁ = −b und C₂₂ = a. Transponiert und durch det A geteilt ergibt das\n\n  A⁻¹ = 1/(ad − bc) · [ d −b ; −c a ]\n\nDas ist die bekannte 2×2-Formel.\n\n**Warum stimmt das?** Es reicht zu zeigen, dass A · Cᵀ = (det A) · I gilt. Der Diagonalteil fällt dir sicher sofort auf: Der Eintrag (i, i) von A·Cᵀ ist Zeile i von A mal die Kofaktoren von Zeile i. Das ist genau die Entwicklung von det A nach Zeile i.\n\n**Jetzt deine Idee:** Was steht in A·Cᵀ an einer Position (i, k) mit i ≠ k? Dort multiplizierst du die Einträge von **Zeile i** mit den Kofaktoren von **Zeile k** und addierst. Warum ergibt das 0?\n\nEin Tipp für den Anfang: Die Kofaktoren von Zeile k hängen gar nicht von den Einträgen der Zeile k ab. Überleg dir, welche Matrix du nach Zeile k entwickelst, wenn du in Zeile k die Einträge aus Zeile i einsetzt.\n\nProbier es ruhig mit eigenen Worten. Wenn du nicht weiterkommst, erkläre ich es dir an einem konkreten Beispiel."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+              "frontierGoalIds": [
+                "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+                "1e83de1e-9574-5e17-8e49-45a9adb7225a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 12.3,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee: Ich setze in der Matrix A die Zeile k durch die Zeile i ersetzt. Die neue Matrix nenne ich A'. Sie hat dann zwei gleiche Zeilen, nämlich Zeile i und Zeile k, beide gleich der alten Zeile i.\n\nDie Kofaktoren von Zeile k ändern sich dabei nicht, weil beim Streichen von Zeile k die Einträge dieser Zeile gar nicht vorkommen. Also sind die Kofaktoren von A' in Zeile k dieselben wie die von A.\n\nEntwickle ich A' nach Zeile k, bekomme ich\n\ndet A' = a_i1·C_k1 + a_i2·C_k2 + … + a_in·C_kn.\n\nDas ist genau der Eintrag (i, k) von A·Cᵀ. Weil A' zwei gleiche Zeilen hat, gilt det A' = 0. Also ist der Eintrag 0 für i ≠ k.\n\nZusammen: A·Cᵀ hat auf der Diagonale det A und sonst 0, also A·Cᵀ = (det A)·I. Daraus folgt A⁻¹ = (1/det A)·Cᵀ, wenn det A ≠ 0 ist.\n\nIst die Begründung vollständig? Ich habe verwendet, dass eine Matrix mit zwei gleichen Zeilen die Determinante 0 hat. Das kenne ich aus der Leibniz-Formel bzw. daraus, dass das Vertauschen der beiden gleichen Zeilen das Vorzeichen ändert.",
+      "coach": [
+        "Ja, deine Begründung ist vollständig und schlüssig.\n\n- **Kernidee:** Die Kofaktoren von Zeile k enthalten keinen Eintrag aus Zeile k. Deshalb hat A′ dieselben Kofaktoren in Zeile k wie A, und der Eintrag (i, k) von A·Cᵀ ist genau det A′.\n- **Zwei gleiche Zeilen ⇒ det = 0:** Diese Begründung ist richtig. Vertauschst du die beiden gleichen Zeilen, bleibt die Matrix gleich, aber die Determinante wechselt ihr Vorzeichen. Also gilt det A′ = −det A′ und damit det A′ = 0.\n- **Ein kleiner Zusatz:** Aus A·Cᵀ/det A = I folgt zunächst nur, dass Cᵀ/det A eine Inverse von rechts ist. Bei quadratischen Matrizen ist eine Inverse von rechts aber automatisch auch die Inverse von links. Wenn du willst, kannst du genauso mit Spaltenentwicklungen Cᵀ·A = (det A)·I zeigen.\n\nDie **Begründung** hast du damit geschafft. Für das Lernziel fehlt noch, dass du die Formel konkret anwendest. Hier ist eine Aufgabe dazu:\n\n  A = [ 1  0  2 ]\n    [ 2  1  0 ]\n    [ 0  3  1 ]\n\n1. Berechne det A.\n2. Bestimme alle neun Kofaktoren und schreib die Kofaktormatrix C auf.\n3. Gib A⁻¹ mit der Formel an. Achte auf das Transponieren.\n4. Kontrolliere dein Ergebnis an mindestens einer Zeile von A·A⁻¹."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.4,
+        "learner": 5.8
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. det A**\n\nEntwicklung nach Zeile 1:\ndet A = 1·C₁₁ + 0·C₁₂ + 2·C₁₃ = 1·1 + 2·6 = 13.\nKontrolle mit Spalte 1: 1·C₁₁ + 2·C₂₁ + 0·C₃₁ = 1 + 2·6 = 13. Das passt, und det A ≠ 0, also ist A invertierbar.\n\n**2. Kofaktoren** (Vorzeichen nach dem Schachbrettmuster)\n\n- C₁₁ = +det[1 0; 3 1] = 1\n- C₁₂ = −det[2 0; 0 1] = −2\n- C₁₃ = +det[2 1; 0 3] = 6\n- C₂₁ = −det[0 2; 3 1] = −(0 − 6) = 6\n- C₂₂ = +det[1 2; 0 1] = 1\n- C₂₃ = −det[1 0; 0 3] = −3\n- C₃₁ = +det[0 2; 1 0] = −2\n- C₃₂ = −det[1 2; 2 0] = −(0 − 4) = 4\n- C₃₃ = +det[1 0; 2 1] = 1\n\nC = [ 1 −2 6 ; 6 1 −3 ; −2 4 1 ]\n\n**3. Inverse**\n\nCᵀ = [ 1 6 −2 ; −2 1 4 ; 6 −3 1 ]\n\nA⁻¹ = (1/13) · [ 1 6 −2 ; −2 1 4 ; 6 −3 1 ]\n\n**4. Kontrolle mit A·A⁻¹**\n\nIch multipliziere zunächst A·Cᵀ und teile danach durch 13:\n- Zeile 1 von A, (1 0 2): 1·1 + 2·6 = 13, 1·6 + 2·(−3) = 0, 1·(−2) + 2·1 = 0, also (13 0 0).\n- Zeile 2, (2 1 0): 2·1 + (−2) = 0, 2·6 + 1 = 13, 2·(−2) + 4 = 0, also (0 13 0).\n- Zeile 3, (0 3 1): 3·(−2) + 6 = 0, 3·1 − 3 = 0, 3·4 + 1 = 13, also (0 0 13).\n\nDamit ist A·Cᵀ = 13·I und A·A⁻¹ = I. Das Ergebnis stimmt.\n\nIch habe C zuerst aufgeschrieben und erst danach transponiert, also zum Beispiel C₁₂ = −2 nach Position (2,1) von A⁻¹ gesetzt. Ist das so richtig?",
+      "coach": [
+        "Ja, so ist es richtig. Du hast erst C aufgestellt und dann transponiert. Deshalb steht zum Beispiel C₁₂ = −2 in A⁻¹ an Position (2,1), und C₂₁ = 6 steht an Position (1,2). Genau das sagt die Regel (A⁻¹)_ij = C_ji / det A.\n\nAlles in deiner Lösung stimmt:\n- det A = 13, mit einer Kontrolle über eine zweite Entwicklung,\n- alle neun Kofaktoren mit den richtigen Schachbrett-Vorzeichen,\n- A⁻¹ = (1/13)·Cᵀ,\n- und die vollständige Probe A·Cᵀ = 13·I, die alle Einträge bestätigt.\n\nDazu kommt deine eigenständige Begründung, warum A·Cᵀ = (det A)·I gilt. Damit beherrschst du **dieses Lernziel** nach meiner Einschätzung, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes käme **„Ax = b mit der cramerschen Regel lösen“**. Dabei nutzt du Determinanten, um einzelne Unbekannte eines Gleichungssystems direkt auszurechnen. Sollen wir weitermachen, oder möchtest du noch etwas zur Inversenformel fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 8.4,
+        "learner": 10.5
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! Beide Lernziele von heute sind gespeichert. Wenn du weitermachen möchtest, startest du auf skillpilot.com einfach wieder mit „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.6
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: $A\\mathbf{x} = \\mathbf{b}$ mit der cramerschen Regel lösen\n\nDu kannst schon Determinanten nach Kofaktoren entwickeln. Darauf baut die cramersche Regel auf: Mit ihr löst du ein quadratisches Gleichungssystem nur mit Determinanten, falls $\\det A \\neq 0$ ist.\n\n**Die Idee:** Ersetze in $A$ die Spalte $j$ durch die rechte Seite $\\mathbf{b}$. So entsteht die Matrix $B_j$. Dann gilt\n\n$$x_j = \\frac{\\det B_j}{\\det A}.$$\n\n**Beispiel:**\n$$5x_1 + 2x_2 = 9, \\qquad 3x_1 + 3x_2 = 9$$\n\n- $\\det A = \\begin{vmatrix} 5 & 2 \\\\ 3 & 3 \\end{vmatrix} = 15 - 6 = 9$\n- $B_1$ (erste Spalte durch $\\mathbf{b}$ ersetzt): $\\begin{vmatrix} 9 & 2 \\\\ 9 & 3 \\end{vmatrix} = 27 - 18 = 9$, also $x_1 = 9/9 = 1$\n- $B_2$ (zweite Spalte durch $\\mathbf{b}$ ersetzt): $\\begin{vmatrix} 5 & 9 \\\\ 3 & 9 \\end{vmatrix} = 45 - 27 = 18$, also $x_2 = 18/9 = 2$\n\nProbe: $5 + 4 = 9$ ✓ und $3 + 6 = 9$ ✓\n\n**Warum funktioniert das?** Hier ein Denkanstoß für dich: In $B_j$ steht in Spalte $j$ der Vektor $\\mathbf{b}$. Wegen $A\\mathbf{x} = \\mathbf{b}$ ist $\\mathbf{b} = x_1\\mathbf{a}_1 + \\dots + x_n\\mathbf{a}_n$, also eine Kombination der Spalten von $A$. Die Determinante ist linear in jeder einzelnen Spalte.\n\n👉 Was glaubst du: Was passiert mit $\\det B_j$, wenn du diese Spalte nach der Linearität in $n$ Summanden aufteilst? Welche Summanden fallen weg und warum?\n\nDu kannst gern einfach deine Idee aufschreiben. Oder sag Bescheid, dann erkläre ich dir die Herleitung Schritt für Schritt."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+              "frontierGoalIds": [
+                "1e83de1e-9574-5e17-8e49-45a9adb7225a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 15
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee: Ich schreibe B_j so auf, dass in Spalte j der Vektor b = x₁a₁ + … + xₙaₙ steht, und nutze die Linearität der Determinante in dieser Spalte:\n\ndet B_j = det(a₁, …, b, …, aₙ) = x₁·det(a₁, …, a₁, …, aₙ) + … + x_j·det(a₁, …, a_j, …, aₙ) + … + xₙ·det(a₁, …, aₙ, …, aₙ)\n\nIn jedem Summanden mit k ≠ j steht die Spalte a_k an Position j und zugleich an Position k. Die Matrix hat also zwei gleiche Spalten, und ihre Determinante ist 0. Diese n−1 Summanden fallen weg.\n\nÜbrig bleibt nur der Summand mit k = j. Dort steht a_j an Position j, also ist die Matrix genau A:\n\ndet B_j = x_j · det A\n\nWegen det A ≠ 0 folgt x_j = det B_j / det A.\n\nHabe ich das richtig begründet? Ich habe wieder benutzt, dass zwei gleiche Spalten die Determinante 0 ergeben. Das gilt ja genauso wie bei Zeilen, wegen det Aᵀ = det A.",
+      "coach": [
+        "Ja, deine Begründung ist vollständig richtig. 👍\n\n- **Linearität in Spalte $j$:** Du zerlegst $\\det B_j$ korrekt in $n$ Summanden mit den Faktoren $x_1, \\dots, x_n$.\n- **Wegfallende Summanden:** Für $k \\neq j$ steht $\\mathbf{a}_k$ zweimal in der Matrix, an Position $j$ und an Position $k$. Daher ist die Determinante $0$. Genau das ist der Kern.\n- **Übriger Summand:** Für $k = j$ entsteht genau $A$. Also ist $\\det B_j = x_j \\det A$, und wegen $\\det A \\neq 0$ darfst du dividieren.\n- **Spalten statt Zeilen:** Auch dein Hinweis stimmt. Wegen $\\det A^{\\mathrm T} = \\det A$ gelten alle Zeilenregeln genauso für Spalten, also auch die Linearität und „zwei gleiche Spalten ⇒ $0$“.\n\nDamit sitzt die Begründung. Jetzt fehlt noch die Anwendung. Löse dafür bitte diese Aufgabe:\n\n**Aufgabe:** Gegeben ist das System\n$$\n\\begin{aligned}\n2x_1 + x_2 \\phantom{{}+x_3} &= 3\\\\\nx_1 + 3x_2 + x_3 &= 5\\\\\nx_2 + 2x_3 &= 3\n\\end{aligned}\n$$\n\na) Berechne $\\det A$.\nb) Bestimme **nur** $x_3$ mit der cramerschen Regel. Gib dazu $B_3$ an und berechne seine Determinante.\nc) Kurze Überlegung: Angenommen, du möchtest alle drei Unbekannten mit der cramerschen Regel bestimmen. Wie viele $3 \\times 3$-Determinanten brauchst du dann insgesamt? Und warum rechnet man in der Praxis trotzdem lieber mit Elimination?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.6,
+        "learner": 5.5
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) det A**\n\nEntwicklung nach Zeile 1:\ndet A = 2·(3·2 − 1·1) − 1·(1·2 − 1·0) + 0 = 2·5 − 2 = **8**\n\nKontrolle mit Sarrus: 2·3·2 + 1·1·0 + 0·1·1 − 0·3·0 − 2·1·1 − 1·1·2 = 12 − 2 − 2 = 8 ✓\nWegen det A ≠ 0 ist die cramersche Regel anwendbar.\n\n**b) x₃**\n\nIn A ersetze ich die dritte Spalte durch b = (3, 5, 3):\n\nB₃ = [ 2 1 3 ; 1 3 5 ; 0 1 3 ]\n\nEntwicklung nach Spalte 1:\ndet B₃ = 2·(3·3 − 5·1) − 1·(1·3 − 3·1) + 0 = 2·4 − 1·0 = 8\n\nKontrolle mit Sarrus: 2·3·3 + 1·5·0 + 3·1·1 − 3·3·0 − 2·5·1 − 1·1·3 = 18 + 3 − 10 − 3 = 8 ✓\n\nx₃ = det B₃ / det A = 8/8 = **1**\n\nProbe: Aus der dritten Gleichung folgt x₂ + 2·1 = 3, also x₂ = 1. Aus der ersten folgt 2x₁ + 1 = 3, also x₁ = 1. Die zweite Gleichung stimmt dann auch: 1 + 3 + 1 = 5 ✓. Damit ist x₃ = 1 bestätigt.\n\n**c) Aufwand**\n\nFür alle drei Unbekannten brauche ich **4** Determinanten der Größe 3×3: det A, det B₁, det B₂ und det B₃.\n\nBei einem n×n-System sind es n + 1 Determinanten. Jede kostet nach Kofaktorentwicklung oder Leibniz-Formel etwa n! Schritte, also sehr viel bei größerem n. Die Gauß-Elimination braucht nur etwa n³ Rechenschritte und löst alle Unbekannten auf einmal. Außerdem ist sie numerisch meist stabiler. Die cramersche Regel eignet sich deshalb vor allem für kleine Systeme, für theoretische Aussagen oder wenn man nur eine einzelne Unbekannte braucht.\n\nIst das so richtig?",
+      "coach": [
+        "Alles richtig, und zwar sehr sauber gelöst! 🎉\n\n- **a)** $\\det A = 8$ hast du richtig berechnet und mit Sarrus kontrolliert. Du hast auch daran gedacht zu prüfen, ob die Regel überhaupt anwendbar ist.\n- **b)** $B_3$ ist richtig aufgestellt. $\\det B_3 = 8$ stimmt, also ist $x_3 = 1$. Mit der Probe durch Rückwärtseinsetzen hast du die ganze Lösung $(1, 1, 1)$ bestätigt.\n- **c)** Auch hier stimmt alles: Du brauchst $n+1 = 4$ Determinanten. Mit Kofaktorentwicklung kostet jede etwa $n!$ Schritte, die Elimination dagegen nur etwa $n^3$. Die cramersche Regel ist deshalb vor allem für Formeln, Theorie und einzelne Unbekannte nützlich.\n\nZusammen mit deiner Herleitung aus der Spaltenlinearität hast du die Regel begründet und angewendet. Nach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt („$A\\mathbf{x} = \\mathbf{b}$ mit der cramerschen Regel lösen“). Das ist auch gespeichert.\n\nAls Nächstes geht es um **Flächeninhalte und Volumina mit Determinanten berechnen**. Vorher ist noch eine Lernkarte aus dieser Einheit zur Wiederholung fällig.\n\nWollen wir weitermachen, oder hast du noch Fragen zur cramerschen Regel?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 11,
+        "learner": 9.3
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe keine Fragen mehr zur cramerschen Regel. Ich übe kurz die fällige Lernkarte und mache dann gern mit „Flächeninhalte und Volumina mit Determinanten berechnen“ weiter.",
+      "coach": [
+        "Aus dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben. Sag mir Bescheid, wenn du fertig bist. Dann machen wir mit „Flächeninhalte und Volumina mit Determinanten berechnen“ weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "953f3fe3-b26a-5c34-9fa7-37266310f4d9",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 5,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Wir können jetzt mit „Flächeninhalte und Volumina mit Determinanten berechnen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Flächeninhalte und Volumina mit Determinanten berechnen\n\nBisher war die Determinante für dich vor allem eine Rechengröße. Jetzt bekommt sie eine geometrische Bedeutung: **$|\\det A|$ ist ein Volumen.**\n\n**Die Grundidee:** Zeichne die Zeilen einer $n \\times n$-Matrix $A$ vom Ursprung aus als Kanten.\n- Für $n = 2$ spannen die Kanten ein **Parallelogramm** auf.\n- Für $n = 3$ spannen sie einen **Spat** auf, also einen „schiefen Quader“.\n\nDer Flächeninhalt bzw. das Volumen ist jeweils $|\\det A|$.\n\n**Beispiel in der Ebene:** Die Kanten $(5, 1)$ und $(1, 2)$ ergeben das Parallelogramm mit den Ecken $(0,0)$, $(5,1)$, $(6,3)$ und $(1,2)$. Sein Flächeninhalt ist\n\n$$\\left|\\det\\begin{bmatrix} 5 & 1 \\\\ 1 & 2 \\end{bmatrix}\\right| = |10 - 1| = 9.$$\n\nDie Diagonale von $(5,1)$ nach $(1,2)$ teilt das Parallelogramm in zwei gleich große Dreiecke. Das Dreieck mit den Ecken $\\mathbf 0$, $(5,1)$ und $(1,2)$ hat also den Flächeninhalt $\\tfrac{9}{2}$.\n\n**Warum der Betrag?** Das Vorzeichen von $\\det A$ hängt von der Reihenfolge der Kanten ab. Vertauschst du zwei Zeilen, wechselt das Vorzeichen, doch die Figur bleibt dieselbe.\n\n👉 Jetzt eine Frage an dich, bevor ich weiter erkläre. Du kennst ja die Determinantenregeln:\n1. Streckst du eine Kante um den Faktor $t$, wird $\\det A$ mit $t$ multipliziert. Was passiert dabei geometrisch mit dem Flächeninhalt?\n2. Nach einer Regel bleibt $\\det A$ gleich, wenn du zu einer Zeile ein Vielfaches einer anderen addierst. Was bedeutet das geometrisch für das Parallelogramm, und warum ändert sich seine Fläche nicht?\n\nSchreib einfach deine Ideen auf. Sie müssen nicht perfekt sein."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 11.8,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Ideen:\n\n**1.** Streckt man eine Kante um den Faktor t, wird das Parallelogramm in dieser Richtung t-mal so lang, die Höhe über der anderen Kante bleibt gleich. Die Fläche wird also mit |t| multipliziert. Das passt zu det: Die Zeile wird mit t multipliziert, also auch det A. Beim Betrag zählt dann |t|. Bei negativem t wird die Kante umgedreht, die Fläche bleibt positiv, nur das Vorzeichen von det A wechselt.\n\n**2.** Addiere ich zu Zeile 2 ein Vielfaches s der Zeile 1, wird die Kante a₂ zu a₂ + s·a₁. Der Endpunkt dieser Kante wandert parallel zur Kante a₁, das Parallelogramm wird also geschert. Die Grundseite a₁ bleibt gleich, und die Höhe senkrecht zu a₁ bleibt auch gleich, denn die Verschiebung entlang a₁ ändert den Abstand zur Geraden durch a₁ nicht. Fläche = Grundseite · Höhe bleibt also gleich.\n\nBeispiel zur Kontrolle: Mit (5,1) und (1,2) addiere ich das (−1)-Fache der ersten Zeile zur zweiten: (−4, 1). Dann ist det [5 1; −4 1] = 5 + 4 = 9. Die Fläche ist weiterhin 9. ✓\n\nStimmt das so? Gilt im 3D-Fall dasselbe für den Spat, also dass die Scherung das Volumen nicht ändert?",
+      "coach": [
+        "Ja, beide Ideen sind richtig und gut begründet. 👍\n\n- **Zu 1:** Genau so ist es. Die Determinante wird mit $t$ multipliziert, die Fläche mit $|t|$. Bei negativem $t$ kippt die Orientierung, nur das Vorzeichen ändert sich.\n- **Zu 2:** Sauber erklärt: Die Scherung verschiebt den Endpunkt parallel zu $\\mathbf a_1$. Grundseite und Höhe bleiben gleich, also auch die Fläche. Dein Kontrollbeispiel mit $(-4, 1)$ stimmt.\n\n**Zu deiner Frage zum Spat:** Ja, im 3D-Fall gilt dasselbe. Addierst du zu einer Kante ein Vielfaches einer anderen, wird der Spat parallel zu dieser anderen Kante geschert. Die beiden unveränderten Kanten spannen die Grundfläche auf, ein Parallelogramm. Die Spitze der geänderten Kante wandert parallel zu dieser Grundfläche, also bleibt die Höhe darüber gleich. Damit bleibt das Volumen „Grundfläche · Höhe“ gleich, genau wie $\\det A$.\n\n**Damit hast du den ganzen Beweis fast beisammen:**\n- Durch Elimination, also durch Scherungen, wird $A$ zuerst eine obere Dreiecksmatrix.\n- Mit weiteren Scherungen von unten nach oben verschwinden auch die Einträge oberhalb der Diagonalen.\n- Übrig bleibt ein achsenparalleler Quader mit den Kantenlängen $|d_1|, \\dots, |d_n|$. Sein Volumen ist $|d_1 \\cdots d_n| = |\\det A|$.\n- Ist $A$ singulär, fällt der Körper flach zusammen und hat das Volumen $0$.\n\n**Dreiecke mit beliebigen Ecken:** Bei den Ecken $(x_1,y_1)$, $(x_2,y_2)$ und $(x_3,y_3)$ verschiebst du die erste Ecke in den Ursprung. Dazu ziehst du sie von den anderen beiden ab. Die Differenzvektoren sind die Kanten, und der Flächeninhalt ist die **Hälfte** des Parallelogramms:\n\n$$\\text{Fläche} = \\tfrac12\\left|\\det\\begin{bmatrix} x_1 & y_1 & 1 \\\\ x_2 & y_2 & 1 \\\\ x_3 & y_3 & 1 \\end{bmatrix}\\right|$$\n\nDas ist dasselbe wie $\\tfrac12 |\\det(\\text{Differenzen})|$.\n\n---\n\n**Jetzt bist du dran:**\n\na) Berechne den Flächeninhalt des Dreiecks mit den Ecken $(2, 1)$, $(5, 2)$ und $(3, 6)$.\n\nb) Berechne das Volumen des Spats mit den Kanten $(1, 2, 0)$, $(0, 1, 3)$ und $(2, 1, 1)$.\n\nc) Das Dreieck mit den Ecken $(0, 0)$, $(4, 1)$ und $(k, 3)$ soll den Flächeninhalt $5$ haben. Bestimme alle möglichen Werte von $k$ und erkläre kurz, warum es mehr als eine Lösung gibt."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 13.8,
+        "learner": 6.5
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Dreieck (2,1), (5,2), (3,6)**\n\nIch ziehe die erste Ecke ab: Kanten (5−2, 2−1) = (3, 1) und (3−2, 6−1) = (1, 5).\ndet [3 1; 1 5] = 15 − 1 = 14\nFläche = ½·|14| = **7**\n\nKontrolle mit der 3×3-Formel, Entwicklung nach Spalte 3:\ndet [2 1 1; 5 2 1; 3 6 1] = 1·(5·6 − 2·3) − 1·(2·6 − 1·3) + 1·(2·2 − 1·5)\n= 24 − 9 + (−1) = 14. Halbiert ergibt das ebenfalls 7 ✓\n\n**b) Spat mit (1,2,0), (0,1,3), (2,1,1)**\n\nEntwicklung nach Zeile 1 von [1 2 0; 0 1 3; 2 1 1]:\ndet = 1·(1·1 − 3·1) − 2·(0·1 − 3·2) + 0\n= 1·(−2) − 2·(−6) = −2 + 12 = 10\n\nKontrolle mit Sarrus: 1·1·1 + 2·3·2 + 0·0·1 − 0·1·2 − 1·3·1 − 2·0·1 = 1 + 12 − 3 = 10 ✓\nVolumen = |10| = **10**\n\n**c) Dreieck (0,0), (4,1), (k,3) mit Fläche 5**\n\nKanten (4,1) und (k,3):\ndet [4 1; k 3] = 12 − k\nFläche = ½·|12 − k| = 5, also |12 − k| = 10.\n\nDaraus folgt 12 − k = 10, also k = 2, oder 12 − k = −10, also k = 22.\n\nProbe: k = 2: ½·|12 − 2| = 5 ✓. k = 22: ½·|12 − 22| = 5 ✓\n\nEs gibt zwei Lösungen, weil die Fläche vom Betrag der Determinante abhängt. Der dritte Punkt (k, 3) liegt auf der Geraden y = 3, die parallel zur Seite von (0,0) nach (4,1) verläuft. Die Höhe über dieser Seite hängt nur von k ab. Der Punkt kann links oder rechts von der Stelle liegen, an der die Determinante 0 ist (k = 12), und zwar jeweils im Abstand 10. Das Vorzeichen der Determinante (die Orientierung) ist dann verschieden, die Fläche aber gleich.\n\nIst das so richtig?",
+      "coach": [
+        "Deine Rechnungen sind alle richtig. Ich habe sie nachgerechnet:\n\n- **a)** Die Kanten $(3,1)$ und $(1,5)$ ergeben $\\det = 14$, die Fläche ist also $7$. Auch die Kontrolle mit der $3\\times3$-Formel stimmt: $24 - 9 - 1 = 14$.\n- **b)** $\\det = 10$ ist richtig, auch die Sarrus-Kontrolle. Das Volumen ist $10$.\n- **c)** Aus $|12 - k| = 10$ folgen $k = 2$ und $k = 22$. Beides stimmt, und die Probe ist sauber.\n\n**Eine kleine Korrektur zur Begründung in c):** Die Gerade $y = 3$ ist **nicht** parallel zur Seite von $(0,0)$ nach $(4,1)$. Diese Seite hat die Steigung $\\tfrac14$. Wäre $y = 3$ parallel dazu, hätten alle Punkte $(k,3)$ dieselbe Höhe, und die Fläche hinge gar nicht von $k$ ab. Tatsächlich schneidet $y = 3$ die Gerade durch $(0,0)$ und $(4,1)$ bei $k = 12$. Dort liegen die drei Punkte auf einer Linie und die Fläche ist $0$. Das hast du selbst richtig erkannt: Bei $k = 12$ wird die Determinante $0$. Der Rest deiner Begründung trifft den Kern. $k = 2$ und $k = 22$ liegen auf **entgegengesetzten Seiten** dieser Geraden, die Orientierung ist also verschieden und $|\\det|$ gleich.\n\nInsgesamt hast du alles gezeigt: Du hast die geometrische Bedeutung von Streckung und Scherung erklärt, Dreiecksflächen aus beliebigen Ecken berechnet, das Volumen eines Spats bestimmt und die Formel rückwärts angewendet. Nach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt („Flächeninhalte und Volumina mit Determinanten berechnen“). Das ist auch gespeichert. 🎉\n\nAls Nächstes kannst du die **Abschlussaufgabe · Kofaktoren, Inverse, cramersche Regel und Volumen** bearbeiten. Sie umfasst die ganze Einheit. Vorher ist noch eine Lernkarte aus dieser Einheit fällig.\n\nMöchtest du weitermachen, oder hast du noch Fragen zu Flächen und Volumina?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "3866d206-17ee-5788-a7a5-f45ab8e304d3"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 16.7,
+        "learner": 7.7
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung und die Korrektur zu c)! Du hast recht: Die Gerade y = 3 ist nicht parallel zur Seite von (0,0) nach (4,1), sie schneidet sie bei k = 12. Ich habe keine Fragen mehr zu Flächen und Volumina.\n\nIch übe kurz die fällige Lernkarte und mache dann gern mit der „Abschlussaufgabe · Kofaktoren, Inverse, cramersche Regel und Volumen“ weiter.",
+      "coach": [
+        "Aus dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben. Sag mir Bescheid, wenn du fertig bist. Dann starten wir die „Abschlussaufgabe · Kofaktoren, Inverse, cramersche Regel und Volumen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "953f3fe3-b26a-5c34-9fa7-37266310f4d9",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 4.2,
+        "learner": 4.4
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Wir können jetzt mit der „Abschlussaufgabe · Kofaktoren, Inverse, cramersche Regel und Volumen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Kofaktoren, Inverse, cramersche Regel und Volumen\n\nDiese Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile selbstständig und gibst sie dann **zusammen auf einmal** ab. Vorher kann ich keine Teile prüfen, bestätigen oder kommentieren. Eine Zeitvorgabe gibt es nicht. Insgesamt kannst du **20 Punkte** erreichen.\n\n---\n\n**1.** Gegeben sei\n$$\nK = \\begin{bmatrix} 2 & 0 & 1 & 3 \\\\ 1 & 0 & 0 & 2 \\\\ 0 & s & 1 & 1 \\\\ 3 & 1 & 2 & 0 \\end{bmatrix}\n$$\nFür welches $s$ ist $K$ singulär? Bestimme dazu $\\det K$ als Funktion von $s$ durch Entwicklung nach der zweiten Spalte. Zeige bei dieser Spaltenentwicklung die Vorzeichenfaktoren und die Werte der benötigten Kofaktoren. Prüfe das Ergebnis bei $s=0$ durch Entwicklung nach der zweiten Zeile und vergleiche die Werte.\n\n**2.** Gegeben sei\n$$\nA = \\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 1 & 3 \\\\ 2 & 1 & 0 \\end{bmatrix}\n$$\nBerechne alle neun Kofaktoren von $A$ und bilde daraus die vollständige Inverse $A^{-1}$. Für die Inverse ist Elimination ausgeschlossen. Bezeichne die Matrix, die du durch $\\det A$ teilst, mit $Z$. Berechne die Einträge $(1,1)$ und $(2,3)$ von $AZ$. Welche Determinanten entwickelst du dabei jeweils nach Kofaktoren? Benenne die zugehörigen Matrizen und erkläre damit beide Werte. Beweise die Formel für die Inverse einer beliebigen invertierbaren quadratischen Matrix, indem du alle Einträge des entsprechenden Produkts untersuchst.\n\nFür $A_t$ ersetze in $A$ die Null an Position $(3,3)$ durch $t$. Bestimme mit der Kofaktorformel für die Inverse den Eintrag $(1,2)$ von $A_t^{-1}$ als Funktion von $t$. Für welche $t$ existiert die Inverse und wann verschwindet dieser Eintrag im zulässigen Bereich? Für den Eintrag sind Elimination und cramersche Regel ausgeschlossen. Für $\\det A$ und $\\det A_t$ ist jedes gelernte Verfahren erlaubt, auch die Elimination.\n\n**3.** Betrachte $G_c\\mathbf x=\\mathbf b$ mit\n$$\nG_c=\\begin{bmatrix}3&2&2\\\\2-c&-1&-c\\\\1&0&1\\end{bmatrix},\\qquad \\mathbf b=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}\n$$\nFür welches $c$ gilt $x_3=0$ und für welches $x_1=x_3$? Berechne dazu $x_3$ und $x_1$ als Funktionen von $c$ mit den Ersatzdeterminanten der cramerschen Regel. Zeige, für welche reellen $c$ die Regel anwendbar ist.\n\nWelchen Eintrag von $G_c^{-1}$ hast du mit $x_3$ bestimmt? Erkläre das an der rechten Seite und gib den Eintrag als Kofaktorquotienten an. Begründe dann, warum die cramersche Regel $x_3$ auch für eine beliebige rechte Seite liefert. Diese Herleitung und die beiden konkreten Anwendungen werden gemeinsam bewertet.\n\n**4.** Rechne mit Determinanten, ohne Längen oder Winkel. Bestimme den Flächeninhalt des Dreiecks mit den Ecken $(1,2)$, $(4,4)$ und $(3,1)$. Ersetze die zweite Ecke durch $(4,y)$. Für welche $y$ beträgt der Flächeninhalt $4$? Gib alle Möglichkeiten an.\n\nEin Spat hat vom Ursprung aus die Kanten $(3,2,1)$, $(2,-1,0)$ und $(0,0,1)$. Berechne sein Volumen. Betrachte $G_c$ aus Teil 3 bei $c=0$. Welchen Minor kannst du für das ursprüngliche Dreieck und den Spat gemeinsam nutzen? Zeige an beiden Figuren, wie aus der jeweiligen Determinante das gesuchte Maß entsteht, und erkläre die Rolle des Vorzeichens und der geometrischen Faktoren.\n\nÄndere am ursprünglichen Spat einmal die zweite Kante in $(14,7,4)$ und in einem getrennten Versuch die erste in $(-9,-6,-3)$. Gib beide neuen Volumina ohne erneute Determinantenrechnung an und begründe sie.\n\n---\n\nBegründe deine Schritte anhand der konkreten Daten. Nenne dabei die betreffenden Zeilen, Spalten, Einträge, Eckpunkte, Kanten oder Matrizen der Aufgabe. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\nViel Erfolg! Gib alles zusammen ab, wenn du fertig bist. \n\nFalls du irgendwo nicht weiterkommst, hast du zwei Möglichkeiten: Du kannst abgeben, was du bis dahin hast, und es wird so bewertet. Oder du brichst die Prüfung ohne Bewertung ab."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 18.4,
+        "learner": 4
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abgabe Abschlussaufgabe\n\n## Aufgabe 1\n\nEntwicklung von K nach Spalte 2. Die Einträge sind 0, 0, s, 1, also bleiben nur (3,2) und (4,2):\n\ndet K = s·C₃₂ + 1·C₄₂\n\n- Vorzeichen bei (3,2): (−1)^(3+2) = −1. M₃₂ entsteht durch Streichen von Zeile 3 und Spalte 2 und ist [2 1 3; 1 0 2; 3 2 0].\n  det M₃₂ = 2·(0−4) − 1·(0−6) + 3·(2−0) = −8 + 6 + 6 = 4, also C₃₂ = −4.\n- Vorzeichen bei (4,2): (−1)^(4+2) = +1. M₄₂ entsteht durch Streichen von Zeile 4 und Spalte 2 und ist [2 1 3; 1 0 2; 0 1 1].\n  det M₄₂ = 2·(0−2) − 1·(1−0) + 3·(1−0) = −4 − 1 + 3 = −2, also C₄₂ = −2.\n\n**det K = −4s − 2.** K ist singulär genau für **s = −1/2**.\n\nKontrolle bei s = 0, also det K = −2. Ich entwickle nach Zeile 2 mit den Einträgen a₂₁ = 1 und a₂₄ = 2:\n- C₂₁ = (−1)³·det M₂₁ mit M₂₁ = [0 1 3; 0 1 1; 1 2 0]. Nach Spalte 1 ist det M₂₁ = 1·(1·1 − 3·1) = −2, also C₂₁ = +2. Beitrag: 1·2 = 2.\n- C₂₄ = (+1)·det M₂₄ mit M₂₄ = [2 0 1; 0 0 1; 3 1 2]. Nach Zeile 2 ist det M₂₄ = −1·det[2 0; 3 1] = −2, also C₂₄ = −2. Beitrag: 2·(−2) = −4.\n\nSumme: 2 − 4 = −2 ✓. Das stimmt mit −4·0 − 2 überein.\n\n## Aufgabe 2\n\ndet A = 1·(0−3) − 2·(0−6) + 1·(0−2) = −3 + 12 − 2 = 7.\n\nKofaktoren:\n- C₁₁ = +(0·0 − 3·1) = −3\n- C₁₂ = −(0·0 − 3·2) = 6\n- C₁₃ = +(0·1 − 1·2) = −2\n- C₂₁ = −(2·0 − 1·1) = 1\n- C₂₂ = +(1·0 − 1·2) = −2\n- C₂₃ = −(1·1 − 2·2) = 3\n- C₃₁ = +(2·3 − 1·1) = 5\n- C₃₂ = −(1·3 − 1·0) = −3\n- C₃₃ = +(1·1 − 2·0) = 1\n\nC = [−3 6 −2; 1 −2 3; 5 −3 1]\n\nZ = Cᵀ = [−3 1 5; 6 −2 −3; −2 3 1]\n\n**A⁻¹ = (1/7)·[−3 1 5; 6 −2 −3; −2 3 1]**\n\nProbe, Zeile 1 von A mal Z: (−3+12−2, 1−4+3, 5−6+1) = (7, 0, 0) ✓.\n\n**Einträge von AZ:**\n- (AZ)₁₁ = 1·(−3) + 2·6 + 1·(−2) = 7. Das ist Zeile 1 von A mal die Kofaktoren C₁₁, C₁₂, C₁₃ der Zeile 1. Es ist also die Entwicklung von det A nach Zeile 1, und der Wert ist det A = 7.\n- (AZ)₂₃ = 0·5 + 1·(−3) + 3·1 = 0. Das ist Zeile 2 von A mal die Kofaktoren C₃₁, C₃₂, C₃₃ der Zeile 3. Es ist die Entwicklung nach Zeile 3 der Matrix A′ = [1 2 1; 0 1 3; 0 1 3], bei der Zeile 3 durch Zeile 2 ersetzt ist. Die Kofaktoren der Zeile 3 ändern sich dabei nicht. A′ hat zwei gleiche Zeilen, also det A′ = 0.\n\n**Beweis für beliebiges invertierbares A (n×n):** Sei C die Kofaktormatrix. Der Eintrag (i,k) von A·Cᵀ ist Σⱼ a_ij·C_kj.\n- Für i = k ist das die Entwicklung von det A nach Zeile i, also det A.\n- Für i ≠ k sei A′ die Matrix, die aus A entsteht, wenn Zeile k durch Zeile i ersetzt wird. Die Kofaktoren C_kj hängen nicht von Zeile k ab, sind also für A′ dieselben. Die Summe ist daher die Entwicklung von det A′ nach Zeile k. A′ hat zwei gleiche Zeilen. Vertauscht man sie, bleibt A′ gleich, aber det wechselt das Vorzeichen. Also det A′ = −det A′ und damit det A′ = 0.\n\nDamit gilt A·Cᵀ = (det A)·I. Wegen det A ≠ 0 folgt A·((1/det A)·Cᵀ) = I. Bei quadratischen Matrizen ist eine Rechtsinverse auch Linksinverse, also A⁻¹ = (1/det A)·Cᵀ.\n\n**A_t:** In A steht an (3,3) jetzt t statt 0.\n- Entwicklung nach Zeile 3: det A_t = 2·C₃₁ + 1·C₃₂ + t·C₃₃ = 2·5 + (−3) + t·1 = 7 + t. Die Kofaktoren C₃ⱼ ändern sich nicht, weil Zeile 3 beim Streichen wegfällt.\n- Die Inverse existiert genau für **t ≠ −7**.\n- Eintrag (1,2) von A_t⁻¹ = C₂₁(A_t)/det A_t. Hier ist M₂₁ = [2 1; 1 t] mit Determinante 2t − 1, also C₂₁ = −(2t − 1) = 1 − 2t.\n\n**(A_t⁻¹)₁₂ = (1 − 2t)/(7 + t)**\n\nEr verschwindet für t = 1/2. Dieser Wert liegt im zulässigen Bereich, denn 1/2 ≠ −7.\n\n## Aufgabe 3\n\ndet G_c, Entwicklung nach Zeile 3 (Einträge 1, 0, 1):\n- C₃₁ = +det[2 2; −1 −c] = −2c + 2\n- C₃₃ = +det[3 2; 2−c −1] = −3 − 2(2−c) = 2c − 7\n\ndet G_c = (2 − 2c) + (2c − 7) = **−5**\n\nDas ist unabhängig von c. Die cramersche Regel ist deshalb für **alle reellen c** anwendbar.\n\n**x₃:** B₃ ist G_c mit Spalte 3 durch b ersetzt: [3 2 0; 2−c −1 0; 1 0 1]. Entwicklung nach Spalte 3 (nur Eintrag (3,3) = 1) ergibt det B₃ = det[3 2; 2−c −1] = 2c − 7.\n\nx₃ = (2c − 7)/(−5) = **(7 − 2c)/5**\n\nx₃ = 0 gilt für **c = 7/2**.\n\n**x₁:** B₁ = [0 2 2; 0 −1 −c; 1 0 1]. Entwicklung nach Spalte 1 (nur Eintrag (3,1) = 1, Vorzeichen +) ergibt det B₁ = det[2 2; −1 −c] = 2 − 2c.\n\nx₁ = (2 − 2c)/(−5) = **(2c − 2)/5**\n\nx₁ = x₃: 2c − 2 = 7 − 2c, also 4c = 9, **c = 9/4**.\n\nProbe bei c = 9/4: x₁ = (4,5−2)/5 = 0,5 und x₃ = (7−4,5)/5 = 0,5 ✓.\n\n**Eintrag von G_c⁻¹:** Wegen b = e₃ ist x = G_c⁻¹·e₃, also die dritte Spalte von G_c⁻¹. Damit ist x₃ der Eintrag **(G_c⁻¹)₃₃ = C₃₃/det G_c = (2c − 7)/(−5)**.\n\n**Beliebige rechte Seite b:** In B₃ steht b in Spalte 3. Entwicklung nach dieser Spalte ergibt det B₃ = b₁C₁₃ + b₂C₂₃ + b₃C₃₃. Die Kofaktoren der Spalte 3 hängen nicht von dieser Spalte ab, sind also dieselben wie bei G_c. Daher gilt x₃ = (C₁₃b₁ + C₂₃b₂ + C₃₃b₃)/det G_c. Das ist Zeile 3 von (1/det)·Cᵀ mal b, also Zeile 3 von G_c⁻¹ mal b. Damit liefert die Regel x₃ für jedes b. Mit b = (0,0,1) bleibt nur C₃₃/det G_c, passend zu oben. Allgemein: Aus det B_j = x_j·det A folgt x_j = det B_j/det A, weil die Summanden mit zwei gleichen Spalten wegfallen.\n\n## Aufgabe 4\n\n**Dreieck (1,2), (4,4), (3,1):** Die Kanten von (1,2) aus sind (3,2) und (2,−1).\ndet[3 2; 2 −1] = −3 − 4 = −7, Fläche = ½·|−7| = **7/2**.\n\n**Ecke (4,y):** Die Kanten sind (3, y−2) und (2,−1).\ndet = −3 − 2(y−2) = 1 − 2y. Aus ½·|1 − 2y| = 4 folgt |1 − 2y| = 8.\n- 1 − 2y = 8 ergibt y = −7/2.\n- 1 − 2y = −8 ergibt y = 9/2.\n\n**Spat (3,2,1), (2,−1,0), (0,0,1):** Entwicklung nach Zeile 3 (nur Eintrag 1 an (3,3), Vorzeichen +) ergibt det = det[3 2; 2 −1] = −7. Das Volumen ist **7**.\n\n**Gemeinsamer Minor:** G₀ = [3 2 2; 2 −1 0; 1 0 1], und M₃₃ von G₀ ist [3 2; 2 −1] mit Determinante −7. Das ist dieselbe Matrix wie die Kanten (3,2) und (2,−1) des Dreiecks und der ersten beiden Spatkanten.\n- Dreieck: Der Betrag |−7| ist die Fläche des Parallelogramms, das Dreieck ist die Hälfte. Der geometrische Faktor ist also ½, die Fläche 7/2.\n- Spat: Die dritte Kante (0,0,1) steht senkrecht auf der Grundfläche und hat die Länge 1. Die Grundfläche ist |−7| = 7 und die Höhe 1, also Volumen 7·1 = 7. Der Faktor ist 1.\n- Das Vorzeichen −7 zeigt nur die Orientierung (Reihenfolge der Kanten). Flächen und Volumina sind positiv, deshalb nimmt man den Betrag.\n\n**Änderungen am Spat (Volumen 7):**\n- Zweite Kante (14,7,4): Es gilt (14,7,4) = 4·(3,2,1) + 1·(2,−1,0), denn (12+2, 8−1, 4+0) = (14,7,4) ✓. Die neue Kante ist also die alte zweite Kante plus ein Vielfaches der ersten. Das ist eine Scherung, die det nicht ändert. **Volumen weiterhin 7.**\n- Erste Kante (−9,−6,−3) = −3·(3,2,1): Die Kante wird mit −3 gestreckt, die Determinante wird mit −3 multipliziert (−7 · (−3) = 21). Das Volumen wird mit |−3| = 3 multipliziert, also **21**.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Du hast die Abschlussaufgabe mit **20 von 20 Punkten** bestanden. 🎉 Das Lernziel „Abschlussaufgabe · Kofaktoren, Inverse, cramersche Regel und Volumen“ ist nach meiner Bewertung gemeistert, und das ist gespeichert.\n\n**Bewertung nach Teilen**\n\n**Teil 1: Kofaktorentwicklung von K, 4 von 4 Punkten**\n- Die Vorzeichenfaktoren $(-1)^{3+2} = -1$ und $(-1)^{4+2} = +1$ sind sichtbar eingesetzt.\n- Die Minoren sind richtig: $\\det M_{32} = 4$ und $\\det M_{42} = -2$.\n- Die Spaltensumme $\\det K = sC_{32} + C_{42} = -4s - 2$ ist vollständig ausgewertet. Daraus folgt richtig $s = -\\tfrac12$.\n- Die Probe über Zeile 2 bei $s = 0$ ergibt $2 - 4 = -2$, und du hast sie mit der Spaltenformel verglichen.\n\n**Teil 2: Inverse mit Kofaktoren, 7,5 von 7,5 Punkten**\n- Alle neun Kofaktoren stimmen. Du hast sie transponiert und durch $\\det A = 7$ geteilt. Deine Probe mit Zeile 1 ist ein schöner Zusatz.\n- Den Eintrag $(AZ)_{11} = 7$ hast du richtig als Entwicklung von $\\det A$ nach Zeile 1 erkannt.\n- Beim Eintrag $(AZ)_{23} = 0$ hast du alles gezeigt: die Rechnung, die Matrix $A'$ mit Zeile 2 anstelle von Zeile 3 und die zwei gleichen Zeilen.\n- Der allgemeine Beweis ist vollständig. Er deckt die Diagonale und den Zeilenersatz ab, begründet, warum die Kofaktoren gleich bleiben, und schließt auf null. Auch den Übergang zur Inversen hast du gezeigt. Das Argument mit dem Vertauschen der gleichen Zeilen, aus dem $\\det A' = -\\det A'$ folgt, ist ein eleganter Zusatz.\n- Für $A_t$ stimmen $\\det A_t = 7 + t$ und $C_{21} = 1 - 2t$. Der Eintrag ist also $\\frac{1-2t}{7+t}$ für $t \\neq -7$, und er wird null bei $t = \\tfrac12$.\n\n**Teil 3: Cramersche Regel mit Parameter, 4,25 von 4,25 Punkten**\n- $\\det G_c = -5$ ist unabhängig von $c$. Die Regel ist also für alle reellen $c$ anwendbar.\n- $x_3 = \\frac{7-2c}{5}$ wird null bei $c = \\tfrac72$. Außerdem ist $x_1 = \\frac{2c-2}{5}$, und aus $x_1 = x_3$ folgt $c = \\tfrac94$. Deine Probe bestätigt das.\n- Die Zuordnung ist richtig: Weil $\\mathbf b = \\mathbf e_3$ ist, liefert $x_3$ den Eintrag $(G_c^{-1})_{33} = C_{33}/\\det G_c$.\n- Die Herleitung für eine beliebige rechte Seite hast du über die Entwicklung nach Spalte 3 mit unveränderten Kofaktoren geführt. Damit ist $x_3$ die dritte Zeile von $G_c^{-1}$ mal $\\mathbf b$. Zusätzlich hast du das Linearitätsargument genannt.\n\n**Teil 4: Flächen und Volumina, 4,25 von 4,25 Punkten**\n- Der Flächeninhalt des Dreiecks ist $\\tfrac12|-7| = \\tfrac72$. Aus $|1 - 2y| = 8$ folgen $y = -\\tfrac72$ und $y = \\tfrac92$.\n- Das Volumen des Spats ist $|-7| = 7$.\n- Den gemeinsamen Minor $M_{33}(G_0) = \\begin{bmatrix}3&2\\\\2&-1\\end{bmatrix}$ hast du richtig erkannt. Auch die Erklärung stimmt: Beim Dreieck nimmt man die Hälfte des Parallelogramms, beim Spat den ganzen Wert. Das Vorzeichen zeigt nur die Orientierung an.\n- Die Kante $(14,7,4)$ entsteht durch eine Scherung, das Volumen bleibt also 7. Die Kante $(-9,-6,-3)$ ist das $(-3)$-Fache der ersten Kante, das Volumen wird also $3 \\cdot 7 = 21$.\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich weitgehend mit der Musterlösung. Bei $\\det G_c$ geht die Musterlösung etwas eleganter vor: Sie addiert das $c$-Fache von Zeile 3 zu Zeile 2. Dadurch wird $G_c$ zu $G_0$, und man sieht sofort, warum die Determinante nicht von $c$ abhängt. Deine Entwicklung nach Zeile 3 ist genauso richtig. Beim Spat weist die Musterlösung noch darauf hin, dass seine Kanten als Spalten genau $B_3$ bei $c = 0$ bilden. Das ist ein schöner Querbezug zu Teil 3.\n\nDamit hast du die ganze Einheit „Kofaktoren, Inverse, cramersche Regel und Volumen“ abgeschlossen. Dein Gesamtstand im Personal Curriculum ist jetzt:\n\nEigene Nachweise an Lernzielen (31/160), bestandene Pflichtprüfungen (1/38), fachlich angerechnete Ziele (0), entfallene Vorbereitung (0), offene Zielpflichten (129).\n\nHast du noch Fragen zur Aufgabe? Oder möchtest du mit einem anderen Bereich deines Curriculums weitermachen oder für heute einen Schlusspunkt setzen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+            "expectedStateVersion": 10,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 35.3,
+        "learner": 45.9
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung und die Hinweise zur eleganteren Variante bei det G_c! Ich habe eine offene Frage zur Bewertung: Bei det G_c würde ich die Umformung der Musterlösung gern nachvollziehen. Wenn ich das c-Fache von Zeile 3 zu Zeile 2 addiere, wird aus 2−c, −1, −c die Zeile 2, 0−... also (2, −1, 0). Ist das richtig, und ändert sich det G_c dabei nicht, weil es eine Zeilenaddition ist?\n\nDanach möchte ich heute gern weiterlernen und mit dem nächsten Thema anfangen.",
+      "coach": [
+        "**Zu deiner Frage:** Ja, das ist richtig. Du addierst das $c$-Fache von Zeile 3, also $c \\cdot (1, 0, 1) = (c, 0, c)$, zu Zeile 2:\n\n$$(2-c,\\ -1,\\ -c) + (c,\\ 0,\\ c) = (2,\\ -1,\\ 0).$$\n\nDadurch wird $G_c$ genau zu $G_0 = \\begin{bmatrix}3&2&2\\\\2&-1&0\\\\1&0&1\\end{bmatrix}$.\n\nAuch deine Begründung stimmt: Wenn du zu einer Zeile ein Vielfaches einer **anderen** Zeile addierst, bleibt die Determinante gleich. Das ist dieselbe Regel, die du in Teil 4 geometrisch als Scherung benutzt hast. Deshalb ist $\\det G_c = \\det G_0$ für jedes $c$. Entwickelst du $G_0$ nach Zeile 1, erhältst du $3\\cdot(-1) - 2\\cdot 2 + 2\\cdot 1 = -5$. So sieht man sofort, warum $c$ keine Rolle spielt.\n\n---\n\n**Weiterlernen:** Die Einheit „Kofaktoren, Inverse, cramersche Regel und Volumen“ ist komplett abgeschlossen. Für das nächste Thema wählst du einen neuen Schwerpunkt. Diese Möglichkeiten passen gut zu dem, was du gerade gemacht hast:\n\n1. **Teil II · Orthogonalität, Determinanten und Eigenwerte**: Hier bleibst du im aktuellen Teil, und als Nächstes wird automatisch ein passendes offenes Thema daraus gewählt.\n2. **Eigenvektoren, charakteristische Gleichung und Spur**: Das ist der inhaltliche nächste Schritt. Hier wird die Determinante zum Werkzeug, um Eigenwerte zu finden.\n3. **Determinanten: Eigenschaften, Elimination und Leibniz-Formel**: Diese Einheit vertieft die Determinanten-Grundlagen, die du heute viel benutzt hast.\n4. **Lineare Algebra**: Das ist dein ganzes Curriculum, und das nächste offene Thema wird automatisch gewählt.\n\nDu kannst auch jede andere Einheit aus dem Kurs nennen, zum Beispiel aus Teil I oder Teil III. Womit möchtest du weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 12.8,
+        "learner": 4.5
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bestätigung und die Erklärung, jetzt ist mir die Umformung klar! Ich möchte gern weiterlernen. Der Coach hat „Eigenvektoren, charakteristische Gleichung und Spur“ als inhaltlichen nächsten Schritt genannt, also wähle ich diesen Punkt: **Eigenvektoren, charakteristische Gleichung und Spur**.",
+      "coach": [
+        "Dein aktives Lernziel: Eigenvektoren und Eigenwerte erkennen\n\nDu hast heute gesehen, dass die Determinante zeigt, ob eine Matrix singulär ist. Genau das brauchst du in der Einheit „Eigenvektoren, charakteristische Gleichung und Spur“. Bevor wir aber Eigenwerte *berechnen*, geht es zuerst darum, sie zu **erkennen**.\n\n**Die Grundidee:** Meistens ändert eine Matrix $A$ die Richtung eines Vektors. Manche besonderen Vektoren $\\mathbf x \\neq \\mathbf 0$ bleiben aber auf ihrer Geraden durch den Ursprung:\n\n$$A\\mathbf x = \\lambda \\mathbf x.$$\n\nSo ein $\\mathbf x$ heißt **Eigenvektor**, und die Zahl $\\lambda$ ist sein **Eigenwert**. $\\lambda$ darf auch negativ oder $0$ sein. Der Nullvektor zählt nie als Eigenvektor, denn $A\\mathbf 0 = \\lambda \\mathbf 0$ gilt für jedes $\\lambda$.\n\n**Beispiel:** $A = \\begin{bmatrix} 6 & 1 \\\\ -12 & -1 \\end{bmatrix}$\n- $A\\,(0, 1) = (1, -1)$. Dieser Vektor liegt nicht auf der Geraden durch $(0,1)$, also ist $(0,1)$ **kein** Eigenvektor.\n- $A\\,(1, -3) = (6-3,\\ -12+3) = (3, -9) = 3\\,(1, -3)$. Das ist ein Eigenvektor mit $\\lambda = 3$.\n- $A\\,(1, -4) = (6-4,\\ -12+4) = (2, -8) = 2\\,(1, -4)$. Das ist ein Eigenvektor mit $\\lambda = 2$.\n\n**Prüfen ist also einfach:** Multipliziere mit $A$ und schau, ob ein Vielfaches des ursprünglichen Vektors herauskommt. Jedes Vielfache $\\neq 0$ eines Eigenvektors ist übrigens wieder ein Eigenvektor zum selben $\\lambda$.\n\nIn diesem Lernziel geht es auch um Matrizen, deren *Wirkung* du kennst, zum Beispiel Projektionen und Matrizen vom Rang eins. Bei ihnen findest du Eigenvektoren ganz ohne Determinante. Das schauen wir uns gleich an. Falls dir Projektionen oder Rang-eins-Matrizen gerade nicht präsent sind, erkläre ich sie dabei kurz.\n\n👉 Zum Einstieg ein Gedanke, an den du heute schon anknüpfen kannst: Was bedeutet der Eigenwert $\\lambda = 0$? Was gilt dann für $A\\mathbf x$? Und was sagt das über die Matrix $A$ und über $\\det A$ aus?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "d344c5d1-365e-5852-84a1-8bab22af31d5"
+            ],
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 15.6,
+        "learner": 3.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,1287 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "aac58c3a-f1f2-5bbd-85c9-2651a368b2ac",
+  "label": "u11-markov",
+  "title": "Markov-Matrizen und stationäre Verteilungen",
+  "taskId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+  "contentSha256": "sha256:104abb1df9a7d6e39e6a9585dda6a67432c053307fc6b7dae1a0aba70c9ed44f",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 1 turn(s) (turn 10: ≤ ≠)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendBuild": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "c2835cd9-1fa9-572f-b063-16375517c62b",
+      "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+          "turn": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        3
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        9,
+        10
+      ],
+      "presentedInTurn": 9,
+      "taskCoverage": 1,
+      "handedInTurn": 10,
+      "evaluatedInTurn": 10,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.049,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        10
+      ],
+      "earnedPoints": 11.5,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 10,
+      "receipt": {
+        "earnedPoints": 11.5,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:591221d65fd468b7c1192aab0e4688acea4ce437912ca332caa2507d4011cc62",
+        "rubricRevision": "sha256:f5d35dc0a29dc011d1a69e2b15cf0ab1884822a8a654d668e0030134b5a332f9",
+        "fingerprint": "sha256:4444e0c2eb941a0d65b432c7924b43113156e968444a6b9375fc607c6eb922f5",
+        "passedAt": "2026-12-21T08:21:58.452511Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist das zweite Paar (a, f) bei λ = −0,2: richtig wäre a = 0,4 und f = 0,8, ich habe a = 0,3 und f = 0,6 angegeben.",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        11,
+        12
+      ],
+      "nextGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 4,
+      "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 9,
+      "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 12,
+      "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "aac58c3a-f1f2-5bbd-85c9-2651a368b2ac"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "570b3dce-c660-5ec6-8304-1440db235f70": false,
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1": false
+      },
+      "closingTask": {
+        "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "aac58c3a-f1f2-5bbd-85c9-2651a368b2ac"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "570b3dce-c660-5ec6-8304-1440db235f70": true,
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1": false
+      },
+      "closingTask": {
+        "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "aac58c3a-f1f2-5bbd-85c9-2651a368b2ac"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "570b3dce-c660-5ec6-8304-1440db235f70": true,
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1": false
+      },
+      "closingTask": {
+        "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "focusGoalIds": [
+        "59134b59-0941-5d10-b1be-d343c6ba8b77"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "570b3dce-c660-5ec6-8304-1440db235f70": true,
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1": true
+      },
+      "closingTask": {
+        "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 11.5,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:591221d65fd468b7c1192aab0e4688acea4ce437912ca332caa2507d4011cc62",
+            "rubricRevision": "sha256:f5d35dc0a29dc011d1a69e2b15cf0ab1884822a8a654d668e0030134b5a332f9",
+            "fingerprint": "sha256:4444e0c2eb941a0d65b432c7924b43113156e968444a6b9375fc607c6eb922f5",
+            "passedAt": "2026-12-21T08:21:58.452511Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "570b3dce-c660-5ec6-8304-1440db235f70": "Eine Markov-Matrix und ihren Eigenwert $1$ erkennen",
+    "f9aa65c8-7221-53d4-b9be-56419fe71eb1": "Die stationäre Verteilung einer Markov-Kette $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ bestimmen",
+    "5077499c-17df-5205-b359-5e1e6a134ad0": "Abschlussaufgabe · Markov-Matrizen und stationäre Verteilungen",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "c2835cd9-1fa9-572f-b063-16375517c62b": "Matrixpotenzen durch Diagonalisierung berechnen",
+    "c4be0896-3ff0-5d8e-b851-c8146ff8435c": "Differenzengleichungen $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ lösen",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "afffbbf4-e144-5585-a4d7-1ad9d4d094be": "Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 1.8618,
+    "learnerUsd": 0.5274,
+    "totalUsd": 2.3892
+  },
+  "durationSeconds": 309,
+  "startedAt": "2026-12-21T08:17:53.083Z",
+  "finishedAt": "2026-12-21T08:23:02.050Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Eine Markov-Matrix und ihren Eigenwert $1$ erkennen\n\nKurz zur Einordnung: Eine **Markov-Matrix** (auch *spaltenstochastische Matrix*) ist quadratisch, alle Einträge sind $\\ge 0$, und **jede Spalte summiert sich zu 1**. Solche Matrizen beschreiben Übergänge, zum Beispiel wie sich eine Bevölkerung Jahr für Jahr zwischen Städten verteilt. Die Gesamtsumme bleibt dabei erhalten: Die Komponenten von $A\\mathbf{u}$ haben dieselbe Summe wie die von $\\mathbf{u}$.\n\nDie Kernaussage dieses Ziels: **Jede Markov-Matrix hat den Eigenwert 1, und kein reeller Eigenwert hat einen Betrag größer als 1.**\n\nZum Einstieg eine Denkfrage, bevor ich weiter erkläre:\n\nNimm $A = \\begin{bmatrix} 0{,}8 & 0{,}3 \\\\ 0{,}2 & 0{,}7 \\end{bmatrix}$ und betrachte $A - I$.\n**Was fällt dir auf, wenn du die Zeilen von $A - I$ addierst? Und warum folgt daraus, ohne eine Determinante auszurechnen, dass $1$ ein Eigenwert von $A$ ist?**\n\nSchreib einfach deine Idee, auch wenn du unsicher bist. Wenn du lieber erst eine ausführliche Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "570b3dce-c660-5ec6-8304-1440db235f70"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 19.2
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "A − I = [[−0,2, 0,3],[0,2, −0,3]].\n\nWenn ich die Zeilen addiere, bekomme ich: erste Spalte −0,2 + 0,2 = 0, zweite Spalte 0,3 + (−0,3) = 0. Die Summe der Zeilen ist also die Nullzeile.\n\nDaraus folgt, dass die Zeilen linear abhängig sind (die zweite Zeile ist das −1-fache der ersten). Dann hat A − I nicht vollen Rang, ist also singulär, und die Determinante ist 0. Das heißt, es gibt einen Vektor x ≠ 0 mit (A − I)x = 0, also Ax = x. Damit ist 1 ein Eigenwert.\n\nPrüfung: det(A − I) = (−0,2)(−0,3) − (0,3)(0,2) = 0,06 − 0,06 = 0. ✓\n\nIch vermute, das funktioniert bei jeder Markov-Matrix, weil jede Spalte die Summe 1 hat und in A − I dann jede Spalte die Summe 0 hat. Stimmt das so?",
+      "coach": [
+        "Genau richtig, und deine Vermutung stimmt allgemein: Jede Spalte von $A$ summiert sich zu 1, also summiert sich jede Spalte von $A - I$ zu 0. Deshalb ist die Summe aller Zeilen von $A - I$ die Nullzeile. Die Zeilen sind linear abhängig, $A - I$ ist singulär, und damit ist $1$ ein Eigenwert. Das gilt für jede Größe $n \\times n$. Die Determinante brauchst du dafür gar nicht, sie war hier nur eine Probe.\n\nEine Feinheit dazu: Die Spaltensummen besagen $\\mathbf{1}^{\\mathrm T}A = \\mathbf{1}^{\\mathrm T}$. Der Einsvektor $(1,\\dots,1)$ ist also ein Eigenvektor von $A^{\\mathrm T}$. Der Eigenvektor **von $A$ selbst** ist im Allgemeinen ein anderer, den findest du im Nullraum von $A - I$.\n\nJetzt die nächste Aufgabe:\n\n**a)** Welche dieser Matrizen sind Markov-Matrizen? Begründe kurz.\n$$B = \\begin{bmatrix} 0{,}6 & 0{,}5 \\\\ 0{,}4 & 0{,}5 \\end{bmatrix},\\quad C = \\begin{bmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}5 & 0{,}5 \\end{bmatrix},\\quad D = \\begin{bmatrix} 1{,}2 & 0{,}5 \\\\ -0{,}2 & 0{,}5 \\end{bmatrix}$$\n\n**b)** Bestimme für\n$$M = \\begin{bmatrix} \\tfrac12 & 0 & \\tfrac13 \\\\ \\tfrac12 & \\tfrac23 & 0 \\\\ 0 & \\tfrac13 & \\tfrac23 \\end{bmatrix}$$\neinen Eigenvektor zum Eigenwert $1$ und mach die Probe.\n\n**c)** Begründe allgemein, warum eine Markov-Matrix keinen reellen Eigenwert $\\lambda$ mit $|\\lambda| > 1$ haben kann. Tipp zum Einstieg: Überleg, was mit der Summe der Beträge der Komponenten passiert, wenn du einen Vektor mit $A$ multiplizierst."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 8.8,
+        "learner": 5.1
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Bei einer Markov-Matrix müssen alle Einträge ≥ 0 sein und jede *Spalte* muss sich zu 1 summieren.\n\n- B: Spalte 1 ergibt 0,6 + 0,4 = 1, Spalte 2 ergibt 0,5 + 0,5 = 1, und alle Einträge sind ≥ 0. B ist eine Markov-Matrix.\n- C: Spalte 1 ergibt 0,6 + 0,5 = 1,1 und Spalte 2 ergibt 0,4 + 0,5 = 0,9. Nur die *Zeilen* summieren sich zu 1. C ist keine Markov-Matrix.\n- D: Die Spaltensummen sind 1,2 + (−0,2) = 1 und 0,5 + 0,5 = 1. Aber der Eintrag −0,2 ist negativ. D ist keine Markov-Matrix.\n\n**b)** Zuerst prüfe ich die Spaltensummen von M: 1/2 + 1/2 + 0 = 1, 0 + 2/3 + 1/3 = 1 und 1/3 + 0 + 2/3 = 1. M ist also eine Markov-Matrix.\n\nIch löse (M − I)x = 0:\n\n- Zeile 1: −½x₁ + ⅓x₃ = 0, also x₁ = ⅔x₃\n- Zeile 2: ½x₁ − ⅓x₂ = 0, also x₂ = (3/2)x₁ = x₃\n- Zeile 3: ⅓x₂ − ⅓x₃ = 0, also x₂ = x₃. Das passt zu Zeile 2, die Gleichungen sind also abhängig.\n\nMit x₃ = 3 folgt x = (2, 3, 3)ᵀ.\n\nProbe:\n- Zeile 1: ½·2 + ⅓·3 = 1 + 1 = 2 ✓\n- Zeile 2: ½·2 + ⅔·3 = 1 + 2 = 3 ✓\n- Zeile 3: ⅓·3 + ⅔·3 = 1 + 2 = 3 ✓\n\nAlso gilt Mx = x. Der Vektor (2, 3, 3)ᵀ ist ein Eigenvektor zum Eigenwert 1.\n\n**c)** Sei A eine Markov-Matrix und Ax = λx mit reellem λ und x ≠ 0. Ich betrachte die Betragssumme ‖x‖₁ = Σ|xⱼ|.\n\nWegen aᵢⱼ ≥ 0 gilt:\n\nΣᵢ |(Ax)ᵢ| = Σᵢ |Σⱼ aᵢⱼ xⱼ| ≤ Σᵢ Σⱼ aᵢⱼ |xⱼ| = Σⱼ (Σᵢ aᵢⱼ) |xⱼ| = Σⱼ |xⱼ|.\n\nDer letzte Schritt gilt, weil jede Spaltensumme 1 ist. Andererseits ist Σᵢ |(Ax)ᵢ| = |λ|·‖x‖₁. Daraus folgt |λ|·‖x‖₁ ≤ ‖x‖₁. Da ‖x‖₁ > 0 ist, ergibt sich |λ| ≤ 1.\n\nEin reeller Eigenwert mit |λ| > 1 ist also nicht möglich.\n\nDas ist meine vollständige Abgabe für a), b) und c).",
+      "coach": [
+        "Hervorragend, deine Abgabe ist in allen drei Teilen richtig:\n\n- **a)** Du hast beide Bedingungen sauber geprüft und die zwei typischen Fallen erkannt: Bei C summieren sich nur die *Zeilen* zu 1, bei D ist ein Eintrag negativ, obwohl die Spaltensummen stimmen.\n- **b)** Du hast zuerst geprüft, dass M eine Markov-Matrix ist, dann den Nullraum von $M - I$ systematisch bestimmt und die Abhängigkeit der Gleichungen bemerkt. $(2, 3, 3)$ stimmt, und die Probe ist vollständig.\n- **c)** Dein Beweis über die Betragssumme ist präzise: Dreiecksungleichung, Nichtnegativität der Einträge, Spaltensumme 1 und am Ende das Teilen durch $\\|x\\|_1 > 0$. Genau so wird das Argument geführt.\n\nZusammen mit deiner ersten Antwort (Eigenwert 1 ohne Determinante) hast du damit alle Teile des Ziels selbstständig gezeigt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert.\n\nAls Nächstes würde das Thema **„Die stationäre Verteilung einer Markov-Kette $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ bestimmen“** anstehen. Dort geht es darum, wohin sich eine Markov-Kette langfristig einpendelt.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.3,
+        "learner": 12.1
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Kein Problem, du hast heute gut gearbeitet. Das Lernziel zu den Markov-Matrizen und ihrem Eigenwert 1 ist gespeichert. Mit den stationären Verteilungen kannst du beim nächsten Mal weitermachen. Starte dafür auf skillpilot.com einfach wieder über „Lernen starten“. Bis bald!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.6
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Ich bin jetzt auf deinem neuen Lernziel und lege los.\n\n**Dein aktives Lernziel: Die stationäre Verteilung einer Markov-Kette $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ bestimmen**\n\nDarum geht es: Man wendet immer wieder denselben Übergangsschritt an. Wohin entwickelt sich die Verteilung auf lange Sicht? Markov-Matrizen und den Eigenwert $1$ kennst du schon, Differenzengleichungen auch. Jetzt fügen wir beides zusammen.\n\n**Die Kernidee in drei Sätzen:**\n- Der Eintrag $a_{ij}$ ist die Wahrscheinlichkeit, in einem Schritt von Zustand $j$ nach Zustand $i$ zu wechseln. Deshalb ergibt jede Spalte zusammen $1$.\n- Eine stationäre Verteilung $\\mathbf{p}$ erfüllt $A\\mathbf{p} = \\mathbf{p}$. Sie ist also ein Eigenvektor zum Eigenwert $1$, mit nichtnegativen Einträgen, die zusammen $1$ ergeben. Im Gleichgewicht ist der **Zufluss gleich dem Abfluss**.\n- Ist $1$ ein einfacher Eigenwert und sind alle anderen $|\\lambda|<1$, dann gilt $\\mathbf{u}_k = c_1\\mathbf{x}_1 + c_2\\lambda_2^k\\mathbf{x}_2 + \\dots$. Die übrigen Anteile klingen ab, und $\\mathbf{u}_k$ nähert sich dem stationären Zustand.\n\n**Probier's gleich selbst:**\n\nEin Leihrad-System hat zwei Stationen, *Bahnhof* (B) und *Uni* (U). Ein Rad am Bahnhof steht am nächsten Tag mit Wahrscheinlichkeit $\\frac{2}{10}$ an der Uni. Ein Rad an der Uni steht am nächsten Tag mit Wahrscheinlichkeit $\\frac{4}{10}$ am Bahnhof. Am Anfang stehen alle **90 Räder am Bahnhof**, also $\\mathbf{u}_0 = (90, 0)$ mit $\\mathbf{u}_k = (b_k, u_k)$.\n\n1. Stell die Markov-Matrix $A$ auf.\n2. Bestimme die stationäre Verteilung $\\mathbf{p}$ und die stationären erwarteten Bestände.\n3. Schreib $\\mathbf{u}_k$ explizit mithilfe der Eigenwerte und Eigenvektoren.\n\nFang an, wo du willst. Wenn du lieber erst eine kurze Erklärung zu einem Schritt möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 7
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 25.4
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Matrix**\n\nSpalte B: Bahnhof → Bahnhof 0,8, Bahnhof → Uni 0,2. Spalte U: Uni → Bahnhof 0,4, Uni → Uni 0,6.\n\nA = [[0,8, 0,4],[0,2, 0,6]]\n\nDie Spaltensummen sind 0,8+0,2 = 1 und 0,4+0,6 = 1, alle Einträge sind ≥ 0. A ist eine Markov-Matrix.\n\n**2. Stationäre Verteilung**\n\n(A − I)p = 0 mit A − I = [[−0,2, 0,4],[0,2, −0,4]].\nZeile 1: −0,2·p₁ + 0,4·p₂ = 0, also p₁ = 2p₂.\nMit p₁ + p₂ = 1 folgt 3p₂ = 1, also p₂ = 1/3 und p₁ = 2/3.\n\np = (2/3, 1/3)\n\nStationäre Bestände bei 90 Rädern: Bahnhof 60, Uni 30.\n\nProbe: A·(60, 30) = (0,8·60 + 0,4·30, 0,2·60 + 0,6·30) = (48+12, 12+18) = (60, 30) ✓\n\n**3. Explizite Darstellung**\n\nDie Spur ist 1,4, und λ₁ = 1, also ist λ₂ = 0,4. Probe mit der Determinante: 0,48 − 0,08 = 0,4 ✓\n\nEigenvektor zu λ₁ = 1: x₁ = (2, 1).\n\nEigenvektor zu λ₂ = 0,4: (A − 0,4I)x = 0 mit A − 0,4I = [[0,4, 0,4],[0,2, 0,2]]. Daraus folgt x₁ + x₂ = 0, also x₂ = (1, −1).\n\nAnfangswert: (90, 0) = c₁(2,1) + c₂(1,−1)\nAus 2c₁ + c₂ = 90 und c₁ − c₂ = 0 folgt c₁ = c₂ = 30.\n\nu_k = 30·1^k·(2, 1) + 30·0,4^k·(1, −1) = (60 + 30·0,4^k, 30 − 30·0,4^k)\n\nProbe k = 0: (90, 0) ✓\nProbe k = 1: (60 + 12, 30 − 12) = (72, 18). Direkt: A·(90, 0) = (72, 18) ✓\n\nFür k → ∞ geht 0,4^k gegen 0, also nähert sich u_k dem Vektor (60, 30), der stationären Verteilung.\n\nIst das so richtig?",
+      "coach": [
+        "Ja, das ist alles richtig, und sauber gemacht. **Diese Aufgabe** ist vollständig gelöst:\n\n- **Matrix:** Die Spalten sind richtig als „von“ gelesen, und du hast die Markov-Eigenschaft geprüft. ✓\n- **Stationäre Verteilung:** $\\mathbf{p} = (2/3, 1/3)$, und die Bestände $(60, 30)$ sind sauber auf die Gesamtzahl 90 hochgerechnet. Die Probe mit $A\\mathbf{p}=\\mathbf{p}$ stimmt. ✓ Deine Zeile $-0{,}2p_1 + 0{,}4p_2 = 0$ ist übrigens genau die **Zufluss-gleich-Abfluss-Bilanz**: Im Gleichgewicht fahren täglich im Mittel $0{,}2\\cdot 60 = 12$ Räder zur Uni und $0{,}4\\cdot 30 = 12$ zurück.\n- **Explizite Form:** $\\lambda_2 = 0{,}4$ hast du über die Spur bestimmt und mit der Determinante geprüft. Die Zerlegung $\\mathbf{u}_k = (60,30) + 30\\cdot 0{,}4^k(1,-1)$ ist korrekt, und beide Proben passen. ✓ Eine schöne Beobachtung steckt auch drin: Der Eigenvektor $(1,-1)$ hat die Komponentensumme $0$. Deshalb ändert er die Gesamtzahl nie.\n\nZu diesem Lernziel gehören aber noch ein paar Fälle, die du bisher nicht selbst gezeigt hast:\n1. **Das Rückwärtsproblem:** Eine gewünschte stationäre Verteilung ist vorgegeben, und du bestimmst eine fehlende Übergangswahrscheinlichkeit. Dazu gehört die Prüfung, ob der Wert überhaupt zulässig ist, also in $[0,1]$ liegt.\n2. **Der Grenzwert von $A^k$:** wogegen die Potenzen streben und warum jede Spalte gegen $\\mathbf{p}$ geht.\n3. **Mehrere abgeschlossene Gruppen:** Hier hängt der Grenzwert von der Anfangsverteilung ab. Dazu gehört der Abfluss aus einem Zustand ohne Zufluss, mit der geometrischen Summe $dc(1-r^k)/(1-r)$.\n\nSoll ich dir als Nächstes eine Aufgabe zu diesen Punkten geben?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 13.6,
+        "learner": 7.8
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, danke für die Rückmeldung. Gib mir bitte als Nächstes eine Aufgabe zu diesen drei Punkten, am liebsten mit dem Rückwärtsproblem anfangen.",
+      "coach": [
+        "Gern, hier ist die Aufgabe. Wir bleiben bei den Leihrädern.\n\n**Teil (a) – Rückwärtsproblem**\n\nDie Wahrscheinlichkeit Bahnhof → Uni bleibt fest bei $\\frac{2}{10}$. Die Wahrscheinlichkeit $f$ für Uni → Bahnhof darf der Betreiber durch Umverteilen selbst einstellen.\n\n1. Welches $f$ ergibt die stationäre Verteilung $\\mathbf{p} = (3/4,\\ 1/4)$, also $\\frac{3}{4}$ der Räder am Bahnhof?\n2. Welches $f$ bräuchte man für $\\mathbf{p} = (9/10,\\ 1/10)$?\n3. Welche der beiden Wünsche lassen sich mit einer Markov-Matrix umsetzen? Begründe.\n\n**Teil (b) – Grenzwert von $A^k$**\n\nNimm wieder die ursprüngliche Matrix $A = \\begin{bmatrix} 0{,}8 & 0{,}4 \\\\ 0{,}2 & 0{,}6 \\end{bmatrix}$.\n\n4. Gegen welche Matrix streben die Potenzen $A^k$ für $k \\to \\infty$?\n5. Erkläre, warum *jede* Spalte von $A^k$ gegen dieselbe Verteilung geht. Was bedeutet Spalte $j$ von $A^k$ konkret?\n\n**Teil (c) – Abgeschlossene Gruppen**\n\nJetzt kommt eine Werkstatt W dazu. Es gibt zwei Abstellhöfe N (Nord) und S (Süd), aus denen kein Rad mehr herauskommt. Mit $\\mathbf{u}_k = (w_k, n_k, s_k)$ gilt:\n\n$$\n\\mathbf{u}_{k+1} = \\begin{bmatrix} \\frac{1}{2} & 0 & 0 \\\\ \\frac{3}{10} & 1 & 0 \\\\ \\frac{1}{5} & 0 & 1 \\end{bmatrix} \\mathbf{u}_k\n$$\n\nEin Rad in der Werkstatt bleibt also pro Tag mit Wahrscheinlichkeit $\\frac12$ dort. Mit $\\frac{3}{10}$ kommt es nach N, mit $\\frac15$ nach S. Der Anfangsbestand ist $\\mathbf{u}_0 = (40,\\ 10,\\ 30)$.\n\n6. Gib $w_k$, $n_k$ und $s_k$ als geschlossene Formeln in $k$ an.\n7. Wogegen strebt $\\mathbf{u}_k$?\n8. Starte jetzt mit $\\mathbf{u}_0 = (0,\\ 50,\\ 30)$, also mit derselben Gesamtzahl 80. Wohin geht $\\mathbf{u}_k$ nun? Warum gibt es hier keine eindeutige stationäre Verteilung? Argumentiere mit dem Eigenwert $1$.\n\nLass dir Zeit. Wenn du bei einem Teil hängst, frag einfach nach."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 15.8,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Teil (a) – Rückwärtsproblem**\n\nDie Matrix ist A = [[0,8, f],[0,2, 1−f]]. Die Spaltensummen sind 1, solange f zwischen 0 und 1 liegt. Die stationäre Bedingung ist Zufluss = Abfluss am Bahnhof: 0,2·p₁ = f·p₂.\n\n1. p = (3/4, 1/4): 0,2·0,75 = 0,15 = f·0,25, also f = 0,6.\n   Probe: A = [[0,8, 0,6],[0,2, 0,4]], A·(0,75; 0,25) = (0,6+0,15; 0,15+0,1) = (0,75; 0,25) ✓\n2. p = (9/10, 1/10): 0,2·0,9 = 0,18 = f·0,1, also f = 1,8.\n3. Der erste Wunsch ist umsetzbar, weil f = 0,6 in [0,1] liegt. Der zweite nicht: f = 1,8 > 1 wäre eine Wahrscheinlichkeit über 1. Dann wäre 1−f = −0,8 negativ, und die Matrix wäre keine Markov-Matrix mehr. Bei nur 0,2 Abfluss vom Bahnhof kann man nicht 90 % der Räder dort halten, selbst wenn jedes Rad von der Uni zurückkommt (f = 1, dann p = (5/6, 1/6)).\n\n**Teil (b) – Grenzwert von Aᵏ**\n\n4. Die Eigenwerte sind 1 und 0,4, und 0,4ᵏ → 0. Also gilt Aᵏ → [[2/3, 2/3],[1/3, 1/3]]. Jede Spalte ist p.\n5. Spalte j von Aᵏ ist Aᵏeⱼ. Das ist die Verteilung nach k Schritten, wenn man mit einem Rad in Zustand j startet. Ich rechne es nach:\n   - e₁ = (1,0) = ⅓(2,1) + ⅓(1,−1), also Aᵏe₁ = (2/3 + ⅓·0,4ᵏ, 1/3 − ⅓·0,4ᵏ)\n   - e₂ = (0,1) = ⅓(2,1) − ⅔(1,−1), also Aᵏe₂ = (2/3 − ⅔·0,4ᵏ, 1/3 + ⅔·0,4ᵏ)\n\n   Probe k = 1: Aᵏe₂ = (2/3 − 0,2667; 1/3 + 0,2667) = (0,4; 0,6) ✓, das ist die zweite Spalte von A.\n\n   Bei jedem Start ist der Anteil am Eigenvektor zu 1 gleich, nämlich ⅓·(2,1) = ⅓·(Summe der Komponenten)·(2,1). Der Anteil zu 0,4 stirbt aus. Deshalb vergisst das System den Startzustand, und alle Spalten gehen gegen p.\n\n**Teil (c) – Abgeschlossene Gruppen**\n\n6. Aus der ersten Zeile folgt wₖ₊₁ = ½wₖ, also wₖ = 40·(½)ᵏ.\n   Aus der zweiten Zeile folgt nₖ₊₁ = nₖ + 0,3wₖ, also\n   nₖ = 10 + 0,3·40·Σᵢ₌₀^{k−1}(½)ⁱ = 10 + 12·(1−(½)ᵏ)/(½) = 10 + 24(1 − 2⁻ᵏ).\n   Aus der dritten Zeile folgt sₖ₊₁ = sₖ + 0,2wₖ, also\n   sₖ = 30 + 8·2·(1 − 2⁻ᵏ) = 30 + 16(1 − 2⁻ᵏ).\n\n   Probe k = 1: Direkt ist u₁ = (20, 10+12, 30+8) = (20, 22, 38). Formel: w₁ = 20, n₁ = 10+12 = 22, s₁ = 30+8 = 38 ✓. Die Summe ist 80 ✓.\n7. Für k → ∞ gilt 2⁻ᵏ → 0, also uₖ → (0, 34, 46). Die Summe ist 80 ✓.\n8. Mit u₀ = (0, 50, 30) ist w₀ = 0, also wₖ = 0 für alle k. Nord und Süd behalten ihre Räder. uₖ = (0, 50, 30) bleibt konstant, das ist schon ein Gleichgewicht.\n\n   Warum gibt es keine eindeutige stationäre Verteilung? A ist untere Dreiecksmatrix mit Eigenwerten ½, 1, 1. Der Eigenwert 1 ist doppelt. A − I = [[−½,0,0],[3/10,0,0],[1/5,0,0]] hat Rang 1, also hat der Nullraum Dimension 2, mit den Eigenvektoren (0,1,0) und (0,0,1). Stationäre Verteilungen sind alle (0, t, 1−t) mit t zwischen 0 und 1, also unendlich viele. Der Grenzwert hängt vom Start ab: mit (40,10,30) landet man bei (0,34,46), mit (0,50,30) bleibt man bei (0,50,30).\n\nDas ist meine vollständige Abgabe für alle Teile (a) bis (c).",
+      "coach": [
+        "Alles richtig. Diese Abgabe ist durchweg stark:\n\n- **(a) Rückwärtsproblem:** Du hast die Bilanz $0{,}2\\,p_1 = f\\,p_2$ richtig aufgestellt. Für $\\mathbf{p} = (3/4, 1/4)$ kommt $f = 0{,}6$ heraus, die Probe stimmt. Für $(9/10, 1/10)$ ergibt sich $f = 1{,}8$, und das hast du korrekt als unzulässig verworfen. Besonders gut ist deine Zusatzüberlegung: Selbst mit $f = 1$ schafft man höchstens $p_1 = 5/6$.\n- **(b) $A^k$:** Der Grenzwert $\\begin{bmatrix} 2/3 & 2/3 \\\\ 1/3 & 1/3 \\end{bmatrix}$ stimmt. Du hast Spalte $j$ als $A^k\\mathbf{e}_j$ gedeutet, also als Verteilung bei einem Start in Zustand $j$, und beide Spalten explizit zerlegt. Die Begründung trifft den Kern: Der Anteil am Eigenvektor zu $1$ hängt nur von der Gesamtmasse ab, der Rest klingt ab.\n- **(c) Abgeschlossene Gruppen:** Die Formeln mit der geometrischen Summe sind korrekt, und die Probe bei $k = 1$ passt. Die beiden Grenzwerte $(0, 34, 46)$ und $(0, 50, 30)$ hast du richtig bestimmt und den Unterschied sauber begründet. Weil der Eigenwert $1$ doppelt vorkommt und sein Eigenraum zweidimensional ist, gibt es unendlich viele stationäre Verteilungen.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** („Die stationäre Verteilung einer Markov-Kette $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ bestimmen“) jetzt. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes sind **2 Karteikarten** dieser Einheit fällig. Danach wartet die **„Abschlussaufgabe · Markov-Matrizen und stationäre Verteilungen“**.\n\nMöchtest du mit den Karteikarten weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "5077499c-17df-5205-b359-5e1e6a134ad0"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 13.4,
+        "learner": 20.3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, ich mache mit den Karteikarten weiter.",
+      "coach": [
+        "Ich habe die Übung **„Lernkarten · Markov-Matrizen und stationäre Verteilungen“** mit deinen 2 fälligen Karten gestartet. Sie öffnet sich im eigenen Kartenbereich. Dort deckst du die Rückseiten auf und bewertest dich selbst.\n\nGib mir Bescheid, wenn du durch bist. Danach kannst du mit der **„Abschlussaufgabe · Markov-Matrizen und stationäre Verteilungen“** weitermachen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "aac58c3a-f1f2-5bbd-85c9-2651a368b2ac",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 4.6,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit den 2 Karteikarten durch. Ich würde jetzt gern mit der Abschlussaufgabe „Abschlussaufgabe · Markov-Matrizen und stationäre Verteilungen“ weitermachen.",
+      "coach": [
+        "**Dein aktives Lernziel: Abschlussaufgabe · Markov-Matrizen und stationäre Verteilungen**\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie zusammen ab. Bis zur Abgabe kann ich keine Teile prüfen, bestätigen oder Hinweise geben. Erreichbar sind **12 Punkte**, und es gibt keine Zeitvorgabe.\n\n---\n\n**1.** Welche der folgenden Matrizen sind Markov-Matrizen für Spaltenvektoren? Begründe jede Entscheidung.\n\n$$\nP = \\begin{bmatrix} \\frac{6}{5} & \\frac{1}{2} \\\\ -\\frac{1}{5} & \\frac{1}{2} \\end{bmatrix}, \\qquad Q = \\begin{bmatrix} \\frac{2}{3} & \\frac{1}{3} \\\\ \\frac{1}{4} & \\frac{3}{4} \\end{bmatrix}, \\qquad M = \\begin{bmatrix} \\frac{1}{2} & \\frac{1}{5} & \\frac{1}{10} \\\\ \\frac{3}{10} & \\frac{7}{10} & \\frac{1}{5} \\\\ \\frac{1}{5} & \\frac{1}{10} & \\frac{7}{10} \\end{bmatrix}\n$$\n\nZeige, dass $1$ ein Eigenwert von $M$ ist, ohne eine Determinante auszurechnen. Bestimme den größten Betrag eines reellen Eigenwerts von $M$, ohne die übrigen Eigenwerte auszurechnen.\n\nBeweise dafür die obere Schranke allgemein aus den beiden Spaltenbedingungen. Dein Beweis muss für jede Markov-Matrix beliebiger Größe gelten, auch wenn Einträge null sind. Setze die zu beweisende Schranke nicht voraus. Zeige anschließend an einem konkreten rechten Fixvektor von $M$, dass die Schranke erreicht wird.\n\nFür welche Vektoren $\\mathbf{x}\\ne\\mathbf{0}$ in $\\mathbb R^3$ gibt es eine Markov-Matrix $B$ mit $B\\mathbf{x}=\\lambda\\mathbf{x}$ für ein $\\lambda\\ne1$? Leite eine notwendige Bedingung her. Zeige durch Konstruktion einer passenden Matrix, dass die Bedingung ausreicht.\n\n**2.** Eine Stadt verteilt $1200$ Leihfahrräder auf die Stationen Hill und Harbor. Ein Fahrrad in Hill wechselt nachts mit Wahrscheinlichkeit $a$ nach Harbor, eines in Harbor mit Wahrscheinlichkeit $f$ nach Hill. Andernfalls bleibt es an seiner Station. Es gilt $0<a<1$ und $0<f<1$. Beide Wahrscheinlichkeiten bleiben über alle Nächte gleich. Der Vektor $\\mathbf{u}_k=(h_k,b_k)$ gibt die erwarteten Bestände in Hill und Harbor nach $k$ Nächten an.\n\nStelle die Matrix $A$ für $\\mathbf{u}_{k+1}=A\\mathbf{u}_k$ auf. Bestimme ohne die charakteristische Gleichung beide Eigenwerte und einen Eigenvektor zum Eigenwert ungleich $1$. Leite die stationären erwarteten Bestände aus der Bilanz der erwarteten Zu- und Abgänge her. Gib in deiner Bilanz für beide Richtungen die erwartete Zahl der Wechsel an und begründe den Ausgleich. Begründe auch den Gesamtbestand von $1200$.\n\nLeite für den Start $\\mathbf{u}_0=(300,900)$ und beliebige zulässige $a,f$ eine geschlossene Formel für beide erwarteten Bestände nach jeder Nacht $k\\ge1$ her. Zeige, wie der Start in deine Formel eingeht.\n\nIm Gleichgewicht sollen im Mittel zwei Drittel der Fahrräder in Hill stehen. Nach genau zwei Nächten sollen es vom angegebenen Start aus im Mittel $780$ sein. Welche Paare $(a,f)$ erfüllen beide Wünsche? Begründe, warum deine Antwort alle Möglichkeiten erfasst.\n\nBegründe deine Antworten anhand der konkreten Daten. Zeige deinen Rechenweg. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "5077499c-17df-5205-b359-5e1e6a134ad0"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 20.9,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n**Welche Matrizen sind Markov-Matrizen?**\nMarkov-Matrix heißt: alle Einträge ≥ 0 und jede Spaltensumme = 1.\n- P: Die Spaltensummen sind 6/5 − 1/5 = 1 und 1/2 + 1/2 = 1. Der Eintrag −1/5 ist aber negativ. P ist keine Markov-Matrix.\n- Q: Die Spaltensummen sind 2/3 + 1/4 = 11/12 und 1/3 + 3/4 = 13/12. Nur die Zeilen summieren sich zu 1. Q ist keine Markov-Matrix.\n- M: Die Spaltensummen sind 1/2 + 3/10 + 1/5 = 1, 1/5 + 7/10 + 1/10 = 1 und 1/10 + 1/5 + 7/10 = 1. Alle Einträge sind ≥ 0. M ist eine Markov-Matrix.\n\n**1 ist Eigenwert von M (ohne Determinante).**\nIn M − I hat jede Spalte die Summe 1 − 1 = 0. Die Summe aller Zeilen ist also die Nullzeile. Die Zeilen sind linear abhängig, M − I ist singulär, und es gibt ein x ≠ 0 mit (M − I)x = 0. Also ist 1 ein Eigenwert.\n\n**Obere Schranke für jede Markov-Matrix A (n×n).**\nSei λ reell und Ax = λx mit x ≠ 0. Da A und λ reell sind, kann x reell gewählt werden. Dann gilt:\n\n|λ|·Σⱼ|xⱼ| = Σᵢ|(Ax)ᵢ| = Σᵢ|Σⱼ aᵢⱼxⱼ| ≤ Σᵢ Σⱼ aᵢⱼ|xⱼ| = Σⱼ (Σᵢ aᵢⱼ)|xⱼ| = Σⱼ|xⱼ|.\n\nDabei geht aᵢⱼ ≥ 0 in die Dreiecksungleichung ein (|aᵢⱼxⱼ| = aᵢⱼ|xⱼ|), und Spaltensumme 1 im vorletzten Schritt. Einträge gleich null stören nicht, denn sie tragen nur 0 bei. Wegen Σ|xⱼ| > 0 folgt |λ| ≤ 1.\n\n**Größter Betrag für M.**\nEs gilt |λ| ≤ 1, und 1 ist Eigenwert. Der größte Betrag eines reellen Eigenwerts ist also 1.\n\n**Die Schranke wird angenommen.**\n(M − I)x = 0, mit 10 multipliziert:\n−5x₁ + 2x₂ + x₃ = 0\n3x₁ − 3x₂ + 2x₃ = 0\n2x₁ + x₂ − 3x₃ = 0\n\nAus Zeile 1 folgt x₃ = 5x₁ − 2x₂. In Zeile 2 eingesetzt: 3x₁ − 3x₂ + 10x₁ − 4x₂ = 13x₁ − 7x₂ = 0. Mit x₁ = 7 folgt x₂ = 13 und x₃ = 35 − 26 = 9.\n\nProbe an Zeile 3: 14 + 13 − 27 = 0 ✓.\n\nProbe Mx mit x = (7, 13, 9):\n- Zeile 1: 7/2 + 13/5 + 9/10 = 3,5 + 2,6 + 0,9 = 7 ✓\n- Zeile 2: 2,1 + 9,1 + 1,8 = 13 ✓\n- Zeile 3: 1,4 + 1,3 + 6,3 = 9 ✓\n\nAlso Mx = 1·x, und |λ| = 1 wird erreicht.\n\n**Welche x ≠ 0 in ℝ³ erlauben eine Markov-Matrix B mit Bx = λx, λ ≠ 1?**\n\n*Notwendig:* Sei 𝟙 = (1,1,1)ᵀ. Für eine Markov-Matrix gilt 𝟙ᵀB = 𝟙ᵀ. Dann ist 𝟙ᵀBx = 𝟙ᵀx, also λ·(𝟙ᵀx) = 𝟙ᵀx und damit (λ − 1)(x₁ + x₂ + x₃) = 0. Wegen λ ≠ 1 folgt **x₁ + x₂ + x₃ = 0**.\n\n*Hinreichend:* Sei x₁ + x₂ + x₃ = 0 und x ≠ 0. Ich wähle B mit allen Einträgen 1/3. Das ist eine Markov-Matrix, denn alle Einträge sind ≥ 0 und jede Spaltensumme ist 1. Dann gilt Bx = ((x₁+x₂+x₃)/3)·𝟙 = 0 = 0·x. Also ist λ = 0 ≠ 1. Die Bedingung reicht aus.\n\n**Aufgabe 2**\n\n**Matrix.**\nHill bleibt mit 1−a, Hill → Harbor mit a, Harbor → Hill mit f, Harbor bleibt mit 1−f:\n\nA = [[1−a, f],[a, 1−f]]\n\n**Eigenwerte ohne charakteristische Gleichung.**\nDie Spaltensummen sind 1, also ist λ₁ = 1 ein Eigenwert. Die Spur ist 2 − a − f, also ist λ₂ = 2 − a − f − 1 = 1 − a − f.\n\n**Eigenvektor zu λ₂.**\nA − λ₂I = [[f, f],[a, a]]. Daraus folgt x₁ + x₂ = 0, also x₂ = (1, −1).\n\n**Stationäre Bestände.**\nIm Gleichgewicht gilt: erwartete Wechsel Hill → Harbor = a·h, Wechsel Harbor → Hill = f·b. Beide müssen gleich sein, sonst würde sich der Bestand ändern (Zufluss = Abfluss). Also a·h = f·b.\n\nMit h + b = 1200 folgt h = 1200·f/(a+f) und b = 1200·a/(a+f).\n\n**Gesamtbestand.**\nJede Spalte von A summiert sich zu 1, jedes Rad bleibt also erhalten (es geht nur von einer Station zur anderen). Damit ist die Summe der Bestände konstant gleich der Anfangssumme, also 300 + 900 = 1200.\n\n**Geschlossene Formel für u₀ = (300, 900).**\nMit p = (1200f/(a+f), 1200a/(a+f)) gilt:\n\nu_k = p + c·(1−a−f)^k·(1, −1).\n\nDer Start geht über c ein. Aus u₀ = p + c(1, −1) folgt c = 300 − 1200f/(a+f).\n\nh_k = 1200f/(a+f) + (300 − 1200f/(a+f))·(1−a−f)^k\nb_k = 1200 − h_k = 1200a/(a+f) − (300 − 1200f/(a+f))·(1−a−f)^k\n\nProbe k = 1: h₁ = 1200f + 300(1−a−f) = 300 − 300a + 900f. Direkt ist h₁ = (1−a)·300 + f·900 ✓.\n\n**Beide Wünsche.**\n*Gleichgewicht:* f/(a+f) = 2/3 ergibt 3f = 2a + 2f, also f = 2a. Dann ist h∞ = 800.\n\n*Nach 2 Nächten:* h₂ = 800 + (300 − 800)·λ² = 800 − 500λ² = 780. Also λ² = 20/500 = 0,04 und λ = ±0,2. Mit f = 2a ist λ = 1 − 3a.\n\n- λ = 0,2: 3a = 0,8, also a = 4/15 und f = 8/15.\n  Probe: 1 − 3·(4/15) = 0,2 ✓.\n- λ = −0,2: 3a = 1,2, also a = 0,3 und f = 0,6.\n\nBeide Paare liegen in (0,1).\n\n**Vollständigkeit:** Das Gleichgewicht erzwingt f = 2a. Die Bedingung nach zwei Nächten erzwingt λ² = 0,04, und das hat genau die zwei Lösungen λ = ±0,2. Jede Lösung muss also eines der beiden Paare sein, und beide sind zulässig. Es gibt genau diese zwei Paare.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Bestanden, mit **11,5 von 12 Punkten**. Herzlichen Glückwunsch! 🎉 Nach meiner Einschätzung ist die **„Abschlussaufgabe · Markov-Matrizen und stationäre Verteilungen“** gemeistert, und sie ist als bestanden gespeichert.\n\n**Bewertung im Einzelnen**\n\n| Teil | Punkte |\n|---|---|\n| Markov-Test für P, Q, M | 0,5 / 0,5 |\n| Eigenwert 1 von M ohne Determinante | 0,5 / 0,5 |\n| Fixvektor (7, 13, 9) | 0,5 / 0,5 |\n| Allgemeiner Beweis von \\|λ\\| ≤ 1 und dass M die Schranke erreicht | 2,75 / 2,75 |\n| Eigenvektoren zu λ ≠ 1: notwendig und hinreichend | 0,5 / 0,5 |\n| Eigenwerte und Eigenvektor von A | 0,25 / 0,25 |\n| Matrix A | 0,25 / 0,25 |\n| Bilanz und stationäre Bestände | 2,5 / 2,5 |\n| Warum sich Zu- und Abgänge ausgleichen | 0,25 / 0,25 |\n| Warum der Gesamtbestand 1200 bleibt | 0,25 / 0,25 |\n| Bahn $\\mathbf{u}_k$ und Rückrechnung | **3,0 / 3,5** |\n| f = 2a aus dem Gleichgewicht | 0,25 / 0,25 |\n\n**Was besonders gut war**\n- **Der Beweis von |λ| ≤ 1:** Er ist sauber über die Summe der Beträge geführt. Du sagst genau, wo die Nichtnegativität eingeht und wo die Spaltensumme. Den Fall von Nulleinträgen hast du ausdrücklich abgedeckt. Das entspricht genau der Musterlösung.\n- **Notwendige und hinreichende Bedingung:** Für die Notwendigkeit nutzt du $\\mathbb{1}^T B = \\mathbb{1}^T$, also die Summenerhaltung. Für die hinreichende Richtung reicht die Matrix mit lauter Einträgen 1/3. Das ist elegant und vollständig.\n- **Teil 2:** Die Bilanz $ah = fb$ ist klar als erwartete Wechsel in beide Richtungen gedeutet. Der Start geht sichtbar über $c$ in die Formel ein, und die Probe bei $k = 1$ stimmt.\n\n**Wo der halbe Punkt verloren ging**\nBeim Zweig $\\lambda = -0{,}2$ steckt ein kleiner Rechenfehler: Aus $3a = 1{,}2$ folgt $a = 0{,}4$, nicht $0{,}3$. Das zweite Paar ist also $(a, f) = (2/5,\\ 4/5)$.\nEine schnelle Probe hätte das gezeigt: Mit $a = 0{,}3$ wäre $1 - 3a = 0{,}1$ und nicht $-0{,}2$.\nDein Vorgehen war aber vollständig richtig. Du hast beide Wurzeln berücksichtigt und die Vollständigkeit begründet. Deshalb kostet der Fehler nur 0,5 Punkte.\n\nNoch eine nette Beobachtung aus der Musterlösung: Beide Paare führen nach zwei Nächten zu 780 Rädern in Hill. Nach der ersten Nacht unterscheiden sie sich aber deutlich. Beim ersten Paar sind es 700 Räder, beim zweiten 900. Beim negativen Eigenwert schwingt der Bestand über das Gleichgewicht hinaus und wieder zurück.\n\n**Wie es weitergeht**\nDamit hast du alle Lernziele dieses Abschnitts abgeschlossen. Hier ist gerade kein weiteres Ziel offen. Als Nächstes müsstest du einen neuen Lernbereich auswählen.\n\nMöchtest du, dass ich dir die verfügbaren Lernbereiche zeige? Oder hast du vorher noch Fragen zur Prüfung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+            "expectedStateVersion": 11,
+            "earnedPoints": 11.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist das zweite Paar (a, f) bei λ = −0,2: richtig wäre a = 0,4 und f = 0,8, ich habe a = 0,3 und f = 0,6 angegeben.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 30,
+        "learner": 34.9
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung und die ausführliche Rückmeldung! Eine offene Frage habe ich noch: Beim Zweig λ = −0,2 habe ich 3a = 1,2 zu a = 0,3 gerechnet, richtig ist a = 0,4. Dann ist f = 2a = 0,8, also (a, f) = (2/5, 4/5). Die Probe lautet 1 − 3·0,4 = −0,2 ✓, und beide Werte liegen in (0,1). Stimmt das so, und gibt es sonst nichts, was bei diesem Zweig fehlt?\n\nIch habe heute noch Zeit und würde gern mit dem nächsten Thema weitermachen. Zeig mir bitte die verfügbaren Lernbereiche.",
+      "coach": [
+        "Ja, das stimmt genau so:\n- $3a = 1{,}2$ ergibt $a = 0{,}4$, also $f = 0{,}8$ und $(a, f) = (2/5,\\ 4/5)$.\n- Die Probe $1 - 3\\cdot 0{,}4 = -0{,}2$ stimmt, und beide Werte liegen in $(0,1)$.\n- Die Bedingung für die zweite Nacht ist erfüllt: $h_2 = 800 - 500\\cdot(-0{,}2)^2 = 800 - 20 = 780$ ✓\n\nSonst fehlt bei diesem Zweig nichts. Die Vollständigkeit hattest du schon richtig begründet: $f = 2a$ und $\\lambda^2 = 0{,}04$ lassen nur $\\lambda = \\pm 0{,}2$ zu. Als zusätzliche Kontrolle kannst du die erste Nacht nachrechnen: $h_1 = 300(1-0{,}4) + 900\\cdot 0{,}8 = 180 + 720 = 900$. Das passt zu den 900 Rädern aus der Musterlösung.\n\n---\n\n**Verfügbare Lernbereiche**\n\n**Übergreifend**\n- Lineare Algebra\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nDu kannst auch einen ganzen Teil als Bereich wählen. Inhaltlich naheliegend nach den Markov-Ketten ist zum Beispiel **„$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“**. Dort geht es um dieselbe Eigenwert-Idee, nur in kontinuierlicher Zeit statt in Schritten.\n\nWelchen Lernbereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 14,
+        "learner": 4.3
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bestätigung und die Zusatzkontrolle, die erste Nacht mit 900 Rädern passt gut. Ich möchte gern weiterlernen und wähle den Bereich, den du als nächsten Schritt empfiehlst: **„$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“**.",
+      "coach": [
+        "Das neue Lernziel ist aktiv, und hier ist der Einstieg.\n\n**Dein aktives Lernziel: Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden**\n\nBei den Markov-Ketten hat $\\lambda^k$ bestimmt, ob ein Anteil von Schritt zu Schritt wächst oder abklingt. Für $d\\mathbf{u}/dt = A\\mathbf{u}$ übernimmt $e^{\\lambda t}$ diese Rolle in kontinuierlicher Zeit. Dieses Lernziel legt dafür das Werkzeug bereit.\n\n**Das Wichtigste in Kürze**\n- $e \\approx 2{,}718$, und es gilt $e^0 = 1$ sowie $e^a e^b = e^{a+b}$. Außerdem ist $e^{\\lambda t}$ immer **positiv**.\n- Die Kernregel lautet $\\dfrac{d}{dt}e^{\\lambda t} = \\lambda e^{\\lambda t}$. Die Ableitung ist also das $\\lambda$-Fache des Werts. Ableitungen sind linear, und Konstanten haben die Ableitung $0$.\n- Deshalb löst $y(t) = Ce^{\\lambda t}$ die Gleichung $y' = \\lambda y$ mit $y(0) = C$, und sie ist die einzige Lösung zu diesem Anfangswert.\n- **Langzeitverhalten:** Bei $\\lambda > 0$ wächst die Funktion unbeschränkt. Bei $\\lambda < 0$ klingt sie gegen $0$ ab. Bei $\\lambda = 0$ ist sie konstant.\n- **Relative Rate:** $y'/y = \\lambda$. Die Zeiteinheit gehört zur Rate: Wechselt man die Einheit, ändert sich $\\lambda$.\n\nEin Beispiel: Für $y = 4e^{-3t}$ gilt $y(0) = 4$ und $y' = -12e^{-3t} = -3y$. Die Funktion klingt also ab.\n\n---\n\n**Deine Aufgabe**\n\n1. Gegeben ist $y(t) = 3e^{-2t} + 2e^{t}$.\n   a) Berechne $y(0)$ und $y(\\ln 2)$ exakt.\n   b) Bestimme $y'(t)$ und die Änderungsrate bei $t = 0$.\n   c) Wie verhält sich $y(t)$ für $t \\to \\infty$? Begründe mit den Vorzeichen.\n2. $y(t) = Ce^{\\lambda t}$ hat $y(0) = 10$ und bei $t = 0$ die Änderungsrate $5$. Bestimme $C$ und $\\lambda$. Wächst die Funktion, oder klingt sie ab?\n3. Für welche Werte von $a$ klingt $e^{(2a - 6)t}$ ab?\n4. Eine Lösung von $y' = \\lambda y$ hat $y(2) = 6$ und $y'(2) = -3$.\n   a) Bestimme $\\lambda$ und eine Formel für $y(t)$.\n   b) Was passiert mit dem Wert, was mit seinem Betrag?\n5. Warum lässt sich $\\lambda$ aus dem Verlauf einer Lösung mit $y(0) = 0$ nicht bestimmen?\n6. Eine Größe verhält sich wie $e^{-3t}$, wobei $t$ in Minuten gemessen wird.\n   a) Wie lautet die Formel, wenn du die Zeit $s$ in Sekunden misst?\n   b) Welche Einheit hat die relative Änderungsrate $y'/y$, welche die Änderungsrate $y'$ selbst, wenn $y$ etwa in Gramm gemessen wird?\n\nBearbeite die Teile in beliebiger Reihenfolge. Wenn du bei einem Teil eine Erklärung möchtest, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "59134b59-0941-5d10-b1be-d343c6ba8b77"
+            ],
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "afffbbf4-e144-5585-a4d7-1ad9d4d094be"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 27.9,
+        "learner": 3.2
+      }
+    }
+  ]
+}
