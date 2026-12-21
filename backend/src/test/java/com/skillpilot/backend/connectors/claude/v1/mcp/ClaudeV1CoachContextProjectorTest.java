@@ -11,6 +11,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.skillpilot.backend.ai.GoalEvidenceGuidance;
 import com.skillpilot.backend.ai.CoachStateProjection;
 import com.skillpilot.backend.ai.OrientationPurposeGuidance;
 import com.skillpilot.backend.ai.CoachToolFacade;
@@ -269,6 +270,26 @@ class ClaudeV1CoachContextProjectorTest {
     }
 
     @Test
+    void onlyAnOrdinaryActiveGoalCarriesTheRuleForItsEvidence() {
+        record Case(String nodeKind, String semanticKind, List<String> tags, boolean ordinary) {}
+        for (Case item : List.of(new Case("tutor", "curricularAtomic", List.of(), true),
+                new Case("tutor", null, List.of("GK"), true), new Case("exam", "practiceAssessment", List.of(), false),
+                new Case("memory", null, List.of(), false), new Case("tutor", "orientation", List.of(), false),
+                new Case("tutor", null, List.of("orientation"), false))) {
+            CoachToolFacade facade = mock(CoachToolFacade.class);
+            ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(
+                    new CoachStateProjection("https://skillpilot.com"), facade);
+            FrontierGoal goal = new FrontierGoal("goal-1", "Inverse", "Links- und Rechtsinverse bestimmen.", "atomic",
+                    item.nodeKind(), item.semanticKind(), null, item.tags(), List.of(), null, null, null, null, false);
+            when(facade.getLearnerState("learner")).thenReturn(stateWithActiveGoal(goal));
+
+            Map<?, ?> active = (Map<?, ?>) projector.projectContext("learner", 10, "de").get("activeGoal");
+
+            assertEquals(item.ordinary() ? GoalEvidenceGuidance.EN : null, active.get("evidenceRule"), item.toString());
+        }
+    }
+
+    @Test
     void examContextSuppressesAllInstructionalEnrichment() {
         CoachToolFacade facade = mock(CoachToolFacade.class);
         ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(
@@ -327,7 +348,9 @@ class ClaudeV1CoachContextProjectorTest {
         assertTrue(instruction.contains("only in the SkillPilot cockpit"));
         assertFalse(enabled.toString().contains("internal-learner"));
         assertFalse(enabled.toString().contains("selectedPackageIds"));
-        assertEquals(projector.formatGoal(activeGoal), enabled.get("activeGoal"));
+        Map<String, Object> shownGoal = new java.util.LinkedHashMap<>(projector.formatGoal(activeGoal));
+        shownGoal.put("evidenceRule", GoalEvidenceGuidance.EN);
+        assertEquals(shownGoal, enabled.get("activeGoal"));
 
         Map<String, Object> disabled = projector.projectContext("internal-learner", 2, "en");
         assertFalse(disabled.containsKey("additionalMaterials"));
