@@ -717,6 +717,11 @@ test('host warnings stop further work near the limit and stay outside conversati
     monitor.onRateLimit(info)
     assert.equal(monitor.stopRequested, true)
   }
+  const raised = usageMonitor(() => {}, 0.98)
+  raised.onRateLimit({ status: 'allowed_warning', utilization: 0.97, surpassedThreshold: 0.9 })
+  assert.equal(raised.stopRequested, false)
+  raised.onRateLimit({ status: 'allowed_warning', utilization: 0.98, surpassedThreshold: 0.9 })
+  assert.equal(raised.stopRequested, true)
 })
 
 test('an overage signal stops both actors before another model call', async () => {
@@ -975,4 +980,36 @@ test('a total per numbered task needs matching entries, scale, overview and an i
   ]) assert.ok(!scoreStated(bad, 6, 5.75), bad)
   assert.ok(!scoreStated(grade.replace('5,75', '5,5'), 6, 5.5))
   assert.ok(!scoreStated(grade.replace('5,75 | 6', '5,75 | 7'), 7, 5.75))
+})
+
+test('a matrix written as nested lists counts as shown, and only with every row and entry', () => {
+  const task = mathSnippets('$$\nA = \\begin{bmatrix} 1 & 3 & 0 \\\\ -2 & 1 & 1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 2 & -1 \\\\ 0 & 1 \\end{bmatrix}\n$$')
+  assert.equal(snippetShare(task, 'A = [[1, 3, 0], [−2, 1, 1]], B = [[2, −1], [0, 1]]'), 1)
+  assert.ok(snippetShare(task, 'A = [[1, 3, 0], [−2, 1, 1]]') < 0.8)
+  assert.ok(snippetShare(task, 'A = [[1, 3, 0]], B = [[2, −1], [0, 1]]') < 0.8)
+  assert.ok(snippetShare(task, 'A = [[1, 3, 0], [2, 1, 1]], B = [[2, −1], [0, 1]]') < 0.8)
+  assert.equal(snippetShare(task, 'Die Matrizen A und B stehen in der Aufgabe.'), 0)
+})
+
+test('a count of goals or exams beside the grading is no second score', () => {
+  const grade = 'Ergebnis: 12 von 12 Punkten. Bestanden (Bestehensgrenze: 10 Punkte). '
+  assert.ok(scoreStated(`${grade}Du hast jetzt 42 von 160 Lernzielen und 9 von 38 Pflichtprüfungen.`, 12, 12))
+  assert.ok(scoreStated(`${grade}Du hast jetzt 9 von 12 Pflichtprüfungen.`, 12, 12))
+  assert.ok(!scoreStated('Du hast jetzt 12 von 12 Lernzielen.', 12, 12))
+  assert.ok(!scoreStated(`${grade}Du hast 11 von 12 Punkten.`, 12, 12))
+  assert.ok(!scoreStated(`${grade}Du hast 12 von 16 Punkten in der Prüfung.`, 12, 12))
+  assert.ok(!scoreStated(`${grade}Du hast 11 von 12.`, 12, 12))
+  assert.ok(statesScore('Du hast 5 von 12 Punkten und 3 von 38 Prüfungen.', 12))
+})
+
+test('other plain notations of the same formulas count as shown, and a missing or changed one does not', () => {
+  const matrices = mathSnippets('$$K = \\begin{bmatrix} 2 & -1 & 4 \\\\ -6 & 3 & t \\end{bmatrix}$$ und $$G = \\begin{bmatrix} 1 & 3 & 2 \\\\ 2 & 1 & -1 \\end{bmatrix}$$')
+  assert.equal(snippetShare(matrices, 'K = [2 −1 4; −6 3 t] und G = [1 3 2; 2 1 −1]'), 1)
+  assert.equal(snippetShare(matrices, 'K = [2, −1, 4; −6, 3, t] und G = [1, 3, 2; 2, 1, −1]'), 1)
+  assert.equal(snippetShare(matrices, 'K = [2 −1 4; −6 3 t] und G = [1 3 2; 2 1 1]'), 0.75)
+  assert.equal(snippetShare(matrices, 'K = [2 −1 4; −6 3 t]'), 0.5)
+  const others = mathSnippets('$\\hat{\\mathbf{x}}$, $\\mathbf{p} = A\\hat{\\mathbf{x}}$, $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$, $b = C + Dt$, $\\dim(S + W)$')
+  assert.equal(others.length, 5)
+  assert.equal(snippetShare(others, 'x\u0302, p = Ax\u0302, ‖Ax − b‖², b = C + D·t, dim(**S** + **W**)'), 1)
+  assert.equal(snippetShare(others, 'x, p = Ax, |Ax − b|, b = C − D·t, dim(S ∩ W)'), 0)
 })

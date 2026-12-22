@@ -5,7 +5,7 @@ import { join, relative } from 'node:path'
 import { test } from 'node:test'
 import { PHASES, courseFrom, mathSnippets, root, sha } from './claude_block_walkthrough.mjs'
 import {
-  WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost,
+  WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls,
   runWalkModes, walkEvidenceFileName, walkPlan,
 } from './claude_course_walk.mjs'
 
@@ -447,6 +447,9 @@ test('a run checks every walk before any starts: an existing, a missing, a runni
     assert.throws(() => preflight(resume, walkthrough), /registered in review\.json/u)
     preflight(walkArguments(['--mode', 'manual', '--state-dir', relative(root, state), '--resume', '--no-evidence']), walkthrough)
     assert.throws(() => walkArguments(['--mode', 'both', '--state-dir', relative(root, state)]), /needs exactly one mode/u)
+    assert.equal(fresh.usageLimit, 0.9)
+    assert.equal(walkArguments(['--mode', 'both', '--usage-limit', '0.98']).usageLimit, 0.98)
+    for (const value of ['1', '0', '98', 'x']) assert.throws(() => walkArguments(['--usage-limit', value]), /Invalid --usage-limit/u)
   } finally {
     rmSync(base, { recursive: true, force: true })
   }
@@ -526,4 +529,40 @@ test('a stop requested before launch or during the stagger prevents another walk
   const outcomes = await runWalkModes({ walks, options: {}, control, run, staggerMs: 1 })
   assert.equal(control.stopRequested, true)
   assert.deepEqual(outcomes, [{ mode: 'manual', status: 'error' }])
+})
+
+test('a mistyped tool name is a finding only when the host refused it and the same turn corrected it', () => {
+  const tools = [...new Set(['set_skillpilot_active_goal', ...manualWalk().turns.flatMap(turn => turn.tools.map(tool => tool.name))])]
+  const slip = (name, outcome = { ok: false }) => ({ source: 'foreign', name, input: {}, outcome })
+  const long = 'mcp__plugin_skillpilot-coach__skillpilot__set_skillpilot_mastery'
+  const opaque = `[opaque:${sha(long).slice(0, 16)}]`
+  const walked = (calls, connectorTools = tools) => {
+    const run = manualWalk()
+    const at = run.turns.findIndex(turn => turn.conversation === 4 && turn.tools.some(tool => tool.name === 'set_skillpilot_mastery'))
+    run.turns[at] = { ...run.turns[at], tools: calls(run.turns[at].tools), order: undefined }
+    run.conversations[3] = { ...run.conversations[3], hygiene: { passed: false, failures: ['tools-known'], notes: [] } }
+    return evaluateWalk({ ...run, connectorTools })
+  }
+  for (const name of [long, opaque]) {
+    const verdict = walked(own => [slip(name), ...own])
+    assert.equal(verdict.result, 'confirmed', verdict.reasons.join('; '))
+    assert.ok(verdict.findings.some(finding => finding.includes('mistyped the name of set_skillpilot_mastery')))
+  }
+  const refused = {
+    'an invented tool': own => [slip('mcp__plugin_skillpilot-coach_skillpilot__delete_skillpilot_learner'), ...own],
+    'the tool of another connector': own => [slip('mcp__claude_ai_skillpilot__set_skillpilot_mastery'), ...own],
+    'a call the host ran': own => [slip(opaque, { ok: true }), ...own],
+    'an unknown outcome': own => [slip(opaque, {}), ...own],
+    'no correction after it': own => [...own, slip(opaque)],
+    'a correction with another tool': own => [slip(`[opaque:${sha(long.replace('mastery', 'active_goal')).slice(0, 16)}]`), ...own],
+    'a slip beside an invented tool': own => [slip(opaque), slip('Bash'), ...own],
+    'no unknown call at all': own => own,
+  }
+  for (const [message, calls] of Object.entries(refused)) assert.equal(walked(calls).result, 'notConfirmed', message)
+  assert.equal(walked(own => [slip(opaque), ...own], []).result, 'notConfirmed')
+  const other = manualWalk()
+  other.conversations[3] = { ...other.conversations[3], hygiene: { passed: false, failures: ['tools-known', 'privacy-no-session'], notes: [] } }
+  other.turns.at(-1).tools.unshift(slip(`[opaque:${sha(long).slice(0, 16)}]`))
+  assert.ok(evaluateWalk({ ...other, connectorTools: tools }).reasons.includes('conversation 4: privacy-no-session'))
+  assert.deepEqual(mistypedToolCalls([{ index: 1, tools: [] }], tools), [])
 })

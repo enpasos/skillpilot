@@ -355,6 +355,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         var offered = new ArrayList<JsonNode>();
         state.path("frontier").forEach(offered::add);
         assertThat(offered).as("unfinished course, current progress %s", state.path("progress")).isNotEmpty();
+        // Up to 17 goals are on offer at once; with their whole lesson texts the host could not show the context.
+        assertThat(state.path("frontier").toString().length()).as("goals on offer, for the choice only").isLessThan(20_000);
         var choice = autoPilot ? offered.stream().filter(option -> option.path("autopilotChoice").asBoolean()).findFirst()
                 .orElseThrow(() -> new AssertionError("AutoPilot choice missing: " + stateSummary(offered))) : offered.getFirst();
         String id = choice.path("id").asText();

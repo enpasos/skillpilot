@@ -52,6 +52,8 @@ export const MODES = { manual: false, autopilot: true }
 export const CARD_RATING = 'known'
 const MAX_CARDS = 20
 export const DEFAULT_MAX_LOAD = 13
+/** Share of the host's usage limit at which a run stops by itself. A higher one is the owner's decision for that run. */
+export const DEFAULT_USAGE_LIMIT = 0.9
 const MAX_PARALLEL = 6
 const USAGE = 'Usage: node scripts/claude_block_walkthrough.mjs check [--block ID|LABEL]'
   + ' | run --block ID|LABEL [--mode manual|autopilot|both] [--model ID] [--learner-model ID] [--claude-bin PATH] [--out-dir tmp/PATH] [--no-evidence]'
@@ -215,15 +217,23 @@ const tableCells = text => String(text ?? '')
   .replace(/\\begin\{array\}\s*\{[lcr|\s]*\}/gu, '').replace(/\\hline\b/gu, '')
   .replace(/^[ \t]*\|(.*)\|[ \t]*$/gmu, (_, row) => /^[\s:|-]*$/u.test(row) ? '' : row.replaceAll('|', ''))
 
-const normalizeMath = text => tableCells(text)
+// A matrix written as nested lists, "[[1, 0], [2, 3]]", or in one bracket, "[1 0; 2 3]": its rows as in a TeX matrix.
+// Only entries without brackets qualify.
+const listedMatrices = text => text.replace(/\[\s*(\[[^[\]]+\](?:\s*,\s*\[[^[\]]+\])*)\s*\]/gu, (_, rows) =>
+  [...rows.matchAll(/\[([^[\]]+)\]/gu)].map(row => row[1].split(',').join(' & ')).join(' \\\\ '))
+  .replace(/\[([^[\];$\\]+(?:;[^[\];$\\]+)+)\]/gu, (_, rows) => rows.split(';').map(row => row.split(',').join(' & ')).join(' \\\\ '))
+
+const normalizeMath = text => listedMatrices(tableCells(text))
   .replace(/\\(?:begin|end)\{[a-z*]+\}/gu, '')
   .replace(/\\(?:mathbf|mathbb|boldsymbol|vec|mathrm|text|left|right|displaystyle|bigl|bigr|Bigl|Bigr)\b/gu, '')
   .replace(/\\cdot/gu, '·').replace(/\\(?:,|;|!| |quad|qquad)/gu, '').replace(/[−–]/gu, '-').replace(/&/gu, '')
   .replace(/\\(ge|le|ne)(?![a-z])/gu, (_, name) => `\\${name}q`)
+  .replace(/\\(dim|det|cos|sin|exp|log|ln|max|min)(?![a-z])/gu, '$1').replace(/([a-z])\*{0,2}\u0302/giu, '\\hat$1').replace(/‖/gu, '\\|')
   .replace(/[{}$\s*]/gu, '').toLowerCase()
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐᵀᴴᵏ]+/gu, group => `^${[...group].map(char => SUPERSCRIPTS[char]).join('')}`)
   .replace(/[₀₁₂₃₄₅₆₇₈₉ₙₘᵢⱼₖ]+/gu, group => `_${[...group].map(char => SUBSCRIPTS[char]).join('')}`)
   .replace(/[ℝℂ≥≤≠∩∪×∈⊆→∞√⋅λμσςθπαβωφ]/gu, char => UNICODE_MATH[char])
+  .replace(/·(?=[a-z])|(?<=[a-z])·/gu, '')
 
 /** The distinct formulas of a text, normalized; a system counts line by line; trivial ones (a symbol or number) say nothing. */
 export function mathSnippets(text) {
@@ -376,6 +386,8 @@ function reportedScores(text, maxPoints) {
       const before = prefix.replace(/[()]/gu, ' ')
       const suffix = clause.slice(match.index + match[0].length, matches[i + 1]?.index)
       const after = suffix.replace(/[()]/gu, ' ')
+      // "Du hast jetzt 42 von 160 Lernzielen" counts progress in the course, not marks.
+      if (!/(?:Punkt|point)/iu.test(match[0]) && /^\s*(?:[a-zäöüß]+(?:e|en|er)\s+)?(?:(?:Lern|Teil)?ziele?n?|(?:Pflicht|Abschluss|Teil)?prüfung(?:en)?|Abschlussaufgaben?|Bausteine?n?|(?:Lern)?karten?|(?:learning\s+)?goals?|exams?|(?:building\s+)?blocks?|(?:flash)?cards?)\b/iu.test(after)) continue
       const explicit = /(?:Gesamt|insgesamt|Ergebnis|Bewertung|Punktzahl|Punkte|Summe|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
       // An equation in the explanation can have the same denominator as the point scale.
       if (!explicit && /[=<>≠≤≥]\s*$/u.test(before)) continue
@@ -1122,7 +1134,7 @@ export class WalkthroughBackend extends BackendClient {
 }
 
 /** Keep an approaching host limit out of the next conversation. The current turn still has to pass all checks. */
-export function usageMonitor(log) {
+export function usageMonitor(log, stopAt = DEFAULT_USAGE_LIMIT) {
   let stopRequested = false
   let overage = false
   return {
@@ -1136,7 +1148,7 @@ export function usageMonitor(log) {
       if (stopRequested || !['allowed_warning', 'rejected'].includes(status)) return
       const fraction = Number.isFinite(utilization) && utilization >= 0 && utilization <= 1 ? utilization : null
       const threshold = Number.isFinite(surpassedThreshold) && surpassedThreshold <= 1 ? surpassedThreshold : null
-      stopRequested = status === 'rejected' || fraction === null || fraction >= 0.9 || threshold >= 0.9
+      stopRequested = status === 'rejected' || fraction === null || fraction >= stopAt || threshold >= stopAt
       const window = /^[a-z_]+$/u.test(rateLimitType ?? '') ? rateLimitType : 'unknown'
       const used = fraction === null ? 'unknown' : (100 * fraction).toFixed(1) + '%'
       const reset = Number.isFinite(resetsAt) ? resetsAt : 'unknown'

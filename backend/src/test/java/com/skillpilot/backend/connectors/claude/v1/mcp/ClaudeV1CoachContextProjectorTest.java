@@ -11,6 +11,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.ai.GoalEvidenceGuidance;
 import com.skillpilot.backend.ai.CoachStateProjection;
 import com.skillpilot.backend.ai.OrientationPurposeGuidance;
@@ -1328,6 +1329,26 @@ class ClaudeV1CoachContextProjectorTest {
                 null,
                 null,
                 false);
+    }
+
+    /** A goal on offer shows what it is about; its whole lesson text comes with the active goal (21 December 2026). */
+    @Test
+    void aGoalOnOfferCarriesItsLeadSentenceInsteadOfTheWholeLessonText() {
+        String lesson = " Zuerst schaust du dir die Zeilen an.\n\n" + "Danach folgt ein langes Beispiel. ".repeat(40);
+        String lead = "Die lernende Person kann $A = Q.\\ R$ für z. B. Dreiecksmatrizen, d. h. einfache Fälle, bzw. ihre Umkehrung angeben und begründen.";
+        assertEquals(lead, CoachGoalOffer.choiceDescription(lead + lesson));
+        String typeset = "Die lernende Person kann \\(\\mathbf{x} = \\ldots . \\) bestimmen und das Ergebnis prüfen.";
+        assertEquals(typeset, CoachGoalOffer.choiceDescription(typeset + lesson));
+        String open = "Die lernende Person kann die folgenden drei Schritte ausführen und begründen:";
+        assertEquals(open, CoachGoalOffer.choiceDescription(open + "\n\n" + lesson));
+        String brief = "Winkel im Bogenmaß verstehen. Und anwenden.";
+        assertEquals(brief, CoachGoalOffer.choiceDescription(brief));
+        for (String note : List.of(" Diese Vorbereitung hilft dir beim Kursziel „Extremstellen nachweisen“.",
+                " This preparation helps you with the course goal “Prove extrema”.")) {
+            assertEquals(lead + note, CoachGoalOffer.choiceDescription(lead + lesson + note));
+            assertEquals(brief + note, CoachGoalOffer.choiceDescription(brief + note));
+        }
+        assertNull(CoachGoalOffer.choiceDescription(null));
     }
 
     private FrontierGoal goal(String id, List<String> tags) {

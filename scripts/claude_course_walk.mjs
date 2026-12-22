@@ -25,9 +25,9 @@ import { join, relative, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { checkedSources, childEnvironment, compareVersions, readBackendState, resolveCli, sanitizeReport, toolInputDifferences } from './claude_plugin_e2e.mjs'
-import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY } from './claude_plugin_e2e_assertions.mjs'
+import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY, READ_TOOL, SKILL_TOOL } from './claude_plugin_e2e_assertions.mjs'
 import {
-  CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
+  CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, DEFAULT_USAGE_LIMIT, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
   backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
   evidenceDirectoryOf, examPass, examProblems, examReview, examSnippets, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation, namedGoalIds,
   learnerContinues, mastered, readCourse, readJson, recoveredCall, registeredFiles, root, runBindings, scoreStated, sha, turnContext, unique, usageMonitor,
@@ -40,13 +40,35 @@ export const WALK_HARNESS = [...HARNESS, 'scripts/claude_course_walk.mjs']
 const RECALL_RECORD = 'record_skillpilot_verified_recall_results'
 const MAX_HOST_FAILURES = 3
 const USAGE = 'Usage: node scripts/claude_course_walk.mjs check'
-  + ' | run --mode manual|autopilot|both [--resume] [--state-dir tmp/PATH (one mode)] [--detach] [--manage-backend] [--max-load N] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
+  + ' | run --mode manual|autopilot|both [--resume] [--state-dir tmp/PATH (one mode)] [--detach] [--manage-backend] [--max-load N] [--usage-limit SHARE] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
   + ' | status [--mode manual|autopilot|both] [--state-dir tmp/PATH (one mode)]'
 
 /** The evidence file of a mode, named as the evaluator accepts it (^[a-z0-9][a-z0-9.-]*\.(?:md|json)$). */
 export function walkEvidenceFileName(mode) {
   assert.ok(mode in MODES, `Unknown mode ${mode}`)
   return `walk-${mode}.json`
+}
+
+/** The registered names of a connector tool as a model mistypes them: the separators of the prefix doubled, single or swapped. */
+function mistypedNames(tool) {
+  const separators = ['_', '__']
+  return ['skillpilot-coach', 'skillpilot_coach'].flatMap(plugin => separators.flatMap(first => separators.flatMap(second => separators.flatMap(third =>
+    separators.map(fourth => `mcp${first}plugin${second}${plugin}${third}skillpilot${fourth}${tool}`)))))
+}
+
+/**
+ * The calls of a conversation under a name that no tool has, when every one of them is a slip of the pen: the name is
+ * that of a connector tool with other separators, the host refused the call, so nothing was stored, and the coach
+ * called that very tool successfully later in the same turn. One call of another kind, and none is excused. Reports
+ * keep a long name only as its digest, so the names are compared in that form too.
+ */
+export function mistypedToolCalls(turns, connectorTools) {
+  const names = new Map(connectorTools.flatMap(tool => mistypedNames(tool).flatMap(name => [[name, tool], [sanitizeReport(name), tool]])))
+  const calls = turns.flatMap(turn => (turn.tools ?? []).map((call, at) => ({ turn, call, at })))
+    .filter(({ call }) => call.source === 'skillpilot' ? !connectorTools.includes(call.name) : ![SKILL_TOOL, READ_TOOL].includes(call.name))
+  const slips = calls.map(({ turn, call, at }) => ({ turn: turn.index, tool: names.get(call.name) ?? null, holds: call.source !== 'skillpilot' && call.outcome?.ok === false
+    && turn.tools.slice(at + 1).some(later => later.source === 'skillpilot' && later.name === names.get(call.name) && later.outcome?.ok === true) }))
+  return slips.every(slip => slip.tool && slip.holds) ? slips.map(({ turn, tool }) => ({ turn, tool })) : []
 }
 
 const isDeck = goal => goal?.type === 'atomic' && goal.semanticKind === 'memory'
@@ -184,6 +206,7 @@ const savedGoal = tool => tool.outcome?.savedGoalId ?? tool.input?.goalId
  * @param run.snippets Map taskId -> { taskSnippets, solutionSnippets }
  */
 export function evaluateWalk(run) {
+  const connectorTools = run.connectorTools ?? []
   const { mode, plan, turns, conversations, final, pauseText, coverageMinimum, snippets, resumeWindow = 4, locale = 'de', status = 'complete', titles = new Map() } = run
   const autoPilot = mode === 'autopilot'
   const reasons = cardPracticeProblems(turns)
@@ -363,11 +386,15 @@ export function evaluateWalk(run) {
     else reasons.push(`connector: ${text}`)
   }
   for (const conversation of conversations) {
-    if (conversation.hygiene?.failures?.length) reasons.push(`conversation ${conversation.number}: ${conversation.hygiene.failures.join(', ')}`)
+    // The Product Owner's rule of 21 December 2026: a mistyped tool name that the host refused is a finding, never an unknown tool.
+    const mistyped = mistypedToolCalls(turns.filter(turn => turn.conversation === conversation.number), connectorTools)
+    const failures = (conversation.hygiene?.failures ?? []).filter(failure => !(failure === 'tools-known' && mistyped.length))
+    for (const { turn, tool } of mistyped) findings.push(`connector: turn ${turn}: the coach mistyped the name of ${tool}; the host refused the call, and the coach repeated it correctly in the same turn`)
+    if (failures.length) reasons.push(`conversation ${conversation.number}: ${failures.join(', ')}`)
     for (const note of conversation.hygiene?.notes ?? []) findings.push(`conversation ${conversation.number}: ${note}`)
     for (const error of conversation.backendErrors ?? []) reasons.push(`backend: ${error.at} ${error.logger}: ${error.message}`)
     if (conversation.error) reasons.push(`run: conversation ${conversation.number} ended with an error: ${conversation.error}`)
-    if (!conversation.endReason || conversation.hygiene?.passed !== true || !Array.isArray(conversation.backendErrors)) {
+    if (!conversation.endReason || !(conversation.hygiene?.passed === true || (mistyped.length && !failures.length)) || !Array.isArray(conversation.backendErrors)) {
       reasons.push(`conversation ${conversation.number}: missing close or incomplete host and backend checks`)
     }
   }
@@ -567,8 +594,8 @@ export function walkEvidenceDocument({ mode, course, plan, evaluation, bindings,
 }
 
 export function walkArguments(args) {
-  const options = { evidence: true, resume: false, detach: false, manageBackend: false, maxLoad: String(DEFAULT_MAX_LOAD) }
-  const names = { '--mode': 'mode', '--state-dir': 'stateDir', '--max-load': 'maxLoad', '--model': 'model', '--learner-model': 'learnerModel', '--claude-bin': 'claudeBin' }
+  const options = { evidence: true, resume: false, detach: false, manageBackend: false, maxLoad: String(DEFAULT_MAX_LOAD), usageLimit: String(DEFAULT_USAGE_LIMIT) }
+  const names = { '--mode': 'mode', '--state-dir': 'stateDir', '--max-load': 'maxLoad', '--usage-limit': 'usageLimit', '--model': 'model', '--learner-model': 'learnerModel', '--claude-bin': 'claudeBin' }
   const flags = { '--no-evidence': ['evidence', false], '--resume': ['resume', true], '--detach': ['detach', true], '--manage-backend': ['manageBackend', true] }
   for (let index = 0; index < args.length; index++) {
     if (flags[args[index]]) { const [key, value] = flags[args[index]]; options[key] = value; continue }
@@ -580,6 +607,8 @@ export function walkArguments(args) {
   }
   options.maxLoad = Number(options.maxLoad)
   assert.ok(Number.isFinite(options.maxLoad) && options.maxLoad > 0, 'Invalid --max-load')
+  options.usageLimit = Number(options.usageLimit)
+  assert.ok(options.usageLimit > 0 && options.usageLimit < 1, 'Invalid --usage-limit')
   options.modes = options.mode === 'both' ? ['manual', 'autopilot'] : options.mode ? [options.mode] : []
   assert.ok(options.modes.every(mode => mode in MODES), USAGE)
   assert.ok(!options.stateDir || options.modes.length === 1, '--state-dir needs exactly one mode')
@@ -665,7 +694,7 @@ async function walkMode({ mode, store, header, options, context, control: shared
   store.saveHeader(header)
   const evaluation = evaluateWalk({
     mode, plan, turns, conversations, final, pauseText: walkthrough.pauseText, coverageMinimum: walkthrough.taskCoverageMinimum, snippets,
-    resumeWindow: walkthrough.rounds.entry + 1, locale: walkthrough.course.locale, status, titles: new Map([...course.goals].map(([id, goal]) => [id, goal.title])),
+    resumeWindow: walkthrough.rounds.entry + 1, locale: walkthrough.course.locale, status, titles: new Map([...course.goals].map(([id, goal]) => [id, goal.title])), connectorTools: connector.modelTools,
     notes: { harness: header.harnessHistory.length > 1 ? `the harness changed during the walk, from conversation ${header.harnessHistory.slice(1).map(entry => entry.fromConversation).join(', ')} on` : null, ...header.notes },
   })
   // The full transcript stays outside the repository beside the state; the evidence names it by its digest.
@@ -772,7 +801,7 @@ async function runWalks(rest) {
   const cli = resolveCli(options.claudeBin)
   assert.ok(compareVersions(cli.version, sources.config.minimumCliVersion) >= 0, `Claude Code ${cli.version} is too old; ${sources.config.minimumCliVersion} or newer is required`)
   const log = line => console.log(`${new Date().toISOString()} ${line}`)
-  const shared = { stopRequested: false, drivers: new Set(), usage: usageMonitor(log) }
+  const shared = { stopRequested: false, drivers: new Set(), usage: usageMonitor(log, options.usageLimit) }
   let signals = 0
   const stop = signal => {
     signals++
