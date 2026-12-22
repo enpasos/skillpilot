@@ -4,16 +4,16 @@ Die Aufnahmevorbereitung ist automatisierbar; eine echte Aufnahme in ChatGPT
 und die abschließende menschliche Freigabe bleiben eigene Nachweise.
 Das historische Video für 1.0.0 wird weder überschrieben noch wiederverwendet.
 
-Für den lokalen Kandidaten **1.2.3** stehen Rollout, Hostabnahme und Aufnahme
-aus. Die Git-Beta erschien am 29. November als 1.2.2. Bei der letzten
+Der Kandidat **1.2.3** läuft in der Produktion und ist seit dem 21. Dezember
+2026 in der Git-Beta. Hostabnahme und Aufnahme stehen aus. Bei der letzten
 Portalbeobachtung am 4. Dezember lag dort ein Entwurf für 1.2.1.
-Für die Aufnahme braucht es den ausgerollten Kandidaten, einen frischen Webchat
-mit Schreibberechtigung und die vorbereiteten Beispieldaten der Reviewfälle.
-Den Zugangsweg für die prüfende Person legt der Product Owner noch fest.
+Für die Aufnahme braucht es einen frischen Webchat mit Schreibberechtigung.
+Die Beispieldaten legt der Aufnahmelauf selbst an und löscht sie wieder.
+Die prüfende Person nutzt den [Prüf-Login](review-login.md), nicht diesen Weg.
 
 ## Inhalt
 
-Fünf Kapitel zeigen ausschließlich ChatGPT im Webbrowser:
+Sechs Kapitel zeigen ausschließlich ChatGPT im Webbrowser:
 
 | Kapitel | Sichtbarer Nachweis |
 | --- | --- |
@@ -25,13 +25,29 @@ Fünf Kapitel zeigen ausschließlich ChatGPT im Webbrowser:
 | D1 | Gemeinsamer Tagesplan für Mathematik und Physik, Weiterlernen und ausdrücklicher Fachwechsel |
 
 Der reguläre SkillPilot-Knopf „Lernen mit ChatGPT starten“ öffnet die
-Desktop-App. Für einen bereits eingerichteten Web-Testchat lässt sich die
-frisch vorbereitete Startnachricht im manuellen Start von SkillPilot kopieren
-und mit ausgewähltem Coach senden. Die Web-Aufnahmevorlage nennt im Titel
-und im Sprecherauftrag noch 1.2.1 und enthält Selektoren des früheren
-Webstarts. Für die Aufnahme Titel und Sprecherauftrag auf 1.2.3 setzen,
-den Übergang im Aufnahmeprofil erproben und die Selektoren auf den belegten Ablauf abstimmen.
-Die Startnachricht während der Aufnahme ausblenden.
+Desktop-App. Im Browser zeigt die Aufnahme deshalb den manuellen Weg: Sie
+startet in SkillPilot, öffnet „Der Chat öffnet sich nicht?“, liest dort die
+vollständige Startnachricht und setzt sie unverändert in einen neuen Webchat
+ein. Vor dem Absenden prüft der Recorder, dass beide Texte übereinstimmen. Den
+Link in die Desktop-App unterdrückt er. Die kurzlebige Lernsession in der
+Nachricht ist im Video zu sehen; sie endet spätestens nach 24 Stunden, und ihre
+Lernperson wird nach dem Lauf gelöscht. Die Startseite nennt dabei weiterhin
+ChatGPT Desktop und sagt, dass Browser und Mobil-App noch nicht bestätigt sind.
+Vor der Aufnahme ist zu entscheiden, ob das im Video so stehen darf.
+
+Die Vorlage steht seit dem 22. Dezember 2026 auf 1.2.3. Ein Test bindet die
+Nachrichten der Lernperson in P1 bis P5 an die Falldatei `review-cases.json`.
+An diesem Tag lief der SkillPilot-Teil aller sechs Kapitel ohne sichtbaren
+Browser gegen die Produktion, bis zur gelesenen Startnachricht. Dabei zeigten
+sich ein umbenannter Startknopf und ein geändertes Format des Lernplans für D1;
+beides ist angepasst. Kein Schritt in ChatGPT ist erprobt. Am echten Client
+bleiben zu prüfen:
+
+- Eingabefeld, Stopp-Knopf, Kontoknopf und Antworttext werden gefunden.
+- Der Webchat ruft den Coach allein durch die Startnachricht auf. Muss er
+  vorher ausgewählt werden, braucht die Vorlage dafür einen eigenen Schritt.
+- Eine Rückfrage vor dem Speichern kennt die Vorlage nicht. Erscheint sie,
+  braucht jede Speicherung einen Schritt zum Zulassen.
 
 Bei der Probe für P3 den Titel des eingebetteten Kartenfensters am tatsächlichen
 ChatGPT-Client prüfen. Der Aufnahmelauf muss „Antwort zeigen“ und „Gewusst“
@@ -85,9 +101,8 @@ oder Zugangsdaten selbst bitte nicht mitteilen.
 - `review-build` erstellt frische, wegwerfbare Testlernstände über die normalen
   Web-APIs. Die aufgezeichnete Weboberfläche erzeugt jeweils die Lernsession.
   Erst deren unveränderte Startnachricht wird an ChatGPT gesendet. Die
-  Aufnahmevorlage enthält fünf Kapitel. Für die zusätzliche P1-Szene den eigenen
-  vorbereiteten Lernstand wählen und die Sitzung auf Englisch starten. P3 und
-  P5 mit den Lernschritten aus der aktuellen Fallbeschreibung aufnehmen.
+  Aufnahmevorlage enthält die sechs Kapitel der Tabelle oben. P1 läuft auf
+  Englisch und nimmt auch die Nutzungsbedingungen an.
 - Die Pipeline zeichnet den echten Browser auf, maskiert geschützte Angaben,
   prüft sichtbare Ergebnisse und erstellt englischen Sprechertext, Untertitel
   und MP4. Sprechertext und Sprachausgabe verbrauchen API-Guthaben.
@@ -101,7 +116,7 @@ nicht als echte ChatGPT-Aufnahme ausgegeben werden.
 
 ## Freigabe vor Veröffentlichung
 
-- Aktueller deployed Commit, aktueller Plugin-Entwurf und alle fünf Abläufe
+- Aktueller deployed Commit, aktueller Plugin-Entwurf und alle sechs Abläufe
   sind nachvollziehbar zugeordnet.
 - Video vollständig ansehen: lesbare Widgets, richtige Zahlen, tatsächliche
   Fortsetzung/Fachwechsel, passende Untertitel und wahrheitsgemäßer Sprechertext.

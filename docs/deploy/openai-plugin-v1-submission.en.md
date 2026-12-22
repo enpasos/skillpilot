@@ -151,11 +151,18 @@ system journal was limited to 30 days and its older entries were deleted, so
 the period for the application log holds. Since that day the nginx access log
 no longer records requests whose path carries a learner's ID.
 
+On 22 December 2026 the case runner played all eight portal cases on
+production commit `ccbe3dfddc11` with the unchanged ZIP, and all eight passed
+([results](../qa-ci/openai-portal-cases-on-production.md#results-of-22-december-2026)).
+The same day the [recording template](openai-plugin-v1-demo-video.md) was
+brought to 1.2.3 and to today's start in SkillPilot.
+
 Still open are whether the hoster's panel lists snapshots made by hand (no
 backup of the server is booked), the Product Owner's approval of the age
-wording, and the portal legal attestations. The deployment of the review login, its configuration and
-verification, host acceptance, the demo recording, portal checks, submission
-and publication also remain open.
+wording, and the portal legal attestations. The review login is deployed,
+configured and switched on; the Product Owner's sign-in check with the
+credentials is not recorded here. Host acceptance, the demo recording, portal
+checks, submission and publication also remain open.
 
 The permanent display name is **SkillPilot Coach**; the exact MCP endpoint is
 `https://mcp-openai.skillpilot.com/mcp`. Both identity and endpoint remain

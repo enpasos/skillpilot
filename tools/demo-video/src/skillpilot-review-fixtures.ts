@@ -307,7 +307,6 @@ class SkillPilotReviewApi {
       dueDate.setUTCDate(dueDate.getUTCDate() - 1);
     }
     const day = dueDate.toISOString().slice(0, 10);
-    const dueToday = day === asOf ? 1 : 0;
     const subjects = [
       { landscapeId: MATHEMATICS_CURRICULUM_ID, goalId: ORIENTATION_GOAL_ID, label: "Mathematik" },
       { landscapeId: PHYSICS_CURRICULUM_ID, goalId: PHYSICS_ORIENTATION_GOAL_ID, label: "Physik" },
@@ -354,12 +353,11 @@ class SkillPilotReviewApi {
       }
       for (const subject of subjects) {
         const plan = actualPlans.find((entry) => entry?.landscapeId === subject.landscapeId);
-        const metrics = asRecord(plan?.metrics);
+        const scope = asRecord(plan?.learningScope);
         if (!plan || !asString(plan.planId) || !Number.isSafeInteger(plan.revision) || Number(plan.revision) < 1
             || plan.stale !== false || asRecord(plan.nextEligibleGoal)?.goalId !== subject.goalId
-            || metrics?.totalPlanned !== 1 || metrics.dueThroughToday !== 1
-            || metrics.completedDueThroughToday !== 0 || metrics.openDueThroughToday !== 1
-            || metrics.dueToday !== dueToday || metrics.completedDueToday !== 0 || metrics.openDueToday !== dueToday) {
+            || scope?.kind !== "plan" || scope.targetGoalCount !== 1 || scope.achievedGoalCount !== 0
+            || !Array.isArray(scope.goalIds) || scope.goalIds.length !== 1 || scope.goalIds[0] !== subject.goalId) {
           throw new Error("Daily-plan fixture requires one unmastered due orientation goal in each valid subject plan");
         }
       }

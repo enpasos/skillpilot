@@ -628,19 +628,25 @@ and [submission testing](https://developers.openai.com/plugins/deploy/submission
 guidance.
 
 The target recording blueprint is defined in
-`scenarios/skillpilot-openai-review.template.yaml`. Its five browser chapters P2–P5 and D1
-show the supported first-party launch, context-bound orientation, a second
-goal completed through Verified Recall, complete exam evaluation, and consent-bound
-focus widening, followed by the current 1.1.0 daily-plan workflow: a compact
+`scenarios/skillpilot-openai-review.template.yaml`. Its six browser chapters P1–P5 and D1
+show an English start in the Linear Algebra course, an orientation, a goal with
+its flashcard and card check, a complete exam evaluation and consent-bound
+focus widening, followed by the daily-plan workflow: a compact
 Mathematics/Physics overview, plan continuation and an explicit subject switch.
 The five positive and three negative cases remain separate portal Testing entries in
 `docs/deploy/openai-plugin-v1-submission.md`; D1–D6 are additional regression cases.
 The D1 video chapter shows D1/D3 and continuation of the active plan goal. It
 does not prove D2's separate no-active-goal repair path or all regression cases.
-A contract test locks all five
-first-party WebGUI launches, the URL-prefilled-message and exact-session gate,
-the complete eight-answer Recall batch, the absence of any redundant app lookup, and a captured result gate
-per video chapter.
+A contract test locks all six first-party launches, the exact start message in
+the composer, the learner messages of P1 to P5 against
+`submission/review-cases.json`, the absence of any redundant app lookup, and a
+captured result gate per video chapter.
+
+SkillPilot's start button opens the desktop app. In the browser the recorder
+therefore uses the manual way of the start page: `readPreparedPrompt` reads the
+start message from its field, `fillPreparedPrompt` inserts it unchanged into a
+new ChatGPT chat, and `assertPreparedPrompt` compares both before sending. A
+click with `samePage: true` also suppresses the desktop app link.
 
 For the current operator handoff and approval checklist, see
 [`docs/deploy/openai-plugin-v1-demo-video.md`](../../docs/deploy/openai-plugin-v1-demo-video.md).
@@ -655,10 +661,9 @@ npm run demo -- validate --scenario scenarios/skillpilot-openai-review.template.
 These commands validate the recording machinery and blueprint, not a real
 ChatGPT session, the deployed plugin, or the final video. No fixture transcript
 or API-regression output may stand in for an actual ChatGPT screen recording.
-Before the next release recording, extend P3 with the actual memory-widget
-flip/rate sequence required by the current review case. Its existing script
-still jumps straight to Verified Recall; passing the local blueprint tests
-does not establish that missing main-use-case evidence.
+On 22 December 2026 the SkillPilot part of all six chapters ran headlessly
+against production, up to the start message read from the page. No step inside
+ChatGPT has been tried with this template.
 
 Before treating that template as release evidence:
 
@@ -682,7 +687,7 @@ Before treating that template as release evidence:
    preparations use public first-party endpoints. The recording launches the
    chapters in the selected blueprint through the SkillPilot WebGUI. Each click
    creates that chapter's fresh learning session, lasting up to 24 hours, and
-   passes its prepared message to ChatGPT through the product URL. The fixture
+   shows its start message, which the recorder inserts into the chat. The fixture
    code never creates a learning session or constructs a ChatGPT start URL.
    After the run it deletes every learner ID that the public CREATE endpoint
    successfully returned. There is no reset, admin backdoor, reused learner,
@@ -714,7 +719,7 @@ cd /home/enpasos/projects/skillpilot/tools/demo-video
 
 # One-time protected operator setup. Use a normal, dedicated Chromium profile,
 # log in with the review account, enable Developer Mode, make the current
-# SkillPilot Coach v1 1.1.0 draft available, and close every profile window. Do not use
+# SkillPilot Coach 1.2.3 available, and close every profile window. Do not use
 # automation or challenge-bypass flags for the login.
 mkdir -p /home/enpasos/projects/skillpilot/tools/demo-video/secrets/chatgpt-login-profile
 chmod 700 /home/enpasos/projects/skillpilot/tools/demo-video/secrets
@@ -759,14 +764,14 @@ closed private Chromium profile, opens that snapshot headfully with a fixed
 1440x900 Playwright viewport for a read-only ChatGPT new-chat preflight, and
 verifies the authenticated new-chat composer. The recorder then reuses the
 same snapshot and deletes it afterward. It does not open the app lookup or add
-an app chip: ChatGPT invokes SkillPilot Coach v1 from the first-party prepared
-message itself. The visible context-grounded tool response after sending is the
+an app chip: the template expects ChatGPT to invoke SkillPilot Coach from the
+start message itself, which has not been tried with 1.2.3. The visible context-grounded tool response after sending is the
 review evidence for that invocation.
 For each chapter the recorder compares the normalized visible composer text
-with the `prompt` value observed on the first-party WebGUI navigation and
+with the start message read from the SkillPilot page and
 separately requires the exact unchanged 43-character `learningSessionId`.
-It sends nothing if either check fails and never fills, reconstructs, or repairs
-that session message.
+It inserts that message unchanged, sends nothing if either check fails, and
+never reconstructs or repairs it.
 Sensitive values are read directly from the private file and passed only
 through explicit in-memory interfaces. Chromium and FFmpeg receive a minimal
 allow-listed environment.

@@ -176,12 +176,20 @@ seine älteren Einträge wurden gelöscht. Damit gilt ihre Frist für das
 Protokoll der Anwendung. Seit diesem Tag hält das Zugriffsprotokoll von nginx
 keine Anfrage mehr fest, deren Pfad die ID einer Lernperson trägt.
 
+Am 22. Dezember 2026 spielte der Fall-Runner alle acht Portalfälle auf dem
+Produktionscommit `ccbe3dfddc11` mit dem unveränderten ZIP, und alle acht
+bestanden
+([Ergebnisse](../qa-ci/openai-portal-cases-on-production.md#results-of-22-december-2026)).
+Am selben Tag wurde die [Aufnahmevorlage](openai-plugin-v1-demo-video.md) auf
+1.2.3 und auf den heutigen Start in SkillPilot gebracht.
+
 Offen sind die Frage, ob der Kundenbereich des Hosters von Hand angelegte
 Snapshots zeigt (eine Sicherung des Servers ist nicht gebucht), die Freigabe
 des Wortlauts zum Alter durch den Product Owner und die rechtlichen
-Bestätigungen im Portal. Auch das Deployment des
-Prüf-Logins, seine Einrichtung und Prüfung, Hostabnahme, Demoaufnahme,
-Portalprüfung, Einreichung und Veröffentlichung stehen aus.
+Bestätigungen im Portal. Der Prüf-Login ist ausgerollt, eingerichtet und
+eingeschaltet; die Anmeldeprobe des Product Owners mit den Zugangsdaten ist
+hier nicht festgehalten. Auch Hostabnahme, Demoaufnahme, Portalprüfung,
+Einreichung und Veröffentlichung stehen aus.
 
 Der dauerhafte Name ist **SkillPilot Coach**; der exakte MCP-Endpunkt ist
 `https://mcp-openai.skillpilot.com/mcp`. Identität und Endpunkt bleiben über

@@ -303,6 +303,26 @@ the same day in the tool order of the case file (`codeModeExecs` 6 and 5, all
 in the first turn); P2 read every context with its `learningSessionId` this
 time.
 
+## Results of 22 December 2026
+
+Production commit `ccbe3dfddc11` (`"dirty": false`), the unchanged submission
+ZIP (SHA-256
+`2c55fa8d9aff4d3a8d974027f24622e46c829eef80f668598e7cfdf9f998a08c`), Codex CLI
+0.179.0 with its default model and `COACH_REASONING_EFFORT=medium`: the case
+runner passed eight of eight cases. Every call succeeded, N1 to N3 called no
+tool, every sample was deleted and every CLI session removed. The cases ran in
+three groups (N1 to N3, then P1 and P4 beside P2, P3 and P5). The separate
+sample check was not run that day.
+
+P2, P4 and P5 kept the tool order of the case file. Two cases differ from it:
+
+- P1 also rendered the image of the next goal after the save, as on
+  21 December.
+- P3 read the unit card check again in the two turns after its start, and read
+  the context once more after the save. The check was recorded once.
+
+This is a model replay and no host acceptance.
+
 ## Related documents
 
 - [Automated OpenAI dialog regression (DE)](openai-dialog-regression.md):

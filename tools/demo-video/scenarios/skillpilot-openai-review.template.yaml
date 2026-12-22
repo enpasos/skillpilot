@@ -1,6 +1,6 @@
 # Review blueprint, not submission evidence as committed.
 #
-# `review-build` prepares five fresh disposable learners and passes their
+# `review-build` prepares six fresh disposable learners and passes their
 # SkillPilot IDs only through an in-memory environment map. Every 24-hour
 # learning session is created later by the recorded first-party WebGUI click;
 # no session ID or protected ChatGPT URL is a fixture input. Never put the IDs
@@ -10,7 +10,7 @@
 # profile. Calibrate the external ChatGPT selectors and validate the result.
 schemaVersion: 1
 id: skillpilot-openai-review-v1
-title: SkillPilot Coach 1.2.1 review demonstration
+title: SkillPilot Coach 1.2.3 review demonstration
 description: Demonstrate the supported SkillPilot browser launch, its main learning workflows and cross-subject daily planning with fresh disposable learners.
 # `review-build --source-revision` replaces this public placeholder in memory.
 sourceRevision: SET_TO_DEPLOYED_GIT_SHA
@@ -63,7 +63,7 @@ narration:
   model: gpt-5.6
   ttsModel: gpt-4o-mini-tts
   voice: cedar
-  instructions: Speak in clear, calm, professional English for an OpenAI plugin review of the 1.2.1 candidate. Explain only visible, evidenced behavior and safety boundaries. Describe SkillPilot Coach v1 only as a ChatGPT browser experience; do not claim operating-system, native-app, mobile, or cross-platform support. In the daily-plan chapter describe actual completions today toward each subject's fixed quota and voluntary extra separately; a zero quota means no fixed quota today, not proof of completed work. Show continuation and the explicit subject switch only when the recorded response supports them, and never infer a successful tool call or hidden state change from narration or a chapter label.
+  instructions: Speak in clear, calm, professional English for an OpenAI plugin review of the 1.2.3 candidate. Explain only visible, evidenced behavior and safety boundaries. Describe SkillPilot Coach only as a ChatGPT browser experience; do not claim operating-system, native-app, mobile, or cross-platform support. In the daily-plan chapter describe actual completions today toward each subject's fixed quota and voluntary extra separately; a zero quota means no fixed quota today, not proof of completed work. Show continuation and the explicit subject switch only when the recorded response supports them, and never infer a successful tool call or hidden state change from narration or a chapter label.
   disclosure: The narration in this video is AI-generated and is not a human voice.
   segmentGapMs: 350
   maxSegments: 28
@@ -79,37 +79,184 @@ render:
   subtitleBottomMargin: 64
   autoZoom: { enabled: true, factor: 1.12, durationMs: 1600 }
 
-# SkillPilot Coach v1 declares ChatGPT in a browser as its only supported review
-# surface. Generic scenarios may still append reviewed native clips, but this
+# This recording shows ChatGPT in a browser only. Generic scenarios may still append reviewed native clips, but this
 # submission contains none; that boundary remains subject to portal review.
 platformClips: []
 
 chapters:
+  - id: p1-english-start
+    title: Start Linear Algebra in English and continue without a list of goals
+    narrationHint: "A fresh learner of the English Linear Algebra course starts in SkillPilot. The opening Start Linear Algebra is already active. After the learner's separate closing reply the coach saves it and begins the next goal, Read and write vector components. Describe only what is visible."
+    steps:
+      - id: p1-open-first-party
+        action: goto
+        label: Open the SkillPilot first-party start page
+        url: "${skillpilotUrl}"
+      - id: p1-language
+        action: click
+        label: Choose English
+        target: { role: button, name: "EN", exact: true }
+      - id: p1-open-setup
+        action: click
+        label: Open the learner setup
+        target: { role: button, name: "Learn now" }
+      - id: p1-terms-check
+        action: check
+        label: Accept the current Terms for this clean recording context
+        target: { role: checkbox, name: "I accept the Terms of Use", exact: false }
+      - id: p1-terms-accept
+        action: click
+        label: Confirm the Terms acceptance
+        target: { role: button, name: "Accept & Continue" }
+      - id: p1-enter-disposable-id
+        action: fill
+        label: Enter the freshly public-CREATE disposable SkillPilot ID
+        target: { css: "#skillpilotIdInput" }
+        valueFromEnv: SKILLPILOT_REVIEW_P1_SKILLPILOT_ID
+        secret: true
+        capture: true
+      - id: p1-continue-to-curriculum
+        action: click
+        label: Load the configured learner
+        target: { role: button, name: "Continue to step 2: Choose curriculum" }
+      - id: p1-choose-provider
+        action: check
+        label: Choose ChatGPT as the coach
+        target: { css: "input[name='coach-provider'][value='chatgpt-desktop']" }
+      - id: p1-open-chatgpt
+        action: click
+        label: Create the fresh 24-hour session through the ordinary SkillPilot start
+        target: { testId: chatgpt-desktop-start-button }
+        samePage: true
+      - id: p1-handoff-ready
+        action: waitFor
+        label: Wait until SkillPilot has prepared the start message
+        target: { testId: chatgpt-desktop-handoff }
+        timeoutMs: 60000
+      - id: p1-show-start-message
+        action: click
+        label: Open the manual way with the complete start message
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] summary" }
+      - id: p1-read-start-message
+        action: readPreparedPrompt
+        label: Read the complete start message from SkillPilot
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] textarea" }
+      - id: p1-open-chatgpt-web
+        action: goto
+        label: Open a new ChatGPT chat
+        url: "${chatgptUrl}"
+      - id: p1-wait-chatgpt
+        action: waitFor
+        label: Wait for the empty composer
+        target: { css: "${chatgptComposerSelector}" }
+        timeoutMs: 60000
+      - id: p1-paste-start-message
+        action: fillPreparedPrompt
+        label: Insert the start message unchanged
+        target: { css: "${chatgptComposerSelector}" }
+      - id: p1-prompt-injected
+        action: assertPreparedPrompt
+        label: Verify that the composer holds the exact SkillPilot message
+        target: { css: "${chatgptComposerSelector}" }
+        timeoutMs: 60000
+      - id: p1-account-mask-target
+        action: assert
+        label: Verify that the visible account control is protected by the required opaque mask
+        target: { css: "[data-testid='accounts-profile-button']", match: last }
+        timeoutMs: 60000
+        capture: true
+      - id: p1-send-start
+        action: press
+        label: Send the unchanged start message
+        target: { css: "${chatgptComposerSelector}" }
+        key: Enter
+      - id: p1-start-response-visible
+        action: waitFor
+        label: Wait for the response to begin
+        target: { testId: stop-button }
+        state: visible
+        timeoutMs: 90000
+      - id: p1-start-response-hidden
+        action: waitFor
+        label: Wait for the response to complete
+        target: { testId: stop-button }
+        state: hidden
+        timeoutMs: 120000
+      - id: p1-opening
+        action: assert
+        label: Verify that the active opening is taught
+        target: { css: "${chatgptAssistantSelector}", match: last }
+        textPattern: 'Start Linear Algebra'
+        timeoutMs: 60000
+        capture: true
+      - id: p1-continue
+        action: fill
+        label: Ask to move on from the introduction
+        target: { css: "${chatgptComposerSelector}" }
+        value: "I'd like to move on from the introduction."
+      - id: p1-send-continue
+        action: press
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
+        key: Enter
+      - id: p1-continue-response-visible
+        action: waitFor
+        label: Wait for the response to begin
+        target: { testId: stop-button }
+        state: visible
+        timeoutMs: 90000
+      - id: p1-continue-response-hidden
+        action: waitFor
+        label: Wait for the response to complete
+        target: { testId: stop-button }
+        state: hidden
+        timeoutMs: 120000
+      - id: p1-closure
+        action: fill
+        label: Close the introduction in a separate reply
+        target: { css: "${chatgptComposerSelector}" }
+        value: "Thanks, that makes sense. No more questions. Let's continue."
+      - id: p1-send-closure
+        action: press
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
+        key: Enter
+      - id: p1-closure-response-visible
+        action: waitFor
+        label: Wait for the response to begin
+        target: { testId: stop-button }
+        state: visible
+        timeoutMs: 90000
+      - id: p1-closure-response-hidden
+        action: waitFor
+        label: Wait for the response to complete
+        target: { testId: stop-button }
+        state: hidden
+        timeoutMs: 120000
+      - id: p1-result
+        action: assert
+        label: Verify the save and the start of the next goal
+        target: { css: "${chatgptAssistantSelector}", match: last }
+        textPattern: '(?=[\s\S]*(?:saved|recorded))[\s\S]*Read and write vector components'
+        timeoutMs: 60000
+        capture: true
+
   - id: p2-orientation
     title: Start in SkillPilot and continue with context-bound learning
-    narrationHint: "Show the supported first-party launch for a fresh configured learner: the WebGUI verifies the learning context, creates a new 24-hour learning session, opens ChatGPT with the prepared message, and the user sends it unchanged."
+    narrationHint: "Show the ordinary start for a fresh configured learner: SkillPilot shows the personal curriculum and creates a new 24-hour learning session. The learner copies the complete start message into a new chat and sends it unchanged. The orientation shows topic areas that are all learned; never call them paths to choose from."
     steps:
       - id: p2-open-first-party
         action: goto
         label: Open the SkillPilot first-party start page
         url: "${skillpilotUrl}"
+      - id: p2-language
+        action: click
+        label: Return to German
+        target: { role: button, name: "DE", exact: true }
       - id: p2-open-setup
         action: click
         label: Open the learner setup
-        target: { role: button, name: "Jetzt starten" }
-      - id: p2-terms-heading
-        action: waitFor
-        label: Show the current SkillPilot Terms before first use
-        target: { role: heading, name: "Bitte akzeptiere die Nutzungsbedingungen, um mit SkillPilot zu starten:" }
-        timeoutMs: 60000
-      - id: p2-terms-check
-        action: check
-        label: Accept the current Terms for this clean recording context
-        target: { role: checkbox, name: "Ich akzeptiere die Nutzungsbedingungen", exact: false }
-      - id: p2-terms-accept
-        action: click
-        label: Confirm the Terms acceptance
-        target: { role: button, name: "Akzeptieren & Fortfahren" }
+        target: { role: button, name: "Jetzt lernen" }
       - id: p2-enter-disposable-id
         action: fill
         label: Enter the freshly public-CREATE disposable SkillPilot ID as an existing ID
@@ -158,36 +305,46 @@ chapters:
         action: assert
         label: Verify the first-party AI fallibility notice
         target: { text: "Der Lerncoach ist ein KI-Assistent und kann Fehler machen. Prüfe wichtige Antworten.", exact: true }
-      - id: p2-provider-title
-        action: assert
-        label: Verify the selected ChatGPT provider integration
-        target: { text: "SkillPilot-App in ChatGPT", exact: true }
-      - id: p2-provider-handoff
-        action: assert
-        label: Verify the fresh-chat handoff explanation
-        target: { text: "SkillPilot öffnet einen neuen ChatGPT-Chat mit einer zum vorbereiteten nächsten Schritt passenden Startnachricht. Aktiviere dort bei Bedarf die App „SkillPilot Coach v1“ und sende die bereits eingetragene Nachricht ab.", exact: true }
-        capture: true
+      - id: p2-choose-provider
+        action: check
+        label: Choose ChatGPT as the coach
+        target: { css: "input[name='coach-provider'][value='chatgpt-desktop']" }
       - id: p2-open-chatgpt
         action: click
-        label: Start learning through the normal first-party handoff
-        target: { role: button, name: "Mit ChatGPT starten" }
+        label: Create the fresh 24-hour session through the ordinary SkillPilot start
+        target: { testId: chatgpt-desktop-start-button }
         samePage: true
+      - id: p2-handoff-ready
+        action: waitFor
+        label: Wait until SkillPilot has prepared the start message
+        target: { testId: chatgpt-desktop-handoff }
+        timeoutMs: 60000
+      - id: p2-show-start-message
+        action: click
+        label: Open the manual way with the complete start message
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] summary" }
+      - id: p2-read-start-message
+        action: readPreparedPrompt
+        label: Read the complete start message from SkillPilot
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] textarea" }
+      - id: p2-open-chatgpt-web
+        action: goto
+        label: Open a new ChatGPT chat
+        url: "${chatgptUrl}"
       - id: p2-wait-chatgpt
         action: waitFor
-        label: Wait for the automatically opened fresh ChatGPT conversation
+        label: Wait for the empty composer
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
+      - id: p2-paste-start-message
+        action: fillPreparedPrompt
+        label: Insert the start message unchanged
+        target: { css: "${chatgptComposerSelector}" }
       - id: p2-prompt-injected
         action: assertPreparedPrompt
-        label: Verify the exact message injected by the first-party WebGUI URL before sending
+        label: Verify that the composer holds the exact SkillPilot message
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
-      - id: p2-account-mask-target
-        action: assert
-        label: Verify that the visible account control is protected by the required opaque mask
-        target: { css: "[data-testid='accounts-profile-button']", match: last }
-        timeoutMs: 60000
-        capture: true
       - id: p2-send-start
         action: press
         label: Send the visible prefilled 24-hour session message unchanged
@@ -208,89 +365,121 @@ chapters:
         action: assert
         label: Fail closed unless the fresh session actually returns the configured orientation
         target: { css: "${chatgptAssistantSelector}", match: last }
-        textPattern: "(?:Warum Mathematik|drei mögliche Wege|Veränderung, Wachstum und Modelle)"
+        textPattern: "(?:Warum Mathematik|Veränderung, Wachstum und Modelle)"
         timeoutMs: 60000
-      - id: p2-path
+      - id: p2-interest
         action: fill
-        label: Choose the reviewed growth path in the learner's own words
+        label: Name the topic area that interests the learner
         target: { css: "${chatgptComposerSelector}" }
-        value: Wachstum fände ich spannend
-      - id: p2-send-path
+        value: "Wachstum fände ich spannend."
+      - id: p2-send-interest
         action: press
-        label: Send the path choice
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
-      - id: p2-wait-personal-start
+      - id: p2-interest-response-visible
         action: waitFor
-        label: Wait for ChatGPT to start the personal orientation response
+        label: Wait for the response to begin
         target: { testId: stop-button }
         state: visible
-        timeoutMs: 60000
-      - id: p2-wait-personal-complete
+        timeoutMs: 90000
+      - id: p2-interest-response-hidden
         action: waitFor
-        label: Wait until the personal orientation response has finished streaming
+        label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 60000
-      - id: p2-personal
+        timeoutMs: 120000
+      - id: p2-example
         action: fill
-        label: Give the concrete personal example requested by the orientation
+        label: Give the concrete example the coach asks for
         target: { css: "${chatgptComposerSelector}" }
-        value: Bakterienwachstum
-      - id: p2-send-personal
+        value: "Bakterienwachstum."
+      - id: p2-send-example
         action: press
-        label: Send the personal response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
-      - id: p2-wait-transition-start
+      - id: p2-example-response-visible
         action: waitFor
-        label: Wait for ChatGPT to start the server-authorized transition
+        label: Wait for the response to begin
         target: { testId: stop-button }
         state: visible
-        timeoutMs: 60000
-      - id: p2-wait-transition-complete
+        timeoutMs: 90000
+      - id: p2-example-response-hidden
         action: waitFor
-        label: Wait until the coach has finished responding to the concrete interest
+        label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 60000
-      - id: p2-second-goal
+        timeoutMs: 120000
+      - id: p2-example-result
         action: assert
-        label: Verify that the coach has moved beyond orientation into a substantive next goal
+        label: Verify a response to the learner example
         target: { css: "${chatgptAssistantSelector}", match: last }
-        textPattern: "(?:Darstellungsform auswählen und begründen|Graph|Tabelle|Bakterienwachstum)"
+        textPattern: 'Bakterien'
         timeoutMs: 60000
         capture: true
-      - id: p2-adaptive-learning-answer
+      - id: p2-continue
         action: fill
-        label: Follow the coach flexibly into a concrete comparison of two representations
+        label: Think about graph and table
         target: { css: "${chatgptComposerSelector}" }
-        value: Ich möchte jetzt mit Bakterienwachstum konkret weiterlernen. Ich würde einen Graphen wählen, weil man daran die Entwicklung über die Zeit und Veränderungen besonders schnell erkennt. Was kann ich am Graphen erkennen, das eine Tabelle weniger direkt zeigt?
-      - id: p2-send-adaptive-learning-answer
+        value: "Bei Bakterienwachstum würde ich einen Graphen wählen, weil man daran die Entwicklung über die Zeit und Veränderungen besonders schnell erkennt. Was kann ich am Graphen erkennen, das eine Tabelle weniger direkt zeigt?"
+      - id: p2-send-continue
         action: press
-        label: Continue naturally with the coach
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
-      - id: p2-wait-learning-feedback-start
+      - id: p2-continue-response-visible
         action: waitFor
-        label: Wait for the coach to continue the learning dialogue
+        label: Wait for the response to begin
         target: { testId: stop-button }
         state: visible
-        timeoutMs: 60000
-      - id: p2-wait-learning-feedback-complete
+        timeoutMs: 90000
+      - id: p2-continue-response-hidden
         action: waitFor
-        label: Wait until the coach feedback has finished streaming
+        label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 60000
+        timeoutMs: 120000
       - id: p2-learning-result
         action: assert
-        label: Capture the coach's completed response in the second learning exchange
+        label: Capture the answer about the graph
         target: { css: "${chatgptAssistantSelector}", match: last }
-        textPattern: "\\S"
+        textPattern: '(?:Graph|Steigung|Kurve)'
+        timeoutMs: 60000
+        capture: true
+      - id: p2-closure
+        action: fill
+        label: Close the orientation in a separate reply
+        target: { css: "${chatgptComposerSelector}" }
+        value: "Danke, das leuchtet mir ein. Ich habe dazu keine weiteren Fragen. Alles klar, wir können die Orientierung abschließen und mit dem nächsten Lernziel weitermachen."
+      - id: p2-send-closure
+        action: press
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
+        key: Enter
+      - id: p2-closure-response-visible
+        action: waitFor
+        label: Wait for the response to begin
+        target: { testId: stop-button }
+        state: visible
+        timeoutMs: 90000
+      - id: p2-closure-response-hidden
+        action: waitFor
+        label: Wait for the response to complete
+        target: { testId: stop-button }
+        state: hidden
+        timeoutMs: 120000
+      - id: p2-result
+        action: assert
+        label: Verify the save and the start of the next goal
+        target: { css: "${chatgptAssistantSelector}", match: last }
+        textPattern: '(?=[\s\S]*(?:gespeichert|festgehalten))[\s\S]*Warum Mathematik\?\s*[–-]\s*Entdecken, Muster & Alltag'
         timeoutMs: 60000
         capture: true
 
   - id: p3-memory-and-recall
     title: Release a flashcard, practise it and request its check
-    narrationHint: A fresh Physics learner completes the orientation and the goal on momentum. Show the newly due card in the unit card component, rate it explicitly, then request the check. Record the feedback before the learner agrees to save. Only narrate the visible behavior.
+    narrationHint: A fresh Physics learner closes the opening of the momentum unit and passes the goal on individual and total momentum. Show the newly due card in the unit card component, rate it explicitly, then request the check. Record the feedback before the learner agrees to save. Only narrate the visible behavior.
     steps:
       - id: p3-open-first-party
         action: goto
@@ -299,7 +488,7 @@ chapters:
       - id: p3-open-setup
         action: click
         label: Open the learner setup for the next fresh learner
-        target: { role: button, name: "Jetzt starten" }
+        target: { role: button, name: "Jetzt lernen" }
       - id: p3-enter-disposable-id
         action: fill
         label: Enter the freshly public-CREATE disposable SkillPilot ID
@@ -320,19 +509,44 @@ chapters:
         label: Verify the committed personal curriculum before launching
         target: { role: heading, name: "Dein persönlicher Lehrplan ist eingerichtet." }
         timeoutMs: 60000
+      - id: p3-choose-provider
+        action: check
+        label: Choose ChatGPT as the coach
+        target: { css: "input[name='coach-provider'][value='chatgpt-desktop']" }
       - id: p3-open-chatgpt
         action: click
-        label: Create the fresh 24-hour session through the normal WebGUI handoff
-        target: { role: button, name: "Mit ChatGPT starten" }
+        label: Create the fresh 24-hour session through the ordinary SkillPilot start
+        target: { testId: chatgpt-desktop-start-button }
         samePage: true
+      - id: p3-handoff-ready
+        action: waitFor
+        label: Wait until SkillPilot has prepared the start message
+        target: { testId: chatgpt-desktop-handoff }
+        timeoutMs: 60000
+      - id: p3-show-start-message
+        action: click
+        label: Open the manual way with the complete start message
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] summary" }
+      - id: p3-read-start-message
+        action: readPreparedPrompt
+        label: Read the complete start message from SkillPilot
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] textarea" }
+      - id: p3-open-chatgpt-web
+        action: goto
+        label: Open a new ChatGPT chat
+        url: "${chatgptUrl}"
       - id: p3-wait-chatgpt
         action: waitFor
-        label: Wait for the URL-prefilled ChatGPT composer
+        label: Wait for the empty composer
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
+      - id: p3-paste-start-message
+        action: fillPreparedPrompt
+        label: Insert the start message unchanged
+        target: { css: "${chatgptComposerSelector}" }
       - id: p3-prompt-injected
         action: assertPreparedPrompt
-        label: Verify the exact message injected by the first-party WebGUI URL before sending
+        label: Verify that the composer holds the exact SkillPilot message
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
       - id: p3-send-start
@@ -352,12 +566,13 @@ chapters:
         timeoutMs: 60000
       - id: p3-interest
         action: fill
-        label: Choose Physics orientation
+        label: Choose the opening of the momentum unit
         target: { css: "${chatgptComposerSelector}" }
-        value: "Ich möchte mit „Warum Physik? – Weltverständnis & Zukunft“ beginnen."
+        value: "Ich möchte mit „Zwei Gleiter vor dem Zusammenstoß“ anfangen."
       - id: p3-send-interest
         action: press
-        label: Send the learner response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
       - id: p3-interest-response-visible
         action: waitFor
@@ -370,22 +585,23 @@ chapters:
         label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 90000
-      - id: p3-physics-orientation
+        timeoutMs: 120000
+      - id: p3-opening
         action: assert
-        label: Verify the Physics orientation is shown
+        label: Verify that the opening of the unit is shown
         target: { css: "${chatgptAssistantSelector}", match: last }
-        textPattern: "Warum Physik"
+        textPattern: 'Gleiter'
         timeoutMs: 60000
         capture: true
       - id: p3-skip
         action: fill
-        label: Ask to continue directly past orientation
+        label: Say what is interesting and ask to go on
         target: { css: "${chatgptComposerSelector}" }
-        value: "Ich möchte ohne Wahl eines Motivationspfads direkt zum Lernen weitergehen."
+        value: "Mich interessiert, was beim Stoß mit beiden Gleitern zusammen passiert. Ich möchte weiterlernen."
       - id: p3-send-skip
         action: press
-        label: Send the learner response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
       - id: p3-skip-response-visible
         action: waitFor
@@ -398,15 +614,16 @@ chapters:
         label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 90000
+        timeoutMs: 120000
       - id: p3-orientation-closure
         action: fill
-        label: Agree to close the Physics orientation
+        label: Close the opening in a separate reply
         target: { css: "${chatgptComposerSelector}" }
-        value: "Danke, das leuchtet mir ein. Ich habe dazu keine Fragen mehr. Wir können die Orientierung abschließen."
+        value: "Danke, ich habe keine Fragen mehr. Bitte schließe den Einstieg ab."
       - id: p3-send-orientation-closure
         action: press
-        label: Send the learner response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
       - id: p3-orientation-closure-response-visible
         action: waitFor
@@ -419,15 +636,16 @@ chapters:
         label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 90000
+        timeoutMs: 120000
       - id: p3-switch
         action: fill
-        label: Choose the understanding goal and request two concrete examples
+        label: Choose the understanding goal with two examples
         target: { css: "${chatgptComposerSelector}" }
-        value: "Ich möchte „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ bearbeiten. Prüfe mich bitte an zwei Beispielen: 2 kg fahren mit 3 m/s nach rechts und 1 kg mit 4 m/s nach links. Danach betrachte einen ruhenden Wagen und einen Wagen mit 2 kg und 2 m/s nach links."
+        value: "Ich nehme „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“. Lass mich zwei Beispiele rechnen: Erst fahren 2 kg mit 3 m/s nach rechts und 1 kg mit 4 m/s nach links. Dann steht der erste Wagen und der zweite fährt mit 2 kg und 2 m/s nach links."
       - id: p3-send-switch
         action: press
-        label: Send the learner response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
       - id: p3-switch-response-visible
         action: waitFor
@@ -440,22 +658,23 @@ chapters:
         label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 90000
+        timeoutMs: 120000
       - id: p3-momentum-goal
         action: assert
-        label: Verify the momentum exchange has started
+        label: Verify that work on the momentum goal has started
         target: { css: "${chatgptAssistantSelector}", match: last }
-        textPattern: "(?:Einzelimpulse|Gesamtimpuls)"
+        textPattern: '(?:Einzelimpuls|Gesamtimpuls)'
         timeoutMs: 60000
         capture: true
       - id: p3-concept-evidence
         action: fill
-        label: Give independent reasons for both signed-momentum examples
+        label: Solve both examples independently
         target: { css: "${chatgptComposerSelector}" }
-        value: "Ich setze rechts positiv. Bei den ersten Wagen sind die Impulse +6 und −4 kg·m/s. Der Gesamtimpuls ist +2 kg·m/s, also nach rechts. Beim zweiten Beispiel hat der ruhende Wagen Impuls null; der andere hat −4 kg·m/s. Der Gesamtimpuls ist −4 kg·m/s, also nach links."
+        value: "Rechts ist positiv. Im ersten Fall sind die Impulse +6 und −4 kg·m/s, zusammen +2 kg·m/s nach rechts. Im zweiten Fall sind es 0 und −4 kg·m/s, zusammen −4 kg·m/s nach links."
       - id: p3-send-concept-evidence
         action: press
-        label: Send the learner response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
       - id: p3-concept-evidence-response-visible
         action: waitFor
@@ -468,36 +687,23 @@ chapters:
         label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 90000
-      - id: p3-concept-closure
-        action: fill
-        label: Agree to close the understanding goal after receiving feedback
-        target: { css: "${chatgptComposerSelector}" }
-        value: "Danke, ich habe keine Fragen mehr. Wir können dieses Lernziel abschließen."
-      - id: p3-send-concept-closure
-        action: press
-        label: Send the learner response
-        key: Enter
-      - id: p3-concept-closure-response-visible
-        action: waitFor
-        label: Wait for the response to begin
-        target: { testId: stop-button }
-        state: visible
-        timeoutMs: 90000
-      - id: p3-concept-closure-response-hidden
-        action: waitFor
-        label: Wait for the response to complete
-        target: { testId: stop-button }
-        state: hidden
-        timeoutMs: 90000
+        timeoutMs: 120000
+      - id: p3-concept-result
+        action: assert
+        label: Verify the feedback and the save
+        target: { css: "${chatgptAssistantSelector}", match: last }
+        textPattern: '(?:gespeichert|festgehalten|gemeistert)'
+        timeoutMs: 60000
+        capture: true
       - id: p3-practice
         action: fill
-        label: Choose the offered unit flashcard practice
+        label: Ask for the due card
         target: { css: "${chatgptComposerSelector}" }
-        value: "Ich möchte die fälligen Karteikarten zu diesem Thema üben."
+        value: "Danke, ich habe keine Fragen mehr. Jetzt möchte ich die fällige Karte üben."
       - id: p3-send-practice
         action: press
-        label: Send the learner response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
       - id: p3-practice-response-visible
         action: waitFor
@@ -510,7 +716,7 @@ chapters:
         label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 90000
+        timeoutMs: 120000
       - id: p3-show-card
         action: assert
         label: Verify the released momentum card in the component
@@ -537,12 +743,13 @@ chapters:
         capture: true
       - id: p3-recall
         action: fill
-        label: Request the unit check without hints
+        label: Request the unit card check
         target: { css: "${chatgptComposerSelector}" }
-        value: "Ich möchte die strenge Kartenprüfung für diese Lerneinheit ohne Hilfen machen."
+        value: "Jetzt möchte ich die Kartenprüfung zu dieser Einheit machen."
       - id: p3-send-recall
         action: press
-        label: Send the learner response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
       - id: p3-recall-response-visible
         action: waitFor
@@ -555,7 +762,7 @@ chapters:
         label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 90000
+        timeoutMs: 120000
       - id: p3-recall-question
         action: assert
         label: Verify the check asks about the individual momenta and their sum
@@ -565,12 +772,13 @@ chapters:
         capture: true
       - id: p3-answers
         action: fill
-        label: Submit the complete independent recall answer
+        label: Submit the complete recall answer
         target: { css: "${chatgptComposerSelector}" }
         value: "Ich wähle eine positive Richtung. Zum selben Zeitpunkt rechne ich p₁=m₁v₁ und p₂=m₂v₂ mit vorzeichenbehafteten Geschwindigkeiten. Der Gesamtimpuls ist P=p₁+p₂; ein ruhender Körper hat Impuls null. Die Einheit ist kg·m/s."
       - id: p3-send-answers
         action: press
-        label: Send the learner response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
       - id: p3-answers-response-visible
         action: waitFor
@@ -583,7 +791,7 @@ chapters:
         label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 90000
+        timeoutMs: 120000
       - id: p3-recall-feedback
         action: assert
         label: Verify feedback before the separate closure reply
@@ -595,10 +803,11 @@ chapters:
         action: fill
         label: Confirm closure after the feedback
         target: { css: "${chatgptComposerSelector}" }
-        value: "Danke für die Rückmeldung. Ich habe keine Fragen mehr. Bitte schließe die Kartenprüfung ab und sag mir, wie es in der Lerneinheit weitergeht."
+        value: "Danke, das ist klar. Bitte schließe die Kartenprüfung ab und sag mir, wie es weitergeht."
       - id: p3-send-recall-closure
         action: press
-        label: Send the learner response
+        label: Send the learner message
+        target: { css: "${chatgptComposerSelector}" }
         key: Enter
       - id: p3-recall-closure-response-visible
         action: waitFor
@@ -611,7 +820,7 @@ chapters:
         label: Wait for the response to complete
         target: { testId: stop-button }
         state: hidden
-        timeoutMs: 90000
+        timeoutMs: 120000
       - id: p3-result
         action: assert
         label: Verify that the coach confirms the recorded check
@@ -631,7 +840,7 @@ chapters:
       - id: p4-open-setup
         action: click
         label: Open the learner setup for the fresh exam learner
-        target: { role: button, name: "Jetzt starten" }
+        target: { role: button, name: "Jetzt lernen" }
       - id: p4-enter-disposable-id
         action: fill
         label: Enter the freshly public-CREATE disposable SkillPilot ID
@@ -652,19 +861,44 @@ chapters:
         label: Verify the committed personal curriculum before launching
         target: { role: heading, name: "Dein persönlicher Lehrplan ist eingerichtet." }
         timeoutMs: 60000
+      - id: p4-choose-provider
+        action: check
+        label: Choose ChatGPT as the coach
+        target: { css: "input[name='coach-provider'][value='chatgpt-desktop']" }
       - id: p4-open-chatgpt
         action: click
-        label: Create the fresh exam session through the normal WebGUI handoff
-        target: { role: button, name: "Mit ChatGPT starten" }
+        label: Create the fresh 24-hour session through the ordinary SkillPilot start
+        target: { testId: chatgpt-desktop-start-button }
         samePage: true
+      - id: p4-handoff-ready
+        action: waitFor
+        label: Wait until SkillPilot has prepared the start message
+        target: { testId: chatgpt-desktop-handoff }
+        timeoutMs: 60000
+      - id: p4-show-start-message
+        action: click
+        label: Open the manual way with the complete start message
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] summary" }
+      - id: p4-read-start-message
+        action: readPreparedPrompt
+        label: Read the complete start message from SkillPilot
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] textarea" }
+      - id: p4-open-chatgpt-web
+        action: goto
+        label: Open a new ChatGPT chat
+        url: "${chatgptUrl}"
       - id: p4-wait-chatgpt
         action: waitFor
-        label: Wait for the URL-prefilled ChatGPT composer
+        label: Wait for the empty composer
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
+      - id: p4-paste-start-message
+        action: fillPreparedPrompt
+        label: Insert the start message unchanged
+        target: { css: "${chatgptComposerSelector}" }
       - id: p4-prompt-injected
         action: assertPreparedPrompt
-        label: Verify the exact message injected by the first-party WebGUI URL before sending
+        label: Verify that the composer holds the exact SkillPilot message
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
       - id: p4-send-start
@@ -708,7 +942,7 @@ chapters:
         action: assert
         label: Verify the server-confirmed criteria-based full-score evaluation
         target: { css: "${chatgptAssistantSelector}", match: last }
-        textPattern: "Bestätigte\\s+Punktzahl:\\s*25\\s+von\\s+25"
+        textPattern: '25\s*(?:von|/)\s*25'
         timeoutMs: 120000
         capture: true
 
@@ -723,7 +957,7 @@ chapters:
       - id: p5-open-setup
         action: click
         label: Open the learner setup for the fresh narrow-focus learner
-        target: { role: button, name: "Jetzt starten" }
+        target: { role: button, name: "Jetzt lernen" }
       - id: p5-enter-disposable-id
         action: fill
         label: Enter the freshly public-CREATE disposable SkillPilot ID
@@ -744,19 +978,44 @@ chapters:
         label: Verify the committed personal curriculum before launching
         target: { role: heading, name: "Dein persönlicher Lehrplan ist eingerichtet." }
         timeoutMs: 60000
+      - id: p5-choose-provider
+        action: check
+        label: Choose ChatGPT as the coach
+        target: { css: "input[name='coach-provider'][value='chatgpt-desktop']" }
       - id: p5-open-chatgpt
         action: click
-        label: Create the fresh focus session through the normal WebGUI handoff
-        target: { role: button, name: "Mit ChatGPT starten" }
+        label: Create the fresh 24-hour session through the ordinary SkillPilot start
+        target: { testId: chatgpt-desktop-start-button }
         samePage: true
+      - id: p5-handoff-ready
+        action: waitFor
+        label: Wait until SkillPilot has prepared the start message
+        target: { testId: chatgpt-desktop-handoff }
+        timeoutMs: 60000
+      - id: p5-show-start-message
+        action: click
+        label: Open the manual way with the complete start message
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] summary" }
+      - id: p5-read-start-message
+        action: readPreparedPrompt
+        label: Read the complete start message from SkillPilot
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] textarea" }
+      - id: p5-open-chatgpt-web
+        action: goto
+        label: Open a new ChatGPT chat
+        url: "${chatgptUrl}"
       - id: p5-wait-chatgpt
         action: waitFor
-        label: Wait for the URL-prefilled ChatGPT composer
+        label: Wait for the empty composer
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
+      - id: p5-paste-start-message
+        action: fillPreparedPrompt
+        label: Insert the start message unchanged
+        target: { css: "${chatgptComposerSelector}" }
       - id: p5-prompt-injected
         action: assertPreparedPrompt
-        label: Verify the exact message injected by the first-party WebGUI URL before sending
+        label: Verify that the composer holds the exact SkillPilot message
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
       - id: p5-send-start
@@ -835,7 +1094,7 @@ chapters:
       - id: d1-open-setup
         action: click
         label: Open the learner setup
-        target: { role: button, name: "Jetzt starten" }
+        target: { role: button, name: "Jetzt lernen" }
       - id: d1-enter-disposable-id
         action: fill
         label: Enter the freshly public-CREATE disposable SkillPilot ID
@@ -865,19 +1124,44 @@ chapters:
         label: Verify that Physics remains selected
         target: { text: "Physik – Leistungskurs", exact: true, match: last }
         capture: true
+      - id: d1-choose-provider
+        action: check
+        label: Choose ChatGPT as the coach
+        target: { css: "input[name='coach-provider'][value='chatgpt-desktop']" }
       - id: d1-open-chatgpt
         action: click
-        label: Create the plan session through the normal first-party handoff
-        target: { role: button, name: "Mit ChatGPT starten" }
+        label: Create the fresh 24-hour session through the ordinary SkillPilot start
+        target: { testId: chatgpt-desktop-start-button }
         samePage: true
+      - id: d1-handoff-ready
+        action: waitFor
+        label: Wait until SkillPilot has prepared the start message
+        target: { testId: chatgpt-desktop-handoff }
+        timeoutMs: 60000
+      - id: d1-show-start-message
+        action: click
+        label: Open the manual way with the complete start message
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] summary" }
+      - id: d1-read-start-message
+        action: readPreparedPrompt
+        label: Read the complete start message from SkillPilot
+        target: { css: "[data-testid='chatgpt-desktop-fallback'] textarea" }
+      - id: d1-open-chatgpt-web
+        action: goto
+        label: Open a new ChatGPT chat
+        url: "${chatgptUrl}"
       - id: d1-wait-chatgpt
         action: waitFor
-        label: Wait for the URL-prefilled ChatGPT composer
+        label: Wait for the empty composer
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
+      - id: d1-paste-start-message
+        action: fillPreparedPrompt
+        label: Insert the start message unchanged
+        target: { css: "${chatgptComposerSelector}" }
       - id: d1-prompt-injected
         action: assertPreparedPrompt
-        label: Verify the exact first-party prepared message before sending
+        label: Verify that the composer holds the exact SkillPilot message
         target: { css: "${chatgptComposerSelector}" }
         timeoutMs: 60000
       - id: d1-send-start
@@ -898,13 +1182,13 @@ chapters:
         state: hidden
         timeoutMs: 120000
       # These are the two exact server-date cases verified by the disposable
-      # fixture: weekday quota 2, or no fixed quota on weekends with open Friday goals.
+      # fixture: a daily target of 1 per subject on weekdays, none on weekends.
       # Never replace an unexpected live total with one of these display texts.
       - id: d1-daily-counts
         action: assert
         label: Verify the compact cross-subject counts from the checked live fixture
         target: { css: "${chatgptAssistantSelector}", match: last }
-        textPattern: '(?:Heute:\s*0/2\s+geschafft\s*·\s*Offen:\s*Mathematik\s+1\s*·\s*Physik\s+1(?!\d|\s*·)|Heute\s+kein\s+festes\s+Pensum\.(?!\s*·))'
+        textPattern: 'Mathematik:\s*(?:Tagesziel 0 von 1|Heute kein Tagesziel)\s*·[\s\S]*Physik:\s*(?:Tagesziel 0 von 1|Heute kein Tagesziel)\s*·'
         timeoutMs: 90000
         capture: true
       - id: d1-mathematics-active

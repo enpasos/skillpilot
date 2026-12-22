@@ -34,6 +34,8 @@ const stepSchema = z.discriminatedUnion("action", [
   z.object({ ...stepBase, action: z.literal("waitFor"), target: locatorSchema, state: z.enum(["attached", "detached", "visible", "hidden"]).optional(), timeoutMs: z.number().int().positive().optional() }).strict(),
   z.object({ ...stepBase, action: z.literal("wait"), durationMs: z.number().int().nonnegative().max(120_000) }).strict(),
   z.object({ ...stepBase, action: z.literal("assert"), target: locatorSchema, state: z.enum(["attached", "visible", "hidden"]).optional(), text: z.string().optional(), textPattern: nonEmpty.optional(), timeoutMs: z.number().int().positive().optional() }).strict(),
+  z.object({ ...stepBase, action: z.literal("readPreparedPrompt"), target: locatorSchema, timeoutMs: z.number().int().positive().optional() }).strict(),
+  z.object({ ...stepBase, action: z.literal("fillPreparedPrompt"), target: locatorSchema }).strict(),
   z.object({ ...stepBase, action: z.literal("assertPreparedPrompt"), target: locatorSchema, timeoutMs: z.number().int().positive().optional() }).strict(),
   z.object({ ...stepBase, action: z.literal("screenshot"), name: nonEmpty.optional() }).strict(),
   z.object({ ...stepBase, action: z.literal("maskTarget"), target: locatorSchema }).strict(),

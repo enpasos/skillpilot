@@ -42,7 +42,7 @@ export function assertPreparedPromptContent(expectedPrompt: string, actualPrompt
     || actualSessionIds.length !== 1
     || actualSessionIds[0] !== expectedSessionIds[0]
   ) {
-    throw new Error("The URL-prefilled composer does not contain the exact first-party 43-character learning session ID");
+    throw new Error("The ChatGPT composer does not contain the exact first-party 43-character learning session ID");
   }
   const normalizedExpected = normalizedVisibleText(expectedPrompt);
   const normalizedActual = normalizedVisibleText(actualPrompt);
@@ -275,7 +275,7 @@ export class PlaywrightRecordingAdapter implements RecordingAdapter {
   }
 }
 
-async function executeStep(
+export async function executeStep(
   page: Page,
   step: DemoStep,
   scenario: DemoScenario,
@@ -308,6 +308,12 @@ async function executeStep(
         // helper injection. It returns a small WindowProxy-compatible object so
         // asynchronous launch flows can call popup.location.replace later.
         await page.evaluate(`(() => {
+          // A desktop app link (codex://) has no place in a browser recording.
+          // The page keeps its handoff, and the start message is read from it.
+          document.addEventListener("click", (event) => {
+            const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+            if (link && !/^https?:$/u.test(link.protocol)) event.preventDefault();
+          }, true);
           window.open = function demoVideoSamePageOpen(url) {
             let closed = false;
             const navigate = (target) => window.location.assign(String(target));
@@ -407,10 +413,31 @@ async function executeStep(
       });
       return { secretInput: false };
     }
+    case "readPreparedPrompt": {
+      const locator = resolveLocator(page, step.target, step.frame);
+      await locator.waitFor({
+        state: "visible",
+        ...(step.timeoutMs !== undefined ? { timeout: step.timeoutMs } : {}),
+      });
+      await locator.scrollIntoViewIfNeeded();
+      const prompt = await locator.inputValue();
+      if ((prompt.match(LEARNING_SESSION_ID_PATTERN) ?? []).length !== 1) {
+        throw new Error("The first-party start message does not contain exactly one learning session ID");
+      }
+      runtimeState.preparedChatGptPrompt = prompt;
+      return { secretInput: false };
+    }
+    case "fillPreparedPrompt": {
+      if (!runtimeState.preparedChatGptPrompt) {
+        throw new Error("No first-party start message was read for this chapter");
+      }
+      await resolveLocator(page, step.target, step.frame).fill(runtimeState.preparedChatGptPrompt);
+      return { secretInput: false };
+    }
     case "assertPreparedPrompt": {
       const expectedPrompt = runtimeState.preparedChatGptPrompt;
       if (!expectedPrompt) {
-        throw new Error("No first-party ChatGPT prompt navigation was observed for this chapter");
+        throw new Error("No first-party start message was observed for this chapter");
       }
       const locator = resolveLocator(page, step.target, step.frame);
       await locator.waitFor({
