@@ -1583,7 +1583,10 @@ Full rules: `docs/dev/documentation-guidelines.md`.
   the PDFs and diagrams `00`, `08`–`16`) are build outputs — edit the source
   chapters/JSON instead.
 - A new durable document goes into its section `index.md` **and** `mkdocs.yml`;
-  dated dossiers and generated reports go into the section index only.
+  dated dossiers and generated reports go into the section index only. A dated
+  record that no longer guides current work moves from its section index to
+  `docs/archive/index.md`; the file stays where it is, and the site search
+  leaves out every page listed there.
 - Terminology is enforced: one concept, one name (`check:terminology` names
   the replacement for retired wording).
 

@@ -47,6 +47,10 @@ const indexCoverageSpecs: IndexCoverageSpec[] = [
   },
 ]
 
+// Dated records leave their section index for the archive page, which also
+// keeps them out of the site search (scripts/mkdocs_archive_search.py).
+const archiveIndexPath = 'docs/archive/index.md'
+
 function toPosixPath(path: string): string {
   return path.split(sep).join('/')
 }
@@ -82,8 +86,10 @@ function extractMarkdownLinkTargets(markdown: string): string[] {
   return targets
 }
 
-function resolveLocalMarkdownTargets(indexAbsolutePath: string): Set<string> {
-  const markdown = readFileSync(indexAbsolutePath, 'utf8')
+function resolveLocalMarkdownTargets(
+  indexAbsolutePath: string,
+  markdown = readFileSync(indexAbsolutePath, 'utf8'),
+): Set<string> {
   return new Set(
     extractMarkdownLinkTargets(markdown)
       .map(stripMarkdownLinkTarget)
@@ -138,6 +144,17 @@ function listMarkdownFilesForSpec(spec: IndexCoverageSpec): string[] {
 }
 
 const failures: string[] = []
+const archiveMarkdown = readFileSync(resolve(repoRoot, archiveIndexPath), 'utf8')
+const archivedTargets = resolveLocalMarkdownTargets(
+  resolve(repoRoot, archiveIndexPath),
+  archiveMarkdown.split('\n').filter((line) => line.startsWith('- [')).join('\n'),
+)
+const siteNavigation = readFileSync(resolve(repoRoot, 'mkdocs.yml'), 'utf8')
+archivedTargets.forEach((file) => {
+  if (new RegExp(`[\\s:]${file.slice('docs/'.length).replace(/[.]/g, '\\.')}\\s*$`, 'm').test(siteNavigation)) {
+    failures.push(`${archiveIndexPath}: ${file} is archived and must not be in the navigation of mkdocs.yml`)
+  }
+})
 
 indexCoverageSpecs.forEach((spec) => {
   const indexAbsolutePath = resolve(repoRoot, spec.indexPath)
@@ -149,8 +166,12 @@ indexCoverageSpecs.forEach((spec) => {
   const linkedMarkdownTargets = resolveLocalMarkdownTargets(indexAbsolutePath)
   const indexedMarkdownFiles = listMarkdownFilesForSpec(spec)
   indexedMarkdownFiles.forEach((file) => {
-    if (!linkedMarkdownTargets.has(file)) {
-      failures.push(`${spec.indexPath}: missing link to ${file}`)
+    const archived = archivedTargets.has(file)
+    if (linkedMarkdownTargets.has(file) && archived) {
+      failures.push(`${file}: listed in both ${spec.indexPath} and ${archiveIndexPath}`)
+    }
+    if (!linkedMarkdownTargets.has(file) && !archived) {
+      failures.push(`${spec.indexPath}: missing link to ${file} (or list it in ${archiveIndexPath})`)
     }
   })
 })

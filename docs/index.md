@@ -68,6 +68,7 @@ The docs here are organized by intent: concept-level foundations (skill graph an
 - [Deployment documentation index](deploy/index.md)
 - [Legal and AI transparency evidence](legal/index.md)
 - [Security documentation index](security/index.md)
+- [Archive of dated reviews and earlier plans](archive/index.md)
 
 ## Contribute
 
@@ -146,6 +147,7 @@ Die Dokumentation ist nach Aufgabenbereichen gegliedert: konzeptionelle Grundlag
 - [Betriebs- und Rollout-Übersicht](deploy/index.md)
 - [Rechtliches und KI-Transparenznachweise](legal/index.md)
 - [Sicherheits- und Datenschutz-Übersicht](security/index.md)
+- [Archiv datierter Prüfungen und früherer Pläne](archive/index.md)
 
 ## Mitwirken
 
