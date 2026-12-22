@@ -4378,7 +4378,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                         : 'Für den gewählten Abschnitt ist die Vorbereitung zu diesem Lernziel nicht mehr erforderlich. Du kannst es freiwillig weiterlernen.')}
                   </p>
                 ) : null}
-                {!currentGoalHasOpenIntroduction && <GoalLesson goalId={currentGoal.id} language={localizedLanguage} />}
+                {!currentGoalHasOpenIntroduction && !currentGoal.contains?.length && <GoalLesson goalId={currentGoal.id} language={localizedLanguage} />}
                 {goalExercise && !currentGoalHasOpenIntroduction && <GoalExerciseMaterial
                   key={currentGoal.id} exercise={goalExercise} language={localizedLanguage} />}
                 <GoalFirstPartyComicAction

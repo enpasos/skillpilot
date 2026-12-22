@@ -1,0 +1,1359 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "unitId": "4c5ee925-1b2c-5301-b852-9ab30f86fc46",
+  "label": "from-random-outcomes-to-the-distribution-of-winnings",
+  "title": "Vom Zufallsergebnis zur Gewinnverteilung",
+  "taskId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+  "contentSha256": "sha256:d82c10b3361a3524554843b1a591e5515f5f4e2c2e1af6ea3d0819396c8794c3",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "turn 5: working note in English before set_skillpilot_mastery: \"All aspects shown. Save mastery.\"",
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 5 turn(s) (turn 1: ≥; turn 2: ≥; turn 8: ≥ ≤; turn 10: ≥ ²; turn 11: ≥)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "9dab61acf28ecde6a7b16761157fbf5b7da82d3a",
+    "backendBuild": "9dab61acf28ecde6a7b16761157fbf5b7da82d3a",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:acc22d98fdb5aeaae3299bec34dbfe41be265a06eeb7616b378cae0e7078bb42",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:d3385a2851ca622dbfc8a0c8d84c79e650f8c68ee11f1c391177bd62dd3146e7",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:3a68c10e1f1e9ff7d679b5f25d78c2aa25a216432cb1f4ef3d020c6344f85529",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:4b0116e8567cb9bcd8e3502b3b0087ede16f87fea8fa36b6dfb46788ac379ad4",
+      "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+      "15505229-efec-4d01-8e71-acf15f9c2424",
+      "191c67db-44a8-4f63-994a-d85e8e301194",
+      "1a25ef44-f310-4c23-9ba8-44baec60d3b0",
+      "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+      "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+      "2ae76eae-799c-463e-9ec9-82327f8209a8",
+      "3019e775-1420-510f-850b-5a29acc47a64",
+      "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+      "3fde4db5-9e92-5f3a-98e1-d386a42b9e01",
+      "4b67bed9-06da-40b2-a306-24e9e7dfd390",
+      "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f",
+      "54148506-c23f-41b8-959b-068dd194cf15",
+      "596345cd-679e-5c7b-955f-e8cb1ec81e96",
+      "5ab17678-bba7-4e6b-9aff-5a909e24d40e",
+      "5d1decb2-b01b-5c85-88fc-9fc255ff9776",
+      "624764d6-becd-5f9b-ada3-0d4f9d143073",
+      "65365dce-f33f-49d8-9516-42f75883aa86",
+      "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
+      "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+      "72b6bfa5-8e34-4029-8f85-0277207c485e",
+      "8823e26e-694c-581b-9adf-4db7db6f43c9",
+      "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10",
+      "91571d3f-3651-4477-ba21-320fc4077453",
+      "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+      "a4c2b831-02f0-5d55-a300-7823a71352c4",
+      "acbb7e26-f85f-405b-a3e5-affa6add6711",
+      "b5de0574-93ed-409c-80ee-312211420cd6",
+      "b819973b-4cad-48a4-9f7e-f74b5e75ea6c",
+      "bc1a4cba-a8a8-5e59-9f3f-1e8fe7918004",
+      "ca623958-c204-5d1b-bdd0-3f76765674cb",
+      "ca8b2e67-7d14-5baf-8404-26820fe3d548",
+      "cafd6520-c4af-4109-9863-cc49ba6fad4d",
+      "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+      "cf474eab-1379-4877-907e-58b0892ce734",
+      "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe",
+      "d825f7ce-e19b-594a-8181-eff199c21d93",
+      "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+      "ee48e811-4c9c-5080-9836-8403fc9f0810",
+      "f2e42af5-67a6-477e-82ea-e65b09cc6cb3",
+      "fe07241a-b779-5f35-a82d-7aa51ae74f42"
+    ],
+    "restoredOpenings": [],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+          "turn": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        9,
+        10
+      ],
+      "presentedInTurn": 9,
+      "taskCoverage": 1,
+      "handedInTurn": 10,
+      "evaluatedInTurn": 10,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        10
+      ],
+      "earnedPoints": 19.5,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 10,
+      "receipt": {
+        "earnedPoints": 19.5,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:3e0baf2d00deb838f47ab5954a1fdac7a92d53de33eeb91b57266698ef8e7c25",
+        "rubricRevision": "sha256:17217a7b8f381b5fed56b0381eead88d0473e7c65a941802b56813823a12ad96",
+        "fingerprint": "sha256:ed3edf437fea608eb12d293ebb9fd7bfd571d3decd5f57bdd73e8d67f6e92211",
+        "passedAt": "2026-12-22T20:58:21.993438Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "A, P(S ≥ 0) falsch: 41/64 statt richtig 40/64 = 5/8",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        11,
+        12,
+        13
+      ],
+      "nextGoalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 3,
+      "goalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 7,
+      "goalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 9,
+      "goalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 13,
+      "goalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [
+    {
+      "turn": 5,
+      "kind": "workingNote",
+      "language": "en",
+      "beforeTool": "set_skillpilot_mastery",
+      "text": "All aspects shown. Save mastery."
+    }
+  ],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "composition:de-de-gym-sekii-math-gk:structure:4c5ee925-1b2c-5301-b852-9ab30f86fc46"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "d711bc18-c27c-4739-8289-edac53dc8ba3": false,
+        "da95ab35-bac2-54f2-b38f-8b612cde8b54": false,
+        "5927ca6a-91d5-4541-84e9-833bbb2cd7df": false
+      },
+      "closingTask": {
+        "goalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "composition:de-de-gym-sekii-math-gk:structure:4c5ee925-1b2c-5301-b852-9ab30f86fc46"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "d711bc18-c27c-4739-8289-edac53dc8ba3": true,
+        "da95ab35-bac2-54f2-b38f-8b612cde8b54": true,
+        "5927ca6a-91d5-4541-84e9-833bbb2cd7df": false
+      },
+      "closingTask": {
+        "goalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "composition:de-de-gym-sekii-math-gk:structure:4c5ee925-1b2c-5301-b852-9ab30f86fc46"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "d711bc18-c27c-4739-8289-edac53dc8ba3": true,
+        "da95ab35-bac2-54f2-b38f-8b612cde8b54": true,
+        "5927ca6a-91d5-4541-84e9-833bbb2cd7df": false
+      },
+      "closingTask": {
+        "goalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+      "focusGoalIds": [
+        "composition:de-de-gym-sekii-math-gk:structure:5e2843af-e47b-5861-ac59-359948c496f7"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "d711bc18-c27c-4739-8289-edac53dc8ba3": true,
+        "da95ab35-bac2-54f2-b38f-8b612cde8b54": true,
+        "5927ca6a-91d5-4541-84e9-833bbb2cd7df": true
+      },
+      "closingTask": {
+        "goalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 19.5,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:3e0baf2d00deb838f47ab5954a1fdac7a92d53de33eeb91b57266698ef8e7c25",
+            "rubricRevision": "sha256:17217a7b8f381b5fed56b0381eead88d0473e7c65a941802b56813823a12ad96",
+            "fingerprint": "sha256:ed3edf437fea608eb12d293ebb9fd7bfd571d3decd5f57bdd73e8d67f6e92211",
+            "passedAt": "2026-12-22T20:58:21.993438Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "d711bc18-c27c-4739-8289-edac53dc8ba3": "Zufallsgrößen als Zuordnungen einführen und beschreiben",
+    "da95ab35-bac2-54f2-b38f-8b612cde8b54": "Zufallsgrößen und Verteilungen als Modellrahmen einordnen",
+    "5927ca6a-91d5-4541-84e9-833bbb2cd7df": "Zufallsgrößen beschreiben und Wahrscheinlichkeitsverteilungen in Tabellen und Diagrammen nutzen",
+    "a1bafddc-2969-5211-8e2a-58f497b47f14": "Vom Zufallsergebnis zur Gewinnverteilung",
+    "11e3cf89-9224-5894-8e4a-ae8ff5af0119": "Einfache additive Gleichungen durch Umkehraufgaben lösen",
+    "15505229-efec-4d01-8e71-acf15f9c2424": "Arithmetisches Mittel bestimmen und deuten",
+    "191c67db-44a8-4f63-994a-d85e8e301194": "Rechenvorteile mit Kommutativ- und Assoziativgesetz nutzen",
+    "1a25ef44-f310-4c23-9ba8-44baec60d3b0": "Unbegrenztheit der natürlichen Zahlen mit dem Nachfolgerprinzip begründen",
+    "2242c379-ddbb-4f03-8aed-13f49a4674e8": "Median bestimmen und mit dem arithmetischen Mittel vergleichen",
+    "2a1158e5-d4ca-51d4-860c-f43bd5a86836": "Ereignisse darstellen und Baumdiagramme nutzen",
+    "2ae76eae-799c-463e-9ec9-82327f8209a8": "Einfache Zählprinzipien in Sachsituationen anwenden",
+    "3019e775-1420-510f-850b-5a29acc47a64": "Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben",
+    "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2": "Spannweite und Quartile bestimmen und Boxplots erstellen",
+    "3fde4db5-9e92-5f3a-98e1-d386a42b9e01": "Ganze Zahlen subtrahieren",
+    "4b67bed9-06da-40b2-a306-24e9e7dfd390": "Ganze Zahlen addieren",
+    "4eeab7d5-eeb3-579b-845e-1c52ffe9e89f": "Rationale Zahlen addieren und subtrahieren",
+    "54148506-c23f-41b8-959b-068dd194cf15": "Einfache multiplikative Gleichungen unter Bereichsbedingungen lösen",
+    "596345cd-679e-5c7b-955f-e8cb1ec81e96": "Einfache proportionale Sachaufgaben mit Dreisatz lösen",
+    "5ab17678-bba7-4e6b-9aff-5a909e24d40e": "Laplace-Experimente auswerten",
+    "5d1decb2-b01b-5c85-88fc-9fc255ff9776": "Klammerterme und Rechenreihenfolge sicher auswerten",
+    "624764d6-becd-5f9b-ada3-0d4f9d143073": "Dezimalsystem als Stellenwertsystem erklären und vergleichen",
+    "65365dce-f33f-49d8-9516-42f75883aa86": "Warum Mathematik? – Entdecken, Muster & Alltag",
+    "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077": "Teilbarkeit durch 2, 3, 5 und 10 prüfen und begründen",
+    "71d43fcc-d787-4874-ae4a-2336364e9c0a": "Grundaufgaben der Prozentrechnung lösen",
+    "72b6bfa5-8e34-4029-8f85-0277207c485e": "Prozentangaben in Texten deuten und prüfen",
+    "8823e26e-694c-581b-9adf-4db7db6f43c9": "Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen",
+    "8d1bb6ce-2433-4637-94ba-3bdc35fa5b10": "Aussagen über ganze Zahlen prüfen und mit Gegenbeispielen widerlegen",
+    "91571d3f-3651-4477-ba21-320fc4077453": "Absolute und relative Häufigkeiten bestimmen und darstellen",
+    "9ef6c4fa-b97a-5d7a-86c1-96690f02d916": "Natürliche Zahlen ordnen und vergleichen",
+    "a4c2b831-02f0-5d55-a300-7823a71352c4": "Natürliche Zahlen in Primfaktoren zerlegen",
+    "acbb7e26-f85f-405b-a3e5-affa6add6711": "Diagramme kritisch interpretieren",
+    "b5de0574-93ed-409c-80ee-312211420cd6": "Problemstellungen mit ganzen Zahlen heuristisch lösen und Rechenwege dokumentieren",
+    "b819973b-4cad-48a4-9f7e-f74b5e75ea6c": "Datenverteilungen mithilfe von Kenngrößen und Boxplots vergleichen und deuten",
+    "bc1a4cba-a8a8-5e59-9f3f-1e8fe7918004": "Statistische Daten aus Sekundärquellen entnehmen",
+    "ca623958-c204-5d1b-bdd0-3f76765674cb": "Mit Größen einheitengerecht rechnen und Ergebnisse deuten",
+    "ca8b2e67-7d14-5baf-8404-26820fe3d548": "Brüche und Dezimalbrüche ineinander umwandeln",
+    "cafd6520-c4af-4109-9863-cc49ba6fad4d": "Multiplikation und ganzzahlige Division als Umkehroperationen nutzen",
+    "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c": "Empirische und theoretische Wahrscheinlichkeit unterscheiden",
+    "cf474eab-1379-4877-907e-58b0892ce734": "Natürliche Zahlen darstellen und am Zahlenstrahl verorten",
+    "d07ef7b1-8bd2-56e0-9e74-d90c3c3e02fe": "Ganze Zahlen ordnen und an der Zahlengeraden darstellen",
+    "d825f7ce-e19b-594a-8181-eff199c21d93": "Vier Grundrechenarten mit natürlichen Zahlen in Sachsituationen auswählen und prüfen",
+    "e82d8d3a-9012-5482-afe6-ab0d727a49bb": "Rechnungen mit Umkehroperationen überprüfen",
+    "ee48e811-4c9c-5080-9836-8403fc9f0810": "Rationale Zahlen multiplizieren und dividieren",
+    "f2e42af5-67a6-477e-82ea-e65b09cc6cb3": "Größen und Einheiten vergleichen und umrechnen",
+    "fe07241a-b779-5f35-a82d-7aa51ae74f42": "Natürliche Zahlen runden",
+    "6053aeda-84f7-4c2c-98d7-1753a7e26dcc": "Erwartungswert, Varianz und Standardabweichung einfacher diskreter Zufallsgrößen bestimmen",
+    "e495fa38-b198-5280-a405-9e41cafd6d17": "Bernoulli-Experimente und -Ketten identifizieren und parametrisieren",
+    "0408ac7f-0530-5de5-b248-cf581c9b5a17": "Laplace-Wahrscheinlichkeiten mit Zurücklegen (Binomialmodell)"
+  },
+  "cost": {
+    "coachUsd": 2.2401,
+    "learnerUsd": 0.4838,
+    "totalUsd": 2.7239
+  },
+  "durationSeconds": 276,
+  "startedAt": "2026-12-22T20:54:48.757Z",
+  "finishedAt": "2026-12-22T20:59:24.518Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Zufallsgrößen als Zuordnungen einführen und beschreiben\n\n**Worum es geht:** Bei vielen Zufallsversuchen interessiert dich am Ende nur eine Zahl, zum Beispiel ein Gewinn, eine Trefferzahl oder eine Wartezeit. Eine **Zufallsgröße X** ist die Vorschrift, die **jedem Ergebnis genau eine Zahl** zuordnet. Zufällig ist nur, welches Ergebnis eintritt. Die Vorschrift selbst steht schon vorher fest.\n\n**Kurzes Beispiel:** Du wirfst eine Münze zweimal. Der Einsatz beträgt 2 €, und für jeden Kopf bekommst du 3 € ausgezahlt. X ist dein Gewinn in Euro, also Auszahlung minus Einsatz:\n\n| Ergebnis | KK | KZ | ZK | ZZ |\n|---|---|---|---|---|\n| Auszahlung (€) | 6 | 3 | 3 | 0 |\n| Gewinn X (€) | 4 | 1 | 1 | −2 |\n\n- KZ und ZK sind verschiedene Ergebnisse, haben aber **denselben Wert** 1. Wenn du nur X = 1 kennst, weißt du also nicht, was gefallen ist.\n- „X = 1“ ist ein **Ereignis**, nämlich {KZ, ZK}.\n- Gib immer mit Einheit an, was X angibt. Auszahlung und Gewinn verwechselt man leicht, denn sie unterscheiden sich um den Einsatz.\n\n**Jetzt du: „Was verrät die Gutschrift?“**\nEin Paket kommt pünktlich oder mit einem, zwei oder drei Tagen Verspätung an. Für jeden Tag Verspätung schreibt dir der Händler 2 Euro gut, höchstens aber 4 Euro pro Paket.\n\n1. Beschreibe die Zufallsgröße G für die Gutschrift in Euro.\n2. Ordne jedem möglichen Ergebnis seinen Wert zu.\n3. Bei welcher Gutschrift kannst du den Liefertag nicht mehr eindeutig bestimmen? Erkläre daran den Unterschied zwischen einem Ergebnis und einem Wert der Zufallsgröße.\n\nWenn du lieber erst eine Frage stellen oder noch eine Erklärung hören möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d711bc18-c27c-4739-8289-edac53dc8ba3"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 22.2
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Beschreibung von G:**\nG ordnet jedem Liefertag (Ergebnis) die Gutschrift in Euro zu. Ergebnisse: pünktlich, 1 Tag, 2 Tage, 3 Tage Verspätung. Es gilt: 2 € pro Tag, aber höchstens 4 €.\n\n**2. Zuordnung:**\n- pünktlich (0 Tage): 0 · 2 = 0 € → G = 0\n- 1 Tag Verspätung: 1 · 2 = 2 € → G = 2\n- 2 Tage Verspätung: 2 · 2 = 4 € → G = 4\n- 3 Tage Verspätung: 3 · 2 = 6 €, aber gedeckelt auf 4 € → G = 4\n\nDie möglichen Werte von G sind also 0, 2 und 4 (in Euro).\n\n**3. Nicht mehr eindeutig:**\nBei einer Gutschrift von 4 € kann ich den Liefertag nicht mehr eindeutig bestimmen, denn sie tritt bei 2 und bei 3 Tagen Verspätung auf. Das Ereignis „G = 4“ ist {2 Tage, 3 Tage}. \n\nDer Unterschied: Ein Ergebnis ist das, was im Versuch tatsächlich passiert (hier die Verspätung in Tagen). Ein Wert ist die Zahl, die G diesem Ergebnis zuordnet. Verschiedene Ergebnisse können denselben Wert haben, aber jedes Ergebnis hat genau einen Wert. Bei 0 € und 2 € ist der Liefertag dagegen eindeutig bestimmt.\n\nStimmt das so?",
+      "coach": [
+        "Ja, **diese Aufgabe** hast du vollständig und sauber gelöst:\n\n- **Zuordnung:** Jeder Liefertag bekommt genau einen Betrag, und du hast die Deckelung richtig angewendet: 3 Tage ergeben 6 €, gedeckelt auf 4 €. Damit ist G = 4.\n- **Rückschluss:** Bei G = 4 € lässt sich der Liefertag nicht mehr bestimmen, weil das Ereignis {2 Tage, 3 Tage} dahintersteht. Deine Unterscheidung zwischen Ergebnis und Wert ist genau richtig: Jedes Ergebnis hat genau einen Wert, aber nicht umgekehrt.\n\nFür das ganze Lernziel fehlen noch zwei Punkte, die du selbst zeigen solltest: dass **zum selben Versuch verschiedene Zufallsgrößen** passen (vor allem **Auszahlung und Gewinn**) und dass du Ereignisse wie „X ≥ …“ als Menge von Ergebnissen angeben kannst. Dazu eine neue Aufgabe:\n\n**Würfelspiel**\nDu wirfst einen normalen Würfel einmal. Der Einsatz beträgt 3 €. Bei einer 6 bekommst du 10 € ausgezahlt, bei einer 4 oder 5 bekommst du 3 € ausgezahlt, sonst bekommst du nichts.\n\n1. Lege zwei Zufallsgrößen fest: A für die Auszahlung in Euro und B für den Gewinn in Euro. Ordne jedem Ergebnis beide Werte zu.\n2. Gib die Ereignisse B ≥ 0 und B = −3 jeweils als Menge von Ergebnissen an und beschreibe B ≥ 0 in einem Satz in Alltagssprache.\n3. Nenne eine dritte Zufallsgröße zu demselben Würfelwurf, die nichts mit Geld zu tun hat, und gib ihre Werte an."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 12.9,
+        "learner": 5.3
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Zufallsgrößen A und B**\nA ist die Auszahlung in Euro, B der Gewinn in Euro. Es gilt B = A − 3 (Einsatz 3 €).\n\n| Ergebnis | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| A (€) | 0 | 0 | 0 | 3 | 3 | 10 |\n| B (€) | −3 | −3 | −3 | 0 | 0 | 7 |\n\nProbe: Bei der 6 gilt 10 − 3 = 7, bei der 4 gilt 3 − 3 = 0, bei der 1 gilt 0 − 3 = −3. Das passt.\n\n**2. Ereignisse**\n- B ≥ 0 = {4, 5, 6}\n- B = −3 = {1, 2, 3}\n\nIn Alltagssprache heißt B ≥ 0: Ich mache keinen Verlust, ich bekomme mindestens meinen Einsatz zurück. Bei 4 oder 5 gehe ich genau ohne Gewinn und Verlust raus, bei 6 gewinne ich 7 €.\n\n**3. Dritte Zufallsgröße**\nIch nehme U mit U = 1, wenn die Augenzahl ungerade ist, und U = 0, wenn sie gerade ist.\n- 1, 3, 5 → U = 1\n- 2, 4, 6 → U = 0\n\nDie Werte von U sind also 0 und 1. Das Ereignis U = 1 ist {1, 3, 5}.\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles stimmt:\n\n- **A und B:** Beide Zuordnungen sind vollständig und korrekt. B = A − 3 fasst den Unterschied zwischen Auszahlung und Gewinn genau zusammen, und deine Probe bestätigt ihn.\n- **Ereignisse:** B ≥ 0 = {4, 5, 6} und B = −3 = {1, 2, 3} sind richtig. Auch die Beschreibung in Alltagssprache passt („kein Verlust, mindestens den Einsatz zurück“).\n- **Dritte Zufallsgröße:** U als Kennzeichen für „ungerade“ ist eine gute Wahl. Sie zeigt, dass zu demselben Versuch ganz verschiedene Zufallsgrößen passen.\n\nZusammen mit der Paket-Aufgabe hast du alle Teile gezeigt: Ergebnisse auflisten, die Zufallsgröße mit Einheit beschreiben, Werte zuordnen, erkennen, wann man vom Wert nicht auf das Ergebnis zurückschließen kann, Ereignisse wie „X = x“ und „X ≥ x“ als Mengen angeben und Auszahlung von Gewinn unterscheiden. Damit hast du **dieses Lernziel** nach meiner Einschätzung gemeistert, und es ist in SkillPilot gespeichert. 🎉\n\nAls nächstes Thema steht **„Zufallsgrößen und Verteilungen als Modellrahmen einordnen“** bereit. Dabei geht es darum, zu einer Zufallsgröße auch die passende Wahrscheinlichkeitsverteilung zu beschreiben. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "da95ab35-bac2-54f2-b38f-8b612cde8b54"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 9.4,
+        "learner": 5.5
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ja, ich möchte gern weitermachen und das nächste Thema „Zufallsgrößen und Verteilungen als Modellrahmen einordnen“ beginnen.",
+      "coach": [
+        "Dein aktives Lernziel: Zufallsgrößen und Verteilungen als Modellrahmen einordnen\n\n**Die Idee:** Die Zufallsgröße sagt dir, *welche Zahlen* vorkommen können. Die **Verteilung** sagt zusätzlich, *wie wahrscheinlich* jede dieser Zahlen ist: Für jeden Wert x gibt sie P(X = x) an. Zusammen bilden beide dein **Modell** der Situation.\n\n**Beispiel:** Ein Glücksrad hat 10 gleich große Felder. Auf 4 grauen Feldern gibt es nichts. 3 gelbe und 2 blaue Felder zahlen je 2 € aus, 1 rotes Feld zahlt 10 € aus. A ist die Auszahlung in Euro bei einer Drehung.\n\nJedes Feld hat die Wahrscheinlichkeit 1/10. Zum Wert 2 gehören die gelben und die blauen Felder, also 5 Felder. Deren Wahrscheinlichkeiten **addierst** du:\n\n| a (€) | 0 | 2 | 10 |\n|---|---|---|---|\n| P(A = a) | 0,4 | 0,5 | 0,1 |\n\n**Prüfe danach immer:** Keine Wahrscheinlichkeit ist negativ, und alle zusammen ergeben 1. Hier gilt 0,4 + 0,5 + 0,1 = 1.\n\n**Typische Falle:** Es gibt drei Werte, aber nicht jeder hat die Wahrscheinlichkeit 1/3. Entscheidend ist, *wie viel Wahrscheinlichkeit* hinter einem Wert steckt.\n\n**Modell und Wirklichkeit:** Das Modell beschreibt Chancen, keine festen Ergebnisse. Angenommen, bei 10 Drehungen kommen 3-mal 0 €, 6-mal 2 € und 1-mal 10 €. Die relativen Häufigkeiten 0,3, 0,6 und 0,1 weichen vom Modell ab, widerlegen es aber nicht, denn bei so wenigen Drehungen ist das normal. Eine Auszahlung von 5 € würde dagegen nicht zum Modell passen, weil dieser Wert darin gar nicht vorkommt. Auch wenn die Anteile bei *sehr vielen* Drehungen deutlich abweichen, solltest du das Modell prüfen.\n\n**Jetzt du: „Wie oft wird der Expresszuschlag erstattet?“**\nEine Expresssendung kommt mit Wahrscheinlichkeit 0,65 pünktlich, mit 0,25 einen Tag zu spät und mit 0,10 zwei Tage zu spät. Bei jeder Verspätung bekommt die Kundin den vollen Expresszuschlag von 5 Euro zurück.\n\nDie Buchhaltung will wissen, mit welchen Rückzahlungen sie pro Sendung rechnen muss.\n1. Wähle eine passende Zufallsgröße und beschreibe ihre vollständige Wahrscheinlichkeitsverteilung.\n2. Ein Kollege rechnet bei zwei Dritteln der Sendungen mit einer Rückzahlung, weil zwei der drei möglichen Lieferzeiten verspätet sind. Wie beurteilst du seine Rechnung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 16.9,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Zufallsgröße und Verteilung**\nR ist die Rückzahlung in Euro pro Sendung. Sie ordnet jeder Lieferung einen Wert zu:\n- pünktlich → R = 0\n- 1 Tag zu spät → R = 5\n- 2 Tage zu spät → R = 5\n\nDer Wert 5 gehört also zu zwei Ergebnissen, deren Wahrscheinlichkeiten ich addiere: P(R = 5) = 0,25 + 0,10 = 0,35.\n\n| r (€) | 0 | 5 |\n|---|---|---|\n| P(R = r) | 0,65 | 0,35 |\n\nProbe: Keine Wahrscheinlichkeit ist negativ, und 0,65 + 0,35 = 1. Das passt.\n\n**2. Rechnung des Kollegen**\nSeine Rechnung ist falsch. Er gibt jeder der drei Lieferzeiten die Wahrscheinlichkeit 1/3, obwohl sie nicht gleich wahrscheinlich sind. Wahrscheinlich ist hier nur zu 0,35 mit einer Rückzahlung zu rechnen, nicht zu 2/3 ≈ 0,67. Entscheidend ist, wie viel Wahrscheinlichkeit hinter jedem Wert steckt, nicht wie viele Werte oder Ergebnisse es gibt.\n\nStimmt das so?",
+      "coach": [
+        "Ja, **diese Aufgabe** hast du sauber gelöst:\n\n- **Zufallsgröße:** R (Rückzahlung in Euro) beantwortet genau die Frage der Buchhaltung, und du hast die Einheit angegeben.\n- **Verteilung:** Du hast richtig erkannt, dass zwei Ergebnisse zum Wert 5 führen, und ihre Wahrscheinlichkeiten addiert: P(R = 5) = 0,35. Die Probe mit der Summe 1 ist auch dabei.\n- **Kollege:** Deine Begründung trifft den Kern. Er zählt Lieferzeiten ab, als wären sie gleich wahrscheinlich, aber sie sind es nicht. Deshalb sind 0,35 richtig und nicht 2/3.\n\nFür das ganze Lernziel fehlt noch ein Punkt: Wie verhält sich das **Modell zu echten Beobachtungen**? Dazu eine kurze Aufgabe mit demselben Modell (P(R = 0) = 0,65, P(R = 5) = 0,35):\n\n**Was sagen die Daten der Buchhaltung?**\nBeurteile in jedem Fall, ob die Beobachtung zum Modell passt oder ob man das Modell überprüfen sollte, und begründe kurz:\n\n1. In einer Woche gab es 20 Sendungen. Bei 9 davon wurde der Zuschlag erstattet.\n2. In der Buchhaltung taucht eine Rückzahlung von 2,50 € für eine einzelne Sendung auf.\n3. Über ein ganzes Jahr gab es 10 000 Sendungen. Bei 4 800 davon wurde erstattet.\n\nGib bei 1 und 3 jeweils auch die relative Häufigkeit an."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 8.2,
+        "learner": 5.3
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. 20 Sendungen, 9 erstattet**\nRelative Häufigkeit: 9/20 = 0,45. Das Modell sagt 0,35, also bei 20 Sendungen etwa 7 Erstattungen erwartet (20 · 0,35 = 7). 9 weichen etwas ab, aber bei so wenigen Sendungen ist das normal. Die Beobachtung passt zum Modell, man muss es nicht überprüfen.\n\n**2. Rückzahlung von 2,50 €**\nIm Modell gibt es nur die Werte 0 und 5. Der Wert 2,50 kommt gar nicht vor, er passt also nicht zum Modell. Hier sollte man nachschauen: Entweder ist es ein Buchungsfehler, oder es gibt eine Teilerstattung, die das Modell nicht berücksichtigt. Dann müsste man das Modell überprüfen.\n\n**3. 10 000 Sendungen, 4 800 erstattet**\nRelative Häufigkeit: 4 800/10 000 = 0,48. Das Modell sagt 0,35. Bei 10 000 Sendungen ist ein Unterschied von 0,13 viel zu groß, um Zufall zu sein (erwartet wären etwa 3 500 Erstattungen). Man sollte das Modell überprüfen, zum Beispiel ob die Verspätungswahrscheinlichkeit inzwischen höher ist.\n\nStimmt das so?",
+      "coach": [
+        "All aspects shown. Save mastery.",
+        "Ja, alle drei Urteile stimmen und sind gut begründet:\n\n1. **20 Sendungen:** Die relative Häufigkeit 0,45 weicht vom Modellwert 0,35 ab, aber bei so wenigen Sendungen ist das normal. Gut, dass du auch die erwartete Anzahl berechnet hast (20 · 0,35 = 7).\n2. **2,50 €:** Diesen Wert gibt es im Modell gar nicht. Die Beobachtung passt also grundsätzlich nicht zum Modell, ganz unabhängig von der Häufigkeit. Mit Buchungsfehler oder Teilerstattung hast du sinnvolle mögliche Ursachen genannt.\n3. **10 000 Sendungen:** 0,48 statt 0,35 ist bei so vielen Daten eine deutliche Abweichung. Das Modell zu überprüfen, zum Beispiel ob die Verspätungsquote gestiegen ist, ist genau die richtige Konsequenz.\n\nZusammen mit der Expresszuschlag-Aufgabe hast du alles gezeigt, was zu diesem Lernziel gehört: eine passende Zufallsgröße wählen, die Verteilung durch Addieren aufstellen und auf die Summe 1 prüfen, die Falle mit den gleich wahrscheinlichen Werten erkennen und Modell und Beobachtung richtig in Beziehung setzen. Damit hast du **dieses Lernziel** nach meiner Einschätzung gemeistert, und es ist in SkillPilot gespeichert. 🎉\n\nAls nächstes Thema steht **„Zufallsgrößen beschreiben und Wahrscheinlichkeitsverteilungen in Tabellen und Diagrammen nutzen“** bereit. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+            "savedMastery": 1,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "5927ca6a-91d5-4541-84e9-833bbb2cd7df"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "coach",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 9.5,
+        "learner": 5.2
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Kein Problem, du hast heute sehr gut gearbeitet! Beide Lernziele sind gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder über „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 1.5
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Zufallsgrößen beschreiben und Wahrscheinlichkeitsverteilungen in Tabellen und Diagrammen nutzen\n\n**Kurz zur Idee:** Eine Zufallsgröße \\(X\\) ordnet jedem Ergebnis eines Zufallsexperiments eine Zahl zu. Für ihre Verteilung gehst du in vier Schritten vor:\n\n1. Lege fest, was \\(X\\) angibt.\n2. Bestimme für jedes Ergebnis seinen Wert.\n3. Fasse alle Ergebnisse mit gleichem Wert zusammen und addiere ihre Wahrscheinlichkeiten.\n4. Stelle die Verteilung als Tabelle oder Säulendiagramm dar und prüfe, ob die Summe 1 ergibt.\n\n*Beispiel:* Du wirfst eine faire Münze zweimal, und \\(X\\) ist die Anzahl der Köpfe. ZZ gibt 0, KZ und ZK geben 1, KK gibt 2.\n\n| Köpfe \\(x\\) | 0 | 1 | 2 |\n|---|---|---|---|\n| \\(P(X=x)\\) | 1/4 | 2/4 | 1/4 |\n\nAchtung: Beim Zusammenfassen geht Information verloren. An \\(X=1\\) siehst du nicht mehr, ob KZ oder ZK gefallen ist. Sind die Ergebnisse nicht gleich wahrscheinlich, multiplizierst du entlang der Pfade. Bei verschiedenen Ergebnissen musst du dabei beide Reihenfolgen mitzählen.\n\n---\n\n**Jetzt bist du dran: Wann wird das Paket abgeholt?**\n\nEin Paket wird am ersten, zweiten, dritten oder vierten Tag aus einer Paketbox abgeholt. Die ersten beiden Tage sind kostenlos, jeder weitere Tag kostet 2 Euro. Ein Säulendiagramm zeigt die Verteilung der Gebühr \\(X\\) in Euro, die senkrechte Achse die Wahrscheinlichkeit. Die Säulen über 0, 2 und 4 Euro sind der Reihe nach **0,58**, **0,22** und **0,20** hoch.\n\na) Ordne die Abholtage den Säulen zu. Stelle die Verteilung der Gebühr in einer beschrifteten Tabelle dar.\nb) Wie wahrscheinlich ist eine Abholung nach dem zweiten Tag?\nc) Kannst du auch die Wahrscheinlichkeit für eine Abholung genau am zweiten Tag ablesen? Falls ja, gib sie an. Falls nein, zeige an zwei passenden Verteilungen der Abholtage, was offenbleibt.\nd) Zwei Pakete werden unabhängig voneinander mit dieser Verteilung abgeholt. Bestimme die Verteilung der gesamten Gebühr \\(S\\) für beide Pakete. Wie wahrscheinlich kosten sie zusammen höchstens 4 Euro?\n\nDu kannst gern Schritt für Schritt antworten. Wenn du irgendwo hängst oder etwas unklar ist, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "5927ca6a-91d5-4541-84e9-833bbb2cd7df"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 25.3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Zuordnung und Tabelle**\nX ist die Gebühr in Euro.\n- Tag 1 und Tag 2 → X = 0 €\n- Tag 3 → X = 2 € (ein Tag über die kostenlosen zwei Tage)\n- Tag 4 → X = 4 €\n\n| x (€) | 0 | 2 | 4 |\n|---|---|---|---|\n| P(X = x) | 0,58 | 0,22 | 0,20 |\n\nProbe: 0,58 + 0,22 + 0,20 = 1. Das passt.\n\n**b) Abholung nach dem zweiten Tag**\nDas ist Tag 3 oder Tag 4, also X = 2 oder X = 4:\nP(X ≥ 2) = 0,22 + 0,20 = 0,42.\n\n**c) Genau am zweiten Tag?**\nNein, das kann ich nicht ablesen. Die Säule bei 0 € (0,58) fasst Tag 1 und Tag 2 zusammen. Man weiß nur, dass P(Tag 1) + P(Tag 2) = 0,58 gilt. Zwei passende Verteilungen der Abholtage:\n- Verteilung 1: Tag 1: 0,30; Tag 2: 0,28; Tag 3: 0,22; Tag 4: 0,20. Hier ist P(Tag 2) = 0,28.\n- Verteilung 2: Tag 1: 0,50; Tag 2: 0,08; Tag 3: 0,22; Tag 4: 0,20. Hier ist P(Tag 2) = 0,08.\n\nBeide ergeben dieselbe Gebührenverteilung (Summe jeweils 1), aber P(Tag 2) ist verschieden. Das ist der Informationsverlust durch das Zusammenfassen.\n\n**d) Zwei Pakete, Gesamtgebühr S**\nS ist die Summe der Gebühren beider Pakete in Euro. Mögliche Werte: 0, 2, 4, 6, 8. Die Pakete sind unabhängig, also multipliziere ich entlang der Kombinationen und addiere bei gleichem Wert:\n\n- S = 0: (0,0) → 0,58 · 0,58 = 0,3364\n- S = 2: (0,2) und (2,0) → 2 · 0,58 · 0,22 = 0,2552\n- S = 4: (0,4), (4,0), (2,2) → 2 · 0,58 · 0,20 + 0,22² = 0,2320 + 0,0484 = 0,2804\n- S = 6: (2,4), (4,2) → 2 · 0,22 · 0,20 = 0,0880\n- S = 8: (4,4) → 0,20² = 0,0400\n\n| s (€) | 0 | 2 | 4 | 6 | 8 |\n|---|---|---|---|---|---|\n| P(S = s) | 0,3364 | 0,2552 | 0,2804 | 0,0880 | 0,0400 |\n\nProbe: 0,3364 + 0,2552 = 0,5916; + 0,2804 = 0,8720; + 0,0880 = 0,9600; + 0,0400 = 1,0000. Das passt.\n\nHöchstens 4 €:\nP(S ≤ 4) = 0,3364 + 0,2552 + 0,2804 = 0,8720.\nKontrolle über das Gegenereignis: 1 − (0,0880 + 0,0400) = 1 − 0,1280 = 0,8720. Das stimmt.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles. Sehr sauber gelöst.\n\n- **a)** Die Zuordnung der Tage zu den Gebühren ist richtig, die Tabelle ist beschriftet, und deine Probe auf Summe 1 passt.\n- **b)** Richtig ist P(X ≥ 2) = 0,42.\n- **c)** Genau der Kern der Sache: Die 0-€-Säule fasst Tag 1 und Tag 2 zusammen. Deine beiden Gegenbeispiele zeigen, dass P(Tag 2) offenbleibt. Das ist der Informationsverlust beim Zusammenfassen.\n- **d)** Du hast alle fünf Werte, und bei verschiedenen Gebühren zählst du beide Reihenfolgen mit. Auch bei S = 4 hast du an den Fall (2,2) gedacht. Dazu kommen zwei Proben, einmal über die Summe und einmal über das Gegenereignis. P(S ≤ 4) = 0,872 ist richtig.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel jetzt. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes käme die Prüfung **„Vom Zufallsergebnis zur Gewinnverteilung“**. Darin rechnest du den Gewinn bei einer Verlosung für eine und für zwei Runden aus, untersuchst, wie der Beutel zusammengesetzt sein kann, und vergleichst ein Protokoll mit einem Wahrscheinlichkeitsmodell.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+            "savedMastery": 1,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "a1bafddc-2969-5211-8e2a-58f497b47f14"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 10.8,
+        "learner": 10.4
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ja, ich möchte gern weitermachen und die Prüfung „Vom Zufallsergebnis zur Gewinnverteilung“ beginnen.",
+      "coach": [
+        "Dein aktives Lernziel: Vom Zufallsergebnis zur Gewinnverteilung\n\nDie Prüfung läuft wie eine schriftliche Klausur. Hier sind alle Teile auf einmal. Du bearbeitest alles allein und gibst es dann einmal komplett ab. Bis dahin prüfe, korrigiere oder kommentiere ich nichts und gebe auch keine Hinweise. Insgesamt kannst du **20 Punkte** erreichen.\n\n---\n\n**A** · Auf einem Schulfest kostet eine Runde am Hafenstand 2 Marken. Aus einem Beutel wird ein Los gezogen. Alle acht Lose sind gleich wahrscheinlich. Auf zwei Losen ist ein Mond abgebildet, auf drei ein Boot, auf zwei ein Fisch und auf einem ein Leuchtturm.\n\n| Bild | Mond | Boot | Fisch | Leuchtturm |\n|---|---:|---:|---:|---:|\n| Ausgezahlte Marken | 0 | 2 | 2 | 7 |\n\nUntersuche, wie sich der Markenvorrat einer Spielerin in einer Runde verändert. Lege dafür eine passende Zufallsgröße fest, gib ihre Verteilung an und begründe die Einträge.\n\nNun spielt sie zwei Runden. Nach der ersten legt sie ihr Los zurück und der Beutel wird neu gemischt. Wie kann sich ihr Markenvorrat durch beide Runden zusammen verändern? Stelle die vollständige Verteilung in einer Tabelle oder einem Diagramm dar und erkläre, wie du die Wahrscheinlichkeiten erhältst. Wie wahrscheinlich ist es, dass die Spielerin nach beiden Runden mindestens so viele Marken hat wie vorher?\n\n**B** · Für eine zweite Version bleiben die acht gleich wahrscheinlichen Lose, der Einsatz und die Auszahlung je Bild erhalten. Nur die Anzahl der Lose je Bild darf sich ändern. Jedes Bild muss mindestens einmal vorkommen. Die Lose werden nach jeder Runde zurückgelegt und neu gemischt. Bei zwei unabhängigen Runden soll die Spielerin mit Wahrscheinlichkeit \\(1/64\\) in beiden Runden jeweils Marken verlieren. In einer einzelnen Runde soll sie mit Wahrscheinlichkeit \\(3/8\\) einen positiven Gewinn erzielen.\n\nLässt sich daraus eindeutig rekonstruieren, auf wie vielen Losen das jeweilige Bild zu sehen ist? Begründe deine Antwort und gib alle möglichen Aufteilungen an.\n\n**C** · In einem anderen Spiel zieht man genau eine Karte. Auf jeder Karte steht eine Zahl. Die Spielleitung hat für die Punktzahl \\(Y\\) eines Zugs notiert:\n\n\\[\nP(Y=1)=0{,}2,\\quad P(Y=3)=0{,}3,\\quad P(Y=6)=0{,}4,\\quad P(Y=9)=0{,}1.\n\\]\n\nMia protokolliert bei fünf Zügen mit Zurücklegen die Punktzahlen in dieser Reihenfolge:\n\n\\[\n1,\\quad 3,\\quad 6,\\quad 6,\\quad 9.\n\\]\n\nWas beschreibt die Notiz der Spielleitung, was beschreibt Mias Protokoll? Entscheide, ob das Protokoll der Notiz widerspricht, und begründe dein Urteil. Die Karten werden vor jedem Zug neu gemischt.\n\n---\n\nNimm dir Zeit und schick mir deine vollständige Lösung für A, B und C, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Bewertung abbrechen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 15.7,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe A**\n\nDie Zufallsgröße G ist die Veränderung des Markenvorrats in einer Runde, also der Gewinn in Marken: G = Auszahlung − 2 (Einsatz).\n\n| Bild | Mond | Boot | Fisch | Leuchtturm |\n|---|---|---|---|---|\n| Wahrscheinlichkeit | 2/8 | 3/8 | 2/8 | 1/8 |\n| Auszahlung | 0 | 2 | 2 | 7 |\n| G | −2 | 0 | 0 | 5 |\n\nBoot und Fisch haben denselben Wert 0, deshalb addiere ich ihre Wahrscheinlichkeiten: 3/8 + 2/8 = 5/8.\n\n| g | −2 | 0 | 5 |\n|---|---|---|---|\n| P(G = g) | 2/8 | 5/8 | 1/8 |\n\nProbe: 2/8 + 5/8 + 1/8 = 1.\n\n**Zwei Runden:** S ist die Summe der beiden Gewinne. Die Runden sind unabhängig (Zurücklegen, neu mischen), also multipliziere ich die Wahrscheinlichkeiten. Bei verschiedenen Einzelwerten zähle ich beide Reihenfolgen. Gleiche Summen addiere ich.\n\n- S = −4: (−2, −2) → (2/8)² = 4/64\n- S = −2: (−2, 0) und (0, −2) → 2 · 2/8 · 5/8 = 20/64\n- S = 0: (0, 0) → (5/8)² = 25/64\n- S = 3: (−2, 5) und (5, −2) → 2 · 2/8 · 1/8 = 4/64\n- S = 5: (0, 5) und (5, 0) → 2 · 5/8 · 1/8 = 10/64\n- S = 10: (5, 5) → (1/8)² = 1/64\n\n| s | −4 | −2 | 0 | 3 | 5 | 10 |\n|---|---|---|---|---|---|---|\n| P(S = s) | 4/64 | 20/64 | 25/64 | 4/64 | 10/64 | 1/64 |\n\nProbe: 4 + 20 + 25 + 4 + 10 + 1 = 64, also Summe 1.\n\n**Mindestens so viele Marken wie vorher** heißt S ≥ 0:\nP(S ≥ 0) = (25 + 4 + 10 + 1)/64 = 41/64 ≈ 0,64.\n\n**Aufgabe B**\n\nSei m die Anzahl der Mond-Lose, b die der Boot-Lose, f die der Fisch-Lose und l die der Leuchtturm-Lose. Es gilt m + b + f + l = 8, und jede Zahl ist mindestens 1.\n\n- Marken verliert man nur beim Mond (G = −2). Aus (m/8)² = 1/64 folgt m/8 = 1/8, also m = 1.\n- Einen positiven Gewinn gibt es nur beim Leuchtturm (G = 5). Aus l/8 = 3/8 folgt l = 3.\n- Dann bleibt b + f = 8 − 1 − 3 = 4 mit b ≥ 1 und f ≥ 1.\n\nMöglich sind (b, f) = (1, 3), (2, 2) oder (3, 1).\n\nDie Aufteilung lässt sich also nicht eindeutig rekonstruieren. Mond (1 Los) und Leuchtturm (3 Lose) sind festgelegt. Boot und Fisch haben beide den Gewinn 0, deshalb sind beide Bedingungen für alle drei Aufteilungen erfüllt. Die Bedingungen sehen nur die Wahrscheinlichkeit von „Verlust“ und „positiver Gewinn“, nicht die Aufteilung innerhalb des Werts 0.\n\n**Aufgabe C**\n\nDie Notiz der Spielleitung beschreibt die Verteilung von Y, also das Modell: Sie gibt an, mit welcher Wahrscheinlichkeit jede Punktzahl bei einem Zug auftritt. Die Summe ist 0,2 + 0,3 + 0,4 + 0,1 = 1, das passt. Mias Protokoll ist eine konkrete Beobachtung von fünf Zügen, also eine Stichprobe aus diesem Versuch.\n\nDas Protokoll widerspricht der Notiz nicht:\n- Alle beobachteten Werte (1, 3, 6, 9) kommen im Modell mit positiver Wahrscheinlichkeit vor.\n- Die relativen Häufigkeiten sind 0,2 für 1, 0,2 für 3, 0,4 für 6 und 0,2 für 9. Das liegt bei nur fünf Zügen nah genug am Modell, solche Abweichungen sind normal.\n- Die genaue Folge hat die Wahrscheinlichkeit 0,2 · 0,3 · 0,4 · 0,4 · 0,1 = 0,00096. Das ist klein, aber jede konkrete Folge von fünf Zügen hat eine kleine Wahrscheinlichkeit. Das spricht also nicht gegen das Modell.\n\nFünf Züge reichen nicht, um das Modell zu widerlegen. Dazu bräuchte man sehr viele Züge mit deutlich anderen Anteilen oder einen Wert, der im Modell gar nicht vorkommt.\n\nDas ist meine vollständige Abgabe für A, B und C.",
+      "coach": [
+        "Du hast die Prüfung **„Vom Zufallsergebnis zur Gewinnverteilung“** mit **19,5 von 20 Punkten** bestanden. 🎉 Nach meiner Einschätzung ist sie damit gemeistert, und das ist gespeichert.\n\n**Bewertung nach Bereichen**\n\n| Bereich | Punkte | Kommentar |\n|---|---|---|\n| A1 · Eine Runde | 4 / 4 | G = Auszahlung − Einsatz ist sauber festgelegt. Boot und Fisch fasst du zum Wert 0 zusammen und zeigst dabei 3/8 + 2/8. |\n| A2 · Zwei Runden verbinden | 4 / 4 | Du multiplizierst entlang der Pfade, zählst bei verschiedenen Werten beide Reihenfolgen und begründest die Unabhängigkeit mit dem Zurücklegen und Mischen. |\n| A3 · Verteilung und Ereignis | 3,5 / 4 | Die Tabelle ist vollständig und richtig, mit Probe auf 64/64. Bei P(S ≥ 0) hast du dich aber verrechnet: 25 + 4 + 10 + 1 = **40**, nicht 41. Richtig ist also **40/64 = 5/8 = 0,625**. Dafür gibt es einen halben Punkt Abzug. |\n| B · Rekonstruktion | 4 / 4 | Die Herleitung von m = 1 und l = 3 stimmt. Wegen b, f ≥ 1 bleiben genau die drei Aufteilungen (1,3), (2,2) und (3,1). Du begründest auch, warum die Aufteilung nicht eindeutig ist. |\n| C · Modell und Protokoll | 4 / 4 | Du unterscheidest klar zwischen der Verteilung eines Zugs und der Stichprobe von fünf Zügen. Jeder beobachtete Wert ist möglich. Dazu vergleichst du die Anteile und gibst die Folgenwahrscheinlichkeit 0,00096 an. |\n\n**Zur Musterlösung:** Sie geht genau wie du vor. Die einzige Abweichung ist die Summe in A3: Die Musterlösung kommt auf 40/64 = 5/8. Bei B argumentiert sie alternativ mit den 64 gleich wahrscheinlichen Paaren. Davon führt genau eines zu zwei Verlusten, also gibt es genau einen Mond. Das ist gleichwertig zu deinem Ansatz (m/8)² = 1/64. Bei C ergänzt sie noch, dass durch das Zurücklegen jeder Wert erneut auftreten kann. Das passt zu deiner doppelten 6.\n\nMit diesem Abschluss hast du die ganze Einheit „Vom Zufallsergebnis zur Gewinnverteilung“ geschafft.\n\nMöchtest du noch etwas zur Prüfung besprechen? Oder sollen wir für heute Schluss machen bzw. danach gemeinsam schauen, welcher Lernbereich als Nächstes infrage kommt?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+            "expectedStateVersion": 16,
+            "earnedPoints": 19.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "a1bafddc-2969-5211-8e2a-58f497b47f14",
+            "savedMastery": 1,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "A, P(S ≥ 0) falsch: 41/64 statt richtig 40/64 = 5/8",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 20.9,
+        "learner": 20.3
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Den Rechenfehler sehe ich jetzt: 25 + 4 + 10 + 1 = 40, nicht 41, also P(S ≥ 0) = 40/64 = 5/8 = 0,625. Eine Frage dazu habe ich noch: Zur Kontrolle habe ich versucht, über das Gegenereignis zu rechnen. S < 0 hat 4/64 + 20/64 = 24/64, und 1 − 24/64 = 40/64. Das passt zu der korrigierten Summe, oder?\n\nDanach möchte ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+      "coach": [
+        "Ja, genau. S < 0 tritt nur bei −4 und −2 ein, also P(S < 0) = 4/64 + 20/64 = 24/64. Damit ist P(S ≥ 0) = 1 − 24/64 = 40/64 = 5/8. Beide Wege kommen auf dasselbe Ergebnis, die korrigierte Summe stimmt also. Das Gegenereignis ist hier sogar die schnellere Kontrolle, weil du nur zwei Werte addieren musst statt vier.\n\nDann lernen wir weiter. Die Einheit „Vom Zufallsergebnis zur Gewinnverteilung“ ist abgeschlossen. Deshalb musst du einen neuen Lernbereich wählen, aus dem es weitergeht:\n\n1. **Gewinne und Trefferzahlen** – der übergeordnete Bereich deiner gerade abgeschlossenen Einheit. Dazu gehören u. a. „Erwartungswert und Streuung beim Spielen“, „Von Trefferfolgen zur Binomialformel“ und „Trefferbereiche und ihre Wahrscheinlichkeiten“.\n2. **Halbjahr Q2** – breiter; neben Stochastik auch Integralrechnung und Vektorgeometrie.\n3. **Sekundarstufe II** – die ganze Oberstufe.\n4. **Mathematik** – dein gesamtes Fach.\n\nIch empfehle **Gewinne und Trefferzahlen**, weil es direkt an das anschließt, was du gerade gezeigt hast. Welchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 9.9,
+        "learner": 4
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, dann ist die Kontrolle über das Gegenereignis also richtig. Ich wähle den Bereich **Gewinne und Trefferzahlen**, wie du es empfiehlst, und möchte gern damit weiterlernen.",
+      "coach": [
+        "Der Bereich **Gewinne und Trefferzahlen** ist jetzt dein Lernfokus. Hier kannst du mit einem dieser drei Lernziele starten:\n\n1. **Erwartungswert, Varianz und Standardabweichung einfacher diskreter Zufallsgrößen bestimmen** – Du berechnest, welchen Gewinn du bei einem Spiel im Mittel erwarten kannst und wie stark die Ergebnisse streuen. Damit untersuchst du einfache Glücksspiele.\n2. **Bernoulli-Experimente und -Ketten identifizieren und parametrisieren** – Du erkennst Experimente mit genau zwei Ausgängen, also Treffer oder Niete, und bestimmst aus dem Kontext die Länge \\(n\\) und die Trefferwahrscheinlichkeit \\(p\\).\n3. **Laplace-Wahrscheinlichkeiten mit Zurücklegen (Binomialmodell)** – Du berechnest beim Ziehen mit Zurücklegen die Wahrscheinlichkeit für genau \\(k\\) Treffer mit dem Binomialkoeffizienten.\n\nZiel 1 schließt am direktesten an deine Prüfung an: Du hast dort Gewinnverteilungen aufgestellt, und der Erwartungswert ist der nächste Schritt dazu. Ziel 2 und Ziel 3 führen in Richtung Binomialverteilung.\n\nMit welchem Ziel möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "composition:de-de-gym-sekii-math-gk:structure:5e2843af-e47b-5861-ac59-359948c496f7"
+            ],
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 18
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+                "e495fa38-b198-5280-a405-9e41cafd6d17",
+                "0408ac7f-0530-5de5-b248-cf581c9b5a17"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 10.8,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich wähle das Lernziel, das du empfiehlst: **Erwartungswert, Varianz und Standardabweichung einfacher diskreter Zufallsgrößen bestimmen**. Das passt gut zu meinen Gewinnverteilungen aus der Prüfung. Ich fange gern an.",
+      "coach": [
+        "Dein aktives Lernziel: Erwartungswert, Varianz und Standardabweichung einfacher diskreter Zufallsgrößen bestimmen\n\nDu kannst schon Gewinnverteilungen aufstellen. Jetzt fasst du so eine Verteilung in **zwei Kennwerten** zusammen: Was bringt das Spiel im Mittel, und wie stark schwanken die Gewinne?\n\n**So gehst du vor:**\n1. **Gewinn** = Auszahlung − Einsatz.\n2. **Erwartungswert** \\(\\mu = E(X)\\): Du multiplizierst jeden Gewinn mit seiner Wahrscheinlichkeit und addierst. Das ist der Durchschnitt auf lange Sicht.\n3. **Varianz**: Du bildest zu jedem Gewinn den Abstand zu \\(\\mu\\), quadrierst ihn, gewichtest ihn mit derselben Wahrscheinlichkeit und addierst.\n4. **Standardabweichung** \\(\\sigma = \\sqrt{\\text{Var}(X)}\\): Sie misst die Streuung wieder in der ursprünglichen Einheit.\n\n**Beispiel – Spiel A:** Der Einsatz beträgt 2 €. Mit Wahrscheinlichkeit \\(\\tfrac34\\) werden 1 € ausgezahlt, sonst 9 €. Der Gewinn ist also −1 € oder 7 €.\n\n\\[\n\\mu_A = \\tfrac34\\cdot(-1)+\\tfrac14\\cdot 7 = 1\\ \\text{€}\n\\]\n\\[\n\\text{Var}(A) = \\tfrac34\\cdot(-1-1)^2+\\tfrac14\\cdot(7-1)^2 = 3+9 = 12\\ \\text{€}^2,\\qquad \\sigma_A=\\sqrt{12}\\approx 3{,}46\\ \\text{€}\n\\]\n\nWarum ist das der Mittelwert auf lange Sicht? In 100 Runden erwartest du etwa 75-mal −1 € und 25-mal 7 €. Das ergibt −75 + 175 = 100 €, also 1 € pro Runde.\n\n**Wichtige Punkte:**\n- **Warum quadrieren?** Ohne Quadrat heben sich die Abstände gegenseitig auf: \\(\\tfrac34\\cdot(-2)+\\tfrac14\\cdot 6 = 0\\). Durch das Quadrat zählen große Abstände besonders stark. Der seltene Gewinn von 7 € liefert 9 der 12 Einheiten.\n- **Zum Vergleich Spiel B:** Du gewinnst 0 € oder 2 €, beides mit Wahrscheinlichkeit ½. Auch hier ist \\(\\mu_B = 1\\) €, aber \\(\\sigma_B = 1\\) €. Beide Spiele bringen im Mittel gleich viel, Spiel A schwankt jedoch stärker.\n- **Was die Kennwerte nicht sagen:** Bei Spiel A gewinnst du nie genau 1 €. Außerdem verlierst du in 3 von 4 Runden, und trotzdem ist der mittlere Gewinn positiv.\n\n---\n\n**Jetzt bist du dran: Lohnt sich eine Runde am Automaten?**\n\nEine Runde kostet 3 Punkte. Der Automat zahlt mit Wahrscheinlichkeit \\(\\tfrac45\\) einen Punkt aus, sonst 16 Punkte. Die Runden sind unabhängig.\n\na) Bestimme Erwartungswert, Varianz und Standardabweichung des Gewinns nach Abzug des Einsatzes. Was sagen die Kennwerte über die Gewinne aus?\nb) Pia meint: Wer in den meisten Runden Punkte verliert, muss auch auf lange Sicht im Mittel Punkte verlieren. Beurteile ihre Aussage an diesem Spiel.\nc) Nur die höhere Auszahlung darf geändert werden. Wie hoch müsste sie sein, damit sich Gewinne und Verluste im Mittel ausgleichen?\n\nWenn du hängst oder etwas nachfragen möchtest, melde dich einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 19
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 19,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+              "frontierGoalIds": [
+                "e495fa38-b198-5280-a405-9e41cafd6d17",
+                "0408ac7f-0530-5de5-b248-cf581c9b5a17"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+            "expectedStateVersion": 19,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 19
+      },
+      "seconds": {
+        "coach": 19.8,
+        "learner": 3
+      }
+    }
+  ]
+}
