@@ -1506,6 +1506,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/linear-algebra/u11/u11-06-markov-steady-state.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Symmetrische Matrizen $A^{\\mathrm T} = A$: Warum sind ihre Eigenwerte immer reell und ihre Eigenvektoren orthogonal wählbar?",
+        "path": "/comics/linear-algebra/u12/symmetric-eigenvalues",
+        "pdfPath": "/comics/linear-algebra/u12/u12-01-symmetric-eigenvalues.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-01-symmetric-eigenvalues.de.thumb.webp"
+      },
+      "en": {
+        "title": "Symmetric Matrices $A^{\\mathrm T} = A$: Why Are Their Eigenvalues Always Real and Why Do They Always Have a $90^\\circ$ Eigenbasis?",
+        "path": "/comics/linear-algebra/u12/symmetric-eigenvalues/en",
+        "pdfPath": "/comics/linear-algebra/u12/u12-01-symmetric-eigenvalues.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-01-symmetric-eigenvalues.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$: Wie zerfällt jede symmetrische Matrix in senkrechte Geraden-Projektionen?",
+        "path": "/comics/linear-algebra/u12/spectral-theorem",
+        "pdfPath": "/comics/linear-algebra/u12/u12-02-spectral-theorem.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-02-spectral-theorem.de.thumb.webp"
+      },
+      "en": {
+        "title": "Spectral Theorem $A = Q\\Lambda Q^{\\mathrm T}$: How Does Every Symmetric Matrix Split Into Perpendicular Line Projections?",
+        "path": "/comics/linear-algebra/u12/spectral-theorem/en",
+        "pdfPath": "/comics/linear-algebra/u12/u12-02-spectral-theorem.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-02-spectral-theorem.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Pivotvorzeichen & Eigenwerte zählen: Wie verrät Elimination ohne Polynom, wo die Eigenwerte liegen?",
+        "path": "/comics/linear-algebra/u12/pivot-signs",
+        "pdfPath": "/comics/linear-algebra/u12/u12-03-pivot-signs.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-03-pivot-signs.de.thumb.webp"
+      },
+      "en": {
+        "title": "Pivot Signs & Counting Eigenvalues: How Does Elimination Tell Where Eigenvalues Lie Without Any Polynomial?",
+        "path": "/comics/linear-algebra/u12/pivot-signs/en",
+        "pdfPath": "/comics/linear-algebra/u12/u12-03-pivot-signs.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-03-pivot-signs.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Positiv definite Matrizen prüfen: Vier äquivalente Tests – und warum stehen die Pivots direkt vor den Quadraten?",
+        "path": "/comics/linear-algebra/u12/positive-definite",
+        "pdfPath": "/comics/linear-algebra/u12/u12-04-positive-definite.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-04-positive-definite.de.thumb.webp"
+      },
+      "en": {
+        "title": "Testing Positive Definite Matrices: Four Equivalent Tests — and Why Do the Pivots Stand Outside the Squares?",
+        "path": "/comics/linear-algebra/u12/positive-definite/en",
+        "pdfPath": "/comics/linear-algebra/u12/u12-04-positive-definite.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-04-positive-definite.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wann sind $A^{\\mathrm T}A$, Summen & Inverse positiv definit? Wie $\\lVert A\\mathbf{x}\\rVert^2$ ohne Eigenwertrechnung entscheidet!",
+        "path": "/comics/linear-algebra/u12/positive-definite-construction",
+        "pdfPath": "/comics/linear-algebra/u12/u12-05-positive-definite-construction.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-05-positive-definite-construction.de.thumb.webp"
+      },
+      "en": {
+        "title": "When Are $A^{\\mathrm T}A$, Sums & Inverses Positive Definite? How $\\lVert A\\mathbf{x}\\rVert^2$ Decides Without Computing Eigenvalues!",
+        "path": "/comics/linear-algebra/u12/positive-definite-construction/en",
+        "pdfPath": "/comics/linear-algebra/u12/u12-05-positive-definite-construction.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-05-positive-definite-construction.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ellipsenachsen von $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$: Warum gehört zum größeren Eigenwert die kürzere Halbachse $1/\\sqrt{\\lambda}$?",
+        "path": "/comics/linear-algebra/u12/ellipse",
+        "pdfPath": "/comics/linear-algebra/u12/u12-06-ellipse.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-06-ellipse.de.thumb.webp"
+      },
+      "en": {
+        "title": "Axes of the Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$: Why Does the Larger Eigenvalue Give the Shorter Half-Axis $1/\\sqrt{\\lambda}$?",
+        "path": "/comics/linear-algebra/u12/ellipse/en",
+        "pdfPath": "/comics/linear-algebra/u12/u12-06-ellipse.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u12/u12-06-ellipse.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -1672,6 +1780,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u11",
       "en": "/comics/linear-algebra/u11/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "b2960393-9679-56e7-8803-3d3056010a51",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/linear-algebra/u12",
+      "en": "/comics/linear-algebra/u12/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
