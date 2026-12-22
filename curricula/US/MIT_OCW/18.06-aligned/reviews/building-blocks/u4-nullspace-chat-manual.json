@@ -1,0 +1,1319 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "3f9769b8-a382-5d4b-a7ff-19ac4915adf0",
+  "label": "u4-nullspace",
+  "title": "Lösbarkeit und der Nullraum",
+  "taskId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+  "contentSha256": "sha256:045f5b4f542a8db41bf7e59aa2a3c4ec3ee127f3c77955fa5b99f6f7b93e0ba6",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 2 turn(s) (turn 12: ⊆; turn 13: ≤ ≥)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0,
+        1
+      ],
+      "firstGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+      "chosenBy": "learner in chat"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        2,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        5,
+        6,
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        11,
+        12
+      ],
+      "presentedInTurn": 11,
+      "taskCoverage": 1,
+      "handedInTurn": 12,
+      "evaluatedInTurn": 12,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.04,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        12
+      ],
+      "earnedPoints": 11.75,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 12,
+      "receipt": {
+        "earnedPoints": 11.75,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:56131523fd27b4b64bdc9da048a0ba03a9f06b6bd4447d9b8953f132db5246f0",
+        "rubricRevision": "sha256:80c08a9340961950f8eeb7a5a6910905e5e46b3903e3c6725145e00f5b3fc486",
+        "fingerprint": "sha256:cf1ba1c04c8be36013d42cfde4fed3d9dcf8d2239908b4c2494b74e4b6fa4cee",
+        "passedAt": "2026-12-21T06:15:21.644970Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist b = (4,3,3) bei Aufgabe 1 (eigenes x = (1,1)). Richtig wäre (4,3,1), da 2·1 − 1·1 = 1.",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        13,
+        14
+      ],
+      "nextGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 1,
+      "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 7,
+      "goalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 11,
+      "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 14,
+      "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "3f9769b8-a382-5d4b-a7ff-19ac4915adf0"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": false,
+        "34155562-0cfc-54e7-b6e4-29b65670497e": false
+      },
+      "closingTask": {
+        "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "3f9769b8-a382-5d4b-a7ff-19ac4915adf0"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": true,
+        "34155562-0cfc-54e7-b6e4-29b65670497e": false
+      },
+      "closingTask": {
+        "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "3f9769b8-a382-5d4b-a7ff-19ac4915adf0"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": true,
+        "34155562-0cfc-54e7-b6e4-29b65670497e": false
+      },
+      "closingTask": {
+        "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "focusGoalIds": [
+        "c4de9da1-bca0-535c-b913-8aa95bbe4f3c"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": true,
+        "34155562-0cfc-54e7-b6e4-29b65670497e": true
+      },
+      "closingTask": {
+        "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 11.75,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:56131523fd27b4b64bdc9da048a0ba03a9f06b6bd4447d9b8953f132db5246f0",
+            "rubricRevision": "sha256:80c08a9340961950f8eeb7a5a6910905e5e46b3903e3c6725145e00f5b3fc486",
+            "fingerprint": "sha256:cf1ba1c04c8be36013d42cfde4fed3d9dcf8d2239908b4c2494b74e4b6fa4cee",
+            "passedAt": "2026-12-21T06:15:21.644970Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": "Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "2a4b09b6-81a9-5554-9792-8f1c8b63d986": "Abschlussaufgabe · Lösbarkeit und der Nullraum",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 1.8442,
+    "learnerUsd": 0.5046,
+    "totalUsd": 2.3487
+  },
+  "durationSeconds": 301,
+  "startedAt": "2026-12-21T06:11:22.491Z",
+  "finishedAt": "2026-12-21T06:16:23.965Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Gern machen wir in Lineare Algebra weiter (angelehnt an MIT 18.06). Gerade ist kein Lernziel aktiv. Du kannst mit einem dieser beiden Themen anfangen:\n\n1. **Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist.** Du lernst, wie man prüft, ob eine rechte Seite $\\mathbf{b}$ eine Linearkombination der Spalten von $A$ ist. Wenn ja, hat das Gleichungssystem eine Lösung.\n2. **Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist.** Hier geht es um alle Lösungen von $A\\mathbf{x} = \\mathbf{0}$: wie man sie mit Elimination und freien Variablen findet und warum sie einen Unterraum bilden.\n\nWomit möchtest du starten?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+                "34155562-0cfc-54e7-b6e4-29b65670497e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 8.6
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": false,
+      "learner": "Ich würde gern mit dem ersten Thema starten: **Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist.**",
+      "coach": [
+        "Dein aktives Lernziel: Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist\n\nDen Spaltenraum $C(A)$ kennst du schon. Jetzt nutzen wir ihn, um zu entscheiden, ob ein Gleichungssystem lösbar ist.\n\n**Die Kernidee:** $A\\mathbf{x}$ ist eine Linearkombination der Spalten von $A$. Die Einträge von $\\mathbf{x}$ sind dabei die Gewichte. Deshalb gilt:\n\n$$A\\mathbf{x} = \\mathbf{b} \\text{ ist lösbar} \\iff \\mathbf{b} \\in C(A).$$\n\nDie Gewichte, mit denen die Spalten $\\mathbf{b}$ ergeben, sind genau die Lösung $\\mathbf{x}$.\n\n**Ein Beispiel:** $A$ hat die Spalten $(1, 0, 2)$ und $(3, 1, 5)$. Zwei Spalten im $\\mathbf{R}^3$ spannen höchstens eine Ebene auf. Also ist das System nur für manche $\\mathbf{b}$ lösbar.\n\n- Für $\\mathbf{b} = (4, 2, 6)$:\n  - Die zweite Zeile ergibt $x_2 = 2$.\n  - Die erste Zeile ergibt $x_1 = 4 - 3\\cdot 2 = -2$.\n  - Probe mit der dritten Zeile: $2\\cdot(-2) + 5\\cdot 2 = 6$ ✓. Also liegt $\\mathbf{b}$ in $C(A)$, und $\\mathbf{x} = (-2, 2)$ ist eine Lösung.\n- Für $\\mathbf{b} = (4, 2, 7)$ legen die ersten beiden Zeilen dieselben Gewichte fest. Die dritte Zeile ergibt dann $6 \\neq 7$. Also liegt $\\mathbf{b}$ nicht in $C(A)$, und das System hat keine Lösung.\n\n**Das Vorgehen:**\n1. Bestimme die Gewichte aus den Gleichungen, die sie festlegen (mit Elimination und Rückwärtseinsetzen).\n2. Prüfe damit die übrigen Gleichungen.\n3. Wenn Gewichte frei bleiben, prüfe, ob irgendeine Wahl alle Gleichungen erfüllt.\n\n**Deine erste Aufgabe:** Bleib bei derselben Matrix $A$ mit den Spalten $(1, 0, 2)$ und $(3, 1, 5)$.\n\na) Erzeuge selbst eine rechte Seite $\\mathbf{b}$, für die das System sicher lösbar ist. Wie gehst du am einfachsten vor?\n\nb) Ist $A\\mathbf{x} = (1, 1, 1)$ lösbar? Begründe deine Antwort mit Rechnung.\n\nWenn etwas unklar ist, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+              "frontierGoalIds": [
+                "34155562-0cfc-54e7-b6e4-29b65670497e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 15.6,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Am einfachsten wähle ich mir zuerst Gewichte und bilde daraus b. Zum Beispiel x = (1, 2): b = 1·(1,0,2) + 2·(3,1,5) = (1+6, 0+2, 2+10) = (7, 2, 12). Dieses b liegt dann sicher in C(A), und x = (1, 2) ist die Lösung.\nProbe: Zeile 1: 1 + 3·2 = 7 ✓, Zeile 2: 0 + 2 = 2 ✓, Zeile 3: 2·1 + 5·2 = 12 ✓.\n\n**b)** Für b = (1, 1, 1):\n- Zeile 2: x₂ = 1.\n- Zeile 1: x₁ + 3·1 = 1, also x₁ = −2.\n- Probe mit Zeile 3: 2·(−2) + 5·1 = −4 + 5 = 1 ✓.\n\nDie dritte Gleichung stimmt also, daher ist b = (1, 1, 1) in C(A) und das System ist lösbar mit x = (−2, 1).\nKontrolle als Linearkombination: −2·(1,0,2) + 1·(3,1,5) = (−2+3, 0+1, −4+5) = (1, 1, 1) ✓.\n\nPasst das so? Und gibt es eine schnelle Möglichkeit, vorher zu sehen, welche b lösbar sind, ohne jedes Mal durchzurechnen?",
+      "coach": [
+        "Ja, beide Teile stimmen, und du hast sauber gerechnet:\n\n- **a)** Erst die Gewichte wählen und dann $\\mathbf{b} = A\\mathbf{x}$ berechnen: genau so geht es am einfachsten. Deine Probe stimmt auch.\n- **b)** Du hast die Gewichte aus den Zeilen 1 und 2 bestimmt, Zeile 3 geprüft und mit der Linearkombination kontrolliert. $\\mathbf{b} = (1,1,1)$ liegt in $C(A)$, und $\\mathbf{x} = (-2, 1)$ ist die Lösung. ✓\n\n**Zu deiner Frage:** Ja, die schnelle Möglichkeit gibt es. Rechne den Ablauf aus b) einmal allgemein durch, mit einer beliebigen rechten Seite $\\mathbf{b} = (b_1, b_2, b_3)$ statt mit Zahlen. Die ersten beiden Zeilen legen die Gewichte $x_1$ und $x_2$ fest, ausgedrückt durch $b_1$ und $b_2$. Setzt du sie in Zeile 3 ein, bekommst du **eine Bedingung an $b_1, b_2, b_3$**. Genau die $\\mathbf{b}$, die diese Bedingung erfüllen, liegen in $C(A)$. Danach musst du für jedes neue $\\mathbf{b}$ nur noch diese eine Bedingung prüfen.\n\n**Deine nächste Aufgabe:**\n\nc) Leite diese Bedingung für $A$ mit den Spalten $(1, 0, 2)$ und $(3, 1, 5)$ her.\n\nd) Prüfe mit deiner Bedingung, ob $A\\mathbf{x} = \\mathbf{b}$ für $\\mathbf{b} = (7, 2, 12)$ und für $\\mathbf{b} = (2, 0, 5)$ lösbar ist. Gib bei einem lösbaren System auch die Lösung $\\mathbf{x}$ an."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 9.8,
+        "learner": 5.5
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**c)** Allgemein b = (b₁, b₂, b₃):\n- Zeile 2: x₂ = b₂.\n- Zeile 1: x₁ + 3x₂ = b₁, also x₁ = b₁ − 3b₂.\n- Einsetzen in Zeile 3: 2x₁ + 5x₂ = 2(b₁ − 3b₂) + 5b₂ = 2b₁ − 6b₂ + 5b₂ = 2b₁ − b₂.\n- Zeile 3 muss b₃ ergeben, also: **b₃ = 2b₁ − b₂**, bzw. 2b₁ − b₂ − b₃ = 0.\n\nKontrolle mit b aus b): (1,1,1): 2·1 − 1 = 1 = b₃ ✓. Mit dem Beispiel (4,2,6): 2·4 − 2 = 6 ✓, und (4,2,7): 6 ≠ 7, nicht lösbar. Das passt zu deinen Beispielen.\n\n**d)**\n- b = (7, 2, 12): 2·7 − 2 = 12 = b₃ ✓, also lösbar. Lösung: x₂ = 2, x₁ = 7 − 3·2 = 1, also x = (1, 2). Das ist genau das x aus a).\n- b = (2, 0, 5): 2·2 − 0 = 4, aber b₃ = 5. 4 ≠ 5, also nicht lösbar. Zur Probe: x₂ = 0, x₁ = 2, Zeile 3 ergäbe 2·2 + 5·0 = 4 ≠ 5. Also liegt b nicht in C(A).\n\nStimmt das so? Mir ist noch aufgefallen, dass die Bedingung 2b₁ − b₂ − b₃ = 0 eine Ebene im R³ beschreibt. Ist das genau die Ebene, die die beiden Spalten aufspannen?",
+      "coach": [
+        "Ja, alles stimmt. Das war eine starke Leistung:\n\n- **c)** Du hast die Bedingung $b_3 = 2b_1 - b_2$ allgemein hergeleitet und an den bekannten Beispielen überprüft.\n- **d)** Du hast sie richtig angewendet: $(7, 2, 12)$ ist lösbar mit $\\mathbf{x} = (1, 2)$, und $(2, 0, 5)$ ist nicht lösbar. Die Probe über die Zeilen war sauber.\n\nInsgesamt hast du gezeigt, dass du lösbare rechte Seiten selbst erzeugen kannst. Du kannst ein gegebenes $\\mathbf{b}$ in beide Richtungen prüfen, und du kannst die allgemeine Lösbarkeitsbedingung herleiten. Damit hast du **dieses Lernziel** aus meiner Sicht gemeistert, und es ist gespeichert. ✅\n\n**Zu deiner Beobachtung mit der Ebene:** Ja, genau, das ist die Ebene, die die beiden Spalten aufspannen. Das kannst du in zwei Schritten zeigen:\n\n1. **Beide Spalten erfüllen die Gleichung:**\n   - $(1, 0, 2)$: $2\\cdot 1 - 0 - 2 = 0$ ✓\n   - $(3, 1, 5)$: $2\\cdot 3 - 1 - 5 = 0$ ✓\n\n   Die Bedingung $2b_1 - b_2 - b_3 = 0$ ist linear. Deshalb erfüllt auch jede Linearkombination der beiden Spalten sie. Also liegt $C(A)$ ganz in dieser Ebene.\n2. **Es ist wirklich dieselbe Ebene:** Die beiden Spalten sind keine Vielfachen voneinander. Deshalb spannen sie selbst eine ganze Ebene auf. Eine Ebene durch den Ursprung, die in einer anderen solchen Ebene liegt, ist mit ihr identisch.\n\nEin schöner Nebeneffekt: $(2, -1, -1)$ steht senkrecht auf beiden Spalten. Es ist ein Normalenvektor des Spaltenraums. Später im Kurs taucht das als Zusammenhang zwischen dem Spaltenraum und einem der anderen „vier Unterräume“ wieder auf.\n\nAls nächstes Thema wäre **Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist** dran. Sollen wir dorthin weitergehen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "34155562-0cfc-54e7-b6e4-29b65670497e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 13.3,
+        "learner": 6.3
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, für heute machen wir Schluss. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder über „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.7
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! Ein kurzer Überblick, wie es weitergehen kann:\n\n1. **Karteikarten:** Aus dieser Einheit ist gerade 1 Karteikarte fällig. Die kannst du kurz wiederholen, bevor wir mit dem neuen Thema anfangen.\n2. **Nächstes Lernziel:** *Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist.* Dabei geht es darum, alle Lösungen von $A\\mathbf{x} = \\mathbf{0}$ zu finden und zu verstehen, warum diese Menge selbst wieder ein Unterraum ist.\n\nMöchtest du zuerst die Karteikarte machen oder gleich mit dem Nullraum loslegen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "34155562-0cfc-54e7-b6e4-29b65670497e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.9
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich würde gern zuerst die Karteikarte machen und danach mit dem Nullraum loslegen.",
+      "coach": [
+        "Die Karteikarte zu „Lösbarkeit und der Nullraum“ (Lernkarten · Lösbarkeit und der Nullraum) sollte jetzt in der Karteikarten-Ansicht erscheinen. Dort kannst du sie in Ruhe beantworten und bewerten.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit dem Nullraum."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "3f9769b8-a382-5d4b-a7ff-19ac4915adf0",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 4.3,
+        "learner": 4.2
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig und habe sie bewertet. Jetzt können wir mit dem Nullraum loslegen: *Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist.*",
+      "coach": [
+        "Dein aktives Lernziel: Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist\n\n**Worum geht es?**\nDen Spaltenraum $C(A)$ kennst du schon. Er beantwortet die Frage: *Welche $\\mathbf{b}$ kann ich mit $A\\mathbf{x}$ erreichen?* Der Nullraum stellt die umgekehrte Frage: *Welche $\\mathbf{x}$ werden von $A$ auf $\\mathbf{0}$ abgebildet?*\n\n$$N(A) = \\{\\mathbf{x} : A\\mathbf{x} = \\mathbf{0}\\}$$\n\nIn deutschen Büchern heißt er oft **Kern** der Matrix. Bei einer $m \\times n$-Matrix hat $\\mathbf{x}$ genau $n$ Komponenten. Deshalb liegt $N(A)$ im $\\mathbf{R}^n$, der Spaltenraum $C(A)$ dagegen im $\\mathbf{R}^m$.\n\n**Warum ist $N(A)$ ein Unterraum?** Drei kurze Begründungen:\n- $A\\mathbf{0} = \\mathbf{0}$, also liegt der Nullvektor darin.\n- Aus $A\\mathbf{v} = \\mathbf{0}$ und $A\\mathbf{w} = \\mathbf{0}$ folgt $A(\\mathbf{v}+\\mathbf{w}) = A\\mathbf{v} + A\\mathbf{w} = \\mathbf{0}$.\n- Aus $A\\mathbf{v} = \\mathbf{0}$ folgt $A(c\\mathbf{v}) = c\\,A\\mathbf{v} = \\mathbf{0}$.\n\nFür $A\\mathbf{x} = \\mathbf{b}$ mit $\\mathbf{b} \\neq \\mathbf{0}$ funktioniert das nicht, denn schon $\\mathbf{x} = \\mathbf{0}$ ist dort keine Lösung.\n\n**Wie berechnet man ihn?** Du eliminierst bis zur Stufenform. Die freien Variablen wählst du beliebig, die übrigen bestimmst du durch Rückwärtseinsetzen.\n\nEin Beispiel:\n$$A = \\begin{bmatrix} 3 & -1 & 4 \\\\ 1 & 3 & -2 \\end{bmatrix}$$\nSubtrahiere $\\tfrac13 \\cdot$ Zeile 1 von Zeile 2. Dann bleibt $\\tfrac{10}{3}x_2 - \\tfrac{10}{3}x_3 = 0$, also $x_2 = x_3$. Aus Zeile 1 folgt $3x_1 = x_2 - 4x_3 = -3x_3$, also $x_1 = -x_3$. Damit ist $N(A)$ die Gerade aller Vielfachen von $(1,-1,-1)$ im $\\mathbf{R}^3$.\n\nProbier es jetzt selbst. **Bestimme den Nullraum von**\n$$B = \\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 7 \\end{bmatrix}.$$\nGib an, welche Variable frei ist, wie $N(B)$ aussieht und in welchem $\\mathbf{R}^k$ er liegt. Wenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "34155562-0cfc-54e7-b6e4-29b65670497e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 18.7,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Rechenweg:\n- Elimination: Zeile 2 − 2·Zeile 1 ergibt (0, 0, 1). Die Stufenform ist also [[1, 2, 3], [0, 0, 1]].\n- Zeile 2 liefert x₃ = 0.\n- Zeile 1 liefert x₁ + 2x₂ + 3·0 = 0, also x₁ = −2x₂.\n- Pivots stehen in Spalte 1 und 3. Spalte 2 hat keinen Pivot, also ist **x₂ frei**.\n- Mit x₂ = t gilt x = (−2t, t, 0) = t·(−2, 1, 0).\n\nAlso ist N(B) die Gerade aller Vielfachen von (−2, 1, 0). B hat 3 Spalten, daher liegt N(B) im **R³**.\n\nProbe: B·(−2, 1, 0) = (−2 + 2 + 0, −4 + 4 + 0) = (0, 0) ✓.\n\nStimmt das so? Mir fällt auf, dass die zweite Spalte (2, 4) das Doppelte der ersten Spalte (1, 2) ist. Hängt das damit zusammen, dass die zweite Variable frei ist und (−2, 1, 0) im Nullraum liegt?",
+      "coach": [
+        "Ja, das stimmt alles. Die Elimination ist richtig, und die Pivots stehen in Spalte 1 und 3. Damit ist $x_2$ frei, und $N(B)$ ist die Gerade aller Vielfachen von $(-2, 1, 0)$ im $\\mathbf{R}^3$. Dass du die Probe gemacht hast, ist eine gute Angewohnheit.\n\n**Zu deiner Beobachtung:** Ja, genau das ist der Zusammenhang. Ein Vektor $\\mathbf{x}$ im Nullraum liefert die Koeffizienten einer Linearkombination der Spalten, die $\\mathbf{0}$ ergibt:\n$$B\\mathbf{x} = x_1\\,\\text{Spalte}_1 + x_2\\,\\text{Spalte}_2 + x_3\\,\\text{Spalte}_3.$$\nWegen $\\text{Spalte}_2 = 2\\cdot\\text{Spalte}_1$ gilt $-2\\cdot\\text{Spalte}_1 + 1\\cdot\\text{Spalte}_2 + 0\\cdot\\text{Spalte}_3 = \\mathbf{0}$. Das ist genau dein Vektor $(-2, 1, 0)$.\n\nBei der Elimination zeigt sich dieselbe Abhängigkeit: Spalte 2 bekommt keinen Pivot, weil sie nichts Neues zu den vorherigen Spalten beiträgt. Deshalb ist $x_2$ frei. Jede freie Variable steht also für eine Spalte, die sich aus den Pivotspalten links davon kombinieren lässt.\n\nDamit hast du **diese Aufgabe** gelöst. Für das ganze Lernziel fehlt noch der zweite Teil, also selbst zu begründen, warum der Nullraum ein Unterraum ist. Dazu eine kurze Frage:\n\n1. Begründe in eigenen Worten, warum für jede Matrix $A$ die Menge $N(A)$ ein Unterraum ist.\n2. Bilden die Lösungen von $B\\mathbf{x} = (3, 7)$ ebenfalls einen Unterraum? Begründe deine Antwort."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.6,
+        "learner": 6.3
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Warum ist N(A) ein Unterraum?**\nN(A) = {x : Ax = 0}. Ich prüfe die drei Eigenschaften:\n- Nullvektor: A·0 = 0, also liegt 0 in N(A). Die Menge ist nicht leer.\n- Summe: Seien Av = 0 und Aw = 0. Dann gilt A(v + w) = Av + Aw = 0 + 0 = 0. Also liegt v + w in N(A).\n- Vielfache: Sei Av = 0 und c eine Zahl. Dann gilt A(cv) = c·Av = c·0 = 0. Also liegt cv in N(A).\n\nDas gilt für jede Matrix A, weil nur die Linearität von A benutzt wird. Damit ist N(A) ein Unterraum.\n\n**2. Bilden die Lösungen von Bx = (3, 7) einen Unterraum?**\nNein. Der Nullvektor ist keine Lösung, denn B·0 = (0, 0) ≠ (3, 7). Ein Unterraum muss aber den Nullvektor enthalten.\n\nZusätzlich gibt es eine zweite Begründung: Ist x eine Lösung, dann ist 2x keine, denn B(2x) = 2·(3, 7) = (6, 14) ≠ (3, 7). Die Menge ist also auch nicht abgeschlossen unter Skalarmultiplikation.\n\nDie Menge ist aber nicht leer. Eine Lösung ist zum Beispiel x = (3, 0, 0), denn B·(3, 0, 0) = (3, 6) ... das stimmt nicht, denn 6 ≠ 7. Ich rechne neu: Zeile 2 − 2·Zeile 1 ergibt für die rechte Seite 7 − 6 = 1, also x₃ = 1. Dann gilt x₁ + 2x₂ + 3 = 3, also x₁ = −2x₂. Mit x₂ = 0 ist x = (0, 0, 1) eine Lösung. Probe: B·(0, 0, 1) = (3, 7) ✓.\n\nDie Lösungsmenge ist also (0, 0, 1) + t·(−2, 1, 0). Das ist eine verschobene Gerade, die nicht durch den Ursprung geht, also kein Unterraum.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles, und deine Begründungen sind sauber:\n\n- **Unterraum-Nachweis:** Du hast alle drei Eigenschaften geprüft: Nullvektor, Summe und Vielfache. Außerdem hast du richtig erkannt, dass dafür nur die Linearität von $A$ nötig ist. Deshalb gilt das Argument für jede Matrix.\n- **$B\\mathbf{x} = (3,7)$:** Die Antwort „kein Unterraum, weil $\\mathbf{0}$ fehlt“ ist richtig. Mit dem Argument über $2\\mathbf{x}$ hast du sogar noch eine zweite Begründung geliefert.\n- **Selbstkorrektur:** Deinen Rechenfehler bei $(3,0,0)$ hast du selbst bemerkt und sofort korrigiert. Das ist eine sehr gute Gewohnheit.\n- **Die Lösungsmenge:** $(0,0,1) + t\\cdot(-2,1,0)$ ist eine um eine spezielle Lösung verschobene Kopie von $N(B)$, also eine Gerade, die nicht durch den Ursprung geht. Diese Struktur „spezielle Lösung + Nullraum“ wird später noch wichtig.\n\nDu kannst jetzt also einen Nullraum berechnen und begründen, warum er ein Unterraum ist, eine affine Lösungsmenge dagegen nicht. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes kannst du Folgendes machen:\n- Aus dieser Einheit ist 1 Karteikarte fällig.\n- Danach steht die **Abschlussaufgabe · Lösbarkeit und der Nullraum** an. Diese Prüfung deckt die ganze Einheit ab.\n\nMöchtest du weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "2a4b09b6-81a9-5554-9792-8f1c8b63d986"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 11.1,
+        "learner": 7
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, ich möchte gern weitermachen. Zuerst würde ich gern die fällige Karteikarte wiederholen, danach können wir mit der Abschlussaufgabe zu Lösbarkeit und Nullraum starten.",
+      "coach": [
+        "Die fällige Karteikarte sollte jetzt in der Karteikarten-Ansicht erscheinen. Beantworte und bewerte sie dort.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit der Abschlussaufgabe zu Lösbarkeit und Nullraum."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "3f9769b8-a382-5d4b-a7ff-19ac4915adf0",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 3.6,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der zweiten Karteikarte fertig und habe sie bewertet. Jetzt können wir mit der Abschlussaufgabe zu Lösbarkeit und Nullraum starten.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Lösbarkeit und der Nullraum\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alles allein und gibst am Ende einmal ab. Bis dahin prüfe oder kommentiere ich keine Teile und gebe keine Hinweise. Es gibt keine Zeitvorgabe, und du kannst **maximal 12 Punkte** erreichen.\n\n---\n\n**1.** Gegeben ist\n$$A = \\begin{bmatrix} 3 & 1 \\\\ 1 & 2 \\\\ 2 & -1 \\end{bmatrix}$$\nWelche Bedingung an die Komponenten von $\\mathbf{b}=(b_1,b_2,b_3)$ ist notwendig und hinreichend für $\\mathbf{b}\\in C(A)$? Begründe beide Richtungen. Gib eine nachweislich unerreichbare rechte Seite an.\n\nFür welche $t$ ist $A\\mathbf{x}=(4,t,3)$ lösbar? Gib die Lösung und die zugehörige Linearkombination der Spalten an. Sind $\\mathbf{p}$ und $\\mathbf{q}$ zwei erreichbare rechte Seiten, ist dann auch $\\mathbf{p}-2\\mathbf{q}$ erreichbar? Begründe.\n\nWähle selbst ein $\\mathbf{x}$ mit zwei von null verschiedenen Komponenten. Berechne die zugehörige rechte Seite und erkläre, warum sie in $C(A)$ liegt. Was ändert sich an der Menge der erreichbaren rechten Seiten, wenn man diese rechte Seite als dritte Spalte an $A$ anhängt? Begründe allgemein, welche dritten Spalten diese Menge unverändert lassen.\n\n**2.** Gegeben ist\n$$B = \\begin{bmatrix} 2 & -1 & 4 & 1 \\\\ 1 & 1 & -1 & 3 \\\\ 1 & 4 & -7 & 8 \\end{bmatrix}$$\nBestimme $N(B)$ durch Elimination. Stelle seine Vektoren als Linearkombinationen fester Vektoren dar. Bestimme auch alle Lösungen von $B\\mathbf{x}=(5,1,-2)$. Begründe jeweils, warum du genau die Lösungen erfasst hast.\n\nBeschreibe $N(B)$ und $C(B)$ in Worten, begründe deine Aussagen und nenne jeweils den umgebenden Raum. Wähle einen Vektor ungleich null aus $N(B)$ und prüfe seine Zugehörigkeit an den ursprünglichen Spalten von $B$.\n\nGib für die rechte Seite $(5,1,-2)$ zwei verschiedene konkrete Lösungen an. Bilden alle Lösungen zu dieser rechten Seite einen Unterraum? Begründe. Beweise für jede reelle Matrix $M$, dass $N(M)$ ein Unterraum ist.\n\nJetzt ist umgekehrt die gesamte Lösungsmenge von $D\\mathbf{x}=\\mathbf{d}$ bekannt. Sie besteht aus den Vektoren\n$$(1,1,1)+s(1,2,1)+t(-2,1,1),\\qquad s,t\\in\\mathbf{R}.$$\nDie erste Spalte der $3\\times 3$-Matrix $D$ ist $(1,-2,3)$. Konstruiere $D$ und $\\mathbf{d}$. Begründe, dass genau die angegebenen Vektoren das System lösen.\n\n**Zum Bestehen nötig.** Konstruiere das System mit der verlangten Spalte und begründe die Gleichheit beider Mengen. Sonst gibt es für die Lösungsmengen und Räume bei $B$ und die Rückwärtsaufgabe zusammen höchstens 1,5 von 3,75 Punkten. Spaltenprobe, Beispiele mit Unterraumentscheidung und allgemeiner Beweis zählen getrennt. Die Regel für kleine Fehler gilt auch hier.\n\n---\n\n*Hinweise zur Bewertung:* Gib jede Begründung in einem Satz an, der die Vektoren, Spalten oder Zeilen der Aufgabe nennt. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\nViel Erfolg! Schick mir deine vollständige Abgabe, sobald du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "2a4b09b6-81a9-5554-9792-8f1c8b63d986"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 20,
+        "learner": 3
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Abgabe Abschlussaufgabe**\n\n## Aufgabe 1\n\n**Bedingung.** Spalten von A: a₁ = (3,1,2), a₂ = (1,2,−1). Für b = (b₁,b₂,b₃) löse ich Zeile 1 und 2:\n3x₁ + x₂ = b₁ und x₁ + 2x₂ = b₂. Daraus folgt x₁ = (2b₁ − b₂)/5 und x₂ = (3b₂ − b₁)/5.\nEinsetzen in Zeile 3: 2x₁ − x₂ = (4b₁ − 2b₂ − 3b₂ + b₁)/5 = b₁ − b₂.\n\n- **Notwendig:** Ist Ax = b lösbar, dann legen die Zeilen 1 und 2 x eindeutig fest (Determinante 5 ≠ 0). Zeile 3 verlangt dann b₃ = b₁ − b₂.\n- **Hinreichend:** Gilt b₃ = b₁ − b₂, dann erfüllen die x₁, x₂ von oben auch Zeile 3. Also ist Ax = b lösbar.\n\nDie Bedingung lautet also **b₁ − b₂ − b₃ = 0**. Probe: a₁: 3−1−2 = 0 ✓, a₂: 1−2+1 = 0 ✓.\n\n**Unerreichbare rechte Seite:** b = (1,0,0). Es gilt 1 − 0 − 0 = 1 ≠ 0, also liegt b nicht in C(A).\n\n**A x = (4,t,3):** Die Bedingung verlangt 4 − t − 3 = 0, also **t = 1**. Dann ist x₁ = (8−1)/5 = 7/5 und x₂ = (3−4)/5 = −1/5.\nLinearkombination: 7/5·(3,1,2) − 1/5·(1,2,−1) = (21/5 − 1/5, 7/5 − 2/5, 14/5 + 1/5) = (4,1,3) ✓.\n\n**p − 2q:** Sind p = Ax_p und q = Ax_q erreichbar, dann gilt p − 2q = A(x_p − 2x_q). Also ist p − 2q erreichbar, denn C(A) ist ein Unterraum.\n\n**Eigenes x:** Ich wähle x = (1,1). Dann ist b = 1·a₁ + 1·a₂ = (3+1, 1+2, 2·1 − 1·1) = (4,3,3). Dieses b liegt in C(A), weil es nach Konstruktion eine Linearkombination der Spalten ist (b = Ax).\n\n**Dritte Spalte anhängen:** Die Menge der erreichbaren rechten Seiten bleibt gleich. Jede Kombination der drei Spalten ist eine Kombination von a₁, a₂, plus ein Vielfaches von b, und b ist selbst schon eine Kombination von a₁ und a₂. Allgemein bleibt C unverändert genau dann, wenn die neue Spalte c in C(A) liegt, d. h. wenn c₁ − c₂ − c₃ = 0 gilt.\n- Liegt c in C(A), dann ist jede Kombination der drei Spalten schon eine Kombination von a₁ und a₂.\n- Liegt c nicht in C(A), dann liegt c im neuen Spaltenraum, aber nicht im alten. Der Raum wächst also.\n\n## Aufgabe 2\n\n**Elimination** von [B | (5,1,−2)]. Ich vertausche Zeile 1 und 2:\n[1 1 −1 3 | 1], [2 −1 4 1 | 5], [1 4 −7 8 | −2].\n- Z2 − 2·Z1: [0 −3 6 −5 | 3]\n- Z3 − Z1: [0 3 −6 5 | −3]\n- Z3 + Z2: [0 0 0 0 | 0]\n\nPivots stehen in Spalte 1 und 2. **x₃ und x₄ sind frei**, der Rang ist 2.\n\n**Nullraum (rechte Seite 0):**\n- Zeile 2: −3x₂ + 6x₃ − 5x₄ = 0, also x₂ = 2x₃ − (5/3)x₄.\n- Zeile 1: x₁ = −x₂ + x₃ − 3x₄ = −x₃ − (4/3)x₄.\n\nMit x₃ = s und x₄ = 3u gilt:\n**N(B) = { s·(−1,2,1,0) + u·(−4,−5,0,3) : s,u ∈ R }.**\nDas sind genau die Lösungen: Jede Wahl der freien Variablen liefert genau eine Lösung, und jede Lösung hat diese Form.\n\n**Alle Lösungen von Bx = (5,1,−2):**\n- Aus Zeile 2: x₂ = 2x₃ − (5/3)x₄ − 1.\n- Aus Zeile 1: x₁ = 2 − x₃ − (4/3)x₄.\n\nMit x₃ = x₄ = 0 ergibt sich die spezielle Lösung (2,−1,0,0). Probe: 4+1 = 5 ✓, 2−1 = 1 ✓, 2−4 = −2 ✓.\n**x = (2,−1,0,0) + s·(−1,2,1,0) + u·(−4,−5,0,3).**\nDas sind genau die Lösungen, denn die Differenz zweier Lösungen liegt in N(B), und umgekehrt bleibt jede spezielle Lösung plus Nullraumvektor eine Lösung.\n\n**N(B) und C(B) in Worten:**\n- N(B) ist eine Ebene durch den Ursprung im **R⁴**. Sie wird von zwei linear unabhängigen Vektoren aufgespannt.\n- C(B) hat Rang 2, ist also eine Ebene durch den Ursprung im **R³**. Sie ist durch b₁ − 3b₂ + b₃ = 0 beschrieben. Probe an allen vier Spalten: 2−3+1 = 0 ✓, −1−3+4 = 0 ✓, 4+3−7 = 0 ✓, 1−9+8 = 0 ✓.\n\n**Spaltenprobe mit v = (−1,2,1,0) ∈ N(B):**\n−1·(2,1,1) + 2·(−1,1,4) + 1·(4,−1,−7) = (−2−2+4, −1+2−1, −1+8−7) = (0,0,0) ✓.\n\n**Zwei konkrete Lösungen für (5,1,−2):**\n- (2,−1,0,0)\n- (1,1,1,0) (mit s = 1, u = 0). Probe: 2−1+4 = 5 ✓, 1+1−1 = 1 ✓, 1+4−7 = −2 ✓.\n\n**Unterraum?** Nein. Der Nullvektor ist keine Lösung, denn B·0 = 0 ≠ (5,1,−2). Die Lösungsmenge ist eine verschobene Ebene, die nicht durch den Ursprung geht.\n\n**Beweis für jede reelle Matrix M:** N(M) = {x : Mx = 0}.\n- M·0 = 0, also 0 ∈ N(M).\n- Aus Mv = 0 und Mw = 0 folgt M(v+w) = Mv + Mw = 0.\n- Aus Mv = 0 und c ∈ R folgt M(cv) = c·Mv = 0.\n\nAlso ist N(M) ein Unterraum.\n\n**Rückwärtsaufgabe.** Die Lösungsmenge ist (1,1,1) + s(1,2,1) + t(−2,1,1). Also muss N(D) = span{(1,2,1), (−2,1,1)} gelten. Das sind zwei linear unabhängige Vektoren, also hat N(D) die Dimension 2. D ist 3×3, deshalb muss der Rang 1 sein, und alle Zeilen sind Vielfache einer Zeile r.\nr muss senkrecht auf beiden Vektoren stehen. Das Kreuzprodukt ergibt r = (1,−3,5). Probe: 1−6+5 = 0 ✓ und −2−3+5 = 0 ✓.\nDie erste Spalte (1,−2,3) bestimmt die Faktoren: Zeile 1 = 1·r, Zeile 2 = −2·r, Zeile 3 = 3·r.\n\nD = [[1, −3, 5], [−2, 6, −10], [3, −9, 15]]\n\nRechte Seite: d = D·(1,1,1) = (1−3+5, −2+6−10, 3−9+15) = **(3, −6, 9)**.\n\n**Begründung der Gleichheit der Mengen:**\n- **„⊇“:** D(1,1,1) = d, und D(1,2,1) = 0 sowie D(−2,1,1) = 0, weil jede Zeile ein Vielfaches von r ist und r senkrecht auf beiden Vektoren steht. Also löst jeder angegebene Vektor das System.\n- **„⊆“:** Sei Dx = d. Dann gilt D(x − (1,1,1)) = 0, also x − (1,1,1) ∈ N(D). Da der Rang 1 ist, hat N(D) die Dimension 3 − 1 = 2, und die beiden Vektoren sind unabhängig und liegen in N(D). Also ist N(D) = span{(1,2,1), (−2,1,1)}, und x hat die angegebene Form.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Du hast die Abschlussaufgabe **bestanden, mit 11,75 von 12 Punkten**. Nach meiner Einschätzung ist **„Abschlussaufgabe · Lösbarkeit und der Nullraum“** gemeistert und gespeichert. 🎉\n\n## Bewertung Schritt für Schritt\n\n**Aufgabe 1**\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| Bedingung für $C(A)$ mit beiden Richtungen und unerreichbarer rechter Seite | 3 / 3 | Beide Richtungen sind sauber begründet: Zeilen 1 und 2 legen $\\mathbf{x}$ eindeutig fest, und Zeile 3 erzwingt dann $b_3 = b_1 - b_2$. Mit $(1,0,0)$ hast du eine korrekte unerreichbare rechte Seite angegeben. |\n| $t = 1$ | 0,5 / 0,5 | Richtig hergeleitet. |\n| Gewichte $7/5$, $-1/5$ und Linearkombination | 0,5 / 0,5 | Richtig, mit Probe. |\n| $\\mathbf{p} - 2\\mathbf{q}$ | 0,25 / 0,25 | Mit $A(\\mathbf{x}_p - 2\\mathbf{x}_q)$ richtig begründet. |\n| Eigenes $\\mathbf{x}$ mit rechter Seite | **0 / 0,25** | Hier steckt ein Rechenfehler: $2\\cdot 1 - 1\\cdot 1 = 1$, nicht $3$. Richtig ist $A(1,1) = (4,3,1)$. Deine Begründung „Linearkombination der Spalten, also in $C(A)$“ stimmt, aber die verlangte rechte Seite ist falsch. Das hätte dir sogar selbst auffallen können: $(4,3,3)$ verletzt deine eigene Bedingung, denn $4-3-3 = -2 \\neq 0$. |\n| Dritte Spalte anhängen, allgemeine Regel | 0,25 / 0,25 | Die allgemeine Antwort ist richtig: Genau Spalten aus $C(A)$ lassen die Menge unverändert, jede andere macht sich selbst neu erreichbar. Auch dein eigener Fall ist durch die Konstruktion korrekt begründet. Der Rechenfehler wird nur einmal abgezogen. |\n\n**Aufgabe 2**\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| Elimination, $N(B)$, alle Lösungen zu $(5,1,-2)$, $C(B)$ und umgebende Räume | 3 / 3 | Die Elimination ist fehlerfrei, und Kern und Lösungsmenge sind vollständig. Mit $(-4,-5,0,3)$ hast du einen schön ganzzahligen Richtungsvektor gewählt. Für $C(B)$ hast du die Ebene $b_1 - 3b_2 + b_3 = 0$ an allen vier Spalten geprüft. |\n| Spaltenprobe mit Kernvektor | 0,25 / 0,25 | Korrekt an den ursprünglichen Spalten geprüft. |\n| Zwei Lösungen und Unterraumentscheidung | 0,25 / 0,25 | $(2,-1,0,0)$ und $(1,1,1,0)$ sind richtig, und die Lösungsmenge ist kein Unterraum, weil $\\mathbf{0}$ fehlt. |\n| Allgemeiner Beweis $N(M)$ ist Unterraum | 3 / 3 | Vollständig: Nullvektor, Summe, Vielfache. |\n| Rückwärtsaufgabe: Lösungen sind enthalten | 0,25 / 0,25 | Das ist die Richtung „⊇“, korrekt gezeigt. |\n| Rückwärtsaufgabe: Konstruktion von $D$, $\\mathbf{d}$ und Richtung „⊆“ | 0,5 / 0,5 | Die Idee mit dem Kreuzprodukt ist elegant. $D$ und $\\mathbf{d} = (3,-6,9)$ stimmen mit der Musterlösung überein, und die Dimensionsbegründung über Rang 1 ist sauber. |\n\n## Vergleich mit der Musterlösung\n\n- Bei der **Rückwärtsaufgabe** geht die Musterlösung über die Parameter: Sie drückt $s$ und $t$ durch $y$ und $z$ aus und kommt so direkt auf die Gleichung $x - 3y + 5z = 3$. Du bist über Kreuzprodukt und Dimension gegangen. Beide Wege sind gleichwertig, und deiner ist sogar etwas schneller.\n- Bei **$N(B)$** verwendet die Musterlösung den Richtungsvektor $(-\\tfrac43, -\\tfrac53, 0, 1)$. Dein Vektor $(-4,-5,0,3)$ ist das Dreifache davon und beschreibt dieselbe Ebene.\n- Beim **Unterraumbeweis** fasst die Musterlösung Summe und Vielfaches in einer Rechnung zusammen: $M(a\\mathbf{u} + b\\mathbf{v}) = \\mathbf{0}$. Deine getrennte Version ist genauso vollständig.\n\nInsgesamt ist das eine sehr starke Abgabe. Bis auf einen kleinen Rechenfehler ist alles korrekt und gut begründet.\n\nDamit hast du alle Lernziele dieser Einheit abgeschlossen. Als Nächstes könntest du einen neuen Lernbereich im Kurs auswählen. Möchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+            "expectedStateVersion": 11,
+            "earnedPoints": 11.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist b = (4,3,3) bei Aufgabe 1 (eigenes x = (1,1)). Richtig wäre (4,3,1), da 2·1 − 1·1 = 1.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 41.5,
+        "learner": 43
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Den Rechenfehler sehe ich jetzt: Bei der dritten Komponente habe ich 2·1 − 1·1 mit 3 statt mit 1 gerechnet, richtig ist A(1,1) = (4,3,1), und die Probe 4 − 3 − 1 = 0 stimmt.\n\nEine offene Frage habe ich noch zur Bewertung: Bei der Rückwärtsaufgabe habe ich die Richtung „⊆“ über die Dimension begründet. Hätte ich dafür zusätzlich zeigen müssen, dass D wirklich Rang 1 hat, oder reicht es, dass alle Zeilen Vielfache von r sind und die erste Spalte (1,−2,3) nicht null ist?\n\nDanach möchte ich gern heute noch mit dem nächsten Thema weitermachen.",
+      "coach": [
+        "## Zu deiner Frage\n\nNein, du musst nichts zusätzlich zeigen. Deine zwei Beobachtungen beweisen den Rang 1 bereits:\n\n- **Rang ≤ 1:** Alle Zeilen sind Vielfache von $r = (1,-3,5)$, also ist der Zeilenraum höchstens eindimensional.\n- **Rang ≥ 1:** $D$ ist nicht die Nullmatrix, zum Beispiel weil die erste Spalte $(1,-2,3)$ nicht null ist.\n\nDaraus folgt Rang $= 1$ und mit der Dimensionsformel $\\dim N(D) = 3 - 1 = 2$. In einem Satz hättest du das ausdrücklich hinschreiben können. Fachlich war alles schon in deiner Abgabe enthalten, und deshalb gab es auch die vollen Punkte.\n\nEs geht sogar noch direkter: Weil jede Zeile ein von null verschiedenes Vielfaches von $r$ ist, gilt\n$$D\\mathbf{x} = \\mathbf{0} \\iff r\\cdot\\mathbf{x} = 0 \\iff x_1 - 3x_2 + 5x_3 = 0.$$\n$N(D)$ ist also genau diese Ebene. Sie enthält die beiden nicht kollinearen Richtungen $(1,2,1)$ und $(-2,1,1)$ und wird deshalb von ihnen aufgespannt. Dafür brauchst du nicht einmal die Dimensionsformel.\n\nAuch die Korrektur deines Rechenfehlers stimmt: $A(1,1) = (4,3,1)$, und $4-3-1 = 0$. ✓\n\n## Weiter zum nächsten Thema\n\nDeine aktuelle Einheit ist abgeschlossen, und für die nächste musst du einen neuen Lernbereich auswählen. Im Kursverlauf schließt sich am natürlichsten an:\n\n- **Pivots, Basislösungen und $R$**: Hier wird das Bestimmen des Nullraums systematisch über die reduzierte Stufenform $R$ gemacht.\n\nAndere Möglichkeiten wären zum Beispiel:\n- **Die allgemeine Lösung und der Rang**\n- **Teil I · Lineare Gleichungssysteme und die vier Unterräume** als ganzer Teil\n\nWelchen Bereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 13.3,
+        "learner": 4.4
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, das leuchtet mir ein. Besonders die direkte Version gefällt mir: Wenn jede Zeile ein Vielfaches von r ist, dann ist Dx = 0 genau r·x = 0, also ist N(D) die Ebene x₁ − 3x₂ + 5x₃ = 0.\n\nIch möchte gern weiterlernen und nehme den Bereich, den du als nächsten Schritt empfiehlst: **Pivots, Basislösungen und $R$**.",
+      "coach": [
+        "Dein aktives Lernziel: Die Pivots und den Rang einer rechteckigen Matrix bestimmen\n\nDas neue Lernziel ist aktiv. Vieles davon hast du in der Prüfung schon nebenbei gemacht, als du Pivotspalten und freie Variablen bei $B$ bestimmt hast. Jetzt machen wir das systematisch.\n\n**Die Idee in Kürze:**\n- Du eliminierst eine $m \\times n$-Matrix wie gewohnt, bis Zeilenstufenform $U$ entsteht. Sie sieht aus wie eine Treppe: Jedes Pivot steht rechts vom Pivot der Zeile darüber, darunter stehen nur Nullen, und Nullzeilen kommen ans Ende.\n- **Sonderfall:** Hat eine Spalte in der aktuellen Zeile und darunter nur Nullen, bekommt sie kein Pivot. Dann gehst du zur nächsten Spalte, **bleibst aber in derselben Zeile**.\n- Spalten mit Pivot heißen **Pivotspalten**, die übrigen **freie Spalten**. Der **Rang** $r$ ist die Anzahl der Pivots.\n- Eine Nullzeile in $U$ verrät, dass eine Zeile von $A$ eine Kombination anderer Zeilen war.\n- Zeilenumformungen erhalten den Nullraum, also $N(U) = N(A)$. Den Spaltenraum können sie aber ändern.\n\n**Deine Aufgabe:** Gegeben ist\n$$C = \\begin{bmatrix} 1 & 2 & 1 & 3 \\\\ 2 & 4 & 3 & 7 \\\\ 3 & 6 & 5 & h \\end{bmatrix}.$$\n\n1. Bring $C$ auf Zeilenstufenform $U$. Gib die Pivotspalten, die freien Spalten und den Rang an. Beachte dabei, wie dieser von $h$ abhängt.\n2. Für den Wert von $h$, bei dem eine Nullzeile entsteht: Schreib Zeile 3 von $C$ als Kombination von Zeile 1 und Zeile 2.\n\nSchreib deinen Rechenweg auf. Wenn du irgendwo hängst, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "c4de9da1-bca0-535c-b913-8aa95bbe4f3c"
+            ],
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "a3faa9ea-7ee2-59cb-9071-8ce11758795a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 22.1,
+        "learner": 4.3
+      }
+    }
+  ]
+}

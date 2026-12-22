@@ -13,7 +13,7 @@ Read-only. For every section of the view, or of the subtree of `--section`, that
    the bound;
 2. per goal its direct official rows in the Land of the view (`topicCode` and count), the rows it has only through an
    ancestor cluster (never counted as direct), its `requires` in the section, in other sections of the view and
-   outside the view, and the tasks of the section that cover it (`examData.coveredGoalIds`, else `requires`);
+   outside the view, and the tasks of the section that cover it (`requires` only if `examData.coveredGoalIds` is absent);
 3. the findings `other-field` (direct rows, none in a topic field of the section; a topic field is a topic code that
    carries at least a third of the section's goals with direct rows), `no-direct-row` (split into goals that a goal
    of the view with a direct row needs, following `requires` transitively inside the view, and goals that none
@@ -150,8 +150,8 @@ def reach(starts, edges, inside=None):
 
 
 def coverage(goal, goals):
-    """The goals a task covers: `examData.coveredGoalIds`, else its `requires`; a named cluster stands for its atoms."""
-    named = (goal.get("examData") or {}).get("coveredGoalIds") or goal.get("requires") or []
+    """Expand clusters in the coverage list to their atomic goals."""
+    named = dashboard.task_coverage_ids(goal)
     return {atom for goal_id in named for atom in (dashboard.atoms_below(goal_id, goals) if goal_id in goals
                                                     else [goal_id])}
 
@@ -252,10 +252,11 @@ def first_cut(members, graph, order, bound, tasks, covers):
 
 # The report
 
-def build(view, goals, rows, bound=dashboard.UNIT_SIZE, section=None, units_bound=frozenset(), tasks_follow=True):
+def build(view, goals, rows, bound=dashboard.UNIT_SIZE, section=None, units_bound=frozenset(), tasks_follow=True,
+          national_targets=()):
     """Return the report of one view as data; `rows` is None when the Land has no source mapping."""
     graph = Graph(goals)
-    sections = dashboard.sections_of(view, goals)
+    sections = dashboard.sections_of(view, goals, national_targets=national_targets)
     if tasks_follow:
         dashboard.place_tasks(sections, goals, units_bound)
     order, place = layout(view, goals)
@@ -522,7 +523,8 @@ def assemble(files, objects, plan, arguments, commit):
     rows, reviews = source_rows(files, objects, land, document.get("landscapeId"))
     tasks_follow = (plan.get("taskRule") or {}).get("marker") in files
     units_bound = dashboard.bound_units(files, objects).get(view.get("viewId"), ()) if tasks_follow else ()
-    report = build(view, goals, rows, arguments.bound, arguments.section, frozenset(units_bound), tasks_follow)
+    report = build(view, goals, rows, arguments.bound, arguments.section, frozenset(units_bound), tasks_follow,
+                   dashboard.national_course_targets(files, objects))
     return {"ref": arguments.ref, "commit": commit, "section": arguments.section,
             "view": {"viewId": view.get("viewId"), "path": view_path, "land": land, "catalog": catalog_path,
                      "landscapeId": document.get("landscapeId")},

@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { hasCompletedPositiveEvidenceReview } from './positiveGoalEvidenceProfileModel'
-import { reportUnderstanding, unitContext } from './reportLinearAlgebraUnderstanding'
+import { reportUnderstanding, reviewContext } from './reportLinearAlgebraUnderstanding'
 
 assert.equal(hasCompletedPositiveEvidenceReview({ reviewAuthority: 'human', status: 'needs_human_review' }), false)
 assert.equal(hasCompletedPositiveEvidenceReview({ reviewAuthority: 'ai_candidate', status: 'needs_human_review' }), true)
@@ -20,32 +20,27 @@ const scope = course.goals.filter(goal => goal.semanticKind === 'curricularAtomi
 assert.equal(initial.expected, scope.length)
 assert.deepEqual([...initial.complete, ...initial.open].sort(), scope.map(goal => goal.id).sort())
 assert.equal(initial.gates.M, scope.length)
-const u1 = course.goals.find(goal => goal.shortKey === 'linear-algebra-u1')!
-for (const shortKey of ['linear-algebra-u0', 'linear-algebra-u1', 'linear-algebra-u2', 'linear-algebra-u3', 'linear-algebra-u4', 'linear-algebra-u5']) {
-  const unit = course.goals.find(goal => goal.shortKey === shortKey)!
-  const own = scope.filter(goal => unit.contains.includes(goal.id))
-  assert.ok(own.length > 0 && own.every(goal => initial.complete.includes(goal.id)),
-    'the reviewed goals of ' + shortKey + ' must stay current')
-}
+assert.deepEqual(initial.open, [], 'every understanding goal of the course must stay current')
+const u1: { batch: string; goalIds: string[]; resolvedDescriptions: string[] } = index.reviews.find((entry: { batch: string }) => entry.batch === 'u1')
 
 const goals = new Map(course.goals.map(goal => [goal.id, goal]))
-const original = unitContext(goals, u1)
-for (const shortKey of ['linear-algebra-u1-closing-task-elimination', 'linear-algebra-u0-coordinates', 'linear-algebra-course-opening']) {
+const original = reviewContext(goals, u1.goalIds)
+for (const shortKey of ['linear-algebra-u1-closing-task-elimination', 'linear-algebra-u0-coordinates', 'linear-algebra-u1-row-picture']) {
   const changed = structuredClone(goals)
   const goal = [...changed.values()].find(goal => goal.shortKey === shortKey)!
   goal.description += ' Altered teaching.'
-  assert.notEqual(unitContext(changed, u1), original, 'review must expire for ' + shortKey)
+  assert.notEqual(reviewContext(changed, u1.goalIds), original, 'review must expire for ' + shortKey)
 }
 const other = structuredClone(goals)
 const unrelated = [...other.values()].find(goal => goal.shortKey === 'linear-algebra-u15-fourier-series')!
 unrelated.description += ' Different material for much later.'
-assert.equal(unitContext(other, u1), original)
+assert.equal(reviewContext(other, u1.goalIds), original)
 
 const temp = mkdtempSync(join(tmpdir(), 'skillpilot-course-understanding-'))
 try {
   const path = join(temp, 'review-index.json')
   const altered = structuredClone(index)
-  const batch = altered.reviews.find((entry: { unitId: string }) => entry.unitId === u1.id)
+  const batch = altered.reviews.find((entry: { batch: string }) => entry.batch === u1.batch)
   const open = batch.resolvedDescriptions.pop()
   writeFileSync(path, JSON.stringify(altered))
   if (course.courseQualityProfile.levels.some(row => row.level === 'M7' && row.status === 'verified')) {
@@ -57,13 +52,33 @@ try {
   }
   batch.readerA = structuredClone(batch.readerB)
   writeFileSync(path, JSON.stringify(altered))
-  await assert.rejects(() => reportUnderstanding(path), /another unit or role|distinct independent/)
+  await assert.rejects(() => reportUnderstanding(path), /another batch or role|distinct independent/)
   const stale = structuredClone(index)
   stale.reviews[0].contextSha256 = 'sha256:' + '0'.repeat(64)
   writeFileSync(path, JSON.stringify(stale))
-  await assert.rejects(() => reportUnderstanding(path), /stale unit context/)
+  await assert.rejects(() => reportUnderstanding(path), /stale review context/)
+  const reworded = structuredClone(index)
+  const latest = reworded.followUp.at(-1).goals
+  latest[Object.keys(latest)[0]] = 'sha256:' + '0'.repeat(64)
+  writeFileSync(path, JSON.stringify(reworded))
+  await assert.rejects(() => reportUnderstanding(path), /changed after its follow-up reading/)
+  // A later round binds a goal anew: the earlier round may keep the text it read, but not the later one.
+  const superseded = structuredClone(index)
+  const [first, ...later] = superseded.followUp
+  const rebound = Object.keys(first.goals).find(id => later.some((round: { goals: Record<string, string> }) => id in round.goals))
+  assert.ok(rebound, 'a later follow-up round binds a goal of the first round anew')
+  first.goals[rebound] = 'sha256:' + '0'.repeat(64)
+  writeFileSync(path, JSON.stringify(superseded))
+  await reportUnderstanding(path)
+  for (const round of later) if (rebound in round.goals) round.goals[rebound] = 'sha256:' + '0'.repeat(64)
+  writeFileSync(path, JSON.stringify(superseded))
+  await assert.rejects(() => reportUnderstanding(path), /changed after its follow-up reading/)
+  const unread = structuredClone(index)
+  unread.reviews.find((entry: { batch: string }) => entry.batch === u1.batch).goalIds.pop()
+  writeFileSync(path, JSON.stringify(unread))
+  await assert.rejects(() => reportUnderstanding(path), /exactly one review/)
   const omitted = structuredClone(index)
-  omitted.reviews = omitted.reviews.filter((entry: { unitId: string }) => entry.unitId !== u1.id)
+  omitted.reviews = omitted.reviews.filter((entry: { batch: string }) => entry.batch !== u1.batch)
   writeFileSync(path, JSON.stringify(omitted))
   await assert.rejects(() => reportUnderstanding(path), /published book sources/)
 } finally {

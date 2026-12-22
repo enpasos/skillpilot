@@ -19,6 +19,9 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         // cross-stage views for G9 and without a duration with GK, LK and GK+LK.
         learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
         configureSubjectTestCurriculum(duration, stage, course, "DE-HE", MATH);
+        var before = mapper.treeToValue(capture.required("block"),
+                com.skillpilot.backend.api.LearnerLearningPlanApi.Block.class);
+        var ordinary = freshLearningPlanSelection(section, before);
         var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91");
         // The course rule of tasks (Product Owner, 5 December 2026) touches none of these blocks: none holds a task of
         // HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS, and the Grundkurs selections captured before the cut already left out
@@ -29,9 +32,10 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
                 .as("the entries the course rule hides").isEqualTo(
                         block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
-        // A stored block keeps every goal it captured; a new selection of the same focus differs exactly by the goals
-        // the cut moved out of it or into it. The school years keep their selections.
-        var moved = mathSekIMovedGoals(duration, section);
+        // A replay must retain every captured preparation without offering it to a new selection.
+        assertThat(learners.getPlanningScope(learnerId, MATH).scopeAtomicGoalIds())
+                .containsAll(block.atomicGoalIds());
+        var moved = mathSekIMovedGoals(stage, duration, section);
         var fresh = freshLearningPlanSelection(section, block);
         assertThat(moved.getKey()).allMatch(block.atomicGoalIds()::contains);
         assertThat(moved.getValue()).noneMatch(block.atomicGoalIds()::contains);
@@ -39,6 +43,7 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         expected.removeAll(moved.getKey());
         expected.addAll(moved.getValue());
         expected.removeAll(hidden);
+        assertThat(ordinary).containsExactlyInAnyOrderElementsOf(expected);
         assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
         String target = capture.required("target").asText();
         assertThat(hidden).doesNotContain(target);
@@ -55,8 +60,8 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         assertHistoricalHessianResume(offered);
     }
 
-    /** The goals the Sek I cut moved out of (key) and into (value) a fresh selection of the captured focus. */
-    private static Map.Entry<List<String>, List<String>> mathSekIMovedGoals(String duration, String section) {
+    /** Goals removed from (key) and added to (value) a fresh selection of the captured focus. */
+    private static Map.Entry<List<String>, List<String>> mathSekIMovedGoals(String stage, String duration, String section) {
         var from101 = List.of("302a857d-ad71-4bdf-81f3-851c95aeefe1", "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
                 "82597dfb-0ec6-4a77-abaf-e1d6bdd12041", "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
                 "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1");
@@ -74,6 +79,24 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var out = new java.util.ArrayList<String>();
         var in = new java.util.ArrayList<String>();
         switch (section.substring(section.indexOf('/') + 1)) {
+            case "j8-g9" -> {
+                // Precise use of a term no longer requires the general notation lesson.
+                if (stage.equals("CrossStage")) out.add("9278bc5e-a77f-5f72-8636-0d0d3e3d32ae");
+            }
+            case "j10-g9" -> {
+                // Reading an answer in context and identifying the unknown no longer pull in
+                // independent modelling, the full proof sequence and factorials in the lower stage.
+                if (stage.equals("SekI")) out.addAll(List.of(
+                        "fde351a8-98b1-5d75-b4df-813beb2bbe3c", "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+                        "bd637a72-6609-54f5-bb33-8a9e898bf7a0", "70efdec0-110c-5564-849b-bc05cfff0f6a",
+                        "cedbd525-fefb-52d3-9bdd-947543ee3f2f", "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+                        "c1a23239-08c5-5fe2-a68f-f2075fdeb454", "3de1d5b0-0a26-5124-b066-92b65a882c5e",
+                        "04118376-6dd8-532e-ab38-be22017ba93d", "1e164a09-0a2b-55ab-b927-08a4a278f72b"));
+            }
+            case "j9-g9" -> {
+                // In Sek I alone, year 9 includes b1dcc191 and now its prerequisite, instantaneous rate of change.
+                if (stage.equals("SekI")) in.add("2143e9e8-b176-545b-b2fa-91bbb6c8cf5c");
+            }
             case "he-lower-10-g9-10-1" -> { out.addAll(from101); out.addAll(tasksFrom101); }
             case "he-lower-10-g9-10-3" -> { out.addAll(from103); out.addAll(tasksFrom103); }
             case "he-lower-10-g9-10-4" -> {

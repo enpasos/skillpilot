@@ -204,7 +204,6 @@ export const en = {
     statsHub: {
         title: "Statistics",
         subtitle: "Explore the growth of our learning community.",
-        back: "Back to Home",
         cards: {
             users: {
                 title: "SkillPilot-IDs",
@@ -280,7 +279,6 @@ export const en = {
         classImportFailed: "Class could not be imported."
     },
     learner: {
-        myGoals: "My Learning Goals",
         structureMode: "Structure",
         structureAll: "All",
         structureContent: "Content",
@@ -349,7 +347,6 @@ export const en = {
         subtitle: "Champions bring curricula to life and keep them practical.",
         noData: {
             title: "No curricula available yet.",
-            button: "Back to Home"
         },
         intro: {
             title: "What is a Curriculum Champion?",
@@ -414,7 +411,6 @@ export const en = {
             issues: "Issues",
             prs: "PRs"
         },
-        back: "Back to SkillPilot",
         loading: "Loading curricula..."
     },
     usersPage: {
@@ -423,7 +419,6 @@ export const en = {
         loading: "Loading ID stats...",
         empty: "No ID data yet.",
         error: "Unable to load ID statistics.",
-        back: "Back to SkillPilot",
         stats: {
             total: "Total IDs",
             totalHint: "All registered IDs",

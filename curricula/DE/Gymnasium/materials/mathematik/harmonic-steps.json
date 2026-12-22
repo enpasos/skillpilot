@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "565fcd3f-52cd-5402-a0ac-a1069ed9c598",
+      "de": {
+        "title": "Wann endet die Tonfolge?",
+        "prompt": "In einem Modell erklingen ohne Pause immer kürzere Töne. Ton Nummer $k$ dauert $1/k$ Sekunden. Lea vermutet, dass die ganze Folge in eine Minute passt. Wie viel Zeit brauchen mindestens die Töne 5 bis 16 zusammen? Übertrage deinen Gedanken auf die Töne $n+1$ bis $4n$. Was bedeutet das für Leas Vermutung und für die harmonische Reihe?",
+        "hint": "Welcher Ton im betrachteten Abschnitt ist am kürzesten? Wie viel Zeit bräuchtest du, wenn alle Töne in diesem Abschnitt so kurz wären?",
+        "solution": "Von 5 bis 16 zähle ich zwölf Töne. Selbst der kürzeste dauert eine Sechzehntelsekunde. Zusammen brauchen sie also mindestens $12/16=3/4$ Sekunden. Von $n+1$ bis $4n$ sind es $3n$ Töne, jeder dauert mindestens $1/(4n)$ Sekunden. Auch dieser Abschnitt dauert mindestens $3/4$ Sekunden. Nach dem ersten Ton bilden die Töne 2 bis 4, 5 bis 16, 17 bis 64 und so weiter lückenlose Abschnitte dieser Art. Jeder verlängert die Spielzeit um mindestens eine Dreiviertelsekunde. Es gibt beliebig viele solche Abschnitte. Daher überschreitet die Spielzeit jede feste Dauer, auch eine Minute. Die Teilsummen der harmonischen Reihe wachsen unbegrenzt.",
+        "evidenceCriteria": [
+          "Die Erklärung verbindet die Zahl der Töne und die kürzeste Tondauer zu einer Untergrenze, die für jeden solchen Abschnitt gleich ist.",
+          "Die Abschnitte lassen sich ohne Überschneidung beliebig oft aneinanderfügen. Die Begründung erklärt, warum damit jede feste Spieldauer überschritten wird."
+        ]
+      },
+      "en": {
+        "title": "When does the sequence of notes end?",
+        "prompt": "In a model, shorter and shorter notes play one after another without pauses. Note number $k$ lasts $1/k$ seconds. Lea thinks the entire sequence fits into one minute. Find a lower bound for the total duration of notes 5 through 16. Apply your reasoning to notes $n+1$ through $4n$. What does this tell you about Lea’s claim and the harmonic series?",
+        "hint": "Which note is shortest in this section? How long would the section take if every note in it were that short?",
+        "solution": "I count twelve notes from 5 through 16. Even the shortest lasts one sixteenth of a second. Together they take at least $12/16=3/4$ seconds. From $n+1$ through $4n$ there are $3n$ notes, each lasting at least $1/(4n)$ seconds. This section also takes at least $3/4$ seconds. After the first note, consecutive sections of this kind run from notes 2 through 4, 5 through 16, 17 through 64 and so on. Each adds at least three quarters of a second. We can make as many such sections as we like, so the playing time exceeds any fixed duration, including one minute. The partial sums of the harmonic series grow without bound.",
+        "evidenceCriteria": [
+          "The explanation combines the number of notes with the shortest duration to give a uniform lower bound for every such section.",
+          "Arbitrarily many sections can be placed end to end without overlap. The reasoning explains why this exceeds any fixed playing time."
+        ]
+      }
+    }
+  ]
+}

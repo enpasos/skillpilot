@@ -14,7 +14,9 @@ import {
 import { readViewLearningUnitMetadata } from './authoring/compositionViewLearningUnits'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from './curriculumDisplay'
 import { normalizeDurationModel } from './durationModel'
-import { splitFilterIds } from './goalFilters'
+import { NATIONAL_COURSE_TARGET, splitFilterIds } from './goalFilters'
+import { atomicGoalKind } from './taskUnitPlacement'
+import nationalCourseTargets from '../../../backend/src/main/resources/curriculum-compatibility/national-course-targets.json'
 import { normalizeJurisdictionCode } from './jurisdictionMetadata'
 import {
   GLOBAL_STAGE_SCOPE_OPTIONS,
@@ -202,7 +204,7 @@ const findBestReachableScopeParentId = (
   const candidates = Array.from(reachableGoalIds)
     .map((goalId) => goalById.get(goalId))
     .filter((goal): goal is UiGoal => !!goal)
-    .filter((goal) => extractScopeToken(goal) === routeScopeToken)
+    .filter((goal) => goal.contains.length > 0 && extractScopeToken(goal) === routeScopeToken)
     .map((goal) => ({ goal, distance: 0 }))
     .sort(compareSupplementCandidates)
 
@@ -658,12 +660,14 @@ interface CanonicalSubtreePresentation {
   displayLabel?: string
   treeOrder?: number
   opaque?: boolean
+  directParentId?: string
 }
 
 const collectCanonicalSubtreePresentation = (
   nodes: CompositionViewNode[],
   presentationByGoalId: Map<string, CanonicalSubtreePresentation>,
   rootGoalIdByLandscapeId: Map<string, string>,
+  parentId?: string,
 ) => {
   nodes.forEach((node, index) => {
     if (node.kind === 'canonicalSubtree') {
@@ -687,6 +691,7 @@ const collectCanonicalSubtreePresentation = (
         ...(displayLabel ? { displayLabel } : {}),
         treeOrder: index,
         opaque: true,
+        directParentId: node.projectionRole === undefined || node.projectionRole === 'target' ? parentId : undefined,
       })
       return
     }
@@ -704,7 +709,7 @@ const collectCanonicalSubtreePresentation = (
       return
     }
 
-    collectCanonicalSubtreePresentation(node.children, presentationByGoalId, rootGoalIdByLandscapeId)
+    collectCanonicalSubtreePresentation(node.children, presentationByGoalId, rootGoalIdByLandscapeId, node.id)
   })
 }
 
@@ -975,6 +980,38 @@ export const compositionViewExposesGoal = (
   return targetGoalIds.has(goalId)
 }
 
+// An old topic may now have separate lessons. Open their nearest common
+// section without giving the whole section the old topic's focus or mastery.
+export const findSplitTopicSection = (
+  topic: UiGoal,
+  goals: Map<string, UiGoal>,
+): UiGoal | undefined => {
+  if (topic.type !== 'cluster' || !topic.contains.length) return undefined
+  const visible = collectReachableGoalIds(goals)
+  if (visible.has(topic.id) || !topic.contains.every(id => goals.has(id) && visible.has(id))) return undefined
+
+  const parents = buildParentIdsByChild(goals)
+  const paths = topic.contains.map(id => {
+    const path: string[] = []
+    const seen = new Set([id])
+    let current = id
+    while (true) {
+      const above = parents.get(current)?.filter(parent => visible.has(parent)) ?? []
+      if (above.length !== 1 || seen.has(above[0])) break
+      current = above[0]
+      seen.add(current)
+      path.push(current)
+    }
+    return path
+  })
+  for (const id of paths[0]) {
+    const section = goals.get(id)
+    if (section && section.landscapeId === topic.landscapeId && section.extendedData?.syntheticStructureKind === 'compositionView'
+      && paths.every(path => path.includes(id))) return section
+  }
+  return undefined
+}
+
 export const applyMatchedCompositionRouteGoalProjection = (
   entries: LandscapeEntry[],
   routeGoalId?: string | null,
@@ -992,7 +1029,10 @@ export const applyMatchedCompositionRouteGoalProjection = (
     }
 
     const reachableGoalIds = collectReachableGoalIds(goalById)
-    if (reachableGoalIds.has(routeGoalId)) {
+    // Never graft a second copy of already placed competencies onto a
+    // phase inferred from the old catalog. Resolve this link after placement.
+    if (reachableGoalIds.has(routeGoalId) || (routeGoal.type === 'cluster' && routeGoal.contains.length > 0
+      && routeGoal.contains.every(id => reachableGoalIds.has(id)))) {
       return entry
     }
 
@@ -1082,10 +1122,17 @@ export const applyCompositionViewProjection = (
       (goal.tags ?? []).includes(ROOT_TAG) && goal.contains.length > 0,
     )
 
+    // NationalCourseTargets in the backend uses the same reviewed pairs. A former section or an
+    // unselected extension cannot confer a course, even when it mentions the same goal.
+    const { stage, courseProfile, schoolForm, jurisdiction } = view.scope
+    const reviewed = schoolForm === 'Gymnasium' && !jurisdiction && (stage === 'SekII' || stage === 'CrossStage')
+      ? nationalCourseTargets.find(row => row.landscapeId === view.landscapeId
+        && row.courseProfile === courseProfile && row.views[stage] === view.viewId) : undefined
+    const blockByGoal: Record<string, string | undefined> = reviewed?.blockByGoal ?? {}
     const strippedGoals = entry.goals.map((goal) => {
       const originalChildren = goal.contains ?? []
       const targetChildren = originalChildren.filter((childId) => !prerequisiteOnlyGoalIds.has(childId))
-      const strippedGoal = stripRootTag({
+      const strippedGoal: UiGoal & { [NATIONAL_COURSE_TARGET]?: string } = stripRootTag({
         ...goal,
         contains: targetChildren,
         // Preserve the distinction between malformed source clusters and valid
@@ -1098,7 +1145,13 @@ export const applyCompositionViewProjection = (
           },
         } : {}),
       })
+      delete strippedGoal[NATIONAL_COURSE_TARGET]
       const presentation = presentationByGoalId.get(strippedGoal.id)
+      if (reviewed && presentation?.directParentId && presentation.directParentId === blockByGoal[goal.id]
+        && !prerequisiteOnlyGoalIds.has(goal.id) && goal.type !== 'cluster' && !originalChildren.length
+        && goal.release?.courseLevel == null && atomicGoalKind(goal) === 'ordinary') {
+        strippedGoal[NATIONAL_COURSE_TARGET] = reviewed.courseProfile
+      }
       const withRootTag = authoredRootGoal?.id === strippedGoal.id
         && !prerequisiteOnlyGoalIds.has(strippedGoal.id)
         && !(strippedGoal.tags ?? []).includes(ROOT_TAG)

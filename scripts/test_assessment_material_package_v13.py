@@ -34,8 +34,8 @@ class AssessmentMaterialsV13(unittest.TestCase):
         cls.uses = contracts.task_material_uses(cls.source["goals"])
 
     def test_all_original_payloads_and_source_evidence_are_unchanged(self):
-        self.assertEqual(len(self.bindings), 28)
-        self.assertEqual(len(self.uses), 31)
+        self.assertEqual(len(self.bindings), 34)
+        self.assertEqual(len(self.uses), 37)
         self.assertEqual({item["url"] for item in self.bindings}, {use["url"] for use in self.uses})
         for item in self.bindings:
             payload = (ROOT / "app/public" / item["url"].lstrip("/")).read_bytes()
@@ -46,6 +46,21 @@ class AssessmentMaterialsV13(unittest.TestCase):
                 validate_static_assessment_svg(payload)
             else:
                 self.assertEqual(payload[:8], b"\x89PNG\r\n\x1a\n")
+
+    def test_path_a_diagrams_belong_to_their_task_and_language(self):
+        diagrams = {
+            "061a2dea-7521-5a3e-b218-765ba906e050": ("lift", "power"),
+            "44bfe7b6-53a1-5664-93ab-92fead52648e": ("tank",),
+        }
+        for owner, names in diagrams.items():
+            for language, suffix, field in (("de", ".svg", "taskContent"), ("en", ".en.svg", "taskContentEn")):
+                for name in names:
+                    url = f"/assets/assessment-materials/mathematik/{owner}/{name}{suffix}"
+                    with self.subTest(url=url):
+                        self.assertEqual([(item["ownerGoalId"], item["language"]) for item in self.bindings
+                                          if item["url"] == url], [(owner, language)])
+                        self.assertEqual([use for use in self.uses if use["url"] == url],
+                                         [{"goalId": owner, "url": url, "taskFields": [field]}])
 
     def test_static_svg_rejects_active_external_and_foreign_payloads(self):
         fragments = [

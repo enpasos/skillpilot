@@ -4,21 +4,27 @@ SkillPilot connects your personal learning path with Claude. Your permanent
 SkillPilot ID remains entirely inside SkillPilot. Claude receives neither an ID
 file nor its password.
 
-> **Status:** Claude v1 is still being prepared for public release. After
-> approval, the public SkillPilot plugin is the preferred complete installation
-> for eligible paid Claude Web chat users.
+> **Two routes to the plugin:**
+>
+> - **Beta version (available today):** through the SkillPilot Marketplace. When
+>   the plugin changes, Claude gets the new version through the Marketplace
+>   automatically.
+> - **Production version (in preparation):** through Claude's public directory.
+>   Anthropic's approval of the SkillPilot connector is still missing.
+>
+> This guide describes the beta version.
 
-## Install once
+## Install the beta version once
 
-1. On an eligible paid Claude account, open **Plugins** and install or enable
-   **SkillPilot Coach**. If Claude does not offer it there yet, download the
-   plugin file from the
+1. On an eligible paid Claude account, open **Settings → Plugins** in Claude Web
+   and choose **Add → Add marketplace → Add from a repository**. Paste
+   `https://github.com/enpasos/skillpilot-claude-marketplace`, leave **Sync
+   automatically** on and choose **Sync**. Then add the plugin **SkillPilot
+   Coach** under **Discover**. The [quickstart](../quickstart/story.en.md)
+   shows this route with pictures. If the Marketplace does not offer the
+   plugin, download the plugin file from the
    [SkillPilot plugin page](https://skillpilot.com/plugins#claude-plugin) and
-   add it with **Add → Upload plugin**. Up to version 1.1.16 the plugin was
-   called **SkillPilot Coach v1**. Claude does not update that earlier plugin
-   to the new name, and it no longer reaches SkillPilot. Remove it only once
-   you have **SkillPilot Coach** at hand, offered in Claude or downloaded as a
-   file. Learning progress stays.
+   add it with **Add → Upload plugin**.
 2. Open the plugin's **Connectors** tab and connect the included **SkillPilot**
    connector. Claude may show a dialog titled **Add custom connector** in
    which the name `skillpilot` and the address
@@ -110,8 +116,7 @@ IDs, tool names and state versions out of ordinary learning responses.
 ## Troubleshooting
 
 - **SkillPilot is not available:** Check that SkillPilot Coach is enabled and
-  that its included connector is connected, and that no earlier SkillPilot
-  Coach v1 is installed beside it. Verify that any published Directory
+  that its included connector is connected. Verify that any published Directory
   connection references the exact same SkillPilot MCP URL, and remove only an
   additional manually created custom connector for that same URL.
 - **The session expired:** Open

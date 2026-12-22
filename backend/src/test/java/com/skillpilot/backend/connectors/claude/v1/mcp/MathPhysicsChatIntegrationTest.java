@@ -33,6 +33,8 @@ import org.springframework.test.context.TestPropertySource;
 @TestPropertySource(properties = "spring.jpa.show-sql=false")
 class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport {
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+    private static final String INSTANTANEOUS_RATE = "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c";
+    private static final String QUOTIENT_LIMIT = "b42bdfcc-3db7-5697-8b3e-69e50962ca86";
     private static final String DIFFERENTIATION_RULES = "858113c5-e53b-57bb-b01f-ba95c3ddcb6f";
     private static final String EXTREMA_EXAM = "65cfab82-2269-4a28-880b-5d702e8cfe7a";
     private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
@@ -50,7 +52,7 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
     private static final String SENSOR_TASK = "e5055665-89ae-5be6-8fc7-42a9e991d63d";
 
     enum Path {
-        A_TANGENT(MATH, "b42bdfcc-3db7-5697-8b3e-69e50962ca86", "b1dcc191-d046-50de-984a-ee5c17157628"),
+        A_TANGENT(MATH, INSTANTANEOUS_RATE, "b1dcc191-d046-50de-984a-ee5c17157628"),
         A_DERIVATIVE(MATH, "b1dcc191-d046-50de-984a-ee5c17157628", "01acfcc8-7204-5c22-8774-13f6383f4fd4"),
         A_EXTREMA(MATH, "d2b8f4e7-2418-412b-881f-917f04d26fca", "d5feba00-4336-4f26-8dba-0537a797eddb"),
         B_CIRCUIT(PHYSICS, "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d", "ac4ba260-6086-5fcc-bea2-c06f1425a1cc"),
@@ -368,8 +370,14 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
     private void prepare(Path path, String land, boolean autoPilot) {
         var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         if (path == Path.A_EXTREMA || path == Path.C_MOTION || path == Path.C_AREA) checkCourseRole(path, land);
-        var prior = new LinkedHashSet<>(new CompletionProfileCompiler().normalizePrerequisites(graph)
-                .transitivePrerequisites(path.next));
+        var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(graph);
+        var prior = new LinkedHashSet<>(prerequisites.transitivePrerequisites(path.next));
+        if (path == Path.A_TANGENT) {
+            // Reading a slope starts from an instantaneous rate. The algebraic limit is
+            // still indispensable for the separate calculation route.
+            assertThat(prior).doesNotContain(QUOTIENT_LIMIT, DIFFERENTIATION_RULES);
+            assertThat(prerequisites.transitivePrerequisites(DIFFERENTIATION_RULES)).contains(QUOTIENT_LIMIT);
+        }
         assertThat(prior.remove(path.first)).as("earlier step required by %s", path.next).isTrue();
         assertThat(prior).doesNotContain(path.next);
         if (path == Path.A_DERIVATIVE) {
@@ -421,7 +429,7 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
     }
 
     static Stream<Arguments> rateExercises() {
-        String rate = "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c";
+        String rate = INSTANTANEOUS_RATE;
         return Stream.of("GK", "LK").flatMap(course -> Stream.of(
                 Arguments.of("DE-BE", course, rate, "Wie schnell steigt das Wasser gerade?",
                         "How fast is the water level rising right now?"),

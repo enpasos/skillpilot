@@ -401,11 +401,11 @@ try {
   await mainContent.evaluate((element) => { element.scrollTop = 0 })
 
   await openGoalMenuBySwipe()
-  assert.equal(await sidebar.getByRole('heading', { name: 'Meine Lernziele' }).isVisible(), true)
+  assert.equal(await sidebar.getByRole('heading', { name: 'Gliederung' }).isVisible(), true)
   const closeButton = sidebar.getByRole('button', { name: 'Lernzielmenü schließen' })
   const closeBox = await closeButton.boundingBox()
   assert(closeBox && closeBox.width >= 44 && closeBox.height >= 44, 'mobile close action needs a 44px target')
-  const desktopHideButton = sidebar.getByRole('button', { name: 'Lernziele ausblenden', includeHidden: true })
+  const desktopHideButton = sidebar.getByRole('button', { name: 'Gliederung ausblenden', includeHidden: true })
   assert.equal(await desktopHideButton.isVisible(), false, 'the desktop sidebar toggle stays hidden on mobile')
   assert.equal(await sidebar.locator('label[for="morph-toggle"]').count(), 0,
     'the theme switch stays out of the goal menu on mobile')
@@ -614,6 +614,9 @@ try {
   await activeGoalBanner.getByText('You are learning · Mathematics', { exact: true }).waitFor()
 
   await page.setViewportSize({ width: 1280, height: 900 })
+  // React moves the start link from the content into the outline after resize.
+  // Wait for that move before measuring either column.
+  await sidebar.getByTestId('learner-start-page').waitFor({ state: 'visible' })
   const desktopActiveBox = await activeGoalBanner.boundingBox()
   const desktopSelectedBox = await selectedGoal.boundingBox()
   const desktopProgressBox = await learningProgress.boundingBox()
@@ -629,19 +632,19 @@ try {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     'the desktop cockpit fits without horizontal overflow')
   if (screenshotDir) await page.screenshot({ path: `${screenshotDir}/desktop.png`, fullPage: true })
-  const desktopHide = sidebar.getByRole('button', { name: 'Hide learning goals' })
+  const desktopHide = sidebar.getByRole('button', { name: 'Hide outline' })
   await desktopHide.waitFor({ state: 'visible' })
   assert.equal(await desktopHide.getAttribute('aria-expanded'), 'true')
   await desktopHide.click()
-  const desktopShow = page.getByRole('button', { name: 'Show learning goals' })
+  const desktopShow = page.getByRole('button', { name: 'Show outline' })
   await desktopShow.waitFor({ state: 'visible' })
   assert.equal(await desktopShow.getAttribute('aria-expanded'), 'false')
   assert.equal(await sidebar.isVisible(), false, 'the desktop action hides the goal tree')
-  await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Show learning goals')
+  await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Show outline')
   await desktopShow.click()
   await desktopHide.waitFor({ state: 'visible' })
   assert.equal(await desktopHide.getAttribute('aria-expanded'), 'true')
-  await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Hide learning goals')
+  await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Hide outline')
 
   // Open the same saved profile with plan following disabled. Its status can be
   // out of date independently of the persisted preference, assignments and evidence.

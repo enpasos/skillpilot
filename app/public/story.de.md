@@ -28,6 +28,8 @@ Unter **Los geht’s** wählst du **Claude-Lerncoach** und dann **Plugin einrich
 
 ![Die Anbieterauswahl im Lernstart mit Claude, ChatGPT Desktop und Gemini.](quickstart-provider.de.webp)
 
+Du installierst die **Beta-Version** über den SkillPilot-Marketplace. Ändert sich das Plugin, holt Claude die neue Version darüber automatisch. Die Produktivversion im öffentlichen Verzeichnis von Claude ist noch in Vorbereitung.
+
 1. **Marketplace öffnen.** Melde dich im Browser bei Claude an und öffne **Einstellungen → Plugins**. Die Schaltfläche **Plugins in Claude öffnen** auf der SkillPilot-Installationsseite bringt dich direkt dorthin. Über **Hinzufügen** oben rechts wählst du **Marketplace hinzufügen → Aus einem Repository hinzufügen**.
 2. **Adresse einfügen.** Kopiere diese Adresse in das Repository-Feld, lass **Automatisch synchronisieren** eingeschaltet und wähle **Synchronisieren**.
 
@@ -37,14 +39,14 @@ Unter **Los geht’s** wählst du **Claude-Lerncoach** und dann **Plugin einrich
 
     ![Claude Web zeigt das Repository-Feld, die automatische Synchronisierung und die Schaltfläche „Synchronisieren“.](quickstart-claude-marketplace.de.webp)
 
-3. **Plugin hinzufügen.** Suche unter **Entdecken** nach **SkillPilot Coach** aus dem Marketplace **skillpilot-claude-marketplace**. Vergleiche die Version mit der Angabe im Tab **SkillPilot-Plugins**. Wähle **Hinzufügen**. Unter **Deine Plugins** sollte der Coach jetzt als aktiviert erscheinen. Das Plugin hieß früher **SkillPilot Coach v1**, und Claude aktualisiert es nicht auf den neuen Namen. Bietet der Marketplace nur **SkillPilot Coach v1** an, nutze die Plugin-Datei aus dem Tab **SkillPilot-Plugins**. Ein noch installiertes **SkillPilot Coach v1** entfernst du erst, wenn du **SkillPilot Coach** vor dir hast: im Marketplace angeboten oder als heruntergeladene Datei.
+3. **Plugin hinzufügen.** Suche unter **Entdecken** nach **SkillPilot Coach** aus dem Marketplace **skillpilot-claude-marketplace**. Vergleiche die Version mit der Angabe im Tab **SkillPilot-Plugins**. Wähle **Hinzufügen**. Unter **Deine Plugins** sollte der Coach jetzt als aktiviert erscheinen.
 4. **Verbinden.** Öffne im installierten Plugin **Konnektoren → skillpilot**. Falls nötig, wähle **Verbinden**, melde dich an und bestätige die Freigabe. Sobald dort **Verbunden** steht, kannst du mit dem Lernen starten.
 
 ![Unter „Konnektoren“ zeigt Claude beim Eintrag „skillpilot“ den Status „Verbunden“.](quickstart-claude-connector.de.webp)
 
 *Claude-Webansicht vom 13. September 2026.*
 
-Fehlt der Marketplace, bietet er eine ältere Version oder nur **SkillPilot Coach v1** an? Lade auf der SkillPilot-Installationsseite die aktuelle `.plugin`-Datei herunter. Wähle in Claude unter **Plugins → Hinzufügen → Plugin hochladen** die Datei und verbinde anschließend wie oben den Konnektor. [SkillPilot-Installationsseite](https://skillpilot.com/plugins#claude-plugin)
+Fehlt der Marketplace oder bietet er eine ältere Version an? Lade auf der SkillPilot-Installationsseite die aktuelle `.plugin`-Datei herunter. Wähle in Claude unter **Plugins → Hinzufügen → Plugin hochladen** die Datei und verbinde anschließend wie oben den Konnektor. [SkillPilot-Installationsseite](https://skillpilot.com/plugins#claude-plugin)
 
 ## 4. Die erste Aufgabe im Chat lösen
 
@@ -62,4 +64,12 @@ Jetzt bist du dran. Beschreibe, wo du **407 und 470** auf einem Zahlenstrahl mit
 
 Du kannst jederzeit eine Pause machen. Ist die Lernsession beim nächsten Besuch abgelaufen, starte mit derselben ID eine neue. Dein gespeicherter Lernstand bleibt erhalten. Wenn du deinen Fortschritt auf der Lernkarte sehen möchtest, wähle **Cockpit öffnen**.
 
-**Andere Anbieter.** ChatGPT Desktop benötigt für den Bereich **Work** das Plugin **SkillPilot Coach** ab 1.1.3. Der öffentliche Marketplace bietet am 24. November 2026 noch die Vorgängerversion 1.1.2 an. Gemini steht für eigens eingerichtete Testkonten bereit. [Zugangsvoraussetzungen](https://skillpilot.com/faq/coach-setup) · [Einrichtung je Anbieter](https://skillpilot.com/plugins)
+## Mit ChatGPT Desktop am Betatest teilnehmen
+
+Öffne in der Windows-App **Plugins → Hinzufügen → Marketplace hinzufügen**. Die Plugin-Ansicht ist auch in **Work** erreichbar. Kopiere die GitHub-Adresse aus der Installationsanleitung in **Quelle** und lasse **Git-Ref** und **Sparse-Pfade** leer. Sobald der Marketplace **SkillPilot Coach** in Version **1.2.0** oder neuer anbietet, installiere oder aktualisiere den Coach und prüfe die installierte Version. Folge der Anmeldung, wenn ChatGPT eine Verbindung anfordert. [Installationsanleitung](https://skillpilot.com/plugins#chatgpt-desktop)
+
+Wenn der Anmeldeknopf fehlt, verwende die [Anmeldung über Windows PowerShell](../deploy/openai-personal-marketplace-release.de.md#windows-oauth-fallback).
+
+Wähle im SkillPilot-Lernstart **ChatGPT Desktop** und **Lernen mit ChatGPT starten**. SkillPilot öffnet in der Desktop-App einen neuen Chat, in dem der Chip **SkillPilot Coach** und deine Startnachricht bereits eingetragen sind. Der Chat muss beim Absenden auf **Codex** stehen (**Modus wechseln → Codex**). Wähle ein lokales Projekt und **Dieser Computer** und sende die Nachricht im Chat. Halte sie privat. Öffnet sich kein Chat, findest du die Startnachricht in SkillPilot unter **Der Chat öffnet sich nicht?**. Für das Lernen brauchst du kein Terminal. Lernen in Work wird separat erprobt.
+
+Gemini steht für eigens eingerichtete Testkonten bereit. [Zugangsvoraussetzungen je Anbieter](https://skillpilot.com/faq/coach-setup)

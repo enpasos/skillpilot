@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Blocks, BookOpenCheck, BookOpenText, FileDown, Gauge, Home, Image as ImageIcon, Layers3, ListChecks, Network, Split, TrendingUp, Wrench } from 'lucide-react'
+import { ArrowRight, Blocks, BookOpenCheck, BookOpenText, FileDown, Gauge, Image as ImageIcon, Layers3, ListChecks, Network, Split, TrendingUp, Wrench } from 'lucide-react'
+import { BackLink } from '../components/BackLink'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -37,7 +38,6 @@ const WORKBENCH_COPY = {
       route: 'Route',
       open: 'Öffnen',
       download: 'PDF herunterladen',
-      backHome: 'Startseite',
       toolCount: 'Einträge',
     },
   },
@@ -59,7 +59,6 @@ const WORKBENCH_COPY = {
       route: 'Route',
       open: 'Open',
       download: 'Download PDF',
-      backHome: 'Home',
       toolCount: 'Entries',
     },
   },
@@ -297,6 +296,9 @@ export const WorkbenchView: React.FC = () => {
     <div className="min-h-screen bg-chat-bg p-4 text-text-primary md:p-6">
       <div className="mx-auto flex max-w-[1500px] flex-col gap-4">
         <header className="rounded-2xl border border-border-color bg-white/70 p-4 backdrop-blur-sm dark:bg-slate-900/70 md:p-6">
+          <div className="mb-3">
+            <BackLink />
+          </div>
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div className="max-w-3xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-sky-700 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-sky-300">
@@ -311,13 +313,6 @@ export const WorkbenchView: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 self-start">
-              <Link
-                to="/"
-                className="inline-flex items-center gap-2 rounded-lg border border-border-color px-3 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                <Home size={16} />
-                <span>{copy.labels.backHome}</span>
-              </Link>
               <LanguageToggle />
             </div>
           </div>

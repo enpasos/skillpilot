@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
-from copy import deepcopy
+from copy import copy, deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -52,9 +52,22 @@ def structure(identifier, label, children):
                 childOrder={'after': []})
 
 
+def parent_index(goals):
+    parents = defaultdict(list)
+    for goal in goals.values():
+        for child in goal.get('contains', []):
+            parents[child.split(':')[-1]].append(goal['id'])
+    return parents
+
+
 class Normalizer:
-    def __init__(self, root=ROOT):
+    path_closings = ()
+    q3_editions = {}
+
+    def __init__(self, root=ROOT, *, before_path_a=None, before_course=False):
         self.root = Path(root)
+        if before_course and before_path_a is not None:
+            raise ValueError('Select only one Mathematics catalog predecessor')
         self.goals = {}
         self.he_introductory_analysis = read(self.root / 'app/scripts/config/math-he-e-analysis-groups.json')
         self.he_q1_analysis = read(self.root / 'app/scripts/config/math-he-q1-analysis-groups.json')
@@ -62,18 +75,57 @@ class Normalizer:
         self.he_q3_groups = read(self.root / 'app/scripts/config/math-he-q3-groups.json')
         self.he_q4_groups = read(self.root / 'app/scripts/config/math-he-q4-groups.json')
         self.he_seki_groups = read(self.root / 'app/scripts/config/math-he-seki-groups.json')
+        path_review = read(self.root / 'curricula/DE/Gymnasium/quality/learning-units/'
+                           'math-physics-learning-flow-20261216-path-a-v1/math-view-catalog-delta.actual.json')
+        self.path_closings = tuple(path_review['addedGoalIds'])
+        self.published_excerpts = path_review['publishedExcerpts']
+        self.path_previous_requires = {row['goalId']: row['previous']['requires'] for row in path_review['changes']
+                                       if 'requires' in row['previous']}
+        if before_path_a is not None:
+            digest = hashlib.sha256(encode(before_path_a).encode()).hexdigest()
+            if digest != path_review['previousCatalogSha256WithoutLearningUnits']:
+                raise ValueError('Unverified Mathematics duration predecessor')
+            self.path_closings = ()
+            self.path_previous_requires = {}
         self.math_atoms = set()
+        self.course_predecessor = {}
         for path in (self.root / 'curricula/DE/Gymnasium/canonical').glob('*.json'):
-            goals = read(path).get('goals', [])
+            if path.name == 'DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json':
+                if before_path_a is not None:
+                    goals = before_path_a['goals']
+                else:
+                    from math_course_predecessor import Q3_ASSESSMENT_EDITIONS, math_course_editions
+                    current = read(path)
+                    prior, previous = math_course_editions(current, self.root)
+                    self.q3_editions = Q3_ASSESSMENT_EDITIONS
+                    published = previous['goals']
+                    self.changed_demands = {
+                        older['id'] for older, live in zip(prior['goals'], current['goals'])
+                        if older.get('requires') != live.get('requires')
+                    }
+                    goals = published if before_course else current['goals']
+                    if not before_course:
+                        self.course_predecessor = {g['id']: g for g in published}
+                        appended = {g['id'] for g in goals[len(published):]}
+            else:
+                goals = read(path).get('goals', [])
             self.goals.update({g['id']: g for g in goals})
             if 'MATHEMATIK' in path.name:
                 self.math_atoms.update(g['id'] for g in goals if not g.get('contains'))
         self.cache = {}
         self.depth_cache = {}
-        self.parents = defaultdict(list)
-        for goal in self.goals.values():
-            for child in goal.get('contains', []):
-                self.parents[child.split(':')[-1]].append(goal['id'])
+        self.parents = parent_index(self.goals)
+        if self.course_predecessor:
+            # The archived editions used to belong to Q3. Build the historical
+            # parent index from the same graph as its atom and depth caches.
+            self.predecessor_goals = self.goals | self.course_predecessor
+            self.predecessor_math_atoms = self.math_atoms - appended
+            for task in appended:
+                del self.predecessor_goals[task]
+            self.predecessor_parents = parent_index(self.predecessor_goals)
+            self.predecessor_atom_cache = {}
+            self.predecessor_depth_cache = {}
+            self.predecessor_prerequisite_cache = {}
         self.evidence = defaultdict(lambda: defaultdict(list))
         self.sources = {}
         self.decisions = {}
@@ -81,6 +133,7 @@ class Normalizer:
         self.placements = {}
         self.support_places = {}
         self.acquisitions = []
+        self.course_preparation_changes = []
         self.order_conflicts = []
         self.acquisition_repairs = []
         self.prerequisite_cache = {}
@@ -93,6 +146,9 @@ class Normalizer:
                 raise ValueError('Stale Mathematics foreign-acquisition predecessor')
         else:
             current = read(foreign_policy) if foreign_policy.exists() else {}
+        # Saved Q2 sections depend on the verified predecessor even after the
+        # corresponding Physics consumer no longer asks for the chain rule.
+        self.previous_foreign_demands = read(foreign_policy)['views'] if successor.exists() else {}
         self.foreign_demands = current.get('views', {})
         planar_policy = self.root / 'app/scripts/config/math-planar-vector-placements.json'
         planar = read(planar_policy) if planar_policy.exists() else {}
@@ -336,7 +392,7 @@ class Normalizer:
     def rank(unit):
         if unit.startswith('J'):
             return int(re.match(r'J(\d+)', unit)[1])
-        return {'E': 11, 'Q': 12, 'Q1': 12, 'Q1_Q2': 12, 'Q2': 13,
+        return {'E': 11, 'E1': 11, 'E2': 11, 'Q': 12, 'Q1': 12, 'Q1_Q2': 12, 'Q2': 13,
                 'Q3': 14, 'Q3_Q4': 14, 'Q4': 15, 'Abitur': 20}.get(unit, 16)
 
     def unit(self, atom, state, stage, duration):
@@ -662,8 +718,7 @@ class Normalizer:
         jurisdiction = scope.get('jurisdiction')
         return not jurisdiction or not jurisdictions or jurisdiction in jurisdictions
 
-    def declare_orders(self, view, report_conflicts=True):
-        self.report_order_conflicts = report_conflicts
+    def order_scope(self, view):
         roles = self.atomic_roles(view['rootNodes'])
         seeds = {g for g, role in roles.items()
                  if role == 'target' and self.goal_applies(g, view['scope'])}
@@ -679,8 +734,11 @@ class Normalizer:
                 if required not in learning:
                     learning.add(required)
                     queue.append(required)
-        self.order_learning = learning
-        self.order_targets = {g for g, role in roles.items() if role == 'target' and g in learning}
+        return learning, {g for g, role in roles.items() if role == 'target' and g in learning}
+
+    def declare_orders(self, view, report_conflicts=True):
+        self.report_order_conflicts = report_conflicts
+        self.order_learning, self.order_targets = self.order_scope(view)
         self.order_view_id = view['viewId']
         for node in view['rootNodes']:
             self.explicit_orders(node)
@@ -1247,6 +1305,21 @@ class Normalizer:
                     sourcePlacement=['SekII', 'J11'], learningPlacement=['SekI', 'J8'],
                     reason='Same J8 acquisition place as both complete BY course views; SekII target membership retained, before the combined-course J9 linked-events demand.'))
         for parent in [node for root in view['rootNodes'] for node in walk(root) if node['kind'] == 'structure']:
+            # Whole powers prepare square roots. The rational-exponent
+            # application then needs the simplified root terms. If both were
+            # grouped with powers, keep the application with the roots.
+            if parent['id'] == 'math-acquisition-seki-j9-10':
+                prefix = parent['id'] + '-required-foundations-content-'
+                groups = {c['id']: c for c in parent['children'] if c['kind'] == 'structure'}
+                powers = groups.get(prefix + '289db903-2831-45ef-afc2-c0619c91d680')
+                roots = groups.get(prefix + '8a0b0baf-c7e6-43df-a470-f56050ecaa46')
+                rational = '88abc886-cce8-55cf-b86c-eb4ba45a92d7'
+                if powers and roots and direct(powers, rational) and direct(roots, '68505a32-3b1d-57b2-a495-00b4097eb50d'):
+                    ref, = (c for c in powers['children'] if c.get('goalId') == rational)
+                    if not ref.get('acquisitionPlacement') or ref.get('projectionRole') != 'prerequisiteOnly':
+                        raise ValueError('Expected rational powers as a preparation')
+                    powers['children'].remove(ref)
+                    roots['children'].append(ref)
             for rule in getattr(self, 'reviewed_topic_cuts', []):
                 if view.get('scope', {}).get('jurisdiction') not in rule['jurisdictions'] or parent['id'] not in rule['parentIds']:
                     continue
@@ -1700,7 +1773,7 @@ class Normalizer:
         if self.atomic_roles(view['rootNodes']) != roles:
             raise ValueError('Presentation cleanup changed canonical atomic roles: ' + view['viewId'])
 
-    def add_acquisition_places(self, view):
+    def add_acquisition_places(self, view, *, only=None):
         """Add honest support places only for proven canonical prerequisites.
 
         The runtime opt-in never changes enrollment: only authoritative L may
@@ -1714,6 +1787,24 @@ class Normalizer:
         math_learning = seeds | {p for seed in seeds for p in self.prerequisite_closure(seed)}
         paths = {g: [g] for g in sorted(seeds)}
         foreign_rows = getattr(self, 'foreign_demands', {}).get(view['viewId'], [])
+        # An existing preparation can now serve both subjects. Keep the
+        # published section identity for plans that refer to its former
+        # Physics-only place. Only today's requirements authorize a place.
+        previous = getattr(self, 'path_previous_requires', {})
+
+        def prior_closure(goals):
+            result = set(goals).difference(self.path_closings)
+            queue = list(result)
+            for atom in queue:
+                for ref in previous.get(atom, self.goals.get(atom, {}).get('requires', [])):
+                    dep = ref.split(':')[-1]
+                    if dep not in result:
+                        result.add(dep)
+                        queue.append(dep)
+            return result
+
+        retained_sections = (prior_closure(row['goalId'] for row in foreign_rows) - prior_closure(seeds)
+                             if previous and foreign_rows else set())
         for row in foreign_rows:
             atom = row['goalId']
             if atom not in paths:
@@ -1877,6 +1968,10 @@ class Normalizer:
                         prerequisiteGoalId=latest_goal, afterPlace=list(earliest_place),
                         requiredByPath=paths[atom], beforePlace=list(required_at)))
             acquisition_places[atom] = place
+            # A course revision needs the full demand windows above but only
+            # adds missing places. Existing published sections keep their IDs.
+            if only is not None and atom not in only:
+                continue
             for node, _, old_stage, old_unit in occurrences[atom]:
                 if node.get('acquisitionPlacement') and old_stage and old_unit and self.placement_rank((old_stage, old_unit))[:2] != self.placement_rank(place)[:2]:
                     node.pop('acquisitionPlacement')
@@ -1923,7 +2018,7 @@ class Normalizer:
             reference = dict(kind='goalEntry', goalId=atom,
                 projectionRole='prerequisiteOnly', acquisitionPlacement=True)
             foreign_only = atom not in math_learning
-            if foreign_only:
+            if foreign_only or atom in retained_sections:
                 # A conditional atom must not add completion prerequisites to
                 # a unit that survives without the foreign consumer. Give its
                 # canonical subject family a wholly conditional sibling unit.
@@ -2032,7 +2127,7 @@ class Normalizer:
         managed = getattr(self, 'planar_goals', set()) | {COMPLEX_COORDINATES, COMPLEX_TRANSLATION, TRANSLATION_EXAM, ROOTS_OF_UNITY_EXAM}
         remaining = []
         for node in nodes:
-            if node.get('goalId') in managed:
+            if node.get('goalId') in managed or (node['kind'] == 'goalEntry' and node.get('goalId') in self.path_closings):
                 continue
             if node['kind'] == 'structure' and node['children']:
                 children = self.without_planar_vector_places(node['children'])
@@ -2246,9 +2341,20 @@ class Normalizer:
                 children[spatial], children[pythagoras] = children[pythagoras], children[spatial]
 
     def group_he_analysis(self, view):
+        contents = self.group_he_introductory(view)
+        if contents is None:
+            return view
+        self.group_he_q1_analysis(contents)
+        self.group_he_q2(view, contents)
+        self.group_he_q3(view, contents)
+        self.group_he_q4(view, contents)
+        self.declare_orders(view)
+        return view
+
+    def group_he_introductory(self, view):
         scope = view['scope']
         if scope.get('jurisdiction') != 'DE-HE' or scope.get('stage') == 'SekI':
-            return view
+            return None
         def sections(nodes):
             for node in nodes:
                 if node['kind'] == 'structure':
@@ -2256,7 +2362,7 @@ class Normalizer:
                     yield from sections(node['children'])
         contents = {node['id']: node for node in sections(view['rootNodes'])}
         if 'he-upper-0-e-1' not in contents:
-            return view
+            return None
         groups = self.he_introductory_analysis
         owners = {goal: group['id'] for group in groups for goal in group['goalIds'] + group['taskIds']}
         collected = defaultdict(list)
@@ -2343,12 +2449,7 @@ class Normalizer:
         if phase_tasks:
             index = phase['children'].index(fields[6]) + 1
             phase['children'][index:index] = phase_tasks
-        self.group_he_q1_analysis(contents)
-        self.group_he_q2(view, contents)
-        self.group_he_q3(view, contents)
-        self.group_he_q4(view, contents)
-        self.declare_orders(view)
-        return view
+        return contents
 
     def group_he_q1_analysis(self, sections):
         """Keep reviewed references intact while restoring the same Q1 split on derived inputs."""
@@ -3300,14 +3401,241 @@ class Normalizer:
             move(goal, linear, index)
         self.declare_orders(view)
 
+    def place_path_closings(self, view):
+        """Keep inherited tasks and finish split topics at the last required skill."""
+        if not self.path_closings:
+            return view
+        roots, scope = view['rootNodes'], view['scope']
+        roles = self.atomic_roles(roots)
+        targets = {g for g, role in roles.items() if role == 'target' and self.goal_applies(g, scope)}
+        places = defaultdict(list)
+
+        def references(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield from references(node['children'])
+                elif node.get('projectionRole', 'target') == 'target' or node.get('acquisitionPlacement'):
+                    yield nodes, node
+
+        for rank, (nodes, node) in enumerate(references(roots)):
+            ref = node['goalId']
+            atoms = self.atoms(ref) if node['kind'] == 'canonicalSubtree' else {ref}
+            for atom in atoms:
+                places[atom].append((rank, nodes, node))
+
+        changed = False
+        for task in self.path_closings:
+            goal = self.goals[task]
+            assessed = set(goal['examData']['coveredGoalIds'])
+            if not assessed or scope['stage'] == 'SekI' or not assessed <= targets or not self.goal_applies(task, scope):
+                if task in roles:
+                    raise ValueError(f"{view['viewId']}: inherited closing without its full block: {task}")
+                continue
+            # A preparation can support a solution without being assessed. It
+            # must have a learning place, never just a scope declaration.
+            anchors = assessed | set(goal['requires'])
+            if any(not places[g] for g in anchors):
+                raise ValueError(f"{view['viewId']}: missing learning place before closing: {task}")
+            rank, nodes, anchor = max((place for g in anchors for place in places[g]), key=lambda p: p[0])
+            entry = dict(kind='goalEntry', goalId=task)
+            if task in roles:
+                if task not in targets or len(places[task]) != 1:
+                    raise ValueError(f"{view['viewId']}: misplaced or repeated closing: {task}")
+                current, siblings, entry = places[task][0]
+                if current >= rank:
+                    continue
+                # A split canonical reference can precede its own anchor in
+                # the same section. Move only that reference, never a subtree.
+                if siblings is not nodes or entry['goalId'] != task:
+                    raise ValueError(f"{view['viewId']}: inherited closing before its block: {task}")
+                siblings.remove(entry)
+            nodes.insert(nodes.index(anchor) + 1, entry)
+            changed = True
+        if changed:
+            self.declare_orders(view)
+        return view
+
+    def retain_rc_preparation_reference(self, view):
+        """Keep the former Q2 plan address without assigning the LK method in a GK."""
+        if view['scope'].get('stage') == 'SekI':
+            return
+        family = '899ed286-0cc2-4d6d-ba46-7d4e40a11f41'
+        section_id = 'q2-physics-needed-content-' + family
+        chain = 'ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75'
+        previous = self.previous_foreign_demands.get(view['viewId'], [])
+        if not any(row['goalId'] == chain and row['demandPlace'] == ['SekII', 'Q2'] for row in previous):
+            return
+        if any(row['goalId'] == chain for row in self.foreign_demands.get(view['viewId'], [])):
+            return
+        sections = {}
+        def visit(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    sections[node['id']] = node
+                    visit(node['children'])
+        visit(view['rootNodes'])
+        # The duration templates already carry this address. The upper-only
+        # template rebuilds it from conditional demand, which is now gone.
+        if section_id not in sections:
+            sections['q2']['children'].insert(0, structure(section_id, self.goals[family]['title'], [
+                dict(kind='goalEntry', goalId=chain, projectionRole='prerequisiteOnly')]))
+            return
+        entry, = sections[section_id]['children']
+        if entry.get('goalId') != chain or entry.get('projectionRole') != 'prerequisiteOnly':
+            raise ValueError(f"{view['viewId']}: expected the former RC preparation")
+        entry.pop('acquisitionPlacement', None)
+
+    def course_replay(self):
+        """Share source inputs and conflict reports, keeping the published catalog indexes."""
+        prior = copy(self)
+        prior.goals = self.predecessor_goals
+        prior.math_atoms = self.predecessor_math_atoms
+        prior.parents = self.predecessor_parents
+        prior.cache = self.predecessor_atom_cache
+        prior.depth_cache = self.predecessor_depth_cache
+        prior.prerequisite_cache = self.predecessor_prerequisite_cache
+        return prior
+
     def normalize(self, value):
+        if getattr(self, 'course_predecessor', None) and value['viewId'].startswith('de-de-'):
+            from canonical_school_course import project
+            return project(value)
+        if not getattr(self, 'course_predecessor', None):
+            return self.normalize_legacy(value)
+        prior = self.course_replay()
+        return self.refresh_course_preparations(prior.normalize_legacy(value), prior)
+
+    def place_earlier(self, view, learning, targets, added):
+        """Advance a needed learning place across year boundaries only by first use."""
+        # First-use adjustments are confined to the changed dependencies.
+        # An existing preparation remains a preparation. Never split a subtree
+        # or empty an existing section when moving a single learning place.
+        where = defaultdict(list)
+        periods = []
+        def walk(nodes, trail=(), term=-1):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    here = term
+                    if trail and self.stage(trail[-1]) and self.year_structure(node):
+                        here = len(periods)
+                        periods.append(node)
+                    walk(node['children'], trail + (node,), here)
+                elif node.get('projectionRole', 'target') == 'target' or node.get('acquisitionPlacement'):
+                    atoms = self.atoms(node['goalId']) if node['kind'] == 'canonicalSubtree' else {node['goalId']}
+                    for a in atoms & (learning if node.get('acquisitionPlacement') else targets):
+                        where[a].append((term, trail, node))
+        walk(view['rootNodes'])
+        def place(g):
+            return min(where[g], key=lambda v: v[0])
+        def need(key):
+            return [r.split(':')[-1] for r in self.goals[key].get('requires', ()) if r.split(':')[-1] in where]
+        def ensure(goal, use):
+            term, trail, node = place(goal)
+            earlier, dest, first = place(use)
+            if term <= earlier or earlier < 0:
+                return
+            if len(where[goal]) != 1 or goal != node['goalId'] or self.goals[goal].get('contains'):
+                raise ValueError(f"{view['viewId']}: ambiguous place for {goal}")
+            # Keep a section with a single member intact when advancing it.
+            container, unit = list(trail), node
+            while len(container[-1]['children']) == 1 and not self.year_structure(container[-1]):
+                unit = container.pop()
+            source = container[-1]['children']
+            if len(source) == 1:
+                raise ValueError(f"{view['viewId']}: emptying {container[-1]['id']}")
+            # A single-skill section can meet its own topic when it moves
+            # to first use. Keep the saved section ID and name the skill.
+            if unit['kind'] == 'structure' and unit['label'] == dest[-1]['label']:
+                label = self.single_skill_topic_labels.get(goal)
+                if not label or label == unit['label']:
+                    raise ValueError(f"{view['viewId']}: distinct single-skill topic label needed for {goal}")
+                unit['label'] = label
+            source.remove(unit)
+            dest[-1]['children'].insert(dest[-1]['children'].index(first), unit)
+            self.moves.append(dict(viewId=view['viewId'], goalId=goal, requiredBy=use,
+                                   sourcePlacement=[periods[term]['id']], learningPlacement=[periods[earlier]['id']],
+                                   reason='Prerequisite needed by first use. Original target membership and role retained.'))
+            where[goal] = [(earlier, dest + trail[len(container):], node)]
+            for parent in need(goal):
+                ensure(parent, goal)
+        for goal in sorted((self.changed_demands | added) & where.keys(), key=lambda k: (place(k)[0], k)):
+            for parent in need(goal):
+                ensure(parent, goal)
+
+    def refresh_course_preparations(self, view, prior):
+        """Preserve each published Land placement unless its preparation demand changed."""
+        before, former_targets = prior.order_scope(view)
+
+        # Whole Q3 subtrees inherit the new editions. The opened NRW collection
+        # and passive Sek I entries name the exams directly. Keep each role.
+        def update_editions(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    update_editions(node['children'])
+                elif node.get('goalId') in self.q3_editions:
+                    node['goalId'] = self.q3_editions[node['goalId']]
+
+        update_editions(view['rootNodes'])
+        current, targets = self.order_scope(view)
+        needed = (current - targets) & self.math_atoms
+        former = (before - former_targets) & prior.math_atoms
+        retired = former - needed
+
+        def acquisitions():
+            groups = [view['rootNodes']]
+            for entries in groups:
+                for entry in entries:
+                    if entry['kind'] == 'structure':
+                        groups.append(entry['children'])
+                    elif entry.get('acquisitionPlacement'):
+                        yield entries, entry
+
+        # Passive references retain published addresses for saved plans.
+        for _, node in acquisitions():
+            if node['goalId'] in retired:
+                node.pop('acquisitionPlacement')
+        missing = needed - {node['goalId'] for _, node in acquisitions()}
+        if missing:
+            self.add_acquisition_places(view, only=missing)
+            self.integrate_acquisition_contexts(view)
+        # Inside a topic the entries have no separate childOrder. Show a
+        # new preparation just before the first sibling that requires it,
+        # preserving the relative order of every published entry.
+        added = needed - former
+        places = list(acquisitions())
+        for entries, entry in places:
+            if entry['goalId'] not in added:
+                continue
+            for i, sibling in enumerate(entries):
+                if sibling is entry:
+                    break
+                if sibling['kind'] == 'structure' or (sibling.get('projectionRole') == 'prerequisiteOnly'
+                                                       and not sibling.get('acquisitionPlacement')):
+                    continue
+                atoms = self.atoms(sibling['goalId']) if sibling['kind'] == 'canonicalSubtree' else {sibling['goalId']}
+                if any(ref.split(':')[-1] == entry['goalId']
+                       for atom in atoms & current for ref in self.goals[atom].get('requires', [])):
+                    entries.remove(entry)
+                    entries.insert(i, entry)
+                    break
+        if Counter(node['goalId'] for _, node in places) != Counter(needed):
+            raise ValueError(f"{view['viewId']}: missing, extra or repeated Mathematics preparation")
+        if former != needed:
+            self.course_preparation_changes.append(dict(viewId=view['viewId'],
+                retainedAsPassiveReferences=sorted(retired), newAcquisitions=sorted(added)))
+        self.place_earlier(view, current, targets, added)
+        self.declare_orders(view)
+        return view
+
+    def normalize_legacy(self, value):
         self.current_view_id = value['viewId']
         try:
             base = self.place_complex_applications(self.normalize_base_view(value))
             normalized = self.group_he_seki(self.group_he_analysis(self.apply_planar_vector_places(base)))
             self.place_cistern_task(normalized)
             self.place_motion_math(normalized)
-            return self.place_complex_coordinates(normalized)
+            self.retain_rc_preparation_reference(normalized)
+            return self.place_path_closings(self.place_complex_coordinates(normalized))
         finally:
             self.current_view_id = None
 
@@ -3333,18 +3661,23 @@ class Normalizer:
                    for g in [basin, *self.goals[basin]['requires']]):
                 raise ValueError('Incomplete Hamburg function mean exercise')
         view = deepcopy(value)
+        # A generated Sek I excerpt may already name the current Q3 editions.
+        # Resolve its passive references against the catalog used for this pass.
+        previous_q3 = {new: old for old, new in self.q3_editions.items() if new not in self.goals}
         # The pinned base and duration inputs can still name the mixed task
         # directly. Replace that reference on this copy, preserving its role.
         # Whole Q4 subtrees already inherit the two new tasks from the catalog.
-        def split_mixed_task(nodes):
+        def replay_assessments(nodes):
             for i in reversed(range(len(nodes))):
                 node = nodes[i]
                 if node['kind'] == 'structure':
-                    split_mixed_task(node['children'])
+                    replay_assessments(node['children'])
+                elif node.get('goalId') in previous_q3:
+                    node['goalId'] = previous_q3[node['goalId']]
                 elif node.get('goalId') == COMPLEX_MIXED_TASK:
                     nodes[i:i+1] = [dict(node, goalId=g) for g in COMPLEX_CLOSING_TASKS]
 
-        split_mixed_task(view['rootNodes'])
+        replay_assessments(view['rootNodes'])
         self.repair_fraction_topic(view)
         self.repair_he_probability_place(view)
         self.repair_he_lower_stage_targets(view)
@@ -3374,6 +3707,11 @@ class Normalizer:
             self.restore_selected_examination_unit(view)
             self.apply_he_h1_placements(view)
             self.place_reviewed_exam_preparations(view)
+            # The original HE templates collect derivatives and extrema in
+            # E.1. Use the reviewed topic split before checking unit order.
+            # The final pass also sorts the later extremum placements.
+            if state == 'HE' and not duration:
+                self.group_he_introductory(view)
             self.declare_orders(view)
             return view
         supports, contents = [], []
@@ -3450,6 +3788,16 @@ class Normalizer:
         return view
 
 
+def normalize_duration_batch(batch, *, before_path_a=None):
+    normalizer = Normalizer(before_path_a=before_path_a)
+    normalizer.full_view_inputs.update({view['viewId']: view for view in batch})
+    result = [normalizer.normalize(view) for view in batch]
+    if normalizer.order_conflicts or normalizer.learning_window_conflicts:
+        conflict = (normalizer.order_conflicts or normalizer.learning_window_conflicts)[0]
+        raise ValueError(f'Cannot reconstruct Mathematics duration order: {conflict}')
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
@@ -3459,7 +3807,16 @@ def main():
     parser.add_argument('--report', type=Path)
     parser.add_argument('--stdin', action='store_true', help='Normalize a JSON array supplied on stdin; write only JSON on stdout.')
     parser.add_argument('--from-authority', action='store_true', help='Regenerate the 70 genuine base views from their pinned original authoring inputs; duration and new stage excerpts are separate generator outputs.')
+    parser.add_argument('--duration-replay', action='store_true',
+                        help='Read duration views and the verified Mathematics catalog before path A on stdin.')
     args = parser.parse_args()
+    if args.duration_replay:
+        data = json.load(sys.stdin)
+        # Rebuild the published learning places before applying new requirements.
+        # Each pass derives its own indexes and receives the matching full HE views.
+        previous = normalize_duration_batch(data['views'], before_path_a=data['beforePathA'])
+        print(encode(normalize_duration_batch(previous)), end='')
+        return
     normalizer = Normalizer()
     if args.stdin:
         batch = json.load(sys.stdin)
@@ -3491,9 +3848,11 @@ def main():
             placementDecisions=decisions, earlierLearningPlaces=normalizer.moves,
             prerequisiteAcquisitionPlacements=normalizer.acquisitions,
             acquisitionContextRepairs=normalizer.acquisition_repairs,
+            coursePreparationChanges=normalizer.course_preparation_changes,
             unresolvedLearningWindows=normalizer.learning_window_conflicts,
             unresolvedContiguousGrouping=normalizer.order_conflicts,
-            policy='Source mappings take precedence; no source semester is invented. Unspecified content retains an editorial placement.')))
+            policy='Source mappings take precedence. No source semester is invented. Unspecified content retains an editorial placement. '
+                   'Placement paths describe the graph used at each authoring step. Course preparation changes record the final Land revision.')))
     print(f'Mathematics stage views: {len(changes)} differences')
     print(f'Unresolved learning windows: {len(normalizer.learning_window_conflicts)}; grouping conflicts: {len(normalizer.order_conflicts)}')
     if args.check and (changes or normalizer.learning_window_conflicts or normalizer.order_conflicts):

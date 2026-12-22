@@ -140,16 +140,26 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 setOriginMastery(Set.of(missing), 1.0);
             }
         }
-        assertThat(decks).isEqualTo(19);
+        assertThat(decks).isEqualTo(3);
         assertThat(allCards).hasSize(117);
     }
 
+    /**
+     * Five cards were added to five unit decks after learners had passed the six cards of each. Since the cut into
+     * building blocks (17 December 2026) they lie in the decks of the parts, three in Part I and one each in Parts II and
+     * III: a learner who passed every other card of a part deck keeps those results, and the deck waits for the addition.
+     */
     @Test
-    void previousRecallAndPracticeSurviveTheFiveExtendedDecks() throws Exception {
+    void previousRecallAndPracticeSurviveTheExtendedDecks() throws Exception {
         configureLearner(false);
         Set<String> additions = Set.of("18e90fce-646f-5a38-a87e-03d274639534", "2778e155-ba16-5dd9-a66d-5dcd02cd1f78",
                 "569027c7-1c57-57b1-a02a-025c34a3f084", "73eeef96-a044-502b-81d4-fb96d65221f8", "77738142-a362-584e-9fad-c487304ac465");
+        Map<String, Integer> additionsPerDeck = Map.of("49e5c7c3-a2ba-5e7e-ae76-281ec6289c96", 3,
+                "e9674962-7676-5ad5-8b8e-cb2d3d6e3515", 1, "ed84a79b-571a-50e2-980d-76dde86df192", 1);
+        Map<String, Integer> previousPerDeck = Map.of("49e5c7c3-a2ba-5e7e-ae76-281ec6289c96", 46,
+                "e9674962-7676-5ad5-8b8e-cb2d3d6e3515", 30, "ed84a79b-571a-50e2-980d-76dde86df192", 36);
         Set<String> visited = new HashSet<>();
+        Set<String> extendedDecks = new HashSet<>();
         var catalog = new SrsDeckCatalog(mapper);
         var reviewedAt = Instant.parse("2026-12-10T12:00:00Z");
         String learnerId = learner.getSkillpilotId();
@@ -159,10 +169,11 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             var cards = catalog.deck(resources.resolveDeckResource(deck.getId(), data.get("vocabularySource").toString()), null).cards(true);
             List<SrsCard> newCards = cards.stream().filter(card -> additions.contains(card.id())).toList();
             if (newCards.isEmpty()) continue;
-            assertThat(newCards).hasSize(1);
-            visited.add(newCards.getFirst().id());
+            extendedDecks.add(deck.getId());
+            assertThat(newCards).as(deck.getTitle()).hasSize(additionsPerDeck.getOrDefault(deck.getId(), 0));
+            newCards.forEach(card -> visited.add(card.id()));
             var oldCards = cards.stream().filter(card -> !additions.contains(card.id())).toList();
-            assertThat(oldCards).hasSize(6);
+            assertThat(oldCards).as(deck.getTitle()).hasSize(previousPerDeck.getOrDefault(deck.getId(), 0));
             Map<String, Object> prior = new LinkedHashMap<>();
             for (var card : oldCards) {
                 Instant at = reviewedAt.plusSeconds(prior.size());
@@ -174,13 +185,15 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             var before = cardStates.loadNode(learnerId, deck.getId());
             assertThat(before.readable()).containsExactlyInAnyOrderEntriesOf(prior);
             var summaries = cardStates.summaries(learnerId, List.of(deck.getId())).get(deck.getId()).cards();
-            assertThat(SrsCardSelection.deckMastered(oldCards, summaries)).as("previous six cards").isTrue();
+            assertThat(SrsCardSelection.deckMastered(oldCards, summaries)).as("every previous card").isTrue();
             assertThat(learners.resolveSrsMasterySnapshot(learnerId, List.of(deck))).containsEntry(deck.getId(), false);
-            assertThat(summaries).hasSize(6).doesNotContainKey(newCards.getFirst().id());
+            assertThat(summaries).hasSize(oldCards.size());
+            newCards.forEach(card -> assertThat(summaries).doesNotContainKey(card.id()));
             assertThat(cardStates.loadNode(learnerId, deck.getId())).isEqualTo(before);
             assertThat(passes.findForGoal(learnerId, deck.getId())).isEmpty();
         }
         assertThat(visited).isEqualTo(additions);
+        assertThat(extendedDecks).isEqualTo(additionsPerDeck.keySet());
     }
 
     @ParameterizedTest(name = "AutoPilot {0}")
@@ -219,7 +232,14 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 continue;
             }
             assertThat(learned.add(id)).as("ordinary goal %s is offered only once", goal.getTitle()).isTrue();
-            assertThat(active.path("description").asText()).as("teaching material for %s", goal.getShortKey()).isEqualTo(chatText.projectReleasedEvaluationContent(goal.getDescription()));
+            String subject = goal.getDescription();
+            if (goal.getExamData() != null) {
+                // In the German catalog, some blocks describe what passing proves before naming the mark.
+                subject = subject.split(" (?:Beim|Zum) Bestehen | Die Bestehensgrenze ", 2)[0];
+                assertThat(subject).isNotBlank();
+            }
+            assertThat(active.path("description").asText()).as("teaching material for %s", goal.getShortKey())
+                    .isEqualTo(chatText.projectReleasedEvaluationContent(subject));
             if (learned.size() == 1) assertThat(goal.getShortKey()).isEqualTo("linear-algebra-course-opening");
             if ("orientation".equals(goal.getSemanticKind())) ++openings;
             if (goal.getExamData() != null) {
@@ -232,11 +252,13 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             state = context();
         }
         assertThat(learned).containsExactlyInAnyOrderElementsOf(expected);
-        assertThat(examCount).isEqualTo(36);
-        assertThat(openings).isEqualTo(21);
+        assertThat(examCount).isEqualTo(38);
+        // The openings of the course and its three parts; a building block and the refresher U0 open without one.
+        assertThat(openings).isEqualTo(4);
         assertThat(recalled).hasSize(117);
         assertThat(state.path("levelCompletion").path("complete").asBoolean()).as("whole course completion").isTrue();
-        assertThat(state.path("progress").path("masteredGoals").asInt()).isEqualTo(190);
+        // Every ordinary goal and the three part decks.
+        assertThat(state.path("progress").path("masteredGoals").asInt()).isEqualTo(expected.size() + 3).isEqualTo(160);
         if (record) {
             assertThat(backendSources()).as("same backend sources throughout the run").isEqualTo(backendAtStart);
             var files = new TreeMap<String, String>();
@@ -290,9 +312,9 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
 
     private static Map<String, String> backendSources() throws Exception {
         var result = new TreeMap<String, String>();
-        for (Class<?> type : List.of(ClaudeV1CoachContextProjector.class, ClaudeV1McpContractAdapter.class,
-                ClaudeV1SessionCoordinator.class, LearnerService.class, VerifiedExamPassService.class,
-                SrsCardScope.class, SrsCardRelease.class)) {
+        for (Class<?> type : List.of(CoachStateProjection.class, ClaudeV1CoachContextProjector.class,
+                ClaudeV1McpContractAdapter.class, ClaudeV1SessionCoordinator.class, LearnerService.class,
+                VerifiedExamPassService.class, SrsCardScope.class, SrsCardRelease.class)) {
             String name = type.getName().substring("com.skillpilot.backend.".length()).replace('.', '/') + ".java";
             byte[] bytes = Files.readAllBytes(Path.of("src/main/java/com/skillpilot/backend").resolve(name));
             result.put(name, "sha256:" + HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)));
@@ -333,6 +355,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         var offered = new ArrayList<JsonNode>();
         state.path("frontier").forEach(offered::add);
         assertThat(offered).as("unfinished course, current progress %s", state.path("progress")).isNotEmpty();
+        // Up to 17 goals are on offer at once; with their whole lesson texts the host could not show the context.
+        assertThat(state.path("frontier").toString().length()).as("goals on offer, for the choice only").isLessThan(20_000);
         var choice = autoPilot ? offered.stream().filter(option -> option.path("autopilotChoice").asBoolean()).findFirst()
                 .orElseThrow(() -> new AssertionError("AutoPilot choice missing: " + stateSummary(offered))) : offered.getFirst();
         String id = choice.path("id").asText();
@@ -344,16 +368,21 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
 
     private Map<String, Object> pauseEvaluateAndRetry(JsonNode state, LearningGoal goal, boolean autoPilot) throws Exception {
         String id = goal.getId();
-        var exam = state.path("activeGoal").path("examData");
+        var active = state.path("activeGoal");
+        var exam = active.path("examData");
         assertThat(exam.path("task").asText())
                 .isEqualToIgnoringWhitespace(chatText.projectReleasedEvaluationContent(goal.getExamData().getTaskContent()));
+        assertThat(exam.path("maxPoints").asDouble()).isEqualTo(goal.getExamData().getScoring().getMaxPoints());
+        assertThat(active.toString()).doesNotContain("Bestehensgrenze", "Beim Bestehen", "pass mark",
+                "passingPoints", "solutionContent", "\"scoring\"");
         assertThat(exam.has("solutionContent")).isFalse();
         String previousSession = session;
         newChat();
         assertThat(session).isNotEqualTo(previousSession);
         state = context();
         assertThat(state.path("activeGoal").path("id").asText()).isEqualTo(id);
-        assertThat(state.path("activeGoal").path("examData").path("task")).isEqualTo(exam.path("task"));
+        assertThat(state.path("activeGoal").path("description")).isEqualTo(active.path("description"));
+        assertThat(state.path("activeGoal").path("examData")).isEqualTo(exam);
         var evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
         assertThat(evaluation.path("solutionContent").asText())
                 .isEqualTo(chatText.projectReleasedEvaluationContent(goal.getExamData().getSolutionContent()));
@@ -372,7 +401,10 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         assertThat(((McpSchema.TextContent) rejection.content().getFirst()).text())
                 .contains("not been passed", "same exam goal remains active");
         assertThat(passes.findForGoal(learner.getSkillpilotId(), id)).isEmpty();
-        String retryGoal = context().path("activeGoal").path("id").asText();
+        var retry = context().path("activeGoal");
+        assertThat(retry.path("description")).isEqualTo(active.path("description"));
+        assertThat(retry.path("examData")).isEqualTo(exam);
+        String retryGoal = retry.path("id").asText();
         assertThat(retryGoal).isEqualTo(id);
         submission.put("earnedPoints", scores.path("passingPoints").asDouble());
         var saved = read(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(state, submission));
@@ -405,21 +437,42 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 expected = 12;
             }
             case "linear-algebra-u1-closing-task-elimination" -> {
-                missing = Set.of("classification-inconsistent");
-                expected = 11.5;
+                if (autoPilot) {
+                    // For s = 5, only the row picture is justified. Only the other case
+                    // earns its share of the interpretation of the reduced equation.
+                    missing = Set.of("classification-consistent", "classification-elimination-cases");
+                    partialCredits = Map.of("classification-consistent", 0.5, "classification-elimination-cases", 0.75);
+                    expected = 11.75;
+                } else {
+                    // Only the count is given for s != 5. The reduced equation is
+                    // interpreted in both pictures for s = 5 alone.
+                    missing = Set.of("classification-inconsistent", "classification-elimination-cases");
+                    partialCredits = Map.of("classification-inconsistent", 0.25, "classification-elimination-cases", 0.75);
+                    expected = 11.5;
+                }
             }
             case "linear-algebra-u2-closing-task-products" -> {
                 missing = Set.of("blocks-cut", "blocks-square", "blocks-values", "blocks-backward");
                 expected = 12;
             }
             case "linear-algebra-u2-closing-task-inverses" -> {
-                missing = Set.of("gauss-jordan-start", "gauss-jordan-down", "gauss-jordan-up", "gauss-jordan-result", "gauss-jordan-check");
-                expected = 10;
+                if (autoPilot) {
+                    // Gives both products without comparing them and all three sizes. For s = 0,
+                    // verifies B = (5I - FC)/2 in both equations for every admissible C and F.
+                    // No argument excludes other values of s.
+                    missing = Set.of("order-products", "order-condition", "order-construction", "order-shapes");
+                    partialCredits = Map.of("order-products", 0.25, "order-construction", 0.25, "order-shapes", 0.25);
+                    expected = 11.75;
+                } else {
+                    missing = Set.of("gauss-jordan-start", "gauss-jordan-down", "gauss-jordan-up",
+                            "gauss-jordan-result", "gauss-jordan-check");
+                    expected = 10;
+                }
             }
             case "linear-algebra-u3-closing-task-lu" -> {
-                // In the cost question only scaling the dimension was answered.
+                // In the cost question only scaling the dimension was answered (20 points, pass mark 17 since 18 December 2026).
                 missing = Set.of("cost-matrix", "cost-right-side", "cost-reuse");
-                expected = 12.75;
+                expected = 16.25;
             }
             case "linear-algebra-u3-closing-task-permutations" -> {
                 // The exchanges and the lower factor are correct. The upper factor and reconstruction are absent.
@@ -430,35 +483,38 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 // Both columns are stated, but the submission proves neither inclusion for the proposed plane.
                 missing = Set.of("column-construct");
                 partialCredits = Map.of("column-construct", 0.25);
-                expected = 11.75;
+                expected = 11.5;
             }
             case "linear-algebra-u4-closing-task-nullspace" -> {
                 // For an arbitrary M the submission checks only M0=0, without proving closure.
                 missing = Set.of("nullspace-proof");
                 partialCredits = Map.of("nullspace-proof", 0.25);
-                expected = 9.5;
+                expected = 9.25;
             }
             case "linear-algebra-u5-closing-task-special-solutions" -> {
                 // Gives the reverse example but omits the forward reduction and free-column calculation.
-                missing = Set.of("reduced-divide", "reduced-r", "reduced-nullspace");
-                expected = 11.25;
+                missing = Set.of("reduced-divide", "reduced-r", "reduced-nullspace",
+                        "reduced-pivots", "reduced-backward");
+                partialCredits = Map.of("reduced-pivots", 0.25, "reduced-backward", 0.25);
+                expected = 10.5;
             }
             case "linear-algebra-u5-closing-task-complete-solution" -> {
-                // Tests a supplied right-hand side without deriving a condition for arbitrary b.
-                missing = Set.of("complete-condition");
-                partialCredits = Map.of("complete-condition", 0.25);
-                expected = 10.75;
+                // Lists the solutions of the unseen system and checks v, but neither shows that no other
+                // solutions exist nor decides w.
+                missing = Set.of("structure-solves", "structure-all", "structure-nonmember");
+                partialCredits = Map.of("structure-solves", 0.25);
+                expected = 10.25;
             }
             case "linear-algebra-u6-closing-task-independence" -> {
-                // Gives a valid independent original pair and asserts that it spans the column space.
+                // Gives a valid independent original pair and asserts that it spans the column space (rescored 19 December 2026).
                 missing = Set.of("colbasis-spanning");
-                partialCredits = Map.of("colbasis-spanning", 0.5);
-                expected = 16.5;
+                partialCredits = Map.of("colbasis-spanning", 0.25);
+                expected = 16.75;
             }
             case "linear-algebra-u6-closing-task-four-subspaces" -> {
-                // Deduces the necessary condition from the left kernel and omits the converse.
+                // Deduces the necessary condition from the left kernel and omits the converse (rescored 19 December 2026).
                 missing = Set.of("left-condition");
-                partialCredits = Map.of("left-condition", 1.25);
+                partialCredits = Map.of("left-condition", 0.75);
                 expected = 16.75;
             }
             case "linear-algebra-u6b-closing-task-matrix-spaces" -> {
@@ -487,7 +543,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             }
             case "linear-algebra-u7-closing-task-projections" -> {
                 if (autoPilot) {
-                    // Both numerical decompositions are correct, but neither residual is checked.
+                    // Solves the normal equations for both coefficients and gives both decompositions.
+                    // Neither numerical residual is checked against its direction or columns.
                     missing = Set.of("line-error", "plane-error");
                     partialCredits = Map.of("line-error", 2.0, "plane-error", 1.5);
                     expected = 16.5;
@@ -498,27 +555,41 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16.75;
                 }
             }
-            case "linear-algebra-u8-closing-task-least-squares" -> {
+            case "linear-algebra-u8-closing-task-least-squares-trial" -> {
                 if (autoPilot) {
-                    // Gives a projector formula and a candidate first column without computing the components.
-                    missing = Set.of("onp-column");
-                    partialCredits = Map.of("onp-column", 0.5);
+                    // Computes the solution, p and e, but compares only sample vectors instead of arguing for an arbitrary x,
+                    // so neither the minimum value nor where it is reached follows.
+                    missing = Set.of("ls-split", "ls-inequality", "ls-minimum", "ls-equality");
+                    expected = 8.25;
                 } else {
-                    // States the residual conditions without checking either on the fitted data.
+                    // States both residual conditions without interpreting them or checking either on the fitted data.
                     missing = Set.of("fit-sums");
                     partialCredits = Map.of("fit-sums", 0.25);
+                    expected = 8.5;
                 }
-                expected = 13.75;
             }
-            case "linear-algebra-u8-closing-task-gram-schmidt" -> {
+            case "linear-algebra-u8-closing-task-orthonormal-directions-trial" -> {
+                if (autoPilot) {
+                    // Gives a projector formula and the correct first column without computing the components.
+                    missing = Set.of("onp-column");
+                    partialCredits = Map.of("onp-column", 0.5);
+                    expected = 7.75;
+                } else {
+                    // Finds x and the weight by elimination instead of with the transpose, and checks lengths on one example.
+                    missing = Set.of("onc-inverse", "onc-length", "onc-weight");
+                    partialCredits = Map.of("onc-inverse", 0.25);
+                    expected = 7.5;
+                }
+            }
+            case "linear-algebra-u8-closing-task-gram-schmidt-trial" -> {
                 missing = Set.of("qr-derive", "qr-least");
                 if (autoPilot) {
                     // Derives the symbolic system but never carries out a triangular step on the data.
                     partialCredits = Map.of("qr-derive", 0.5);
-                    expected = 11.75;
+                    expected = 7.75;
                 } else {
                     // Correct factors and scaling, with no least squares derivation or solve.
-                    expected = 11.25;
+                    expected = 7.25;
                 }
             }
             case "linear-algebra-u9-closing-task-properties" -> {
@@ -611,19 +682,21 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             }
             case "linear-algebra-u12-closing-task-positive-definite" -> {
                 if (autoPilot) {
-                    // Two semidefinite terms are stated but the intersection of the actual two kernels is never proved trivial.
+                    // Expresses the quadratic form as a sum of two squared norms, but never proves
+                    // that the two kernels have only the zero vector in common.
                     missing = Set.of("build-two");
                     partialCredits = Map.of("build-two", 0.25);
                     expected = 16.75;
                 } else {
                     // The forward numerical geometry is entirely blank; the reverse ellipse and general answers are correct.
                     missing = Set.of("ell-axes", "ell-ends", "ell-scale");
-                    expected = 15.25;
+                    expected = 15.75;
                 }
             }
             case "linear-algebra-u13-closing-task-similar" -> {
                 if (autoPilot) {
-                    // Partial setup for P and R, without a justified invertible change of basis.
+                    // Checks PM = MR for M with columns (2, -5) and (10, -25).
+                    // These columns are dependent and no invertible choice is shown.
                     missing = Set.of("sim-connect", "sim-check");
                     partialCredits = Map.of("sim-connect", 0.25, "sim-check", 0.25);
                     expected = 11.75;
@@ -635,7 +708,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             }
             case "linear-algebra-u13-closing-task-svd" -> {
                 if (autoPilot) {
-                    // The positive direction and shapes do not constitute a full numerical SVD of R.
+                    // Both numerical SVDs are correct. Nothing justifies the free choice
+                    // of an orthonormal basis for the right nullspace of R.
                     missing = Set.of("fs-shapes");
                     partialCredits = Map.of("fs-shapes", 0.25);
                     expected = 11.75;
@@ -659,56 +733,77 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             }
             case "linear-algebra-part-2-exam" -> {
                 if (autoPilot) {
-                    // The initial values and qualitative growth are right, but the corner-dependent weights are missing.
-                    missing = Set.of("rec-corner-split");
-                    partialCredits = Map.of("rec-corner-split", 0.25);
-                    expected = 16.75;
-                } else {
-                    // The plane and its Gram area are solved; the entire three-dimensional paragraph is blank.
-                    missing = Set.of("vol-height", "vol-qr");
+                    // The recurrence follows from the last row, but there is no derivation
+                    // of the corner-dependent weights. Its credit is capped with the other two steps.
+                    missing = Set.of("rec-corner", "rec-corner-split", "rec-corner-growth");
+                    partialCredits = Map.of("rec-corner", 0.25);
                     expected = 16;
+                } else {
+                    // The plane and its Gram area are solved. The missing three-dimensional
+                    // argument also limits the combined credit for the two QR connections.
+                    missing = Set.of("vol-gram", "vol-height", "vol-qr");
+                    partialCredits = Map.of("vol-gram", 0.5);
+                    expected = 15;
                 }
             }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
                     missing = Set.of("judge-column", "judge-four", "judge-even");
-                    expected = 14.5;
+                    expected = 14.25;
                 } else {
-                    // The admissible third columns are described, but no concrete matrix B is constructed.
+                    // Proves the right-hand side and exact solution set for the whole family of
+                    // admissible third columns without selecting a concrete matrix B.
                     missing = Set.of("rebuild-choose");
-                    partialCredits = Map.of("rebuild-choose", 0.5);
-                    expected = 16.75;
+                    partialCredits = Map.of("rebuild-choose", 0.25);
+                    expected = 16.5;
                 }
             }
             case "linear-algebra-u14-closing-task-transformations" -> {
                 if (autoPilot) {
-                    // A representation without evidence for all four columns earns bounded setup credit.
-                    missing = Set.of("mat-matrix");
+                    // States the correct matrix and uses it later, but never derives all four
+                    // columns in the required output basis. The basis images earn no credit.
+                    missing = Set.of("mat-matrix", "mat-outputs");
                     partialCredits = Map.of("mat-matrix", 0.75);
-                    expected = 16.75;
+                    expected = 16.5;
                 } else {
-                    // The single input is evaluated correctly but the full operator T is absent.
+                    // Derives T(2, 7) from both given images but never derives the full action of T.
                     missing = Set.of("lin-standard");
-                    expected = 16;
+                    partialCredits = Map.of("lin-standard", 0.75);
+                    expected = 16.75;
                 }
+            }
+            case "linear-algebra-u14-closing-task-compression" -> {
+                if (autoPilot) {
+                    // Explains both error formulas but gives the skew-basis single piece and
+                    // its squared error without comparing that choice with the alternatives.
+                    missing = Set.of("comp-single");
+                    partialCredits = Map.of("comp-single", 0.25);
+                } else {
+                    // Compares all pairs by their error vectors and calculates the cross term
+                    // in the skew basis, but never explains why it vanishes in the orthogonal basis.
+                    missing = Set.of("comp-single", "comp-why");
+                    partialCredits = Map.of("comp-single", 0.75, "comp-why", 0.5);
+                }
+                expected = 7.75;
             }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
                 if (autoPilot) {
-                    // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
-                    missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
-                    expected = 14;
-                } else {
                     // The operator and its two projectors are given, but the measured fit and minimum norm are blank.
                     missing = Set.of("pinv-solve", "pinv-shortest");
-                    expected = 16;
+                    expected = 15;
+                } else {
+                    // The least-squares operator is an unevaluated formula; everything else is correct.
+                    missing = Set.of("pinv-left");
+                    partialCredits = Map.of("pinv-left", 0.25);
+                    expected = 15.75;
                 }
             }
             case "linear-algebra-u15-closing-task-complex" -> {
                 if (autoPilot) {
                     // One general Hermitian claim has no derivation, though the other argument is present.
                     missing = Set.of("he-orth");
-                    partialCredits = Map.of("he-orth", 0.25);
+                    partialCredits = Map.of("he-orth", 0.5);
                 } else {
                     // An inverse is written down, but the adjoint rows never act on the measurement.
                     missing = Set.of("un-inverse");
@@ -728,7 +823,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16.75;
                 }
             }
-            default -> { return scoring.path("passingPoints").asDouble() - 1; }
+            default -> throw new AssertionError("Missing omission case for " + goal.getShortKey());
         }
         double score = 0;
         Set<String> omitted = new HashSet<>();

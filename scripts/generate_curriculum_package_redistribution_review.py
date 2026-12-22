@@ -82,7 +82,12 @@ V15_MOTION_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-motio
 V15_AXES_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-cart-axes-20261215.review.json")
 V15_JOURNEY_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-journey-timing-20261215.review.json")
 V15_MEASUREMENT_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-cart-measurement-20261216.review.json")
-V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-motion-model-20261216.review.json")
+V15_MOTION_MODEL_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-motion-model-20261216.review.json")
+V15_PATH_A_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-path-a-20261216.review.json")
+V15_COURSE_MAP_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-course-map-20261217.review.json")
+V15_PATH_B_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-path-b-20261218.review.json")
+V15_STATISTICS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-statistics-20261219.review.json")
+V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-deck-homes-20261219.review.json")
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
 REVIEW_SCHEMA_VERSION = 1
@@ -154,6 +159,22 @@ STRUCTURED_ASSESSMENT_SOURCES = (
     ("cistern", "data/assessment-sources/cistern-20261213-v1/author-assessment.json"),
     ("complex-core", "data/assessment-sources/complex-core-20261214-v1/author-assessment.json"),
     ("complex-matrix", "data/assessment-sources/complex-matrix-20261214-v1/author-assessment.json"),
+    ("bright-pulse", "data/assessment-sources/bright-pulse-20261216-v1/author-assessment.json"),
+    ("fading-glow", "data/assessment-sources/fading-glow-20261216-v1/author-assessment.json"),
+    ("fountain", "data/assessment-sources/fountain-20261216-v1/author-assessment.json"),
+    ("mill", "data/assessment-sources/mill-20261216-v1/author-assessment.json"),
+    ("pellet-store", "data/assessment-sources/pellet-store-20261216-v1/author-assessment.json"),
+    ("polynomial-rules", "data/assessment-sources/polynomial-rules-20261216-v1/author-assessment.json"),
+    ("print-head", "data/assessment-sources/print-head-20261216-v3/author-assessment.json"),
+    ("slope-graphs", "data/assessment-sources/slope-graphs-20261216-v1/author-assessment.json"),
+    ("tank-rate", "data/assessment-sources/tank-rate-20261216-v1/author-assessment.json"),
+    ("weighing", "data/assessment-sources/weighing-20261216-v1/author-assessment.json"),
+    ("harmonic-steps", "data/assessment-sources/harmonic-steps-20261217-v1/author-assessment.json"),
+    ("colour-patterns", "data/assessment-sources/colour-patterns-20261218-v5/author-assessment.json"),
+    ("game-spread", "data/assessment-sources/game-spread-20261218-v9/author-assessment.json"),
+    ("harbour-raffle", "data/assessment-sources/harbour-raffle-20261218-v5/author-assessment.json"),
+    ("late-packets", "data/assessment-sources/late-packets-20261218-v7/author-assessment.json"),
+    ("seedling-trays", "data/assessment-sources/seedling-trays-20261218-v7/author-assessment.json"),
 )
 
 USER_PROVIDED_RE = re.compile(r"user-provided", re.IGNORECASE)
@@ -791,6 +812,31 @@ def assessment_material_base(
     return base
 
 
+def assessment_declaration_digests(declaration: dict[str, Any]) -> dict[str, str]:
+    """Keep the original 28 bindings intact and bind Path A to its own declaration."""
+    archived_profile = repo_file(
+        "curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1/"
+        "round-0336/prior-assessment-material-declaration.profile.json"
+    )
+    historical_digest = "sha256:4bca6fae6b575a7a52e00bc795b6cda3e75a50963f0d13e7e5f103f87ff51898"
+    if historical_digest != "sha256:" + sha256_file(archived_profile):
+        raise ReviewError("Historical assessment material declaration differs")
+    historical = read_json(archived_profile)["resources"]["assessmentMaterials"]
+    historical_ids = {row["resourceId"] for row in historical}
+    current = declaration["resources"]["assessmentMaterials"]
+    if [row for row in current if row["resourceId"] in historical_ids] != historical:
+        raise ReviewError("Changed assessment material requires its own provenance decision")
+
+    # Six separate German and English SVGs for the lift, battery and tank.
+    # Pin all six declarations, including their task source and image hashes.
+    path_a = [row for row in current if row["resourceId"] not in historical_ids]
+    if digest(path_a) != "sha256:4aa6cd65d273703e87894a9ca4f67abbf1df17ed1c2e9546e77fc1aa0fc1341e":
+        raise ReviewError("Path A assessment material declaration differs")
+    current_digest = "sha256:" + sha256_file(repo_file(ASSESSMENT_MATERIAL_PROFILE_PATH))
+    return {row["resourceId"]: historical_digest if row["resourceId"] in historical_ids else current_digest
+            for row in current}
+
+
 def load_source_model(release_root: Path) -> SourceModel:
     if not release_root.is_dir() or release_root.is_symlink():
         raise ReviewError(f"Release-model root must be a regular directory: {release_root}")
@@ -870,18 +916,7 @@ def load_source_model(release_root: Path) -> SourceModel:
             english_renderer_records = renderer.load_records(REPO_ROOT, english=True, replay=True)
     elif material_candidate:
         reject_registered_renderer_downgrade(embedded)
-    declaration_digest = ""
-    if material_candidate:
-        # The 28 unchanged task stimuli keep their actual historical declaration.
-        # The active build profile is still checked for every field of every stimulus.
-        historical_path = "curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1/round-0336/prior-assessment-material-declaration.profile.json"
-        declaration_digest = "sha256:4bca6fae6b575a7a52e00bc795b6cda3e75a50963f0d13e7e5f103f87ff51898"
-        archived_profile = repo_file(historical_path)
-        if declaration_digest != "sha256:" + sha256_file(archived_profile):
-            raise ReviewError("Historical assessment material declaration differs")
-        historical = read_json(archived_profile)
-        if material_declaration["resources"]["assessmentMaterials"] != historical["resources"]["assessmentMaterials"]:
-            raise ReviewError("Changed assessment material requires its own provenance decision")
+    declaration_digests = assessment_declaration_digests(material_declaration) if material_candidate else {}
     external_count = sum(
         1 for item in resources if isinstance(item, dict) and item.get("delivery") == "external"
     )
@@ -962,7 +997,11 @@ def load_source_model(release_root: Path) -> SourceModel:
         if is_material:
             if source_path != "app/public" + item["publicUrl"]:
                 raise ReviewError("Assessment material build source does not match its original public URL")
-            asset_bases.append(assessment_material_base(item, material_declaration, material_goals, declaration_digest))
+            if resource_id not in declaration_digests:
+                raise ReviewError("Assessment material lacks its source declaration")
+            asset_bases.append(assessment_material_base(
+                item, material_declaration, material_goals, declaration_digests[resource_id]
+            ))
             continue
 
         versioned_prompt = versioned_visualization_prompt(
@@ -2680,6 +2719,11 @@ def main() -> int:
         V15_AXES_LEDGER.resolve(),
         V15_JOURNEY_LEDGER.resolve(),
         V15_MEASUREMENT_LEDGER.resolve(),
+        V15_MOTION_MODEL_LEDGER.resolve(),
+        V15_PATH_A_LEDGER.resolve(),
+        V15_COURSE_MAP_LEDGER.resolve(),
+        V15_PATH_B_LEDGER.resolve(),
+        V15_STATISTICS_LEDGER.resolve(),
     }:
         parser.error("The earlier 1.3 and 1.5 ledgers are immutable. Use the current language-edition candidate.")
     if args.generate and args.runtime_v13_candidate and args.ledger is None:
@@ -2783,7 +2827,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v15_candidate:
-                previous = read_json(V15_MEASUREMENT_LEDGER)
+                previous = read_json(V15_STATISTICS_LEDGER)
             if previous is None and args.runtime_v13_candidate:
                 previous = read_json(V13_FEEDBACK_LEDGER)
             review = build_review(source, previous)

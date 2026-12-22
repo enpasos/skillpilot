@@ -1314,6 +1314,7 @@ export const GOAL_BOOK_STYLES = `
       line-height: 1.08;
     }
     .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
     .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
     .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
     .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
@@ -1337,6 +1338,12 @@ export const GOAL_BOOK_STYLES = `
     .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
     .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
     .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
     .goal-footer {
       min-width: 0;
       padding-top: 1mm;

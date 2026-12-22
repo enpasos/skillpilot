@@ -215,6 +215,32 @@ test('the complete check keeps complementary backend partitions and the speciali
   assert.deepEqual(specialized.with, { specialized_only: true })
 })
 
+test('the full backend matrix runs every shard and both defaults exactly once', () => {
+  const backend = jobs['backend-ci']
+  const matrix = backend.strategy.matrix
+  const expected = new Set(['remainder/default', 'assessment/default'])
+  for (const row of read('backend/backend-test-shards.tsv').trim().split('\n')) {
+    const [partition, shard] = row.split('\t')
+    expected.add(partition + '/' + shard)
+  }
+  const actual = matrix.partition.flatMap(partition => matrix.shard
+    .filter(shard => !matrix.exclude.some(row => row.partition === partition && row.shard === shard))
+    .map(shard => partition + '/' + shard))
+  assert.deepEqual(actual.sort(), [...expected].sort())
+  const scoped = backend.steps.filter(step => step.env?.ORG_GRADLE_PROJECT_backendTestShard === '${{ matrix.shard }}')
+  assert.deepEqual(scoped.map(step => step.name), ['Run backend tests', 'Run backend assessment tests'])
+  assert.equal(backend.env.ORG_GRADLE_PROJECT_backendTestShard, undefined)
+  const verifier = backend.steps.find(step => step.name === 'Verify backend test partition')
+  assert.ok(verifier.run.includes('--shard "${{ matrix.shard }}"'))
+  const evidence = backend.steps.find(step => step.name === 'Retain backend assessment test evidence')
+  assert.ok(evidence.with.name.includes('${{ matrix.shard }}'))
+  const cache = backend.steps.filter(step => step.with?.key?.startsWith('backend-failures-'))
+  assert.equal(cache.length, 2)
+  assert.ok(cache[0].with.key.includes('${{ matrix.shard }}'))
+  assert.equal(cache[0].with.key, cache[1].with.key)
+  assert.ok(jobs['full-report'].needs.includes('backend-ci'))
+})
+
 test('a newer commit of a pull request or of main cancels the older run; scheduled and manual runs stay', () => {
   // Product Owner, 1 December 2026: main keeps one full report, for its newest commit.
   const { group, 'cancel-in-progress': cancel } = workflow.concurrency

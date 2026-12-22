@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import Elk from 'elkjs/lib/elk.bundled.js'
 import { computeLearningScopeLayout } from '../src/components/learningUnitMap/learningScopeLayoutCore'
+import { boardBoxSize, titleLineCount } from '../src/components/learningUnitMap/boxSize'
 import { NODE_HEIGHT, NODE_WIDTH, type LayoutDirection, type LearningScopeLayout } from '../src/components/learningUnitMap/layoutTypes'
 import { buildLearnerUnitMapProjection } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
 import { deriveLearnerUnitMapPreview } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
@@ -119,9 +120,9 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   const ids = ['open', 'a', 'b', 'c', 'x', 'deck']
   const entry = (id: string, kind: 'unit' | 'goal' | 'memory') => ({ id, title: id, description: '', kind, requires: [], position: { x: 0, y: 0 },
     ...(kind === 'unit' ? { children: [`${id}-goal`] } : {}) })
-  const parent = (relations: LearningMapRelation[]): LearningMapFixture => ({ rootId: 'root', title: 'Board', entries: {
+  const parent = (relations: LearningMapRelation[], boardOrder = true): LearningMapFixture => ({ rootId: 'root', title: 'Board', entries: {
     root: { id: 'root', title: 'Board', description: '', kind: 'unit', children: ids, requires: [], position: { x: 0, y: 0 },
-      declaredChildOrder: true, orientationGoalId: 'open', boardOrder: true },
+      declaredChildOrder: true, orientationGoalId: 'open', ...(boardOrder && { boardOrder: true as const }) },
     open: entry('open', 'goal'), a: entry('a', 'unit'), b: entry('b', 'unit'), c: entry('c', 'unit'), x: entry('x', 'goal'), deck: entry('deck', 'memory'),
   }, scopeRelations: { root: relations } })
   const lifted = (source: string, target: string): LearningMapRelation => ({ source, target, kind: 'summary', provenance: [], unitOrder: 'lifted' })
@@ -136,19 +137,18 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
     assert.deepEqual(Object.values(chain.ports).flat().map(port => port.id).filter(id => !id.includes('sibling:')), [], 'only drawn arrows have ports')
     assert.deepEqual(chain.ports.deck, [], 'the deck follows the last unit in the layout without an arrow or a port')
     for (const [first, second] of [['open', 'a'], ['a', 'b'], ['b', 'c'], ['c', 'x'], ['c', 'deck']]) assert(before(chain, direction, first, second), `${direction}: ${first} before ${second}`)
-    // The order alone, without any arrow between the units, still lays them out in their order.
-    const orderOnly = await computeLearningScopeLayout(elk, parent([entryArrow]), 'root', direction)
+    // On a board that does not draw its whole order, the order alone still lays the units out, without any arrow.
+    const orderOnly = await computeLearningScopeLayout(elk, parent([entryArrow], false), 'root', direction)
     assertCentredPorts(orderOnly, direction, 'order only')
     for (const [first, second] of [['open', 'a'], ['a', 'b'], ['b', 'c'], ['c', 'x'], ['c', 'deck']]) assert(before(orderOnly, direction, first, second), `${direction}: ${first} before ${second} by order`)
-    // An integrating goal of two units that are not the last one: its arrows and the undrawn edge from the last unit share the goal's side.
+    // A goal that needs only an earlier unit stands as early as that unit allows, beside the next one.
     const fan = await computeLearningScopeLayout(elk, parent([entryArrow, declared('a', 'b'), declared('b', 'c'), lifted('b', 'x'), lifted('a', 'deck')]), 'root', direction)
     assertCentredPorts(fan, direction, 'fan')
-    assert(before(fan, direction, 'c', 'x'), `${direction}: the goal still follows the last unit`)
+    assert(before(fan, direction, 'b', 'x') && !before(fan, direction, 'c', 'x'), `${direction}: the goal stands directly behind the unit it needs`)
     for (const [label, layout] of [['chain', chain], ['order only', orderOnly], ['fan', fan]] as const) assertSeparateArrows(layout, `${label} ${direction}`)
   }
-  // The shape of Part II of the linear algebra course, where two arrows were once drawn as one line: the goal x follows
-  // the unit b, the goal y follows the last unit c, and the layout still puts x behind c. The arrow from b to x and
-  // the arrow from c to y stay two routes with their own ports.
+  // Two arrows that were once drawn as one line: the goal x follows the unit b, the goal y follows the last unit c.
+  // The arrow from b to x and the arrow from c to y stay two routes with their own ports.
   const closing = (relations: LearningMapRelation[]): LearningMapFixture => {
     const fixture = parent(relations)
     return { ...fixture, entries: { ...fixture.entries, root: { ...fixture.entries.root, children: ['open', 'a', 'b', 'c', 'x', 'y', 'deck'] },
@@ -159,16 +159,16 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
     assert.deepEqual(layout.edges.map(edge => `${edge.source}->${edge.target}`).sort(), ['a->b', 'b->c', 'b->x', 'c->y', 'open->a'])
     assertSeparateArrows(layout, `closing goals ${direction}`)
     assertCentredPorts(layout, direction, 'closing goals')
-    for (const [first, second] of [['c', 'x'], ['c', 'y'], ['c', 'deck']]) assert(before(layout, direction, first, second), `${direction}: ${second} stands behind the last unit`)
-    assert(!before(layout, direction, 'x', 'y') && !before(layout, direction, 'y', 'x'), `${direction}: the two goals share a layer`)
+    for (const [first, second] of [['b', 'x'], ['c', 'y'], ['c', 'deck']]) assert(before(layout, direction, first, second), `${direction}: ${second} stands behind ${first}`)
+    assert(before(layout, direction, 'x', 'y'), `${direction}: the goal of the earlier unit stands earlier`)
   }
 }
 
-// The shipped linear algebra course, all 21 boards in both directions: the laid-out arrows are, by their two ends,
+// The shipped linear algebra course, all 42 boards in both directions: the laid-out arrows are, by their two ends,
 // exactly the modelled order of the board (the Hasse diagram of `deriveBoardOrder`, derived here from the course data;
-// the opening's arrows on every board, without an arrow that a rule alone would draw to a deck), every arrow is drawn
-// on its own, and an arrow that is alone on its side sits at the middle. With the closing
-// rule every child unit of a board except the last has exactly one outgoing arrow, to the next unit.
+// the opening's arrows on every board that has one, and the closing rule's arrow to a deck that needs nothing on its board), every
+// arrow is drawn on its own, and an arrow that is alone on its side sits at the middle. With the closing rule every child
+// unit of a board except the last leads on to another unit, and the last to none.
 {
   const directory = new URL('../../curricula/US/MIT_OCW/18.06-aligned/json/', import.meta.url)
   const { goals: rawGoals, ...meta } = JSON.parse(await readFile(fileURLToPath(new URL('US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', directory)), 'utf8'))
@@ -187,7 +187,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   const preview = deriveLearnerUnitMapPreview({ ...tree, landscapeSources: [{ goals, meta: model }], language: 'en' })
   const course = buildLearnerUnitMapProjection({ ...tree, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
   const units = model.programUnits as { id: string; parentUnitId?: string; order?: number; after?: string[] }[]
-  // A unit is named below by its cluster's short key ('part-2', 'u9').
+  // A unit is named below by its cluster's short key ('part-2', 'least-squares').
   const clusterOf = (name: string) => (rawGoals as { id: string; shortKey?: string }[])
     .find(goal => goal.shortKey === `linear-algebra-${name}`)?.id ?? name
   const boardOf = (unit: string) => course.unitEntryIds[`learning-unit:${meta.landscapeId}:${clusterOf(unit)}`]
@@ -196,49 +196,79 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   const pair = (edge: { source: string; target: string }) => `${edge.source} -> ${edge.target}`
   const singles: number[] = []
   let arrows = 0
-  assert.equal(units.length, 21)
+  assert.equal(units.length, 42)
   for (const unit of units) {
     const childUnits = units.filter(child => child.parentUnitId === unit.id)
     const openings = ownOf(unit.id).filter(id => goalIndexAll.get(id)!.semanticKind === 'orientation')
     const order = deriveBoardOrder({
-      nodes: [...childUnits.map(child => ({ id: boardOf(child.id), goalIds: scopeOf(child.id) })), ...ownOf(unit.id).map(id => ({ id }))],
+      nodes: [...childUnits.map(child => ({ id: boardOf(child.id), goalIds: scopeOf(child.id) })),
+        ...ownOf(unit.id).map(id => ({ id, ...(goalIndexAll.get(id)?.nodeKind === 'memory' ? { deck: true } : {}) }))],
       after: childUnits.flatMap(child => (child.after ?? []).map(previous => ({ unit: boardOf(child.id), after: boardOf(previous) }))),
       requiresOf: id => goalIndexAll.get(id)!.requires, openingId: openings[0] })
     assert.deepEqual(order.cycles, [], `${unit.id}: the board order has no cycle`)
-    const byRuleAlone = (edge: { kinds: string[] }) => edge.kinds.length === 1 && edge.kinds[0] !== 'after' && edge.kinds[0] !== 'demand'
-    const modelled = order.hasse.filter(edge => !byRuleAlone(edge) || goalIndexAll.get(edge.target)?.nodeKind !== 'memory').map(pair).sort()
+    const modelled = order.hasse.map(pair).sort()
     assert.deepEqual(getLearningScopeRelations(course, boardOf(unit.id)).map(pair).sort(), modelled, `${unit.id}: the drawn relations are the modelled order`)
     arrows += modelled.length
     const chain = [...childUnits].sort((left, right) => (left.order ?? 0) - (right.order ?? 0)).map(child => boardOf(child.id))
     for (const direction of ['RIGHT', 'DOWN'] as const) {
       const layout = await computeLearningScopeLayout(elk, course, boardOf(unit.id), direction)
       assert.deepEqual(layout.edges.map(pair).sort(), modelled, `${unit.id} ${direction}: the laid-out arrows are the modelled order`)
-      chain.slice(0, -1).forEach((child, index) => assert.deepEqual(layout.edges.filter(edge => edge.source === child).map(edge => edge.target), [chain[index + 1]],
-        `${unit.id} ${direction}: exactly one arrow leaves ${course.entries[child].title}, to the next unit`))
+      assert.deepEqual(chain.filter(child => !layout.edges.some(edge => edge.source === child && chain.includes(edge.target))), chain.slice(-1),
+        `${unit.id} ${direction}: every child unit but the last leads on to another unit`)
       assertSeparateArrows(layout, `${unit.id} ${direction}`)
       const single = assertCentredPorts(layout, direction, unit.id)
       if (childUnits.length) singles.push(single)
     }
   }
-  assert.equal(arrows, 207, 'the 21 boards of the course draw 207 arrows')
-  // In U9 the inverse formula, Cramer's rule and volume each lead directly to the second assessment.
-  const u9 = getLearningScopeRelations(course, boardOf('u9'))
-  assert.equal(u9.length, 14)
-  assert.deepEqual(u9.filter(edge => edge.target === clusterOf('u9-closing-task-cofactors')).map(edge => edge.source).sort(),
+  assert.equal(arrows, 187, 'the 42 boards of the course draw 187 arrows, three of them to the deck of a part')
+  // Each box of a board that is read at a glance has room for the whole title, on a laptop and on a phone; the boxes of
+  // a board without a long title keep the standard size.
+  const sixPixels = (text: string) => text.length * 6
+  for (const unit of units) {
+    const titles = course.entries[boardOf(unit.id)].children!.map(id => course.entries[id].title)
+    for (const [narrow, lineWidth, height] of [[false, 160, NODE_HEIGHT], [true, 212, 78]] as const) {
+      const box = boardBoxSize(titles, narrow, sixPixels)
+      const lines = Math.max(...titles.map(title => titleLineCount(title, lineWidth, sixPixels)))
+      if (titles.length <= 16) assert(lines <= box.titleLines, `${unit.label}: every title is complete`)
+      assert.equal(box.height > height, titles.length <= 16 && lines > 3, `${unit.label}: the boxes grow only for a long title`)
+    }
+  }
+  assert.equal(titleLineCount('Wort '.repeat(5).trim(), 60, sixPixels), 3, 'words stay whole')
+  assert.equal(titleLineCount('Donaudampfschifffahrt', 60, sixPixels), 3, 'a word longer than a line breaks')
+  // Every board of the course fits a laptop screen whole and stays readable (zoom 0.6 is the bound of the map).
+  for (const unit of units) {
+    const box = boardBoxSize(course.entries[boardOf(unit.id)].children!.map(id => course.entries[id].title), false, sixPixels)
+    const layout = await computeLearningScopeLayout(elk, course, boardOf(unit.id), 'RIGHT', { nodeWidth: box.width, nodeHeight: box.height })
+    const zoom = Math.min(1440 * 0.96 / layout.width, (900 - 48 - 88) / layout.height)
+    assert(zoom >= 0.7, `${course.entries[boardOf(unit.id)].title}: the whole board is readable on a laptop (zoom ${zoom.toFixed(2)})`)
+  }
+  // In the cofactor block the inverse formula, Cramer's rule and volume each lead directly to its closing task.
+  const cofactors = getLearningScopeRelations(course, boardOf('cofactors-the-inverse-cramer-s-rule-and-volume'))
+  assert.equal(cofactors.length, 6)
+  assert.deepEqual(cofactors.filter(edge => edge.target === clusterOf('u9-closing-task-cofactors')).map(edge => edge.source).sort(),
     ['u9-inverse-formula', 'u9-cramer', 'u9-volume'].map(clusterOf).sort())
-  // The separate U14 compression goal adds a second entry path on that board.
+  // Compression has its own block since 18 December 2026: its goal leads to the closing task that asks the learner to
+  // reconstruct a signal, and the pseudoinverse leads to its own task on the block of one-sided inverses.
   const compression = clusterOf('u14-signal-compression')
-  const compressionTask = clusterOf('u14-closing-task-compression-pseudoinverse')
-  const u14 = getLearningScopeRelations(course, boardOf('u14'))
-  assert.deepEqual(u14.filter(edge => edge.source === compression).map(edge => edge.target), [compressionTask],
+  const compressionTask = clusterOf('u14-closing-task-compression')
+  const compressionBlock = getLearningScopeRelations(course, boardOf('compression-in-a-good-basis'))
+  assert.deepEqual(compressionBlock.filter(edge => edge.source === compression).map(edge => edge.target), [compressionTask],
     'compression leads to the assessment that asks the learner to reconstruct a signal')
-  assert.deepEqual(singles, [8, 8, 20, 20, 14, 14, 16, 16], 'sides with a single arrow on the course board and the three part boards')
-  // The Product Owner's case on the board of Part II: one arrow leaves "Determinants", to the next unit. The goal
-  // "Measure areas and volumes", which needs goals of U8 and U9 only, hangs on the last unit U10 as a closing goal.
+  const pseudoinverseBlock = getLearningScopeRelations(course, boardOf('compression-one-sided-inverses-and-the-pseudoinverse'))
+  assert.deepEqual(pseudoinverseBlock.map(edge => edge.target), [clusterOf('u14-closing-task-compression-pseudoinverse')],
+    'the block of one-sided inverses keeps its short key and leads to its own task')
+  // Each part board has two more since its deck hangs on the connecting block (19 December 2026): the block's exit and the deck's entry.
+  assert.deepEqual(singles, [8, 8, 21, 21, 20, 20, 23, 23], 'sides with a single arrow on the course board and the three part boards')
+  // The Product Owner's case on the board of Part II: one arrow leaves the cofactor block, to the next block. The goal
+  // "Measure areas and volumes", which needs goals of the Gram-Schmidt and the cofactor block, lies in the connecting
+  // block, which comes after the Gram-Schmidt block and the last block of the determinant and eigenvalue chain.
   const measure = (rawGoals as { id: string; shortKey?: string }[]).find(goal => goal.shortKey === 'linear-algebra-part-2-gram-schmidt-volume')!.id
   const partTwo = getLearningScopeRelations(course, boardOf('part-2'))
-  assert.deepEqual(partTwo.filter(relation => relation.source === boardOf('u9')).map(relation => relation.target), [boardOf('u10')])
-  assert.deepEqual(partTwo.filter(relation => relation.target === measure).map(relation => [relation.source, relation.unitOrder]), [[boardOf('u10'), 'closing']])
+  assert.deepEqual(partTwo.filter(relation => relation.source === boardOf('cofactors-the-inverse-cramer-s-rule-and-volume'))
+    .map(relation => relation.target), [boardOf('eigenvectors-the-characteristic-equation-and-the-trace')])
+  assert(ownOf(clusterOf('connecting-part-ii')).includes(measure), 'the goal lies in the connecting block of Part II')
+  assert.deepEqual(partTwo.filter(relation => relation.target === boardOf('connecting-part-ii')).map(relation => relation.source).sort(),
+    ['gram-schmidt-and-qr', 'diagonalization-powers-and-difference-equations'].map(boardOf).sort())
 }
 
 // Real views: on every board of Bavaria's Sekundarstufe I at step 2, each declared order
@@ -281,6 +311,15 @@ for (const relation of relations.filter(({ unitOrder }) => unitOrder === 'declar
   const from = wrapped.positions[relation.source], to = wrapped.positions[relation.target]
   assert(from.x < to.x || from.y < to.y, `${map.entries[relation.target].title}: a declared order reads to the right or in a lower row`)
 }
+// Where ELK cannot wrap a board (it can fail on partitioned layers), the board keeps one row and offers no wrapping.
+{
+  const failingWrap = { ...elk, layout: (graph: Parameters<typeof elk.layout>[0]) => graph.layoutOptions?.['elk.layered.wrapping.strategy']
+    ? Promise.reject(new TypeError('wrapping failed')) : elk.layout(graph) } as typeof elk
+  const fallback = await computeLearningScopeLayout(failingWrap, map, stage, 'RIGHT')
+  assert.equal(fallback.wrappable, undefined, 'a board that cannot be wrapped offers no wrapping')
+  assert.equal(fallback.width, real.width, 'it keeps one row')
+  assert.deepEqual(fallback.edges.map(edge => edge.id).sort(), real.edges.map(edge => edge.id).sort())
+}
 
 // On a phone every board is one column in learning order, whatever its size.
 for (const scope of [stage, ...map.entries[stage].children!.filter(id => (map.entries[id].children?.length ?? 0) > 1).slice(0, 4)]) {
@@ -294,5 +333,5 @@ for (const scope of [stage, ...map.entries[stage].children!.filter(id => (map.en
 }
 
 console.log(`Learner unit map layout passed: declared order directs, Rückgriffe are drawn back (RIGHT and DOWN), declared order outranks derived demand, `
-  + `arrows centred on their side and each drawn on its own (synthetic part boards and all 21 boards of the linear algebra course, whose laid-out `
+  + `arrows centred on their side and each drawn on its own (synthetic part boards and all 42 boards of the linear algebra course, whose laid-out `
   + `arrows are the modelled order), real BY Sek I board (${relations.length} relations).`)

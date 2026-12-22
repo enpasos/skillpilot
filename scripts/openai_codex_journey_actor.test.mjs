@@ -40,6 +40,10 @@ const fakeCli = String.raw`
     emit({ type: 'item.started', item: { type: 'command_execution' } })
     process.exit(0)
   }
+  if (scenario === 'host-tool') {
+    emit({ type: 'item.started', item: { type: 'tool_call', tool: 'apply_patch' } })
+    process.exit(0)
+  }
   await post('initialize', { protocolVersion: '2025-11-25' })
   const inventory = (await post('tools/list', {})).result.tools
   assert.deepEqual(inventory.map(tool => tool.name), ['get_skillpilot_context',
@@ -56,10 +60,13 @@ const fakeCli = String.raw`
     process.exit(0)
   }
   for (const [index, name] of sequence.entries()) {
+    const transport = { id: 'exec-' + index, type: 'tool_call', tool: 'exec' }
+    if (scenario === 'code-mode') emit({ type: 'item.started', item: transport })
     const answer = await toolCall(name)
     assert.equal(answer.result.structuredContent.index, index)
     emit({ type: 'item.completed', item: { type: 'mcp_tool_call', server: 'skillpilot-coach',
       tool: name, status: index === 0 && scenario === 'bad-transcript' ? 'failed' : 'completed' } })
+    if (scenario === 'code-mode') emit({ type: 'item.completed', item: transport })
   }
   if (scenario === 'extra-call') {
     await toolCall('set_skillpilot_mastery')
@@ -132,9 +139,18 @@ test('uses the complete tool inventory and acknowledges the saved orientation an
   await assert.rejects(access(journey.scratch()), { code: 'ENOENT' })
 })
 
+test('accepts the code mode transport of Codex CLI 0.179 around each coach call', async () => {
+  const journey = fakeJourney('code-mode')
+  const receipt = await journey.run()
+  assert.deepEqual(journey.decisions, phases.map(([, name]) => name))
+  assert.equal(receipt.status, 'passed')
+  assert.equal(receipt.actorDecisions, 4)
+})
+
 test('rejects other calls and actions before they can reach the live learner driver', async () => {
   for (const [scenario, message] of [['wrong-call', /unexpected MCP tool call/],
-    ['shell', /action outside the isolated MCP tools/], ['early-exit', /ended before the context decision/]]) {
+    ['shell', /action outside the isolated MCP tools/], ['host-tool', /action outside the isolated MCP tools/],
+    ['early-exit', /ended before the context decision/]]) {
     const journey = fakeJourney(scenario)
     await assert.rejects(journey.run(), message)
     assert.deepEqual(journey.decisions, [])

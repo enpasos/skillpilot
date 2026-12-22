@@ -1,6 +1,9 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom'
 
+import { RotateCw } from 'lucide-react'
+
+import { BackLink } from './components/BackLink'
 import { SessionSetup } from './components/SessionSetup'
 import { ToastHost } from './components/ToastHost'
 import { useAppCore } from './hooks/useAppCore'
@@ -172,10 +175,49 @@ const stripSensitiveSkillpilotUrlParams = (search: string) => {
   }
 }
 
+// A status screen keeps the two ways out: home and a fresh load. While
+// something is still loading they appear only once the wait has become long.
+const STATUS_ACTIONS_DELAY_MS = 6000
+
+const StatusScreen: React.FC<{
+  children: React.ReactNode
+  loading?: boolean
+  testId?: string
+}> = ({ children, loading = false, testId }) => {
+  const { language } = useLanguage()
+  // The same screen can turn from loading into an error; an error shows the ways out at once.
+  const [longWait, setLongWait] = useState(false)
+  useEffect(() => {
+    if (!loading) return
+    const timer = window.setTimeout(() => setLongWait(true), STATUS_ACTIONS_DELAY_MS)
+    return () => window.clearTimeout(timer)
+  }, [loading])
+  const actionsShown = !loading || longWait
+
+  return (
+    <div className="min-h-screen bg-chat-bg p-6 text-text-primary" data-testid={testId}>
+      <div className="min-h-11">{actionsShown && <BackLink destination="home" />}</div>
+      <div className="mx-auto mt-10 flex max-w-2xl flex-col items-start gap-4">
+        <div className={loading ? 'text-sm text-text-secondary' : 'text-lg'} role={loading ? 'status' : 'alert'}>
+          {children}
+        </div>
+        {actionsShown && (
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border-color px-4 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-slate-800"
+          >
+            <RotateCw size={16} aria-hidden="true" />
+            {language === 'en' ? 'Reload' : 'Neu laden'}
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 const RouteLoadingFallback: React.FC = () => (
-  <div className="min-h-screen bg-app-gradient text-slate-100 p-6">
-    Ansicht laden ...
-  </div>
+  <StatusScreen loading>Ansicht laden ...</StatusScreen>
 )
 
 const App: React.FC = () => {
@@ -825,12 +867,9 @@ const App: React.FC = () => {
 
   if (core.runtimeCatalogState.mode === 'unavailable' && role !== 'trainer') {
     return (
-      <div
-        className="min-h-screen bg-app-gradient text-slate-100 p-6"
-        data-testid="runtime-catalog-error"
-      >
+      <StatusScreen testId="runtime-catalog-error">
         Fehler beim Laden der Skill-Landschaften: {core.runtimeCatalogState.error.message}
-      </div>
+      </StatusScreen>
     )
   }
 
@@ -861,36 +900,36 @@ const App: React.FC = () => {
 
   if (core.loadingLandscapes && role !== 'trainer') {
     return (
-      <div className="min-h-screen bg-chat-bg flex items-center justify-center p-6 text-sm text-text-secondary" role="status">
+      <StatusScreen loading>
         {role === 'learner'
           ? (language === 'en' ? 'Loading your cockpit …' : 'Dein Cockpit wird geladen …')
           : (language === 'en' ? 'Loading learning goals …' : 'Lernziele werden geladen …')}
-      </div>
+      </StatusScreen>
     )
   }
 
   if (core.landscapeError && role !== 'trainer') {
     return (
-      <div className="min-h-screen bg-app-gradient text-slate-100 p-6">
+      <StatusScreen>
         Fehler beim Laden der Skill-Landschaften: {core.landscapeError.message}
-      </div>
+      </StatusScreen>
     )
   }
 
   // Nur Fehler anzeigen, wenn wirklich keine Landscapes geladen wurden.
   if (core.landscapeEntries.length === 0 && !core.loadingLandscapes && role !== 'trainer') {
     return (
-      <div className="min-h-screen bg-app-gradient text-slate-100 p-6 flex items-center justify-center">
-        <p className="text-xl">Keine Skill-Landschaften verfügbar.</p>
-      </div>
+      <StatusScreen>
+        Keine Skill-Landschaften verfügbar.
+      </StatusScreen>
     )
   }
 
   if (!core.currentGoal && role !== 'trainer') {
     return (
-      <div className="min-h-screen bg-app-gradient text-slate-100 p-6">
-        <p>Für diese Landschaft wurden keine Lernziele gefunden.</p>
-      </div>
+      <StatusScreen>
+        Für diese Landschaft wurden keine Lernziele gefunden.
+      </StatusScreen>
     )
   }
 

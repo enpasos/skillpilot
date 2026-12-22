@@ -9,11 +9,63 @@ from unittest.mock import patch
 from progress_sprint_evidence import (ACCELERATION, BLOCK_ASSESSMENT, CAMERA, CAMERA_CHAT, CAMERA_PLANS,
                                       CAMERA_TASK, CAMERA_TRACE, MOTION_CHAT, acceleration_checks,
                                       CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, SUBJECTS, TANGENT, UNITS,
-                                      application_cases, exam_digest, first_measurement_checks, motion_checks,
+                                      application_cases, exam_digest, film_role_label, first_measurement_checks, motion_checks,
+                                      PATH_A, PATH_A_CHAT, path_a_checks, path_a_receipts,
                                       review_digest, route_checks, shared_motion_checks)
 
 
 class SprintEvidenceTest(TestCase):
+    def test_path_a_needs_current_tasks_practice_courses_and_chat_review(self):
+        root = Path(__file__).resolve().parents[1]
+        changed = {}
+
+        def read(path):
+            return changed[path] if path in changed else (root / path).read_bytes()
+
+        catalogs = {p: json.loads(read(p)) for p in (CATALOG + "MATHEMATIK.de.json", CATALOG + "PHYSIK.de.json")}
+
+        def document(path):
+            return catalogs[path] if path in catalogs else json.loads(read(path) or b"{}")
+
+        def run():
+            checks = path_a_checks(read, document)
+            return [ok for _, _, _, cases in checks for _, ok, _ in cases]
+
+        with patch.dict(changed, {REVIEWS: b"{}"}):
+            self.assertEqual(run(), [False] * 4)
+        # Only the test fixture supplies a chat review. The live pin requires both simulated runs.
+        pins = json.loads(read(REVIEWS))
+        chat = path_a_receipts(read, document)["path_a_chat"]
+        self.assertEqual(pins.pop("path_a_chat", chat), chat)
+        changed[REVIEWS] = json.dumps(pins).encode()
+        self.assertEqual(run(), [True] * 3 + [False])
+        pins["path_a_chat"] = chat
+        changed[REVIEWS] = json.dumps(pins).encode()
+        self.assertEqual(run(), [True] * 4)
+        # Dropping signed changes from the discharge lesson must reopen the route.
+        lesson, = (g for g in catalogs[CATALOG + "PHYSIK.de.json"]["goals"] if g["id"].startswith("6d9cfc4f"))
+        with patch.dict(lesson, requires=[x for x in lesson["requires"] if not x.startswith("269675a9")]):
+            self.assertEqual(run(), [True, False, False, False])
+        for path, keep in ((PATH_A + "/assessment.md", 0), (PATH_A + "/assessments.actual.json", 0),
+                           (GYM + "/materials/mathematik/signed-changes.json", 1),
+                           (GYM + "/composition-views/physik/de-de-gym-physics-lk.view.json", 1),
+                           (GYM + "/assessments/physik/solar-flash-20261216-v1/task.en.md", 2),
+                           (PATH_A_CHAT, 3)):
+            with self.subTest(path=path), patch.dict(changed, {path: None}):
+                self.assertEqual(run(), [True] * keep + [False] * (4 - keep))
+
+    def test_film_counts_follow_the_reviewed_national_stage(self):
+        task = "3c5bfda6-7bce-5857-ba47-51e2f367a034"
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual(film_role_label(lambda path: (root / path).read_bytes(), task),
+                         "10 Angebote mit Film und eigenem Versuch · 104 zur Vorbereitung · 13 ohne diesen Schritt")
+        def previous(path):
+            return task.encode() if path.endswith("seki-physics.view.json") else b""
+
+        self.assertEqual(film_role_label(previous, task),
+                         "8 Angebote mit Film und eigenem Versuch · 107 zur Vorbereitung · 12 ohne diesen Schritt")
+        self.assertIsNone(film_role_label(lambda path: None, task))
+
     def test_acceleration_checks_need_current_scope_review_and_chat(self):
         root = Path(__file__).resolve().parents[1]
         changed = {}

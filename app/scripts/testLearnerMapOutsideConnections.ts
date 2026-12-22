@@ -119,8 +119,11 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   const needing = all.filter(item => item.needs.length)
   const needed = all.filter(item => item.neededBy.length)
   const crossEdges = all.reduce((sum, item) => sum + item.needs.length, 0)
-  assert.deepEqual([needing.length, needed.length, crossEdges], [67, 54, 95],
+  assert.deepEqual([needing.length, needed.length, crossEdges], [84, 67, 125],
     `linear algebra (${leaves.length} goals): external prerequisites, externally needed goals and distinct connections`)
+  // Diagonalisation now draws on the Gauss–Jordan inverse in Part I.
+  const diagonalisation = all.find(item => item.id === 'c5edbcd4-7568-569a-9981-682d356c0f13')!
+  assert.deepEqual(diagonalisation.needs.map(connection => connection.goalId), ['ea1467ac-faf5-5f0e-aaa2-cebefc12c2da'])
   const crossings = { siblings: 0, parentAndChild: 0, acrossParts: 0 }
   for (const { id, board, needs } of all) for (const prerequisite of needs) {
     const sourceBoard = boardOf(fixture, prerequisite.goalId)
@@ -132,14 +135,16 @@ const brief = (fixture: LearningMapFixture, id: string) => {
       crossings.acrossParts++
     }
   }
-  assert.deepEqual(crossings, { siblings: 38, parentAndChild: 19, acrossParts: 38 })
+  // Since the cut into building blocks (17 December 2026) every goal but the openings and decks lies in a building block,
+  // the integrating goals of a part included: no connection runs between a part and one of its blocks.
+  assert.deepEqual(crossings, { siblings: 85, parentAndChild: 0, acrossParts: 40 })
   assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [4, 5],
     'no side of a rail in the course needs bundling')
-  // Part III combines the continuous system solution, complex vectors, similarity and discrete matrix powers.
+  // Part III combines the continuous system solution, Euler's formula, similarity and discrete difference equations.
   const longRun = all.find(item => item.id === 'd2e4d5bd-9885-594f-9668-14a93ce7a592')!
   assert.deepEqual(longRun.needs.map(connection => connection.goalId).sort(), [
-    'c8f5b75c-f131-59d1-9ab7-19293ceb0310', '382c60b6-1f7e-51ce-b7d8-b999fd4288c2',
-    'f68f1b8d-60e7-555a-bb34-580c7b49fd15', 'c2835cd9-1fa9-572f-b063-16375517c62b',
+    'c8f5b75c-f131-59d1-9ab7-19293ceb0310', 'ac1720f0-c992-592b-83d2-79caf49217d8',
+    'f68f1b8d-60e7-555a-bb34-580c7b49fd15', 'c4be0896-3ff0-5d8e-b851-c8146ff8435c',
   ].sort())
   assert(all.every(item => [...item.needs, ...item.neededBy].every(connection => connection.onMap && connection.unitPath.length > 0)),
     'every connection of the course lies on the map, in a unit')
@@ -167,4 +172,4 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 }
 
 console.log('Learner map outside connections passed: nested unit paths, backward mark, not-on-map goals, '
-  + 'bundling above six, reverse index once per fixture, linear algebra 67/54/95 and exact authored connections.')
+  + 'bundling above six, reverse index once per fixture, linear algebra 84/67/125 and exact authored connections.')

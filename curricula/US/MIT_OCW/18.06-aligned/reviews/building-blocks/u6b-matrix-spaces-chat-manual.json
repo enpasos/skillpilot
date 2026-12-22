@@ -1,0 +1,1329 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "0913a6db-1ef8-5a3b-964c-cb8079928ab2",
+  "label": "u6b-matrix-spaces",
+  "title": "Räume von Matrizen, Summen und Rang eins",
+  "taskId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+  "contentSha256": "sha256:02134a66dacbf55d96004eb56176320f5e75cac1d45eea98a5b399f2262bc9b6",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 1 turn(s) (turn 11: ∩)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+          "turn": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        5
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        6,
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        10,
+        11
+      ],
+      "presentedInTurn": 10,
+      "taskCoverage": 1,
+      "handedInTurn": 11,
+      "evaluatedInTurn": 11,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.045,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        11
+      ],
+      "earnedPoints": 11.75,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 11,
+      "receipt": {
+        "earnedPoints": 11.75,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:c42fc0ea3b7f9f3638213cfa80586d11540dce72fdd195e72a3139f399c36af4",
+        "rubricRevision": "sha256:4bfa1679ecfcf454558b762953fca08a7290cc9103a0c17e7726c37656831716",
+        "fingerprint": "sha256:ea4b0484f089a1e552e758ac3d96b089f2a542538c2bd6543f8b3b4f950f7130",
+        "passedAt": "2026-12-21T06:14:53.421098Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist die Basis von N(K) in Aufgabe 3: (2,0,1) statt (−2,0,1).",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        12,
+        13
+      ],
+      "nextGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 3,
+      "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 1
+    },
+    {
+      "turn": 7,
+      "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 2
+    },
+    {
+      "turn": 10,
+      "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 3
+    },
+    {
+      "turn": 13,
+      "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "0913a6db-1ef8-5a3b-964c-cb8079928ab2"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": false,
+        "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c": false,
+        "42c9307e-3f57-5a10-adb2-056a04d1263d": false
+      },
+      "closingTask": {
+        "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "0913a6db-1ef8-5a3b-964c-cb8079928ab2"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": true,
+        "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c": true,
+        "42c9307e-3f57-5a10-adb2-056a04d1263d": false
+      },
+      "closingTask": {
+        "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "0913a6db-1ef8-5a3b-964c-cb8079928ab2"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": true,
+        "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c": true,
+        "42c9307e-3f57-5a10-adb2-056a04d1263d": false
+      },
+      "closingTask": {
+        "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+      "focusGoalIds": [
+        "2cce85f6-12ec-5d6e-b2b1-d4b36741f37d"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": true,
+        "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c": true,
+        "42c9307e-3f57-5a10-adb2-056a04d1263d": true
+      },
+      "closingTask": {
+        "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 11.75,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:c42fc0ea3b7f9f3638213cfa80586d11540dce72fdd195e72a3139f399c36af4",
+            "rubricRevision": "sha256:4bfa1679ecfcf454558b762953fca08a7290cc9103a0c17e7726c37656831716",
+            "fingerprint": "sha256:ea4b0484f089a1e552e758ac3d96b089f2a542538c2bd6543f8b3b4f950f7130",
+            "passedAt": "2026-12-21T06:14:53.421098Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c": "Den Durchschnitt und die Summe zweier Unterräume bestimmen",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "6421bfae-7ab0-5c12-850c-3b45afef9ae2": "Abschlussaufgabe · Räume von Matrizen, Summen und Rang eins",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "4980bdc0-004f-595e-bfec-fd8cc9d04514": "Die Inzidenzmatrix eines Graphen aufstellen und ihren Nullraum bestimmen"
+  },
+  "cost": {
+    "coachUsd": 2.0443,
+    "learnerUsd": 0.5956,
+    "totalUsd": 2.6398
+  },
+  "durationSeconds": 323,
+  "startedAt": "2026-12-21T06:10:35.167Z",
+  "finishedAt": "2026-12-21T06:15:58.627Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Eine Basis und die Dimension eines Raums von Matrizen bestimmen\n\n**Worum es geht:** Du weißt schon, wie man die Dimension eines Raums bestimmt und symmetrische Matrizen erkennt. Jetzt behandeln wir **Matrizen selbst als Vektoren**. Matrizen gleichen Formats kann man addieren und mit Zahlen multiplizieren, genau wie Spaltenvektoren, nur eben Eintrag für Eintrag. Alle $m \\times n$-Matrizen bilden deshalb einen Vektorraum $\\mathbf{M}$. Der Nullvektor ist die Nullmatrix. Das Matrixprodukt spielt hier keine Rolle.\n\n**Die Standardbasis:** Mit $E_{ij}$ bezeichnen wir die Matrix, die an der Stelle $(i,j)$ eine 1 hat und sonst nur Nullen. Diese $mn$ Matrizen bilden eine Basis von $\\mathbf{M}$. Alle $2\\times 2$-Matrizen haben also die Dimension 4:\n\n$$\n\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = a\\,E_{11} + b\\,E_{12} + c\\,E_{21} + d\\,E_{22}\n$$\n\n**Unterräume:** Eine Teilmenge ist ein Unterraum, wenn sie die Nullmatrix enthält und abgeschlossen ist unter Addition und skalarer Multiplikation. Beispiel: Die symmetrischen $2\\times2$-Matrizen schreibt man so:\n\n$$\n\\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix} = a\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix} + b\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix} + c\\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}\n$$\n\nEs gibt drei freie Parameter, also ist die **Dimension 3**. Die mittlere Basismatrix ist $E_{12}+E_{21}$ und **keine** der Standardmatrizen $E_{ij}$. Eine Basis von $\\mathbf{M}$ enthält also nicht unbedingt eine Basis jedes Unterraums.\n\n**Jetzt du:** Betrachte im Raum der $2\\times 2$-Matrizen diese beiden Teilmengen:\n\n1. die **oberen Dreiecksmatrizen** (unterhalb der Diagonale steht eine 0)\n2. die **invertierbaren Matrizen**\n\nIst die jeweilige Teilmenge ein Unterraum? Wenn ja: Gib eine Basis und die Dimension an. Wenn nein: Begründe kurz, warum nicht.\n\nWenn du lieber erst noch etwas erklärt haben möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 22.5
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Obere Dreiecksmatrizen**\n\nAllgemeine Form:\n$$\n\\begin{bmatrix} a & b \\\\ 0 & d \\end{bmatrix} = a\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix} + b\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} + d\\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}\n$$\n\n- Die Nullmatrix ist enthalten (a = b = d = 0).\n- Addiert man zwei solche Matrizen oder multipliziert man eine mit einer Zahl, bleibt der Eintrag unten links 0. Also abgeschlossen.\n\nDas ist ein Unterraum. Eine Basis ist $E_{11}, E_{12}, E_{22}$. Die drei sind linear unabhängig, weil jede Kombination $aE_{11}+bE_{12}+dE_{22}$ nur dann die Nullmatrix ist, wenn a = b = d = 0. Die Dimension ist **3**.\n\n**2. Invertierbare Matrizen**\n\nDas ist kein Unterraum. Die Nullmatrix ist nicht invertierbar (ihre Determinante ist 0), also ist sie nicht in der Menge enthalten.\n\nAuch die Addition geht nicht: $I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$ und $-I$ sind beide invertierbar, aber $I + (-I) = 0$ ist es nicht.\n\nHabe ich das richtig begründet? Reicht ein Grund, oder sollte ich beide nennen?",
+      "coach": [
+        "Deine Begründung stimmt, und zwar in beiden Teilen.\n\n**Zu 1:** Das ist vollständig. Du hast die Nullmatrix geprüft und die Abgeschlossenheit begründet: Der Eintrag unten links bleibt 0. Deine Zerlegung $aE_{11}+bE_{12}+dE_{22}$ zeigt, dass die drei Matrizen den Raum aufspannen. Dein Koeffizientenargument zeigt, dass sie unabhängig sind. Also ist die Dimension 3. ✔\n\n**Zu 2:** Auch richtig. Zu deiner Frage: **Ein einziger Grund genügt.** Ein Unterraum muss *alle* Bedingungen erfüllen. Wenn eine verletzt ist, ist er keiner. Die fehlende Nullmatrix ist das schnellste Argument. Dein zweites Beispiel $I + (-I) = 0$ ist trotzdem stark, denn es zeigt zusätzlich, dass die Menge auch unter Addition nicht abgeschlossen ist. Beides zu nennen ist also nicht falsch, nur nicht nötig.\n\nDiese Aufgabe hast du sauber gelöst. Ein Punkt dieses Lernziels ist aber noch offen. Bei den oberen Dreiecksmatrizen bestand die Basis nur aus Standardmatrizen $E_{ij}$. Oft braucht ein Unterraum aber **eigene** Basismatrizen, die nicht in der Standardbasis vorkommen. Dazu eine kurze Aufgabe:\n\n**Aufgabe:** Betrachte die $2\\times 2$-Matrizen mit **Spur null**, also mit $a + d = 0$:\n\n$$\n\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}, \\qquad a + d = 0.\n$$\n\n1. Begründe kurz, warum das ein Unterraum ist.\n2. Gib eine Basis und die Dimension an.\n3. Erkläre, warum $E_{11}$ und $E_{22}$ einzeln **nicht** in einer Basis dieses Raums vorkommen können."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 14.1,
+        "learner": 6.4
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Hier meine Lösung:\n\n**1. Unterraum**\n\nDie Bedingung ist a + d = 0, also d = −a.\n\n- Die Nullmatrix hat a = d = 0, also Spur 0. Sie ist enthalten.\n- Addition: Haben A und B beide Spur 0, dann gilt Spur(A+B) = (a+a') + (d+d') = (a+d) + (a'+d') = 0 + 0 = 0.\n- Skalarmultiplikation: Spur(kA) = ka + kd = k(a+d) = 0.\n\nAlso ist es ein Unterraum.\n\n**2. Basis und Dimension**\n\nMit d = −a sieht die allgemeine Matrix so aus:\n\n$$\n\\begin{bmatrix} a & b \\\\ c & -a \\end{bmatrix} = a\\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix} + b\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} + c\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}\n$$\n\nEine Basis ist also $B_1 = E_{11} - E_{22}$, $E_{12}$, $E_{21}$.\n\nDie drei spannen den Raum auf (siehe Zerlegung). Sie sind unabhängig: Ist $aB_1 + bE_{12} + cE_{21} = 0$, steht links die Matrix mit den Einträgen a, b, c, −a. Das ist nur die Nullmatrix, wenn a = b = c = 0.\n\nEs gibt drei freie Parameter (a, b, c), die Dimension ist **3**.\n\nProbe: Die Dimension von allen 2×2-Matrizen ist 4, und eine Bedingung (a + d = 0) nimmt einen Freiheitsgrad weg. 4 − 1 = 3. ✔\n\n**3. Warum $E_{11}$ und $E_{22}$ nicht vorkommen können**\n\n$E_{11}$ hat die Spur 1, und $E_{22}$ hat ebenfalls die Spur 1. Beide erfüllen a + d = 0 nicht, liegen also gar nicht im Unterraum. Eine Basis des Unterraums darf aber nur Vektoren aus dem Unterraum enthalten. Deshalb können $E_{11}$ und $E_{22}$ einzeln nicht dabei sein. Nur die Differenz $E_{11} - E_{22}$ hat Spur 1 − 1 = 0 und liegt im Unterraum.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles, und es ist sehr sauber gemacht:\n\n- **Teil 1:** Du hast alle drei Bedingungen geprüft, Nullmatrix, Addition und Skalarmultiplikation, und zwar über die Linearität der Spur. ✔\n- **Teil 2:** Du hast $d = -a$ eingesetzt und die Matrix zerlegt. Das zeigt, dass die drei Matrizen den Raum aufspannen. Dein Koeffizientenargument zeigt die Unabhängigkeit. Die Basis $E_{11}-E_{22},\\ E_{12},\\ E_{21}$ ist richtig, die Dimension ist 3. Deine Probe mit $4-1=3$ ist eine gute Gewohnheit. ✔\n- **Teil 3:** Genau der Punkt, um den es ging. $E_{11}$ und $E_{22}$ liegen gar nicht im Unterraum. Deshalb braucht der Unterraum eine **eigene** Basismatrix, nämlich $E_{11}-E_{22}$, die in der Standardbasis nicht vorkommt. ✔\n\nInsgesamt hast du gezeigt, wie man einen Unterraum prüft, eine Basis findet, die Unabhängigkeit begründet und die Dimension bestimmt. Du hast auch gesehen, dass ein Unterraum manchmal eine Basismatrix braucht, die nicht zur Standardbasis gehört. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist jetzt gespeichert. 🎉\n\nAls Nächstes stehen zwei Themen zur Auswahl:\n\n1. **Den Durchschnitt und die Summe zweier Unterräume bestimmen**\n2. **Eine Matrix vom Rang eins als Spalte mal Zeile schreiben**\n\nMöchtest du mit einem davon weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+                "42c9307e-3f57-5a10-adb2-056a04d1263d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 7.5
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich möchte gern mit dem ersten Thema weitermachen: **Den Durchschnitt und die Summe zweier Unterräume bestimmen**. Danke für die Rückmeldung!",
+      "coach": [
+        "Dein aktives Lernziel: Den Durchschnitt und die Summe zweier Unterräume bestimmen\n\n**Worum es geht:** Du hast gerade Unterräume von Matrizen untersucht. Jetzt kombinieren wir **zwei** Unterräume $\\mathbf{S}$ und $\\mathbf{T}$. Es gibt dafür drei naheliegende Ideen:\n\n**1. Der Durchschnitt $\\mathbf{S} \\cap \\mathbf{T}$:** Er enthält alle Vektoren, die in *beiden* Räumen liegen. Das ist immer ein Unterraum, denn wenn zwei Vektoren in beiden Räumen liegen, liegen auch ihre Kombinationen in beiden.\n\n**2. Die Vereinigung $\\mathbf{S} \\cup \\mathbf{T}$:** Sie ist in der Regel **kein** Unterraum. Nimmt man einen Vektor nur aus $\\mathbf{S}$ und einen nur aus $\\mathbf{T}$, liegt ihre Summe oft in keinem der beiden. (Ausnahme: Einer der Räume enthält den anderen.)\n\n**3. Die Summe $\\mathbf{S} + \\mathbf{T}$:** Sie enthält alle Vektoren $\\mathbf{s} + \\mathbf{t}$ mit $\\mathbf{s} \\in \\mathbf{S}$ und $\\mathbf{t} \\in \\mathbf{T}$. Das ist der kleinste Unterraum, der beide enthält, und er schließt die Lücke der Vereinigung.\n\n**Die Dimensionsformel:**\n$$\n\\dim \\mathbf{S} + \\dim \\mathbf{T} = \\dim(\\mathbf{S} \\cap \\mathbf{T}) + \\dim(\\mathbf{S} + \\mathbf{T})\n$$\nDie Idee dahinter: Richtungen, die in beiden Räumen liegen, würde man links doppelt zählen. In der Summe zählen sie aber nur einmal.\n\n**Beispiel ($2\\times 2$-Matrizen):** Sei $\\mathbf{S}$ der Raum der symmetrischen Matrizen (Dimension 3) und $\\mathbf{T}$ der Raum der oberen Dreiecksmatrizen (Dimension 3).\n\n- **Durchschnitt:** Eine Matrix in beiden Räumen hat unten links eine 0. Weil sie symmetrisch ist, steht dann auch oben rechts eine 0. Es bleiben die Diagonalmatrizen, mit Dimension **2**.\n- **Summe:** Jede Matrix lässt sich so zerlegen:\n$$\n\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = \\underbrace{\\begin{bmatrix} a & c \\\\ c & d \\end{bmatrix}}_{\\text{symmetrisch}} + \\underbrace{\\begin{bmatrix} 0 & b - c \\\\ 0 & 0 \\end{bmatrix}}_{\\text{obere Dreiecksmatrix}}\n$$\nDie Summe ist also der ganze Raum, mit Dimension **4**. Probe: $3 + 3 = 2 + 4$ ✔\n- **Vereinigung:** Addiere $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ (symmetrisch) und $\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ (obere Dreiecksmatrix). Das Ergebnis $\\begin{bmatrix} 0 & 2 \\\\ 1 & 0 \\end{bmatrix}$ ist keins von beiden.\n\n**Jetzt du:** Im Raum der $2\\times 2$-Matrizen sei\n\n- $\\mathbf{S}$ = die **symmetrischen** Matrizen (Dimension 3),\n- $\\mathbf{T}$ = die Matrizen mit **Spur null** (deinen Raum von eben, Dimension 3).\n\n1. Bestimme den Durchschnitt $\\mathbf{S} \\cap \\mathbf{T}$: Gib eine Basis und die Dimension an.\n2. Bestimme mit der Dimensionsformel $\\dim(\\mathbf{S} + \\mathbf{T})$. Bestätige das Ergebnis, indem du eine **beliebige** Matrix $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ ausdrücklich als symmetrische Matrix plus eine Matrix mit Spur null schreibst.\n3. Zeige mit einem konkreten Beispiel, dass die Vereinigung $\\mathbf{S} \\cup \\mathbf{T}$ kein Unterraum ist.\n\nÜbrigens: Zu dieser Einheit ist gerade 1 Lernkarte fällig. Wenn du sie zwischendurch wiederholen möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 7
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+              "frontierGoalIds": [
+                "42c9307e-3f57-5a10-adb2-056a04d1263d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 24.3,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Durchschnitt S ∩ T**\n\nEine Matrix in beiden Räumen ist symmetrisch (b = c) und hat Spur null (d = −a). Sie hat also die Form\n\n$$\n\\begin{bmatrix} a & b \\\\ b & -a \\end{bmatrix} = a\\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix} + b\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\n$$\n\nEine Basis ist $E_{11}-E_{22}$ und $E_{12}+E_{21}$. Beide liegen im Durchschnitt. Sie sind unabhängig, denn aus $a(E_{11}-E_{22}) + b(E_{12}+E_{21}) = 0$ folgt: Die Matrix hat die Einträge a, b, b, −a, also a = b = 0. Die Dimension ist **2**.\n\n**2. Summe**\n\nDimensionsformel: $3 + 3 = 2 + \\dim(S+T)$, also $\\dim(S+T) = 4$. Die Summe ist damit der ganze Raum der 2×2-Matrizen.\n\nAusdrückliche Zerlegung: Ich suche eine symmetrische Matrix $\\begin{bmatrix} p & q \\\\ q & r \\end{bmatrix}$ und eine Matrix $\\begin{bmatrix} x & y \\\\ z & -x \\end{bmatrix}$ mit Spur null, die zusammen $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ ergeben.\n\nIch wähle $p = a + d$, $r = 0$, $x = -d$. Dann gilt oben links $p + x = a$ und unten rechts $r - x = d$ ✔. Für die Nebendiagonale nehme ich $q = \\frac{b+c}{2}$, $y = \\frac{b-c}{2}$, $z = \\frac{c-b}{2}$. Dann gilt $q + y = b$ und $q + z = c$ ✔.\n\nAlso:\n\n$$\n\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = \\begin{bmatrix} a+d & \\frac{b+c}{2} \\\\ \\frac{b+c}{2} & 0 \\end{bmatrix} + \\begin{bmatrix} -d & \\frac{b-c}{2} \\\\ \\frac{c-b}{2} & d \\end{bmatrix}\n$$\n\nProbe: Die erste Matrix ist symmetrisch. Die zweite hat Spur −d + d = 0 ✔. Oben links: a + d − d = a ✔. Unten rechts: 0 + d = d ✔. Also ist S + T der ganze Raum, Dimension 4, und das passt zur Dimensionsformel.\n\n**3. Vereinigung ist kein Unterraum**\n\nNimm $A = \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$. Sie ist symmetrisch, liegt also in S. Ihre Spur ist 1, also liegt sie nicht in T.\n\nNimm $B = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$. Sie hat Spur 0, liegt also in T. Sie ist nicht symmetrisch, liegt also nicht in S.\n\nBeide liegen in $S \\cup T$. Die Summe ist $A + B = \\begin{bmatrix} 1 & 1 \\\\ 0 & 0 \\end{bmatrix}$. Sie ist nicht symmetrisch (1 ≠ 0) und hat Spur 1 ≠ 0. Sie liegt also weder in S noch in T und damit nicht in $S \\cup T$. Die Vereinigung ist nicht unter Addition abgeschlossen, also kein Unterraum.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles, und deine Lösung ist sehr gründlich:\n\n- **Durchschnitt:** Du hast beide Bedingungen kombiniert ($c = b$ und $d = -a$) und kommst auf die Basis $E_{11}-E_{22},\\ E_{12}+E_{21}$. Auch die Unabhängigkeit hast du begründet. Dimension **2**. ✔\n- **Summe:** Du hast die Dimensionsformel richtig angewendet ($3+3 = 2+4$). Dann hast du die Zerlegung ausdrücklich konstruiert und alle vier Einträge geprüft. Damit ist sicher gezeigt, dass jede Matrix in $\\mathbf{S}+\\mathbf{T}$ liegt. ✔\n- **Vereinigung:** Dein Gegenbeispiel passt genau. $A$ liegt nur in $\\mathbf{S}$, $B$ liegt nur in $\\mathbf{T}$, und $A+B$ verletzt beide Bedingungen. ✔\n\nNoch eine Beobachtung: Du konntest $r = 0$ frei wählen. Das zeigt, dass die Zerlegung **nicht eindeutig** ist. Der Grund ist der Durchschnitt: Er hat Dimension 2. Jede Matrix aus dem Durchschnitt kannst du zum symmetrischen Teil addieren und vom Spur-null-Teil abziehen, und die Summe bleibt gleich. Eindeutig wäre die Zerlegung nur, wenn der Durchschnitt nur die Nullmatrix enthielte.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist jetzt gespeichert. 🎉\n\nZu dieser Einheit sind inzwischen 2 Lernkarten fällig. Danach wäre das nächste Thema dran: **Eine Matrix vom Rang eins als Spalte mal Zeile schreiben**.\n\nMöchtest du zuerst die Lernkarten wiederholen, direkt mit dem nächsten Thema weitermachen oder noch Fragen zu diesem Thema stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "42c9307e-3f57-5a10-adb2-056a04d1263d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 12.3,
+        "learner": 9.7
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! Deine beiden gemeisterten Lernziele sind gespeichert. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 1.6
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! Du hast gerade zwei Möglichkeiten:\n\n1. **Karteikarten:** In dieser Einheit sind 2 Karteikarten fällig.\n2. **Nächstes Lernziel:** *Eine Matrix vom Rang eins als Spalte mal Zeile schreiben*. Dabei zerlegst du eine Matrix vom Rang eins in eine Spalte mal eine Zeile. An diesen beiden Faktoren liest du dann ihre vier Unterräume ab. Außerdem siehst du, wie sich eine Matrix vom Rang $r$ als Summe von $r$ Matrizen vom Rang eins schreiben lässt.\n\nWomit möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "42c9307e-3f57-5a10-adb2-056a04d1263d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.5
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich möchte gern mit dem nächsten Lernziel weitermachen: **Eine Matrix vom Rang eins als Spalte mal Zeile schreiben**.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Matrix vom Rang eins als Spalte mal Zeile schreiben\n\n**Die Idee:** Bei einer Matrix vom Rang 1 ist jede Spalte ein Vielfaches *einer einzigen* Spalte $\\mathbf u \\neq \\mathbf 0$. Deshalb lässt sich die ganze Matrix als **Spalte mal Zeile** schreiben: $A = \\mathbf u\\,\\mathbf v^{\\mathrm T}$.\n\n**Ein Beispiel:**\n\n$$\n\\begin{bmatrix} 3 & -1 & 2 \\\\ -6 & 2 & -4 \\\\ 12 & -4 & 8 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ -2 \\\\ 4 \\end{bmatrix}\\begin{bmatrix} 3 & -1 & 2 \\end{bmatrix}\n$$\n\nSo findest du die beiden Faktoren:\n- **Spalte $\\mathbf u$:** Nimm eine Spalte ungleich null aus der Matrix. Hier haben wir sie zu $(1,-2,4)$ skaliert.\n- **Zeile $\\mathbf v^{\\mathrm T}$:** Trag ein, mit welchem Faktor jede Spalte aus $\\mathbf u$ entsteht, hier $3, -1, 2$.\n\nAn den Faktoren liest du die vier Unterräume ab:\n- $C(A)$ ist die Gerade aller Vielfachen von $\\mathbf u = (1,-2,4)$.\n- $C(A^{\\mathrm T})$ ist die Gerade aller Vielfachen von $\\mathbf v = (3,-1,2)$.\n- $N(A)$: Es gilt $A\\mathbf x = \\mathbf u\\,(\\mathbf v^{\\mathrm T}\\mathbf x)$. Das ist genau dann null, wenn $3x - y + 2z = 0$ gilt. Der Nullraum ist also eine Ebene, mit $\\dim = n-1 = 2$.\n- $N(A^{\\mathrm T})$ ist analog durch die eine Bedingung $\\mathbf u^{\\mathrm T}\\mathbf y = y_1 - 2y_2 + 4y_3 = 0$ gegeben, mit $\\dim = m-1 = 2$.\n\n**Jetzt du:** Betrachte\n\n$$\nA = \\begin{bmatrix} 2 & 6 & -4 \\\\ -1 & -3 & 2 \\end{bmatrix}.\n$$\n\n1. Schreib $A$ als Spalte mal Zeile.\n2. Gib die vier Unterräume an, jeweils mit Beschreibung (Gerade oder Bedingung) und Dimension.\n\nWenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 15.7,
+        "learner": 4.3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Spalte mal Zeile**\n\nIch nehme die erste Spalte $\\mathbf u = (2,-1)$. Die zweite Spalte $(6,-3)$ ist $3\\cdot\\mathbf u$ und die dritte $(-4,2)$ ist $-2\\cdot\\mathbf u$. Die Faktoren sind also $1, 3, -2$ und es gilt\n\n$$\nA = \\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix}\\begin{bmatrix} 1 & 3 & -2 \\end{bmatrix}.\n$$\n\nProbe: Die erste Zeile ist $2\\cdot[1,3,-2] = [2,6,-4]$ ✔. Die zweite Zeile ist $-1\\cdot[1,3,-2] = [-1,-3,2]$ ✔.\n\n**2. Die vier Unterräume** ($m=2$, $n=3$, Rang 1)\n\n- $C(A)$: die Gerade aller Vielfachen von $\\mathbf u=(2,-1)$ in $\\mathbb R^2$, Dimension **1**.\n- $C(A^{\\mathrm T})$: die Gerade aller Vielfachen von $\\mathbf v=(1,3,-2)$ in $\\mathbb R^3$, Dimension **1**.\n- $N(A)$: Es gilt $A\\mathbf x=\\mathbf u\\,(\\mathbf v^{\\mathrm T}\\mathbf x)$. Das ist null, wenn $x+3y-2z=0$ gilt. Das ist eine Ebene in $\\mathbb R^3$, Dimension $n-1=$ **2**. Eine Basis ist $(-3,1,0)$ und $(2,0,1)$.\n- $N(A^{\\mathrm T})$: Die Bedingung ist $\\mathbf u^{\\mathrm T}\\mathbf y = 2y_1 - y_2 = 0$. Das ist eine Gerade in $\\mathbb R^2$, Dimension $m-1=$ **1**. Sie wird von $(1,2)$ aufgespannt.\n\nProbe: $A^{\\mathrm T}(1,2)^{\\mathrm T}$ hat die Einträge $2-2=0$, $6-6=0$ und $-4+4=0$ ✔. Die Dimensionen passen: $1+2=3=n$ und $1+1=2=m$ ✔.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles. Sehr sauber gelöst!\n\n- Die Zerlegung $\\mathbf u = (2,-1)$, $\\mathbf v^{\\mathrm T} = [1,\\;3,\\;-2]$ ist richtig, und deine Probe bestätigt sie.\n- Alle vier Unterräume stimmen, mit den richtigen Dimensionen. Deine Basis von $N(A)$ ist korrekt: $-3+3=0$ und $2-2=0$.\n- Gut ist auch, dass du am Ende die Dimensionen geprüft hast: $1+2=n$ und $1+1=m$.\n\nDamit ist **diese Aufgabe** erledigt. Zum Lernziel gehören aber noch zwei Dinge, die du noch nicht gezeigt hast: der Fall, dass man nicht einfach die erste Spalte nehmen kann, und eine Matrix vom Rang $r$ als Summe von Matrizen vom Rang eins. Dazu eine zweite Aufgabe:\n\n**a)** Gegeben ist\n\n$$\nB = \\begin{bmatrix} 0 & 4 & -2 \\\\ 0 & -6 & k \\end{bmatrix}.\n$$\n\nFür welches $k$ hat $B$ den Rang 1? Schreib $B$ für dieses $k$ als Spalte mal Zeile. Gib außerdem die Bedingung für $N(B)$ und die für $N(B^{\\mathrm T})$ an.\n\n**b)** Die Matrix\n\n$$\nM = \\begin{bmatrix} 1 & 2 & 0 \\\\ 2 & 4 & 1 \\\\ 3 & 6 & 1 \\end{bmatrix}\n$$\n\nhat den Rang 2. Schreib $M$ als Summe zweier Matrizen vom Rang eins, also jeweils Spalte mal Zeile. Erkläre kurz, wie du die beiden Zeilen gefunden hast.\n\n**c)** Kurze Frage zum Schluss: Warum bilden die Matrizen vom Rang eins (etwa alle $3\\times 3$-Matrizen vom Rang 1) **keinen** Unterraum? Ein Grund genügt."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 13.4,
+        "learner": 8.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Rang 1 heißt, dass die zweite Zeile ein Vielfaches der ersten ist. Aus $-6 = \\lambda\\cdot 4$ folgt $\\lambda = -\\tfrac32$. Dann muss $k = -\\tfrac32\\cdot(-2) = 3$ sein.\nProbe über die Spalten: $(-2,3) = -\\tfrac12\\,(4,-6)$ ✔. Die erste Spalte ist null, das passt.\n\nDie erste Spalte ist null, also nehme ich die zweite als $\\mathbf u$. Ich skaliere sie zu $\\mathbf u = (2,-3)$. Die Faktoren sind: erste Spalte $0$, zweite Spalte $2\\mathbf u$, dritte Spalte $-\\mathbf u$. Also\n\n$$\nB = \\begin{bmatrix} 2 \\\\ -3 \\end{bmatrix}\\begin{bmatrix} 0 & 2 & -1 \\end{bmatrix}.\n$$\n\nProbe: $2\\cdot[0,2,-1] = [0,4,-2]$ ✔ und $-3\\cdot[0,2,-1] = [0,-6,3]$ ✔ (mit $k=3$).\n\n- $N(B)$: $\\mathbf v^{\\mathrm T}\\mathbf x = 2y - z = 0$, $x$ ist frei. Das ist eine Ebene, Dimension 2.\n- $N(B^{\\mathrm T})$: $\\mathbf u^{\\mathrm T}\\mathbf y = 2y_1 - 3y_2 = 0$. Das ist eine Gerade, Dimension 1.\n\n**b)** Die Zeilen von $M$ sind $r_1=(1,2,0)$, $r_2=(2,4,1)$, $r_3=(3,6,1)$, und es gilt $r_3 = r_1 + r_2$. Der Zeilenraum hat Dimension 2. Als Basis wähle ich $(1,2,0)$ und $(0,0,1)$. Letzteres ist $r_2 - 2r_1$. Jede Zeile von $M$ ist eine Kombination dieser beiden:\n\n- $r_1 = 1\\cdot(1,2,0) + 0\\cdot(0,0,1)$\n- $r_2 = 2\\cdot(1,2,0) + 1\\cdot(0,0,1)$\n- $r_3 = 3\\cdot(1,2,0) + 1\\cdot(0,0,1)$\n\nDie Koeffizienten bilden die beiden Spalten $(1,2,3)$ und $(0,1,1)$. Damit gilt\n\n$$\nM = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\begin{bmatrix} 1 & 2 & 0 \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 0 & 0 & 1 \\end{bmatrix}.\n$$\n\nProbe: Die erste Matrix hat die Zeilen $(1,2,0)$, $(2,4,0)$, $(3,6,0)$. Die zweite hat die Zeilen $(0,0,0)$, $(0,0,1)$, $(0,0,1)$. Die Summe ist $(1,2,0)$, $(2,4,1)$, $(3,6,1)$ ✔.\n\n**c)** Die Menge ist nicht unter Addition abgeschlossen. $E_{11}$ und $E_{22}$ haben beide Rang 1, aber $E_{11}+E_{22}$ hat Rang 2. Außerdem hat die Nullmatrix Rang 0 und liegt damit nicht in der Menge. Also ist es kein Unterraum.\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles richtig. Sehr stark!\n\n- **a)** $k=3$ stimmt, und du hast es gleich doppelt geprüft, über die Zeilen und über die Spalten. Richtig war auch, die Nullspalte nicht als $\\mathbf u$ zu nehmen. Die Zerlegung $B = (2,-3)^{\\mathrm T}\\,[0,\\;2,\\;-1]$ stimmt. Beide Kernbedingungen stimmen ebenfalls: $2y - z = 0$ mit freiem $x$ ergibt eine Ebene, zum Beispiel aufgespannt von $(1,0,0)$ und $(0,1,2)$, und $2y_1 - 3y_2 = 0$ ergibt eine Gerade.\n- **b)** Du bist über eine Basis des **Zeilenraums** gegangen, nicht wie im Beispiel über die Spalten. Das ist genauso gültig, eben gespiegelt. Herausgekommen ist sogar dieselbe Zerlegung wie über die Spalten: Spalte 1 ist $\\mathbf c=(1,2,3)$, Spalte 2 ist $2\\mathbf c$ und Spalte 3 ist $\\mathbf d=(0,1,1)$. Das ergibt $\\mathbf c\\,[1,2,0] + \\mathbf d\\,[0,0,1]$. Die Probe ist sauber.\n- **c)** Gleich zwei richtige Gründe: Die Menge ist nicht abgeschlossen unter Addition ($E_{11}+E_{22}$ hat Rang 2), und die Nullmatrix fehlt.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes steht die **Abschlussaufgabe · Räume von Matrizen, Summen und Rang eins** an. Vorher könntest du noch die 3 fälligen Karteikarten dieser Einheit üben. Möchtest du weitermachen, mit den Karteikarten oder direkt mit der Abschlussaufgabe? Oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "6421bfae-7ab0-5c12-850c-3b45afef9ae2"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 3,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 12.8,
+        "learner": 13.3
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich möchte gern direkt mit der Abschlussaufgabe weitermachen: **Abschlussaufgabe · Räume von Matrizen, Summen und Rang eins**.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Räume von Matrizen, Summen und Rang eins\n\nDiese Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie dann gesammelt ab. Vor der Abgabe kann ich keine Teile prüfen und keine Hinweise geben. Es gibt keine Zeitvorgabe. **Maximal erreichbar: 12 Punkte.**\n\n---\n\nSei $\\mathbf{M}$ der Raum aller $2 \\times 2$-Matrizen, $\\mathbf{S}$ sein Unterraum der symmetrischen Matrizen, $\\mathbf{D}$ sein Unterraum der Diagonalmatrizen und $\\mathbf{W}$ die Menge der $2 \\times 2$-Matrizen, deren beide Diagonaleinträge zusammen $0$ ergeben.\n\n**1.** Zeige, dass $\\mathbf{W}$ ein Unterraum von $\\mathbf{M}$ ist. Bestimme eine Basis von $\\mathbf{W}$, begründe, warum sie eine ist, und gib die Dimension an. Bestimme eine Basis von $\\mathbf{S}$ und seine Dimension.\n\n**2.** Bestimme eine Basis von $\\mathbf{S} \\cap \\mathbf{W}$ und seine Dimension. Bestimme mit der Beziehung zwischen den vier Dimensionen $\\dim(\\mathbf{S} + \\mathbf{W})$ und gib an, welcher Raum $\\mathbf{S} + \\mathbf{W}$ ist. Schreibe $\\begin{bmatrix} 1 & 1 \\\\ 0 & 0 \\end{bmatrix}$ als eine Matrix aus $\\mathbf{S}$ plus eine Matrix aus $\\mathbf{W}$ und begründe, warum sich jede Matrix aus $\\mathbf{M}$ so zerlegen lässt. Bestimme dann $\\dim(\\mathbf{D} \\cap \\mathbf{W})$ und mit der Beziehung erneut $\\dim(\\mathbf{D} + \\mathbf{W})$.\n\n**3.** Für welches $t$ hat\n\n$$\nK = \\begin{bmatrix} 2 & -1 & 4 \\\\ -6 & 3 & t \\end{bmatrix}\n$$\n\nden Rang $1$? Schreibe für dieses $t$ die Matrix $K$ als Spalte mal Zeile und lies an den beiden Faktoren ohne Elimination eine Basis von $C(K)$ und von $C(K^{\\mathrm T})$ ab. Begründe aus den Faktoren die Gleichungen beider Kerne. Gib für jeden der beiden Kerne die Dimension und eine Basis an. Schreibe dann\n\n$$\nG = \\begin{bmatrix} 1 & 3 & 2 \\\\ 2 & 1 & -1 \\\\ 3 & 4 & 1 \\end{bmatrix}\n$$\n\nals Summe zweier Matrizen vom Rang eins, jede eine Spalte mal eine Zeile, und prüfe die Summe. Zeige mit zwei Matrizen vom Rang eins aus $\\mathbf{M}$, dass die Matrizen vom Rang eins keinen Unterraum bilden.\n\n**4.** Betrachte $K$ für den Wert von $t$, bei dem der Rang $1$ ist. Welche Matrizen $A\\in\\mathbf M$ mit $C(A)=C(K)$ ergänzen deine Basis von $\\mathbf W$ zu einer Basis von $\\mathbf M$? Beschreibe alle Möglichkeiten. Begründe für alle Kandidaten mit diesem Spaltenraum, ob sie die Basis ergänzen. Verwende dazu den Schnitt von $\\mathbf W$ mit der Geraden aller Vielfachen von $A$ und die Dimensionsformel für die Summe. Gib eine konkrete Ergänzung an und kennzeichne die drei bisherigen Richtungen und die neue.\n\nBegründe deine Schritte anhand der gegebenen Matrizen. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nSchick mir deine vollständige Lösung, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Aufgabe auch ohne Bewertung verlassen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 17.7,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nW: Bedingung a + d = 0.\n- Die Nullmatrix hat Spur 0, liegt also in W.\n- Haben A und B Spur 0, dann hat A + B die Spur (a+a') + (d+d') = 0 + 0 = 0.\n- Für kA gilt Spur = k(a+d) = 0.\n\nAlso ist W ein Unterraum.\n\nMit d = −a gilt:\n$$\\begin{bmatrix} a & b \\\\ c & -a \\end{bmatrix} = a(E_{11}-E_{22}) + bE_{12} + cE_{21}$$\n\nEine Basis von W ist $E_{11}-E_{22},\\ E_{12},\\ E_{21}$.\n- Sie spannt W auf, das zeigt die Zerlegung.\n- Sie ist unabhängig: Aus $a(E_{11}-E_{22}) + bE_{12} + cE_{21} = 0$ folgt, dass die Matrix mit den Einträgen a, b, c, −a null ist. Also gilt a = b = c = 0.\n\nEs gibt drei freie Parameter, also gilt dim W = 3.\n\nS: Es gilt\n$$\\begin{bmatrix} a & b \\\\ b & d \\end{bmatrix} = aE_{11} + b(E_{12}+E_{21}) + dE_{22}.$$\nEine Basis von S ist $E_{11},\\ E_{12}+E_{21},\\ E_{22}$. Die drei sind unabhängig, weil die Einträge a, b, b, d nur für a = b = d = 0 die Nullmatrix ergeben. Also gilt dim S = 3.\n\n**Aufgabe 2**\n\nS ∩ W: Hier gilt c = b und d = −a. Die Matrix hat also die Form\n$$\\begin{bmatrix} a & b \\\\ b & -a \\end{bmatrix} = a(E_{11}-E_{22}) + b(E_{12}+E_{21}).$$\nEine Basis ist $E_{11}-E_{22},\\ E_{12}+E_{21}$. Sie ist unabhängig, denn die Matrix mit den Einträgen a, b, b, −a ist nur für a = b = 0 die Nullmatrix. Also gilt dim(S ∩ W) = 2.\n\nDimensionsformel: 3 + 3 = 2 + dim(S+W), also dim(S+W) = 4. Damit ist S + W = M, der ganze Raum.\n\nZerlegung:\n$$\\begin{bmatrix} 1 & 1 \\\\ 0 & 0 \\end{bmatrix} = \\underbrace{\\begin{bmatrix} 1 & \\tfrac12 \\\\ \\tfrac12 & 0 \\end{bmatrix}}_{\\in S} + \\underbrace{\\begin{bmatrix} 0 & \\tfrac12 \\\\ -\\tfrac12 & 0 \\end{bmatrix}}_{\\in W}$$\nProbe: Die Summe ergibt oben links 1, oben rechts 1, unten links 0 und unten rechts 0 ✔. Die zweite Matrix hat Spur 0 ✔.\n\nAllgemein gilt:\n$$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = \\begin{bmatrix} a+d & \\tfrac{b+c}{2} \\\\ \\tfrac{b+c}{2} & 0 \\end{bmatrix} + \\begin{bmatrix} -d & \\tfrac{b-c}{2} \\\\ \\tfrac{c-b}{2} & d \\end{bmatrix}$$\nDie erste Matrix ist symmetrisch, die zweite hat Spur −d + d = 0. Die Einträge ergeben a, b, c, d ✔. Also lässt sich jede Matrix aus M so zerlegen.\n\nD ∩ W: Das sind die Diagonalmatrizen mit d = −a, also $a(E_{11}-E_{22})$. Die Basis ist $E_{11}-E_{22}$, und es gilt dim(D ∩ W) = 1.\nMit dim D = 2 und dim W = 3 folgt dim(D+W) = 2 + 3 − 1 = 4. Also ist D + W = M.\n\n**Aufgabe 3**\n\nRang 1 für K: Die zweite Zeile muss ein Vielfaches der ersten sein. Aus −6 = λ·2 folgt λ = −3. Das passt zur Mitte, denn 3 = −3·(−1). Also gilt t = −3·4 = **−12**.\nProbe über die Spalten: (2,−6), (−1,3), (4,−12) sind Vielfache von (1,−3) ✔.\n\n$$K = \\begin{bmatrix} 1 \\\\ -3 \\end{bmatrix}\\begin{bmatrix} 2 & -1 & 4 \\end{bmatrix}$$\nProbe: 1·[2,−1,4] = [2,−1,4] ✔ und −3·[2,−1,4] = [−6,3,−12] ✔.\n\nAblesen aus den Faktoren:\n- Basis von C(K): $\\mathbf u = (1,-3)$.\n- Basis von C(K^T): $\\mathbf v = (2,-1,4)$.\n\nKerne: Es gilt $K\\mathbf x = \\mathbf u(\\mathbf v^T\\mathbf x)$ mit $\\mathbf u \\ne 0$. Das ist genau dann null, wenn $\\mathbf v^T\\mathbf x = 0$ gilt.\n- **N(K):** Die Gleichung ist $2x - y + 4z = 0$. Das ist eine Ebene mit Dimension 3 − 1 = 2. Eine Basis ist $(1,2,0)$ und $(2,0,1)$.\n- **N(K^T):** Es gilt $K^T\\mathbf y = \\mathbf v(\\mathbf u^T\\mathbf y)$. Das ist null, wenn $\\mathbf u^T\\mathbf y = y_1 - 3y_2 = 0$ gilt. Das ist eine Gerade mit Dimension 2 − 1 = 1. Eine Basis ist $(3,1)$.\n\nDimensionen: 1 + 2 = 3 = n und 1 + 1 = 2 = m ✔.\n\nG: Die Zeilen sind $r_1 = (1,3,2)$, $r_2 = (2,1,-1)$ und $r_3 = (3,4,1) = r_1 + r_2$. Der Rang ist 2, und $r_1, r_2$ bilden eine Basis des Zeilenraums. Die Koeffizienten der Zeilen bilden die Spalten $(1,0,1)$ und $(0,1,1)$:\n$$G = \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 1 & 3 & 2 \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 2 & 1 & -1 \\end{bmatrix}$$\nProbe: Die erste Matrix hat die Zeilen (1,3,2), (0,0,0), (1,3,2). Die zweite hat die Zeilen (0,0,0), (2,1,−1), (2,1,−1). Die Summe ergibt (1,3,2), (2,1,−1), (3,4,1) ✔.\n\nRang eins ist kein Unterraum: $E_{11}$ und $E_{22}$ haben Rang 1, aber $E_{11}+E_{22} = I$ hat Rang 2. Die Menge ist also nicht unter Addition abgeschlossen.\n\n**Aufgabe 4**\n\nEs gilt t = −12 und C(K) = Vielfache von (1,−3). Eine Matrix A mit C(A) = C(K) hat die Form\n$$A = \\begin{bmatrix} 1 \\\\ -3 \\end{bmatrix}\\begin{bmatrix} p & q \\end{bmatrix} = \\begin{bmatrix} p & q \\\\ -3p & -3q \\end{bmatrix}, \\qquad (p,q) \\ne (0,0).$$\nIhre Spur ist p − 3q.\n\nDie Gerade aller Vielfachen von A hat Dimension 1. Der Schnitt mit W ist entweder {0} oder die ganze Gerade.\n- **Fall Spur(A) = 0**, also p = 3q: Dann liegt A in W, der Schnitt ist die Gerade mit Dimension 1, und es gilt dim(W + Gerade) = 3 + 1 − 1 = 3. A ergänzt die Basis **nicht**.\n- **Fall Spur(A) ≠ 0**, also p ≠ 3q: Dann liegt kein Vielfaches außer 0 in W, der Schnitt ist {0}, und es gilt dim(W + Gerade) = 3 + 1 − 0 = 4. Damit ist W + Gerade = M, und A ergänzt die Basis.\n\nAlle Möglichkeiten sind also die Matrizen $A = (1,-3)^T(p,q)$ mit $p - 3q \\ne 0$.\n\nKonkrete Ergänzung: p = 1, q = 0, also $A = \\begin{bmatrix} 1 & 0 \\\\ -3 & 0 \\end{bmatrix}$ mit Spur 1.\n\nBasis von M:\n- Die drei bisherigen Richtungen aus W sind $E_{11}-E_{22},\\ E_{12},\\ E_{21}$.\n- Die neue Richtung ist $A = \\begin{bmatrix} 1 & 0 \\\\ -3 & 0 \\end{bmatrix}$.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: **11,75 von 12 Punkten. Bestanden!** 🎉\n\nNach meiner Einschätzung hast du **diese Abschlussaufgabe** gemeistert, und sie ist so gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n## Bewertung im Einzelnen\n\n**Teil 1 (2 / 2)**\n- Unterraum W (0,25 / 0,25): Du hast gezeigt, dass die Nullmatrix in W liegt und dass Summen und Vielfache in W bleiben. ✔\n- Basis von W (1,5 / 1,5): Deine Zerlegung $a(E_{11}-E_{22})+bE_{12}+cE_{21}$ zeigt, dass die drei Matrizen W erzeugen. Unabhängigkeit und $\\dim W = 3$ sind sauber begründet. ✔\n- Basis von S (0,25 / 0,25): drei unabhängige Matrizen, $\\dim S = 3$. ✔\n\n**Teil 2 (3 / 3)**\n- S ∩ W (0,25 / 0,25): Basis $E_{11}-E_{22},\\ E_{12}+E_{21}$, Dimension 2. ✔\n- S + W (1,25 / 1,25): $3+3 = 2 + \\dim(S+W)$ ergibt 4, also $S+W = M$. ✔\n- Zerlegung (0,25 / 0,25): Deine konkrete Zerlegung ist richtig. Deine **allgemeine** Zerlegung jeder Matrix geht sogar über das Verlangte hinaus. ✔ Die Musterlösung nimmt einfach $E_{11} + E_{12}$. Beide Wege sind gleichwertig.\n- D ∩ W und D + W (1,25 / 1,25): $\\dim(D\\cap W)=1$ und $2+3-1=4$. ✔\n\n**Teil 3 (5,5 / 5,75)**\n- $t$ und Faktorisierung (1 / 1): $t=-12$ und $K = (1,-3)^{\\mathrm T}[2,-1,4]$, mit Probe. ✔\n- Unterräume von K (1,5 / 1,75): Die Basen von $C(K)$ und $C(K^{\\mathrm T})$ hast du aus den Faktoren abgelesen. Beide Kerngleichungen hast du sauber aus $K\\mathbf x = \\mathbf u(\\mathbf v^{\\mathrm T}\\mathbf x)$ und $K^{\\mathrm T}\\mathbf y = \\mathbf v(\\mathbf u^{\\mathrm T}\\mathbf y)$ hergeleitet. Dimensionen und die Basis $(3,1)$ von $N(K^{\\mathrm T})$ stimmen. ✔\n  **−0,25:** Der Basisvektor $(2,0,1)$ liegt **nicht** in $N(K)$, denn $2\\cdot2 - 0 + 4\\cdot1 = 8 \\neq 0$. Das ist ein Vorzeichenfehler. Richtig wäre zum Beispiel $(2,0,-1)$ oder, wie in der Musterlösung, $(0,4,1)$. $(1,2,0)$ stimmt.\n- Zerlegung von G (2,75 / 2,75): Beide Außenprodukte, die Summe und die vollständige Probe stimmen. ✔ Du bist über die Zeilen gegangen, und die Musterlösung nennt genau diesen Weg als Alternative. Über die Spalten hätte es $G = (1,2,3)^{\\mathrm T}[1,0,-1] + (3,1,4)^{\\mathrm T}[0,1,1]$ ergeben.\n- Rang eins ist kein Unterraum (0,25 / 0,25): Das Gegenbeispiel $E_{11}+E_{22}=I$ hat Rang 2. ✔\n\n**Teil 4 (1,25 / 1,25)**\n- Du beschreibst alle Kandidaten vollständig: $A=(1,-3)^{\\mathrm T}(p,q)$ mit $(p,q)\\neq 0$, Spur $p-3q$.\n- Beide Fälle hast du über den Schnitt und die Dimensionsformel entschieden: Für $p=3q$ ergibt sich $3+1-1=3$, für $p\\ne 3q$ ergibt sich $3+1-0=4$.\n- Die konkrete Ergänzung $\\begin{bmatrix}1&0\\\\-3&0\\end{bmatrix}$ ist richtig, und alle vier Richtungen sind gekennzeichnet. ✔\n\nInsgesamt eine sehr starke, sauber begründete Abgabe. Der einzige Fehler war ein Vorzeichen bei einem Basisvektor des Kerns.\n\n---\n\nDamit hast du alle Lernziele in deinem aktuellen Schwerpunkt abgeschlossen. Als Nächstes kannst du einen neuen Schwerpunkt wählen. Außerdem sind 3 Karteikarten dieser Einheit fällig. Möchtest du weitermachen, oder hast du vorher noch Fragen zur Aufgabe oder zur Musterlösung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+            "expectedStateVersion": 11,
+            "earnedPoints": 11.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 3,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist die Basis von N(K) in Aufgabe 3: (2,0,1) statt (−2,0,1).",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 31.2,
+        "learner": 29.6
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Den Fehler sehe ich jetzt: Bei $(2,0,1)$ habe ich $2\\cdot 2 - 0 + 4\\cdot 1$ gerechnet, das ergibt 8 und nicht 0. Mit $(2,0,-1)$ stimmt es: $4 - 0 - 4 = 0$ ✔.\n\nEine Frage habe ich noch: Warum reicht es in Teil 4, nur den Schnitt von W mit der Geraden zu betrachten? Gilt die Dimensionsformel dort auch, wenn ich nur einen einzelnen Vektor A zu einer Basis von W dazunehme?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen.",
+      "coach": [
+        "Gut, dass du den Fehler selbst gefunden hast. Mit $(2,0,-1)$ stimmt es.\n\n## Zu deiner Frage: Warum genügt der Schnitt mit der Geraden?\n\nDie Dimensionsformel\n\n$$\\dim(U+V) = \\dim U + \\dim V - \\dim(U\\cap V)$$\n\ngilt für **Unterräume**. Ein einzelner Vektor $A$ ist kein Unterraum. Darum nimmt man die Gerade $\\mathbf L = \\{sA : s\\in\\mathbb R\\}$, also den kleinsten Unterraum, der $A$ enthält. Wenn du $A$ zur Basis $w_1, w_2, w_3$ von $\\mathbf W$ dazunimmst, spannen die vier Matrizen genau $\\mathbf W + \\mathbf L$ auf. Die Formel gilt also auch hier.\n\nDer Schnitt reicht, weil $\\mathbf L$ nur eindimensional ist. Ein Unterraum von $\\mathbf L$ ist entweder $\\{0\\}$ oder ganz $\\mathbf L$. Deshalb gibt es nur zwei Fälle:\n\n| Fall | $\\mathbf W\\cap\\mathbf L$ | $\\dim(\\mathbf W+\\mathbf L)$ | Die vier Matrizen |\n|---|---|---|---|\n| $A\\in\\mathbf W$ | $\\mathbf L$ | $3+1-1=3$ | abhängig, keine Basis |\n| $A\\notin\\mathbf W$ | $\\{0\\}$ | $3+1-0=4$ | Basis von $\\mathbf M$ |\n\nIm zweiten Fall spannen vier Matrizen einen 4-dimensionalen Raum auf. Dann müssen sie unabhängig sein, sonst würden weniger als vier Richtungen genügen.\n\nDie Dimensionsformel ist hier also nur eine saubere Form des bekannten Satzes: *Eine unabhängige Menge bleibt unabhängig, wenn man einen Vektor hinzufügt, der nicht in ihrem Spann liegt.* Bei dir hieß „nicht in $\\mathbf W$“ einfach: Spur $p-3q\\neq 0$.\n\n---\n\n## Weiterlernen\n\nDein bisheriger Schwerpunkt ist abgeschlossen, du kannst also einen neuen wählen. Ein paar naheliegende Möglichkeiten:\n\n- **Ein Graph und seine Inzidenzmatrix**\n- **Teil I verbinden**\n- **Teil II · Orthogonalität, Determinanten und Eigenwerte**, zum Beispiel mit *Orthogonale Vektoren und Unterräume*\n- Wiederholung, etwa **Die vier Unterräume** oder **Lineare Unabhängigkeit, Basis und Dimension**\n\nEs gibt noch weitere Themen aus Teil I bis III. Die vollständige Liste zeige ich dir gern.\n\nAußerdem sind weiterhin 3 Karteikarten dieser Einheit fällig. Du kannst sie vorher üben.\n\nWomit möchtest du weitermachen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 16.9,
+        "learner": 4.4
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, die Erklärung hilft mir. Jetzt ist mir klar: Die vier Matrizen spannen im zweiten Fall einen 4-dimensionalen Raum auf und müssen deshalb unabhängig sein.\n\nIch möchte gern mit dem nächsten Thema weiterlernen. Der Coach hat keinen Eintrag ausdrücklich empfohlen, also wähle ich den zuerst genannten: **Ein Graph und seine Inzidenzmatrix**.",
+      "coach": [
+        "Dein aktives Lernziel: Die Inzidenzmatrix eines Graphen aufstellen und ihren Nullraum bestimmen\n\n**Die Idee:** Ein gerichteter Graph besteht aus Knoten und nummerierten Kanten mit Richtung. Seine Inzidenzmatrix $A$ ist so aufgebaut:\n- **eine Zeile pro Kante** ($m$ Zeilen) und **eine Spalte pro Knoten** ($n$ Spalten),\n- die Kante von Knoten $i$ nach Knoten $j$ hat in ihrer Zeile $-1$ in Spalte $i$, $+1$ in Spalte $j$ und sonst $0$.\n\nGibt man jedem Knoten ein Potential $x_k$, dann listet $A\\mathbf x$ die Potentialdifferenzen $x_j - x_i$ entlang der Kanten auf.\n\n**Beispiel:** ein „Haus“ mit 5 Knoten und 6 Kanten. Kante 1 führt von 1 nach 2, Kante 2 von 3 nach 2, Kante 3 von 4 nach 3, Kante 4 von 1 nach 4, Kante 5 von 3 nach 5 und Kante 6 von 5 nach 4.\n\n$$\nA = \\begin{bmatrix} -1 & 1 & 0 & 0 & 0 \\\\ 0 & 1 & -1 & 0 & 0 \\\\ 0 & 0 & 1 & -1 & 0 \\\\ -1 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & -1 & 0 & 1 \\\\ 0 & 0 & 0 & 1 & -1 \\end{bmatrix}, \\qquad A\\mathbf{x} = \\begin{bmatrix} x_2 - x_1 \\\\ x_2 - x_3 \\\\ x_3 - x_4 \\\\ x_4 - x_1 \\\\ x_5 - x_3 \\\\ x_4 - x_5 \\end{bmatrix}\n$$\n\n- **Nullraum:** $A\\mathbf x = \\mathbf 0$ bedeutet, dass entlang jeder Kante beide Potentiale gleich sind. Der Graph ist zusammenhängend, also sind dann alle Potentiale gleich. $N(A)$ ist damit die Gerade aller Vielfachen von $(1,1,1,1,1)$, und $\\dim N(A) = 1$.\n- **Rang:** $r = n - 1 = 4$.\n- **Erden:** Setzt man ein Potential auf $0$, etwa $x_5 = 0$, fällt die Spalte dieses Knotens weg. Der einzige konstante Vektor mit einer $0$ darin ist $\\mathbf 0$. Deshalb sind die übrigen $n-1$ Spalten unabhängig.\n\n**Jetzt du:** Ein Graph hat 4 Knoten und 4 Kanten, in dieser Reihenfolge:\n- Kante 1: von Knoten 1 nach Knoten 2\n- Kante 2: von Knoten 2 nach Knoten 3\n- Kante 3: von Knoten 1 nach Knoten 3\n- Kante 4: von Knoten 3 nach Knoten 4\n\n1. Stelle die Inzidenzmatrix $A$ auf und schreibe $A\\mathbf x$ als Liste der Potentialdifferenzen.\n2. Bestimme $N(A)$, seine Dimension und den Rang von $A$. Begründe, warum nichts anderes im Nullraum liegt.\n3. Erde Knoten 4. Was passiert mit der Matrix, und warum sind die übrigen Spalten unabhängig?\n\nWenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "2cce85f6-12ec-5d6e-b2b1-d4b36741f37d"
+            ],
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "4980bdc0-004f-595e-bfec-fd8cc9d04514"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 22.9,
+        "learner": 4.6
+      }
+    }
+  ]
+}

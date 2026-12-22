@@ -1,5 +1,9 @@
 # U12 quality card · Symmetric and positive definite matrices
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
+> Findings fix, 18 December 2026. Positive definiteness is now two goals: testing a given matrix (`567c2eec`) and building one from energies (`0f09b12e`), which has its own goal image. The closing task is unchanged and requires a concrete performance for each goal. [Readings and synthesis](reviews/understanding/u12-split-synthesis.md)
+
 In the revised symmetric-matrix paper the two pivot lists and a justified count in the requested interval determine whether the inertia calculation passes. The second paper uses a direct and an inverse ellipse calculation. With the whole forward calculation missing, the previous 17/20 has become 15.25/20. Learners can recover the eigendirections by recognizing a rank-one term and a scalar multiple of the identity. Both directions must be matched to the correct semiaxis lengths. [Reviewed omissions and alternatives](reviews/understanding/u12-review-b.md)
 
 

@@ -16,6 +16,12 @@ criteria stand in the
   compared with real Abitur tasks, the path has been walked through in chat
   and the review is independent. A course has M9 when all its blocks have it
   and the whole path has been walked, in Sek II with complete Abitur tasks.
+  M9 is the last level: nothing more can be checked without real learners,
+  so a course with M9 is finished in this sense (Product Owner, 18 December
+  2026). Each criterion names its evidence: the closing-task criterion is computed,
+  the others are recorded readings, comparisons, walkthroughs or approvals
+  by a person or a model that took no part in building the block. CI never
+  stops a change for M9: a changed block loses M9 until its evidence is renewed.
 - **Public map.** A course appears under "Lernkarte erkunden" once it has
   M8. M9 unlocks and disables nothing. Trials with real learners remain a
   separate sign outside the ladder. The map opens in the Cockpit without
@@ -32,9 +38,24 @@ criteria stand in the
 - **Länder.** A Land selects from the canonical course. Reviews of unchanged
   blocks remain valid. Its completeness and order are checked.
 
-The award and display of M8 and M9 are decided and not built. Until they follow, the M8 criteria of
-12 December stay in force for the existing award of Linear Algebra. Its new
-rules start together with its new cut in the app. Read an earlier decision
+Built for Linear Algebra: the central award gives M8 by these rules
+(`learning-unit-quality-v2`; cut, blocks, folders and order computed,
+readability and the whole as recorded readings bound to the map, in
+`reviews/course-map/`), and the Champion page shows it. School courses get no
+M8 yet. M9 per block is computed by the central building-block report
+(`building-block-quality-v1`,
+`docs/qa-ci/status/building-block-quality-status.json`): criterion 2 from the
+indispensable performances the course names beside its catalog
+(`indispensable-performances.json`, outside the course JSON so that the M7
+and M8 fingerprints stay), criteria 1, 3, 4 and 5 and the walk of the whole
+course as records in `reviews/building-blocks/`, each bound to the digest of
+its block (goal texts, guiding question, closing task with its scoring and
+named performances, cards; the path reading also to the stated prior
+knowledge). CI keeps only the report current and never stops a change because
+a block loses M9. Linear Algebra stands at "M8 · 38 of 38 blocks at M9" and is
+the lead course that is brought to M9 first; the dashboard
+(`?kurs=lineare-algebra`) shows per block what is there and what is missing,
+and the home page and its measure stay (18 December 2026). Read an earlier decision
 that names M8 as the target for reviewed units as M9. Confirmed sprint goals
 and the dashboard keep their measure until the Product Owner changes it.
 
@@ -53,14 +74,20 @@ groups blocks. This rule holds for every subject and course.
   learning there begins with its first goal.
 - **Stages, grades and semesters** order a course in time. They need no
   question, connecting block or opening.
+- **One folder per shared period** (19 December 2026). On a combined map,
+  show E1 once with the blocks of both Mathematics and Physics. Filtering by
+  subject keeps the learner in E1. Apply this to stages, grades and semesters
+  with the same start and end on the selected timeline. A full year and its
+  first semester remain distinct. Preserve each subject's section IDs,
+  learning order, plan bindings and results.
 
 Apply the rule to new cuts and whenever an existing cut is revised. It is
-decided and not built. Existing sections, openings, IDs, saved plans and
-results stay valid, and all checks stay in force. Removing openings or
-sections needs a list approved by the Product Owner. Before a catalog course
-such as Linear Algebra follows the rule, the check that asks every unit with
-goals of its own for an opening (`app/src/utils/catalogLearningUnits.ts`)
-needs a reviewed change.
+built in the Linear Algebra course and decided for all others. Existing
+sections, openings, IDs, saved plans and results stay valid, and all checks
+stay in force. Removing openings or sections needs a list approved by the
+Product Owner. In a catalog course the check of
+`app/src/utils/catalogLearningUnits.ts` asks only a folder for an opening and
+holds every block to one closing task over at most eight goals.
 
 ## Product decision of 16 December 2026 · Mathematics and physics at the Gymnasium
 
@@ -222,6 +249,16 @@ hold this work back.
 
 Rules for every agent that adds or changes comics:
 
+- **One comic, one learning goal** (Product Owner, 18 December 2026). A comic
+  names exactly one learning goal, and a goal has at most one comic. The comic
+  goes with its goal through every cut and view; a building block has no
+  comic of its own. Inside SkillPilot the comic stands at its goal: a small
+  mark on the goal's box in the learning map (a hint, no link), the comic with
+  its preview in the goal card, and on the goal's page of the goal book (its
+  title linking the comic page, the printable sheet and the printed address,
+  no image; see edition `unit-chapters-v1`). There is no row of comics beside
+  the map. `scripts/comic_sets.py` refuses a comic without a goal and a goal
+  with two comics.
 - **One manifest per unit.** `oer-handouts.json` beside the comic images is
   the only source of pages, sheets, sitemap, catalog and the application's
   index; `scripts/config/comic-sets.json` lists the manifests. A further unit,
@@ -245,6 +282,10 @@ Rules for every agent that adds or changes comics:
   only from SkillPilot's own teaching texts.
 - **A claim needs its source.** A curriculum alignment enters a manifest or
   the structured data only after it was checked against the official text.
+- **Formulas are TeX** (Product Owner, 18 December 2026, without exception).
+  Every formula in a comic text is TeX between `$…$`; pages and sheets set it
+  with KaTeX, fields only machines read carry the same source, and
+  `scripts/check_course_formulas.py` holds every visible comic text to it.
 
 `python3 scripts/deploy_comics.py` generates everything as part of each
 application build, `python3 scripts/preview_comic_site.py` shows the result
@@ -1015,6 +1056,13 @@ For example, the task on a bend in the road needs centripetal force. It
 stays in Sek II even when the introduction to forces belongs to Sek I.
 The preparation confers no additional assessment credit.
 
+In the national Mathematics and Physics courses, the Q4 review and Abitur
+collections revisit earlier work by design (16 December decision). Keep
+those tasks at their scheduled place even when their direct requirements
+point to a single earlier unit. Use the former placement only to resume
+work in progress. Existing plans keep their captured targets. Land views
+and extensions without a fixed term keep their own placement rules.
+
 A declared unit (a section with a
 `learningUnit` declaration) and a unit that a learning material binds (the
 reviewed Hessian E.1 to E.3 units of `curricula/unit-learning-materials.json`)
@@ -1380,6 +1428,14 @@ learning steps the backend had not offered).
   and returns the goal it activated. Transitions the backend starts itself
   (AutoPilot, plan handoff, plan resume and subject switch, completion routes,
   the return to a parked goal) keep their paths.
+- **A goal on offer carries its lead sentence (21 December 2026).** The
+  `frontier` entries of the Claude and ChatGPT contexts and Claude's navigation
+  options hold a description of up to 400 characters whole and only the first
+  sentence of a longer one (`CoachGoalOffer.choiceDescription`). The note
+  which course goal a preparation serves always stays. The active goal carries
+  the whole lesson text. With all texts the context at the start
+  of Part III of Linear Algebra had 61,389 characters and the coach could not
+  read it; it has 14,446 now. Gemini is unchanged.
 - **Direct entry into a child unit is offered.** A unit whose opening is bound
   by learning material (Hessian E.1 and its child unit, until the view declares
   them) is a focus choice, like a declared unit.
@@ -1441,7 +1497,8 @@ rules.
 **ChatGPT Coach 1.2.3 (8 December 2026; prepared by Codex under Claude's
 direction, decided by Claude under the Product Owner's standing approval and
 reported to him; its backend runs on production since 8 December 2026,
-commit `cdad75d6851c`; the plugin is not published and not submitted).** The explicit `get_skillpilot_context` read asks the shared
+commit `cdad75d6851c`; the plugin is published in the Git marketplace since
+21 December 2026 and not submitted).** The explicit `get_skillpilot_context` read asks the shared
 function for the AutoPilot choice under the conditions of the Claude lane
 (Personal Curriculum complete, AutoPilot on, no goal in progress, no followed
 plan, a learner without any plan included, no completion route). The strict
@@ -1600,7 +1657,8 @@ empty app shell, unlike `/privacy`.
 That evening the Product Owner decided nine open points, following Claude's
 recommendations. (1) The system journal gets a time limit of 30 days for the
 whole machine (a journald drop-in with `MaxRetentionSec=30day` and
-`MaxFileSec=1day`); the step is prepared as commands for him and not yet run.
+`MaxFileSec=1day`); he runs the step himself (the limit was installed on
+21 December 2026, see below).
 (2) The age boundary of the ChatGPT lane is OpenAI's own: at least 13 or the
 higher minimum age of the learner's country, and under 18 with the permission
 of a parent or guardian. The ChatGPT start already asks for it; a paragraph in
@@ -1617,7 +1675,42 @@ shows the need (§7.2). (7) Host acceptance and the demo recording follow the
 correction of the flashcard component. (8) Claude plugin 1.2.3 with the
 missing listing fields is prepared and published only after Anthropic's
 decision. (9) Static pages for `/legal` and `/imprint` are not built now. The
-wording of (2) and (3) waits for his approval; nothing of it is online.
+wording of (2) and (3) waited for his approval; what became of it follows
+below.
+
+**1.2.3 in the Git marketplace, and the privacy notice (21 December 2026).**
+On the Product Owner's explicit instruction Claude published 1.2.3 in the
+public Git marketplace: pull request #4 of
+`enpasos/skillpilot-chatgpt-marketplace`, merged with a head-SHA guard at
+`cd3e1ab3825f`, with the annotated tag `v1.2.3`. The default-branch and tag
+validations passed, and an anonymous fresh clone matched the canonical export
+(package digest `f04b5474…`). Host acceptance is pending, and nothing was
+submitted to OpenAI. The same day Claude found that production had served the
+privacy notice of (3), dated 9 December 2026, since a deployment after that
+date and before his approval: Vite copies `app/public/privacy/index.html`
+over the tracked backend copy dated 6 October 2026, so that copy was never
+served. He approved the wording that day.
+
+The same day he ran the server steps himself. For (1) he installed the
+journal limit. One file still reached
+back to 27 November 2025: the volatile journal of the server's first start in
+`/run/log/journal`. journald no longer writes there, so it never cleans that
+directory, and its age-based cleanup never removes a file with an active name
+such as `system.journal`. He deleted that file. Since then the oldest entry is
+from 25 November 2026, and the notice's period for the application log holds.
+For (4), the access log of skillpilot.com held every request line, and the
+Cockpit's calls carry the learner's ID in the path. Since that evening a `map`
+keeps requests to `/api/ui/learners/` and to `/api/ai/<language>/learners/`
+out of it; the second path also carries the ID. Clicks in the Cockpit left
+the count of such lines unchanged. The lines written before leave with the log
+rotation by 1 January 2027. The error log still records the request line of a
+failed request. For (5), the hoster's panel shows that no backup of the server
+is booked; whether it lists snapshots made by hand is still to be learned. The
+build has reported `"dirty": true`: it changed tracked files, and the server
+checkout kept 32 retired per-unit deck files of the Linear Algebra course.
+Pull request #601 and the removal of those files that day make the next build
+clean. The wording of (2) still waits for his approval and the next terms
+version.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
@@ -1752,7 +1845,7 @@ the learner sees in the tree. It is declared on that cluster by a
 with the goal IDs of sibling units), the same way composition view 1.4
 declares a unit on a structure node; parent, sibling order, own goals and
 opening are read from the catalog, and the unit's name is the cluster's
-`title`/`titleEn` with its number ("U1 · …"). The cluster ID is the unit's
+`title`/`titleEn`. The cluster ID is the unit's
 only ID, for focus and card scope; the computed focus and card-scope IDs
 written from 27 November to 1 December 2026 are translated by a frozen table
 without an expiry date, so stored foci, plan blocks, issued card checks and
@@ -1990,30 +2083,23 @@ decision of that day below.
    "Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)", in
    English "Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)".
    18.06 Spring 2010 has 34 numbered lectures plus 24b; the four reviews (13,
-   24b, 32, 34) get no unit of their own, and the four 2010 sessions without
-   video stay out of scope. Units: U0 refresher (own), U1–U5 (Lectures 1–8,
-   built), U6 (Lecture 9, Lecture 10 to 43:04), U6b (Lecture 10 from 43:04,
-   Lectures 11–12), U7–U10 (Lectures 14–22), U11 (Lecture 23, Lecture 24 to
-   35:13), U12 (Lectures 25, 27, 28 to 11:05), U13 (Lecture 28 from 11:05,
-   Lecture 29), U14 (Lectures 30, 31, 33), and a small Fourier unit (Lecture 24
-   from 35:13, Lecture 26) built last; at most about eight understanding goals
-   per unit with two closing tasks. Three parts follow what the 2010 exams
-   test: Part I = U1–U6b, Part II = U7–U10, Part III = U11–U14 and the Fourier
-   unit; the final exam and Lecture 34 are practice material at the course
-   root. Since 30 November 2026 the course is a learning unit (`course`) that
-   contains U0 and the three parts and owns its opening "Einstieg in die
-   Lineare Algebra" ("Start Linear Algebra"), so the coach starts the course
-   with one opening; the parts are nested units (Part I U1–U6b, Part II U7–U10, Part III U11–U15), the former
-   review units being the parts themselves: each part owns its opening with
-   the plan of the part and, at its end, its review (three to five integrating
-   goals of its own, the part exam, the review lecture as material). Sibling
-   units follow a declared `after` order (B9). The learner map draws the nested units
-   since 30 November 2026 (issue #234). An integrating goal is one
-   performance on one object that needs atomic goals of at least two units and
-   is assessed by no child task; a part exam covers three to five of them.
-   Every learning goal later gets a goal image in the comic-like style of the
-   Mathematics and Physics goal images, without bling, after its unit is
-   accepted.
+   24b, 32, 34) get no building block of their own, and the four 2010
+   sessions without video stay out of scope. The course is cut into 37
+   building blocks, each with at most eight goals and its own closing task: a
+   vector arithmetic refresher and three parts that follow what the 2010
+   exams test. The course and each part have an opening; a block has none.
+   Each part ends with its connecting block (its integrating goals and the
+   part exam, the review lecture as material) and then its flashcard deck;
+   the blocks have no deck of their own. The final exam and Lecture 34 are
+   practice material at the course root. The order of the blocks (`after`,
+   B9) is derived from the requirements of their goals, and a part's
+   connecting block comes last. The [lecture map](curricula/US/MIT_OCW/18.06-aligned/lecture-map.md)
+   names the block of every lecture passage. The learner map draws the nested
+   units (issue #234). An integrating goal is one performance on one object
+   that needs atomic goals of at least two blocks and is assessed by no other
+   closing task; a part exam covers three to five of them. Every learning
+   goal later gets a goal image in the comic-like style of the Mathematics
+   and Physics goal images, without bling, after its block is accepted.
 5. **Automated tests of the interaction between plugin and backend.**
    Scripted learner scenarios run against the real MCP server with the
    cheapest suitable models of Claude, OpenAI or Gemini as the coach and
@@ -2804,13 +2890,27 @@ was submitted, deployed or published.
   its own instruction. A Marketplace installation of the earlier plugin is
   not updated: after the Marketplace update Claude Code reports it as not
   found, and the learner removes it and installs the new one. The Cockpit
-  keeps the plugin file as the one installation route until the Product
-  Owner decides on the Marketplace guide for this plugin
-  (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` is `false`, bound to
+  kept the plugin file as the one installation route until the Product
+  Owner decided on the Marketplace guide on 22 December 2026
+  (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED`, bound to
   `marketplaceUiSwitchAllowed` of the candidate's Marketplace lane), and it
-  tells a learner to remove the earlier plugin only while it shows the
+  told a learner to remove the earlier plugin only while it showed the
   current version. The publication API serves the current name from 1.2.0 on
   and nothing else.
+  On 22 December 2026 the Product Owner distinguished two routes for the
+  Claude plugin: the beta version through the SkillPilot Marketplace, which
+  updates an installed plugin automatically when it changes, and the
+  production route through Claude's directory, which is in preparation and
+  still lacks the MCP connector. The portal showed that day: plugin 1.2.2
+  "Published", connector "Needs changes" with a reviewer's note to address and
+  resubmit; this supersedes the plugin status and the open appeal of 10
+  December. Quickstart and Claude guide describe the beta route, with the
+  plugin file as the fallback. The same day he approved the Marketplace guide
+  for 1.2.2, so the app's installation page shows the Marketplace as the main
+  route from the next deployment on (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED`
+  is `true`; a later version needs its own approval). Installation texts name
+  only the current plugin and never its earlier name, because no users are
+  affected.
 - The same day he decided that `automated-coach-web-ui-e2e` is **open again in
   both dossiers**: the run of 28 November 2026 was made at the earlier
   endpoint with the plugin's earlier name, and the cutover touches what it
@@ -5005,12 +5105,18 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   comes before them, so they hang on the last unit and each earlier unit of a
   declared chain has one outgoing arrow. The rule closes no cycle of its own
   (a goal that a child unit needs is no closing goal). The order of own goals
-  is derived and no field stores it; decks get no place from their cards yet
-  and no rule draws an arrow to a deck. One pure function holds
+  is derived and no field stores it. A card deck needs the goals of its cards
+  (Product Owner, 19 December 2026: "Auch das Einbetten der Lernkartenstapel
+  muss generell gefixt werden"): on every board it stands on it follows the
+  nodes that hold them and is a closing goal only where no node but the
+  opening holds one. The learner map draws the order on every board, a stage
+  and the top level included (Product Owner, 19 December 2026); sections a
+  learning material binds and course units that do not cover their goals keep
+  their own arrows. One pure function holds
   the rule (`app/src/utils/boardOrder.ts`) for the validator, the learner map
   and the goal book, whose page order must be a linear extension of the order
-  on every board (`GBU-011`). For the Gymnasium the rule runs as a report only
-  (`npm --prefix app run report:board-order`). See Graph Definition §11.5.
+  on every board (`GBU-011`). For the Gymnasium the checks run as a report
+  only (`npm --prefix app run report:board-order`). See Graph Definition §11.5.
 - **Unit validator (12 November 2026).** `npm --prefix app run
   validate:learning-units` enforces R1, R3 and R4 plus the declaration rules
   fail-closed for every learning unit in the canonical landscapes and runs in
@@ -5244,24 +5350,25 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   units as solid declared arrows and no derived arrow that this order already
   implies, keeps the red backward mark for demand against it and the dashed
   derived arrow for demand between siblings without a declared order, and the
-  Linear Algebra course declares its order on every level (3 steps at the
-  root, 6 in Part I, 3 in Part II, 4 in Part III). The board of a course unit
+  Linear Algebra course declares its order on every level, derived from the
+  requirements of its goals. The board of a course unit
   draws exactly its modelled order (the order of a board, above): the
   declared order and the derived order between a child unit and an own goal of
   the parent as solid arrows, no arrow that follows from a longer path, the
-  closing goals on the last unit (Part I draws 13 arrows: six declared steps,
-  U6b to the three integrating goals, these to the part exam, the opening to
-  U1; in Part II "Measure areas and volumes" hangs on U10 and one arrow leaves
-  U9 "Determinants"), the opening's arrows on every board (since 2 December 2026 also on a board
-  without child units, to the goals nothing else precedes),
-  and no arrow by rule to a deck. The units an integrating goal draws on are
+  closing goals on the last unit, the opening's arrows on every board that
+  has one (also on a board without child units, to the goals nothing else
+  precedes; a block has no opening), and no arrow by rule to a deck. Part I
+  of the Linear Algebra course thus draws its 21 declared steps and one arrow
+  from the opening to its first block; in Part II the connecting block, whose
+  goal "Measure areas and volumes" needs the cofactor block, comes after the
+  last block, and one arrow leaves the cofactor block. The units an integrating goal draws on are
   on the rails of the selected goal. Gymnasium boards keep their arrows. An arrow that is alone on a side of a box leaves and enters
   at the middle of that side. Every arrow has its own two ports and its own
   route; an order that has no arrow (the units in their declared order, a
   parent's other goals behind its last unit) only fixes the layers of the
   layout and is never routed, because a route shared with a drawn arrow
   shows a connection that does not exist (`testLearnerUnitMapLayout.ts`
-  checks all 21 boards of the Linear Algebra course).
+  checks all 41 boards of the Linear Algebra course).
 
 
 - **Stage authority and normative precedence (15 November 2026).** The F7
@@ -6285,6 +6392,12 @@ Rules:
   English `us-linear-algebra-mit-1806-aligned`; the course tab opens the
   edition of the interface language. Its lecture passages print with their
   provider and licence and a derived notice that they are not part of the book.
+  A goal with an idea comic links it on its page (Product Owner, 18 December
+  2026), in the PDF and in the web view: the comic's title leads to its page
+  on skillpilot.com, a second link to its printable sheet, and the PDF prints
+  the page address; no comic image. The model carries it as `comic`, read
+  from the app's comic index in the book's language or else the comic's first
+  language, and the PDF check requires both links.
   A chapter introduction also lists the sectioned practice links of its unit's
   structure node, never a solution link: for the course its final review
   (Lecture 34 and the problems of the 2010 final exam). No printed link leads
@@ -6332,7 +6445,8 @@ milestone for whole learning units, including school curricula. On
 **17 December 2026** he divided it into two:
 [M8 for the map of a course and M9 for the learning in its blocks](docs/concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8).
 Both build on current M7 for the goals of the course. Linear Algebra pilots
-the criteria for a university course. A future award requires a central gate
+the criteria for a university course; its central award of M8 is described
+in the decision at the top, and an award of M9 requires a central gate
 covering all blocks of the course. Champion trial
 status continues to follow the independent rules below.
 
@@ -6480,7 +6594,9 @@ When an LLM/agent works on this repo, it should:
 * **Keep review evidence in the repository small** (rule of the agents since 26 November 2026):
   * In the repository: the overview, the decision and review records, the reviewer answers, the released task and image records and one compact binding list (path, SHA-256, role), each in one current version. No evidence file above 5 MiB and no evidence folder above 30 MiB without the approval of the agent who takes the package over.
   * Outside the repository, kept by their author with the SHA-256 named in the overview: full inventory tables, superseded snapshots, logs and whatever a script regenerates from the tree. The verification script stays in the repository and must pass.
-  * A branch that is handed over carries no large file in its history either. Whoever takes a branch over measures its added tree and its new blobs first. Evidence already on `main` is not rewritten.
+  * A branch that is handed over carries no large file in its history either. Whoever takes a branch over measures its added tree and its new blobs first.
+  * **Only what a running check reads stays** (Product Owner, 22 December 2026). An input of a running check is immutable; Git history is enough for everything else, so protocols, candidates, copies and superseded states may be deleted from `main`. This replaces the sentence that evidence on `main` is not rewritten. Published contracts and releases under `contracts/` stay untouched, as do the source folders that `scripts/deploy.sh` copies into the app (`docs/whitepaper`, `docs/comic1` to `docs/comic3`, `docs/quickstart`, `curricula/**/visualizations`). A deletion needs its list approved by the Product Owner and a complete CI run without the files.
+  * `scripts/check_review_evidence_inflow.py` holds new files in the review folders (`goal-evidence`, `goal-visualization-review`, `goal-description-review`, `qa-artifacts`) to this rule: a register, config or script outside these folders names the file, or a changed file named there does. The review tools still write their complete folders; `goal-description-review/.gitignore` keeps the by-products out of a commit.
 
 * **Leave production and the run's files alone while the coach web test runs** (rule since 28 November 2026):
   * `node scripts/claude_coach_web_e2e.mjs run` judges the coach through claude.ai against production. A run is valid only while one build answers throughout. Deployments spoiled two complete runs: `2026-11-27T16-06-51.819Z`, and `2026-11-28T03-52-18.153Z`, which began four minutes after the merge of #242.

@@ -1,0 +1,1384 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "33f4fdbc-a4f6-5668-989f-385f57232e08",
+  "label": "u2-inverses",
+  "title": "Rechengesetze und inverse Matrizen",
+  "taskId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+  "contentSha256": "sha256:c1fc27dbebe413d6912636c7d1f828abab24e866ce600facec3de9593939dc66",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "046830596e933590a02a516ab2bf1b6c58305e05",
+    "backendBuild": "046830596e933590a02a516ab2bf1b6c58305e05",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:18d1f04e8b2fd21d684d01464789832fc3f2b2178318ffeb40dba1c4fc0e9faa",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+          "turn": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+          "turn": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "stoppedAtGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        13,
+        14
+      ],
+      "presentedInTurn": 13,
+      "taskCoverage": 1,
+      "handedInTurn": 14,
+      "evaluatedInTurn": 14,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        14
+      ],
+      "earnedPoints": 15,
+      "maxPoints": 15,
+      "passingPoints": 12,
+      "passed": true,
+      "savedInTurn": 14,
+      "receipt": {
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "taskRevision": "sha256:0e9f42738e6e00bae734c60707d800fdad07675dc247798ea44a24eb47f36c46",
+        "rubricRevision": "sha256:bd61b181fd5131a218c046207d276902ee829fb9c1de1eb3bc9ffa8cd69a4ecb",
+        "fingerprint": "sha256:0af40a8688e8e978b638d50310ccd3024fae73dbebe8a0c8e353530eb312d68b",
+        "passedAt": "2026-12-21T09:08:16.203351Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        15,
+        16,
+        17
+      ],
+      "nextGoalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 3,
+      "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 7,
+      "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 12,
+      "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 16,
+      "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "focusGoalIds": [
+        "33f4fdbc-a4f6-5668-989f-385f57232e08"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "d78472df-ce6a-5946-a9e8-b03ab6f81082": false,
+        "abab02f7-cb47-594a-b28c-ba6186ffbd77": false,
+        "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": false
+      },
+      "closingTask": {
+        "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "focusGoalIds": [
+        "33f4fdbc-a4f6-5668-989f-385f57232e08"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "d78472df-ce6a-5946-a9e8-b03ab6f81082": true,
+        "abab02f7-cb47-594a-b28c-ba6186ffbd77": true,
+        "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": false
+      },
+      "closingTask": {
+        "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "focusGoalIds": [
+        "33f4fdbc-a4f6-5668-989f-385f57232e08"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "d78472df-ce6a-5946-a9e8-b03ab6f81082": true,
+        "abab02f7-cb47-594a-b28c-ba6186ffbd77": true,
+        "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": false
+      },
+      "closingTask": {
+        "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+      "focusGoalIds": [
+        "93009908-73e0-50ad-823b-4ba5ed0d465c"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "d78472df-ce6a-5946-a9e8-b03ab6f81082": true,
+        "abab02f7-cb47-594a-b28c-ba6186ffbd77": true,
+        "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": true
+      },
+      "closingTask": {
+        "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 15,
+            "maxPoints": 15,
+            "passingPoints": 12,
+            "taskRevision": "sha256:0e9f42738e6e00bae734c60707d800fdad07675dc247798ea44a24eb47f36c46",
+            "rubricRevision": "sha256:bd61b181fd5131a218c046207d276902ee829fb9c1de1eb3bc9ffa8cd69a4ecb",
+            "fingerprint": "sha256:0af40a8688e8e978b638d50310ccd3024fae73dbebe8a0c8e353530eb312d68b",
+            "passedAt": "2026-12-21T09:08:16.203351Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "6a22806c-baa3-59ac-ad55-229aedc63a4f": "Abschlussaufgabe · Rechengesetze und inverse Matrizen",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "7fdb7995-b18f-5e6f-9bc2-b20a63181b24": "Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I",
+    "630c42c7-64d5-56eb-9f17-3071cc31cdb9": "Abschlussaufgabe · Was die Elimination zeigt",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "2110ccc4-c980-5557-8ed4-ae8c058f107d": "Matrizen blockweise multiplizieren",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist"
+  },
+  "cost": {
+    "coachUsd": 1.996,
+    "learnerUsd": 0.7424,
+    "totalUsd": 2.7384
+  },
+  "durationSeconds": 322,
+  "startedAt": "2026-12-21T09:04:10.861Z",
+  "finishedAt": "2026-12-21T09:09:32.389Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die Rechengesetze der Matrizenmultiplikation anwenden\n\nKurz zur Einordnung: Einen einzelnen Eintrag eines Matrizenprodukts kannst du schon berechnen (Zeile mal Spalte). Jetzt geht es um die **Regeln** für ganze Produkte:\n\n- **Reihenfolge zählt:** $AB$ und $BA$ können verschieden sein. Matrizenmultiplikation ist also *nicht* kommutativ.\n- **Klammern dürfen wandern:** $(AB)C = A(BC)$. Das ist das Assoziativgesetz, solange die Reihenfolge der Faktoren gleich bleibt.\n- **Einheitsmatrix:** $I$ hat Einsen auf der Diagonale und sonst Nullen. Es gilt $AI = IA = A$.\n\nFalls du an diesem Ziel schon einmal gearbeitet hast: Sag mir kurz, was du davon schon gelöst hast. Dann knüpfen wir dort an.\n\n**Erste Aufgabe zum Einstieg:**\n\n$$\nA = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\n$$\n\n1. Berechne $AB$ und $BA$. Sind sie gleich?\n2. Was kommt bei $A \\cdot I$ heraus, wenn $I$ die $2\\times 2$-Einheitsmatrix ist? Begründe kurz, warum.\n\nDu kannst auch erst einmal raten, was rauskommt. Wenn du lieber zuerst eine ausführlichere Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 15.5
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe noch nicht an diesem Ziel gearbeitet, das ist mein Einstieg. Hier mein Rechenweg:\n\n**1. AB und BA**\n\nAB, Zeile mal Spalte:\n- Eintrag (1,1): 1·0 + 2·1 = 2\n- Eintrag (1,2): 1·1 + 2·0 = 1\n- Eintrag (2,1): 0·0 + 1·1 = 1\n- Eintrag (2,2): 0·1 + 1·0 = 0\n\n$$AB = \\begin{bmatrix} 2 & 1 \\\\ 1 & 0 \\end{bmatrix}$$\n\nBA:\n- Eintrag (1,1): 0·1 + 1·0 = 0\n- Eintrag (1,2): 0·2 + 1·1 = 1\n- Eintrag (2,1): 1·1 + 0·0 = 1\n- Eintrag (2,2): 1·2 + 0·1 = 2\n\n$$BA = \\begin{bmatrix} 0 & 1 \\\\ 1 & 2 \\end{bmatrix}$$\n\nDie beiden Produkte sind nicht gleich, zum Beispiel ist der Eintrag (1,1) einmal 2 und einmal 0. Also ist AB ≠ BA.\n\nMein Eindruck: Multiplikation mit B von rechts vertauscht die Spalten von A. Von links vertauscht sie die Zeilen. Das würde erklären, warum die Ergebnisse verschieden sind.\n\n**2. A · I**\n\n$$A\\cdot I = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$$\n\n- Eintrag (1,1): 1·1 + 2·0 = 1\n- Eintrag (1,2): 1·0 + 2·1 = 2\n- Eintrag (2,1): 0·1 + 1·0 = 0\n- Eintrag (2,2): 0·0 + 1·1 = 1\n\nEs kommt wieder A heraus.\n\nBegründung: Die Spalten von I haben jeweils nur eine 1 und sonst Nullen. Beim Zeile-mal-Spalte-Rechnen bleibt deshalb nur ein Eintrag der Zeile von A übrig, alle anderen werden mit 0 multipliziert. Dadurch wird die j-te Spalte von A genau an die j-te Stelle kopiert, und es gilt A·I = A.\n\nStimmt das so? Danach würde ich gern mit dem Assoziativgesetz weitermachen.",
+      "coach": [
+        "Ja, das stimmt alles:\n\n- **AB und BA:** Alle acht Einträge sind richtig. Als Gegenbeispiel reicht ein Eintrag, der sich unterscheidet, und das hast du sauber gezeigt.\n- **Deine Beobachtung zu B** ist genau richtig. $B$ ist eine Vertauschungsmatrix (Permutationsmatrix). Von rechts vertauscht sie die Spalten von $A$, von links die Zeilen. Das ist ein guter Weg, um zu verstehen, *warum* $AB \\neq BA$.\n- **$A \\cdot I = A$:** Rechnung und Begründung stimmen. Jede Spalte von $I$ greift genau eine Spalte von $A$ heraus.\n\nDamit ist diese Aufgabe gelöst. Für dieses Lernziel fehlen noch das Assoziativgesetz und die Frage, welche Formate entstehen, wenn man die Reihenfolge vertauscht. Zuletzt kommt noch, wann zwei konkrete Matrizen doch vertauschbar sind.\n\n**Zum Assoziativgesetz:** Bei $ABC$ darfst du wählen, ob du zuerst $AB$ oder zuerst $BC$ ausrechnest:\n$$(AB)C = A(BC)$$\nDie Reihenfolge $A, B, C$ bleibt dabei gleich, nur die Klammern verschieben sich. Das ist praktisch, weil eine Klammerung oft viel weniger Rechenarbeit braucht.\n\n**Neue Aufgabe:**\n\n$$\nA = \\begin{bmatrix} 1 & 2 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix}, \\qquad C = \\begin{bmatrix} 3 \\\\ 1 \\end{bmatrix}\n$$\n\n1. Berechne $(AB)C$ und $A(BC)$. Gib dabei jeweils auch das Format der Zwischenergebnisse $AB$ und $BC$ an.\n2. $M$ ist eine $2\\times 3$-Matrix und $N$ eine $3\\times 2$-Matrix. Sind $MN$ und $NM$ beide definiert? Welches Format haben sie? Was folgt daraus für die Frage, ob $MN = NM$ gelten kann?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 13.7,
+        "learner": 11
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. (AB)C und A(BC)**\n\nA ist 1×2, B ist 2×2, C ist 2×1.\n\nAB (Format 1×2):\n- Eintrag (1,1): 1·1 + 2·1 = 3\n- Eintrag (1,2): 1·0 + 2·1 = 2\n\nAB = [3 2]\n\n(AB)C (Format 1×1): 3·3 + 2·1 = 11\n\nBC (Format 2×1):\n- Eintrag (1,1): 1·3 + 0·1 = 3\n- Eintrag (2,1): 1·3 + 1·1 = 4\n\nBC = [3; 4] (Spalte mit 3 und 4)\n\nA(BC) (Format 1×1): 1·3 + 2·4 = 11\n\nBeide Wege ergeben 11, das Assoziativgesetz passt also. Beim Zwischenergebnis war AB eine 1×2-Matrix und BC eine 2×1-Matrix, die Formate sind verschieden, trotzdem kommt am Ende dasselbe heraus.\n\n**2. M (2×3) und N (3×2)**\n\n- MN: (2×3)·(3×2). Die inneren Zahlen 3 und 3 passen, also ist MN definiert und hat das Format 2×2.\n- NM: (3×2)·(2×3). Die inneren Zahlen 2 und 2 passen, also ist NM definiert und hat das Format 3×3.\n\nBeide Produkte sind definiert, aber MN ist 2×2 und NM ist 3×3. Matrizen mit verschiedenem Format können nicht gleich sein, also kann MN = NM nie gelten, egal welche Einträge M und N haben.\n\nStimmt das so? Danach würde ich gern mit der letzten Frage weitermachen, wann zwei konkrete Matrizen doch vertauschbar sind.",
+      "coach": [
+        "Ja, alles richtig:\n\n- **Teil 1:** Formate, Zwischenergebnisse und beide Ergebnisse stimmen. Gut beobachtet: Die Zwischenergebnisse $AB$ (1×2) und $BC$ (2×1) sind ganz verschieden, das Endergebnis ist trotzdem dasselbe. Genau das sagt das Assoziativgesetz.\n- **Teil 2:** Du hast es genau richtig begründet. Beide Produkte sind definiert, aber 2×2 und 3×3 können nie gleich sein.\n\nDamit ist auch diese Aufgabe gelöst. Jetzt fehlt nur noch die letzte Frage.\n\n**Wann sind zwei Matrizen doch vertauschbar?** Ein nützliches Werkzeug dafür sind **Diagonalmatrizen**. Sie haben nur auf der Diagonale Einträge, sonst Nullen. Wie bei deiner Vertauschungsmatrix kommt es auf die Seite an:\n- $D$ **von links** ($DH$) skaliert die **Zeilen** von $H$.\n- $D$ **von rechts** ($HD$) skaliert die **Spalten** von $H$.\n\nEin Beispiel mit anderen Zahlen als in deiner Aufgabe: Für $D = \\begin{bmatrix} 5 & 0 \\\\ 0 & 1 \\end{bmatrix}$ wird bei $DH$ die erste Zeile von $H$ mit 5 multipliziert. Bei $HD$ wird stattdessen die erste Spalte mit 5 multipliziert.\n\n**Aufgabe:**\n\n$$\nD = \\begin{bmatrix} 3 & 0 \\\\ 0 & 1 \\end{bmatrix}, \\qquad H = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\n$$\n\n1. Berechne $DH$ und $HD$ allgemein.\n2. Für welche $a, b, c, d$ gilt $DH = HD$? Begründe Eintrag für Eintrag.\n3. Gib eine konkrete Matrix $H$ an, für die $DH = HD$ gilt und deren Diagonaleinträge $a$ und $d$ verschieden sind."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 8.7,
+        "learner": 6.1
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. DH und HD allgemein**\n\nDH, Zeile mal Spalte:\n- (1,1): 3·a + 0·c = 3a\n- (1,2): 3·b + 0·d = 3b\n- (2,1): 0·a + 1·c = c\n- (2,2): 0·b + 1·d = d\n\n$$DH = \\begin{bmatrix} 3a & 3b \\\\ c & d \\end{bmatrix}$$\n\nHD:\n- (1,1): a·3 + b·0 = 3a\n- (1,2): a·0 + b·1 = b\n- (2,1): c·3 + d·0 = 3c\n- (2,2): c·0 + d·1 = d\n\n$$HD = \\begin{bmatrix} 3a & b \\\\ 3c & d \\end{bmatrix}$$\n\nDas passt zu deiner Regel: Bei DH wird die erste Zeile mit 3 multipliziert, bei HD die erste Spalte.\n\n**2. Wann gilt DH = HD?**\n\nEintrag für Eintrag:\n- (1,1): 3a = 3a gilt immer.\n- (1,2): 3b = b, also 2b = 0, also b = 0.\n- (2,1): c = 3c, also 2c = 0, also c = 0.\n- (2,2): d = d gilt immer.\n\nAlso gilt DH = HD genau dann, wenn b = 0 und c = 0 ist. a und d sind beliebig. H muss also selbst eine Diagonalmatrix sein.\n\n**3. Konkretes Beispiel**\n\n$$H = \\begin{bmatrix} 2 & 0 \\\\ 0 & 7 \\end{bmatrix}$$\n\nProbe:\nDH = [[3·2, 0], [0, 7]] = [[6, 0], [0, 7]]\nHD = [[2·3, 0], [0, 7·1]] = [[6, 0], [0, 7]]\n\nBeide sind gleich, und a = 2 ≠ d = 7.\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles richtig. Deine Rechnung ist vollständig und sauber begründet:\n\n- **$DH$ und $HD$** sind beide korrekt. Du hast auch erkannt, wie die Regel dahinter wirkt: Bei $DH$ wird eine Zeile skaliert, bei $HD$ eine Spalte.\n- **Bedingung:** Du hast sie Eintrag für Eintrag hergeleitet und kommst richtig auf $b = c = 0$, mit $a$ und $d$ beliebig.\n- **Beispiel mit $a \\neq d$** samt Probe: passt genau.\n\nÜber die drei Aufgaben hast du alles gezeigt, was zu diesem Lernziel gehört:\n- ein Gegenbeispiel für $AB \\neq BA$,\n- das Umklammern mit $(AB)C = A(BC)$,\n- das Rechnen mit der Einheitsmatrix,\n- verschiedene Formate bei vertauschter Reihenfolge,\n- den Fall, in dem zwei Matrizen doch vertauschbar sind.\n\n**Dieses Lernziel ist damit aus meiner Sicht gemeistert und gespeichert.** Glückwunsch zu diesem starken Einstieg!\n\nAls Nächstes ist 1 Lernkarte aus dieser Lerneinheit fällig. Danach geht es mit dem nächsten Thema weiter: „Entscheiden, ob eine quadratische Matrix invertierbar ist“.\n\nWollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 8.5,
+        "learner": 6.2
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das war verständlich. Ja, ich möchte gern weitermachen, zuerst mit der fälligen Lernkarte und danach mit dem Thema „Entscheiden, ob eine quadratische Matrix invertierbar ist“.",
+      "coach": [
+        "Die Lernkarte ist bereit. In dieser Lerneinheit ist 1 Karte fällig. Du übst sie in der Lernkarten-Ansicht und bewertest dich dort selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann machen wir mit „Entscheiden, ob eine quadratische Matrix invertierbar ist“ weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "33f4fdbc-a4f6-5668-989f-385f57232e08",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 5.3,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Jetzt würde ich gern mit dem Thema „Entscheiden, ob eine quadratische Matrix invertierbar ist“ weitermachen. Du kannst gern mit einer ersten Erklärung oder Aufgabe starten.",
+      "coach": [
+        "Dein aktives Lernziel: Entscheiden, ob eine quadratische Matrix invertierbar ist\n\n**Was ist eine Inverse?** Eine quadratische Matrix $A$ heißt **invertierbar** (auch *regulär*), wenn es eine Matrix $A^{-1}$ gibt mit\n$$A^{-1}A = I.$$\nBei quadratischen Matrizen gilt dann automatisch auch $AA^{-1} = I$. Anschaulich macht $A^{-1}$ also rückgängig, was $A$ mit einem Vektor tut.\n\n**Woran scheitert das?** Angenommen, es gibt einen Vektor $\\mathbf{x} \\neq \\mathbf{0}$ mit $A\\mathbf{x} = \\mathbf{0}$. Dann kann $A$ keine Inverse haben. Sonst würde folgen:\n$$\\mathbf{x} = I\\mathbf{x} = A^{-1}A\\mathbf{x} = A^{-1}\\mathbf{0} = \\mathbf{0},$$\nund das ist ein Widerspruch. $A$ schickt dann zwei verschiedene Vektoren ($\\mathbf{x}$ und $\\mathbf{0}$) auf dasselbe Ergebnis, und das lässt sich nicht eindeutig rückgängig machen. Eine solche Matrix heißt **singulär**.\n\n**Wie entscheidet man es praktisch?** Mit Elimination:\n- **$n$ Pivots** (bei einer $n\\times n$-Matrix): Beim Rückwärtseinsetzen ist jede Unbekannte festgelegt, und $A$ ist invertierbar.\n- **Ein Pivot fehlt:** $A\\mathbf{x} = \\mathbf{0}$ hat eine freie Variable und damit eine Lösung $\\mathbf{x} \\neq \\mathbf{0}$. $A$ ist dann singulär.\n\n**Aufgabe:**\n\n1. Erkläre in eigenen Worten, was die Inverse einer quadratischen Matrix ist.\n2. Gegeben ist $A = \\begin{bmatrix} 1 & 3 \\\\ 2 & 6 \\end{bmatrix}$. Finde einen Vektor $\\mathbf{x} \\neq \\mathbf{0}$ mit $A\\mathbf{x} = \\mathbf{0}$. Begründe damit, dass $A$ keine Inverse hat.\n3. Gegeben ist $C = \\begin{bmatrix} 3 & 1 \\\\ 6 & t \\end{bmatrix}$ mit einer Zahl $t$. Führe die Elimination durch: Welcher Eintrag steht an der zweiten Pivotstelle? Für welches $t$ ist $C$ singulär, und für welche $t$ ist $C$ invertierbar? Gib für den singulären Fall einen Vektor $\\mathbf{x} \\neq \\mathbf{0}$ mit $C\\mathbf{x} = \\mathbf{0}$ an."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 14.4,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Was ist die Inverse?**\n\nDie Inverse A⁻¹ einer quadratischen Matrix A macht rückgängig, was A mit einem Vektor tut. Es gilt A⁻¹A = I (und bei quadratischen Matrizen auch AA⁻¹ = I). Wenn A einen Vektor x auf b abbildet, bringt A⁻¹ ihn von b wieder zu x zurück.\n\n**2. A = [[1, 3], [2, 6]]**\n\nIch suche x = (x₁, x₂) mit Ax = 0:\n- Zeile 1: x₁ + 3x₂ = 0\n- Zeile 2: 2x₁ + 6x₂ = 0 (das ist das Doppelte von Zeile 1, also keine neue Bedingung)\n\nIch wähle x₂ = 1, dann ist x₁ = −3, also x = (−3, 1).\n\nProbe:\n- 1·(−3) + 3·1 = 0\n- 2·(−3) + 6·1 = 0\n\nAlso Ax = 0 mit x ≠ 0. Hätte A eine Inverse, dann würde gelten x = A⁻¹Ax = A⁻¹0 = 0. Das ist ein Widerspruch zu x ≠ 0. Also hat A keine Inverse, A ist singulär.\n\n**3. C = [[3, 1], [6, t]]**\n\nElimination: Das erste Pivot ist 3. Ich ziehe das 2-Fache von Zeile 1 von Zeile 2 ab:\n- (6, t) − 2·(3, 1) = (0, t − 2)\n\nDanach steht da [[3, 1], [0, t − 2]]. Das zweite Pivot ist also **t − 2**.\n\n- Für **t = 2** fehlt das zweite Pivot, C ist singulär.\n- Für **t ≠ 2** gibt es 2 Pivots, C ist invertierbar.\n\nVektor im singulären Fall (t = 2): C = [[3, 1], [6, 2]]. Aus 3x₁ + x₂ = 0 folgt x₂ = −3x₁. Mit x₁ = 1 ist x = (1, −3).\n\nProbe:\n- 3·1 + 1·(−3) = 0\n- 6·1 + 2·(−3) = 0\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles richtig:\n\n- **Teil 1:** Deine Erklärung stimmt. Das Bild „$A$ bringt $\\mathbf{x}$ zu $\\mathbf{b}$, und $A^{-1}$ bringt $\\mathbf{b}$ zurück zu $\\mathbf{x}$“ trifft es gut.\n- **Teil 2:** Dein Vektor $\\mathbf{x} = (-3, 1)$ stimmt, und die Probe passt. Den Widerspruch $\\mathbf{x} = A^{-1}A\\mathbf{x} = \\mathbf{0}$ hast du richtig selbst hergeleitet.\n- **Teil 3:** Elimination, zweites Pivot $t-2$, die Fallunterscheidung und der Vektor $(1, -3)$ im singulären Fall sind alle korrekt.\n\nDamit ist diese Aufgabe gelöst. Für dieses Lernziel fehlt noch eine Sache: was Invertierbarkeit für das **Lösen von Gleichungssystemen** bedeutet.\n\nWenn $A$ invertierbar ist, hat $A\\mathbf{x} = \\mathbf{b}$ für **jede** rechte Seite $\\mathbf{b}$ eine Lösung, und zwar **genau eine**. Beides lässt sich mit $A^{-1}$ kurz begründen. Das ist deine nächste Aufgabe.\n\n**Aufgabe:**\n\nGegeben sind\n$$\nA = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}, \\qquad M = \\begin{bmatrix} 1 & -1 \\\\ -1 & 2 \\end{bmatrix}.\n$$\n\n1. Prüfe durch Rechnen, dass $M$ die Inverse von $A$ ist, also $MA = I$.\n2. Löse $A\\mathbf{x} = \\mathbf{b}$ für $\\mathbf{b} = (3, 2)$ mithilfe von $M$ und mach die Probe.\n3. Allgemein: $A$ ist eine invertierbare Matrix und $\\mathbf{b}$ irgendein Vektor. Begründe mit den Rechengesetzen,\n   - (a) dass $\\mathbf{x} = A^{-1}\\mathbf{b}$ immer eine Lösung von $A\\mathbf{x} = \\mathbf{b}$ ist, und\n   - (b) dass es keine andere Lösung gibt. Nimm dazu an, $\\mathbf{y}$ ist irgendeine Lösung, und zeige $\\mathbf{y} = A^{-1}\\mathbf{b}$."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.8,
+        "learner": 7
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. MA = I prüfen**\n\nM·A mit M = [[1, −1], [−1, 2]] und A = [[2, 1], [1, 1]]:\n- (1,1): 1·2 + (−1)·1 = 1\n- (1,2): 1·1 + (−1)·1 = 0\n- (2,1): (−1)·2 + 2·1 = 0\n- (2,2): (−1)·1 + 2·1 = 1\n\nAlso MA = [[1, 0], [0, 1]] = I. Damit ist M = A⁻¹.\n\n**2. Ax = b für b = (3, 2)**\n\nx = Mb:\n- x₁ = 1·3 + (−1)·2 = 1\n- x₂ = (−1)·3 + 2·2 = 1\n\nAlso x = (1, 1).\n\nProbe:\n- Zeile 1: 2·1 + 1·1 = 3\n- Zeile 2: 1·1 + 1·1 = 2\n\nDas ergibt b = (3, 2). Passt.\n\n**3. Allgemein**\n\n(a) Existenz: Setze x = A⁻¹b. Dann gilt\nAx = A(A⁻¹b) = (AA⁻¹)b = Ib = b.\nDabei benutze ich das Assoziativgesetz und AA⁻¹ = I (bei quadratischen Matrizen). Also ist x eine Lösung.\n\n(b) Eindeutigkeit: Sei y irgendeine Lösung, also Ay = b. Multipliziere von links mit A⁻¹:\nA⁻¹(Ay) = A⁻¹b.\nMit dem Assoziativgesetz ist die linke Seite (A⁻¹A)y = Iy = y. Also y = A⁻¹b.\nJede Lösung ist damit gleich A⁻¹b, es gibt also genau eine Lösung.\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles stimmt, und du hast es sauber gezeigt:\n\n- **$MA = I$:** Alle vier Einträge sind richtig berechnet. $M$ ist damit tatsächlich $A^{-1}$.\n- **$\\mathbf{x} = M\\mathbf{b} = (1, 1)$:** Das Ergebnis stimmt, und die Probe ergibt genau $(3, 2)$.\n- **Existenz und Eindeutigkeit:** Beide Begründungen sind vollständig. Du hast auch genau angegeben, wo das Assoziativgesetz und $AA^{-1} = I$ bzw. $A^{-1}A = I$ gebraucht werden. Das ist eine schöne Verbindung zum vorigen Lernziel.\n\nInsgesamt hast du gezeigt, was eine Inverse ist, wie ein Vektor $\\mathbf{x} \\neq \\mathbf{0}$ mit $A\\mathbf{x} = \\mathbf{0}$ eine Inverse ausschließt und wie die Pivots bei der Elimination über die Invertierbarkeit entscheiden, auch mit einem Parameter. Außerdem hast du begründet, dass ein invertierbares $A$ für jedes $\\mathbf{b}$ genau eine Lösung liefert. **Dieses Lernziel ist damit aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes ist wieder 1 Lernkarte aus dieser Lerneinheit fällig. Danach folgt das Thema „Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen“. Damit lernst du, wie man eine Inverse wie $M$ selbst ausrechnet.\n\nSollen wir so weitermachen, oder hast du noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.4,
+        "learner": 6.3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, für heute machen wir hier Schluss. Du hast heute zwei Lernziele gemeistert, und beide sind gespeichert. Gute Arbeit!\n\nFür das nächste Mal startest du auf skillpilot.com einfach wieder mit „Lernen starten“. Bis dann!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.4
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Bevor wir weitermachen: In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben. Sag Bescheid, wenn du fertig bist, dann geht es mit deinem Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "33f4fdbc-a4f6-5668-989f-385f57232e08",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 11.3
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Jetzt würde ich gern mit dem Thema „Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen“ weitermachen. Du kannst gern mit einer ersten Erklärung oder Aufgabe starten.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen\n\n**Die Idee**\n\nGesucht ist $A^{-1}$, also die Matrix mit $AA^{-1} = I$. Betrachte das spaltenweise: Spalte $j$ von $A^{-1}$ ist die Lösung von $A\\mathbf{x} = \\mathbf{e}_j$, wobei $\\mathbf{e}_j$ die $j$-te Spalte von $I$ ist. Du musst also $n$ Gleichungssysteme mit derselben Matrix $A$ lösen. Gauß-Jordan erledigt alle auf einmal: Du schreibst alle rechten Seiten nebeneinander als $[\\,A \\mid I\\,]$.\n\n**Das Verfahren in drei Schritten**\n\n1. **Nach unten eliminieren**, bis links eine obere Dreiecksmatrix steht.\n2. **Nach oben eliminieren**, bis über jedem Pivot eine Null steht.\n3. **Jede Zeile durch ihr Pivot teilen.**\n\nWenn links $I$ steht, kannst du rechts $A^{-1}$ ablesen. Wichtig: Jede Zeilenoperation gilt immer für die **ganze** Zeile, also auch für die rechte Hälfte.\n\n**Beispiel:** $A = \\begin{bmatrix} 1 & -2 \\\\ 3 & -5 \\end{bmatrix}$\n\n$$\n\\left[\\begin{array}{cc|cc} 1 & -2 & 1 & 0 \\\\ 3 & -5 & 0 & 1 \\end{array}\\right]\n\\xrightarrow{Z_2 - 3Z_1}\n\\left[\\begin{array}{cc|cc} 1 & -2 & 1 & 0 \\\\ 0 & 1 & -3 & 1 \\end{array}\\right]\n\\xrightarrow{Z_1 + 2Z_2}\n\\left[\\begin{array}{cc|cc} 1 & 0 & -5 & 2 \\\\ 0 & 1 & -3 & 1 \\end{array}\\right]\n$$\n\nBeide Pivots sind schon 1, also musst du nichts teilen. Damit ist $A^{-1} = \\begin{bmatrix} -5 & 2 \\\\ -3 & 1 \\end{bmatrix}$.\n\n**Probe:** Multipliziere $A \\cdot A^{-1}$, dann muss $I$ herauskommen. Zum Beispiel ergibt die erste Zeile von $A$ mal die erste Spalte von $A^{-1}$: $1\\cdot(-5) + (-2)\\cdot(-3) = 1$ ✓\n\n---\n\n**Deine Aufgabe**\n\nBerechne mit dem Gauß-Jordan-Verfahren die Inverse von\n\n$$\nB = \\begin{bmatrix} 2 & 1 \\\\ 6 & 4 \\end{bmatrix}.\n$$\n\n- Schreib jeden Schritt mit $[\\,B \\mid I\\,]$ auf und gib jeweils die Zeilenoperation an.\n- Achte darauf: Hier ist nicht jedes Pivot 1.\n- Prüfe dein Ergebnis zum Schluss, indem du $B \\cdot B^{-1}$ ausrechnest.\n\nWenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 16.6,
+        "learner": 4.2
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Gauß-Jordan für B = [[2, 1], [6, 4]]**\n\nStart:\n$$\\left[\\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\\\ 6 & 4 & 0 & 1 \\end{array}\\right]$$\n\n**Schritt 1:** Z₂ − 3·Z₁ (nach unten eliminieren)\n- (6, 4 | 0, 1) − 3·(2, 1 | 1, 0) = (0, 1 | −3, 1)\n\n$$\\left[\\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\\\ 0 & 1 & -3 & 1 \\end{array}\\right]$$\n\n**Schritt 2:** Z₁ − Z₂ (nach oben eliminieren)\n- (2, 1 | 1, 0) − (0, 1 | −3, 1) = (2, 0 | 4, −1)\n\n$$\\left[\\begin{array}{cc|cc} 2 & 0 & 4 & -1 \\\\ 0 & 1 & -3 & 1 \\end{array}\\right]$$\n\n**Schritt 3:** Z₁ : 2 (Pivot zu 1 machen)\n- (2, 0 | 4, −1) : 2 = (1, 0 | 2, −1/2)\n\n$$\\left[\\begin{array}{cc|cc} 1 & 0 & 2 & -\\tfrac12 \\\\ 0 & 1 & -3 & 1 \\end{array}\\right]$$\n\nAlso\n$$B^{-1} = \\begin{bmatrix} 2 & -\\tfrac12 \\\\ -3 & 1 \\end{bmatrix}.$$\n\n**Probe: B · B⁻¹**\n- (1,1): 2·2 + 1·(−3) = 4 − 3 = 1\n- (1,2): 2·(−1/2) + 1·1 = −1 + 1 = 0\n- (2,1): 6·2 + 4·(−3) = 12 − 12 = 0\n- (2,2): 6·(−1/2) + 4·1 = −3 + 4 = 1\n\nEs kommt I heraus, das Ergebnis stimmt also.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles. Du hast sauber gerechnet:\n\n- **Nach unten eliminiert:** $Z_2 - 3Z_1$, und zwar auf der ganzen Zeile, also auch rechts.\n- **Nach oben eliminiert:** $Z_1 - Z_2$ macht den Eintrag über dem zweiten Pivot zu null.\n- **Durch das Pivot geteilt:** Das Pivot 2 in Zeile 1 hast du richtig zu 1 gemacht, und zwar auch hier auf der ganzen Zeile.\n- **Probe:** Alle vier Einträge von $B \\cdot B^{-1}$ hast du ausgerechnet, und es kommt genau $I$ heraus.\n\n$B^{-1} = \\begin{bmatrix} 2 & -\\tfrac12 \\\\ -3 & 1 \\end{bmatrix}$ ist korrekt. Damit hast du das Lernziel **„Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen“** gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes ist in dieser Einheit wieder 1 Lernkarte fällig. Danach kommt die **Abschlussaufgabe · Rechengesetze und inverse Matrizen**.\n\nWollen wir weitermachen, oder hast du vorher noch Fragen zu Gauß-Jordan?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "6a22806c-baa3-59ac-ad55-229aedc63a4f"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 13.1,
+        "learner": 6.3
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das war verständlich. Ja, ich möchte gern weitermachen, zuerst mit der fälligen Lernkarte und danach mit der Abschlussaufgabe „Rechengesetze und inverse Matrizen“.",
+      "coach": [
+        "In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben. Sag Bescheid, wenn du fertig bist, dann starten wir die Abschlussaufgabe „Rechengesetze und inverse Matrizen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "33f4fdbc-a4f6-5668-989f-385f57232e08",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Jetzt würde ich gern mit der Abschlussaufgabe „Rechengesetze und inverse Matrizen“ weitermachen. Du kannst gern damit starten.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Rechengesetze und inverse Matrizen\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst am Ende alles zusammen ab. Vorher prüfe oder bespreche ich nichts. Du kannst insgesamt **15 Punkte** erreichen. Es gibt keine Zeitvorgabe.\n\n---\n\n**1.** Gegeben sind\n\n$$\nH = \\begin{bmatrix} 1 & s \\\\ 0 & 2 \\end{bmatrix}, \\qquad G = \\begin{bmatrix} 3 & 0 \\\\ 0 & 1 \\end{bmatrix}\n$$\n\n**(a)** Berechne $HG$ und $GH$. Begründe durch Vergleich, für welche reellen Zahlen $s$ sie übereinstimmen.\n\n**(b)** Gegeben sind nun beliebige Matrizen $C$ vom Format $2 \\times 3$ und $F$ vom Format $3 \\times 2$ mit $CF = G$. Gesucht ist eine Matrix $B$, die beide Gleichungen zugleich erfüllt:\n\n$$\nBF = FH, \\qquad CB = HC\n$$\n\nWelche Formate haben $CF$, $FC$ und $B$? Bestimme alle $s$, für die es eine solche Matrix $B$ gibt, und begründe, warum alle anderen Werte ausscheiden. Gib für jeden möglichen Wert eine Formel für ein passendes $B$ aus den gegebenen Matrizen an und zeige, dass sie beide Gleichungen für jedes solche Paar $C, F$ erfüllt.\n\n**2.** Die Aufgaben 2 und 3 verwenden\n\n$$\nM = \\begin{bmatrix} 1 & 2 & 0 \\\\ 0 & 1 & 1 \\\\ 2 & t & 1 \\end{bmatrix}\n$$\n\nEliminiere und bestimme den Eintrag an der dritten Pivotstelle in Abhängigkeit von $t$. Begründe mit deiner Elimination, für welches $t$ die Matrix $M$ singulär ist. Bestimme für dieses $t$ einen Vektor $\\mathbf{x}$ ungleich null mit $M\\mathbf{x} = \\mathbf{0}$ und zeige mit ihm, warum $M$ keine Inverse hat.\n\nWahr oder falsch? Begründe: Ist eine quadratische Matrix $A$ invertierbar, so hat $A\\mathbf{x} = \\mathbf{b}$ für jedes $\\mathbf{b}$ genau eine Lösung.\n\n**3.** Setze $t = 6$. Berechne $M^{-1}$ mit dem Gauß-Jordan-Verfahren, ausgehend von $\\begin{bmatrix} M & I \\end{bmatrix}$, und benenne jede Zeilenumformung. Prüfe, dass $M$ mal die erste Spalte deiner Inversen $(1, 0, 0)$ ergibt. Erkläre in einem Satz, warum jede Spalte von $M^{-1}$ eine solche Probe bestehen muss.\n\nSchreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nWenn du fertig bist, schick mir deine vollständige Lösung zu allen Teilen. Viel Erfolg!"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 13.1,
+        "learner": 3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Vollständige Abgabe**\n\n**Aufgabe 1(a)**\n\nHG = [[1,s],[0,2]]·[[3,0],[0,1]]:\n- (1,1): 1·3 + s·0 = 3\n- (1,2): 1·0 + s·1 = s\n- (2,1): 0·3 + 2·0 = 0\n- (2,2): 0·0 + 2·1 = 2\n\nHG = [[3, s],[0, 2]]\n\nGH = [[3,0],[0,1]]·[[1,s],[0,2]]:\n- (1,1): 3·1 + 0·0 = 3\n- (1,2): 3·s + 0·2 = 3s\n- (2,1): 0·1 + 1·0 = 0\n- (2,2): 0·s + 1·2 = 2\n\nGH = [[3, 3s],[0, 2]]\n\nVergleich Eintrag für Eintrag: (1,1), (2,1) und (2,2) stimmen immer überein. Nur bei (1,2) gilt s = 3s, also 2s = 0, also s = 0. HG = GH gilt genau für **s = 0**.\n\n**Aufgabe 1(b)**\n\nFormate:\n- C ist 2×3 und F ist 3×2, also hat CF das Format 2×2 (es ist G).\n- FC hat das Format 3×3.\n- FH ist 3×2 und BF = FH, F hat 2 Spalten, also hat B 3 Zeilen. CB = HC, C hat 3 Spalten, also hat B 3 Spalten. Daher ist **B 3×3**.\n\nNotwendige Bedingung: Angenommen, B erfüllt beide Gleichungen. Dann gilt\n- CBF = C(BF) = C(FH) = (CF)H = GH,\n- CBF = (CB)F = (HC)F = H(CF) = HG.\n\nAlso muss GH = HG gelten. Nach (a) geht das nur für s = 0. Für alle anderen s gibt es kein solches B.\n\nFür s = 0 ist H = diag(1,2), G = diag(3,1), und G ist invertierbar mit G⁻¹ = diag(1/3, 1). Mein Vorschlag ist\n**B = F G⁻¹ H C**.\nDas Format passt: (3×2)(2×2)(2×2)(2×3) = 3×3.\n\nNachweis, mit Assoziativgesetz und CF = G:\n- BF = F G⁻¹ H (CF) = F G⁻¹ H G. Diagonalmatrizen sind vertauschbar, also ist G⁻¹HG = H. Damit gilt BF = FH. ✓\n- CB = (CF) G⁻¹ H C = G G⁻¹ H C = HC. ✓\n\nDas gilt für jedes Paar C, F mit CF = G.\n\n**Aufgabe 2**\n\nM = [[1,2,0],[0,1,1],[2,t,1]]\n\nElimination:\n- Z₃ − 2Z₁ ergibt (0, t−4, 1).\n- Z₃ − (t−4)Z₂ ergibt (0, 0, 1 − (t−4)) = (0, 0, 5 − t).\n\nDie Pivots sind 1, 1 und **5 − t**.\n\nM ist singulär, wenn das dritte Pivot fehlt, also für **t = 5**. Dann ist x₃ frei.\n\nVektor: Ich wähle x₃ = 1.\n- Zeile 2: x₂ + x₃ = 0, also x₂ = −1.\n- Zeile 1: x₁ + 2x₂ = 0, also x₁ = 2.\n\nx = (2, −1, 1).\n\nProbe mit t = 5:\n- Zeile 1: 2 − 2 + 0 = 0\n- Zeile 2: −1 + 1 = 0\n- Zeile 3: 4 − 5 + 1 = 0\n\nWarum M keine Inverse hat: Hätte M eine Inverse, dann wäre x = M⁻¹Mx = M⁻¹0 = 0. Das widerspricht x ≠ 0.\n\nWahr oder falsch: **Wahr.**\n- Existenz: x = A⁻¹b löst die Gleichung, denn A(A⁻¹b) = (AA⁻¹)b = Ib = b.\n- Eindeutigkeit: Ist Ay = b, dann gilt y = Iy = (A⁻¹A)y = A⁻¹(Ay) = A⁻¹b. Jede Lösung ist also gleich A⁻¹b.\n\n**Aufgabe 3 (t = 6)**\n\n[M | I] mit M = [[1,2,0],[0,1,1],[2,6,1]]:\n\n$$\\left[\\begin{array}{ccc|ccc} 1&2&0&1&0&0\\\\0&1&1&0&1&0\\\\2&6&1&0&0&1\\end{array}\\right]$$\n\n1. Z₃ − 2Z₁:\n$$\\left[\\begin{array}{ccc|ccc} 1&2&0&1&0&0\\\\0&1&1&0&1&0\\\\0&2&1&-2&0&1\\end{array}\\right]$$\n\n2. Z₃ − 2Z₂:\n$$\\left[\\begin{array}{ccc|ccc} 1&2&0&1&0&0\\\\0&1&1&0&1&0\\\\0&0&-1&-2&-2&1\\end{array}\\right]$$\n\n3. Z₃ · (−1):\n$$\\left[\\begin{array}{ccc|ccc} 1&2&0&1&0&0\\\\0&1&1&0&1&0\\\\0&0&1&2&2&-1\\end{array}\\right]$$\n\n4. Z₂ − Z₃:\n$$\\left[\\begin{array}{ccc|ccc} 1&2&0&1&0&0\\\\0&1&0&-2&-1&1\\\\0&0&1&2&2&-1\\end{array}\\right]$$\n\n5. Z₁ − 2Z₂:\n$$\\left[\\begin{array}{ccc|ccc} 1&0&0&5&2&-2\\\\0&1&0&-2&-1&1\\\\0&0&1&2&2&-1\\end{array}\\right]$$\n\n$$M^{-1} = \\begin{bmatrix} 5 & 2 & -2 \\\\ -2 & -1 & 1 \\\\ 2 & 2 & -1 \\end{bmatrix}$$\n\nProbe mit der ersten Spalte (5, −2, 2):\n- Zeile 1: 1·5 + 2·(−2) + 0·2 = 1\n- Zeile 2: 0·5 + 1·(−2) + 1·2 = 0\n- Zeile 3: 2·5 + 6·(−2) + 1·2 = 10 − 12 + 2 = 0\n\nErgebnis: (1, 0, 0). ✓\n\nZusatzprobe mit der zweiten Spalte (2, −1, 2): (2−2, −1+2, 4−6+2) = (0, 1, 0). ✓\nUnd mit der dritten Spalte (−2, 1, −1): (−2+2, 1−1, −4+6−1) = (0, 0, 1). ✓\n\nWarum jede Spalte die Probe bestehen muss: Aus MM⁻¹ = I folgt, dass die j-te Spalte von M⁻¹ multipliziert mit M die j-te Spalte von I ergibt, also eⱼ. Die Spalte löst damit Mx = eⱼ.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 15 von 15 Punkten – bestanden 🎉\n\nDu hast die **Abschlussaufgabe · Rechengesetze und inverse Matrizen** bestanden. Sie ist als gemeistert gespeichert.\n\n**Aufgabe 1(a): 2/2**\n- Beide Produkte sind richtig: $HG = \\begin{bmatrix}3&s\\\\0&2\\end{bmatrix}$ und $GH = \\begin{bmatrix}3&3s\\\\0&2\\end{bmatrix}$.\n- Dein Vergleich Eintrag für Eintrag ist sauber: Nur an Position (1,2) unterscheiden sie sich, und $s = 3s$ gilt nur für $s = 0$.\n\n**Aufgabe 1(b): 2/2**\n- **Formate:** $CF$ ist $2\\times2$, $FC$ und $B$ sind $3\\times3$. Das hast du richtig und mit Begründung angegeben.\n- **Ausschluss:** Das ist der Kern der Aufgabe, und du hast ihn genau getroffen. Du rechnest $CBF$ auf zwei Arten aus, einmal als $C(BF)$ und einmal als $(CB)F$. Daraus folgt $GH = HG$ für **jedes** zulässige Paar $C, F$, und mit (a) bleibt nur $s = 0$.\n- **Konstruktion:** Du wählst $B = FG^{-1}HC$ und weist beide Gleichungen allgemein nach.\n  - Die Musterlösung verwendet $B = F(HG^{-1})C$. Weil $G$ und $H$ Diagonalmatrizen sind, gilt $HG^{-1} = G^{-1}H$, deine Formel ist also dieselbe Matrix.\n  - Eine weitere gültige Wahl wäre $B = (5I_3 - FC)/2$, denn $(5I_2 - G)/2 = H$.\n\n**Aufgabe 2: 5/5**\n- Das dritte Pivot ist $5 - t$, also ist $M$ singulär genau für $t = 5$. Das hast du aus der Elimination begründet.\n- Den Nullvektor $\\mathbf{x} = (2,-1,1)$ hast du durch Rückwärtseinsetzen hergeleitet und mit einer Probe bestätigt.\n- Mit dem Widerspruch $\\mathbf{x} = M^{-1}M\\mathbf{x} = M^{-1}\\mathbf{0} = \\mathbf{0}$ hast du gezeigt, dass $M$ keine Inverse hat.\n- Bei „Wahr oder falsch“ hast du Existenz und Eindeutigkeit beide sauber bewiesen.\n\n**Aufgabe 3: 5/5**\n- Du startest korrekt mit $[M \\mid I]$, eliminierst nach unten und normierst das Pivot $-1$. Danach eliminierst du nach oben, und jede Umformung hast du benannt.\n- $M^{-1} = \\begin{bmatrix}5&2&-2\\\\-2&-1&1\\\\2&2&-1\\end{bmatrix}$ ist richtig.\n- Die Probe mit der ersten Spalte ergibt $(1,0,0)$, und du hast sogar alle drei Spalten geprüft.\n- Deine Erklärung stimmt: $MM^{-1} = I$ bedeutet, Spalte für Spalte gelesen, dass $M$ mal Spalte $j$ von $M^{-1}$ genau $\\mathbf{e}_j$ ergibt.\n\nDamit ist diese Einheit vollständig abgeschlossen. Im Moment ist kein nächstes Lernziel automatisch ausgewählt. Wenn du weiterlernen möchtest, kann ich dir die Themen zeigen, die du als Nächstes wählen kannst.\n\nMöchtest du dir die nächsten Themen ansehen, oder hast du vorher noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+            "expectedStateVersion": 9,
+            "earnedPoints": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 20.8,
+        "learner": 25.1
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung, das war verständlich. Eine kurze Frage habe ich noch: Du hast bei 1(b) die Wahl B = (5I₃ − FC)/2 erwähnt. Warum funktioniert die Formel? Ich sehe, dass (5I₂ − G)/2 = H ist, aber nicht, warum daraus die beiden Gleichungen für B folgen.\n\nDanach möchte ich gern mit dem nächsten Thema weiterlernen. Zeig mir bitte die Themen, die ich als Nächstes wählen kann.",
+      "coach": [
+        "## Warum $B = (5I_3 - FC)/2$ funktioniert\n\nDer Trick: In $B$ steckt das Produkt $FC$. Multiplizierst du $B$ von rechts mit $F$ oder von links mit $C$, entsteht dadurch $CF = G$. Die Einheitsmatrix wechselt dabei nur ihr Format, denn $I_3 F = F = F I_2$ und $C I_3 = C = I_2 C$.\n\n**Erste Gleichung: $BF = FH$**\n\n$$\nBF = \\tfrac12\\,(5I_3 - FC)\\,F = \\tfrac12\\,(5F - F\\,\\underbrace{CF}_{=G}) = \\tfrac12\\,(5F - FG) = F\\cdot\\underbrace{\\tfrac12(5I_2 - G)}_{=H} = FH\n$$\n\n**Zweite Gleichung: $CB = HC$**\n\n$$\nCB = \\tfrac12\\,C\\,(5I_3 - FC) = \\tfrac12\\,(5C - \\underbrace{CF}_{=G}\\,C) = \\tfrac12\\,(5C - GC) = \\underbrace{\\tfrac12(5I_2 - G)}_{=H}\\cdot C = HC\n$$\n\nBeide Male verwendest du nur das Assoziativgesetz und $CF = G$. Danach klammerst du $F$ nach links bzw. $C$ nach rechts aus. Was übrig bleibt, ist genau $(5I_2 - G)/2 = H$.\n\nDie Zahlen kommen so zustande: Gesucht sind $a, b$ mit $aI_2 + bG = H$, also $a + 3b = 1$ und $a + b = 2$. Daraus folgt $b = -\\tfrac12$ und $a = \\tfrac52$. Das ist dieselbe Idee wie deine Formel $FG^{-1}HC$: Man baut $B$ als „$F \\cdot (\\text{etwas}) \\cdot C$“ plus ein Vielfaches der Einheitsmatrix. Dann lässt sich $CF = G$ immer einsetzen.\n\n---\n\n## Themen, die du als Nächstes wählen kannst\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Auffrischung: Rechnen mit Vektoren\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nDu kannst auch einen ganzen Teil wählen oder **Lineare Algebra** als Ganzes. Dann wählt SkillPilot innerhalb davon das passende nächste Lernziel.\n\nWelches Thema möchtest du als Nächstes?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 16.4,
+        "learner": 3.9
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, die Erklärung war sehr hilfreich. Jetzt sehe ich es: Beim Ausmultiplizieren entsteht überall CF = G, und das Ausklammern von F bzw. C liefert genau ½(5I₂ − G) = H.\n\nIch möchte gern weiterlernen. Der Coach hat kein Thema empfohlen, deshalb wähle ich das zuerst genannte: **Teil I · Lineare Gleichungssysteme und die vier Unterräume**, also mit „Auffrischung: Rechnen mit Vektoren“ als Start.",
+      "coach": [
+        "Ich habe deinen Lernfokus auf **Teil I · Lineare Gleichungssysteme und die vier Unterräume** gesetzt.\n\nBevor es mit einem Lernziel losgeht: In diesem Teil sind gerade **7 Lernkarten** fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nNoch ein Hinweis zu deinem Wunschstart: **„Auffrischung: Rechnen mit Vektoren“** steht in Teil I gerade nicht unter den Lernzielen, die du starten kannst. Sag Bescheid, wenn du mit den Karten fertig bist. Dann zeige ich dir, welche Lernziele in Teil I als Nächstes zur Auswahl stehen, und du entscheidest."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "93009908-73e0-50ad-823b-4ba5ed0d465c"
+            ],
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+                "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+                "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+                "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+                "1f688a50-a204-52e7-97df-f402b10830e5",
+                "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+                "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 7,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 11,
+            "dueCards": 7
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 7,
+        "storedRatings": 7,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 12.3,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich habe die 7 Lernkarten geübt und bewertet. Bitte zeig mir jetzt die Lernziele in Teil I, die ich als Nächstes starten kann. Wenn du eines empfiehlst, nehme ich das.",
+      "coach": [
+        "In Teil I hat SkillPilot nach deinen Lernkarten schon ein Lernziel aktiv gesetzt:\n\n**Aktiv:** Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform\n\nDaneben könntest du diese Lernziele starten:\n- Abschlussaufgabe · Was die Elimination zeigt\n- Ein Produkt als Summe von Spalten mal Zeilen schreiben\n- Matrizen blockweise multiplizieren\n- Eliminationsschritte als Matrizen schreiben\n- Ein Produkt von Matrizen invertieren\n- Produkte und Inverse transponieren\n- Prüfen, ob eine Menge von Vektoren ein Vektorraum ist\n\n**Meine Empfehlung:** Nimm das aktive Lernziel. Es ist schon ausgewählt und baut auf den Grundlagen von Teil I auf. Wenn du lieber erst ein normales Lernziel mit Erklärung möchtest, zum Beispiel „Ein Produkt von Matrizen invertieren“ (passt gut zu deiner letzten Einheit), sag einfach Bescheid, dann wechseln wir.\n\nWeil du meiner Empfehlung folgen wolltest, starten wir gleich:\n\n---\n\nDein aktives Lernziel: Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform\n\nDie Aufgabe funktioniert wieder wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst am Ende alles zusammen ab. Vorher prüfe oder bespreche ich nichts. Du kannst insgesamt **16 Punkte** erreichen. Es gibt keine Zeitvorgabe.\n\n**1.** Gegeben ist die Gerade $x - 3y = 6$. Stelle eine zweite lineare Gleichung auf, deren Gerade eine andere ist und durch $(3, -1)$ verläuft. Zeige durch Einsetzen, dass $(3, -1)$ auf beiden Geraden liegt.\n\n**2.** Ein Gerät berechnet aus jeder Eingabe $\\mathbf{x} = (x, y, z)$ die Ausgabe $A\\mathbf{x}$ mit derselben unbekannten Matrix $A$. Drei Messungen liegen vor:\n\n$$\n\\begin{array}{c|c}\n\\mathbf{x} & A\\mathbf{x}\\\\ \\hline\n(2,0,0) & (4,0,4)\\\\\n(1,1,0) & (2,1,4)\\\\\n(0,1,1) & (2,2,6)\n\\end{array}\n$$\n\nBestimme $A$ und zeige, warum die Messungen sie eindeutig festlegen. Schreibe für die gewünschte Ausgabe $(4,3,10)$ das System als $A\\mathbf{x} = \\mathbf{b}$. Benenne die geometrischen Objekte im Zeilenbild. Prüfe für jedes Objekt, ob $(1,2,1)$ darauf liegt, und entscheide, ob der Punkt allen gemeinsam ist.\n\n**3.** Jetzt soll dasselbe Gerät $(6,-1,t)$ ausgeben. Welche reellen Werte von $t$ sind möglich? Begründe, warum deine Antwort vollständig ist. Zeige im Spaltenbild, wie du ein mögliches Ziel der Form $(6,-1,t)$ erreichst. Erkläre in beiden Richtungen, warum die Erreichbarkeit durch die Spalten genau der Lösbarkeit des Systems entspricht. Wenn du dazu eine frühere Rechnung nutzt, mache den Zusammenhang deutlich. Was tragen die Achsen in den beiden Bildern?\n\n**4.** Berechne für $\\mathbf{v} = (2, 1, 0)$ das Produkt $A\\mathbf{v}$ über die Skalarprodukte mit den Zeilen und unabhängig davon als Linearkombination der Spalten. Zeige beide Ansätze und ihre Ergebnisse. Vergleiche bei einem Ausgabeeintrag deiner Wahl die Beiträge aus den beiden Rechnungen und erkläre, warum sie übereinstimmen.\n\nSchreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nWenn du fertig bist, schick mir deine vollständige Lösung zu allen Teilen. Viel Erfolg!"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+              "frontierGoalIds": [
+                "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+                "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+                "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+                "1f688a50-a204-52e7-97df-f402b10830e5",
+                "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+                "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 22.2,
+        "learner": 3
+      }
+    }
+  ]
+}

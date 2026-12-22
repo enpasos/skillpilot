@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+      "de": {
+        "title": "Gleiche Höhe, gleiche Steigung?",
+        "prompt": "Zwei Anzeigen starten bei $16$. Nach $t$ Sekunden zeigen sie $P(t)=16\\cdot2^t$ und $Q(t)=16e^t$. Die Zahl $\\ln(a)$ ist der Exponent, für den $e^{\\ln(a)}=a$ gilt. Für $a>0$ gilt $(a^t)^\\prime=\\ln(a)\\cdot a^t$. Vergleiche die Steigungen beim Start. Eine Person behauptet, die Steigung von $P$ sei zu diesem Zeitpunkt $16$, weil der Wert in einer Sekunde um $16$ wächst. Wie prüfst du das?",
+        "hint": "Berechne die Steigungen beider Graphen bei $t=0$. Was ergibt $\\ln(e)$? Wie ändert sich die Steigung während der ersten Sekunde?",
+        "solution": "Für die erste Anzeige ergibt sich $P^\\prime(0)=16\\ln(2)\\approx11{,}09$ je Sekunde. Weil $e^1=e$ ist, gilt $\\ln(e)=1$ und $(e^t)^\\prime=e^t$. Also ist $Q^\\prime(0)=16$ je Sekunde. Der Anstieg von $P$ um $16$ in der ersten Sekunde gibt die mittlere Steigung über dieses Intervall an, wenn man ihn durch die Zeitdauer teilt. Die momentane Steigung von $P$ wächst in dieser Zeit, beim Start war sie geringer.",
+        "evidenceCriteria": [
+          "Die Antwort bestimmt beide Steigungen und erklärt die Besonderheit der Basis $e$.",
+          "Sie trennt die momentane Steigung von der mittleren und erklärt die Abweichung."
+        ]
+      },
+      "en": {
+        "title": "Same height, same slope?",
+        "prompt": "Two displays start at $16$. After $t$ seconds they show $P(t)=16\\cdot2^t$ and $Q(t)=16e^t$. The number $\\ln(a)$ is the exponent that gives $e^{\\ln(a)}=a$. For $a>0$ we have $(a^t)^\\prime=\\ln(a)\\cdot a^t$. Compare their slopes at the start. Someone claims that the initial slope of $P$ is $16$ because the value grows by $16$ in one second. How would you check this?",
+        "hint": "Find the slopes of both graphs at $t=0$. What is $\\ln(e)$? How does the slope change over the first second?",
+        "solution": "The first display gives $P^\\prime(0)=16\\ln(2)\\approx11.09$ per second. Since $e^1=e$, we have $\\ln(e)=1$ and $(e^t)^\\prime=e^t$. Thus $Q^\\prime(0)=16$ per second. The increase of $16$ in $P$ divided by the duration of one second gives the mean slope over that interval. The instantaneous slope of $P$ grows during that time, so it was lower at the start.",
+        "evidenceCriteria": [
+          "The answer obtains both slopes and explains the special role of base $e$.",
+          "It distinguishes the instantaneous slope from the mean and explains the discrepancy."
+        ]
+      }
+    },
+    {
+      "goalId": "1341c20b-87ab-51e7-bd4a-50166c27806e",
+      "de": {
+        "title": "Wo wirkt die Klammer?",
+        "prompt": "Ein Gerät verwendet die Terme $H(x)=3+(2-x)e^{4x+1}$ und $J(x)=(3+2-x)e^{4x+1}$. Erkläre, was außerhalb und innerhalb der Multiplikation steht. Ändern sich zwei Faktoren, muss die Ableitung beide Änderungen berücksichtigen. Wird eine Funktion in eine andere eingesetzt, zählt auch die innere Steigung. Wo steckt in jedem Term eine Summe, ein Produkt oder eine Verkettung? Welche Teile ändern sich mit $x$? Wie erkennst du schon bei $x=0$, ob eine Klammer falsch gesetzt wurde?",
+        "hint": "Lies den Term von der letzten Rechenoperation aus. Welcher Ausdruck wird in die natürliche Exponentialfunktion eingesetzt?",
+        "solution": "Bei $H$ bleibt die $3$ als Summand außen, ihre Ableitung ist null. Bei $J$ gehört sie zum ersten Faktor und beeinflusst den Beitrag aus dem zweiten Faktor. In beiden Produkten ändern sich beide Faktoren. Die linearen ersten Faktoren sind $2-x$ bzw. $5-x$. Der zweite Faktor setzt $4x+1$ in die natürliche Exponentialfunktion ein. Die innere Steigung ist $4$. Es gilt $H(0)=3+2e$, aber $J(0)=5e$.",
+        "evidenceCriteria": [
+          "Die Antwort beschreibt die Bedeutung der Klammer und prüft beide Werte bei null.",
+          "Sie identifiziert beide veränderlichen Faktoren sowie innere und äußere Funktion und ordnet die Regeln den Teilen zu."
+        ]
+      },
+      "en": {
+        "title": "What do the brackets change?",
+        "prompt": "A device uses the expressions $H(x)=3+(2-x)e^{4x+1}$ and $J(x)=(3+2-x)e^{4x+1}$. Explain which terms are inside and outside the multiplication. If two factors change, the derivative must account for both changes. If a function is the input to another one, the inner slope matters too. Identify the sums, products and compositions in each expression. Which parts change with $x$? How could you detect a misplaced bracket by checking at $x=0$?",
+        "hint": "Identify the last operation in the expression. Which expression is the input to the natural exponential function?",
+        "solution": "In $H$ the $3$ is a separate term with derivative zero. In $J$ it belongs to the first factor and affects the contribution from differentiating the second. Both factors change in both products. The linear first factors are $2-x$ and $5-x$ respectively. The second factor uses $4x+1$ as input to the natural exponential function. The inner slope is $4$. We get $H(0)=3+2e$ but $J(0)=5e$.",
+        "evidenceCriteria": [
+          "The answer explains the brackets and checks both values at zero.",
+          "It identifies both varying factors and the inner and outer functions, matching each rule to its part of the expression."
+        ]
+      }
+    },
+    {
+      "goalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
+      "de": {
+        "title": "Zwei Regeln auf dem Prüfstand",
+        "prompt": "Ändern sich zwei Faktoren $u$ und $v$, stammen die beiden Beiträge zur Steigung aus $(uv)^\\prime=u^\\prime v+u v^\\prime$. Überprüfe das an $(t+2)(t-1)$ durch Ausmultiplizieren. Erkläre, warum $u^\\prime v^\\prime$ nicht passt. Wird die Zeit in $e^t$ dreifach so schnell durchlaufen, ergibt sich $g(t)=e^{3t}$. Für einen linearen Exponenten $kt+c$ vervielfacht die innere Steigung $k$ die äußere Ableitung. Prüfe die Vorhersage für $g$ bei $t=0$ mit einer kurzen Sekante und erkläre, was du damit zeigen kannst.",
+        "hint": "Beim Produkt kannst du die beiden Rechnungen für jedes $t$ vergleichen. Bei der Sekante helfen dir die Werte links und rechts von null.",
+        "solution": "Die Produktregel ergibt $(t-1)+(t+2)=2t+1$, ebenso die Ableitung von $t^2+t-2$. Nur die beiden Steigungen zu multiplizieren ergäbe immer $1$, etwa bei $t=1$ also den falschen Wert. Bei $g$ ergibt sich $g^\\prime(t)=3e^{3t}$ und damit $g^\\prime(0)=3$. Die Sekantensteigung $(e^{0{,}03}-e^{-0{,}03})/0{,}02\\approx3{,}00045$ passt dazu. Sie stützt den Faktor $3$ an dieser Stelle, beweist aber keine allgemeine Regel.",
+        "evidenceCriteria": [
+          "Die Produktregel ist mit einer zweiten Rechnung kontrolliert. Ein Widerspruch widerlegt das Produkt der Einzelsteigungen.",
+          "Die Antwort erklärt den Faktor aus der Zeitskala und vergleicht die Vorhersage mit einer unabhängig berechneten Sekante.",
+          "Sie beurteilt die Reichweite der Kontrolle."
+        ]
+      },
+      "en": {
+        "title": "Checking two rules",
+        "prompt": "For two varying factors $u$ and $v$, the two contributions to the slope give $(uv)^\\prime=u^\\prime v+u v^\\prime$. Check this for $(t+2)(t-1)$ by expanding. Why does $u^\\prime v^\\prime$ fail? Running time three times as fast in $e^t$ gives $g(t)=e^{3t}$. For a linear exponent $kt+c$ the inner slope $k$ multiplies the outer derivative. Test this prediction for $g$ at $t=0$ using a short secant and explain what that can establish.",
+        "hint": "For the product you can compare the calculations at every $t$. For the secant use values on either side of zero.",
+        "solution": "The product rule gives $(t-1)+(t+2)=2t+1$, matching the derivative of $t^2+t-2$. Multiplying only the slopes would always give $1$, which is wrong at $t=1$, for example. For $g$ we get $g^\\prime(t)=3e^{3t}$, hence $g^\\prime(0)=3$. The secant slope $(e^{0.03}-e^{-0.03})/0.02\\approx3.00045$ supports this. It provides evidence for the factor $3$ at this point, without proving a general rule.",
+        "evidenceCriteria": [
+          "The product rule is checked by a second calculation. A contradiction rules out multiplying the two slopes.",
+          "The answer explains the time scale factor and compares the prediction with an independently calculated secant slope.",
+          "It assesses what the check establishes."
+        ]
+      }
+    },
+    {
+      "goalId": "d0a9e407-e654-5940-958f-6f608bf3d654",
+      "de": {
+        "title": "Die abfließende Menge zählen",
+        "prompt": "Ein Tank enthält nach $t$ Minuten noch $R(t)=8e^{-t/4}$ Liter. Der angeschlossene Zähler soll die pro Minute abfließende Menge als positive Rate anzeigen. Bestimme seine Anzeige und den gesamten Verlust in den ersten vier Minuten. Ein zweiter Sensor sendet das Signal $S(t)=3+(t+4)e^{-t/5}$ für $0\\le t\\le4$. Wann erreicht dieses Signal seinen höchsten Wert? Begründe, warum der größte Messwert des ersten Zählers zu einer anderen Zeit auftritt.",
+        "hint": "In welchem Verhältnis stehen die Änderung des Tankinhalts und die Anzeige des Zählers? Beim zweiten Sensor kannst du nach dem Ableiten einen positiven Faktor ausklammern.",
+        "solution": "Wegen $R^\\prime(t)=-2e^{-t/4}$ zeigt der Zähler $2e^{-t/4}$ Liter pro Minute an. Die größte Rate liegt gleich zu Beginn vor. Der gesamte Verlust ist $R(0)-R(4)=8-8/e\\approx5{,}06$ Liter. Für den zweiten Sensor ist $S^\\prime(t)=e^{-t/5}-(t+4)e^{-t/5}/5=(1-t)e^{-t/5}/5$. Die konstante Verschiebung um $3$ hat keine Steigung. Das Signal steigt bis zur ersten Minute und fällt dann bis zur vierten. Sein Maximum liegt bei $t=1$. Anders als beim Zähler wirkt hier anfangs zusätzlich der wachsende Faktor.",
+        "evidenceCriteria": [
+          "Die Antwort leitet die positive Abflussrate her und trennt sie mit den Einheiten vom Gesamtverlust.",
+          "Sie bildet beim zweiten Sensor beide Beiträge und berücksichtigt die innere Steigung und die Verschiebung.",
+          "Sie erklärt beide Maxima für die betrachteten Zeiten mit dem jeweiligen Verlauf."
+        ]
+      },
+      "en": {
+        "title": "Measuring the outflow",
+        "prompt": "After $t$ minutes a tank still contains $R(t)=8e^{-t/4}$ litres. Its meter should show the outgoing flow per minute as a positive rate. Find the reading and the total loss over the first four minutes. A second sensor sends a signal $S(t)=3+(t+4)e^{-t/5}$ for $0\\le t\\le4$. When does this signal reach its peak? Why does the first meter give its highest reading at a different time?",
+        "hint": "How is the change in tank contents related to the meter reading? For the second sensor you can factor out a positive term after differentiating.",
+        "solution": "Since $R^\\prime(t)=-2e^{-t/4}$, the meter reads $2e^{-t/4}$ litres per minute. Its highest reading is at the start. The total loss is $R(0)-R(4)=8-8/e\\approx5.06$ litres. For the second sensor $S^\\prime(t)=e^{-t/5}-(t+4)e^{-t/5}/5=(1-t)e^{-t/5}/5$. The constant shift of $3$ has zero slope. The signal rises until the first minute and then falls until the fourth. It peaks at $t=1$. Here an increasing factor also contributes to the initial rise.",
+        "evidenceCriteria": [
+          "The answer derives the positive outflow rate and uses units to distinguish it from total loss.",
+          "It obtains both contributions for the second sensor, accounting for the inner slope and the shift.",
+          "It explains both maxima over the relevant times using the respective changes."
+        ]
+      }
+    }
+  ]
+}

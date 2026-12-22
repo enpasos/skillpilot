@@ -88,6 +88,15 @@ export interface GoalBookRuntimeChapterIntroduction {
 }
 
 /** A lecture passage a goal links (edition unit-chapters-v1). */
+/** The idea comic of a goal: its page and printable sheet on skillpilot.com. */
+export interface GoalBookRuntimeComic {
+  title: string
+  url: string
+  sheetUrl: string
+  /** The language of the comic where it differs from the book's. */
+  lang?: string
+}
+
 export interface GoalBookRuntimeLinkedMaterial {
   title: string
   url: string
@@ -231,6 +240,7 @@ export interface GoalBookRuntimePage {
   semanticKind?: 'curricularAtomic' | 'practiceAssessment'
   linkedMaterial?: GoalBookRuntimeLinkedMaterial[]
   assessment?: GoalBookRuntimeAssessment | null
+  comic?: GoalBookRuntimeComic | null
 }
 
 export interface GoalBookRuntimeModel {
@@ -799,16 +809,29 @@ const parseAssessment = (value: unknown): GoalBookRuntimeAssessment | undefined 
   }
 }
 
+/** A goal's idea comic: a page and a PDF sheet under skillpilot.com/comics/; a model without the field has none. */
+const parseComic = (value: unknown): GoalBookRuntimeComic | null | undefined => {
+  if (value === undefined || value === null) return null
+  const comic = record(value)
+  if (!comic || !exactKeys(comic, ['title', 'url', 'sheetUrl', 'lang'])
+    || !nonBlank(comic.title, 1_000)
+    || !nonBlank(comic.url, 2_000) || !/^https:\/\/skillpilot\.com\/comics\/\S+$/u.test(comic.url)
+    || !nonBlank(comic.sheetUrl, 2_000) || !/^https:\/\/skillpilot\.com\/comics\/\S+\.pdf$/u.test(comic.sheetUrl)
+    || (comic.lang !== undefined && (typeof comic.lang !== 'string' || !/^[a-z]{2,3}$/u.test(comic.lang)))) return undefined
+  return { title: comic.title, url: comic.url, sheetUrl: comic.sheetUrl, ...(typeof comic.lang === 'string' ? { lang: comic.lang } : {}) }
+}
+
 /** The fields an edition unit-chapters-v1 page adds; an assessment exactly on an assessment page. */
 const parseUnitChaptersPage = (page: Record<string, unknown>): Pick<GoalBookRuntimePage,
-  'semanticKind' | 'linkedMaterial' | 'assessment'> | undefined => {
+  'semanticKind' | 'linkedMaterial' | 'assessment' | 'comic'> | undefined => {
   const linkedMaterial = parseLinkedMaterial(page.linkedMaterial)
-  if (linkedMaterial === undefined) return undefined
+  const comic = parseComic(page.comic)
+  if (linkedMaterial === undefined || comic === undefined) return undefined
   if (page.semanticKind === 'curricularAtomic' && page.assessment === null) {
-    return { semanticKind: 'curricularAtomic', linkedMaterial, assessment: null }
+    return { semanticKind: 'curricularAtomic', linkedMaterial, assessment: null, comic }
   }
   const assessment = page.semanticKind === 'practiceAssessment' ? parseAssessment(page.assessment) : undefined
-  return assessment ? { semanticKind: 'practiceAssessment', linkedMaterial, assessment } : undefined
+  return assessment ? { semanticKind: 'practiceAssessment', linkedMaterial, assessment, comic } : undefined
 }
 
 export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel => {

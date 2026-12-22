@@ -1,18 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
-import { copyFileSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import type { CompositionView, CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
-import { projectCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
 import { loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
-import { expectedCourse, generateLearningUnitQualityStatus, hasVerifiedCourseBaseline, projectSchoolOffering } from './generateLearningUnitQualityStatus'
+import { generateLearningUnitQualityStatus, hasVerifiedCourseBaseline, projectSchoolOffering } from './generateLearningUnitQualityStatus'
 import { UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
-import { evaluateUnitMaturity, type AuditedOffering, type ExpectedOffering, type ScopeBaseline } from './lib/learningUnitMaturity'
-import { reviewAlgebraUnits, sameRecordedBackend, unchangedAlgebraCardBranch } from './lib/m8LinearAlgebraUnitReviews'
+import { evaluateOfferingCoverage, type ExpectedOffering } from './lib/learningUnitMaturity'
 import { readGoalExercises } from './lib/unitLearningMaterialCatalog'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { projectSourceViewUnits } from './lib/viewLearningUnits'
@@ -26,12 +23,8 @@ const catalogPath = courseDir + '/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.jso
 const course: SkillLandscape = read(catalogPath)
 const physicsId = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const pilot = buildM8PilotInventory()
-const algebra = pilot.offerings.find(o => o.mode === 'standaloneCatalog')
-const hesse = pilot.offerings.find(o => o.mode === 'repositorySchoolOffering')
-assert(algebra && 'didacticCaseCount' in algebra && hesse && 'assessmentRoutes' in hesse)
-const declared = expectedCourse(course)
-const ids = course.goals.filter(g => g.semanticKind === 'curricularAtomic').map(g => g.id)
-const baseline: ScopeBaseline = { currentM7: true, expectedGoalIds: ids, verifiedGoalIds: ids }
+const [hesse] = pilot.offerings
+assert.equal(pilot.offerings.length, 1)
 
 const schools = loadCurrentCurriculumCatalog(liveVerificationInputs).entries.map(x => x.landscape) as unknown as SkillLandscape[]
 const physics = schools.find(s => s.landscapeId === physicsId)!
@@ -54,8 +47,6 @@ for (const invalid of [
   { ...profile, levels: profile.levels.map((row: object, i: number) => i === 4 ? { ...row, evidence: ['unverified'] } : row) },
 ]) assert(!hasVerifiedCourseBaseline(course, invalid, measuredMaterial))
 const [published] = status.courses
-const blockSource = 'backend/src/main/java/com/skillpilot/backend/service/BlockAssessment.java'
-assert.equal(published.inputs[blockSource], 'sha256:' + createHash('sha256').update(readFileSync(join(root, blockSource))).digest('hex'))
 const [school] = status.schoolControls
 assert.equal(school.landscapeId, physicsId)
 assert.equal(school.subjectMaturity, 'M7')
@@ -116,10 +107,9 @@ for (const state of ['he', 'be']) {
   assert.notEqual(changed.projectionSha256, original.projectionSha256, 'A real required preparation changed')
 }
 
-const missingBerlin = evaluateUnitMaturity(physicsId,
-  { currentM7: false, expectedGoalIds: [], verifiedGoalIds: [] }, schoolDeclarations, [hesse])
+const missingBerlin = evaluateOfferingCoverage(physicsId, schoolDeclarations, [hesse])
 assert(missingBerlin.openOfferingIds.includes(schoolDeclarations[1].offeringId), 'The audited Hessen sample cannot close Berlin')
-assert(!missingBerlin.fullScope && !missingBerlin.awardedM8)
+assert(!missingBerlin.fullScope)
 
 const route = hesse.assessmentRoutes.find(r => r.unitId === 'physics-e1-motion')!
 assert.deepEqual([...route.voluntaryGoalIds].sort(), ['bcc56921-7107-5f5f-b721-3d5e0d7e1cd9', 'f41e4e30-794e-5ce4-ba5e-cc72712cd691'].sort())
@@ -159,123 +149,34 @@ for (const state of ['he', 'be']) {
   }
 }
 
-// The positive control below is the complete, natively reviewed US course. No school unit is upgraded by a fixture.
-const native = { ...algebra, projectionSha256: published.projectionSha256 }
-assert.equal(native.projectionSha256, declared.projectionSha256)
-const evaluated = (evidence: AuditedOffering, basis = baseline) => evaluateUnitMaturity(course.landscapeId, basis, [declared], [evidence])
-const accepted = evaluated(native)
-assert(accepted.awardedM8 && accepted.fullScope && accepted.baselineReady, 'The frozen real course must pass before any denial mutation')
-assert(published.awardedM8 && published.landscapeId === course.landscapeId && published.offeringId === declared.offeringId)
-assert.deepEqual([published.acceptedUnits, published.expectedUnits, published.verifiedGoals, published.expectedGoals], [21, 21, 114, 114])
-assert.deepEqual([published.assessments, published.hardCheckReadyAssessments, published.unitsWithBothWalks], [36, 36, 21])
+// The one awarded course. testCourseMap.ts denies each of its six conditions in turn.
+assert(published.awardedM8 && published.landscapeId === course.landscapeId && published.offeringId === course.landscapeId)
+assert.deepEqual([published.acceptedUnits, published.expectedUnits, published.buildingBlocks, published.folders], [42, 42, 38, 4])
+assert.deepEqual([published.verifiedGoals, published.expectedGoals], [115, 115])
+assert.deepEqual([published.assessments, published.hardCheckReadyAssessments], [38, 38])
 assert.deepEqual(published.verifiedCardsPerWalk, { manual: 117, autopilot: 117 })
-assert.deepEqual(published.openUnitIds, [])
-// None of the changes to school deck selection reach the recorded course.
-// Keep the original trace and every observed exchange intact, including their dates and hashes.
-{
-  const path = 'service/srs/SrsCardScope.java'
-  const source = readFileSync(join(root, 'backend/src/main/java/com/skillpilot/backend', path))
-  const trace = read(join(courseDir, 'reviews/units/manual.json'))
-  const recorded = trace.backendSources[path]
-  const catalogs = ['sha256:' + trace.sourceFiles['json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json']]
-  const matches = (bytes: Buffer, catalog = course) => unchangedAlgebraCardBranch(path, recorded, bytes, catalog, catalogs)
-  assert(matches(source))
-  assert(!unchangedAlgebraCardBranch('service/srs/SrsCardRelease.java', recorded, source, course, catalogs))
-  assert(!unchangedAlgebraCardBranch(path, 'sha256:' + '0'.repeat(64), source, course, catalogs))
-  assert(!unchangedAlgebraCardBranch(path, recorded, source, course, [...catalogs, 'sha256:' + '0'.repeat(64)]))
-  assert(!matches(source, { ...course, landscapeId: physicsId }))
-  for (const deckId of ['9f2f5ab8-0ae4-5792-b831-82a05af5895c', 'ca708087-71f8-5fae-91c5-b80721a4208f',
-    '1eb0b286-2dac-5164-8d39-cd36c5704bc4']) {
-    const collision = structuredClone(course)
-    collision.goals.find(g => g.semanticKind === 'memory')!.id = deckId
-    assert(!matches(source, collision))
-  }
-  for (const [before, after] of [['review == null', 'review != null'], ['de-sl-gym-seki-physics', 'de-sn-gym-seki-physics'],
-    ['de-st-gym-seki-physics', 'de-st-gym-sekii-physics'], ['\n                        || views.contains("de-st-gym-seki-physics")', ''],
-    ['math_complex_c11', 'math_complex_c10'], ['math_analysis_c16', 'math_analysis_c15'], ['"math_analysis_c16", ', ''], ['origins.isEmpty()', 'false']]) {
-    const changed = Buffer.from(source.toString().replace(before, after))
-    assert(!source.equals(changed), before)
-    assert(!matches(changed), before)
-  }
-  assert(!matches(Buffer.concat([source, Buffer.from('\n')])))
-}
+assert.deepEqual([published.openConditions, published.openUnitIds], [[], []])
+for (const path of ['json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', 'reviews/course-map/review.json',
+  'reviews/understanding/review-index.json', 'reviews/units/manual.json']) assert(published.inputs[join(courseDir, path)], path)
 
-const staleProjection = evaluated({ ...native, projectionSha256: 'sha256:' + '0'.repeat(64) })
-assert(staleProjection.baselineReady && !staleProjection.fullScope && !staleProjection.awardedM8)
-for (const basis of [
-  { ...baseline, currentM7: false }, { ...baseline, verifiedGoalIds: ids.slice(1) },
-  { ...baseline, expectedGoalIds: [], verifiedGoalIds: [] },
-  ...[[''], ['outside-the-course'], ids.slice(1), [ids[1], ...ids.slice(1)]].map(wrong => ({ ...baseline, expectedGoalIds: wrong, verifiedGoalIds: wrong })),
-]) {
-  const result = evaluated(native, basis)
-  assert(result.fullScope && !result.baselineReady && !result.awardedM8)
-}
-assert(!evaluateUnitMaturity(course.landscapeId, baseline, [declared], []).awardedM8)
-assert(!evaluateUnitMaturity(course.landscapeId, baseline, [], []).awardedM8)
-assert(!evaluateUnitMaturity(physicsId, baseline, [declared], [native]).awardedM8)
-const different = { ...declared, offeringId: 'distinct-offering' }
-assert.deepEqual(evaluateUnitMaturity(course.landscapeId, baseline, [declared, different], [native]).openOfferingIds, [different.offeringId])
-const schoolAsCourse = { ...native, offeringId: hesse.offeringId, landscapeId: physicsId }
-assert(!evaluateUnitMaturity(course.landscapeId, baseline, [declared], [schoolAsCourse]).awardedM8)
-
-const missingMode: AuditedOffering = structuredClone(native)
-const teaching = missingMode.units.find(u => u.review?.role === 'teachingUnit')!
-assert.deepEqual(teaching.review!.walks.map(w => w.mode).sort(), ['autopilot', 'manual'])
-teaching.review!.walks = teaching.review!.walks.filter(w => w.mode === 'manual')
-assert(evaluated(missingMode).openUnits[0].unitIds.includes(teaching.unitId))
-const repeatedChild: AuditedOffering = structuredClone(native)
-const group = repeatedChild.units.find(u => u.childUnitIds.length > 1)!
-group.childUnitIds[1] = group.childUnitIds[0]
-assert(evaluated(repeatedChild).openUnits[0].unitIds.includes(group.unitId))
-
-const mixed = declared.units.find(u => u.childUnitIds.length && u.understandingGoalIds.length && u.assessmentIds.length)!
-const lostPaper = structuredClone(course)
-const lostUnit = lostPaper.goals.find(g => g.id === mixed.unitId)!
-lostUnit.contains = lostUnit.contains.filter(id => !mixed.assessmentIds.includes(id))
-const missingExam = expectedCourse(lostPaper)
-const changedPart = missingExam.units.find(u => u.unitId === mixed.unitId)!
-assert(!changedPart.structuralGroup && !changedPart.assessmentIds.length && changedPart.understandingGoalIds.length)
-const invented: AuditedOffering = { ...structuredClone(native), projectionSha256: missingExam.projectionSha256 }
-const disguised = invented.units.find(u => u.unitId === mixed.unitId)!
-disguised.ownGoalIds = changedPart.ownGoalIds
-disguised.assessments = []
-Object.assign(disguised.review!, { role: 'structuralGroup', assessments: { state: 'notApplicable' }, firstUse: { state: 'notApplicable' }, learnerFeedback: { state: 'notApplicable' } })
-assert(evaluateUnitMaturity(course.landscapeId, baseline, [missingExam], [invented]).openUnits[0].unitIds.includes(mixed.unitId))
-
-// Give the native reader the original catalog, assets, sources and archived conversations in a scratch
-// tree. Only the two case references are changed; the measured exchanges and their reviews keep their bytes.
-const scratch = mkdtempSync(join(tmpdir(), 'skillpilot-m8-evidence-'))
+// A section may reference only registered, optional exercises; the local material keeps its other exercises.
+const scratch = mkdtempSync(join(tmpdir(), 'skillpilot-shared-exercises-'))
 try {
-  const unitsDir = join(courseDir, 'reviews/units')
-  for (const path of ['backend', 'scripts', 'ai']) symlinkSync(join(root, path), join(scratch, path))
-  for (const [directory, except] of [
-    [courseDir, 'reviews'], [join(courseDir, 'reviews'), 'units'], [unitsDir, 'cases.json'],
-  ]) {
-    mkdirSync(join(scratch, directory), { recursive: true })
-    for (const name of readdirSync(join(root, directory))) {
-      if (name !== except) symlinkSync(join(root, directory, name), join(scratch, directory, name))
-    }
-  }
-  // A symlink to a school file would leave this fixture's curriculum root.
-  // Keep the manifest and its declared exercise files inside the private copy.
   const manifest = 'curricula/unit-learning-materials.json'
   const registry = read(manifest)
   const exercisePaths: string[] = [...registry.goalExercises,
     ...registry.sharedUnitExercises.map(({ material }: { material: string }) => material)]
-  copyFileSync(join(root, manifest), join(scratch, manifest))
   for (const path of exercisePaths) {
     const file = join('curricula', path)
     mkdirSync(dirname(join(scratch, file)), { recursive: true })
     copyFileSync(join(root, file), join(scratch, file))
   }
-  // The fallback can reference only registered, optional exercises. The local
-  // material keeps its other exercises and its completion policy.
   const source = registry.sharedUnitExercises[0]
   const localFile = join(scratch, 'curricula', source.material)
-  const local = JSON.parse(readFileSync(localFile, 'utf8'))
   const readShared = () => readGoalExercises(join(scratch, 'curricula'))
   const select = (...grants: unknown[]) => writeFileSync(join(scratch, manifest),
     JSON.stringify({ ...registry, sharedUnitExercises: grants }))
+  copyFileSync(join(root, manifest), join(scratch, manifest))
   assert(readShared().some(ex => ex.goalId === source.goalIds[0]))
   select(source, source)
   assert.throws(readShared, /source/u)
@@ -286,159 +187,11 @@ try {
   select({ ...source, goalIds: [source.goalIds[0], source.goalIds[0]] })
   assert.throws(readShared, /duplicate goal exercise/u)
   copyFileSync(join(root, manifest), join(scratch, manifest))
+  const local = JSON.parse(readFileSync(localFile, 'utf8'))
   local.exercises[0].requiredForRegularLearning = true
   writeFileSync(localFile, JSON.stringify(local))
   assert.throws(readShared, /optional exercise/u)
-  copyFileSync(join(root, 'curricula', source.material), localFile)
-  // Model the repository index in the isolated tree. Keep the real school file untouched.
-  const viewPath = 'curricula/DE/Gymnasium/composition-views/physik/de-st-sekii-gk.view.json'
-  const view = join(scratch, viewPath)
-  mkdirSync(dirname(view), { recursive: true })
-  copyFileSync(join(root, viewPath), view)
-  const casePath = join(unitsDir, 'cases.json')
-  const cases: { cases: { unitId: string; feedback?: { provider: string; exchange: {file: string; sha256: string}; review: {file: string; sha256: string} } }[] } = read(casePath)
-  const oldU9 = read(join(unitsDir, 'u9-feedback.json'))
-  const currentU9 = read(join(unitsDir, 'u9-openai-feedback.json'))
-  const u9 = cases.cases.find(c => c.unitId === currentU9.unitId)!
-  const u1 = cases.cases.find(c => c.feedback?.exchange.file === 'u1-feedback.json')!
-  const selectedIds = new Set([u1.unitId, u9.unitId])
-  const selectedUnits = projectCatalogLearningUnits(course).units.filter(u => selectedIds.has(u.id))
-  const publishCases = () => writeFileSync(join(scratch, casePath), JSON.stringify({ ...cases, cases: [u1, u9] }))
-  const run = () => reviewAlgebraUnits(course, selectedUnits, join(scratch, courseDir),
-    join(scratch, 'backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1LinearAlgebraWalkthroughIntegrationTest.java'))
-  assert.notEqual(currentU9.contextSha256, oldU9.contextSha256)
-  assert.deepEqual(currentU9.records.map((r: {materialFingerprint: string}) => r.materialFingerprint),
-    oldU9.records.map((r: {materialFingerprint: string}) => r.materialFingerprint))
-  publishCases()
-  const originals = run()
-  for (const goal of [u1, u9]) assert.equal(originals.find(r => r.unitId === goal.unitId)?.didacticReview, 'accepted')
-
-  // The actual earlier U9 recording still fails even when paired with a
-  // supported catalog and revision. A different unit context is tested below.
-  const service = 'service/LearnerService.java'
-  const sourcePath = 'backend/src/main/java/com/skillpilot/backend/' + service
-  const files = currentU9.records[0].sourceFiles
-  const observed = files[sourcePath], catalog = files[catalogPath]
-  const compare = (dir: string, hash = observed, landscape = course) =>
-    sameRecordedBackend(join(dir, courseDir), service, hash, landscape, [catalog], currentU9.sourceCommit)
-  assert(compare(scratch))
-  const earlier = oldU9.records[0].sourceFiles[sourcePath]
-  assert(earlier.startsWith('sha256:b9f10b') && !compare(scratch, earlier))
-  assert(!compare(scratch, observed, { ...course, landscapeId: physicsId }))
-  assert(!compare(scratch, observed, { ...course, title: 'changed' }))
-  assert.equal(course.goals.length, 211)
-  assert.equal(course.goals.filter(goal => goal.learningUnit).length, 21)
-  assert(!compare(scratch, observed, { ...course, goals: course.goals.slice(1) }))
-  const withBlock = structuredClone(course)
-  const closing = withBlock.goals.find(goal => goal.examData)!
-  closing.extendedData = { ...closing.extendedData, individualAssessmentGoalIds: [] }
-  assert(!compare(scratch, observed, withBlock))
-  const missingUnit = structuredClone(course)
-  delete missingUnit.goals.find(goal => goal.learningUnit)!.learningUnit
-  assert(!compare(scratch, observed, missingUnit))
-
-  // A matching view would remove this catalog from DeclaredCourseUnits, even under a nested path.
-  // Both walks and the independently bound OpenAI feedback must reject the restored source.
-  writeFileSync(view, JSON.stringify({ ...read(viewPath), landscapeId: ' ' + course.landscapeId.toUpperCase() + ' ' }))
-  assert(!compare(scratch))
-  const withView = run()
-  assert(withView.every(row => row.walks.every(w => w.state === 'open' && w.reason?.includes(service))))
-  assert.equal(withView.find(row => row.unitId === u9.unitId)!.learnerFeedback.historicalEvidence?.changedBackendSource, sourcePath)
-  copyFileSync(join(root, viewPath), view)
-  assert(compare(scratch))
-  assert(!sameRecordedBackend(join(scratch, courseDir), service, observed, course, [], currentU9.sourceCommit))
-  assert(!sameRecordedBackend(join(scratch, courseDir), service, observed, course, [catalog], oldU9.sourceCommit))
-  assert(!sameRecordedBackend(join(scratch, courseDir), service, observed, course, [catalog, catalog], currentU9.sourceCommit))
-
-  // Never write through the backend symlink in the course copy.
-  const probe = join(scratch, 'service-probe')
-  const materialSource = join(dirname(sourcePath), 'UnitLearningMaterialService.java')
-  mkdirSync(join(probe, dirname(sourcePath)), { recursive: true })
-  symlinkSync(join(scratch, 'curricula'), join(probe, 'curricula'))
-  const projectionSources = ['CompositionViewService', 'DeclaredCourseUnits', 'CatalogUnitsByRule', 'CatalogLearningUnits',
-    'LearnerLearningPlanService', 'PreparationPlacement']
-    .map(name => join(dirname(sourcePath), name + '.java'))
-  const serviceFiles = [sourcePath, materialSource, blockSource, ...projectionSources]
-  for (const path of serviceFiles) copyFileSync(join(root, path), join(probe, path))
-  assert(compare(probe))
-  for (const path of serviceFiles) {
-    const original = readFileSync(join(root, path))
-    writeFileSync(join(probe, path), Buffer.concat([original, Buffer.from('\n')]))
-    assert(!compare(probe), path)
-    writeFileSync(join(probe, path), original)
-  }
-
-  // Neither a missing helper nor a relaxed declaration check can inherit the previous observation.
-  const helper = join(probe, blockSource)
-  rmSync(helper)
-  assert(!compare(probe))
-  const block = readFileSync(join(root, blockSource), 'utf8')
-  const field = 'individualAssessmentGoalIds'
-  assert(block.includes(field))
-  writeFileSync(helper, block.replace(field, 'otherField'))
-  assert(!compare(probe))
-  copyFileSync(join(root, blockSource), helper)
-  assert(compare(probe))
-
-  const guarded = readFileSync(join(root, sourcePath), 'utf8')
-  for (const token of ['&& CANONICAL_GYMNASIUM_MATH_ID.equals(landscape.getLandscapeId())', '&& catalogRetiredAtom(goal)',
-    '&& captured.stream().map(projection.visibleGoals()::get).noneMatch(BlockAssessment::declared)']) {
-    assert(guarded.includes(token))
-    writeFileSync(join(probe, sourcePath), guarded.replace(token, '&& true'))
-    assert(!compare(probe), token)
-  }
-  for (const token of ['|| !projection.compositionViewIds().isEmpty()', 'box.tallies().values().stream().anyMatch(tally -> tally.dueCards() > 0)',
-    'box.context().section().landscapeId().equals(landscapeService.getLandscapeIdForGoal(nextId))',
-    'id == null || projection.compositionViewIds().isEmpty()', 'mastery.getOrDefault(id, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD',
-    '() -> coachChoiceCardBox(learner, projection, request)', 'hasDueUnitCards(box, nextGoal.id())',
-    '!projection.compositionViewIds().isEmpty() && sequentialAutopilotAnchorGoalId == null',
-    'unit.contains(anchor) && unit.contains(choice.id())', 'card.understandingGoalIds().contains(anchor)',
-    'state.testedAfter(boundary.getOccurredAt())']) {
-    assert(guarded.includes(token))
-    writeFileSync(join(probe, sourcePath), guarded.replace(token, token.startsWith('||') ? '|| true' : 'true'))
-    assert(!compare(probe), token)
-  }
-  writeFileSync(join(probe, sourcePath), guarded)
-  assert(compare(probe))
-
-  // Register practice for a real algebra goal in this scratch tree only.
-  // It must invalidate both the runs and the independently observed feedback.
-  const sample = join('curricula', exercisePaths[0])
-  const activity = read(sample)
-  activity.landscapeId = course.landscapeId
-  activity.exercises[0].goalId = ids[0]
-  writeFileSync(join(scratch, sample), JSON.stringify(activity))
-  assert(!compare(scratch))
-  for (const row of run()) {
-    assert(row.walks.every(w => w.state === 'open' && w.reason?.includes(service)))
-    assert.equal(row.learnerFeedback.state, 'open')
-    assert.equal(row.learnerFeedback.historicalEvidence?.changedBackendSource, sourcePath)
-  }
-  copyFileSync(join(root, sample), join(scratch, sample))
-  assert(compare(scratch))
-
-  delete u1.feedback
-  const archiveRef = (file: string) => ({ file,
-    sha256: 'sha256:' + createHash('sha256').update(readFileSync(join(root, unitsDir, file))).digest('hex') })
-  u9.feedback = { provider: 'openai-codex', exchange: archiveRef('u9-feedback.json'), review: archiveRef('u9-feedback-review.json') }
-  assert.equal(read(join(unitsDir, u9.feedback.review.file)).exchangeSha256, u9.feedback.exchange.sha256)
-  publishCases()
-  const mutatedReviews = run()
-  const missing = mutatedReviews.find(r => r.unitId === u1.unitId)!.learnerFeedback
-  assert.equal(missing.state, 'open')
-  assert.match(missing.reason ?? '', /not observed/)
-  const historical = mutatedReviews.find(r => r.unitId === u9.unitId)!.learnerFeedback
-  assert.equal(historical.state, 'open')
-  assert(historical.historicalEvidence)
-  assert.equal(historical.historicalEvidence.observedContextSha256, oldU9.contextSha256)
-  assert.equal(historical.historicalEvidence.currentContextSha256, currentU9.contextSha256)
-  assert.equal(historical.historicalEvidence.sourceCommit, oldU9.sourceCommit)
-  const updatedReview = new Map(mutatedReviews.map(r => [r.unitId, r]))
-  const reread = { ...native, units: algebra.units.map(u => ({ ...u, review: updatedReview.get(u.unitId) ?? u.review })) }
-  const decision = evaluated(reread)
-  assert(!decision.awardedM8)
-  assert([u1.unitId, u9.unitId].every(id => decision.openUnits[0].unitIds.includes(id)))
 } finally {
   rmSync(scratch, { recursive: true, force: true })
 }
-console.log('Native learning-unit award checked against the complete independent course, all physics offerings, and mutated prerequisites, evidence and scopes.')
+console.log('Central status checked against the awarded course, all physics offerings and shared exercises.')

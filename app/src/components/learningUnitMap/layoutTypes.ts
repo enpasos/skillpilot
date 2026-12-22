@@ -1,10 +1,13 @@
-/** Every box of the learner map has this size: up to three title lines and the meta line (`.lum-node` in learningUnitMap.css). */
+/** The size of a box with up to three title lines and the meta line. A board with a longer title gets higher boxes (`boardBoxSize`). */
 export const NODE_WIDTH = 220
 export const NODE_HEIGHT = 88
 /** A board with more boxes is explored by moving over it, not read at a glance. */
 export const OVERVIEW_BOX_LIMIT = 16
 /** On a phone the boxes of the single column use the width of the screen. */
 export const NARROW_NODE_SIZE = { width: 272, height: 78 }
+
+/** Every box of one board has the same size. */
+export type LearningBoxSize = { width: number; height: number; titleLines: number }
 
 export type LayoutDirection = 'RIGHT' | 'DOWN'
 export type LayoutPoint = { x: number; y: number }

@@ -1,5 +1,7 @@
 # U4 quality card · Vector spaces, column space and nullspace
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 ## Review of 13 December 2026
 
 Five understanding goals now have two fresh transfer cases each, with independent readings of the bilingual material. The column-space goal needs the U1 column picture and the U4 geometric classification. If a candidate assigns zero weights to every column, the origin is in the image. When weights remain free, rejecting a right-hand side requires a contradiction for every possible choice. The two papers retain their pass marks of 12/15 and 10/12. [Learning route and ten cases](reviews/understanding/u4-synthesis.md) · [Visual review of the ten language placements](reviews/understanding/u4-visuals.md)

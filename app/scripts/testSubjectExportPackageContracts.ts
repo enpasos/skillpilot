@@ -465,6 +465,33 @@ assert.deepEqual(validateExternalCompositionGoalReferences(physicsViewReferences
   ])).issues, [], 'finished package payloads retain every declared foreign acquisition contract')
 // The first child opens each regular section. In Saarland the cart follows in upper secondary.
 const motionClosingId = 'eb19a416-1df6-5016-b7ef-1f0b99d42c46'
+// In the common course the cart experiment opens E1 and its closing task
+// follows all three blocks. The Land routes below keep their own placement.
+const nationalMotionViews = physicsViews.filter(({ path }) => path.startsWith('data/views/de-de-gym-'))
+assert.equal(nationalMotionViews.length, 5)
+for (const { path, data } of nationalMotionViews) {
+  const exported = packagedPhysicsViews.find(view => view.path === path)
+  assert(exported, path)
+  assert.deepEqual(exported.data.rootNodes, data.rootNodes, path)
+  const nodes = viewNodes(exported.data.rootNodes)
+  const upper = !path.endsWith('/de-de-gym-seki-physics.view.json')
+  const carts = nodes.filter(node => node.kind === 'structure' && node.id === 'physics-motion-cart')
+  assert.equal(carts.length, Number(upper), path)
+  assert.equal(nodes.filter(node => node.goalId === motionClosingId).length, Number(upper), path)
+  if (!upper) continue
+  const [cart] = carts
+  assert(cart?.kind === 'structure', path)
+  assert.deepEqual(nodes.filter(node => node.kind === 'structure' && node.children.includes(cart))
+    .map(node => node.id), ['physics-e1'], path)
+  const uniform = '71774e62-0942-5c6c-b518-121a0e797c4a'
+  const reversal = 'f8e48cda-0bc0-51a9-877f-1602136eb95c'
+  const speed = '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be'
+  assert.deepEqual(cart.children.map(child => child.kind === 'structure' ? child.id : child), [
+    { kind: 'goalEntry', goalId: 'd848a3f7-b4a8-51f4-8488-709ed645a82e' },
+    uniform, reversal, speed, { kind: 'goalEntry', goalId: motionClosingId },
+  ], path)
+  assert.deepEqual(cart.childOrder, { after: [{ unit: reversal, after: uniform }, { unit: speed, after: reversal }] }, path)
+}
 const earlyMotionViews = partialOrderViews.filter(({ path }) => /\/de-(sl|sn|st)-(seki|gk|lk)\.view\.json$/u.test(path))
 assert.equal(earlyMotionViews.length, 9, 'all early measurement views use the 1.2 export route')
 for (const { path, data } of earlyMotionViews) {

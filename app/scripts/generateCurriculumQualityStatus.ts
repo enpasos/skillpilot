@@ -1,3 +1,4 @@
+import { midpointTask, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, type NationalCourse } from './lib/nationalCourseEndpoints'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
 import { learningFlowStatus } from './lib/learningFlowInventory'
 import type { LearningFlowQuality } from './lib/learningFlowQuality'
@@ -38,7 +39,7 @@ import { evaluateGraphIntegrity, requireCompleteCurrentCatalog } from './curricu
 import { createReviewedRequiresClosureCoverageChecker } from './sourceCoverageEvidence'
 import { hasUnavailableCurricularAtomicAssessmentPrerequisite, shouldRequireCanonicalMathSek1AssessmentEndpoint } from './lib/canonicalMathSek1ReviewedExamRoutes'
 import { createRepositorySourceAvailability } from './repositorySourceAvailability'
-import { loadPhysicsQaStageTargets, PHYSICS_QA_SELECTOR_INPUT_PATHS } from './lib/physicsQaStageTargets'
+import { loadPhysicsQaStageTargets, PHYSICS_QA_SELECTOR_INPUT_PATHS, retainedPhysicsQaTargets } from './lib/physicsQaStageTargets'
 
 type RuleStatus = 'pass' | 'warn' | 'fail' | 'not_configured'
 type MaturityLevel = 'M0' | 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'M7'
@@ -898,6 +899,8 @@ export interface RouteProfile {
   compositionViewRoutePathMode?: 'visible-atomic'
   goalSelector: (goal: LearningGoal) => boolean
   clusterSelector: (goal: LearningGoal) => boolean
+  /** Earlier subject knowledge available on a route without moving its own assessment to the later stage. */
+  priorStageSupport?: (goal: LearningGoal) => boolean
   /** Broader inherited placement targets remain visible as scope-alignment debt. */
   inheritedStageTargetSelector?: (goal: LearningGoal) => boolean
   terminalCoursePaths?: ReadonlyMap<string, readonly string[]>
@@ -948,6 +951,12 @@ const CANONICAL_GYM_MATH_SEK2_PRACTICE_CLUSTER_IDS = [
   'd2560dc7-f29a-5e51-ba8c-ec2ca0fb8cc1',
   '6b0d2a97-cf9c-4778-9c68-16bb82b7afde',
 ]
+// Pin the complete archived editions of the mixed Q4.3 exam and the two Q3 statistics exams.
+const ARCHIVED_MATH_EXAM_SHA256: ReadonlyMap<string, string> = new Map([
+  ['a8525adc-fad3-53f5-953f-213bd37b09e8', '3446fc891a82e6a5e0d0d47c00d29bf234947a30528ccd99949b4e3df0d0cf8f'],
+  ['99e45593-8509-5f51-832e-39ed2a9c10d9', '5d0a32bcc5ebb047cf63a4cf5781e4ce7c6eeae9efaf1f323e7de4057390bca7'],
+  ['c83dc2d1-f44f-5fae-86ce-280c68c3c55e', 'b69e4d15a19869556a3ac19a91d59b859943960a5fbc66f747caf1ef2f4b986b'],
+])
 const CANONICAL_GYM_PHYSICS_LANDSCAPE_ID = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const CANONICAL_GYM_PHYSICS_MOTIVATION_GOAL_ID = '5c44b9ba-9b05-4774-95d5-073230d3fc4f'
 const CANONICAL_GYM_PHYSICS_SEK1_PRACTICE_CLUSTER_ID = '21ab0854-4d67-5233-9495-ae208e152a3c'
@@ -1208,20 +1217,39 @@ export const routeProfileDefinitions: RouteProfile[] = [
     profileId: 'canonical-math-sek2',
     landscapeId: CANONICAL_GYM_MATH_LANDSCAPE_ID,
     label: 'Sekundarstufe II',
-    motivationAnchorGoalIds: [CANONICAL_GYM_MATH_SEK2_MOTIVATION_GOAL_ID],
+    // The upper opening remains a selected goal. A chain begun in Sek I keeps its own subject anchor.
+    motivationAnchorGoalIds: [CANONICAL_GYM_MATH_SEK2_MOTIVATION_GOAL_ID, CANONICAL_GYM_MATH_SEK1_MOTIVATION_GOAL_ID],
+    priorStageSupport: isCanonicalGymMathSek1Goal,
     terminalAutonomyClusterIds: [...CANONICAL_GYM_MATH_SEK2_PRACTICE_CLUSTER_IDS, CANONICAL_GYM_MATH_SEK2_DIRECT_EVIDENCE_CLUSTER_ID],
     // These exams stand beside their respective goals in the subject catalog.
     terminalAutonomyGoalIds: [
       '65cfab82-2269-4a28-880b-5d702e8cfe7a',
       '0908a10d-9b8c-4c09-8e8f-04e236bd2af8',
       'd4c44697-d842-4346-be8f-38c3b9a305a4',
+      // Path A keeps these assessments in their units. The start-volume task belongs to the Q1 practice cluster.
+      '44bfe7b6-53a1-5664-93ab-92fead52648e',
+      '27c5c260-152c-5252-be39-0a7bbef9c76b',
+      '7d059b8f-601f-5f7b-b926-0a95025cdc86',
+      '061a2dea-7521-5a3e-b218-765ba906e050',
+      'a025cf8a-e853-5ccf-9924-55b27698feed',
+      'eba9f2b4-bd4e-5646-b4b5-f9b22d14b079',
+      '8c523d15-865e-5dcf-bf30-4bab96faab30',
+      'c6ed91ff-81e9-5945-a40f-2febf34be21d',
+      '9c63daa7-f20b-5434-8a48-6b3caa06719c',
+      // The harmonic series has its own LK task outside the historical practice folders.
+      '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3',
+      // Path B closes each block on winnings and success counts with its own assessment.
+      '4d6094ba-128d-52c8-933a-198557bd9652',
+      'bb6ff941-f449-560d-a15e-a5e11d0d67ee',
+      '0bec15f2-3120-57c7-bc57-b92127998c35',
+      'da541e89-01bf-5d65-895d-c1bb86793e1f',
+      'eabc6f4d-f079-54f8-a278-0abda01247f8',
     ],
     // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
     // Keep the stage anchor and the complete route check for subject goals and assessments.
     goalSelector: (goal) => isAtomicGoal(goal) && isCanonicalGymMathSek2Goal(goal) && !isMemoryGoal(goal)
-      // The mixed Q4.3 exam survives solely for historical results. It cannot provide
-      // any terminal route. Only this exact archived edition leaves the active scope.
-      && !isArchivedComplexExam(goal)
+      // Only exact editions retained for historical results leave the active scope.
+      && !isArchivedMathExam(goal)
       && !(goal.semanticKind === 'orientation' && goal.id !== CANONICAL_GYM_MATH_SEK2_MOTIVATION_GOAL_ID
         && !goal.requires.length && !goal.examData),
     clusterSelector: isCanonicalGymMathSek2Goal,
@@ -1247,6 +1275,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
       // Measured mean acceleration and the motion law are separate achievements.
       '3c5bfda6-7bce-5857-ba47-51e2f367a034',
       '627f0953-1c61-5215-922e-158b39b78428',
+      // Paired voltage and current readings close the resistance unit.
+      'af4ed192-0202-509a-8e01-8c23844aa54c',
       'd8fc6295-d0db-59e5-bd90-080bbc508c3a',
       'b50e9903-58b3-520d-96bf-d5bc1fe51ebf',
       '2569d84a-5bf1-542b-bc43-6ade1df971c4',
@@ -1265,6 +1295,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
       'e6a89922-75ce-53dd-9e7b-3a683398431c',
       'f41e4e30-794e-5ce4-ba5e-cc72712cd691',
       'f602680f-ea75-5bed-ae87-72f6be34a99b',
+      // Charge conservation and friction are regular targets in the common lower stage.
+      '9fe94c34-8100-5f4c-b646-69c1983f8adc',
     ],
     compositionViewStage: 'SekI',
     compositionViewApplicabilityMode: 'compiled-jurisdiction',
@@ -1280,7 +1312,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
     profileId: 'canonical-physics-sek2',
     landscapeId: CANONICAL_GYM_PHYSICS_LANDSCAPE_ID,
     label: 'Sekundarstufe II',
-    motivationAnchorGoalIds: [CANONICAL_GYM_PHYSICS_MOTIVATION_GOAL_ID],
+    // The introductory acceleration experiment starts with the measured ratio.
+    motivationAnchorGoalIds: [CANONICAL_GYM_PHYSICS_MOTIVATION_GOAL_ID, CANONICAL_GYM_MATH_SEK1_MOTIVATION_GOAL_ID],
     terminalAutonomyClusterIds: CANONICAL_GYM_PHYSICS_SEK2_PRACTICE_CLUSTER_IDS,
     // Each S1.06 extension ends in its own assessment. Neither the lesson nor the deck is an endpoint.
     terminalAutonomyGoalIds: [
@@ -1288,8 +1321,19 @@ export const routeProfileDefinitions: RouteProfile[] = [
       '7837d03e-8ab8-5b59-bb0b-db4eb3f83e91',
       // A single S1.06 closing task where all four motion skills are regular targets.
       'eb19a416-1df6-5016-b7ef-1f0b99d42c46',
+      // The measured discharge and its differential equation have separate assessments.
+      'bba51b09-e00f-5ee2-ad45-64b88327d54e',
+      '940f7db8-a810-5aca-9a11-a612c8ba00b7',
       // In courses that teach the laws here, the handover closes the modelling step.
       '627f0953-1c61-5215-922e-158b39b78428',
+      // The experiment is in E1. Colour matching, visual resolution, sound,
+      // transformers and spectra have their own released extension tasks.
+      '7c2a3450-9b82-54e6-b302-358a964b34ec',
+      '37eba8c7-c4be-5e27-86a1-9699af99387a',
+      'a0f83a92-bf9e-5325-a914-4b5f09ac67e7',
+      '3efcce48-2a2d-5d81-958c-aa216eccaea3',
+      'f602680f-ea75-5bed-ae87-72f6be34a99b',
+      'c2a6ce42-ba20-55c4-b958-c9edb4b98c4c',
     ],
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymPhysicsSek2Goal(goal)
@@ -1461,13 +1505,16 @@ export function createRouteProfiles(
     const stage = profile.profileId === 'canonical-physics-sek1' ? 'SekI' : 'SekII'
     const explicitTargets = placements.explicitTargetIdsByStage.get(stage)!
     const allTargets = placements.allTargetIdsByStage.get(stage)!
+    const inStage = (id: string) => explicitTargets.has(id) || retainedPhysicsQaTargets[stage].has(id)
     return {
       ...profile,
+      terminalAutonomyGoalIds: [...(profile.terminalAutonomyGoalIds ?? []), ...placements.courseEndpoints[stage]],
       terminalCoursePaths: placements.coursePathsByStage.get(stage),
       // Explicit reviewed goalEntry placements supplement the existing lane;
       // inherited subtree targets do not silently redefine that global lane.
-      goalSelector: goal => profile.goalSelector(goal) || (explicitTargets.has(goal.id) && isProjectedRouteTargetGoal(goal)),
-      clusterSelector: goal => profile.clusterSelector(goal) || explicitTargets.has(goal.id),
+      goalSelector: goal => profile.goalSelector(goal) || (inStage(goal.id)
+        && !placements.assessed.has(goal.id) && isProjectedRouteTargetGoal(goal)),
+      clusterSelector: goal => profile.clusterSelector(goal) || inStage(goal.id),
       inheritedStageTargetSelector: goal => allTargets.has(goal.id) && !explicitTargets.has(goal.id)
         && !profile.clusterSelector(goal),
     }
@@ -1612,12 +1659,12 @@ function isCanonicalGymMathSek1Goal(goal: LearningGoal): boolean {
   return topicCode.includes('SEK1')
 }
 
-function isArchivedComplexExam(goal: LearningGoal): boolean {
-  return goal.id === 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+function isArchivedMathExam(goal: LearningGoal): boolean {
+  const expected = ARCHIVED_MATH_EXAM_SHA256.get(goal.id)
+  return expected !== undefined
     && goal.extendedData?.applicabilityProjection === 'excluded'
     && goal.extendedData?.applicabilityMappingInheritance === 'boundary'
-    && createHash('sha256').update(JSON.stringify(goal)).digest('hex') ===
-      '3446fc891a82e6a5e0d0d47c00d29bf234947a30528ccd99949b4e3df0d0cf8f'
+    && createHash('sha256').update(JSON.stringify(goal)).digest('hex') === expected
 }
 
 function isCanonicalGymMathSek2Goal(goal: LearningGoal): boolean {
@@ -2076,9 +2123,9 @@ function evaluateRouteEndpointCompositionVisibility(
       .map((decision) => decision.goalId))
     : null
 
-  const viewEntries = (compositionViewFiles ?? readCompositionViewFilesForLandscapeId(profile.landscapeId))
+  const allViewEntries = (compositionViewFiles ?? readCompositionViewFilesForLandscapeId(profile.landscapeId))
     .map((file) => ({ file, view: normalizeCompositionView(loadJson<unknown>(file)) }))
-    .filter(({ view }) => view.landscapeId === profile.landscapeId
+  const viewEntries = allViewEntries.filter(({ view }) => view.landscapeId === profile.landscapeId
       && (view.scope.stage === profile.compositionViewStage || view.scope.stage === 'CrossStage'))
   const viewFiles = viewEntries.map(({ file }) => file)
 
@@ -2135,6 +2182,37 @@ function evaluateRouteEndpointCompositionVisibility(
   let minRequiredTerminalAutonomyGoals = Number.POSITIVE_INFINITY
   let maxRequiredTerminalAutonomyGoals = 0
   const selectedGoalIds = new Set(selectedGoals.map((goal) => goal.id))
+
+  // Check each authored national course before the separate Land compatibility audit.
+  // Read the actual rendered targets for every isolated stage and every full course.
+  const nationalSubject = profile.profileId === 'canonical-math-sek1' ? 'mathematik'
+    : profile.profileId === 'canonical-physics-sek1' ? 'physik' : null
+  const nationalTargets = new Map<string, Map<string, string>>()
+  if (nationalSubject && (!compositionViewFiles || allViewEntries.some(({ view }) =>
+    !view.scope.jurisdiction && view.landscapeId === profile.landscapeId))) {
+    const plan = loadJson<NationalCourse>(resolve(repoRoot, `scripts/config/canonical-course-${nationalSubject}.json`))
+    const profiles = nationalCourseViewIds(nationalSubject)
+    for (const [viewId, key] of profiles) {
+      nationalTargets.set(viewId, nationalCourseTargets(nationalSubject, plan, key, ownGoalIds))
+    }
+    const scheduled = new Set([...nationalTargets.values()].flatMap(targets => [...targets.keys()]))
+    for (const [viewId, key] of profiles) {
+      const matches = allViewEntries.filter(({ view }) => view.viewId === viewId && view.landscapeId === profile.landscapeId)
+      if (!matches.length && compositionViewFiles) continue
+      if (matches.length !== 1) {
+        invalidNationalExposureFamilyScopes.push(`Missing or ambiguous national view: ${viewId}`)
+        continue
+      }
+      const { file, view } = matches[0]
+      const filters = typeof view.scope.courseProfile === 'string' ? [view.scope.courseProfile] : []
+      const rendered = collectRenderedAtomicGoalIdsFromCompositionView(
+        landscape, file, filters, false, 'CrossStage', [], canonicalCatalog,
+      )
+      invalidNationalExposureFamilyScopes.push(...nationalCoursePlacementIssues(
+        view, key, plan, nationalTargets.get(viewId)!, rendered, scheduled,
+      ))
+    }
+  }
 
   viewEntries.forEach(({ file, view }) => {
     const explicitSupportReferences = collectExplicitAtomicSupportReferences(view.rootNodes,
@@ -2319,6 +2397,10 @@ function evaluateRouteEndpointCompositionVisibility(
           // against the explicit national full-view exposure boundary, rather
           // than intersecting two incompatible national and Land stage cuts.
           if (profile.landscapeId === CANONICAL_GYM_PHYSICS_LANDSCAPE_ID) {
+            // In a Land, Sek I can require material from either later national
+            // course. Keep every obligation of the audited course in that course.
+            const ownSchedule = nationalTargets.get(view.viewId)
+            const commonLower = profile.compositionViewStage === 'SekI' && ownSchedule !== undefined
             const nationalExposureFamily = viewEntries
               .filter(({ view: source }) => !source.scope.jurisdiction && source.scope.stage === 'CrossStage')
               .map(({ file: sourceFile, view: source }) => {
@@ -2332,16 +2414,29 @@ function evaluateRouteEndpointCompositionVisibility(
                 )
                 removeGoalsOutsideCompiledProjection(targetGoalIds)
                 removeGoalsOutsideCompiledProjection(visibleGoalIds)
+                if (commonLower && scope.courseProfile && source.scope.courseProfile !== scope.courseProfile) {
+                  // Neither a missing own-course assignment nor its preparation
+                  // can be repaired from the other course during this audit.
+                  for (const id of visibleGoalIds) {
+                    if (ownSchedule.has(id)) visibleGoalIds.delete(id)
+                  }
+                  for (const id of targetGoalIds) {
+                    const goal = goalById.get(id)
+                    if (!visibleGoalIds.has(id) || !goal || !goalMatchesFilters(
+                      convertLearningGoal(goal, { landscapeId: landscape.landscapeId }), scopeFilters,
+                    )) targetGoalIds.delete(id)
+                  }
+                }
                 restrictForeignRouteSupport(visibleGoalIds, targetGoalIds,
                   ownGoalIds, effectiveEdges, profile.motivationAnchorGoalIds)
                 return { viewId: source.viewId, landscapeId: source.landscapeId, scope: source.scope, targetGoalIds, visibleGoalIds }
               })
             const materialized = materializeNationalStageProjection({
               landscapeId: landscape.landscapeId,
-              scope: view.scope,
+              scope: commonLower ? { ...view.scope, courseProfile: undefined } : view.scope,
               defaultProjection: { targetGoalIds: visibleTargetAtomicGoalIds, visibleGoalIds: visibleAtomicGoalIds },
               jurisdiction,
-              sourceViewIds: PHYSICS_NATIONAL_STAGE_EXPOSURE_SOURCES[view.viewId] ?? [],
+              sourceViewIds: PHYSICS_NATIONAL_STAGE_EXPOSURE_SOURCES[commonLower ? 'de-de-gym-seki-physics' : view.viewId] ?? [],
               nationalExposureFamily,
               stageAuthorities: authorityProjectionSets,
             })
@@ -2412,6 +2507,10 @@ function evaluateRouteEndpointCompositionVisibility(
         // An explicit prerequisite-only exam is support, not a route endpoint.
         // A wholly missing exam still fails unless CPV-211's exact prerequisite
         // condition makes it inapplicable in this target projection.
+        // The entire J9 midpoint task moves to E2 with its assessed skill.
+        // The independent national check above requires both in GK and LK.
+        .filter(goal => !(nationalSubject === 'mathematik' && !viewJurisdiction
+          && nationalTargets.has(view.viewId) && goal.id === midpointTask))
         .filter((goal) => !mathSek1CurricularAtomicGoalIds
           || (jurisdictionStageTargetAuthorityGoalIds?.has(goal.id) && !explicitCourseSupportExclusions.has(goal.id)
             && !hasUnavailableCurricularAtomicAssessmentPrerequisite(goal,
@@ -6557,6 +6656,9 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
   inputs.readText(resolve(repoRoot, 'app/src/goalTypes.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/learningFlowQuality.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/nationalStageProjection.ts'))
+  inputs.readText(resolve(repoRoot, 'app/scripts/lib/nationalCourseEndpoints.ts'))
+  inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-mathematik.json'))
+  inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-physik.json'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/explicitAtomicRouteEndpoints.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/compositionStageRouteMembership.ts'))
   inputs.readText(resolve(repoRoot, 'app/src/utils/learnerCompositionScopeMatching.ts'))

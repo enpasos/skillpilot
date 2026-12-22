@@ -100,4 +100,52 @@ public record CoachGoalOffer(Route route, List<FrontierGoal> frontierGoals, List
     public boolean learnerChoosesFromPlan() {
         return route == Route.PLAN;
     }
+
+    private static final int CHOICE_DESCRIPTION_LENGTH = 400;
+
+    /**
+     * What a goal on offer needs for the choice: a short description whole, a longer one with its first sentence, or its
+     * first paragraph where no sentence ends in it. The whole text belongs to the active goal, which carries it as soon
+     * as the learner starts it. At the start of a part with many goals on offer the whole texts made a context of more
+     * than 60,000 characters, which the coach could no longer read. The note which course goal a preparation serves
+     * always stays, because the learner chooses by it.
+     */
+    public static String choiceDescription(String description) {
+        if (description == null) {
+            return null;
+        }
+        int note = Math.max(description.lastIndexOf(CoachStateProjection.PREPARATION_NOTE_DE),
+                description.lastIndexOf(CoachStateProjection.PREPARATION_NOTE_EN));
+        return note < 0 ? lead(description) : lead(description.substring(0, note)) + description.substring(note);
+    }
+
+    private static String lead(String description) {
+        if (description.length() <= CHOICE_DESCRIPTION_LENGTH) {
+            return description;
+        }
+        String text = description.strip();
+        int paragraph = text.indexOf("\n\n");
+        String lead = paragraph < 0 ? text : text.substring(0, paragraph);
+        boolean formula = false;
+        for (int at = 0; at < lead.length() - 1; at++) {
+            char character = lead.charAt(at);
+            char next = lead.charAt(at + 1);
+            if (character == '\\' && (next == '(' || next == '[' || next == ')' || next == ']')) {
+                formula = next == '(' || next == '[';
+            } else if (character == '$' && (at == 0 || lead.charAt(at - 1) != '\\')) {
+                formula = !formula;
+                if (next == '$') at++;
+            } else if (!formula && at >= 40 && (character == '.' || character == '!' || character == '?')
+                    && Character.isWhitespace(next) && startsSentence(lead.substring(at + 1).stripLeading())
+                    && !lead.startsWith("z. B.", at - 1) && !lead.startsWith("B. ", at - 1)) {
+                return lead.substring(0, at + 1);
+            }
+        }
+        return lead;
+    }
+
+    /** After "d. h.", "bzw." or an ordinal the text goes on in lower case or with a digit. */
+    private static boolean startsSentence(String rest) {
+        return !rest.isEmpty() && (Character.isUpperCase(rest.charAt(0)) || rest.charAt(0) == '$' || rest.charAt(0) == '\\');
+    }
 }

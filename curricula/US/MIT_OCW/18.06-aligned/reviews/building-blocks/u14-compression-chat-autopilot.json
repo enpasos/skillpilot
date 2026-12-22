@@ -1,0 +1,970 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "d04f4760-2510-5e42-93e8-0ee7d2b46147",
+  "label": "u14-compression",
+  "title": "Kompression in einer guten Basis",
+  "taskId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+  "contentSha256": "sha256:0dcb59b455d8fb13a06ddc598d3d93765d196194f2d186f7f4bf9c7c39fe7667",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 6 turn(s) (turn 0: ℝ ⁿ ₁ ₙ ⁻ ¹ ᵢ ᵀ; turn 1: ᵢ ² ⁻ ¹ ℝ ₁ ₂; turn 2: ⁻ ¹ ₁ ₂ ᵀ; turn 6: ₁ ₂ ᵀ ² ₃; turn 7: ₃ ₁ ₂ ᵀ; turn 8: ᵀ)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "96f30cd1-5100-538d-8afb-34ce59bd8221",
+      "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d7420c0d-a0b1-547f-aadb-55047cc51350",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        5
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        3
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        5,
+        6
+      ],
+      "presentedInTurn": 5,
+      "taskCoverage": 1,
+      "handedInTurn": 6,
+      "evaluatedInTurn": 6,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.061,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "earnedPoints": 10,
+      "maxPoints": 10,
+      "passingPoints": 8,
+      "passed": true,
+      "savedInTurn": 6,
+      "receipt": {
+        "earnedPoints": 10,
+        "maxPoints": 10,
+        "passingPoints": 8,
+        "taskRevision": "sha256:7b831db470408682aca103731350a372f6820fd6d8b4afe34e509fc8975f6d3f",
+        "rubricRevision": "sha256:06db88c013ee5a3e6029fcaae02f53c86be04adb76a32fbfa381d81162b4f91d",
+        "fingerprint": "sha256:c52f6d16b4ad3ccd938a59b4356a4b415821392b0fe1fc15ec0b93f44621f506",
+        "passedAt": "2026-12-21T06:04:35.125235Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        7,
+        8,
+        9
+      ],
+      "nextGoalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 4,
+      "goalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+      "preparedStart": true,
+      "by": "backend"
+    },
+    {
+      "turn": 8,
+      "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+      "focusGoalIds": [
+        "d04f4760-2510-5e42-93e8-0ee7d2b46147"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6": false
+      },
+      "closingTask": {
+        "goalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d04f4760-2510-5e42-93e8-0ee7d2b46147"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6": true
+      },
+      "closingTask": {
+        "goalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d04f4760-2510-5e42-93e8-0ee7d2b46147"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6": true
+      },
+      "closingTask": {
+        "goalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+      "focusGoalIds": [
+        "161cf88d-9efa-5ff0-b733-21ab2dc74ef8"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6": true
+      },
+      "closingTask": {
+        "goalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 10,
+            "maxPoints": 10,
+            "passingPoints": 8,
+            "taskRevision": "sha256:7b831db470408682aca103731350a372f6820fd6d8b4afe34e509fc8975f6d3f",
+            "rubricRevision": "sha256:06db88c013ee5a3e6029fcaae02f53c86be04adb76a32fbfa381d81162b4f91d",
+            "fingerprint": "sha256:c52f6d16b4ad3ccd938a59b4356a4b415821392b0fe1fc15ec0b93f44621f506",
+            "passedAt": "2026-12-21T06:04:35.125235Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6": "Ein Signal mit wenigen Basiskoeffizienten annähern",
+    "1976e0ca-dfde-58d4-badd-6320534f23cf": "Abschlussaufgabe · Kompression in einer guten Basis",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "96f30cd1-5100-538d-8afb-34ce59bd8221": "Die Projektionsmatrix für einen Spaltenraum aufstellen",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d02a25f0-ee57-5556-b8f5-815566cbaa6a": "Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d7420c0d-a0b1-547f-aadb-55047cc51350": "Mit orthonormalen oder orthogonalen Spalten projizieren",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "7386c2fa-1430-5f11-acf1-bcdf8f334f97": "Abschlussaufgabe · $A^{\\mathrm T}A$ und Projektionen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 1.2852,
+    "learnerUsd": 0.3567,
+    "totalUsd": 1.642
+  },
+  "durationSeconds": 242,
+  "startedAt": "2026-12-21T06:01:42.835Z",
+  "finishedAt": "2026-12-21T06:05:44.863Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Ein Signal mit wenigen Basiskoeffizienten annähern\n\n**Worum geht es?** Ein Signal aus n Zahlen, zum Beispiel 4 Pixel-Grauwerte, ist ein Vektor **x** in ℝⁿ. Bei einem glatten Signal liegen benachbarte Werte nah beieinander. In der Standardbasis speicherst du deshalb fast dieselbe Information mehrfach. Mit einer besser passenden Basis **w₁, …, wₙ** tragen oft schon **wenige** Koeffizienten fast das ganze Signal:\n\n1. **Koeffizienten berechnen:** **c** = W⁻¹**x**. Bei einer *orthogonalen* Basis geht das einfacher: cᵢ = (**wᵢ**ᵀ**x**) / (**wᵢ**ᵀ**wᵢ**).\n2. **Komprimieren:** Du behältst nur einige cᵢ und setzt die übrigen auf 0.\n3. **Rekonstruieren:** **x̂** = Summe der behaltenen Anteile cᵢ**wᵢ**.\n4. **Fehler bewerten:** Bei orthogonaler Basis gilt ‖**x** − **x̂**‖² = Summe der weggelassenen cᵢ²·**wᵢ**ᵀ**wᵢ**.\n\nEin wichtiger Haken: Du behältst die Anteile mit den größten Werten von **cᵢ²·‖wᵢ‖²**. Das sind nicht unbedingt die größten |cᵢ|, wenn die Basisvektoren unterschiedlich lang sind.\n\n**Beispiel in ℝ⁴** mit der orthogonalen Basis\n**w₁** = (1, 1, 1, 1) (konstant), **w₂** = (3, 1, −1, −3) (Steigung), **w₃** = (1, −1, −1, 1) (Krümmung), **w₄** = (1, −3, 3, −1) (Schwingung).\nDie quadrierten Längen sind 4, 20, 4 und 20.\n\nFür **x** = (12, 10, 9, 5) ergibt sich c = (9; 1,1; −0,5; 0,2). Die Anteile haben die quadrierten Längen 324; 24,2; 1 und 0,8. Du behältst also c₁ und c₂ und erhältst **x̂** = (12,3; 10,1; 7,9; 5,7) mit dem quadrierten Fehler 1 + 0,8 = **1,8**. Hättest du stattdessen nur zwei Pixelwerte behalten, wäre der Fehler mindestens 9² + 5² = 106.\n\n**Jetzt du:** Nimm dieselbe Basis und das Signal **x** = (8, 6, 6, 4).\na) Berechne alle vier Koeffizienten c₁ bis c₄.\nb) Du darfst **zwei** Koeffizienten behalten. Welche wählst du, und warum?\nc) Gib **x̂** und den quadrierten Fehler ‖**x** − **x̂**‖² an.\n\nWenn du lieber erst Fragen stellen oder mit einer eigenen Idee anfangen willst, ist das auch völlig in Ordnung."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 17
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich benutze cᵢ = (wᵢᵀx)/(wᵢᵀwᵢ) mit x = (8, 6, 6, 4):\n- c₁ = (8+6+6+4)/4 = 24/4 = **6**\n- c₂ = (24+6−6−12)/20 = 12/20 = **0,6**\n- c₃ = (8−6−6+4)/4 = 0/4 = **0**\n- c₄ = (8−18+18−4)/20 = 4/20 = **0,2**\n\nProbe: 6·(1,1,1,1) + 0,6·(3,1,−1,−3) + 0,2·(1,−3,3,−1) = (6+1,8+0,2; 6+0,6−0,6; 6−0,6+0,6; 6−1,8−0,2) = (8, 6, 6, 4). ✓\n\n**b)** Ich vergleiche cᵢ²·‖wᵢ‖²:\n- Anteil 1: 36·4 = 144\n- Anteil 2: 0,36·20 = 7,2\n- Anteil 3: 0\n- Anteil 4: 0,04·20 = 0,8\n\nIch behalte **c₁ und c₂**, weil sie die größten Werte haben. Dass |c₄| = 0,2 größer ist als |c₃| = 0, spielt keine Rolle. Entscheidend ist auch hier die gewichtete Größe.\n\n**c)** x̂ = 6·w₁ + 0,6·w₂ = (6+1,8; 6+0,6; 6−0,6; 6−1,8) = **(7,8; 6,6; 5,4; 4,2)**\n\nx − x̂ = (0,2; −0,6; 0,6; −0,2)\n\n‖x − x̂‖² = 0,04 + 0,36 + 0,36 + 0,04 = **0,8**\n\nDas passt zur Formel: 0 (Anteil 3) + 0,8 (Anteil 4) = 0,8. ✓",
+      "coach": [
+        "Sehr sauber gerechnet. Alle vier Koeffizienten stimmen, und deine Probe bestätigt sie. Bei b) hast du richtig nach **cᵢ²·‖wᵢ‖²** ausgewählt. Bei c) hast du den Fehler auf zwei Wegen berechnet, direkt und über die Formel, und beide ergeben 0,8. **Diese Aufgabe** ist damit vollständig gelöst. Den orthogonalen Fall beherrschst du sicher.\n\n**Noch offen** ist für dieses Lernziel der **nicht orthogonale** Fall. Dort brauchst du W⁻¹ für die Koeffizienten. Wenn du mehrere Anteile zusammennimmst, kommen Kreuzterme hinzu. Außerdem ist die Rekonstruktion **x̂** dann im Allgemeinen nicht mehr der nächstgelegene Punkt. Dazu eine Aufgabe:\n\n**Aufgabe:** In ℝ² nimmst du die Basis **w₁** = (1, 2) und **w₂** = (1, 1), also W = [[1, 1], [2, 1]] mit W⁻¹ = [[−1, 1], [2, −1]]. Das Signal ist **x** = (5, 7).\n\na) Berechne die Koeffizienten c₁ und c₂.\nb) Du darfst nur **einen** Koeffizienten übertragen. Welchen behältst du? Gib **x̂** und den quadrierten Fehler an und begründe deine Wahl.\nc) Vergleiche ‖**x**‖² mit der Summe der quadrierten Längen der beiden Anteile. Erkläre den Unterschied.\nd) Ist dein **x̂** aus b) das Vielfache von **w₁** bzw. **w₂**, das **x** am nächsten liegt? Begründe das und berechne für deinen behaltenen Basisvektor den bestmöglichen Fehler, wenn du den Koeffizienten frei neu wählen dürftest."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 14.9,
+        "learner": 8.9
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich rechne c = W⁻¹x mit x = (5, 7):\n- c₁ = (−1)·5 + 1·7 = **2**\n- c₂ = 2·5 + (−1)·7 = **3**\n\nProbe: 2·(1, 2) + 3·(1, 1) = (2+3, 4+3) = (5, 7) ✓\n\n**b)** Die Anteile sind c₁w₁ = (2, 4) und c₂w₂ = (3, 3).\n- Behalte ich c₁, ist x̂ = (2, 4). Dann ist x − x̂ = (3, 3) und der Fehler 9 + 9 = **18**.\n- Behalte ich c₂, ist x̂ = (3, 3). Dann ist x − x̂ = (2, 4) und der Fehler 4 + 16 = 20.\n\nIch behalte **c₁**, weil der Fehler mit 18 kleiner ist als mit 20. Also x̂ = (2, 4) und ‖x − x̂‖² = 18. Hier ist der Fehler zufällig gleich der quadrierten Länge des weggelassenen Anteils (18 bzw. 20). Das ist aber nur ein Vergleich dieser beiden Möglichkeiten, keine Optimalitätsaussage.\n\n**c)** ‖x‖² = 25 + 49 = 74.\nDie Summe der quadrierten Anteile ist 20 + 18 = 38.\nDer Unterschied ist 74 − 38 = 36. Das ist genau der Kreuzterm 2·(c₁w₁)ᵀ(c₂w₂) = 2·((2, 4)·(3, 3)) = 2·18 = 36 ✓.\nDer Kreuzterm ist da, weil w₁ᵀw₂ = 1 + 2 = 3 ≠ 0 ist. Die Basis ist nicht orthogonal, deshalb addieren sich die quadrierten Längen nicht zu ‖x‖².\n\n**d)** Nein. Der nächstgelegene Punkt auf der Geraden durch w₁ hat den Koeffizienten t = (w₁ᵀx)/(w₁ᵀw₁) = (5 + 14)/5 = 19/5 = 3,8. Mein c₁ = 2 ist also nicht der beste Wert.\nDann ist x̂ = 3,8·(1, 2) = (3,8; 7,6) und x − x̂ = (1,2; −0,6).\nDer Fehler ist 1,44 + 0,36 = **1,8**.\nKontrolle: ‖x‖² − (w₁ᵀx)²/(w₁ᵀw₁) = 74 − 361/5 = 74 − 72,2 = 1,8 ✓.\n\nDer Fehler 1,8 ist viel kleiner als 18. Der Grund: Bei nicht orthogonaler Basis ist der Koeffizient aus W⁻¹x der Koeffizient für die *ganze* Darstellung. Lasse ich c₂ weg, muss ich c₁ neu anpassen, sonst wird der Fehler unnötig groß.",
+      "coach": [
+        "Hervorragend, alles richtig und gut begründet:\n\n- **a)** Du hast die Koeffizienten korrekt mit W⁻¹ berechnet und die Probe gemacht.\n- **b)** Die Wahl ist richtig: Du behältst den **kleineren** Koeffizienten c₁ = 2, weil der weggelassene Anteil 3·**w₂** kürzer ist (18 statt 20). Eine Kleinigkeit zu deinem Satz „zufällig gleich“: Das ist kein Zufall. Wenn du **nur einen** Anteil weglässt, ist der Fehler genau dieser Anteil. Sein Längenquadrat ist deshalb auch bei nicht orthogonaler Basis immer der quadrierte Fehler. Kreuzterme entstehen erst, wenn du zwei oder mehr Anteile weglässt.\n- **c)** Den Kreuzterm 2·c₁c₂·**w₁**ᵀ**w₂** = 36 hast du exakt nachgewiesen und richtig auf die fehlende Orthogonalität zurückgeführt.\n- **d)** Du hast klar erkannt, dass **x̂** keine Projektion ist. Die beste Näherung auf der Geraden mit dem Koeffizienten 3,8 und dem Fehler 1,8 hast du auf zwei Wegen bestätigt. Beachte: Den Empfänger erreichen nur die übertragenen Zahlen. Für diese bessere Näherung müsstest du also 3,8 statt 2 übertragen.\n\nZusammen mit dem orthogonalen Beispiel hast du alle Teile dieses Ziels selbstständig gezeigt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist jetzt als gemeistert gespeichert. 🎉\n\nAls Nächstes stehen an:\n- **1 Lernkarte** aus dieser Einheit, die heute zur Wiederholung fällig ist.\n- Die **„Abschlussaufgabe · Kompression in einer guten Basis“**. Dabei komprimierst du zwei Grauwertzeilen und vergleichst die Rekonstruktion mit der besten Näherung im gewählten Unterraum.\n\nMöchtest du weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1976e0ca-dfde-58d4-badd-6320534f23cf"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 12.9,
+        "learner": 18.3
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! Dein Fortschritt ist gespeichert. Starte beim nächsten Mal einfach auf skillpilot.com mit „Lernen starten“, dann geht es mit der fälligen Lernkarte und der Abschlussaufgabe weiter. Bis bald! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 1.5
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Willkommen zurück! Bevor es weitergeht: In dieser Einheit ist **1 Lernkarte** fällig. Übe sie direkt in der Kartenansicht.\n\nSag einfach Bescheid, wenn du fertig bist. Danach wartet als nächster Schritt die **Abschlussaufgabe · Kompression in einer guten Basis**. Dort komprimierst du zwei Grauwertzeilen und vergleichst die Rekonstruktion mit der besten Näherung."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1976e0ca-dfde-58d4-badd-6320534f23cf"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "d04f4760-2510-5e42-93e8-0ee7d2b46147",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 13.3
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte habe ich geübt und bewertet. Ich bin bereit für die Abschlussaufgabe · Kompression in einer guten Basis. Bitte stell sie mir.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Kompression in einer guten Basis\n\nDiese Abschlussaufgabe funktioniert wie ein schriftlicher Test. Du bearbeitest alle Teile allein und gibst sie zusammen ab. Vorher prüfe ich nichts und gebe auch keine Hinweise. Maximal gibt es **10 Punkte**, und es gibt keine Zeitvorgabe.\n\n---\n\nEine Kamera sendet pro Grauwertzeile nur einen Teil der Basiskoeffizienten. Sie überträgt die ausgewählten Werte unverändert. Der Empfänger kennt die ausgewählten Positionen und setzt alle übrigen Koeffizienten auf null. Vergleiche die Rekonstruktionen anhand des quadrierten euklidischen Fehlers.\n\n**1.** Für $\\mathbf{x} = (21, 11, 9, 7)$ verwendet die Kamera die orthogonale Basis $\\mathbf{w}_1 = (1, 1, 1, 1)$, $\\mathbf{w}_2 = (1, 1, -1, -1)$, $\\mathbf{w}_3 = (1, -1, 0, 0)$, $\\mathbf{w}_4 = (0, 0, 1, -1)$ von $\\mathbf{R}^4$.\n- Berechne die Koeffizienten und die Längenquadrate der vier Anteile.\n- Welche zwei Koeffizienten liefern den kleinsten Fehler? Welche zwei haben die größten Beträge? Gib jeweils die rekonstruierte Zeile und das Fehlerquadrat an.\n- Erkläre den Unterschied anhand der Basisvektoren.\n- Zeige für die optimale Wahl, dass in der Ebene der beiden behaltenen Basisvektoren kein Vektor näher an $\\mathbf{x}$ liegt.\n\n**2.** Für $\\mathbf{y} = (26, 11, 20)$ verwendet die Kamera die nicht orthogonale Basis $\\mathbf{f}_1 = (2, 1, 2)$, $\\mathbf{f}_2 = (5, 3, 5)$, $\\mathbf{f}_3 = (1, 0, 0)$ von $\\mathbf{R}^3$. Bestimme die Koeffizienten, die drei Anteile und deren Längenquadrate.\n\n- **Zwei Koeffizienten.** Welches Paar ist optimal? Gib die rekonstruierte Zeile und das Fehlerquadrat an. Prüfe, ob die beiden betragsgrößten Koeffizienten ebenso gut wären. Finde in der Ebene des optimalen Paars den Vektor, der $\\mathbf{y}$ am nächsten liegt, und sein Fehlerquadrat. Erkläre, ob die Kamera mit diesem Paar den nächsten Vektor liefert.\n- **Ein Koeffizient.** Welcher ist optimal? Gib die rekonstruierte Zeile und das Fehlerquadrat an. Vergleiche es mit der Summe der Längenquadrate der beiden weggelassenen Anteile. Erkläre den Unterschied durch Ausmultiplizieren oder eine gleichwertige Rechnung.\n- **Probe.** Die Kamera soll künftig nur den Koeffizienten des längsten Anteils senden. Finde für die Zeile $(g, 11, 20)$ einen ganzzahligen Grauwert $0 \\le g \\le 255$, bei dem ein Anteil eindeutig der längste ist und eine andere Wahl einen kleineren Fehler liefert. Belege beides.\n\n**3.** Ein Programm lässt genau die beiden Anteile $a\\mathbf{u}$ und $b\\mathbf{v}$ weg.\n- Welche Bedingung an die Basisvektoren ist notwendig und hinreichend, damit sich die Längenquadrate für alle reellen $a, b$ zum Fehlerquadrat addieren? Begründe.\n- Erkläre damit die Fehler beim Weglassen zweier Anteile in Teil 1 und bei $\\mathbf{y}$ in Teil 2.\n- Welche Vorteile hat eine orthogonale Basis für die Berechnung und Auswahl der Koeffizienten und für die Näherung in der gewählten Ebene? Du kannst dich auf deine bisherigen Rechnungen beziehen.\n\nBegründe anhand der konkreten Daten. Ein Nachweis darf an jeder Stelle deiner Abgabe stehen. Zeige deinen Rechenweg. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nLass dir Zeit. Schick mir deine vollständige Abgabe, wenn du fertig bist, als Text oder als gut lesbares Foto."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 15.9,
+        "learner": 3.9
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abgabe Abschlussaufgabe\n\n## Teil 1\n\nDie Basis ist orthogonal. Ich habe alle Skalarprodukte der Basisvektoren geprüft, sie sind 0. Deshalb gilt cᵢ = (wᵢᵀx)/(wᵢᵀwᵢ).\n\n| i | wᵢᵀx | ‖wᵢ‖² | cᵢ | Längenquadrat cᵢ²‖wᵢ‖² |\n|---|---|---|---|---|\n| 1 | 48 | 4 | 12 | 576 |\n| 2 | 21+11−9−7 = 16 | 4 | 4 | 64 |\n| 3 | 21−11 = 10 | 2 | 5 | 50 |\n| 4 | 9−7 = 2 | 2 | 1 | 2 |\n\nProbe: 12·w₁ + 4·w₂ + 5·w₃ + 1·w₄ = (12+4+5, 12+4−5, 12−4+1, 12−4−1) = (21, 11, 9, 7) ✓\nZusätzlich gilt 576+64+50+2 = 692 = 21²+11²+9²+7² = ‖x‖² ✓.\n\n**Optimale Wahl:** Ich behalte c₁ und c₂ (Längenquadrate 576 und 64).\n- x̂ = 12·w₁ + 4·w₂ = (16, 16, 8, 8)\n- x − x̂ = (5, −5, 1, −1), Fehlerquadrat 25+25+1+1 = **52** = 50 + 2 ✓\n\n**Betragsgrößte Koeffizienten:** Das sind c₁ = 12 und c₃ = 5.\n- x̂ = 12·w₁ + 5·w₃ = (17, 7, 12, 12)\n- x − x̂ = (4, 4, −3, −5), Fehlerquadrat 16+16+9+25 = **66** = 64 + 2 ✓\n\n**Erklärung:** Der Fehler ist die Summe der cᵢ²‖wᵢ‖² der weggelassenen Anteile. Die Basisvektoren sind unterschiedlich lang: ‖w₂‖² = 4, aber ‖w₃‖² = 2. Deshalb wiegt c₂ = 4 mit 16·4 = 64 mehr als c₃ = 5 mit 25·2 = 50, obwohl |c₂| < |c₃| ist. Die Beträge allein sagen also nichts über den Fehler.\n\n**Nachweis, dass in der Ebene span(w₁, w₂) nichts näher liegt:** Der Rest r = x − x̂ = (5, −5, 1, −1) steht senkrecht auf beiden Basisvektoren:\n- w₁ᵀr = 5−5+1−1 = 0\n- w₂ᵀr = 5−5−1+1 = 0\n\nFür jedes v in der Ebene liegt x̂ − v in der Ebene, also gilt rᵀ(x̂ − v) = 0. Mit Pythagoras folgt ‖x − v‖² = ‖r‖² + ‖x̂ − v‖² ≥ 52. Der Wert 52 wird nur für v = x̂ erreicht. x̂ ist also der nächste Vektor der Ebene.\n\n## Teil 2\n\n**Koeffizienten:** Ich löse a·f₁ + b·f₂ + c·f₃ = (26, 11, 20).\n- 2. Komponente: a + 3b = 11\n- 3. Komponente: 2a + 5b = 20\n- Einsetzen von a = 11 − 3b: 22 − b = 20, also b = 2 und a = 5\n- 1. Komponente: 2a + 5b + c = 26, also 20 + c = 26 und c = 6\n\nProbe: (10, 5, 10) + (10, 6, 10) + (6, 0, 0) = (26, 11, 20) ✓\n\n**Anteile und Längenquadrate:**\n- 5·f₁ = (10, 5, 10), Längenquadrat 225\n- 2·f₂ = (10, 6, 10), Längenquadrat 236\n- 6·f₃ = (6, 0, 0), Längenquadrat 36\n\n### Zwei Koeffizienten\nLasse ich genau einen Anteil weg, ist der Fehler genau dessen Längenquadrat. Das sind 36 (f₃), 225 (f₁) oder 236 (f₂).\n- **Optimal** ist das Paar (c₁, c₂) mit x̂ = (20, 11, 20) und Fehlerquadrat **36**.\n- **Die beiden betragsgrößten** Koeffizienten sind c₃ = 6 und c₁ = 5. Damit ist x̂ = (16, 5, 10) und der Fehler 236, also viel schlechter.\n\n**Nächster Vektor der Ebene span(f₁, f₂):** Die Ebene besteht aus allen Vektoren (p, q, p). Das gilt, weil f₁ = 2(1,0,1) + (0,1,0) und f₂ = 5(1,0,1) + 3(0,1,0) ist. Die beste Näherung an y ist die orthogonale Projektion mit p = (26+20)/2 = 23 und q = 11, also (23, 11, 23). Der Rest ist (3, 0, −3) mit Fehlerquadrat **18**.\n\n**Liefert die Kamera diesen Vektor?** Nein. Die Kamera liefert (20, 11, 20) mit Fehler 36. Ihr Rest (6, 0, 0) ist nicht senkrecht zur Ebene, denn (6,0,0)ᵀ(1,0,1) = 6 ≠ 0. Es gilt 36 = 18 + 18, wobei die zweite 18 das Quadrat des Abstands zwischen den beiden Vektoren ist. Der nächste Vektor (23, 11, 23) hat die Koeffizienten b = −1 und a = 14, denn aus a + 3b = 11 und 2a + 5b = 23 folgt dies. Die Kamera überträgt aber die festen Koeffizienten 5 und 2. Deshalb erreicht sie den nächsten Vektor nicht.\n\n### Ein Koeffizient\nFehler beim Behalten jeweils eines Anteils (y minus Anteil):\n- Behalte 5f₁: y − (10,5,10) = (16, 6, 10), Fehler 256+36+100 = 392\n- Behalte 2f₂: y − (10,6,10) = (16, 5, 10), Fehler 256+25+100 = **381**\n- Behalte 6f₃: y − (6,0,0) = (20, 11, 20), Fehler 400+121+400 = 921\n\n**Optimal** ist c₂ = 2 mit x̂ = (10, 6, 10) und Fehlerquadrat **381**.\n\n**Vergleich mit der Summe der Längenquadrate:** Die weggelassenen Anteile sind 5f₁ und 6f₃. Die Summe ihrer Längenquadrate ist 225 + 36 = 261, der Fehler ist aber 381. Die Differenz ist 120. Das ist der Kreuzterm:\n\n‖5f₁ + 6f₃‖² = 225 + 36 + 2·(5f₁)ᵀ(6f₃) = 261 + 2·((10,5,10)·(6,0,0)) = 261 + 2·60 = 381 ✓\n\nDer Kreuzterm ist da, weil f₁ᵀf₃ = 2 ≠ 0 ist.\n\n### Probe\nIch wähle **g = 0**, also die Zeile (0, 11, 20).\n\nDie zweite und dritte Komponente sind unverändert. Daher bleiben a = 5 und b = 2, und c = g − 20 = −20.\n- Anteile: 5f₁ mit 225, 2f₂ mit 236, −20·f₃ = (−20, 0, 0) mit 400\n- Der längste Anteil ist eindeutig der f₃-Anteil, denn 400 > 236 > 225.\n\n**Wähle ich den längsten Anteil** (−20 f₃), ist x̂ = (−20, 0, 0). Der Rest ist (20, 11, 20) mit Fehlerquadrat 400+121+400 = **921**.\n\n**Wähle ich stattdessen 2f₂**, ist x̂ = (10, 6, 10). Der Rest ist (0,11,20) − (10,6,10) = (−10, 5, 10) mit Fehlerquadrat 100+25+100 = **225**. Das ist deutlich kleiner als 921.\n\nAlso ist der längste Anteil nicht die beste Wahl. Das liegt am negativen Kreuzterm: 5f₁ und −20f₃ zeigen teilweise gegeneinander, sodass ihre Summe kürzer ist als die einzelnen Längen vermuten lassen.\n\n## Teil 3\n\n**Bedingung:** Das Weglassen von au und bv hat das Fehlerquadrat\n\n‖au + bv‖² = a²‖u‖² + b²‖v‖² + 2ab·uᵀv.\n\nDie Summe der Längenquadrate ist a²‖u‖² + b²‖v‖². Sie stimmt für alle a, b genau dann mit dem Fehlerquadrat überein, wenn 2ab·uᵀv = 0 für alle a, b gilt. Das ist genau dann der Fall, wenn **uᵀv = 0** ist. Hinreichend ist es offensichtlich. Notwendig ist es, weil man a = b = 1 wählen kann, und dann folgt uᵀv = 0.\n\n**Anwendung auf die Teile 1 und 2:**\n- **Teil 1:** w₃ᵀw₄ = 0, also ist der Fehler 50 + 2 = 52 genau die Summe. Dasselbe gilt für das Paar (w₂, w₄) mit 64 + 2 = 66, denn die Basis ist orthogonal.\n- **Teil 2:** f₁ᵀf₃ = 2 ≠ 0, also kommt der Kreuzterm 120 hinzu (261 + 120 = 381). Ebenso gilt für f₂, f₃ mit f₂ᵀf₃ = 5: 236 + 36 + 2·60 = 332 + 60? Genauer: 2·(f₂-Anteil)ᵀ(f₃-Anteil) = 2·((10,6,10)·(6,0,0)) = 120, also 236 + 36 + 120 = 392 ✓. Für f₁, f₂ mit f₁ᵀf₂ = 23 gilt 225 + 236 + 2·230 = 921 ✓. Weil die Basis nicht orthogonal ist, addieren sich die Längenquadrate beim Weglassen zweier Anteile nicht zum Fehler.\n\n**Vorteile einer orthogonalen Basis:**\n1. **Berechnung:** Jedes cᵢ folgt einzeln aus cᵢ = (wᵢᵀx)/(wᵢᵀwᵢ), ohne W⁻¹ oder ein Gleichungssystem. In Teil 1 waren das vier kurze Rechnungen, in Teil 2 musste ich ein Gleichungssystem lösen.\n2. **Auswahl:** Der Fehler ist die Summe der weggelassenen cᵢ²‖wᵢ‖². Ich kann also einfach die größten Werte behalten, ohne alle Kombinationen durchzurechnen. In Teil 2 musste ich dagegen Kreuzterme beachten, und der längste Anteil war nicht immer der beste (Probe).\n3. **Unabhängigkeit der Koeffizienten:** Lasse ich Anteile weg, bleiben die übrigen Koeffizienten unverändert richtig. Bei Teil 2 würde die beste Näherung in der Ebene andere Koeffizienten (14 und −1 statt 5 und 2) erfordern.\n4. **Näherung in der Ebene:** Die übertragenen Koeffizienten liefern bei orthogonaler Basis automatisch die Projektion, also den nächsten Vektor der Ebene (Teil 1: Fehler 52, nicht zu unterbieten). In Teil 2 ist das nicht so: 36 statt 18.\n\nDies ist meine vollständige Abgabe.",
+      "coach": [
+        "Ausgezeichnet: **10 von 10 Punkten, bestanden!** Die Abschlussaufgabe ist damit als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| 1 | Koeffizienten 12, 4, 5, 1 und Längenquadrate 576, 64, 50, 2 | 0,5 / 0,5 |\n| 1 | Optimales Paar c₁, c₂ begründet, Zeile (16,16,8,8) mit Fehler 52, Vergleich mit der Betragsregel erklärt | 2,5 / 2,5 |\n| 1 | Betragsregel: (17,7,12,12) mit Fehler 66 | 0,25 / 0,25 |\n| 1 | Nachweis, dass x̂ der nächste Vektor ist (Rest ⟂ w₁, w₂, dann Pythagoras) | 0,25 / 0,25 |\n| 2 | Koeffizienten 5, 2, 6 durch Elimination | 0,5 / 0,5 |\n| 2 | Anteile und Längenquadrate 225, 236, 36 | 0,5 / 0,5 |\n| 2 | Paarwahl c₁, c₂ mit (20,11,20) und Fehler 36, Betragsregel geprüft (236) | 1 / 1 |\n| 2 | Nächster Vektor (23,11,23), Fehler 18, Abweichung der Kamera begründet | 0,75 / 0,75 |\n| 2 | Einzelwahl: alle drei Fehler (392, 381, 921) verglichen, Kreuzterm 120 erklärt, Orthogonalität in Teil 1 erklärt | 2,5 / 2,5 |\n| 2 | Probe mit g = 0 | 0,25 / 0,25 |\n| 3 | Bedingung uᵀv = 0 in beiden Richtungen bewiesen, alle vier Vorteile der orthogonalen Basis | 1 / 1 |\n\n**Was besonders stark war**\n- **Die Kontrollen:** In Teil 1 hast du nachgerechnet, dass 576+64+50+2 = ‖x‖² = 692. Bei 36 = 18 + 18 hast du den Abstand zur Projektion richtig als zweiten Pythagoras-Summanden erkannt.\n- **Die Probe:** Die Musterlösung nimmt g = 4 (Fehler 921 gegenüber 161). Dein Wert g = 0 ist genauso gültig. Der f₃-Anteil (400) ist eindeutig der längste, und 225 < 921 belegt die bessere Alternative. Deine Erklärung über den negativen Kreuzterm trifft genau den Kern.\n- **Die Erklärung in Teil 1:** Du hast klar gezeigt, warum die Länge der Basisvektoren entscheidet. Es kommt auf c²‖w‖² an, nicht auf |c|. Die Musterlösung ergänzt dazu: Wären alle orthogonalen Basisvektoren gleich lang, würde die Betragsregel immer stimmen.\n\n**Kleine Anmerkung ohne Punktabzug:** In Teil 3 steht beim Paar f₂, f₃ kurz die verunglückte Zeile „332 + 60?“. Deine Korrektur auf 236 + 36 + 120 = 392 ist richtig, und die endgültige Fassung zählt. In einer echten Prüfung würde ich so einen Zwischenstand einfach durchstreichen.\n\n**Dein Gesamtstand:** Eigene Nachweise an Lernzielen (44/160), bestandene Pflichtprüfungen (1/38), fachlich angerechnete Ziele (0), entfallene Vorbereitung (0), offene Zielpflichten (116).\n\nDamit ist diese Einheit abgeschlossen. Als Nächstes müsstest du einen neuen Lernbereich wählen. Sollen wir die Möglichkeiten ansehen, oder möchtest du vorher noch etwas zu dieser Aufgabe besprechen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+            "expectedStateVersion": 5,
+            "earnedPoints": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": true,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 26.5,
+        "learner": 48.2
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Bei der Probe in Teil 2 habe ich g = 0 gewählt und dabei auch das Ergebnis 921 für den längsten Anteil erhalten. Ist es Zufall, dass dieser Fehler genau so groß ist wie der Fehler beim Behalten von 6f₃ in der Aufgabe davor, oder steckt dahinter eine Regel?\n\nDanach möchte ich heute gern mit dem nächsten Thema weitermachen. Lass uns gern die Möglichkeiten ansehen.",
+      "coach": [
+        "**Zu deiner Frage:** Das ist kein Zufall, dahinter steckt eine Regel.\n\nWenn du nur den f₃-Anteil behältst, ist der Fehler genau die Summe der beiden weggelassenen Anteile:\n\n$$\\mathbf{y} - c_3\\mathbf{f}_3 = c_1\\mathbf{f}_1 + c_2\\mathbf{f}_2.$$\n\nBei der Zeile (g, 11, 20) hängt nur c₃ = g − 20 von g ab. Das liegt daran, dass f₃ = (1, 0, 0) nur den ersten Eintrag berührt. Die Koeffizienten c₁ = 5 und c₂ = 2 werden allein durch die Einträge 11 und 20 festgelegt.\n\nDer Fehler ist deshalb für jedes g derselbe Vektor 5f₁ + 2f₂ = (20, 11, 20), mit Fehlerquadrat 921.\n\n**Allgemein gilt:** Ändert sich die Zeile nur in Richtung eines Basisvektors, ändert sich nur dessen Koeffizient. Behältst du genau diesen Anteil, bleibt der Fehler gleich, ganz egal, wie die Zeile in dieser Richtung verschoben wird. Das gilt auch in einer nicht orthogonalen Basis. Zur Kontrolle passt die Musterlösung: Mit g = 4 kommt dort für diese Wahl ebenfalls 921 heraus.\n\n---\n\n**Mögliche nächste Bereiche** in deinem Personal Curriculum:\n\n**Übergreifend**\n- Lineare Algebra (ganzer Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\nZeilenbild, Spaltenbild und Matrixform · Was die Elimination zeigt · Vier Arten, Matrizen zu multiplizieren · Rechengesetze und inverse Matrizen · Elimination als A = LU · Transponierte, Permutationen und Symmetrie · Unterräume und der Spaltenraum · Lösbarkeit und der Nullraum · Pivots, Basislösungen und R · Die allgemeine Lösung und der Rang · Lineare Unabhängigkeit, Basis und Dimension · Die vier Unterräume · Räume von Matrizen, Summen und Rang eins · Ein Graph und seine Inzidenzmatrix · Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\nOrthogonale Vektoren und Unterräume · AᵀA und Projektionen · Kleinste Quadrate · Orthonormale Richtungen · Gram-Schmidt-Verfahren und A = QR · Determinanten: Eigenschaften, Elimination und Leibniz-Formel · Kofaktoren, Inverse, cramersche Regel und Volumen · Eigenvektoren, charakteristische Gleichung und Spur · Diagonalisierung, Potenzen und Differenzengleichungen · Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\ndu/dt = Au lösen · Markov-Matrizen und stationäre Verteilungen · Symmetrische Matrizen, QΛQᵀ und Pivotvorzeichen · Positiv definite Matrizen, Ellipsen und AᵀA · Ähnliche Matrizen und jordansche Normalform · Singulärwertzerlegung · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel · Einseitige Inverse und Pseudoinverse · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen · Fourier: Reihen, Matrix und schnelle Transformation · Teil III verbinden\n\nZur Kompressionsaufgabe passen thematisch zum Beispiel **AᵀA und Projektionen** oder **Orthonormale Richtungen** gut. Dort geht es um die Projektion, die du gerade benutzt hast. Du kannst aber jeden Bereich wählen. Welchen möchtest du?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": true,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 15.1,
+        "learner": 4
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, das leuchtet mir ein: Ändert sich die Zeile nur in Richtung von f₃, bleibt 5f₁ + 2f₂ = (20, 11, 20) immer derselbe Rest. Das passt zu 921.\n\nIch möchte gern weiterlernen und wähle **AᵀA und Projektionen**, weil du es als thematisch passend zur Kompressionsaufgabe empfiehlst.",
+      "coach": [
+        "Sehr gut zusammengefasst, genau so ist es.\n\nDein neuer Bereich ist jetzt **AᵀA und Projektionen**. Bevor es losgeht, sind hier **4 Lernkarten** fällig. Übe sie in der Kartenansicht.\n\nSag Bescheid, wenn du fertig bist. Als Nächstes wartet dann die **Abschlussaufgabe · AᵀA und Projektionen**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "161cf88d-9efa-5ff0-b733-21ab2dc74ef8"
+            ],
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 7
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "7386c2fa-1430-5f11-acf1-bcdf8f334f97"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 4,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "161cf88d-9efa-5ff0-b733-21ab2dc74ef8",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 4
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 4,
+        "storedRatings": 4,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 9.6,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Die 4 Lernkarten habe ich geübt und bewertet. Ich bin bereit für die Abschlussaufgabe · AᵀA und Projektionen. Bitte stell sie mir.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · $A^{\\mathrm T}A$ und Projektionen\n\nAuch diese Abschlussaufgabe funktioniert wie ein schriftlicher Test. Du bearbeitest alle Teile allein und gibst sie zusammen ab. Vorher prüfe ich nichts und gebe auch keine Hinweise. Maximal gibt es **20 Punkte**, und es gibt keine Zeitvorgabe.\n\n---\n\n**1.** Sei $A$ eine $3 \\times 2$-Matrix mit den Spalten $(3, 1, -1)$ und $(9, t, -3)$.\n- Für welche Zahl $t$ ist $A^{\\mathrm T}A$ singulär? Antworte, ohne $A^{\\mathrm T}A$ zu berechnen, und begründe deine Antwort.\n- Berechne für dieses $t$ anschließend $A^{\\mathrm T}A$ und bestimme einen Vektor $\\mathbf{x}$ ungleich null mit $A^{\\mathrm T}A\\mathbf{x} = \\mathbf{0}$. Begründe, warum $A\\mathbf{x} = \\mathbf{0}$ folgen muss, und verwende dazu die Länge von $A\\mathbf{x}$.\n- Wie groß ist der Rang von $A^{\\mathrm T}A$ für dieses $t$ und für jedes andere $t$? Begründe es anhand der Nullräume ohne Elimination.\n- Welchen genauen Rang hat für $t = 0$ die $3 \\times 3$-Matrix $AA^{\\mathrm T}$, und ist sie invertierbar? Begründe es anhand der Nullräume, ausgehend von $A$ und ohne $AA^{\\mathrm T}$ zu berechnen.\n- Eine $6 \\times 4$-Matrix $M$ habe schließlich linear unabhängige Spalten. Welches Format und welchen Rang hat $M^{\\mathrm T}M$, und ist die Matrix invertierbar? Begründe deine Antwort.\n\n**2.** Projiziere $\\mathbf{b} = (3, 1, 1, 2)$ auf die Gerade durch $\\mathbf{a} = (4, -1, 0, 2)$.\n- Gib $\\hat{x}$, die Projektion $\\mathbf{p}$ und den Fehlervektor $\\mathbf{e}$ an. Prüfe, dass $\\mathbf{e}$ orthogonal zu $\\mathbf{a}$ ist.\n- Gib die zweite Spalte der Projektionsmatrix $P$ für diese Gerade und den Rang von $P$ an. Begründe den Rang.\n- Für welche Zahl $c$ ist die Projektion von $(c, 1, 1, 0)$ auf diese Gerade der Nullvektor?\n- Begründe abschließend $P^2 = P$ und erkläre, warum die Gerade durch $-3\\mathbf{a}$ dieselbe Matrix $P$ liefert.\n\n**3.** Teilaufgabe 3 verwendet\n\n$$A = \\begin{bmatrix} 1 & 0 \\\\ 2 & 1 \\\\ 0 & 1 \\\\ 1 & 1 \\end{bmatrix}, \\qquad \\mathbf{b} = \\begin{bmatrix} 2 \\\\ 4 \\\\ 3 \\\\ 2 \\end{bmatrix}$$\n\n- Projiziere $\\mathbf{b}$ mit den Normalgleichungen auf $C(A)$. Zeige, dass deine Koeffizienten die Normalgleichungen dieser Aufgabe eindeutig lösen. Das darf schon aus deinem Rechenweg hervorgehen. Du kannst die Koeffizienten auch anders bestimmen und anschließend diesen Nachweis führen.\n- Gib $A^{\\mathrm T}A$, $A^{\\mathrm T}\\mathbf{b}$, $\\hat{\\mathbf{x}}$, $\\mathbf{p}$ und $\\mathbf{e}$ an und prüfe $\\mathbf{e}$ an beiden Spalten.\n- Begründe, warum $\\mathbf{e}$ in $N(A^{\\mathrm T})$ liegt und dann zu jedem Vektor von $C(A)$ orthogonal ist.\n- Für welche Zahl $c$ ergibt die Projektion von $(c, 0, 1, -1)$ auf $C(A)$ den Nullvektor, und was ist dann $\\hat{\\mathbf{x}}$?\n- Gib, ohne die Normalgleichungen erneut zu lösen, mit ihrer Hilfe $\\hat{\\mathbf{x}}$ und die Projektion auf $C(A)$ für $\\mathbf{b} + 5(1, 2, 0, 1)$ an und begründe beides.\n\n**4.** Gegeben sei\n\n$$A = \\begin{bmatrix} 2 & 0 \\\\ 1 & 2 \\\\ 0 & 1 \\end{bmatrix}$$\n\n- Leite für eine Matrix mit unabhängigen Spalten aus den Normalgleichungen oder der orthogonalen Zerlegung eine Projektionsformel für jede rechte Seite her. Begründe, warum sie definiert ist.\n- Berechne dann $P$ für die gegebene Matrix. Du kannst dazu die Formel auswerten, die Normalgleichungen spaltenweise lösen oder die Normalenrichtung der Ebene verwenden. Begründe bei einem Wechsel der Darstellung, warum dieselbe Projektion entsteht.\n- Zeige mit deiner begründeten Darstellung, dass $P\\mathbf{v}=\\mathbf{v}$ für jedes $\\mathbf{v}$ aus $C(A)$ und $P\\mathbf{v}=\\mathbf{0}$ für jedes $\\mathbf{v}$ orthogonal zu $C(A)$ gilt.\n- Bestimme $I - P$ aus deinem $P$. Gib an, auf welchen Unterraum diese Matrix projiziert, und lies aus $I - P$ eine Basis dafür ab.\n- Bestimme abschließend aus $P$ und $I - P$, für welche Zahl $c$ die Gleichung $P(c, 3, 1) = (c, 3, 1)$ gilt und für welche Zahl $d$ die Gleichung $P(d, -6, 12) = \\mathbf{0}$ gilt.\n\nBegründe deine Schritte anhand der Vektoren, Matrizen, Spalten oder Unterräume der Aufgabe. Ein gemeinsames Argument kann mehrere Antworten begründen, wenn seine Anwendung jeweils erkennbar ist. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nLass dir Zeit. Schick mir deine vollständige Abgabe, wenn du fertig bist, als Text oder als gut lesbares Foto."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 19.9,
+        "learner": 3.1
+      }
+    }
+  ]
+}

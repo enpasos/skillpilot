@@ -1,5 +1,7 @@
 # U6b quality card · Matrix spaces, rank one, graphs and networks
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 ## Current scoring · 13 December 2026
 
 Both released papers pass at 10 of 12. On the matrix paper, reporting only the dimension of the trace-zero space and an isolated matrix with nonzero trace earns at most 9.75 in total without a substantiated basis or extension. Omitting both dimension-relation calculations leaves 9.5. Giving only the value of the parameter and the two nullities for $K$ leaves at most 9.75. An arbitrary summand for $G$ without a reasoned approach to its two-term decomposition also leaves at most 9.75. Valid rescalings, equivalent bases, a constructive trace split and row-based outer products are accepted.

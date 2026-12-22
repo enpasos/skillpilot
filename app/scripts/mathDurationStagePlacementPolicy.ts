@@ -33,6 +33,387 @@ export interface MathDurationStagePlacementPolicy {
 export const mathDurationViewSha256 = (value: unknown): string => createHash('sha256')
   .update(`${JSON.stringify(value, null, 2)}\n`).digest('hex')
 
+export interface MathCoursePrerequisiteDelta {
+  currentCatalogSha256WithoutLearningUnits: string
+  q3Assessments?: {
+    previousCatalogSha256WithoutLearningUnits: string
+    currentSha256ByGoalId: Record<string, string>
+  }
+  pathB: {
+    previousCatalogSha256WithoutLearningUnits: string
+    assessments: { goalId: string; releasedSha256: string }[]
+    distributionAssessment: { goalId: string; currentSha256: string; previousRequires: string[] }
+    applicationPreparations?: {
+      previousCatalogSha256WithoutLearningUnits: string
+      currentSha256ByGoalId: Record<string, string>
+    }
+    visualizations?: {
+      previousCatalogSha256WithoutLearningUnits: string
+      links: Record<string, {
+        currentSha256: string
+        previous: { provider: string; description: string; altText: string; license: string }
+      }>
+    }
+    skills: Record<string, {
+      currentSha256: string
+      previous: { description?: string; descriptionEn?: string; requires?: string[] }
+    }>
+    decks: Record<string, string>
+  }
+  harmonicAssessmentSha256: string
+  beforeHarmonicAssessmentSha256WithoutLearningUnits: string
+  beforeOutlookSha256WithoutLearningUnits: string
+  previousOrientationByPathId: Record<string, Record<string, string | string[]>>
+  previousCatalogSha256WithoutLearningUnits: string
+  previousRequiresByGoalId: Record<string, string[]>
+  previousDescriptionsByGoalId: Record<string, { description: string; descriptionEn: string }>
+  addedAssessmentRequiresByGoalId: Record<string, string[]>
+  bavarianPrism: { goalId: string; clusterId: string }
+  linearAlgebraDeck: { goalId: string; previousRequires: string[] }
+  stochasticsDeck: { goalId: string; previousRequires: string[] }
+}
+
+interface MathCatalog {
+  goals?: {
+    id?: string; type?: string; nodeKind?: string; examData?: unknown; requires?: string[]; contains?: string[]
+    description?: string; descriptionEn?: string; semanticKind?: string; extendedData?: unknown; resourceLinks?: unknown
+    applicability?: { jurisdiction?: string[] }; tags?: string[]
+  }[]
+}
+
+const identifiers = (values: unknown): values is string[] => Array.isArray(values)
+  && values.every(value => typeof value === 'string' && value.trim()) && values.length === new Set(values).size
+
+/** Recover the two Q3 slots on the calendar copy. Each original keeps its own exam data. */
+function restoreQ3Assessments(catalog: MathCatalog, change: MathCoursePrerequisiteDelta['q3Assessments']) {
+  const editions = [
+    ['99e45593-8509-5f51-832e-39ed2a9c10d9', '76f38b00-03a8-5afd-8bc8-f737abbb30cb'],
+    ['c83dc2d1-f44f-5fae-86ce-280c68c3c55e', 'a03dc5af-44b4-53a6-9d82-fa5103d69374'],
+  ] as const
+  const pins = change?.currentSha256ByGoalId
+  const rows = catalog.goals ?? []
+  const goals = new Map(rows.map(goal => [goal.id, goal] as const))
+  const active = goals.get('f24096c6-6ca0-5c15-a2f5-7bdaec789a8d')?.contains
+  const archive = goals.get('72c22362-17b9-5b6a-804e-286819e380ef')?.contains
+  if (!change || Object.keys(change).length !== 2 || !pins || Object.keys(pins).length !== editions.length
+    || !identifiers(active) || !identifiers(archive)
+    || editions.some(([former, current], i) => archive.at(i - editions.length) !== former
+      || rows.at(i - editions.length)?.id !== current)) {
+    throw new Error('Invalid Mathematics Q3 assessment editions')
+  }
+  for (const [former, current] of editions) {
+    const old = goals.get(former)
+    const task = goals.get(current)
+    const history = old?.extendedData as { applicabilityProjection?: string; applicabilityMappingInheritance?: string } | undefined
+    const original = old?.examData as { coveredGoalIds?: string[] } | undefined
+    const exam = task?.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
+    if (!active.includes(current) || active.includes(former) || !old || 'applicability' in old
+      || history?.applicabilityProjection !== 'excluded' || history.applicabilityMappingInheritance !== 'boundary'
+      || Object.keys(history).length !== 2 || !task?.applicability || mathDurationViewSha256(task) !== pins[current]
+      || task.type !== 'atomic' || !Array.isArray(task.contains) || task.contains.length
+      || JSON.stringify(task.tags) !== JSON.stringify(old.tags) || JSON.stringify(task.requires) !== JSON.stringify(old.requires)
+      || exam?.reviewStatus !== 'released' || !original
+      || JSON.stringify(exam.coveredGoalIds) !== JSON.stringify(original.coveredGoalIds)) {
+      throw new Error('Invalid Mathematics Q3 assessment: ' + current)
+    }
+    active[active.indexOf(current)] = former
+    // The predecessor digest binds the position of applicability in the original JSON.
+    rows[rows.indexOf(old)] = Object.fromEntries(Object.entries(old).map(([field, value]) =>
+      field === 'extendedData' ? ['applicability', task.applicability] : [field, value]))
+  }
+  rows.splice(-editions.length)
+  archive.splice(-editions.length)
+  if (mathDurationViewSha256(catalog) !== change.previousCatalogSha256WithoutLearningUnits) {
+    throw new Error('Mathematics Q3 assessments do not restore the previous catalog')
+  }
+}
+
+/** Undo just the two appended prerequisites before checking the earlier task and image pins. */
+function restoreApplicationPreparations(
+  catalog: MathCatalog, change: MathCoursePrerequisiteDelta['pathB']['applicationPreparations'],
+) {
+  // Part C joins disjoint events. Sampling without replacement needs unordered selections.
+  const applications = [
+    ['da541e89-01bf-5d65-895d-c1bb86793e1f', '71d1fd4d-8471-5f25-94a0-4c531a74783c'],
+    ['1462c189-8679-5f32-bf58-6e81e99e4635', '1b67aeb4-2a55-531f-94da-283b4e3df5f1'],
+  ] as const
+  const pins = change?.currentSha256ByGoalId
+  if (!change || Object.keys(change).length !== 2 || !pins || Object.keys(pins).length !== applications.length) {
+    throw new Error('Invalid Mathematics Path B application set')
+  }
+  const goals = new Map(catalog.goals?.map(goal => [goal.id, goal] as const))
+  for (const [id, preparation] of applications) {
+    const goal = goals.get(id)
+    if (!goal || !identifiers(goal.requires) || goal.requires.at(-1) !== preparation
+      || !goals.has(preparation) || mathDurationViewSha256(goal) !== pins[id]) {
+      throw new Error('Invalid Mathematics Path B application: ' + id)
+    }
+    goal.requires = goal.requires.slice(0, -1)
+  }
+  if (mathDurationViewSha256(catalog) !== change.previousCatalogSha256WithoutLearningUnits) {
+    throw new Error('Mathematics Path B applications do not restore the previous catalog')
+  }
+}
+
+/** Derive the three former image URLs and restore their four metadata fields. */
+function restorePathBVisualizations(catalog: MathCatalog, change: MathCoursePrerequisiteDelta['pathB']['visualizations']) {
+  const images = [
+    ['5927ca6a-91d5-4541-84e9-833bbb2cd7df', 'png'],
+    ['837b015a-c2a2-5f31-831c-ae16ee2ee6ce', 'png'],
+    ['d8305a49-6d45-52aa-ab88-9163c3b9f198', 'jpg'],
+  ]
+  const fields = ['provider', 'description', 'altText', 'license'] as const
+  if (!change?.links || Object.keys(change).length !== 2 || Object.keys(change.links).length !== images.length) {
+    throw new Error('Invalid Mathematics Path B visualization set')
+  }
+  for (const [id, suffix] of images) {
+    const base = `/assets/goal-visualizations/mathematik/${id}/${id}`
+    const resources = catalog.goals?.find(goal => goal.id === id)?.resourceLinks
+    const link = Array.isArray(resources) && resources.length === 1 ? resources[0] : undefined
+    const item = change.links[id]
+    const old = item?.previous
+    if (!old || Object.keys(old).length !== fields.length || Object.keys(item).length !== 2
+      || link?.type !== 'goal-visualization' || link.resourceType !== 'image' || link.role !== 'primary'
+      || link.skillpilotId !== id || link.url !== `${base}.verteilungen-20261218.png`
+      || mathDurationViewSha256(link) !== item.currentSha256
+      || fields.some(k => typeof old[k] !== 'string' || !old[k].trim()
+        || typeof link[k] !== 'string' || !link[k].trim() || link[k].trim() === old[k].trim())) {
+      throw new Error('Invalid Mathematics Path B visualization: ' + id)
+    }
+    Object.assign(link, old, { url: `${base}.${suffix}` })
+  }
+  if (mathDurationViewSha256(catalog) !== change.previousCatalogSha256WithoutLearningUnits) {
+    throw new Error('Mathematics Path B visualizations do not restore the previous catalog')
+  }
+}
+
+/** Four preparations remain assessed. Part 2 requires the normal approximation itself. */
+function restoreDistributionRequires(
+  goals: Map<string | undefined, NonNullable<MathCatalog['goals']>[number]>,
+  change: MathCoursePrerequisiteDelta['pathB']['distributionAssessment'],
+) {
+  const id = '9cf020ee-4f6b-554e-97d6-eca3e2aabe99'
+  const binomial = '66f432e9-22d3-51a9-8787-35f91db30616'
+  const approximation = '44dba16e-2e86-56be-974b-a62093ef9211'
+  const via = new Map([
+    [binomial, approximation],
+    ['8c32d941-b51c-5663-951c-a610f8900f76', approximation],
+    ['d81bc960-4eff-5c87-90b8-fec8e1cb8b3a', '837b015a-c2a2-5f31-831c-ae16ee2ee6ce'],
+    ['5927ca6a-91d5-4541-84e9-833bbb2cd7df', '6053aeda-84f7-4c2c-98d7-1753a7e26dcc'],
+  ])
+  const task = goals.get(id)
+  const exam = task?.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
+  const old = change?.previousRequires
+  const covered = exam?.coveredGoalIds
+  if (!identifiers(old) || Object.keys(change).length !== 3 || change.goalId !== id
+    || task?.type !== 'atomic' || 'nodeKind' in task || !Array.isArray(task.contains) || task.contains.length
+    || mathDurationViewSha256(task) !== change.currentSha256 || exam?.reviewStatus !== 'released'
+    || !identifiers(covered) || old.some(key => !covered.includes(key))
+    || [...via.keys()].some(key => !old.includes(key)) || !identifiers(task.requires)
+    || old.includes(approximation)) {
+    throw new Error('Invalid Mathematics Path B distribution assessment')
+  }
+  const expected = old.map(key => key === binomial ? approximation : key).filter(key => !via.has(key))
+  if (JSON.stringify(task.requires) !== JSON.stringify(expected)) {
+    throw new Error('Invalid Mathematics Path B distribution assessment')
+  }
+  for (const [target, witness] of via) {
+    const requires = goals.get(witness)?.requires
+    if (!task.requires.includes(witness) || !identifiers(requires) || !requires.includes(target)) {
+      throw new Error('Missing Mathematics Path B distribution prerequisite via ' + witness)
+    }
+  }
+  task.requires = [...old]
+}
+
+/** Recover the calendar input on a copy. All digests cover every projected catalog field. */
+export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, delta: MathCoursePrerequisiteDelta): T {
+  if (mathDurationViewSha256(live) !== delta.currentCatalogSha256WithoutLearningUnits) {
+    throw new Error('Unreviewed Mathematics course catalog')
+  }
+  const { pathB, ...earlier } = delta
+  const previous = structuredClone(live)
+  if ('q3Assessments' in delta) restoreQ3Assessments(previous, delta.q3Assessments)
+  if ('applicationPreparations' in pathB) restoreApplicationPreparations(previous, pathB.applicationPreparations)
+  if ('visualizations' in pathB) restorePathBVisualizations(previous, pathB.visualizations)
+  const rows = previous.goals ?? []
+  const root = rows.find(goal => goal.id === 'c01b1ce9-a667-4a46-b251-ec33ae602b15')
+  const ids = pathB.assessments.map(pin => pin.goalId)
+  if (!ids.length || !identifiers(ids) || root?.type !== 'cluster' || !Array.isArray(root.contains)
+    || JSON.stringify(root.contains.slice(-ids.length)) !== JSON.stringify(ids)
+    || JSON.stringify(rows.slice(-ids.length).map(g => g.id)) !== JSON.stringify(ids)) {
+    throw new Error('Invalid Mathematics Path B assessment order')
+  }
+  const covered = new Set<string>()
+  for (const [index, task] of rows.splice(-ids.length).entries()) {
+    const exam = task.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
+    if (task.type !== 'atomic' || task.nodeKind !== 'exam' || !Array.isArray(task.contains) || task.contains.length
+      || exam?.reviewStatus !== 'released' || mathDurationViewSha256(task) !== pathB.assessments[index].releasedSha256) {
+      throw new Error('Invalid Mathematics Path B assessment: ' + task.id)
+    }
+    for (const id of exam.coveredGoalIds ?? []) covered.add(id)
+  }
+  root.contains.splice(-ids.length)
+  const goals = new Map(rows.map(goal => [goal.id, goal] as const))
+  if (ids.some(id => goals.has(id)) || rows.some(g => g.contains?.some(key => ids.includes(key)))) {
+    throw new Error('Duplicate Mathematics Path B assessment')
+  }
+  restoreDistributionRequires(goals, pathB.distributionAssessment)
+  for (const [id, { previous: old, currentSha256 }] of Object.entries(pathB.skills)) {
+    const goal = goals.get(id)
+    const keys = Object.keys(old)
+    const text = ['description', 'descriptionEn'] as const
+    if (!covered.has(id) || goal?.type !== 'atomic' || goal.nodeKind || goal.examData != null
+      || mathDurationViewSha256(goal) !== currentSha256 || !keys.length
+      || keys.some(k => k !== 'description' && k !== 'descriptionEn' && k !== 'requires')
+      || (text.some(k => keys.includes(k)) && text.some(k => typeof old[k] !== 'string' || !old[k].trim()
+        || typeof goal[k] !== 'string' || !goal[k].trim() || goal[k] === old[k]))
+      || (keys.includes('requires') && (!identifiers(old.requires) || !identifiers(goal.requires)
+        || JSON.stringify(old.requires) === JSON.stringify(goal.requires)))) {
+      throw new Error('Invalid Mathematics Path B skill: ' + id)
+    }
+    Object.assign(goal, structuredClone(old))
+  }
+  const deckRules = new Map([
+    ['ffbdd7a9-45c6-54f1-988c-58256ca05eeb', new Set(
+      ['04', '06', '13', '14', '15'].map(number => `srs-deck-rule:regular:math_stoch_c${number}`),
+    )],
+    ['4eefbd04-9e49-41ea-a087-9ad6ac71ec5a', new Set([
+      'srs-deck-rule:regular:math_seki_c13',
+      'srs-deck-rule:covered:math_seki_c13:ffbdd7a9-45c6-54f1-988c-58256ca05eeb:math_stoch_c06',
+    ])],
+  ])
+  if (Object.keys(pathB.decks).length !== deckRules.size) throw new Error('Invalid Mathematics Path B deck set')
+  for (const [id, rules] of deckRules) {
+    const deck = goals.get(id)
+    const tags = deck?.tags
+    if (deck?.type !== 'atomic' || deck.nodeKind !== 'memory' || deck.examData != null
+      || mathDurationViewSha256(deck) !== pathB.decks[id] || !identifiers(tags)
+      || tags.filter(tag => tag.startsWith('srs-deck-rule:')).length !== rules.size
+      || [...rules].some(rule => !tags.includes(rule))) {
+      throw new Error('Invalid Mathematics Path B deck: ' + id)
+    }
+    deck.tags = tags.filter(tag => !rules.has(tag))
+  }
+  // The earlier catalog includes the harmonic assessment. Verify it before touching any older release.
+  return replayEarlierMathCourse(previous, {
+    ...earlier, currentCatalogSha256WithoutLearningUnits: pathB.previousCatalogSha256WithoutLearningUnits,
+  })
+}
+
+export function replayEarlierMathCourse<T extends MathCatalog>(live: T,
+  delta: Omit<MathCoursePrerequisiteDelta, 'pathB'>): T {
+  if (mathDurationViewSha256(live) !== delta.currentCatalogSha256WithoutLearningUnits) {
+    throw new Error('Unreviewed Mathematics course catalog')
+  }
+  const previous = structuredClone(live)
+  // Only the released harmonic series task and the last edge of the subject root were appended.
+  const harmonicId = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+  const rows = previous.goals ?? []
+  const task = rows.at(-1)
+  const parent = rows.find(goal => goal.id === 'c01b1ce9-a667-4a46-b251-ec33ae602b15')
+  if (task?.id !== harmonicId || task.type !== 'atomic' || task.nodeKind !== 'exam'
+    || (task.examData as { reviewStatus?: string } | undefined)?.reviewStatus !== 'released'
+    || mathDurationViewSha256(task) !== delta.harmonicAssessmentSha256 || parent?.type !== 'cluster'
+    || !Array.isArray(parent.contains) || parent.contains.at(-1) !== task.id) {
+    throw new Error('Invalid Mathematics harmonic assessment')
+  }
+  rows.pop()
+  parent.contains.pop()
+  if (rows.some(goal => goal.id === harmonicId || goal.contains?.includes(harmonicId))
+    || mathDurationViewSha256(previous) !== delta.beforeHarmonicAssessmentSha256WithoutLearningUnits) {
+    throw new Error('Mathematics harmonic assessment does not restore the previous catalog')
+  }
+  const goals = new Map(rows.map(goal => [goal.id, goal] as const))
+  // Replay only the changed fields of the Mathematics orientation, preserving path IDs and order.
+  const opening = goals.get('71cec9fb-3751-4d61-8b34-c5adbbf6e5f2')
+  const data = opening?.extendedData as { orientationOutlook?: { paths?: { id: string }[] } } | undefined
+  const paths = data?.orientationOutlook?.paths
+  const earlier = delta.previousOrientationByPathId
+  if (opening?.semanticKind !== 'orientation' || !Array.isArray(paths) || !paths.length
+    || paths.length !== Object.keys(earlier).length || new Set(paths.map(p => p.id)).size !== paths.length) {
+    throw new Error('Invalid Mathematics course outlook')
+  }
+  const fields = ['learningOutlook', 'learningOutlookEn', 'practicalContextsEn', 'entryGoalIds', 'milestoneGoalIds']
+  for (const path of paths) {
+    const change = earlier[path.id]
+    if (!change || Object.keys(change).length !== fields.length || fields.some(k => !Object.hasOwn(change, k))) {
+      throw new Error('Invalid Mathematics course outlook change')
+    }
+    Object.assign(path, structuredClone(change))
+  }
+  if (mathDurationViewSha256(previous) !== delta.beforeOutlookSha256WithoutLearningUnits) {
+    throw new Error('Mathematics course outlook does not restore the previous catalog')
+  }
+  for (const [id, requires] of Object.entries(delta.previousRequiresByGoalId)) {
+    const goal = goals.get(id)
+    if (goal?.type !== 'atomic' || goal.nodeKind || goal.examData || !Array.isArray(goal.requires)
+      || !Array.isArray(requires) || JSON.stringify(goal.requires) === JSON.stringify(requires)) {
+      throw new Error('Invalid Mathematics course prerequisite change: ' + id)
+    }
+    goal.requires = [...requires]
+  }
+  // The revised descriptions make three learning goals more precise in both languages.
+  for (const [id, text] of Object.entries(delta.previousDescriptionsByGoalId)) {
+    const goal = goals.get(id)
+    if (![
+      'f4df008d-fcd4-5ba3-821b-2ee8bd8a1180', 'c72a8032-71f6-56ed-a896-06ae435ff2ec',
+      '8823e26e-694c-581b-9adf-4db7db6f43c9',
+    ].includes(id)
+      || goal?.type !== 'atomic' || goal.nodeKind || goal.examData || Object.keys(text).length !== 2
+      || typeof text.description !== 'string' || typeof text.descriptionEn !== 'string'
+      || goal.description === text.description || goal.descriptionEn === text.descriptionEn) {
+      throw new Error('Invalid Mathematics course description change: ' + id)
+    }
+    goal.description = text.description
+    goal.descriptionEn = text.descriptionEn
+  }
+  // The bus model and enclosure tasks gained explicit preparation for the
+  // checks and strategy already asked for. Their assessment data stays intact.
+  for (const [id, added] of Object.entries(delta.addedAssessmentRequiresByGoalId)) {
+    const task = goals.get(id)
+    if (!['0c44524c-f617-5076-8acf-729cd5515c14', 'f77b9b40-6afc-5d9e-821e-79903bbbcb94'].includes(id)
+      || task?.type !== 'atomic' || !task.examData || !Array.isArray(task.requires)
+      || !Array.isArray(added) || !added.length
+      || JSON.stringify(task.requires.slice(-added.length)) !== JSON.stringify(added)) {
+      throw new Error('Invalid Mathematics assessment prerequisite change: ' + id)
+    }
+    task.requires = task.requires.slice(0, -added.length)
+  }
+  // The two decks now wait for the origins of the individual cards. Only
+  // the earlier calendar used one prerequisite for the entire deck.
+  for (const [deck, id, prerequisite] of [
+    [delta.stochasticsDeck, 'ffbdd7a9-45c6-54f1-988c-58256ca05eeb', '858113c5-e53b-57bb-b01f-ba95c3ddcb6f'],
+    [delta.linearAlgebraDeck, 'bd55594a-3e06-5097-8324-4f2f1349fd2a', 'b9bbd2a8-1379-5ffb-817f-41467d48abef'],
+  ] as const) {
+    const cards = goals.get(deck.goalId)
+    if (deck.goalId !== id || !Array.isArray(deck.previousRequires) || deck.previousRequires.length !== 1
+      || deck.previousRequires[0] !== prerequisite
+      || cards?.type !== 'atomic' || cards.nodeKind !== 'memory' || cards.examData != null
+      || !Array.isArray(cards.requires) || cards.requires.length !== 0) {
+      throw new Error('Invalid Mathematics deck predecessor: ' + id)
+    }
+    cards.requires = [...deck.previousRequires]
+  }
+  // The new prerequisite for oblique prisms makes the right prism and
+  // its catalog parent applicable in Bavaria. Restore only that projection.
+  const { goalId, clusterId } = delta.bavarianPrism
+  if (goals.get(goalId)?.type !== 'atomic' || !goals.get(clusterId)?.contains?.includes(goalId)) {
+    throw new Error('Invalid Mathematics prism hierarchy')
+  }
+  for (const id of [goalId, clusterId]) {
+    const jurisdictions = goals.get(id)?.applicability?.jurisdiction
+    if (jurisdictions?.filter(value => value === 'DE-BY').length !== 1) {
+      throw new Error('Unexpected Mathematics prism applicability: ' + id)
+    }
+    jurisdictions.splice(jurisdictions.indexOf('DE-BY'), 1)
+  }
+  if (mathDurationViewSha256(previous) !== delta.previousCatalogSha256WithoutLearningUnits) {
+    throw new Error('Mathematics course prerequisites do not restore the previous catalog')
+  }
+  return previous
+}
+
 /**
  * Replay the authored stage/assessment placements from the separately retained
  * policy, never from the output being checked. Both the ordinary generator result

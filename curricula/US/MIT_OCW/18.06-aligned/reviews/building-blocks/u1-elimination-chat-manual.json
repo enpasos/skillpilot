@@ -1,0 +1,1745 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "46ff39c9-c271-5f8f-88a5-c431cc07e1a8",
+  "label": "u1-elimination",
+  "title": "Was die Elimination zeigt",
+  "taskId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+  "contentSha256": "sha256:a7912f96bb8b5fbdf81ee429a103ef39c217d5fedf583787d266e02634dec9ca",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 5 turn(s) (turn 1: ₂ ₁; turn 2: ₃ ₁; turn 4: ₁ ₃; turn 6: ₁ ₂ ₃ ₄; turn 7: ₁ ₂ ₃ ₄)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "02df0fc9585597debf27a452332f93ee5a86eac5",
+    "backendBuild": "02df0fc9585597debf27a452332f93ee5a86eac5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:cb08b998161fd3a296f1c4b17c6956b008704400c6f2c959dd2c8a770774e574",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:18d1f04e8b2fd21d684d01464789832fc3f2b2178318ffeb40dba1c4fc0e9faa",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0,
+        1
+      ],
+      "firstGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "chosenBy": "learner in chat"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+          "turn": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+          "turn": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+          "turn": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        9,
+        10,
+        11
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        16,
+        17
+      ],
+      "presentedInTurn": 16,
+      "taskCoverage": 1,
+      "handedInTurn": 17,
+      "evaluatedInTurn": 17,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        17
+      ],
+      "earnedPoints": 14.75,
+      "maxPoints": 15,
+      "passingPoints": 12,
+      "passed": true,
+      "savedInTurn": 17,
+      "receipt": {
+        "earnedPoints": 14.75,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "taskRevision": "sha256:4f28b58a68f194174e4f5b97d0d26d6a1b1796d4b2431fcc7b5a8edf3207b0e4",
+        "rubricRevision": "sha256:2f54494b9f5354e2fe591540bedfd0f83967f6d3a1a55eda96ceb812a5a3dcb9",
+        "fingerprint": "sha256:fd2c86111cd6e2dbe8da606d1d4a181a176107dbe5ff09a4b7042e7afee6011e",
+        "passedAt": "2026-12-21T09:22:18.773282Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist die zweite konkrete Lösung für t = 5: Es müsste (3, 5, 2) heißen, nicht (2, 5, 2).",
+        "deduction": 0.25,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "nextGoalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 1,
+      "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 6,
+      "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 11,
+      "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 16,
+      "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 21,
+      "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "46ff39c9-c271-5f8f-88a5-c431cc07e1a8"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "de79c37e-0a8c-5035-9c66-6e8a74de795c": false,
+        "66baaa16-632c-5e19-8132-e56b5fa087bc": false,
+        "f6667c63-035d-559c-a1d4-d9232a79e8bd": false
+      },
+      "closingTask": {
+        "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "46ff39c9-c271-5f8f-88a5-c431cc07e1a8"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "de79c37e-0a8c-5035-9c66-6e8a74de795c": true,
+        "66baaa16-632c-5e19-8132-e56b5fa087bc": true,
+        "f6667c63-035d-559c-a1d4-d9232a79e8bd": false
+      },
+      "closingTask": {
+        "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "46ff39c9-c271-5f8f-88a5-c431cc07e1a8"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "de79c37e-0a8c-5035-9c66-6e8a74de795c": true,
+        "66baaa16-632c-5e19-8132-e56b5fa087bc": true,
+        "f6667c63-035d-559c-a1d4-d9232a79e8bd": false
+      },
+      "closingTask": {
+        "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "focusGoalIds": [
+        "7306eed2-7efa-5f27-a91f-af2443aa26ca"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "de79c37e-0a8c-5035-9c66-6e8a74de795c": true,
+        "66baaa16-632c-5e19-8132-e56b5fa087bc": true,
+        "f6667c63-035d-559c-a1d4-d9232a79e8bd": true
+      },
+      "closingTask": {
+        "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 14.75,
+            "maxPoints": 15,
+            "passingPoints": 12,
+            "taskRevision": "sha256:4f28b58a68f194174e4f5b97d0d26d6a1b1796d4b2431fcc7b5a8edf3207b0e4",
+            "rubricRevision": "sha256:2f54494b9f5354e2fe591540bedfd0f83967f6d3a1a55eda96ceb812a5a3dcb9",
+            "fingerprint": "sha256:fd2c86111cd6e2dbe8da606d1d4a181a176107dbe5ff09a4b7042e7afee6011e",
+            "passedAt": "2026-12-21T09:22:18.773282Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "630c42c7-64d5-56eb-9f17-3071cc31cdb9": "Abschlussaufgabe · Was die Elimination zeigt",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 2.4914,
+    "learnerUsd": 0.9609,
+    "totalUsd": 3.4523
+  },
+  "durationSeconds": 409,
+  "startedAt": "2026-12-21T09:16:40.671Z",
+  "finishedAt": "2026-12-21T09:23:29.389Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! Im Kurs **Lineare Algebra · angelehnt an MIT 18.06** kannst du gerade mit einem dieser beiden Lernziele anfangen:\n\n1. **Durch Elimination auf Dreiecksgestalt bringen:** Du formst ein Gleichungssystem mit Zeilenumformungen (Gauß-Verfahren) so um, dass unterhalb der Hauptdiagonale nur noch Nullen stehen. Dabei bestimmst du Pivots und Multiplikatoren und vertauschst bei Bedarf Zeilen.\n2. **Durch Rückwärtseinsetzen lösen:** Du löst ein System, das schon in oberer Dreiecksgestalt ist, von unten nach oben. Zuerst berechnest du z, dann y, dann x.\n\nBeide Ziele bauen aufeinander auf: Die Elimination bringt das System in Dreiecksgestalt, und mit dem Rückwärtseinsetzen löst du es dann.\n\nMit welchem Ziel möchtest du anfangen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+                "66baaa16-632c-5e19-8132-e56b5fa087bc"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 10.3
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": false,
+      "learner": "Ich fange mit dem ersten Lernziel an: **Durch Elimination auf Dreiecksgestalt bringen**. Das Rückwärtseinsetzen baut ja darauf auf, also passt die Reihenfolge für mich.",
+      "coach": [
+        "Dein aktives Lernziel: Durch Elimination auf Dreiecksgestalt bringen\n\n**Die Idee in Kürze:** Du schreibst das System als erweiterte Matrix (A | b) und erzeugst Spalte für Spalte Nullen unterhalb der Diagonale.\n\n- **Pivot:** der Eintrag ungleich null, mit dem du in der aktuellen Spalte arbeitest.\n- **Multiplikator:** Um den Eintrag a_ij unter dem Pivot a_kj zu null zu machen, rechnest du R_i ← R_i − (a_ij / a_kj) · R_k. Der Quotient a_ij / a_kj ist der Multiplikator.\n- **Die rechte Seite rechnest du immer mit**, sonst ändert sich die Lösung.\n- **Null an der Pivotstelle:** Wenn weiter unten in der Spalte ein Eintrag ungleich null steht, vertauschst du die ganzen Zeilen. Wenn die Spalte ab der aktuellen Zeile nur Nullen enthält, gehst du zur nächsten Spalte und bleibst in derselben Zeile.\n\n**Beispiel:**\n```\n( 3  4 | 15 )\n( 6  9 | 33 )\n```\nDas Pivot ist 3, der Multiplikator ist 6/3 = 2. Aus R₂ − 2·R₁ wird die zweite Zeile (0 1 | 3), also ist y = 3. Damit hat das System Dreiecksgestalt.\n\n---\n\n**Deine erste Aufgabe:** Bring dieses System auf obere Dreiecksgestalt.\n\n```\n  x + 2y +  z =  4\n 2x + 5y + 3z = 11\n −x +  y + 4z =  9\n```\n\nGib bei jedem Schritt an:\n- welches Pivot du verwendest,\n- welchen Multiplikator du benutzt (achte auf das Vorzeichen),\n- wie die erweiterte Matrix danach aussieht.\n\nDu brauchst das System noch nicht zu lösen, die Dreiecksgestalt reicht. Wenn du an einer Stelle hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+              "frontierGoalIds": [
+                "66baaa16-632c-5e19-8132-e56b5fa087bc"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 17.5,
+        "learner": 4
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich rechne mit der erweiterten Matrix:\n\n```\n(  1  2  1 |  4 )\n(  2  5  3 | 11 )\n( −1  1  4 |  9 )\n```\n\n**Schritt 1:** Pivot ist 1 (Zeile 1, Spalte 1).\n- Zeile 2: Multiplikator 2/1 = 2, also R₂ ← R₂ − 2·R₁\n (2 5 3 | 11) − 2·(1 2 1 | 4) = (0 1 1 | 3)\n- Zeile 3: Multiplikator −1/1 = −1, also R₃ ← R₃ − (−1)·R₁ = R₃ + R₁\n (−1 1 4 | 9) + (1 2 1 | 4) = (0 3 5 | 13)\n\nMatrix danach:\n```\n( 1  2  1 |  4 )\n( 0  1  1 |  3 )\n( 0  3  5 | 13 )\n```\n\n**Schritt 2:** Pivot ist 1 (Zeile 2, Spalte 2).\n- Zeile 3: Multiplikator 3/1 = 3, also R₃ ← R₃ − 3·R₂\n (0 3 5 | 13) − 3·(0 1 1 | 3) = (0 0 2 | 4)\n\nMatrix danach:\n```\n( 1  2  1 | 4 )\n( 0  1  1 | 3 )\n( 0  0  2 | 4 )\n```\n\nDie Pivots sind 1, 1 und 2. Probe: Ich habe die Zeile 3 gedanklich mit dem Ergebnis z = 2 geprüft. Dann folgt y = 1 und x = 0. Eingesetzt in die erste Originalgleichung ergibt das 0 + 2 + 2 = 4, in die zweite 0 + 5 + 6 = 11, in die dritte 0 + 1 + 8 = 9. Das stimmt.\n\nIst die Dreiecksgestalt so richtig?",
+      "coach": [
+        "Ja, deine Dreiecksgestalt ist richtig. Diese Aufgabe hast du vollständig gelöst:\n\n- **Pivots** 1, 1 und 2 sind korrekt.\n- **Multiplikatoren** 2, −1 und 3 stimmen, auch das Vorzeichen bei −1. Aus R₃ − (−1)·R₁ hast du richtig R₃ + R₁ gemacht.\n- **Die rechte Seite** hast du bei jeder Umformung mitgerechnet: 4, 3 und 4.\n- **Die Probe** mit x = 0, y = 1, z = 2 bestätigt das Ergebnis.\n\nFür das ganze Lernziel fehlen noch zwei Fälle:\n\n1. **Zeilenvertauschung:** Was tust du, wenn an der Pivotstelle eine 0 steht, weiter unten in der Spalte aber ein Eintrag ungleich null?\n2. **Spalte ohne Pivot:** Was tust du, wenn die Spalte ab der aktuellen Zeile nur Nullen enthält?\n\nSoll ich dir eine Aufgabe geben, in der diese beiden Fälle vorkommen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 7.2,
+        "learner": 6.5
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gerne, danke für die Bestätigung! Bitte gib mir eine Aufgabe, in der beide Fälle vorkommen.\n\nMeine erste Vermutung zu den beiden Fragen: Bei einer 0 am Pivot vertausche ich die ganze Zeile (samt rechter Seite) mit einer Zeile darunter, die in dieser Spalte einen Eintrag ungleich null hat. Wenn die Spalte ab der aktuellen Zeile nur Nullen enthält, gibt es dort kein Pivot. Dann gehe ich zur nächsten Spalte und bleibe in derselben Zeile.",
+      "coach": [
+        "Deine Vermutung ist in beiden Punkten richtig, und so steht es auch im Verfahren. Jetzt zeig es an einem Beispiel.\n\n**Aufgabe 2:** Bring dieses System auf obere Dreiecksgestalt (Reihenfolge der Unbekannten x, y, z):\n\n```\n        3z =  6\n  x + 2y + z =  4\n 2x + 4y + 3z = 10\n```\n\nGib wie bei der ersten Aufgabe an:\n- jede **Zeilenvertauschung** (welche Zeilen du tauschst und warum),\n- jedes **Pivot** (Wert, Zeile und Spalte),\n- jeden **Multiplikator** und die zugehörige Umformung,\n- die **erweiterte Matrix** nach jedem Schritt.\n\nWenn es in einer Spalte kein Pivot gibt, schreib dazu, wie du dann weitermachst."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 14.9,
+        "learner": 4.1
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Ausgangsmatrix** (in der ersten Gleichung fehlen x und y, also sind die Koeffizienten 0):\n\n```\n( 0  0  3 |  6 )\n( 1  2  1 |  4 )\n( 2  4  3 | 10 )\n```\n\n**Schritt 1: Zeilenvertauschung.**\nSpalte 1, Zeile 1 hat eine 0 als Eintrag. Darunter stehen aber 1 und 2, also ist eine Vertauschung möglich. Ich tausche R₁ und R₂, weil dann die 1 als Pivot oben steht.\n\n```\n( 1  2  1 |  4 )\n( 0  0  3 |  6 )\n( 2  4  3 | 10 )\n```\n\n**Schritt 2: Pivot 1** (Zeile 1, Spalte 1).\n- Zeile 2: Der Eintrag ist schon 0, der Multiplikator ist 0, also ändert sich nichts.\n- Zeile 3: Der Multiplikator ist 2/1 = 2, also R₃ ← R₃ − 2·R₁.\n (2 4 3 | 10) − 2·(1 2 1 | 4) = (0 0 1 | 2)\n\n```\n( 1  2  1 | 4 )\n( 0  0  3 | 6 )\n( 0  0  1 | 2 )\n```\n\n**Schritt 3: Spalte 2 ohne Pivot.**\nAb Zeile 2 stehen in Spalte 2 nur Nullen (0 und 0). Es gibt dort also kein Pivot und auch nichts zu vertauschen. Ich gehe zu Spalte 3 und bleibe in Zeile 2.\n\n**Schritt 4: Pivot 3** (Zeile 2, Spalte 3).\n- Zeile 3: Der Multiplikator ist 1/3, also R₃ ← R₃ − (1/3)·R₂.\n (0 0 1 | 2) − (1/3)·(0 0 3 | 6) = (0 0 0 | 0)\n\n```\n( 1  2  1 | 4 )\n( 0  0  3 | 6 )\n( 0  0  0 | 0 )\n```\n\nDas ist die obere Dreiecksgestalt (Stufenform). Die Pivots sind 1 (Zeile 1, Spalte 1) und 3 (Zeile 2, Spalte 3). Die dritte Zeile ist eine Nullzeile mit 0 = 0, also gibt es keinen Widerspruch.\n\n**Probe:** Aus Zeile 2 folgt z = 2. Aus Zeile 1 folgt x + 2y + 2 = 4, also x = 2 − 2y. Das y ist frei wählbar, weil Spalte 2 kein Pivot hat. Eingesetzt in die Originalgleichungen:\n- 3z = 6 stimmt.\n- x + 2y + z = (2 − 2y) + 2y + 2 = 4, das stimmt.\n- 2x + 4y + 3z = 4 − 4y + 4y + 6 = 10, das stimmt.\n\nIst das so richtig? Und stimmt es, dass ich bei einer freien Variable wie y später beim Rückwärtseinsetzen einen Parameter setze?",
+      "coach": [
+        "Ja, alles richtig. Und deine Frage zum Parameter beantworte ich unten auch mit Ja.\n\n**Was du in dieser Aufgabe gezeigt hast:**\n- **Zeilenvertauschung:** Du hast die 0 an der Pivotstelle erkannt und die ganze Zeile samt rechter Seite getauscht. Der Tausch R₁ ↔ R₃ mit Pivot 2 wäre genauso richtig gewesen.\n- **Pivots und Multiplikatoren:** Pivot 1 mit den Multiplikatoren 0 und 2, danach Pivot 3 mit dem Multiplikator 1/3. Alles korrekt, auch mit Bruch.\n- **Spalte ohne Pivot:** Du hast Spalte 2 übersprungen und bist richtig in Zeile 2 geblieben.\n- **Ergebnis:** Die Stufenform mit der Nullzeile 0 = 0 stimmt, und die Probe in allen drei Originalgleichungen passt.\n\n**Zu deiner Frage:** Genau so ist es. Eine Spalte ohne Pivot gehört zu einer freien Variable. Beim Rückwärtseinsetzen setzt du dafür einen Parameter, zum Beispiel y = t. Damit hast du die Lösungen x = 2 − 2t, y = t, z = 2. Das System hat also unendlich viele Lösungen. Die Nullzeile 0 = 0 zeigt, dass es trotzdem lösbar ist. Hätte rechts etwas wie 0 = 5 gestanden, gäbe es keine Lösung.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel **Durch Elimination auf Dreiecksgestalt bringen**, und es ist gespeichert. 🎉\n\n**Wie es weitergehen kann:** Zuerst ist 1 Lernkarte zur Wiederholung fällig. Danach folgt das Lernziel **Durch Rückwärtseinsetzen lösen**.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zur Elimination?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "66baaa16-632c-5e19-8132-e56b5fa087bc"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 12.2
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das freut mich! Ich habe keine offenen Fragen mehr zur Elimination. Lass uns gern mit der Lernkarte weitermachen, und danach würde ich mit dem Lernziel **Durch Rückwärtseinsetzen lösen** weitermachen.",
+      "coach": [
+        "Ich habe die Lernkarte gestartet: **Lernkarten · Was die Elimination zeigt** (1 Karte fällig). Sie erscheint in der eigenen Lernkarten-Ansicht. Dort deckst du die Antwort auf und bewertest dich selbst.\n\nGib mir kurz Bescheid, wenn du fertig bist. Dann machen wir mit **Durch Rückwärtseinsetzen lösen** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "46ff39c9-c271-5f8f-88a5-c431cc07e1a8",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 4.9,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Lass uns jetzt mit dem Lernziel **Durch Rückwärtseinsetzen lösen** weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Durch Rückwärtseinsetzen lösen\n\nHier löst du das, was die Elimination vorbereitet hat. In oberer Dreiecksgestalt enthält die **unterste Gleichung nur eine Unbekannte**. Diese berechnest du zuerst. Dann arbeitest du dich **nach oben**: In jeder Zeile setzt du die schon bekannten Werte ein und löst nach der einen verbleibenden Unbekannten auf. Das geht immer, weil der Diagonaleintrag ungleich null ist und du durch ihn teilen darfst.\n\n**Beispiel:** x + y = 5, y − z = 1, 2z = 6\n→ z = 3 → y = 1 + 3 = 4 → x = 5 − 4 = 1.\n\n---\n\n**Deine Aufgabe:** Löse dieses System in oberer Dreiecksgestalt durch Rückwärtseinsetzen (Unbekannte x₁, x₂, x₃, x₄):\n\n```\n3x₁ +  x₂ − 2x₃ +  x₄ =  3\n      −x₂ + 2x₃ +  x₄ =  6\n            4x₃ −  x₄ = −1\n                  2x₄ =  6\n```\n\nSchreib für jede Zeile kurz auf, was du einsetzt und wie du nach der neuen Unbekannten auflöst. Pass auf die Vorzeichen und die Diagonaleinträge auf, die nicht 1 sind."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "66baaa16-632c-5e19-8132-e56b5fa087bc"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 19.7,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich löse von unten nach oben.\n\n**Zeile 4:** 2x₄ = 6, also x₄ = 6/2 = 3.\n\n**Zeile 3:** 4x₃ − x₄ = −1. Ich setze x₄ = 3 ein: 4x₃ − 3 = −1, also 4x₃ = 2 und x₃ = 2/4 = 1/2.\n\n**Zeile 2:** −x₂ + 2x₃ + x₄ = 6. Einsetzen: −x₂ + 2·(1/2) + 3 = 6, also −x₂ + 1 + 3 = 6, also −x₂ = 2 und x₂ = −2.\n\n**Zeile 1:** 3x₁ + x₂ − 2x₃ + x₄ = 3. Einsetzen: 3x₁ + (−2) − 2·(1/2) + 3 = 3, also 3x₁ − 2 − 1 + 3 = 3, also 3x₁ + 0 = 3 und x₁ = 1.\n\n**Lösung:** x₁ = 1, x₂ = −2, x₃ = 1/2, x₄ = 3.\n\n**Probe in allen Originalgleichungen:**\n- Zeile 1: 3·1 + (−2) − 2·(1/2) + 3 = 3 − 2 − 1 + 3 = 3 ✓\n- Zeile 2: −(−2) + 2·(1/2) + 3 = 2 + 1 + 3 = 6 ✓\n- Zeile 3: 4·(1/2) − 3 = 2 − 3 = −1 ✓\n- Zeile 4: 2·3 = 6 ✓\n\nIst das so richtig?",
+      "coach": [
+        "Ja, alles richtig. Die Lösung ist x₁ = 1, x₂ = −2, x₃ = 1/2, x₄ = 3.\n\nWas du dabei gezeigt hast:\n- **Reihenfolge:** Du hast konsequent von unten nach oben gearbeitet und in jede Zeile nur schon bekannte Werte eingesetzt.\n- **Diagonaleinträge:** Du hast richtig durch Diagonaleinträge geteilt, die nicht 1 sind (durch 2 und durch 4). Auch den negativen Eintrag −1 in Zeile 2 hast du richtig behandelt: Aus −x₂ = 2 wird x₂ = −2.\n- **Rechnen mit Brüchen und Vorzeichen:** Den Bruch 1/2 und die Vorzeichen hast du über alle vier Zeilen hinweg sauber mitgeführt.\n- **Probe:** Du hast die Lösung in allen vier Gleichungen geprüft.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel **Durch Rückwärtseinsetzen lösen**, und es ist gespeichert. 🎉 Elimination und Rückwärtseinsetzen kannst du jetzt beide.\n\n**Wie es weitergehen kann:** Zuerst ist 1 Lernkarte zur Wiederholung fällig. Danach folgt das Lernziel **Die Lösungen eines linearen Gleichungssystems klassifizieren**. Dabei geht es um die Frage, wann ein System genau eine, unendlich viele oder keine Lösung hat. Das kennst du schon aus deiner zweiten Eliminationsaufgabe.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 9,
+        "learner": 5.5
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, danke fürs Mitmachen! Heute hast du zwei Lernziele abgeschlossen, und beide sind gespeichert. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 1.2
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Willkommen zurück bei **Lineare Algebra · angelehnt an MIT 18.06**!\n\nBevor es weitergeht: In dieser Einheit ist gerade **1 Karteikarte fällig**.\n\nWas möchtest du als Nächstes machen?\n\n1. **Die fällige Karteikarte wiederholen.** Danach geht es mit dem nächsten Thema weiter.\n2. **Direkt mit dem nächsten Lernziel anfangen:** *Die Lösungen eines linearen Gleichungssystems klassifizieren.* Hier lernst du zu entscheiden, ob ein quadratisches Gleichungssystem genau eine, unendlich viele oder keine Lösung hat. Das Ergebnis erklärst du dann im Zeilenbild und im Spaltenbild.\n\nSag mir einfach, was du lieber machen willst."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "confirm_skillpilot_completion_contract",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "confirmed": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 16.4
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich möchte zuerst die fällige Karteikarte wiederholen. Danach mache ich gern mit dem Lernziel **Die Lösungen eines linearen Gleichungssystems klassifizieren** weiter.",
+      "coach": [
+        "Die Wiederholung für **Lernkarten · Was die Elimination zeigt** ist bereit. Du bearbeitest die fällige Karte im Karteikarten-Fenster, dort deckst du die Antwort auf und bewertest dich selbst.\n\nGib mir kurz Bescheid, wenn du fertig bist. Dann machen wir mit **Die Lösungen eines linearen Gleichungssystems klassifizieren** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "46ff39c9-c271-5f8f-88a5-c431cc07e1a8",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 5.4,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Lass uns jetzt mit dem Lernziel **Die Lösungen eines linearen Gleichungssystems klassifizieren** weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Die Lösungen eines linearen Gleichungssystems klassifizieren\n\nDu kannst schon eliminieren, rückwärts einsetzen und das Spaltenbild deuten. Jetzt geht es darum, was die Elimination über die **Anzahl der Lösungen** aussagt. Bei einem quadratischen System gibt es nur drei Möglichkeiten:\n\n- **genau eine Lösung**\n- **unendlich viele Lösungen**\n- **keine Lösung**\n\nDer Schlüssel dafür sind die **Pivots**, also die führenden Einträge nach der Elimination. Hat die Elimination weniger Pivots als Unbekannte, heißt die Matrix **singulär**.\n\n**Zum Einstieg eine Frage an dich:**\nNimm das System\n\n$$x + y = 1, \\qquad 2x + 2y = t.$$\n\nWas passiert, wenn du die Elimination durchführst? Und was vermutest du: Für welche Werte von $t$ gibt es unendlich viele Lösungen, und für welche gar keine?\n\nSchreib deine Idee ruhig auch dann, wenn du unsicher bist. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 14.8,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee: Ich eliminiere mit R₂ ← R₂ − 2·R₁. Das Pivot ist 1, der Multiplikator ist 2.\n\n(1 1 | 1)\n(2 2 | t) wird zu\n(1 1 | 1)\n(0 0 | t − 2)\n\nDie zweite Zeile lautet dann 0 = t − 2.\n\n- Ist t = 2, steht dort 0 = 0. Das ist immer erfüllt, und y ist frei wählbar. Es gibt unendlich viele Lösungen: x = 1 − y.\n- Ist t ≠ 2, steht dort ein Widerspruch (0 = t − 2 mit t − 2 ≠ 0). Es gibt keine Lösung.\n\nEs gibt also nur ein Pivot bei zwei Unbekannten, die Matrix ist singulär. Passt das so? Und kann es bei diesem System auch genau eine Lösung geben, oder ist das wegen der fehlenden zweiten Pivot nie möglich?",
+      "coach": [
+        "Ja, das passt. Elimination, Multiplikator, die Zeile $0 = t-2$ und die Fallunterscheidung sind richtig. Auch die Parametrisierung $x = 1 - y$ für $t = 2$ stimmt.\n\n**Zu deiner Frage:** Nein, bei diesem System gibt es für kein $t$ genau eine Lösung. Ob eine Lösung **eindeutig** sein kann, hängt nur von der Koeffizientenmatrix ab, also davon, ob jede Variablenspalte ein Pivot bekommt. Die rechte Seite $\\mathbf{b}$ entscheidet dann nur noch zwischen den beiden anderen Fällen:\n\n| Pivots | rechte Seite | Ergebnis |\n|---|---|---|\n| in jeder Spalte (nicht singulär) | beliebig | genau eine Lösung |\n| fehlt mindestens eins (singulär) | kein Widerspruch ($0=0$) | unendlich viele |\n| fehlt mindestens eins (singulär) | Widerspruch ($0=c$, $c\\neq 0$) | keine |\n\nHier ändert $t$ nur die rechte Seite. Das fehlende Pivot kann $t$ deshalb nicht herbeizaubern.\n\n---\n\n**Nächste Aufgabe.** Zum Lernziel gehört noch, die Ergebnisse auch **geometrisch** zu erklären. Außerdem fehlt noch der Fall mit genau einer Lösung.\n\n**(a)** Erkläre für dein System $x+y=1,\\ 2x+2y=t$ beide Fälle ($t=2$ und $t\\neq 2$) jeweils\n- im **Zeilenbild**: Was machen die beiden Geraden?\n- im **Spaltenbild**: Wie hängt der Vektor $\\mathbf{b} = (1, t)$ mit den Spalten $(1,2)$ und $(1,2)$ zusammen?\n\n**(b)** Betrachte das neue System\n\n$$0x + 2y = 4, \\qquad 3x + y = 5.$$\n\nBring es durch Elimination auf Dreiecksgestalt. Dabei musst du an einer Stelle aufpassen. Wie viele Pivots bekommst du, und wie viele Lösungen gibt es? Bestimme die Lösung, falls es eine gibt. Deute das Ergebnis dann auch hier im Zeilenbild und im Spaltenbild."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 11.3,
+        "learner": 4.7
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**(a)** System: x + y = 1, 2x + 2y = t.\n\n*Zeilenbild:* Die erste Gerade ist x + y = 1. Die zweite ist 2x + 2y = t, also x + y = t/2. Beide haben die Steigung −1, sie sind parallel.\n- Bei t = 2 ist t/2 = 1, die beiden Geraden fallen zusammen. Alle Punkte der Geraden sind Lösungen, also unendlich viele.\n- Bei t ≠ 2 sind es zwei verschiedene parallele Geraden. Sie schneiden sich nie, also gibt es keine Lösung.\n\n*Spaltenbild:* Die beiden Spalten (1,2) und (1,2) sind gleich und liegen auf derselben Geraden durch den Nullpunkt. Alle Linearkombinationen x·(1,2) + y·(1,2) = (x+y)·(1,2) sind Vielfache von (1,2).\n- Bei t = 2 ist b = (1,2) selbst ein Vielfaches davon. Man kann b also auf unendlich viele Arten erzeugen, nämlich mit jedem x + y = 1.\n- Bei t ≠ 2 liegt b = (1,t) nicht auf dieser Geraden. Dann ist b nicht erzeugbar, also keine Lösung.\n\n**(b)** System: 0x + 2y = 4, 3x + y = 5.\n\nErweiterte Matrix:\n```\n( 0  2 | 4 )\n( 3  1 | 5 )\n```\nDas Pivot an Stelle (1,1) ist 0, aber darunter steht 3. Ich vertausche R₁ und R₂:\n```\n( 3  1 | 5 )\n( 0  2 | 4 )\n```\nDie Matrix hat jetzt schon Dreiecksgestalt, es ist keine weitere Elimination nötig (der Multiplikator wäre 0). Die Pivots sind 3 und 2, also zwei Pivots bei zwei Unbekannten. Die Matrix ist nicht singulär, es gibt genau eine Lösung.\n\nRückwärtseinsetzen: 2y = 4, also y = 2. Dann 3x + 2 = 5, also 3x = 3 und x = 1. Lösung: (x, y) = (1, 2).\n\nProbe: 0·1 + 2·2 = 4 ✓ und 3·1 + 2 = 5 ✓.\n\n*Zeilenbild:* Die erste Gleichung 2y = 4 ist die waagrechte Gerade y = 2. Die zweite Gerade 3x + y = 5 hat die Steigung −3. Die beiden Geraden sind nicht parallel und schneiden sich in genau einem Punkt, (1, 2).\n\n*Spaltenbild:* Die Spalten sind (0,3) und (2,1). Sie liegen nicht auf einer gemeinsamen Geraden durch den Nullpunkt, also spannen sie die ganze Ebene auf. Daher ist jedes b auf genau eine Weise als Linearkombination darstellbar. Für b = (4,5) gilt 1·(0,3) + 2·(2,1) = (0+4, 3+2) = (4,5) ✓.\n\nIst das so richtig?",
+      "coach": [
+        "Ja, das ist alles richtig, und zwar sauber begründet:\n\n- **(a)** Im Zeilenbild fallen die parallelen Geraden für $t=2$ zusammen, für $t\\neq 2$ liegen sie getrennt nebeneinander. Im Spaltenbild hast du die Linearkombinationen schön zu $(x+y)\\cdot(1,2)$ zusammengefasst. Daran sieht man direkt, dass $\\mathbf{b}$ genau dann erreichbar ist, wenn es auf dieser Geraden liegt. Richtig ist auch, dass es dann unendlich viele Gewichtungen mit $x+y=1$ gibt.\n- **(b)** Du hast die Null an der Pivotstelle erkannt und durch eine Zeilenvertauschung ersetzt. Es gibt zwei Pivots und genau eine Lösung $(1,2)$, mit Probe. Auch beide Bilder stimmen: Die Geraden schneiden sich in einem Punkt, und die Spalten spannen die Ebene auf. Damit ist jede Darstellung eindeutig.\n\nDamit hast du alle drei Fälle sicher klassifiziert und in beiden Bildern erklärt.\n\n**Eine letzte Transferaufgabe** verbindet noch zwei Feinheiten. Erstens kann eine Zeilenvertauschung nötig sein, obwohl die Matrix am Ende trotzdem singulär ist. Zweitens können auch **verschiedene** Spalten zusammen „zu wenig“ aufspannen.\n\n$$\n\\begin{aligned}\n0x + y + z &= 1\\\\\nx + y + 2z &= 2\\\\\n2x + y + 3z &= t\n\\end{aligned}\n$$\n\n1. Eliminiere, mit Zeilenvertauschung wo nötig. Wie viele Pivots gibt es? Ist die Matrix singulär?\n2. Für welche $t$ gibt es keine Lösung, für welche unendlich viele? Gibt es ein $t$ mit genau einer Lösung?\n3. Gib für den lösbaren Fall **zwei verschiedene konkrete Lösungen** an.\n4. **Spaltenbild:** Die Spalten sind $(0,1,2)$, $(1,1,1)$ und $(1,2,3)$. Erkläre, warum sie nicht den ganzen $\\mathbb{R}^3$ aufspannen, obwohl keine zwei davon gleich sind. Was bedeutet das für $\\mathbf{b} = (1,2,t)$?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 15.5,
+        "learner": 8.9
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Ausgangsmatrix:**\n```\n( 0  1  1 | 1 )\n( 1  1  2 | 2 )\n( 2  1  3 | t )\n```\n\n**1. Elimination**\n\nDas Pivot in (1,1) ist 0. Darunter stehen 1 und 2, deshalb vertausche ich R₁ und R₂:\n```\n( 1  1  2 | 2 )\n( 0  1  1 | 1 )\n( 2  1  3 | t )\n```\nPivot 1 (Zeile 1, Spalte 1):\n- Zeile 2: Der Eintrag ist schon 0, der Multiplikator ist 0.\n- Zeile 3: Der Multiplikator ist 2, also R₃ ← R₃ − 2·R₁ = (0 −1 −1 | t − 4).\n```\n( 1  1  2 |   2 )\n( 0  1  1 |   1 )\n( 0 −1 −1 | t−4 )\n```\nPivot 1 (Zeile 2, Spalte 2):\n- Zeile 3: Der Multiplikator ist −1, also R₃ ← R₃ + R₂ = (0 0 0 | t − 3).\n```\n( 1  1  2 |   2 )\n( 0  1  1 |   1 )\n( 0  0  0 | t−3 )\n```\nEs gibt zwei Pivots (Spalte 1 und 2) bei drei Unbekannten. Spalte 3 hat kein Pivot, also ist die Matrix singulär.\n\n**2. Lösbarkeit**\n\nDie letzte Zeile lautet 0 = t − 3.\n- Für t ≠ 3 ist das ein Widerspruch, also gibt es keine Lösung.\n- Für t = 3 steht dort 0 = 0. Da z frei ist, gibt es unendlich viele Lösungen.\n- Genau eine Lösung gibt es für kein t, weil Spalte 3 kein Pivot hat. Das hängt nur von der Matrix ab, nicht von t.\n\n**3. Zwei konkrete Lösungen für t = 3**\n\nIch setze z = s. Aus Zeile 2 folgt y = 1 − s. Aus Zeile 1 folgt x = 2 − y − 2z = 2 − (1 − s) − 2s = 1 − s. Die Lösungen sind also (x, y, z) = (1 − s, 1 − s, s).\n- s = 0 ergibt (1, 1, 0). Probe: 0 + 1 + 0 = 1 ✓, 1 + 1 + 0 = 2 ✓, 2 + 1 + 0 = 3 ✓.\n- s = 1 ergibt (0, 0, 1). Probe: 0 + 0 + 1 = 1 ✓, 0 + 0 + 2 = 2 ✓, 0 + 0 + 3 = 3 ✓.\n\n**4. Spaltenbild**\n\nEs gilt (0,1,2) + (1,1,1) = (1,2,3). Die dritte Spalte ist also die Summe der ersten beiden und liefert nichts Neues. Alle Linearkombinationen liegen in der Ebene, die von (0,1,2) und (1,1,1) aufgespannt wird. Das ist nur eine Ebene im ℝ³, nicht der ganze Raum, obwohl keine zwei Spalten gleich sind. Diese Ebene ist beschrieben durch −a + 2b − c = 0, also c = 2b − a. Der Normalenvektor kommt aus dem Kreuzprodukt der beiden Spalten.\n\nFür b = (1, 2, t) muss deshalb t = 2·2 − 1 = 3 gelten. Nur dann liegt b in der Ebene, und für t = 3 ist b = (1,2,3) sogar die dritte Spalte. Dann ist b erzeugbar, und zwar auf unendlich viele Arten, weil die Spalten voneinander abhängen. Für t ≠ 3 liegt b außerhalb der Ebene und ist nicht erzeugbar, also gibt es keine Lösung. Das passt zur Elimination.\n\nIst das so richtig? Das ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "Ja, deine Abgabe ist vollständig richtig. Die Ebenengleichung habe ich nachgerechnet: $(0,1,2)\\times(1,1,1) = (-1,2,-1)$, das ergibt $-a+2b-c=0$. ✓\n\n**Was du gezeigt hast:**\n- **Zeilenvertauschung trotz Singularität:** Du hast die Null an der Pivotstelle durch eine Zeilenvertauschung ersetzt und trotzdem erkannt, dass am Ende nur zwei Pivots übrig bleiben. Die Matrix ist also singulär.\n- **Klassifikation:** Die letzte Zeile $0 = t-3$ führt zu „keine Lösung“ für $t\\neq 3$ und „unendlich viele“ für $t=3$. Deine Begründung, warum es nie genau eine Lösung gibt, ist sauber: Das hängt nur von der Matrix ab.\n- **Lösungsmenge:** Die freie Variable hast du korrekt parametrisiert. Deine zwei konkreten Lösungen $(1,1,0)$ und $(0,0,1)$ hast du mit Probe bestätigt.\n- **Spaltenbild:** Verschiedene Spalten können trotzdem abhängig sein, hier ist $(1,2,3) = (0,1,2)+(1,1,1)$. Deshalb spannen sie nur eine Ebene auf, und $\\mathbf{b}$ ist genau dann erreichbar, wenn es in dieser Ebene liegt. Dass dein Ergebnis zur Elimination passt, ist ein schöner Abschluss.\n\nNach meiner Einschätzung beherrschst du das Lernziel **Die Lösungen eines linearen Gleichungssystems klassifizieren** jetzt. Es ist als gemeistert gespeichert. 🎉\n\n**Wie es weitergeht:** In dieser Einheit ist wieder **1 Karteikarte fällig**, die würde ich als Nächstes vorschlagen. Danach kommt die **Abschlussaufgabe · Was die Elimination zeigt**.\n\nSollen wir weitermachen, oder hast du noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "630c42c7-64d5-56eb-9f17-3071cc31cdb9"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 12.6,
+        "learner": 13.7
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Bestätigung! Ich habe keine offene Frage zur Bewertung und mache gern weiter. Lass uns zuerst die fällige Karteikarte wiederholen, danach starte ich gern mit der **Abschlussaufgabe · Was die Elimination zeigt**.",
+      "coach": [
+        "Die fällige Karte aus **Lernkarten · Was die Elimination zeigt** ist jetzt im Karteikarten-Fenster bereit. Dort deckst du die Antwort auf und bewertest dich selbst.\n\nGib mir Bescheid, wenn du fertig bist. Dann starten wir die **Abschlussaufgabe · Was die Elimination zeigt**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "46ff39c9-c271-5f8f-88a5-c431cc07e1a8",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 12,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 4.7,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Lass uns jetzt mit der **Abschlussaufgabe · Was die Elimination zeigt** weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Was die Elimination zeigt\n\nDiese Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Es gibt **maximal 15 Punkte** und keine Zeitvorgabe.\n\n---\n\n**1.** Löse das Gleichungssystem\n\n$$\n\\begin{aligned} 2x - y &= 1 \\\\ 4x - 2y + z &= 4 \\\\ 2x + y + z &= 9 \\end{aligned}\n$$\n\nBehalte die erste Gleichung als erste Pivotzeile und erzeuge mit ihr in der ersten Spalte darunter Nullen. Gib deine Multiplikatoren und die Umformungen der ganzen Gleichungen an. Begründe die Wahl der nächsten Pivotzeile. Kennzeichne deine Pivots, schreibe das System in oberer Dreiecksgestalt auf und löse es durch Rückwärtseinsetzen. Wie viele Lösungen gibt es? Begründe deine Antwort am Schnitt der drei Ebenen und an den Gewichten der Spalten für die gegebene rechte Seite.\n\nUntersuche nun die Pivotwahl. Ersetze dazu die zweite Gleichung durch $4x+(t-2)y+z=4$. Behalte die erste Pivotzeile und die Reihenfolge der Variablen bei. Nach denselben Schritten in der ersten Spalte stehen für das nächste Pivot nur die beiden unteren Zeilen zur Wahl. Erst nach dieser Wahl wird unter dem Pivot eliminiert. Für welche reellen $t$ erhältst du drei Pivots in den Koeffizientenspalten ohne Tausch, für welche nur mit Tausch und für welche auch mit Tausch nicht? Begründe die Einteilung.\n\n**2.** Gehe vom ursprünglichen System aus. Ersetze nur die dritte Gleichung durch $2x - y + 2z = s$. Erzeuge in der ersten Spalte wie oben Nullen. Kannst du die übrigen Zeilen so anordnen, dass jede Koeffizientenspalte ein Pivot bekommt? Begründe deine Entscheidung. Eliminiere weiter, bis unter jedem Pivot nur Nullen stehen, und gib die letzte Gleichung des entstandenen Systems an. Für welche Werte von $s$ hat die Variante eine Lösung? Gib für jedes reelle $s$ an, wie viele reelle Lösungen es gibt. Erkläre anhand deiner Elimination, wie die letzte Gleichung und die Pivotstellen die Fälle unterscheiden. Welche gemeinsamen Punkte der ersten beiden Ebenen liegen auch auf der dritten? Auf wie viele Arten lässt sich die rechte Seite als Linearkombination der Spalten schreiben? Begründe beides für jeden Fall. Eine gemeinsame Rechnung darf beide Deutungen belegen. Gibt es unendlich viele Lösungen, begründe dies allgemein und gib zusätzlich zwei verschiedene Lösungen an.\n\nSchreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "630c42c7-64d5-56eb-9f17-3071cc31cdb9"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 18.1,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nErweiterte Matrix:\n```\n( 2 −1  0 | 1 )\n( 4 −2  1 | 4 )\n( 2  1  1 | 9 )\n```\nPivot 2 (Zeile 1, Spalte 1).\n- Zeile 2: Multiplikator 4/2 = 2, also R₂ ← R₂ − 2·R₁ = (0 0 1 | 2).\n- Zeile 3: Multiplikator 2/2 = 1, also R₃ ← R₃ − R₁ = (0 2 1 | 8).\n\n```\n( 2 −1  0 | 1 )\n( 0  0  1 | 2 )\n( 0  2  1 | 8 )\n```\nIn Spalte 2 steht in Zeile 2 eine 0, in Zeile 3 steht 2. Ich vertausche R₂ und R₃, weil das Pivot nicht 0 sein darf. Pivot 2 (Zeile 2, Spalte 2). Darunter steht schon 0, der Multiplikator ist 0. Pivot 1 (Zeile 3, Spalte 3).\n\n```\n( 2 −1  0 | 1 )\n( 0  2  1 | 8 )\n( 0  0  1 | 2 )\n```\nObere Dreiecksgestalt:\n2x − y = 1\n2y + z = 8\nz = 2\n\nRückwärtseinsetzen:\n- z = 2.\n- 2y + 2 = 8, also y = 3.\n- 2x − 3 = 1, also x = 2.\n\nLösung: (x, y, z) = (2, 3, 2).\n\nProbe im Original:\n- 4 − 3 = 1 ✓\n- 8 − 6 + 2 = 4 ✓\n- 4 + 3 + 2 = 9 ✓\n\n**Anzahl der Lösungen:** Es gibt genau eine Lösung, denn es gibt drei Pivots in drei Spalten.\n- *Ebenenbild:* Die drei Ebenen schneiden sich in genau einem Punkt, (2, 3, 2).\n- *Spaltenbild:* Die Gewichte sind eindeutig: 2·(2,4,2) + 3·(−1,−2,1) + 2·(0,1,1) = (4−3, 8−6+2, 4+3+2) = (1,4,9) ✓. Die Spalten sind unabhängig, also gibt es keine andere Darstellung.\n\n**Pivotwahl mit t:** Die zweite Gleichung ist jetzt 4x + (t−2)y + z = 4.\n- R₂ ← R₂ − 2·R₁ ergibt (0, t−2+2, 1 | 2) = (0 t 1 | 2).\n- R₃ bleibt (0 2 1 | 8).\n\nZur Wahl für das Pivot in Spalte 2 stehen t (Zeile 2) und 2 (Zeile 3).\n- **t ≠ 0:** Ich nehme t als Pivot, ohne Tausch. Dann gilt R₃ ← R₃ − (2/t)·R₂ = (0 0 1−2/t | 8−4/t). Das dritte Pivot 1 − 2/t ist ungleich 0 genau für t ≠ 2.\n- **t = 0:** Das Pivot in Zeile 2 wäre 0. Ich muss tauschen, dann ist das Pivot 2, und darunter steht (0 0 1), also ein drittes Pivot 1. Drei Pivots gibt es also nur mit Tausch.\n- **t = 2:** Ohne Tausch ist das Pivot 2 und der Eintrag danach 1 − 2/2 = 0, es gibt kein drittes Pivot. Auch mit Tausch hilft das nicht. Die beiden unteren Zeilen sind (0 2 1 | 2) und (0 2 1 | 8), nach dem Pivot bleibt (0 0 0 | −6) übrig. Es gibt also nur zwei Pivots.\n\nEinteilung:\n- Drei Pivots ohne Tausch: t ∉ {0, 2}.\n- Drei Pivots nur mit Tausch: t = 0.\n- Auch mit Tausch nicht: t = 2.\n\n**Aufgabe 2**\n\nDie dritte Gleichung ist jetzt 2x − y + 2z = s.\n```\n( 2 −1  0 | 1 )\n( 4 −2  1 | 4 )\n( 2 −1  2 | s )\n```\nPivot 2 (Zeile 1, Spalte 1).\n- R₂ ← R₂ − 2·R₁ = (0 0 1 | 2).\n- R₃ ← R₃ − 1·R₁ = (0 0 2 | s−1).\n\n```\n( 2 −1  0 | 1   )\n( 0  0  1 | 2   )\n( 0  0  2 | s−1 )\n```\n**Anordnung:** Nein, ich kann keine Anordnung finden, bei der Spalte 2 ein Pivot bekommt. Ab Zeile 2 sind in Spalte 2 beide Einträge 0, ein Tausch bringt nichts. Spalte 2 hat also kein Pivot, und ich gehe zu Spalte 3 und bleibe in Zeile 2.\n\nPivot 1 (Zeile 2, Spalte 3). Multiplikator 2, also R₃ ← R₃ − 2·R₂ = (0 0 0 | s−1−4) = (0 0 0 | s−5).\n\n```\n( 2 −1  0 | 1   )\n( 0  0  1 | 2   )\n( 0  0  0 | s−5 )\n```\n**Letzte Gleichung:** 0 = s − 5.\n\n**Fälle:**\n- **s ≠ 5:** Die letzte Gleichung ist ein Widerspruch, es gibt 0 Lösungen.\n- **s = 5:** Die letzte Gleichung ist 0 = 0. Es gibt zwei Pivots (Spalte 1 und 3) bei drei Unbekannten, y ist frei. Es gibt unendlich viele Lösungen.\n- Genau eine Lösung gibt es für kein s, weil Spalte 2 kein Pivot hat. Das hängt nur von der Matrix ab.\n\n**Zeilenbild (Ebenen):** Die ersten beiden Ebenen schneiden sich in der Geraden z = 2, 2x − y = 1. Das sind die Punkte ((1+y)/2, y, 2) mit y beliebig. Setzt man sie in die dritte Ebene ein, gilt 2x − y + 2z = 1 + 4 = 5.\n- Für s = 5 liegen alle Punkte der Geraden auch auf der dritten Ebene, also unendlich viele gemeinsame Punkte.\n- Für s ≠ 5 liegt kein Punkt der Geraden auf der dritten Ebene, die Gerade ist parallel zu ihr und liegt nicht in ihr.\n\n**Spaltenbild:** Die Spalten sind a₁ = (2,4,2), a₂ = (−1,−2,−1) = −½·a₁ und a₃ = (0,1,2). Die rechte Seite ist b = (1,4,s). Die Spalten spannen nur eine Ebene auf, weil a₂ von a₁ abhängt.\n- Für s = 5 ist b = (1,4,5) in dieser Ebene. Mit z = 2 bleibt (1,2,1) = (x − y/2)·(2,4,2) zu erzeugen, also x − y/2 = 1/2. Dafür gibt es unendlich viele Gewichte (x, y).\n- Für s ≠ 5 liegt b nicht in der Ebene, es gibt 0 Darstellungen.\n\n**Unendlich viele Lösungen für s = 5:** Spalte 2 hat kein Pivot, also ist y = t frei wählbar. Zeile 2 gibt z = 2, und Zeile 1 gibt x = (1+t)/2. Die Lösungsmenge ist ((1+t)/2, t, 2) mit t ∈ ℝ. Für jedes t erfüllt das alle drei Gleichungen.\n\nZwei Lösungen:\n- t = 1: (1, 1, 2). Probe: 2 − 1 = 1 ✓, 4 − 2 + 2 = 4 ✓, 2 − 1 + 4 = 5 ✓.\n- t = 5: (2, 5, 2).\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 14,75 von 15 Punkten. Bestanden! 🎉\n\nDie **Abschlussaufgabe · Was die Elimination zeigt** ist bestanden und als gemeistert gespeichert. Das ist eine sehr starke Abgabe.\n\n## Bewertung im Einzelnen\n\n**Teilaufgabe 1: Ursprüngliches System**\n| Kriterium | Punkte |\n|---|---|\n| Elimination der ersten Spalte, vollständige Gleichungen samt rechter Seite | 1 / 1 |\n| Multiplikatoren 2 und 1 | 0,5 / 0,5 |\n| Nächste Pivotzeile: Begründung und Tausch, dazu die Einteilung nach $t$ | 1 / 1 |\n| Obere Dreiecksgestalt | 0,75 / 0,75 |\n| Pivots 2, 2, 1 gekennzeichnet | 0,25 / 0,25 |\n| Rückwärtseinsetzen: $z=2$, $y=3$, $x=2$, Rechnung und Tripel | 3,5 / 3,5 |\n| Genau eine Lösung, im Ebenen- und im Spaltenbild begründet | 0,25 / 0,25 |\n\nDie Untersuchung von $t$ ist vollständig richtig. Für $t\\neq 0$ ist das dritte Pivot $1-2/t$. Bei $t=0$ ist ein Tausch nötig. Bei $t=2$ haben beide unteren Zeilen dieselbe linke Seite, deshalb hilft keine Reihenfolge.\n\n**Teilaufgabe 2: Variante mit $s$**\n| Kriterium | Punkte |\n|---|---|\n| Elimination, kein Tausch möglich (begründet), letzte Gleichung $0=s-5$ | 1,25 / 1,25 |\n| $s=5$: unendlich viele Lösungen, in beiden Bildern begründet | 1,5 / 1,5 |\n| Zwei konkrete Lösungen | **0,25 / 0,5** |\n| $s\\neq 5$: keine Lösung, in beiden Bildern begründet | 1,5 / 1,5 |\n| Fallunterscheidung über letzte Gleichung und Pivotstellen | 3 / 3 |\n\n## Der einzige Abzug\nDeine zweite Beispiellösung $(2, 5, 2)$ stimmt nicht: $2\\cdot 2 - 5 = -1 \\neq 1$. Deine eigene Formel $x = (1+t)/2$ liefert für $t=5$ den Wert $x=3$, die richtige Lösung ist also $(3, 5, 2)$. Das ist ein reiner Rechenfehler beim Einsetzen. Bei $(1,1,2)$ hast du die Probe gemacht, bei der zweiten Lösung hat sie gefehlt.\n\n## Vergleich mit der Musterlösung\n- Die Musterlösung erzeugt die Nullzeile in Teil 2 auch in einem Zug: Die dritte linke Seite ist das Doppelte der zweiten minus das Dreifache der ersten, also muss $s = 2\\cdot4 - 3\\cdot1 = 5$ gelten. Dein schrittweiser Weg ist gleichwertig.\n- Im Spaltenbild beschreibt die Musterlösung die unendlich vielen Gewichtungen als Verschiebung. Man erhöht das erste Gewicht um einen Betrag und das zweite um dessen Doppeltes. Das ist genau deine Beziehung $x - y/2 = 1/2$, nur anders formuliert.\n\n---\n\nDamit hast du die Einheit **Was die Elimination zeigt** komplett abgeschlossen: alle Lernziele und die Abschlussaufgabe. Im aktuellen Lernbereich ist gerade kein weiteres Ziel offen. Als Nächstes würdest du dir einen neuen Lernbereich aussuchen.\n\nMöchtest du, dass ich dir die verfügbaren nächsten Lernbereiche zeige? Oder hast du vorher noch Fragen zur Aufgabe oder zur Bewertung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+            "expectedStateVersion": 14,
+            "earnedPoints": 14.75,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+            "savedMastery": 1,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist die zweite konkrete Lösung für t = 5: Es müsste (3, 5, 2) heißen, nicht (2, 5, 2).",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 30.8,
+        "learner": 36.6
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Den Fehler sehe ich jetzt: Bei t = 5 liefert meine Formel x = (1+5)/2 = 3, also ist (3, 5, 2) richtig. Probe: 2·3 − 5 = 1 ✓, 4·3 − 10 + 2 = 4 ✓, 2·3 − 5 + 4 = 5 ✓. Die Probe habe ich bei der zweiten Lösung leider weggelassen.\n\nIch habe keine weiteren offenen Fragen zur Bewertung. Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren nächsten Lernbereiche.",
+      "coach": [
+        "Gern, deine Korrektur ist richtig: $(3, 5, 2)$ erfüllt alle drei Gleichungen. ✓\n\nHier sind die Lernbereiche, die du als Nächstes wählen kannst:\n\n**Ganzer Kurs**\n- Lineare Algebra\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Auffrischung: Rechnen mit Vektoren\n- Zeilenbild, Spaltenbild und Matrixform\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nDu kannst einen einzelnen Lernbereich wählen oder einen größeren Block, etwa **Teil I** oder **Lineare Algebra**. Bei einem Block wählt SkillPilot dann jeweils das nächste passende Lernziel für dich aus.\n\nWelchen Lernbereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 12.9,
+        "learner": 4
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich möchte gern mit dem Lernbereich **Zeilenbild, Spaltenbild und Matrixform** weitermachen. Das ist der erste Bereich in Teil I und passt zu dem, was ich heute schon gemacht habe.",
+      "coach": [
+        "Der Lernbereich **Zeilenbild, Spaltenbild und Matrixform** ist jetzt dein Schwerpunkt.\n\nIn diesem Lernbereich ist **1 Karteikarte fällig**.\n\nWas möchtest du zuerst machen?\n\n1. **Die fällige Karteikarte wiederholen.** Danach geht es mit dem Lernziel weiter.\n2. **Direkt mit dem nächsten Lernziel anfangen:** *Eine Matrix mit einem Vektor multiplizieren.* Hier berechnest du $A\\mathbf{v}$ auf zwei Wegen: als Linearkombination der Spalten und über Skalarprodukte mit den Zeilen. Außerdem siehst du, warum beide Wege dasselbe ergeben."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "7306eed2-7efa-5f27-a91f-af2443aa26ca"
+            ],
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "63f47380-7d68-5310-b020-5a8a8f708d13"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 7.6,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich möchte zuerst die fällige Karteikarte wiederholen. Danach mache ich gern mit dem Lernziel **Eine Matrix mit einem Vektor multiplizieren** weiter.",
+      "coach": [
+        "Die fällige Karte aus **Lernkarten · Zeilenbild, Spaltenbild und Matrixform** ist jetzt im Karteikarten-Fenster bereit. Dort deckst du die Antwort auf und bewertest dich selbst.\n\nGib mir Bescheid, wenn du fertig bist. Dann machen wir mit **Eine Matrix mit einem Vektor multiplizieren** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "7306eed2-7efa-5f27-a91f-af2443aa26ca",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 16,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 4.4,
+        "learner": 3
+      }
+    },
+    {
+      "index": 21,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Karteikarte fertig. Lass uns jetzt mit dem Lernziel **Eine Matrix mit einem Vektor multiplizieren** weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Matrix mit einem Vektor multiplizieren\n\nIm Spaltenbild hast du heute schon ganz natürlich mit $A\\mathbf{v}$ gearbeitet, zum Beispiel bei $2\\cdot(2,4,2) + 3\\cdot(-1,-2,1) + 2\\cdot(0,1,1)$. Genau das ist die erste Sichtweise auf das Produkt Matrix mal Vektor. Es gibt zwei Wege, die immer dasselbe Ergebnis liefern:\n\n- **Spaltenweise:** Jede Spalte von $A$ wird mit der passenden Komponente von $\\mathbf{v}$ gewichtet, dann wird alles addiert.\n- **Zeilenweise:** Jeder Eintrag von $A\\mathbf{v}$ ist das Skalarprodukt einer Zeile von $A$ mit $\\mathbf{v}$, also „Eintrag mal Eintrag, dann aufsummieren“.\n\nEin kurzes Beispiel: Für $A = \\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix}$ und $\\mathbf{v} = (1,-1)$ ergibt sich\n- spaltenweise: $1\\cdot(3,2) + (-1)\\cdot(1,4) = (2,-2)$,\n- zeilenweise: $(3\\cdot1 + 1\\cdot(-1),\\ 2\\cdot1 + 4\\cdot(-1)) = (2,-2)$.\n\n**Jetzt du.** Nimm die nicht-quadratische Matrix\n\n$$\nA = \\begin{pmatrix} 1 & -2 & 0 \\\\ 3 & 1 & 4 \\end{pmatrix}, \\qquad \\mathbf{v} = \\begin{pmatrix} 2 \\\\ 1 \\\\ -1 \\end{pmatrix}.\n$$\n\n1. Wie viele Komponenten muss $\\mathbf{v}$ haben, damit $A\\mathbf{v}$ überhaupt definiert ist? Wie viele hat das Ergebnis $A\\mathbf{v}$? Begründe das allgemein für eine $m\\times n$-Matrix.\n2. Berechne $A\\mathbf{v}$ **spaltenweise** als Linearkombination der Spalten.\n3. Berechne $A\\mathbf{v}$ **zeilenweise** über Skalarprodukte.\n4. Erkläre am zweiten Eintrag des Ergebnisses: Welche Zahlen aus der Spaltenrechnung tauchen genau als die Summanden des Skalarprodukts in der Zeilenrechnung auf? Warum müssen beide Wege deshalb dasselbe liefern?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "63f47380-7d68-5310-b020-5a8a8f708d13"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+            "expectedStateVersion": 17,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 18
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 18.2,
+        "learner": 3.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,1584 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "161cf88d-9efa-5ff0-b733-21ab2dc74ef8",
+  "label": "u7-projections",
+  "title": "$A^{\\mathrm T}A$ und Projektionen",
+  "taskId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+  "contentSha256": "sha256:3f88c87321cfafcd7985754832809af0ef2556d438dd13fabcfc5abff706e1bc",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "turn 7: working note in English before set_skillpilot_mastery: \"All correct; save mastery.\""
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "046830596e933590a02a516ab2bf1b6c58305e05",
+    "backendBuild": "046830596e933590a02a516ab2bf1b6c58305e05",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:18d1f04e8b2fd21d684d01464789832fc3f2b2178318ffeb40dba1c4fc0e9faa",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "aafe5810-dc5f-502d-8532-bf36bca29308"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+          "turn": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+          "turn": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+          "turn": 16,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "stoppedAtGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        18,
+        19
+      ],
+      "presentedInTurn": 18,
+      "taskCoverage": 1,
+      "handedInTurn": 19,
+      "evaluatedInTurn": 19,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.012,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        19
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 19,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:9afc0a1f266d7e049d84efac1e1a6fddd728d15de3de6a2a07330f1d1cc5b7c4",
+        "rubricRevision": "sha256:f6c4dc9df948e3abf63478fea266e7432c2ad65af899343078354827b5cfe528",
+        "fingerprint": "sha256:df45d88dbcf9f3414c33363be2a27d305f437cc3abcc91f46bac960c15748b52",
+        "passedAt": "2026-12-21T09:11:53.839784Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        20,
+        21
+      ],
+      "nextGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 7,
+      "goalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 12,
+      "goalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 17,
+      "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 21,
+      "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [
+    {
+      "turn": 7,
+      "kind": "workingNote",
+      "language": "en",
+      "beforeTool": "set_skillpilot_mastery",
+      "text": "All correct; save mastery."
+    }
+  ],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "focusGoalIds": [
+        "161cf88d-9efa-5ff0-b733-21ab2dc74ef8"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "00a19968-f0d5-5e88-9aa1-3593075692ac": false,
+        "f650ceda-a170-571f-9c78-655ab9821d96": false,
+        "9fe43b35-ead9-56c0-b51f-a49955ab9074": false,
+        "96f30cd1-5100-538d-8afb-34ce59bd8221": false
+      },
+      "closingTask": {
+        "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "focusGoalIds": [
+        "161cf88d-9efa-5ff0-b733-21ab2dc74ef8"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "00a19968-f0d5-5e88-9aa1-3593075692ac": true,
+        "f650ceda-a170-571f-9c78-655ab9821d96": true,
+        "9fe43b35-ead9-56c0-b51f-a49955ab9074": false,
+        "96f30cd1-5100-538d-8afb-34ce59bd8221": false
+      },
+      "closingTask": {
+        "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "focusGoalIds": [
+        "161cf88d-9efa-5ff0-b733-21ab2dc74ef8"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "00a19968-f0d5-5e88-9aa1-3593075692ac": true,
+        "f650ceda-a170-571f-9c78-655ab9821d96": true,
+        "9fe43b35-ead9-56c0-b51f-a49955ab9074": false,
+        "96f30cd1-5100-538d-8afb-34ce59bd8221": false
+      },
+      "closingTask": {
+        "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "focusGoalIds": [
+        "454f042d-d860-5ce6-bce2-c7883585301e"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "00a19968-f0d5-5e88-9aa1-3593075692ac": true,
+        "f650ceda-a170-571f-9c78-655ab9821d96": true,
+        "9fe43b35-ead9-56c0-b51f-a49955ab9074": true,
+        "96f30cd1-5100-538d-8afb-34ce59bd8221": true
+      },
+      "closingTask": {
+        "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:9afc0a1f266d7e049d84efac1e1a6fddd728d15de3de6a2a07330f1d1cc5b7c4",
+            "rubricRevision": "sha256:f6c4dc9df948e3abf63478fea266e7432c2ad65af899343078354827b5cfe528",
+            "fingerprint": "sha256:df45d88dbcf9f3414c33363be2a27d305f437cc3abcc91f46bac960c15748b52",
+            "passedAt": "2026-12-21T09:11:53.839784Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "96f30cd1-5100-538d-8afb-34ce59bd8221": "Die Projektionsmatrix für einen Spaltenraum aufstellen",
+    "7386c2fa-1430-5f11-acf1-bcdf8f334f97": "Abschlussaufgabe · $A^{\\mathrm T}A$ und Projektionen",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 2.5349,
+    "learnerUsd": 1.3652,
+    "totalUsd": 3.9001
+  },
+  "durationSeconds": 449,
+  "startedAt": "2026-12-21T09:05:28.222Z",
+  "finishedAt": "2026-12-21T09:12:56.886Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist\n\nDarum geht es: Für eine $m \\times n$-Matrix $A$ ist $A^{\\mathrm T}A$ immer quadratisch ($n \\times n$) und symmetrisch. Der Eintrag $(i,j)$ ist das Skalarprodukt der Spalten $i$ und $j$ von $A$. Die Frage ist: **Wann ist diese Matrix invertierbar?**\n\nBevor ich etwas erkläre, interessiert mich deine erste Idee:\n\n**Was vermutest du: Welche Eigenschaft von $A$ entscheidet, ob $A^{\\mathrm T}A$ invertierbar ist?**\n\nEin kleiner Denkanstoß: Was passiert mit $A^{\\mathrm T}A\\mathbf{x}$, wenn $A\\mathbf{x} = \\mathbf{0}$ gilt?\n\nFalls das Thema neu für dich ist, sag einfach Bescheid. Dann erkläre ich es dir direkt an einem Beispiel."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+              "frontierGoalIds": [
+                "f650ceda-a170-571f-9c78-655ab9821d96"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 12
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine erste Vermutung: Es kommt darauf an, ob die Spalten von $A$ linear unabhängig sind, also ob $A$ vollen Spaltenrang hat.\n\nZum Denkanstoß: Wenn $A\\mathbf{x} = \\mathbf{0}$ ist, dann ist auch $A^{\\mathrm T}A\\mathbf{x} = A^{\\mathrm T}\\mathbf{0} = \\mathbf{0}$. Gäbe es also ein $\\mathbf{x} \\neq \\mathbf{0}$ mit $A\\mathbf{x} = \\mathbf{0}$, hätte $A^{\\mathrm T}A$ einen nichttrivialen Kern und wäre nicht invertierbar. Ob die Umkehrung auch gilt, bin ich mir noch nicht sicher.",
+      "coach": [
+        "Sehr gut, deine Vermutung stimmt, und die erste Richtung hast du sauber begründet: $N(A) \\subseteq N(A^{\\mathrm T}A)$.\n\n**Die Umkehrung gilt auch.** Der Trick ist, von links mit $\\mathbf{x}^{\\mathrm T}$ zu multiplizieren. Angenommen, es gilt $A^{\\mathrm T}A\\mathbf{x} = \\mathbf{0}$. Dann ist\n\n$$\n0 = \\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = (A\\mathbf{x})^{\\mathrm T}(A\\mathbf{x}) = \\|A\\mathbf{x}\\|^2 .\n$$\n\nEin Vektor mit Länge $0$ ist der Nullvektor, also gilt $A\\mathbf{x} = \\mathbf{0}$. Damit ist\n\n$$\nN(A^{\\mathrm T}A) = N(A).\n$$\n\n**Was daraus folgt:**\n- Beide Nullräume haben dieselbe Dimension $n - r$. Also hat $A^{\\mathrm T}A$ **denselben Rang $r$** wie $A$.\n- $A^{\\mathrm T}A$ ist genau dann invertierbar, wenn $N(A) = \\{\\mathbf{0}\\}$ gilt, also wenn die Spalten von $A$ linear unabhängig sind. Dafür muss $n \\le m$ sein.\n- Wendest du dasselbe auf $A^{\\mathrm T}$ an, bekommst du das Gegenstück: $AA^{\\mathrm T}$ ($m \\times m$) hat ebenfalls Rang $r$. Sie ist genau dann invertierbar, wenn die **Zeilen** von $A$ linear unabhängig sind.\n\n**Beispiel:** $B = \\begin{bmatrix} 2 & -4 \\\\ 1 & -2 \\\\ -1 & 2 \\end{bmatrix}$. Die zweite Spalte ist das $-2$-Fache der ersten. Also ist $(2,1)$ im Nullraum von $B$ und damit auch von $B^{\\mathrm T}B$. Deshalb hat $B^{\\mathrm T}B$ Rang $1$ und ist singulär.\n\n---\n\n**Jetzt du.** Gegeben ist die Matrix $D$ mit den Spalten $(1, 3, -1)$ und $(-2, h, 2)$, also\n\n$$\nD = \\begin{bmatrix} 1 & -2 \\\\ 3 & h \\\\ -1 & 2 \\end{bmatrix}.\n$$\n\na) Für welchen Wert von $h$ ist $D^{\\mathrm T}D$ **nicht** invertierbar? Begründe das **ohne** $D^{\\mathrm T}D$ auszurechnen. Gib für diesen Fall einen Vektor ungleich null aus dem Nullraum von $D^{\\mathrm T}D$ an.\n\nb) Welchen Rang haben $D^{\\mathrm T}D$ und $DD^{\\mathrm T}$ im Ausnahmefall und welchen in allen anderen Fällen? Kann $DD^{\\mathrm T}$ für irgendein $h$ invertierbar sein? Begründe kurz."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 9.7,
+        "learner": 4.3
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** $D^{\\mathrm T}D$ ist genau dann nicht invertierbar, wenn die Spalten von $D$ linear abhängig sind. Das heißt, die zweite Spalte muss ein Vielfaches der ersten sein: $(-2, h, 2) = k\\,(1, 3, -1)$.\n\n- 1. Zeile: $k = -2$.\n- 3. Zeile: $2 = -k = 2$ ✓.\n- 2. Zeile: $h = 3k = -6$.\n\nFür $h = -6$ sind die Spalten also abhängig und $D^{\\mathrm T}D$ ist singulär. Für alle anderen $h$ ist $c_2$ kein Vielfaches von $c_1$, und $c_1 \\neq 0$. Dann sind die Spalten unabhängig und $D^{\\mathrm T}D$ ist invertierbar.\n\nNullraumvektor für $h=-6$: Es gilt $2c_1 + c_2 = (2-2,\\ 6-6,\\ -2+2) = (0,0,0)$. Also ist $D\\mathbf{x} = \\mathbf{0}$ für $\\mathbf{x} = (2, 1)$. Wegen $N(D^{\\mathrm T}D) = N(D)$ liegt $(2,1)$ auch im Nullraum von $D^{\\mathrm T}D$.\n\n**b)**\n- Für $h = -6$ ist $\\operatorname{rang} D = 1$. Damit haben $D^{\\mathrm T}D$ (eine $2\\times 2$-Matrix) und $DD^{\\mathrm T}$ (eine $3\\times 3$-Matrix) beide Rang $1$.\n- Für $h \\neq -6$ ist $\\operatorname{rang} D = 2$. Damit haben $D^{\\mathrm T}D$ und $DD^{\\mathrm T}$ beide Rang $2$. $D^{\\mathrm T}D$ ist dann invertierbar, denn $2\\times 2$ mit Rang $2$ ist voller Rang.\n- $DD^{\\mathrm T}$ ist $3\\times 3$, hat aber höchstens Rang $2$. Es ist also nie invertierbar, für kein $h$. Das passt dazu, dass $DD^{\\mathrm T}$ nur dann invertierbar ist, wenn die Zeilen von $D$ unabhängig sind. Drei Zeilen im $\\mathbb{R}^2$ sind aber immer abhängig.",
+      "coach": [
+        "Sehr stark, alles korrekt und sauber begründet:\n\n- **a)** Du hast die Ausnahme allein über die lineare Abhängigkeit der Spalten gefunden, ganz ohne Matrixmultiplikation. Dabei hast du alle drei Komponenten geprüft, auch die dritte, die widerspruchsfrei sein muss. Mit $(2,1)$ hast du einen echten Nullraumvektor angegeben und ihn über $N(D^{\\mathrm T}D) = N(D)$ korrekt übertragen.\n- **b)** Die Ränge sind in beiden Fällen richtig. Besonders gut ist dein Argument, dass $DD^{\\mathrm T}$ als $3\\times 3$-Matrix höchstens Rang $2$ hat. Drei Zeilen im $\\mathbb{R}^2$ sind immer linear abhängig.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist“**. Es ist jetzt als gemeistert gespeichert. 🎉\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es weiter mit dem Thema **„Einen Vektor auf eine Gerade projizieren“**.\n\nSollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu $A^{\\mathrm T}A$?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 9.1,
+        "learner": 9.6
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das hat mir geholfen. Ja, lass uns mit der Lernkarte weitermachen.",
+      "coach": [
+        "Gern geschehen! Aus der Einheit **„$A^{\\mathrm T}A$ und Projektionen“** ist **1 Lernkarte** fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben und dort selbst bewerten.\n\nSag Bescheid, wenn du fertig bist. Dann machen wir mit **„Einen Vektor auf eine Gerade projizieren“** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "161cf88d-9efa-5ff0-b733-21ab2dc74ef8",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "f650ceda-a170-571f-9c78-655ab9821d96",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 4.2,
+        "learner": 3
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Dann machen wir jetzt mit „Einen Vektor auf eine Gerade projizieren“ weiter.",
+      "coach": [
+        "Dein aktives Lernziel: Einen Vektor auf eine Gerade projizieren\n\nDas passt gut zum letzten Thema: Projektionen sind genau der Ort, an dem $A^{\\mathrm T}A$ später wieder auftaucht. Heute geht es um den einfachsten Fall.\n\n**Die Situation:** Ein Vektor $\\mathbf{a} \\neq \\mathbf{0}$ legt eine Gerade durch den Ursprung fest. Ein zweiter Vektor $\\mathbf{b}$ liegt irgendwo im Raum. Gesucht ist der Punkt $\\mathbf{p}$ auf der Geraden, der $\\mathbf{b}$ **am nächsten** liegt.\n\nDieser Punkt ist ein Vielfaches $\\mathbf{p} = \\hat{x}\\,\\mathbf{a}$. Den Rest $\\mathbf{e} = \\mathbf{b} - \\mathbf{p}$ nennt man den **Fehlervektor**.\n\nBevor ich die Formel verrate, eine Frage an dich:\n\n**Welche geometrische Bedingung muss der Fehlervektor $\\mathbf{e}$ erfüllen, damit $\\mathbf{p}$ wirklich der nächstgelegene Punkt ist? Und kannst du daraus schon eine Gleichung für $\\hat{x}$ aufstellen?**\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 9.1,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Vermutung: Der Fehlervektor $\\mathbf{e} = \\mathbf{b} - \\hat{x}\\mathbf{a}$ muss senkrecht auf der Geraden stehen, also senkrecht zu $\\mathbf{a}$. Das heißt $\\mathbf{a}^{\\mathrm T}\\mathbf{e} = 0$.\n\nDaraus bekomme ich die Gleichung\n\n$$\n\\mathbf{a}^{\\mathrm T}(\\mathbf{b} - \\hat{x}\\mathbf{a}) = 0 \\;\\Rightarrow\\; \\mathbf{a}^{\\mathrm T}\\mathbf{b} = \\hat{x}\\,\\mathbf{a}^{\\mathrm T}\\mathbf{a}.\n$$\n\nWegen $\\mathbf{a} \\neq \\mathbf{0}$ ist $\\mathbf{a}^{\\mathrm T}\\mathbf{a} = \\|\\mathbf{a}\\|^2 > 0$, also darf ich teilen:\n\n$$\n\\hat{x} = \\frac{\\mathbf{a}^{\\mathrm T}\\mathbf{b}}{\\mathbf{a}^{\\mathrm T}\\mathbf{a}}, \\qquad \\mathbf{p} = \\frac{\\mathbf{a}^{\\mathrm T}\\mathbf{b}}{\\mathbf{a}^{\\mathrm T}\\mathbf{a}}\\,\\mathbf{a}.\n$$\n\nDas sieht aus wie ein Spezialfall von eben mit $A = \\mathbf{a}$ als einer Spalte: $A^{\\mathrm T}A$ ist dann die Zahl $\\mathbf{a}^{\\mathrm T}\\mathbf{a}$, und sie ist invertierbar, weil die eine Spalte linear unabhängig ist. Stimmt dieser Zusammenhang?",
+      "coach": [
+        "Ja, genau so ist es. Die Herleitung ist sauber, und auch dein Argument fürs Teilen ($\\mathbf{a}^{\\mathrm T}\\mathbf{a} = \\|\\mathbf{a}\\|^2 > 0$) stimmt.\n\n**Zu deinem Zusammenhang:** Er stimmt. Ist $A = \\mathbf{a}$ eine $m \\times 1$-Matrix, dann wird $A^{\\mathrm T}A$ zur $1 \\times 1$-Matrix $\\mathbf{a}^{\\mathrm T}\\mathbf{a}$. Die eine Spalte ist genau dann linear unabhängig, wenn $\\mathbf{a} \\neq \\mathbf{0}$ gilt. Deine Gleichung $\\mathbf{a}^{\\mathrm T}\\mathbf{a}\\,\\hat{x} = \\mathbf{a}^{\\mathrm T}\\mathbf{b}$ ist also der Einspalten-Fall von $A^{\\mathrm T}A\\,\\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$. Diese Gleichung kommt bald wieder, wenn du auf Ebenen und größere Unterräume projizierst.\n\n**Warum senkrecht wirklich „am nächsten“ heißt:** Nimm irgendeinen anderen Punkt $c\\mathbf{a}$ auf der Geraden. Dann gilt $\\mathbf{b} - c\\mathbf{a} = \\mathbf{e} + (\\hat{x} - c)\\mathbf{a}$. Die beiden Summanden stehen senkrecht aufeinander, also gilt nach Pythagoras:\n\n$$\n\\|\\mathbf{b} - c\\mathbf{a}\\|^2 = \\|\\mathbf{e}\\|^2 + (\\hat{x}-c)^2\\|\\mathbf{a}\\|^2 \\;\\ge\\; \\|\\mathbf{e}\\|^2 .\n$$\n\n**Die Projektionsmatrix:** Schreibt man $\\mathbf{p} = \\mathbf{a}\\,\\dfrac{\\mathbf{a}^{\\mathrm T}\\mathbf{b}}{\\mathbf{a}^{\\mathrm T}\\mathbf{a}}$, erhält man $\\mathbf{p} = P\\mathbf{b}$ mit\n\n$$\nP = \\frac{\\mathbf{a}\\mathbf{a}^{\\mathrm T}}{\\mathbf{a}^{\\mathrm T}\\mathbf{a}} .\n$$\n\nDas ist eine Spalte mal eine Zeile, geteilt durch eine Zahl.\n\n---\n\n**Deine Aufgabe.** Sei $\\mathbf{a} = (1, 2, 2)$ und $\\mathbf{b} = (3, 0, 3)$.\n\na) Berechne $\\hat{x}$, die Projektion $\\mathbf{p}$ und den Fehler $\\mathbf{e}$. Prüfe, dass $\\mathbf{e}$ senkrecht zu $\\mathbf{a}$ ist.\n\nb) Stelle die Projektionsmatrix $P$ auf. Gib ihren Rang an und beschreibe ihren Nullraum. Begründe kurz, warum $P^{\\mathrm T} = P$ und $P^2 = P$ gilt.\n\nc) Ändert sich $P$, wenn du $\\mathbf{a}$ durch $-3\\mathbf{a}$ ersetzt? Warum oder warum nicht?\n\nd) Für welches $k$ ist die Projektion von $(k, 1, -1)$ auf diese Gerade der Nullvektor?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 6.5
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Es gilt $\\mathbf{a}^{\\mathrm T}\\mathbf{b} = 3 + 0 + 6 = 9$ und $\\mathbf{a}^{\\mathrm T}\\mathbf{a} = 1 + 4 + 4 = 9$. Also ist $\\hat{x} = 9/9 = 1$.\n\nDamit ist $\\mathbf{p} = 1\\cdot\\mathbf{a} = (1,2,2)$ und $\\mathbf{e} = \\mathbf{b} - \\mathbf{p} = (2,-2,1)$.\n\nProbe: $\\mathbf{a}^{\\mathrm T}\\mathbf{e} = 2 - 4 + 2 = 0$ ✓. Der Fehler steht also senkrecht auf $\\mathbf{a}$.\n\n**b)** \n$$\nP = \\frac{\\mathbf{a}\\mathbf{a}^{\\mathrm T}}{9} = \\frac19\\begin{bmatrix} 1 & 2 & 2\\\\ 2 & 4 & 4\\\\ 2 & 4 & 4\\end{bmatrix}.\n$$\n\nProbe: $P\\mathbf{b} = \\frac19(9, 18, 18) = (1,2,2) = \\mathbf{p}$ ✓.\n\n- **Rang:** $P$ hat Rang 1, denn alle Spalten sind Vielfache von $\\mathbf{a}$. Das Bild ist die Gerade durch $\\mathbf{a}$.\n- **Nullraum:** $P\\mathbf{x} = \\mathbf{0}$ gilt genau dann, wenn $\\mathbf{a}^{\\mathrm T}\\mathbf{x} = 0$ ist. Der Nullraum ist also die Ebene $x_1 + 2x_2 + 2x_3 = 0$, die senkrecht auf $\\mathbf{a}$ steht. Sie hat Dimension $3 - 1 = 2$.\n- **$P^{\\mathrm T} = P$:** $(\\mathbf{a}\\mathbf{a}^{\\mathrm T})^{\\mathrm T} = (\\mathbf{a}^{\\mathrm T})^{\\mathrm T}\\mathbf{a}^{\\mathrm T} = \\mathbf{a}\\mathbf{a}^{\\mathrm T}$, und der Nenner ist nur eine Zahl.\n- **$P^2 = P$:** \n$$\nP^2 = \\frac{\\mathbf{a}(\\mathbf{a}^{\\mathrm T}\\mathbf{a})\\mathbf{a}^{\\mathrm T}}{(\\mathbf{a}^{\\mathrm T}\\mathbf{a})^2} = \\frac{\\mathbf{a}\\mathbf{a}^{\\mathrm T}}{\\mathbf{a}^{\\mathrm T}\\mathbf{a}} = P.\n$$\nAnschaulich liegt $P\\mathbf{b}$ schon auf der Geraden und wird beim zweiten Projizieren nicht mehr verändert.\n\n**c)** Nein, $P$ ändert sich nicht. Im Zähler steht $(-3\\mathbf{a})(-3\\mathbf{a})^{\\mathrm T} = 9\\,\\mathbf{a}\\mathbf{a}^{\\mathrm T}$ und im Nenner $(-3\\mathbf{a})^{\\mathrm T}(-3\\mathbf{a}) = 9\\,\\mathbf{a}^{\\mathrm T}\\mathbf{a}$. Die 9 kürzt sich. Außerdem bleibt die Gerade dieselbe, und $P$ hängt nur von der Geraden ab, nicht von der Länge oder Orientierung von $\\mathbf{a}$.\n\n**d)** Die Projektion ist genau dann $\\mathbf{0}$, wenn $\\mathbf{a}^{\\mathrm T}\\mathbf{v} = 0$ gilt, also wenn $\\mathbf{v}$ im Nullraum von $P$ liegt. Für $\\mathbf{v} = (k,1,-1)$ ist\n$$\n\\mathbf{a}^{\\mathrm T}\\mathbf{v} = k + 2 - 2 = k.\n$$\nDie Projektion ist also nur für $k = 0$ der Nullvektor.",
+      "coach": [
+        "Sehr sauber gelöst. Alle Teile stimmen:\n\n- **a)** $\\hat{x} = 1$, $\\mathbf{p} = (1,2,2)$, $\\mathbf{e} = (2,-2,1)$. Die Orthogonalitätsprobe ist korrekt.\n- **b)** $P$ stimmt, die Probe $P\\mathbf{b} = \\mathbf{p}$ ist ein gutes Zeichen. Rang 1, Nullraum ist die Ebene $x_1 + 2x_2 + 2x_3 = 0$ mit Dimension 2. $P^{\\mathrm T} = P$ und $P^2 = P$ hast du allgemein begründet, nicht nur am Beispiel.\n- **c)** Richtig, und das Argument „$P$ hängt nur von der Geraden ab“ trifft den Kern.\n- **d)** $k = 0$, über den Nullraum von $P$ elegant gelöst.\n\nDrei Sonderfälle fehlen noch. Dazu eine kurze letzte Aufgabe, gleiche Gerade mit $\\mathbf{a} = (1,2,2)$:\n\n1. Projiziere $\\mathbf{b}' = (-2,-4,-4)$ auf die Gerade. Was ist der Fehler $\\mathbf{e}'$? Gilt der Test $\\mathbf{a}^{\\mathrm T}\\mathbf{e}' = 0$ auch hier?\n2. Du verdoppelst das ursprüngliche $\\mathbf{b} = (3,0,3)$ zu $2\\mathbf{b}$. Was passiert mit $\\hat{x}$ und $\\mathbf{p}$? Begründe es mit der Formel, nicht nur durch Nachrechnen.\n3. Nimm wieder $\\mathbf{b} = (3,0,3)$ und den Geradenpunkt $2\\mathbf{a} = (2,4,4)$. Berechne $\\|\\mathbf{b} - 2\\mathbf{a}\\|^2$ und vergleiche mit $\\|\\mathbf{e}\\|^2$. Erkläre den Unterschied mit der Zerlegung $\\mathbf{b} - c\\mathbf{a} = \\mathbf{e} + (\\hat{x}-c)\\mathbf{a}$."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 13.8
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Für $\\mathbf{b}' = (-2,-4,-4)$ gilt $\\mathbf{a}^{\\mathrm T}\\mathbf{b}' = -2 - 8 - 8 = -18$ und $\\mathbf{a}^{\\mathrm T}\\mathbf{a} = 9$. Also ist $\\hat{x} = -18/9 = -2$.\nDamit ist $\\mathbf{p}' = -2\\mathbf{a} = (-2,-4,-4) = \\mathbf{b}'$ und $\\mathbf{e}' = \\mathbf{b}' - \\mathbf{p}' = (0,0,0)$.\nTest: $\\mathbf{a}^{\\mathrm T}\\mathbf{e}' = 0$ gilt, denn der Nullvektor ist zu allem senkrecht. Das ist logisch: $\\mathbf{b}'$ liegt schon auf der Geraden, also ist der Fehler null.\n\n**2.** Mit der Formel gilt\n$$\n\\hat{x}_{2b} = \\frac{\\mathbf{a}^{\\mathrm T}(2\\mathbf{b})}{\\mathbf{a}^{\\mathrm T}\\mathbf{a}} = 2\\cdot\\frac{\\mathbf{a}^{\\mathrm T}\\mathbf{b}}{\\mathbf{a}^{\\mathrm T}\\mathbf{a}} = 2\\hat{x} = 2.\n$$\nDamit ist $\\mathbf{p}_{2b} = 2\\hat{x}\\,\\mathbf{a} = 2\\mathbf{p} = (2,4,4)$. Das folgt auch aus $P(2\\mathbf{b}) = 2P\\mathbf{b}$, weil $P$ linear ist. Der Fehler verdoppelt sich ebenfalls: $2\\mathbf{e}$.\n\n**3.** Es ist $\\mathbf{b} - 2\\mathbf{a} = (3,0,3) - (2,4,4) = (1,-4,-1)$. Also gilt $\\|\\mathbf{b}-2\\mathbf{a}\\|^2 = 1 + 16 + 1 = 18$.\nDagegen ist $\\|\\mathbf{e}\\|^2 = 4 + 4 + 1 = 9$.\nErklärung: Mit $c = 2$ und $\\hat{x} = 1$ gilt $\\mathbf{b} - 2\\mathbf{a} = \\mathbf{e} + (1-2)\\mathbf{a} = \\mathbf{e} - \\mathbf{a}$. Nachgerechnet: $(2,-2,1) - (1,2,2) = (1,-4,-1)$ ✓.\nDie beiden Summanden sind senkrecht, also nach Pythagoras\n$$\n\\|\\mathbf{b}-2\\mathbf{a}\\|^2 = \\|\\mathbf{e}\\|^2 + (\\hat{x}-c)^2\\|\\mathbf{a}\\|^2 = 9 + 1\\cdot 9 = 18 ✓.\n$$\nDer Unterschied von $9$ ist genau der Term $(\\hat{x}-c)^2\\|\\mathbf{a}\\|^2$. Er ist nur für $c = \\hat{x}$ gleich null, deshalb ist $\\mathbf{p}$ der nächste Punkt.\n\nDas ist meine vollständige Abgabe für diese letzte Aufgabe.",
+      "coach": [
+        "All correct; save mastery.",
+        "Alles richtig, und die Begründungen sind genau das, was gefragt war:\n\n1. **$\\mathbf{b}'$ auf der Geraden:** $\\hat{x} = -2$ und $\\mathbf{p}' = \\mathbf{b}'$. Damit ist $\\mathbf{e}' = \\mathbf{0}$, und der Orthogonalitätstest gilt trotzdem. Gut erkannt.\n2. **Verdoppeln:** Du hast es sauber über die Formel begründet ($\\mathbf{a}^{\\mathrm T}(2\\mathbf{b}) = 2\\,\\mathbf{a}^{\\mathrm T}\\mathbf{b}$) und zusätzlich mit der Linearität von $P$. Dass sich auch $\\mathbf{e}$ verdoppelt, ist eine schöne Ergänzung.\n3. **Minimalität:** $18$ gegen $9$. Du hast die Differenz exakt als $(\\hat{x}-c)^2\\|\\mathbf{a}\\|^2$ erklärt und gezeigt, dass sie nur bei $c = \\hat{x}$ verschwindet. Das ist der vollständige Pythagoras-Beweis am konkreten Fall.\n\nZusammen mit der vorigen Aufgabe hast du alles gezeigt: Projektion berechnen, Fehler prüfen, Projektionsmatrix mit Rang, Nullraum, $P^{\\mathrm T} = P$ und $P^2 = P$, Skalierung von $\\mathbf{a}$ und $\\mathbf{b}$, Projektion auf null, $\\mathbf{b}$ auf der Geraden und warum $\\mathbf{p}$ der nächste Punkt ist.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Einen Vektor auf eine Gerade projizieren“**. Es ist jetzt als gemeistert gespeichert. 🎉\n\nAls Nächstes ist wieder **1 Lernkarte** aus dieser Einheit fällig. Danach geht es weiter mit **„Mit Normalgleichungen auf einen Spaltenraum projizieren“**. Dort kommt deine Beobachtung von vorhin zum Zug: $A^{\\mathrm T}A\\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$ für mehrere Spalten.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zur Projektion auf eine Gerade?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "coach",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.8,
+        "learner": 8.3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Pause! Heute hast du zwei Lernziele gemeistert, beide sind gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Bevor wir mit deinem Lernziel weitermachen: Für diese Einheit ist **1 Lernkarte** fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann machen wir mit dem Projizieren mit Normalgleichungen weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "161cf88d-9efa-5ff0-b733-21ab2dc74ef8",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.5
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Dann machen wir jetzt mit dem Projizieren mit Normalgleichungen weiter.",
+      "coach": [
+        "Dein aktives Lernziel: Mit Normalgleichungen auf einen Spaltenraum projizieren\n\nSchön, dass du weitermachst! Du hast mit diesem Lernziel schon angefangen. Kurze Frage vorweg: **Was hast du dazu schon gerechnet oder verstanden?** Zum Beispiel, ob du die Normalgleichungen schon einmal selbst aufgestellt und gelöst hast.\n\nDamit wir nicht warten müssen, hier gleich eine neue Aufgabe, die mehrere Teile des Ziels verbindet:\n\n---\n\n**Aufgabe:** Die Matrix $A$ hat die Spalten\n$$\\mathbf a_1 = (1, 0, 1), \\qquad \\mathbf a_2 = (0, 1, 1).$$\n\n**a)** Projiziere $\\mathbf b = (0, 1, 4)$ mit den Normalgleichungen $A^{\\mathrm T}A\\hat{\\mathbf x} = A^{\\mathrm T}\\mathbf b$ auf $C(A)$. Gib $\\hat{\\mathbf x}$, $\\mathbf p$ und $\\mathbf e$ an und prüfe, dass $\\mathbf e$ zu beiden Spalten orthogonal ist.\n\n**b)** Für welchen Wert von $h$ wird $\\mathbf v = (h, 1, -1)$ auf den Nullvektor projiziert? Begründe kurz, warum dann $\\hat{\\mathbf x} = \\mathbf 0$ gilt.\n\n**c)** Nun sei $\\mathbf b' = \\mathbf b + 3\\mathbf a_1$. Bestimme $\\hat{\\mathbf x}'$, $\\mathbf p'$ und $\\mathbf e'$, **ohne** die Normalgleichungen neu zu lösen, und erkläre, warum das funktioniert.\n\n---\n\nRechne in Ruhe. Wenn du irgendwo hängst, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 17.2,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Zu deiner Frage vorweg: Normalgleichungen für mehrere Spalten habe ich noch nicht selbst gelöst. Bisher kenne ich nur den Fall mit einer Spalte, also $\\mathbf a^{\\mathrm T}\\mathbf a\\,\\hat x = \\mathbf a^{\\mathrm T}\\mathbf b$. Hier ist meine Rechnung.\n\n**a)** $A^{\\mathrm T}A = \\begin{bmatrix} 2 & 1\\\\ 1 & 2\\end{bmatrix}$, denn $\\mathbf a_1\\cdot\\mathbf a_1 = 2$, $\\mathbf a_1\\cdot\\mathbf a_2 = 1$ und $\\mathbf a_2\\cdot\\mathbf a_2 = 2$.\n$A^{\\mathrm T}\\mathbf b = (0+0+4,\\ 0+1+4) = (4,5)$.\n\nDas System lautet $2x+y=4$ und $x+2y=5$. Aus der ersten Gleichung folgt $y = 4-2x$. Eingesetzt in die zweite ergibt sich $x + 8 - 4x = 5$, also $x = 1$ und $y = 2$.\n\nDamit ist $\\hat{\\mathbf x} = (1,2)$.\n$\\mathbf p = 1\\cdot\\mathbf a_1 + 2\\cdot\\mathbf a_2 = (1,2,3)$.\n$\\mathbf e = \\mathbf b - \\mathbf p = (-1,-1,1)$.\n\nProbe: $\\mathbf a_1\\cdot\\mathbf e = -1+0+1 = 0$ ✓ und $\\mathbf a_2\\cdot\\mathbf e = 0-1+1 = 0$ ✓. Der Fehler steht also senkrecht auf beiden Spalten.\n\n**b)** $A^{\\mathrm T}\\mathbf v = (h+0-1,\\ 0+1-1) = (h-1,\\ 0)$.\n$\\mathbf v$ wird auf $\\mathbf 0$ projiziert, wenn $A^{\\mathrm T}\\mathbf v = \\mathbf 0$ gilt, also für $h = 1$. Dann liegt $\\mathbf v = (1,1,-1)$ im Nullraum von $A^{\\mathrm T}$ und ist orthogonal zu $C(A)$.\n\nWarum $\\hat{\\mathbf x} = \\mathbf 0$ gilt: Die Normalgleichung lautet dann $A^{\\mathrm T}A\\hat{\\mathbf x} = A^{\\mathrm T}\\mathbf v = \\mathbf 0$. Die Spalten von $A$ sind linear unabhängig, also ist $A^{\\mathrm T}A$ invertierbar und $N(A^{\\mathrm T}A) = \\{\\mathbf 0\\}$. Damit bleibt nur $\\hat{\\mathbf x} = \\mathbf 0$.\n\n**c)** Es ist $\\mathbf b' = \\mathbf b + 3\\mathbf a_1 = \\mathbf b + A\\,(3,0)^{\\mathrm T} = (3,1,7)$.\nDann gilt\n$$A^{\\mathrm T}\\mathbf b' = A^{\\mathrm T}\\mathbf b + A^{\\mathrm T}A\\,(3,0)^{\\mathrm T}.$$\nAlso löst $\\hat{\\mathbf x}' = \\hat{\\mathbf x} + (3,0) = (4,2)$ die Normalgleichung für $\\mathbf b'$.\n\nDaraus folgt:\n$\\mathbf p' = \\mathbf p + 3\\mathbf a_1 = (4,2,6)$.\n$\\mathbf e' = \\mathbf b' - \\mathbf p' = \\mathbf e = (-1,-1,1)$.\n\nProbe: $A^{\\mathrm T}\\mathbf b' = (3+7,\\ 1+7) = (10,8)$. Außerdem ist $2\\cdot4+2 = 10$ und $4+2\\cdot2 = 8$ ✓.\n\nDas funktioniert, weil $3\\mathbf a_1$ schon in $C(A)$ liegt und deshalb auf sich selbst projiziert wird. Die Projektion ist linear, und der Fehleranteil bleibt unverändert.",
+      "coach": [
+        "Sehr stark, und das beim ersten Mal mit zwei Spalten! **Diese Aufgabe** ist vollständig und richtig gelöst:\n\n- **a)** Du hast $A^{\\mathrm T}A$ und $A^{\\mathrm T}\\mathbf b$ richtig aufgestellt, das System sauber gelöst und $\\hat{\\mathbf x} = (1,2)$, $\\mathbf p = (1,2,3)$ und $\\mathbf e = (-1,-1,1)$ gefunden. Mit der Probe an beiden Spalten hast du gezeigt, dass der Fehler senkrecht auf dem ganzen Spaltenraum steht.\n- **b)** $h = 1$ ist richtig. Deine Begründung über $N(A^{\\mathrm T}A) = \\{\\mathbf 0\\}$ ist genau der Punkt: Weil die Spalten unabhängig sind, ist $\\hat{\\mathbf x} = \\mathbf 0$ die einzige Lösung.\n- **c)** Sehr elegant: Du hast $3\\mathbf a_1$ als $A\\,(3,0)^{\\mathrm T}$ geschrieben und mit der Linearität gezeigt, dass sich nur $\\hat{\\mathbf x}$ und $\\mathbf p$ verschieben und $\\mathbf e$ gleich bleibt. Mit der Gegenprobe $(10,8)$ hast du das zusätzlich abgesichert.\n\nFür das ganze Lernziel fehlen noch zwei Aspekte: **warum** $\\mathbf p$ wirklich der *nächste* Punkt in $C(A)$ ist, und der Grenzfall, dass $\\mathbf b$ selbst im Spaltenraum liegt. Dazu eine kurze Anschlussaufgabe mit demselben $A$:\n\n---\n\n**d)** Sei $\\mathbf q = (2, 1, 3)$, also $\\mathbf q = 2\\mathbf a_1 + \\mathbf a_2 \\in C(A)$. Zeige mit dem Satz des Pythagoras, dass $\\|\\mathbf b - \\mathbf q\\|^2 = \\|\\mathbf e\\|^2 + \\|\\mathbf p - \\mathbf q\\|^2$ gilt. Für $\\mathbf b$, $\\mathbf p$ und $\\mathbf e$ nimmst du die Werte aus a). Erkläre dann allgemein: Warum ist der Abstand von $\\mathbf b$ zu irgendeinem Punkt $\\mathbf q \\in C(A)$ nie kleiner als $\\|\\mathbf e\\|$, und wann ist er genau gleich?\n\n**e)** Projiziere $\\mathbf w = (2, 3, 5)$ mit den Normalgleichungen auf $C(A)$. Was fällt dir an $\\mathbf p$ und $\\mathbf e$ auf, und warum musste das so kommen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 13.7,
+        "learner": 13.3
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**d)** Mit $\\mathbf b = (0,1,4)$, $\\mathbf p = (1,2,3)$, $\\mathbf e = (-1,-1,1)$ und $\\mathbf q = (2,1,3)$ rechne ich:\n\n- $\\mathbf b - \\mathbf q = (-2,0,1)$, also $\\|\\mathbf b-\\mathbf q\\|^2 = 4+0+1 = 5$.\n- $\\|\\mathbf e\\|^2 = 1+1+1 = 3$.\n- $\\mathbf p - \\mathbf q = (-1,1,0)$, also $\\|\\mathbf p-\\mathbf q\\|^2 = 2$.\n\nEs gilt $3 + 2 = 5$ ✓. Die Zerlegung ist $\\mathbf b - \\mathbf q = \\mathbf e + (\\mathbf p - \\mathbf q)$. Die beiden Summanden stehen senkrecht aufeinander, denn $\\mathbf e\\cdot(\\mathbf p-\\mathbf q) = 1 - 1 + 0 = 0$ ✓.\n\nAllgemein: Für $\\mathbf q \\in C(A)$ liegt auch $\\mathbf p - \\mathbf q$ in $C(A)$, denn $C(A)$ ist ein Unterraum und $\\mathbf p$ liegt darin. Der Fehler $\\mathbf e$ steht senkrecht auf allen Spalten von $A$, also auf ganz $C(A)$. Damit ist $\\mathbf e \\perp (\\mathbf p - \\mathbf q)$, und nach Pythagoras gilt\n$$\n\\|\\mathbf b-\\mathbf q\\|^2 = \\|\\mathbf e\\|^2 + \\|\\mathbf p-\\mathbf q\\|^2 \\;\\ge\\; \\|\\mathbf e\\|^2 .\n$$\nGleichheit gilt genau dann, wenn $\\|\\mathbf p-\\mathbf q\\| = 0$ ist, also für $\\mathbf q = \\mathbf p$. Die Projektion $\\mathbf p$ ist damit der einzige nächste Punkt in $C(A)$.\n\n**e)** Es ist $A^{\\mathrm T}\\mathbf w = (2+5,\\ 3+5) = (7,8)$. Das System lautet $2x+y=7$ und $x+2y=8$. Aus der ersten Gleichung folgt $y = 7-2x$. Eingesetzt in die zweite ergibt sich $x + 14 - 4x = 8$, also $x = 2$ und $y = 3$. Damit ist $\\hat{\\mathbf x} = (2,3)$.\n\nDann ist $\\mathbf p = 2\\mathbf a_1 + 3\\mathbf a_2 = (2,3,5) = \\mathbf w$ und $\\mathbf e = \\mathbf w - \\mathbf p = \\mathbf 0$.\n\nProbe: $2\\cdot 2+3 = 7$ ✓ und $2+2\\cdot 3 = 8$ ✓.\n\nAuffällig ist, dass $\\mathbf p = \\mathbf w$ und $\\mathbf e = \\mathbf 0$ gilt. Das musste so kommen, weil $\\mathbf w$ schon im Spaltenraum liegt, nämlich $\\mathbf w = A\\,(2,3)^{\\mathrm T}$. Dann löst $\\hat{\\mathbf x} = (2,3)$ die Normalgleichung, denn $A^{\\mathrm T}A\\hat{\\mathbf x} = A^{\\mathrm T}\\mathbf w$. Weil $A^{\\mathrm T}A$ invertierbar ist, ist das die einzige Lösung. Der nächste Punkt in $C(A)$ ist $\\mathbf w$ selbst, mit Abstand $0$. Das ist derselbe Fall wie vorhin bei $\\mathbf b'$ auf der Geraden.\n\nDas ist meine vollständige Abgabe für diese Anschlussaufgabe.",
+      "coach": [
+        "Hervorragend, beide Teile sind richtig und sauber begründet:\n\n- **d)** Die Zahlen stimmen ($3 + 2 = 5$). Vor allem dein allgemeines Argument sitzt: $\\mathbf p - \\mathbf q$ liegt im Unterraum, $\\mathbf e$ steht senkrecht auf ganz $C(A)$, also gilt nach Pythagoras $\\|\\mathbf b-\\mathbf q\\|^2 \\ge \\|\\mathbf e\\|^2$. Gleichheit gibt es nur für $\\mathbf q = \\mathbf p$. Damit hast du gezeigt, *warum* die Normalgleichungen den nächsten Punkt liefern.\n- **e)** $\\hat{\\mathbf x} = (2,3)$, $\\mathbf p = \\mathbf w$ und $\\mathbf e = \\mathbf 0$ sind richtig. Deine Erklärung ist vollständig: $\\mathbf w = A(2,3)^{\\mathrm T}$ liegt schon in $C(A)$, und weil $A^{\\mathrm T}A$ invertierbar ist, ist diese Lösung eindeutig.\n\nZusammen mit der ersten Aufgabe hast du alles gezeigt: die Normalgleichungen aufstellen und lösen, die Orthogonalität des Fehlers prüfen, beide Grenzfälle ($\\mathbf b \\perp C(A)$ und $\\mathbf b \\in C(A)$), die Verschiebung um einen Vektor aus dem Spaltenraum und die Begründung über den kleinsten Abstand. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes ist wieder **1 Lernkarte** dieser Einheit fällig. Danach geht es mit dem nächsten Thema weiter: **„Die Projektionsmatrix für einen Spaltenraum aufstellen“**. Darin wird aus deiner Rechnung eine feste Matrix $P$, die jedes $\\mathbf b$ direkt auf $\\mathbf p$ abbildet.\n\nWollen wir weitermachen, oder hast du noch Fragen zu den Normalgleichungen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 10.4,
+        "learner": 12.4
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das hat mir geholfen. Ich habe heute noch Zeit und möchte gern weiterlernen. Ja, lass uns mit der Lernkarte weitermachen und danach mit „Die Projektionsmatrix für einen Spaltenraum aufstellen“ anfangen.",
+      "coach": [
+        "Gern! Für diese Einheit ist jetzt **1 Lernkarte** fällig. Du kannst sie in der Lernkarten-Ansicht üben.\n\nGib mir Bescheid, wenn du fertig bist. Dann fangen wir mit „Die Projektionsmatrix für einen Spaltenraum aufstellen“ an."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "161cf88d-9efa-5ff0-b733-21ab2dc74ef8",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 3.9,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Dann fangen wir jetzt mit „Die Projektionsmatrix für einen Spaltenraum aufstellen“ an.",
+      "coach": [
+        "Dein aktives Lernziel: Die Projektionsmatrix für einen Spaltenraum aufstellen\n\nDieses Ziel baut direkt auf deiner bisherigen Arbeit auf. Bisher hast du für jedes neue $\\mathbf b$ die Normalgleichungen neu gelöst. Jetzt soll daraus **eine feste Matrix $P$** werden, die *jedes* $\\mathbf b$ in einem Schritt auf seine Projektion $\\mathbf p = P\\mathbf b$ abbildet.\n\n**Die Idee:** Bei linear unabhängigen Spalten ist $A^{\\mathrm T}A$ invertierbar. Deshalb kannst du die Normalgleichungen nicht nur durch Elimination lösen, sondern auch formal nach $\\hat{\\mathbf x}$ auflösen. Setzt du das in $\\mathbf p = A\\hat{\\mathbf x}$ ein, erhältst du eine Matrix, die vor $\\mathbf b$ steht. Das ist $P$.\n\nBevor ich mehr erkläre, versuch es selbst:\n\n---\n\n**Einstieg:**\n\n**a)** Löse $A^{\\mathrm T}A\\hat{\\mathbf x} = A^{\\mathrm T}\\mathbf b$ nach $\\hat{\\mathbf x}$ auf und leite daraus eine Formel für $P$ her, sodass $\\mathbf p = P\\mathbf b$ gilt. Jemand möchte deine Formel mit $(A^{\\mathrm T}A)^{-1} = A^{-1}(A^{\\mathrm T})^{-1}$ zu $P = I$ „vereinfachen“. Warum geht das für eine hohe Matrix $A$ (mehr Zeilen als Spalten) nicht? Und in welchem Fall wäre $P = I$ tatsächlich richtig?\n\n**b)** Nimm wieder $A$ mit den Spalten $\\mathbf a_1 = (1,0,1)$ und $\\mathbf a_2 = (0,1,1)$. Berechne $P$ ausdrücklich als $3\\times 3$-Matrix und prüfe damit, dass $P\\,(0,1,4) = (1,2,3)$ herauskommt, also deine Projektion aus der letzten Aufgabe.\n\n---\n\nWenn du bei a) einen Denkanstoß möchtest oder lieber zuerst eine Erklärung hättest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 16.1,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Spalten von $A$ sind linear unabhängig, also ist $A^{\\mathrm T}A$ invertierbar. Dann gilt\n$$\\hat{\\mathbf x} = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}\\mathbf b,\\qquad \\mathbf p = A\\hat{\\mathbf x} = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}\\,\\mathbf b,$$\nalso\n$$P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}.$$\n\nDie „Vereinfachung“ nutzt $(A^{\\mathrm T}A)^{-1} = A^{-1}(A^{\\mathrm T})^{-1}$. Diese Regel $(XY)^{-1}=Y^{-1}X^{-1}$ gilt nur, wenn $X$ und $Y$ beide invertierbar sind. Eine hohe Matrix $A$ ($m>n$) ist nicht quadratisch und hat deshalb keine Inverse. Nur das Produkt $A^{\\mathrm T}A$ ist invertierbar, und $A^{-1}$ und $(A^{\\mathrm T})^{-1}$ existieren einzeln nicht. Außerdem wäre $P=I$ falsch, denn $P$ hat den Rang $n<m$ und projiziert echt.\n\nWenn $A$ quadratisch und invertierbar ist, stimmt die Vereinfachung. Dann gilt\n$$P = A A^{-1}(A^{\\mathrm T})^{-1}A^{\\mathrm T} = I.$$\nDas passt dazu, dass $C(A)=\\mathbb R^m$ ist und jedes $\\mathbf b$ schon im Spaltenraum liegt.\n\n**b)** Es gilt $A^{\\mathrm T}A = \\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}$ mit $\\det = 3$, also\n$$(A^{\\mathrm T}A)^{-1} = \\tfrac13\\begin{bmatrix}2&-1\\\\-1&2\\end{bmatrix}.$$\n\nMit $A = \\begin{bmatrix}1&0\\\\0&1\\\\1&1\\end{bmatrix}$ ist\n$$A(A^{\\mathrm T}A)^{-1} = \\tfrac13\\begin{bmatrix}2&-1\\\\-1&2\\\\1&1\\end{bmatrix}.$$\n\nMit $A^{\\mathrm T} = \\begin{bmatrix}1&0&1\\\\0&1&1\\end{bmatrix}$ folgt\n$$P = \\tfrac13\\begin{bmatrix}2&-1&1\\\\-1&2&1\\\\1&1&2\\end{bmatrix}.$$\n\nProbe an $\\mathbf b = (0,1,4)$:\n- 1. Zeile: $\\tfrac13(0-1+4) = 1$\n- 2. Zeile: $\\tfrac13(0+2+4) = 2$\n- 3. Zeile: $\\tfrac13(0+1+8) = 3$\n\nAlso ist $P\\mathbf b = (1,2,3)$, genau die Projektion von vorhin ✓.\n\nWeitere Proben:\n- $P$ ist symmetrisch.\n- Die Spur ist $\\tfrac13(2+2+2)=2$, passend zum Rang $2$.\n- $P\\mathbf a_1 = \\tfrac13(2+1,\\,-1+1,\\,1+2) = (1,0,1) = \\mathbf a_1$ ✓. Vektoren aus $C(A)$ bleiben also unverändert.",
+      "coach": [
+        "Sehr gut gemacht! **Diese Aufgabe** ist vollständig und richtig:\n\n- **a)** Die Herleitung von $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ ist sauber. Du hast auch genau benannt, warum die „Vereinfachung“ scheitert: $(XY)^{-1} = Y^{-1}X^{-1}$ braucht zwei einzeln invertierbare Faktoren, und eine hohe Matrix $A$ hat keine Inverse. Auch der Sonderfall $P = I$ bei quadratischem, invertierbarem $A$ stimmt, weil dann $C(A)$ der ganze Raum ist.\n- **b)** $P = \\tfrac13\\begin{bmatrix}2&-1&1\\\\-1&2&1\\\\1&1&2\\end{bmatrix}$ ist richtig, und die Probe $P\\mathbf b = (1,2,3)$ stimmt. Deine zusätzlichen Proben mit Symmetrie, Spur und $P\\mathbf a_1 = \\mathbf a_1$ sind ein starkes Zeichen.\n\nFür das ganze Lernziel ist noch offen: die Eigenschaften von $P$ **allgemein begründen** statt nur am Beispiel beobachten, der Fall mit einer einzigen Spalte, die Gegenmatrix $I - P$ und das **Rückwärtslesen** aus den Matrizen. Dazu eine Anschlussaufgabe:\n\n---\n\n**c) Allgemein, nur mit der Formel** $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$:\n1. Zeige $P^{\\mathrm T} = P$ und $P^2 = P$.\n2. Zeige: Für $\\mathbf v = A\\mathbf y$ gilt $P\\mathbf v = \\mathbf v$, und für $A^{\\mathrm T}\\mathbf v = \\mathbf 0$ gilt $P\\mathbf v = \\mathbf 0$.\n3. Was wird aus der Formel, wenn $A$ nur eine Spalte $\\mathbf a$ hat?\n\n**d) Die Gegenmatrix** (mit deinem $A$ und $P$ von oben):\n1. Berechne $I - P$ und zeige, dass $I - P = \\dfrac{\\mathbf w\\mathbf w^{\\mathrm T}}{\\mathbf w^{\\mathrm T}\\mathbf w}$ gilt, mit einem passenden Vektor $\\mathbf w$ aus $N(A^{\\mathrm T})$. Auf welchen Unterraum projiziert $I - P$?\n2. Zeige allgemein $(I - P)^2 = I - P$.\n3. Zerlege $\\mathbf b = (3, 0, 0)$ als $\\mathbf b = P\\mathbf b + (I-P)\\mathbf b$ und prüfe, dass die beiden Anteile orthogonal sind.\n\n**e) Rückwärts lesen** (wieder mit deinem $P$):\n1. Die erste Spalte von $P$ ist die Projektion welches Vektors?\n2. Für welches $h$ gilt $P\\,(h, 2, 1) = (h, 2, 1)$?\n3. Für welches $k$ gilt $P\\,(k, 3, -3) = \\mathbf 0$?\n\nBegründe die Antworten in e) kurz. Es geht auch ohne die Matrix auszumultiplizieren."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 16.5,
+        "learner": 12.9
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**c) Allgemein mit $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$**\n\n1. $A^{\\mathrm T}A$ ist symmetrisch, also ist auch $(A^{\\mathrm T}A)^{-1}$ symmetrisch. Damit gilt\n$$P^{\\mathrm T} = (A^{\\mathrm T})^{\\mathrm T}\\big((A^{\\mathrm T}A)^{-1}\\big)^{\\mathrm T}A^{\\mathrm T} = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T} = P.$$\nAußerdem ist\n$$P^2 = A(A^{\\mathrm T}A)^{-1}\\underbrace{A^{\\mathrm T}A\\,(A^{\\mathrm T}A)^{-1}}_{=I}A^{\\mathrm T} = P.$$\n\n2. Für $\\mathbf v = A\\mathbf y$ gilt $P\\mathbf v = A(A^{\\mathrm T}A)^{-1}(A^{\\mathrm T}A)\\mathbf y = A\\mathbf y = \\mathbf v$. Für $A^{\\mathrm T}\\mathbf v = \\mathbf 0$ gilt $P\\mathbf v = A(A^{\\mathrm T}A)^{-1}(A^{\\mathrm T}\\mathbf v) = A(A^{\\mathrm T}A)^{-1}\\mathbf 0 = \\mathbf 0$.\n\n3. Bei einer Spalte $\\mathbf a$ ist $A^{\\mathrm T}A = \\mathbf a^{\\mathrm T}\\mathbf a$ eine Zahl. Ihre Inverse ist $1/(\\mathbf a^{\\mathrm T}\\mathbf a)$, also\n$$P = \\mathbf a\\,\\frac{1}{\\mathbf a^{\\mathrm T}\\mathbf a}\\,\\mathbf a^{\\mathrm T} = \\frac{\\mathbf a\\mathbf a^{\\mathrm T}}{\\mathbf a^{\\mathrm T}\\mathbf a}.$$\nDas ist die Formel für die Projektion auf eine Gerade.\n\n**d) Gegenmatrix**\n\n1. Es gilt\n$$I - P = \\tfrac13\\begin{bmatrix}1&1&-1\\\\1&1&-1\\\\-1&-1&1\\end{bmatrix}.$$\nIch wähle $\\mathbf w = (1,1,-1)$. Dann ist $A^{\\mathrm T}\\mathbf w = (1-1,\\ 1-1) = (0,0)$, also $\\mathbf w \\in N(A^{\\mathrm T})$. Es gilt $\\mathbf w^{\\mathrm T}\\mathbf w = 3$ und\n$$\\mathbf w\\mathbf w^{\\mathrm T} = \\begin{bmatrix}1&1&-1\\\\1&1&-1\\\\-1&-1&1\\end{bmatrix}.$$\nAlso ist $I - P = \\dfrac{\\mathbf w\\mathbf w^{\\mathrm T}}{\\mathbf w^{\\mathrm T}\\mathbf w}$ ✓. $I-P$ projiziert auf die Gerade durch $\\mathbf w$. Das ist $N(A^{\\mathrm T}) = C(A)^\\perp$, das orthogonale Komplement von $C(A)$.\n\n2. $(I-P)^2 = I - 2P + P^2 = I - 2P + P = I - P$.\n\n3. Für $\\mathbf b = (3,0,0)$ ist $P\\mathbf b = \\tfrac13(6,-3,3) = (2,-1,1)$ und $(I-P)\\mathbf b = \\tfrac13(3,3,-3) = (1,1,-1)$. Die Summe ist $(3,0,0) = \\mathbf b$ ✓. Das Skalarprodukt ist $2 - 1 - 1 = 0$, die beiden Anteile sind also orthogonal ✓.\n\n**e) Rückwärts lesen**\n\n1. Die erste Spalte von $P$ ist $P\\mathbf e_1$, also die Projektion von $\\mathbf e_1 = (1,0,0)$. Das ergibt $\\tfrac13(2,-1,1)$.\n\n2. $P\\mathbf v = \\mathbf v$ gilt genau dann, wenn $\\mathbf v \\in C(A)$ liegt. Dafür muss $(h,2,1) = x\\mathbf a_1 + y\\mathbf a_2 = (x, y, x+y)$ gelten. Aus $x = h$ und $y = 2$ folgt $x + y = 1$, also $h = -1$. Probe: $(-1,2,1) = -\\mathbf a_1 + 2\\mathbf a_2$ ✓.\n\n3. $P\\mathbf v = \\mathbf 0$ gilt genau dann, wenn $A^{\\mathrm T}\\mathbf v = \\mathbf 0$ ist. Für $\\mathbf v = (k,3,-3)$ ist $A^{\\mathrm T}\\mathbf v = (k-3,\\ 3-3) = (k-3,\\ 0)$. Das ist nur für $k = 3$ null. Das passt dazu, dass $(3,3,-3) = 3\\mathbf w$ im Nullraum liegt.\n\nDas ist meine vollständige Abgabe für diese Anschlussaufgabe.",
+      "coach": [
+        "Ausgezeichnet, alles richtig und schön begründet:\n\n- **c)** Die allgemeinen Beweise sitzen. Für $P^{\\mathrm T} = P$ nutzt du, dass $(A^{\\mathrm T}A)^{-1}$ symmetrisch ist. Bei $P^2 = P$ kürzen sich die mittleren Faktoren zu $I$. Beide Fälle $P\\mathbf v = \\mathbf v$ und $P\\mathbf v = \\mathbf 0$ folgen direkt aus der Formel. Mit $\\mathbf a\\mathbf a^{\\mathrm T}/\\mathbf a^{\\mathrm T}\\mathbf a$ hast du die Verbindung zur Projektion auf eine Gerade hergestellt.\n- **d)** $I - P = \\mathbf w\\mathbf w^{\\mathrm T}/3$ mit $\\mathbf w = (1,1,-1) \\in N(A^{\\mathrm T})$ stimmt, ebenso $(I-P)^2 = I-P$. Die Zerlegung $(3,0,0) = (2,-1,1) + (1,1,-1)$ ist richtig, und die beiden Anteile sind orthogonal.\n- **e)** Alle drei Antworten sind richtig ($P\\mathbf e_1$, $h = -1$, $k = 3$). Du hast sie über $C(A)$ und $N(A^{\\mathrm T})$ begründet, ohne auszumultiplizieren. Genau das war gemeint.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** („Die Projektionsmatrix für einen Spaltenraum aufstellen“), und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes ist wieder **1 Lernkarte** dieser Einheit fällig. Danach wartet die **Abschlussaufgabe · $A^{\\mathrm T}A$ und Projektionen**. Sie prüft die ganze Einheit, also auch alles, was du heute gelernt hast.\n\nMöchtest du mit der Lernkarte und danach mit der Abschlussaufgabe weitermachen, oder hast du vorher noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "7386c2fa-1430-5f11-acf1-bcdf8f334f97"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 15.8
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das hat mir geholfen. Ich habe heute noch Zeit und möchte gern weiterlernen. Ja, lass uns mit der Lernkarte weitermachen und danach mit der Abschlussaufgabe „$A^{\\mathrm T}A$ und Projektionen“ anfangen.",
+      "coach": [
+        "Gern! Für diese Einheit ist jetzt **1 Lernkarte** fällig. Du kannst sie in der Lernkarten-Ansicht üben.\n\nGib mir Bescheid, wenn du fertig bist. Dann starten wir die Abschlussaufgabe „$A^{\\mathrm T}A$ und Projektionen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "161cf88d-9efa-5ff0-b733-21ab2dc74ef8",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 4.3,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Dann starten wir jetzt die Abschlussaufgabe „$A^{\\mathrm T}A$ und Projektionen“.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · $A^{\\mathrm T}A$ und Projektionen\n\nDie Abschlussaufgabe funktioniert wie eine schriftliche Prüfung: Du bearbeitest alle Teile allein und gibst sie einmal vollständig ab. Bis dahin prüfe oder kommentiere ich nichts und gebe keine Hinweise. Es gibt keine Zeitvorgabe. Insgesamt sind **maximal 20 Punkte** möglich.\n\n---\n\n**1.** Sei $A$ eine $3 \\times 2$-Matrix mit den Spalten $(3, 1, -1)$ und $(9, t, -3)$.\n- Für welche Zahl $t$ ist $A^{\\mathrm T}A$ singulär? Antworte, ohne $A^{\\mathrm T}A$ zu berechnen, und begründe deine Antwort.\n- Berechne für dieses $t$ anschließend $A^{\\mathrm T}A$ und bestimme einen Vektor $\\mathbf{x}$ ungleich null mit $A^{\\mathrm T}A\\mathbf{x} = \\mathbf{0}$. Begründe, warum $A\\mathbf{x} = \\mathbf{0}$ folgen muss, und verwende dazu die Länge von $A\\mathbf{x}$.\n- Wie groß ist der Rang von $A^{\\mathrm T}A$ für dieses $t$ und für jedes andere $t$? Begründe es anhand der Nullräume ohne Elimination.\n- Welchen genauen Rang hat für $t = 0$ die $3 \\times 3$-Matrix $AA^{\\mathrm T}$ und ist sie invertierbar? Begründe es anhand der Nullräume, ausgehend von $A$ und ohne $AA^{\\mathrm T}$ zu berechnen.\n- Eine $6 \\times 4$-Matrix $M$ habe schließlich linear unabhängige Spalten. Welches Format und welchen Rang hat $M^{\\mathrm T}M$ und ist die Matrix invertierbar? Begründe deine Antwort.\n\n**2.** Projiziere $\\mathbf{b} = (3, 1, 1, 2)$ auf die Gerade durch $\\mathbf{a} = (4, -1, 0, 2)$.\n- Gib $\\hat{x}$, die Projektion $\\mathbf{p}$ und den Fehlervektor $\\mathbf{e}$ an. Prüfe, dass $\\mathbf{e}$ orthogonal zu $\\mathbf{a}$ ist.\n- Gib die zweite Spalte der Projektionsmatrix $P$ für diese Gerade und den Rang von $P$ an. Begründe den Rang.\n- Für welche Zahl $c$ ist die Projektion von $(c, 1, 1, 0)$ auf diese Gerade der Nullvektor?\n- Begründe abschließend $P^2 = P$ und erkläre, warum die Gerade durch $-3\\mathbf{a}$ dieselbe Matrix $P$ liefert.\n\n**3.** Teilaufgabe 3 verwendet\n$$\nA = \\begin{bmatrix} 1 & 0 \\\\ 2 & 1 \\\\ 0 & 1 \\\\ 1 & 1 \\end{bmatrix}, \\qquad \\mathbf{b} = \\begin{bmatrix} 2 \\\\ 4 \\\\ 3 \\\\ 2 \\end{bmatrix}\n$$\n- Projiziere $\\mathbf{b}$ mit den Normalgleichungen auf $C(A)$. Zeige, dass deine Koeffizienten die Normalgleichungen dieser Aufgabe eindeutig lösen. Das darf schon aus deinem Rechenweg hervorgehen. Du kannst die Koeffizienten auch anders bestimmen und anschließend diesen Nachweis führen.\n- Gib $A^{\\mathrm T}A$, $A^{\\mathrm T}\\mathbf{b}$, $\\hat{\\mathbf{x}}$, $\\mathbf{p}$ und $\\mathbf{e}$ an und prüfe $\\mathbf{e}$ an beiden Spalten.\n- Begründe, warum $\\mathbf{e}$ in $N(A^{\\mathrm T})$ liegt und dann zu jedem Vektor von $C(A)$ orthogonal ist.\n- Für welche Zahl $c$ ergibt die Projektion von $(c, 0, 1, -1)$ auf $C(A)$ den Nullvektor, und was ist dann $\\hat{\\mathbf{x}}$?\n- Gib, ohne die Normalgleichungen erneut zu lösen, mit ihrer Hilfe $\\hat{\\mathbf{x}}$ und die Projektion auf $C(A)$ für $\\mathbf{b} + 5(1, 2, 0, 1)$ an und begründe beides.\n\n**4.** Gegeben sei\n$$\nA = \\begin{bmatrix} 2 & 0 \\\\ 1 & 2 \\\\ 0 & 1 \\end{bmatrix}\n$$\n- Leite für eine Matrix mit unabhängigen Spalten aus den Normalgleichungen oder der orthogonalen Zerlegung eine Projektionsformel für jede rechte Seite her. Begründe, warum sie definiert ist.\n- Berechne dann $P$ für die gegebene Matrix. Du kannst dazu die Formel auswerten, die Normalgleichungen spaltenweise lösen oder die Normalenrichtung der Ebene verwenden. Begründe bei einem Wechsel der Darstellung, warum dieselbe Projektion entsteht.\n- Zeige mit deiner begründeten Darstellung, dass $P\\mathbf{v}=\\mathbf{v}$ für jedes $\\mathbf{v}$ aus $C(A)$ und $P\\mathbf{v}=\\mathbf{0}$ für jedes $\\mathbf{v}$ orthogonal zu $C(A)$ gilt.\n- Bestimme $I - P$ aus deinem $P$. Gib an, auf welchen Unterraum diese Matrix projiziert, und lies aus $I - P$ eine Basis dafür ab.\n- Bestimme abschließend aus $P$ und $I - P$, für welche Zahl $c$ die Gleichung $P(c, 3, 1) = (c, 3, 1)$ gilt und für welche Zahl $d$ die Gleichung $P(d, -6, 12) = \\mathbf{0}$ gilt.\n\n---\n\n**Allgemeine Hinweise der Aufgabe:** Begründe deine Schritte anhand der Vektoren, Matrizen, Spalten oder Unterräume der Aufgabe. Ein gemeinsames Argument kann mehrere Antworten begründen, wenn seine Anwendung jeweils erkennbar ist. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 21.5,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abgabe Abschlussaufgabe: $A^{\\mathrm T}A$ und Projektionen\n\n## Aufgabe 1\n\nDie Spalten sind $\\mathbf c_1=(3,1,-1)$ und $\\mathbf c_2=(9,t,-3)$.\n\n**Singulär für welches $t$?** $A^{\\mathrm T}A$ ist genau dann singulär, wenn $N(A^{\\mathrm T}A)=N(A)\\neq\\{\\mathbf 0\\}$ gilt, also wenn die Spalten abhängig sind. Wegen $\\mathbf c_1\\neq\\mathbf 0$ muss $\\mathbf c_2=k\\mathbf c_1$ sein. Die 1. Komponente gibt $k=3$, die 3. Komponente $-3=3\\cdot(-1)$ ✓, die 2. Komponente $t=3$. Also ist $A^{\\mathrm T}A$ genau für $t=3$ singulär.\n\n**$A^{\\mathrm T}A$ für $t=3$:** $\\mathbf c_1\\cdot\\mathbf c_1=11$, $\\mathbf c_1\\cdot\\mathbf c_2=27+3+3=33$, $\\mathbf c_2\\cdot\\mathbf c_2=81+9+9=99$. Also\n$$A^{\\mathrm T}A=\\begin{bmatrix}11&33\\\\33&99\\end{bmatrix}.$$\nWegen $3\\mathbf c_1-\\mathbf c_2=\\mathbf 0$ nehme ich $\\mathbf x=(3,-1)$. Probe: $11\\cdot3-33=0$ und $33\\cdot3-99=0$ ✓.\n\n**Warum $A\\mathbf x=\\mathbf 0$ folgt:** Aus $A^{\\mathrm T}A\\mathbf x=\\mathbf 0$ folgt $0=\\mathbf x^{\\mathrm T}A^{\\mathrm T}A\\mathbf x=(A\\mathbf x)^{\\mathrm T}(A\\mathbf x)=\\|A\\mathbf x\\|^2$. Ein Vektor der Länge $0$ ist der Nullvektor, also $A\\mathbf x=\\mathbf 0$.\n\n**Rang von $A^{\\mathrm T}A$:**\n- Für $t=3$ ist $\\operatorname{rang}A=1$, also $\\dim N(A)=2-1=1$. Wegen $N(A^{\\mathrm T}A)=N(A)$ hat $A^{\\mathrm T}A$ Rang $2-1=1$.\n- Für $t\\neq3$ sind die Spalten unabhängig, $N(A)=\\{\\mathbf 0\\}$. Dann ist $N(A^{\\mathrm T}A)=\\{\\mathbf 0\\}$ und der Rang ist $2$ (invertierbar).\n\n**$AA^{\\mathrm T}$ für $t=0$:** Die Spalten $(3,1,-1)$ und $(9,0,-3)$ sind kein Vielfaches voneinander (denn $9/3=3$, aber $0\\neq3\\cdot1$). Also ist $\\operatorname{rang}A=2$ und $\\operatorname{rang}A^{\\mathrm T}=2$. Wegen $N(AA^{\\mathrm T})=N(A^{\\mathrm T})$ (gleiches Argument mit $A^{\\mathrm T}$) ist $\\dim N(AA^{\\mathrm T})=3-2=1$. Der Rang ist also $2$, und die $3\\times3$-Matrix $AA^{\\mathrm T}$ ist **nicht invertierbar**.\n\n**$M$ ($6\\times4$, unabhängige Spalten):** $M^{\\mathrm T}M$ ist $4\\times4$. Es gilt $N(M^{\\mathrm T}M)=N(M)=\\{\\mathbf 0\\}$, also Rang $4$, und die Matrix ist invertierbar.\n\n## Aufgabe 2\n\n$\\mathbf a=(4,-1,0,2)$, $\\mathbf b=(3,1,1,2)$. Es gilt $\\mathbf a^{\\mathrm T}\\mathbf b=12-1+0+4=15$ und $\\mathbf a^{\\mathrm T}\\mathbf a=16+1+0+4=21$.\n\n- $\\hat x=15/21=5/7$\n- $\\mathbf p=\\tfrac57(4,-1,0,2)=\\tfrac17(20,-5,0,10)$\n- $\\mathbf e=\\mathbf b-\\mathbf p=\\tfrac17(1,12,7,4)$\n- Probe: $\\mathbf a^{\\mathrm T}\\mathbf e=\\tfrac17(4-12+0+8)=0$ ✓\n\n**Projektionsmatrix:** $P=\\dfrac{\\mathbf a\\mathbf a^{\\mathrm T}}{21}$. Die 2. Spalte ist $\\dfrac{a_2}{21}\\mathbf a=-\\tfrac1{21}(4,-1,0,2)=\\tfrac1{21}(-4,1,0,-2)$.\nDer Rang ist $1$, denn alle Spalten sind Vielfache von $\\mathbf a\\neq\\mathbf 0$ und $P\\neq0$. Das Bild ist die Gerade durch $\\mathbf a$.\n\n**Projektion auf $\\mathbf 0$:** Das gilt genau dann, wenn $\\mathbf a^{\\mathrm T}\\mathbf v=0$ ist. Mit $\\mathbf v=(c,1,1,0)$ gilt $4c-1+0+0=0$, also $c=\\tfrac14$.\n\n**$P^2=P$:** $P^2=\\dfrac{\\mathbf a(\\mathbf a^{\\mathrm T}\\mathbf a)\\mathbf a^{\\mathrm T}}{(\\mathbf a^{\\mathrm T}\\mathbf a)^2}=\\dfrac{\\mathbf a\\mathbf a^{\\mathrm T}}{\\mathbf a^{\\mathrm T}\\mathbf a}=P$. Anschaulich liegt $P\\mathbf b$ schon auf der Geraden und wird nicht mehr verändert.\n\n**Ersetzen durch $-3\\mathbf a$:** Im Zähler steht $(-3)^2\\mathbf a\\mathbf a^{\\mathrm T}=9\\mathbf a\\mathbf a^{\\mathrm T}$, im Nenner $9\\,\\mathbf a^{\\mathrm T}\\mathbf a$. Die 9 kürzt sich, $P$ bleibt gleich. $P$ hängt nur von der Geraden ab.\n\n## Aufgabe 3\n\n$\\mathbf a_1=(1,2,0,1)$, $\\mathbf a_2=(0,1,1,1)$, $\\mathbf b=(2,4,3,2)$.\n\n**Normalgleichungen:**\n- $A^{\\mathrm T}A=\\begin{bmatrix}6&3\\\\3&3\\end{bmatrix}$, denn $\\mathbf a_1\\cdot\\mathbf a_1=1+4+0+1=6$, $\\mathbf a_1\\cdot\\mathbf a_2=0+2+0+1=3$, $\\mathbf a_2\\cdot\\mathbf a_2=0+1+1+1=3$.\n- $A^{\\mathrm T}\\mathbf b=(2+8+0+2,\\ 0+4+3+2)=(12,9)$.\n\nDas System lautet $6x+3y=12$ und $3x+3y=9$. Subtraktion ergibt $3x=3$, also $x=1$ und $y=2$.\n\n**Eindeutigkeit:** $\\det(A^{\\mathrm T}A)=18-9=9\\neq0$. Die Spalten sind unabhängig, denn $\\mathbf a_2$ ist kein Vielfaches von $\\mathbf a_1$ (die 1. Komponente ist $0$, die 2. nicht). Also ist $A^{\\mathrm T}A$ invertierbar und $\\hat{\\mathbf x}$ die einzige Lösung.\n\n**Ergebnisse:**\n- $\\hat{\\mathbf x}=(1,2)$\n- $\\mathbf p=\\mathbf a_1+2\\mathbf a_2=(1,4,2,3)$\n- $\\mathbf e=\\mathbf b-\\mathbf p=(1,0,1,-1)$\n- Probe: $\\mathbf a_1\\cdot\\mathbf e=1+0+0-1=0$ ✓ und $\\mathbf a_2\\cdot\\mathbf e=0+0+1-1=0$ ✓\n\n**Warum $\\mathbf e\\in N(A^{\\mathrm T})$:** Die Normalgleichung $A^{\\mathrm T}A\\hat{\\mathbf x}=A^{\\mathrm T}\\mathbf b$ bedeutet $A^{\\mathrm T}(\\mathbf b-A\\hat{\\mathbf x})=A^{\\mathrm T}\\mathbf e=\\mathbf 0$. Für beliebiges $\\mathbf v=A\\mathbf y\\in C(A)$ gilt dann $\\mathbf e^{\\mathrm T}\\mathbf v=\\mathbf e^{\\mathrm T}A\\mathbf y=(A^{\\mathrm T}\\mathbf e)^{\\mathrm T}\\mathbf y=0$. Also ist $\\mathbf e$ orthogonal zu ganz $C(A)$.\n\n**Projektion auf $\\mathbf 0$:** Für $\\mathbf v=(c,0,1,-1)$ ist $A^{\\mathrm T}\\mathbf v=(c+0+0-1,\\ 0+0+1-1)=(c-1,\\ 0)$. Das ist genau für $c=1$ gleich $\\mathbf 0$. Dann gilt $A^{\\mathrm T}A\\hat{\\mathbf x}=\\mathbf 0$. Weil $A^{\\mathrm T}A$ invertierbar ist, folgt $\\hat{\\mathbf x}=\\mathbf 0$.\n\n**Für $\\mathbf b'=\\mathbf b+5\\mathbf a_1=\\mathbf b+A(5,0)^{\\mathrm T}$:** Es gilt\n$$A^{\\mathrm T}\\mathbf b'=A^{\\mathrm T}\\mathbf b+A^{\\mathrm T}A\\,(5,0)^{\\mathrm T}.$$\nAlso löst $\\hat{\\mathbf x}'=\\hat{\\mathbf x}+(5,0)=(6,2)$ die Normalgleichung, und sie ist eindeutig. Damit ist $\\mathbf p'=A\\hat{\\mathbf x}'=\\mathbf p+5\\mathbf a_1=(6,14,2,8)$. Der Fehler bleibt $\\mathbf e'=\\mathbf e$, denn $5\\mathbf a_1\\in C(A)$ wird auf sich selbst projiziert.\n\n## Aufgabe 4\n\n$A=\\begin{bmatrix}2&0\\\\1&2\\\\0&1\\end{bmatrix}$, $\\mathbf a_1=(2,1,0)$, $\\mathbf a_2=(0,2,1)$.\n\n**Herleitung der Formel:** Die Zerlegung $\\mathbf b=\\mathbf p+\\mathbf e$ mit $\\mathbf p=A\\hat{\\mathbf x}$ und $A^{\\mathrm T}\\mathbf e=\\mathbf 0$ gibt $A^{\\mathrm T}A\\hat{\\mathbf x}=A^{\\mathrm T}\\mathbf b$. Bei unabhängigen Spalten gilt $N(A^{\\mathrm T}A)=N(A)=\\{\\mathbf 0\\}$. Daher ist $A^{\\mathrm T}A$ invertierbar, und es folgt\n$$\\hat{\\mathbf x}=(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}\\mathbf b,\\qquad \\mathbf p=A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}\\mathbf b=P\\mathbf b.$$\nDie Formel ist also definiert, weil $A^{\\mathrm T}A$ invertierbar ist.\n\n**$P$ für die gegebene Matrix:** Ich wechsle auf die Normalenrichtung der Ebene $C(A)$ im $\\mathbb R^3$.\n- $\\mathbf n=\\mathbf a_1\\times\\mathbf a_2=(1\\cdot1-0\\cdot2,\\ 0\\cdot0-2\\cdot1,\\ 2\\cdot2-1\\cdot0)=(1,-2,4)$.\n- Probe: $\\mathbf n\\cdot\\mathbf a_1=2-2=0$ ✓ und $\\mathbf n\\cdot\\mathbf a_2=-4+4=0$ ✓.\n- Es gilt $N(A^{\\mathrm T})=C(A)^\\perp=\\text{span}(\\mathbf n)$, denn die Dimension ist $3-2=1$.\n\n**Warum dieselbe Projektion entsteht:** Jedes $\\mathbf b$ zerfällt eindeutig als $\\mathbf b=\\mathbf p+\\mathbf e$ mit $\\mathbf p\\in C(A)$ und $\\mathbf e\\in C(A)^\\perp$. Die Projektion auf die Gerade durch $\\mathbf n$ liefert genau diesen Anteil $\\mathbf e=\\dfrac{\\mathbf n\\mathbf n^{\\mathrm T}}{\\mathbf n^{\\mathrm T}\\mathbf n}\\mathbf b$. Daher ist $P=I-\\dfrac{\\mathbf n\\mathbf n^{\\mathrm T}}{\\mathbf n^{\\mathrm T}\\mathbf n}$, mit $\\mathbf n^{\\mathrm T}\\mathbf n=21$:\n$$I-P=\\frac1{21}\\begin{bmatrix}1&-2&4\\\\-2&4&-8\\\\4&-8&16\\end{bmatrix},\\qquad P=\\frac1{21}\\begin{bmatrix}20&2&-4\\\\2&17&8\\\\-4&8&5\\end{bmatrix}.$$\nProbe: $P\\mathbf a_1=\\tfrac1{21}(40+2,\\ 4+17,\\ -8+8)=(2,1,0)=\\mathbf a_1$ ✓. Die Spur ist $\\tfrac{42}{21}=2$, passend zum Rang $2$.\n\n**Eigenschaften von $P$:**\n- Für $\\mathbf v=A\\mathbf y\\in C(A)$ gilt $P\\mathbf v=A(A^{\\mathrm T}A)^{-1}(A^{\\mathrm T}A)\\mathbf y=A\\mathbf y=\\mathbf v$.\n- Für $\\mathbf v\\perp C(A)$ gilt $A^{\\mathrm T}\\mathbf v=\\mathbf 0$. Dann ist $P\\mathbf v=A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}\\mathbf v=\\mathbf 0$.\n\n**$I-P$:** Das ist die Projektion auf $C(A)^\\perp=N(A^{\\mathrm T})$, also auf die Gerade durch $\\mathbf n$. Das Bild ist $C(I-P)=\\text{span}\\{(1,-2,4)\\}$. Eine Basis liest man aus der 1. Spalte von $I-P$ ab: $(1,-2,4)$. Die anderen Spalten sind Vielfache davon, nämlich $-2\\mathbf n$ und $4\\mathbf n$ (jeweils geteilt durch 21).\n\n**Bestimmung von $c$ und $d$:**\n- $P\\mathbf v=\\mathbf v$ gilt genau für $\\mathbf v\\in C(A)$, also wenn $(I-P)\\mathbf v=\\mathbf 0$ ist, also $\\mathbf n\\cdot\\mathbf v=0$. Für $\\mathbf v=(c,3,1)$ gilt $c-6+4=0$, also $c=2$. Probe: $(2,3,1)=\\mathbf a_1+\\mathbf a_2$ ✓.\n- $P\\mathbf v=\\mathbf 0$ gilt genau für $\\mathbf v\\in N(A^{\\mathrm T})=\\text{span}(\\mathbf n)$. Dann muss $(d,-6,12)=s\\,\\mathbf n$ sein. Die 2. Komponente gibt $s=3$, die 3. Komponente $12=4\\cdot3$ ✓, also $d=3$. Probe: $A^{\\mathrm T}(3,-6,12)=(6-6,\\ -12+12)=(0,0)$ ✓.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 20 von 20 Punkten, bestanden 🎉\n\nNach meiner Einschätzung hast du die **Abschlussaufgabe · $A^{\\mathrm T}A$ und Projektionen** bestanden, und sie ist als gemeistert gespeichert. Damit ist die ganze Einheit abgeschlossen.\n\n## Bewertung im Einzelnen\n\n**Aufgabe 1: 4,75 / 4,75**\n- **$t = 3$ und Singularität (1,5/1,5):** Du hast $t = 3$ aus $\\mathbf c_2 = 3\\mathbf c_1$ bestimmt, ohne $A^{\\mathrm T}A$ auszurechnen, und mit $N(A^{\\mathrm T}A) = N(A)$ begründet.\n- **Kernvektor und $A\\mathbf x = \\mathbf 0$ (0,5/0,5):** Die Matrix $\\begin{bmatrix}11&33\\\\33&99\\end{bmatrix}$ und $\\mathbf x = (3,-1)$ stimmen. Mit $\\|A\\mathbf x\\|^2 = \\mathbf x^{\\mathrm T}A^{\\mathrm T}A\\mathbf x = 0$ hast du genau das verlangte Längenargument geführt.\n- **Rang von $A^{\\mathrm T}A$ (1,25/1,25):** Rang 1 bzw. 2 hast du korrekt über die Dimension der Nullräume begründet.\n- **$AA^{\\mathrm T}$ bei $t = 0$ (1/1):** Du hast den Satz auf $A^{\\mathrm T}$ angewendet. Mit $\\dim N = 3 - 2 = 1$ folgen Rang 2 und „nicht invertierbar“.\n- **$M^{\\mathrm T}M$ (0,5/0,5):** $4\\times 4$, Rang 4, invertierbar, alles richtig begründet.\n\n**Aufgabe 2: 4,75 / 4,75**\n- $\\hat x = 5/7$, $\\mathbf p$, $\\mathbf e = \\tfrac17(1,12,7,4)$ und die Probe $\\mathbf a^{\\mathrm T}\\mathbf e = 0$ sind vollständig (4/4).\n- Die zweite Spalte $\\tfrac1{21}(-4,1,0,-2)$ und Rang 1 mit Begründung sind richtig, ebenso $c = \\tfrac14$. Bei $P^2 = P$ und $-3\\mathbf a$ hast du beide verlangten Gründe genannt (je volle Punkte).\n\n**Aufgabe 3: 5,5 / 5,5**\n- Normalgleichungen, Lösung durch Elimination und die Eindeutigkeit über $\\det = 9$ bzw. die unabhängigen Spalten sind vollständig (1,25/1,25).\n- $\\mathbf p = (1,4,2,3)$, $\\mathbf e = (1,0,1,-1)$ und die Proben an **beiden** Spalten sind richtig (3,5/3,5).\n- Die Begründung für $\\mathbf e \\in N(A^{\\mathrm T}) \\perp C(A)$ ist sauber über $\\mathbf e^{\\mathrm T}A\\mathbf y = (A^{\\mathrm T}\\mathbf e)^{\\mathrm T}\\mathbf y = 0$ geführt.\n- $c = 1$ mit $\\hat{\\mathbf x} = \\mathbf 0$ ist richtig. Für $\\hat{\\mathbf x}' = (6,2)$ und $\\mathbf p' = (6,14,2,8)$ hast du, wie verlangt, direkt aus den Normalgleichungen argumentiert.\n\n**Aufgabe 4: 5 / 5**\n- **Herleitung (4/4):** Du bist allgemein vorgegangen: Zerlegung, dann $A^{\\mathrm T}\\mathbf e = \\mathbf 0$, dann Normalgleichungen. Die Invertierbarkeit folgt aus $N(A^{\\mathrm T}A) = N(A) = \\{\\mathbf 0\\}$, und durch Einsetzen erhältst du $P$.\n- **Berechnung über die Normale (0,25/0,25):** Das war ein eleganter Darstellungswechsel. Du hast $\\mathbf n = (1,-2,4)$ geprüft, $\\dim C(A)^\\perp = 1$ begründet und die Übereinstimmung mit der Eindeutigkeit der orthogonalen Zerlegung erklärt. Das ist genau das geforderte Argument.\n- Wirkung von $P$, $I - P$ mit Basis $(1,-2,4)$ sowie $c = 2$ und $d = 3$: alles richtig.\n\n## Zur Musterlösung\nDie Musterlösung berechnet $P$ in Aufgabe 4 über $(A^{\\mathrm T}A)^{-1} = \\tfrac1{21}\\begin{bmatrix}5&-2\\\\-2&5\\end{bmatrix}$. Dein Weg über $P = I - \\mathbf n\\mathbf n^{\\mathrm T}/21$ führt zur selben Matrix, ist aber in $\\mathbb R^3$ deutlich kürzer: Bei einer Ebene musst du nur eine einzige Richtung abziehen. Als zusätzliche Kontrolle hast du $P\\mathbf a_1 = \\mathbf a_1$ und die Spur 2 geprüft, das war gute Praxis. In Aufgabe 3 löst die Musterlösung mit Pivots ($6$ und $\\tfrac32$). Deine Begründung über die Determinante und die unabhängigen Spalten ist gleichwertig.\n\n---\n\nDu hast heute drei Ziele abgeschlossen: Normalgleichungen, Projektionsmatrix und die Abschlussaufgabe der Einheit. Das ist eine starke Leistung!\n\nIn dieser Einheit ist damit nichts mehr offen. Wenn du heute noch weitermachen möchtest, kann ich dir zeigen, welche Bereiche als Nächstes zur Auswahl stehen. Oder möchtest du lieber hier einen Abschluss machen oder noch Fragen zur Prüfung stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+            "expectedStateVersion": 11,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 32.4,
+        "learner": 43.4
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung, das hat mir sehr geholfen. Eine offene Frage habe ich noch: In Aufgabe 4 hast du geschrieben, dass der Darstellungswechsel nur 0,25 Punkte wert war. Heißt das, dass mein Argument dort nur knapp ausgereicht hat, oder war es einfach ein kleiner Teil der Gesamtpunktzahl?\n\nDanach würde ich heute gern weiterlernen. Zeig mir bitte, welche Bereiche als Nächstes zur Auswahl stehen.",
+      "coach": [
+        "**Zu deiner Frage:** Das war einfach ein kleiner Anteil der Gesamtpunktzahl, und dein Argument hat voll gezählt. Für den Schritt „$P$ konkret bestimmen“ gab es laut Bewertungsschema insgesamt nur 0,25 Punkte, und die hast du komplett bekommen. Das Gewicht in Aufgabe 4 lag bei der **allgemeinen Herleitung** von $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ (4 Punkte). Die konkrete Rechnung war dann vergleichsweise Routine. Dein Wechsel auf die Normalenrichtung war fachlich vollständig begründet: Du hast $\\mathbf n$ an beiden Spalten geprüft, $\\dim C(A)^\\perp = 1$ gezeigt und dich auf die eindeutige Zerlegung gestützt. Das Schema nennt genau dieses Argument als ausreichend.\n\n---\n\n**Diese Bereiche stehen zur Auswahl:**\n\n**Passend als direkter Anschluss** (gleicher Themenstrang wie heute):\n- **Kleinste Quadrate**: die direkte Anwendung der Projektionen auf überbestimmte Gleichungssysteme\n- **Orthonormale Richtungen**\n- **Gram-Schmidt-Verfahren und $A = QR$**\n- **Teil II verbinden**\n\n**Weitere Bereiche aus Teil II:**\n- Orthogonale Vektoren und Unterräume\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume:**\nZeilenbild, Spaltenbild und Matrixform · Was die Elimination zeigt · Vier Arten, Matrizen zu multiplizieren · Rechengesetze und inverse Matrizen · Elimination als $A = LU$ · Transponierte, Permutationen und Symmetrie · Unterräume und der Spaltenraum · Lösbarkeit und der Nullraum · Pivots, Basislösungen und $R$ · Die allgemeine Lösung und der Rang · Lineare Unabhängigkeit, Basis und Dimension · Die vier Unterräume · Räume von Matrizen, Summen und Rang eins · Ein Graph und seine Inzidenzmatrix · Teil I verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel:**\n$d\\mathbf u/dt = A\\mathbf u$ lösen · Markov-Matrizen und stationäre Verteilungen · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen · Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$ · Ähnliche Matrizen und jordansche Normalform · Singulärwertzerlegung · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel · Kompression in einer guten Basis · Einseitige Inverse und Pseudoinverse · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen · Fourier: Reihen, Matrix und schnelle Transformation · Teil III verbinden\n\n**Größere Rahmen:**\n- Teil I, Teil II oder Teil III als Ganzes\n- Lineare Algebra (der ganze Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\nMein Vorschlag wäre **Kleinste Quadrate**, weil es unmittelbar auf dem aufbaut, was du heute gemeistert hast. Welchen Bereich möchtest du wählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 14.2,
+        "learner": 4
+      }
+    },
+    {
+      "index": 21,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke, das ist verständlich: Der Darstellungswechsel war also nur ein kleiner Teil der Punkte, und mein Argument hat voll gezählt. Dann möchte ich jetzt gern mit „Kleinste Quadrate“ weiterlernen.",
+      "coach": [
+        "Dein aktives Lernziel: Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen\n\nHier zahlt sich dein heutiges Wissen direkt aus. Bei **mehr Gleichungen als Unbekannten**, etwa weil Messungen leicht verrauscht sind, liegt $\\mathbf b$ meist **nicht** in $C(A)$. Dann hat $A\\mathbf x = \\mathbf b$ keine Lösung. Für jedes $\\mathbf x$ bleibt ein Fehler $\\mathbf b - A\\mathbf x$ übrig.\n\nDie **Kleinste-Quadrate-Lösung** $\\hat{\\mathbf x}$ macht diesen Fehler so klein wie möglich. Sie minimiert\n$$\\|A\\mathbf x - \\mathbf b\\|^2,$$\nalso die **Summe der Fehlerquadrate** aller Gleichungen. Der nächste Punkt von $C(A)$ zu $\\mathbf b$ ist die Projektion $\\mathbf p$, und die kennst du schon. Deshalb ist $\\hat{\\mathbf x}$ genau die Lösung der Normalgleichungen $A^{\\mathrm T}A\\hat{\\mathbf x} = A^{\\mathrm T}\\mathbf b$, und $A\\hat{\\mathbf x} = \\mathbf p$.\n\n---\n\n**Aufgabe: Eine Gerade durch drei Messpunkte**\n\nDu möchtest eine Gerade $y = C + Dt$ durch die drei Messpunkte $(t, y) = (0, 2)$, $(1, 0)$ und $(2, 4)$ legen.\n\n**a)** Schreib die drei Bedingungen als System $A\\mathbf x = \\mathbf b$ mit $\\mathbf x = (C, D)$. Zeige, dass es keine exakte Lösung gibt.\n\n**b)** Bestimme die Kleinste-Quadrate-Lösung $\\hat{\\mathbf x} = (\\hat C, \\hat D)$ mit den Normalgleichungen. Gib $\\mathbf p$ und $\\mathbf e$ an, prüfe die Orthogonalität von $\\mathbf e$ und nenne die kleinste Summe der Fehlerquadrate.\n\n**c)** Jemand nimmt stattdessen die Gerade durch die ersten beiden Punkte, also $(C, D) = (2, -2)$. Berechne ihre Summe der Fehlerquadrate. Zeige, dass sie sich zerlegen lässt als\n$$\\|\\mathbf e\\|^2 + \\|A(\\mathbf x - \\hat{\\mathbf x})\\|^2.$$\nErkläre mit dem Satz des Pythagoras, warum **kein** $\\mathbf x$ besser sein kann als $\\hat{\\mathbf x}$.\n\n---\n\nWenn du bei c) einen Anstoß brauchst oder lieber erst eine Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "454f042d-d860-5ce6-bce2-c7883585301e"
+            ],
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 22.9,
+        "learner": 3.2
+      }
+    }
+  ]
+}

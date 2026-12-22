@@ -11,6 +11,10 @@ delimiter stands beside a space (remark-math reads "$5 and $10" as one formula).
 escaped dollar signs and link addresses are not read. Formulas stand between `$…$` or
 `$$…$$`. Alternative texts of images stay plain, because a screen reader reads them aloud.
 A lone variable written as a plain letter is not detected; that stays a matter of review.
+
+The texts of the idea comics that pages and printable sheets show are held to the same rule
+(`check_comics`): every formula in TeX that KaTeX sets, and each comic names its learning goal by
+the goal's title in its course.
 """
 
 import json
@@ -119,6 +123,79 @@ def check(root=ROOT):
     return courses, problems
 
 
+# Characters of mathematics that a comic text writes only inside a formula: Greek letters, sums,
+# integrals, partial derivatives, nabla, tensor and direct sums, the dot operator, a norm bar, and
+# a middle dot between two symbols ("A·u").
+COMIC_MATH_CHARACTER = re.compile("[\u03b1-\u03c9\u0391-\u03a9\u2211\u222b\u2202\u2207\u2297\u2295"
+                                  "\u22c5\u2016]|(?<=\\S)\u00b7(?=\\S)")
+
+
+def comic_text_findings(text):
+    """What a text of an idea comic still writes as a plain-text formula."""
+    import comic_tex
+    found = formula_findings(text)
+    prose = "".join(value for kind, value, _ in comic_tex.split(text) if kind == "text")
+    characters = sorted(set(COMIC_MATH_CHARACTER.findall(prose)))
+    if characters:
+        found.append("math character outside a formula: " + "".join(characters))
+    return found
+
+
+def course_goal_titles(root, landscape_ids):
+    """The goal titles of the named landscapes, per landscape: {goal id: {language: title}}."""
+    wanted = set(landscape_ids)
+    titles = {}
+    for path in catalog_files(root / "curricula"):
+        with path.open("rb") as handle:
+            if not any(landscape.encode() in handle.read(4096) for landscape in wanted):
+                continue
+        document = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(document, dict) or document.get("landscapeId") not in wanted:
+            continue
+        main = str(document.get("locale", ""))[:2]
+        goals = titles.setdefault(document["landscapeId"], {})
+        for goal in document.get("goals", []):
+            languages = {key[len("title"):].lower(): value for key, value in goal.items()
+                         if key.startswith("title") and len(key) == len("title") + 2 and isinstance(value, str)}
+            if isinstance(goal.get("title"), str) and main:
+                languages[main] = goal["title"]
+            goals[str(goal.get("id", "")).split(":")[-1]] = languages
+    return titles
+
+
+def check_comics(root=ROOT, sets=None):
+    """Every text of an idea comic a person reads writes its formulas in TeX that KaTeX sets, and
+    every comic names its learning goal by the goal's title in the course (main language `title`,
+    another language its `title` field, for example `titleEn`)."""
+    import comic_tex
+    from comic_sets import load_comic_sets
+    sets = load_comic_sets() if sets is None else sets
+    problems, texts = [], []
+    titles = course_goal_titles(root, {comic_set.manifest["landscapeId"] for comic_set in sets})
+    for comic_set in sets:
+        manifest = comic_set.manifest
+        for label, text in comic_tex.visible_texts(comic_set):
+            texts.append((label, text))
+            found = comic_text_findings(text)
+            if found:
+                problems.append(f"comics/{label}: {', '.join(found)}")
+        goals = titles.get(manifest["landscapeId"])
+        if goals is None:
+            problems.append(f"comics/{comic_set.unit_slug}: no catalog of landscape {manifest['landscapeId']}")
+            continue
+        for comic in comic_set.comics:
+            for lang in comic_set.languages:
+                edition = comic.get(lang)
+                if not isinstance(edition, dict):
+                    continue
+                expected = goals.get(comic["goalId"], {}).get(lang)
+                if edition.get("goalTitle") != expected:
+                    problems.append(f"comics/{comic_set.unit_slug}/{comic['routeSlug']}/{lang}/goalTitle: "
+                                    f"is not the course goal's title {expected!r}")
+    problems += [f"comics/{problem}" for problem in comic_tex.check(texts)]
+    return problems
+
+
 BOUNDS = Path("scripts/config/formula-typesetting-bounds.json")
 
 
@@ -158,12 +235,15 @@ def main():
     courses, problems = check()
     counts, bound_problems = check_bounds()
     problems += bound_problems
+    comic_problems = check_comics()
+    problems += comic_problems
     for problem in problems:
         print(f"::error::{problem}")
     if problems:
         print(f"{len(problems)} problem(s). Write formulas in TeX between $…$ (AGENTS.md §7).")
         return 1
-    print(f"Course formulas passed: {courses} course(s) with complete unit coverage write their formulas in TeX.")
+    print(f"Course formulas passed: {courses} course(s) with complete unit coverage write their formulas in TeX,")
+    print("  and every text of the idea comics sets its formulas with KaTeX.")
     for name, count in counts.items():
         print(f"  {name}: {count} texts with plain-text formulas left (bound held).")
     return 0

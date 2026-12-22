@@ -133,8 +133,33 @@ class VerifiedExamPassIntegrationTest {
                         new HistoricalEdition(fields[0], revision, Double.parseDouble(fields[5]), Double.parseDouble(fields[6])));
             }
         }
-        assertThat(histories).hasSize(35);
-        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(46);
+        assertThat(histories).hasSize(40);
+        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(267);
+        assertThat(histories.values().stream().flatMap(List::stream)
+                .filter(edition -> edition.commit().equals("0cbfe52568")).count()).isEqualTo(38);
+        // Four rubrics were made unambiguous after the first readings and chats for M9 (21 December 2026).
+        assertThat(histories.values().stream().flatMap(List::stream)
+                .filter(edition -> edition.commit().equals("6c2dae14f4")).count()).isEqualTo(4);
+        assertThat(histories.values().stream().flatMap(List::stream)
+                .filter(edition -> edition.commit().equals("dfa23e03d5")).count()).isEqualTo(33);
+        assertThat(histories.values().stream().flatMap(List::stream)
+                .filter(edition -> edition.commit().equals("be1e27610b")).count()).isEqualTo(33);
+        // Both December corrections reached main. Keep the superseded editions from each merge.
+        assertThat(histories.values().stream().flatMap(List::stream)
+                .filter(edition -> edition.commit().equals("77eb8cee90")).count()).isEqualTo(27);
+        assertThat(histories.values().stream().flatMap(List::stream)
+                .filter(edition -> edition.commit().equals("6aca99b095")).count()).isEqualTo(29);
+        // All 38 assessments changed. Retain the last served edition of each, including LU on its new scale.
+        assertThat(histories.values().stream().flatMap(List::stream)
+                .filter(edition -> edition.commit().equals("1070146ce7")).count()).isEqualTo(38);
+        // The rescoring of both U6 closing tasks (19 December 2026) keeps 17 of 20 points; their earlier editions stay receipts.
+        // The findings fix (18 December 2026) rescored the LU closing task from 13 of 16 to 17 of 20 points.
+        assertThat(histories.get("fe8293ee-9cc5-59d9-af13-26694e631bc8")).extracting(HistoricalEdition::maximum)
+                .containsExactly(16.0, 16.0, 16.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0);
+        // The cut into building blocks (17 December 2026) removed two exams of U8; their editions stay receipts.
+        var removed = RecutGoalIds.removedGoalIds("3bdc6a37-9468-50ab-aee4-0a6180db477b");
+        assertThat(histories.keySet().stream().filter(removed::contains))
+                .containsExactlyInAnyOrder("526ab6b8-71d3-51f2-b09e-f6d4fd8d57cb", "cc6d81c1-b8d2-511c-8de0-27173501d28f");
         var learner = learners.findById(learnerId).orElseThrow();
         for (var entry : histories.entrySet()) {
             var examId = entry.getKey();
@@ -154,15 +179,24 @@ class VerifiedExamPassIntegrationTest {
                 originals.add(receipt);
             }
 
+            if (removed.contains(examId)) {
+                assertThat(landscapes.getGoalDefinition(examId)).as(examId).isNull();
+                assertThat(passes.findForGoal(learnerId, examId)).containsExactlyInAnyOrderElementsOf(originals);
+                assertThat(mastery.findById(new MasteryId(learnerId, examId)).orElseThrow().getValue()).isEqualTo(1.0);
+                continue;
+            }
             var material = landscapes.getGoalDefinition(examId).getExamData();
             var current = AssessmentMaterialRevision.of(material);
             double maximum = material.getScoring().getMaxPoints();
             double passMark = material.getScoring().getPassingPoints();
-            assertThat(originals).allSatisfy(pass -> {
-                assertThat(pass.fingerprint()).isNotEqualTo(current.fingerprint());
-                assertThat(pass.maxPoints()).isEqualTo(maximum);
-                assertThat(pass.passingPoints()).isEqualTo(passMark);
-            });
+            // Each earlier receipt keeps the scale of its own edition, also where the current edition rescored the task.
+            for (int i = 0; i < originals.size(); i++) {
+                var pass = originals.get(i);
+                var edition = entry.getValue().get(i);
+                assertThat(pass.fingerprint()).as("%s at %s", examId, edition.commit()).isNotEqualTo(current.fingerprint());
+                assertThat(pass.maxPoints()).as("%s at %s", examId, edition.commit()).isEqualTo(edition.maximum());
+                assertThat(pass.passingPoints()).as("%s at %s", examId, edition.commit()).isEqualTo(edition.passMark());
+            }
             assertThat(passes.findForGoal(learnerId, examId)).containsExactlyInAnyOrderElementsOf(originals);
 
             transactions.executeWithoutResult(status ->

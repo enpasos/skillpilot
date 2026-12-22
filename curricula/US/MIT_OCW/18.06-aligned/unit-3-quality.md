@@ -1,5 +1,9 @@
 # U3 quality card · Factorization, permutations and transposes
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
+> Findings fix, 18 December 2026. The task of the block *Elimination as $A = LU$* now has 20 points and requires 17. A new right-hand side must be solved with the stored factors: a fresh elimination leaves at most 16.75, and so does a false general rule for the inverse of a product. A missing triangular stage of the solve still passes; the Product Owner accepted this, because the factorization itself is protected. [Scoring review, 18 December 2026](reviews/assessment-omissions.md#findings-fix--18-december-2026)
+
 The current edition teaches a row exchange after the first elimination step and gives a fresh permutation to apply from both sides. The regular factorization and permutation papers each require 13/16. The unit contains seven cards and eight understanding goals. [Current learning path, assessment claims and scoring](reviews/understanding/u3-synthesis.md) · [Visual review](reviews/understanding/u3-visuals.md)
 
 > Scoring update · 13 December 2026. The diagonal split alone and the construction of the lower factor now have separate partial-credit trials. Skipping the split leaves at most 12.5 of 16 points, below the pass mark of 13. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)

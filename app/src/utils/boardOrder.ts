@@ -8,13 +8,16 @@
  *   D_P = {(m, n) : m ≠ n, (T(m) × T(n)) ∩ R ≠ ∅}     lifted demand
  *   A_P = {(m, n) : "n after m" is declared}           declared order
  *   S_P = {o} × (N(P) \ {o})                           the opening o comes first (a rule, not demand)
- *   Z(P) = own goals other than o that no child unit follows through A_P ∪ D_P     closing goals
+ *   Z(P) = own goals other than o that no child unit follows through A_P ∪ D_P,     closing goals
+ *          without a card deck that a node other than o precedes through D_P
  *   C_P = Children(P) × Z(P)                           every child unit comes before the closing goals (a rule)
  *   ≤_P = (A_P ∪ D_P ∪ S_P ∪ C_P)*                     board order
  *   H_P = the Hasse diagram of ≤_P                     modelled order
  *
  * The generators must be acyclic; then ≤_P is a partial order and H_P its transitive reduction.
  * C_P never closes a cycle: a closing goal precedes no child unit, by its definition.
+ * A card deck needs the goals of its cards: a caller lifts them to D_P with its other demand. The deck
+ * follows the nodes that hold them and closes its board only where no node but the opening holds one.
  * Direct demand suffices: where every board of a course is acyclic, a chain of `requires` between
  * two goals of one board cannot leave the board, so demand lifted from the transitive closure of R
  * already lies in ≤_P. This module is pure; the unit validator (`LU-E2`), the goal book (`GBU-011`),
@@ -28,6 +31,8 @@ export interface BoardOrderNode {
   goalIds?: readonly string[]
   /** Whether the node is a child unit. A node with `goalIds` is one; a caller that lifts the demand itself says so here. */
   unit?: boolean
+  /** Whether the node is a card deck: it is a closing goal only where no node but the opening precedes it through D_P. */
+  deck?: boolean
 }
 
 export type BoardOrderKind = 'after' | 'demand' | 'opening' | 'closing'
@@ -133,13 +138,16 @@ export function deriveBoardOrder(input: BoardOrderInput): BoardOrderResult {
   const opening = input.openingId !== undefined && known.has(input.openingId) ? input.openingId : undefined
   if (opening !== undefined) for (const id of nodeIds) add(opening, id, 'opening')
   // C_P: a closing goal is an own goal, not the opening, from which declared order and demand lead to no child unit.
+  // A card deck that needs a goal of another node than the opening follows that node instead.
   const unitIds = new Set(input.nodes.filter(node => node.unit ?? node.goalIds !== undefined).map(node => node.id))
+  const placedDecks = new Set(input.nodes.filter(node => node.deck && [...byPair.values()].some(edge =>
+    edge.target === node.id && edge.source !== opening && edge.kinds.includes('demand'))).map(node => node.id))
   const closingGoals: string[] = []
   if (unitIds.size) {
     const leads = new Map<string, string[]>(nodeIds.map(id => [id, []]))
     for (const edge of byPair.values()) if (edge.kinds.includes('after') || edge.kinds.includes('demand')) leads.get(edge.source)!.push(edge.target)
     for (const id of nodeIds) {
-      if (unitIds.has(id) || id === opening) continue
+      if (unitIds.has(id) || id === opening || placedDecks.has(id)) continue
       const seen = new Set<string>([id]), pending = [...leads.get(id)!]
       let unitFollows = false
       while (pending.length && !unitFollows) {

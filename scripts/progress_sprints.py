@@ -21,6 +21,7 @@ def midnight(day):
 def validate(config):
     """Only dated decisions and targets can be entered. A result always comes from the history."""
     result = []
+    block_kinds = set()
     for row in config["sprints"]:
         if {"since", "until", "plannedStart"} & row.keys():
             raise ValueError("Der tatsächliche Sprintwechsel wird aus den Messungen ermittelt.")
@@ -54,8 +55,16 @@ def validate(config):
             if (not goal.get("title", "").strip() or not goal.get("node")
                     or bool(goal.get("kind")) == bool(goal.get("group"))
                     or ("group" in goal and goal["group"] not in (*GROUPS, "flow"))
-                    or goal.keys() - {"title", "node", "group", "kind", "target", "withdrawn", "note", "acceptance"}):
+                    or goal.keys() - {"title", "node", "group", "kind", "target", "withdrawn", "note", "acceptance", "blocks"}):
                 raise ValueError("Ein Ziel braucht einen Satz, einen Knoten und genau eine Zählung oder ein Teilprodukt.")
+            if "blocks" in goal:
+                ids = goal["blocks"]
+                kind = goal.get("kind", "")
+                if (not isinstance(ids, list) or not ids or not all(isinstance(k, str) and k.strip() for k in ids)
+                        or len(set(ids)) != len(ids) or goal.get("target") != "alle"
+                        or not isinstance(kind, str) or not kind.endswith("_blocks") or kind in block_kinds):
+                    raise ValueError("Ein Bausteinziel braucht eine eigene Kennung und alle Bausteine genau einmal.")
+                block_kinds.add(kind)
             value = goal.get("target")
             if value != "alle" and not (type(value) is int and value > 0):
                 raise ValueError("Zielwert muss eine positive ganze Zahl oder „alle“ sein.")

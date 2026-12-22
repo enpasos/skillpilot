@@ -1,0 +1,89 @@
+{
+  "$schema": "https://skillpilot.com/schemas/goal-description-review/v1/goal-description-dual-round-resolution.schema.json",
+  "schemaVersion": 1,
+  "resolutionId": "math-path-b-verteilungen-20261218-v1-resolution-9b6f4d7d-a804-5666-b7ea-85bb3c73da4a",
+  "goal": {
+    "goalId": "9b6f4d7d-a804-5666-b7ea-85bb3c73da4a",
+    "effectiveSemanticKind": "curricularAtomic",
+    "goalFingerprint": "sha256:5cfcdf03f655981a0fce935ad590a9e5a6b249a965392861857af7cf4dfff8d1",
+    "pageFingerprint": "sha256:3a13b29bda1e4c334b4871c267ffd24b5de48db6970b254032a61394903a5c2c",
+    "goalReviewContextFingerprint": "sha256:a8a4607925e94c2a6a8e6ecac7f98b1b8c5b88997815e55365feb541e9e93caf",
+    "finalText": {
+      "titleDe": "Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen",
+      "titleEn": "Justify the binomial point-probability formula using an example",
+      "descriptionDe": "Die lernende Person kann an einem passenden Bernoulli-Ketten-Beispiel begründen, warum die Binomialformel für genau k Treffer die Anzahl möglicher Trefferpositionen mit der Wahrscheinlichkeit einer festen Treffer-Niete-Folge multipliziert.\n\nDie Zufallsgröße $X$ ordnet jeder Folge einer Bernoulli-Kette ihre Trefferzahl zu. Bei drei Versuchen liefern TNN, NTN und NNT jeweils $X=1$ (T für Treffer, N für Niete). Wegen der Unabhängigkeit multiplizierst du die Einzelwahrscheinlichkeiten. Wiederholte Faktoren schreibst du als Potenz. Bei $p=1/3$ liefern die beiden Nieten den Faktor $(2/3)^2=(2/3)\\cdot(2/3)=4/9$. Bei lauter Treffern gibt es keinen Nietenfaktor. Das leere Produkt ist $1$, also $a^0=1$ für $a>0$.\n\nBei fünf Würfen mit genau zwei Nieten kannst du die beiden Nietenplätze zählen. Steht die erste Niete an Platz 1, bleiben für die zweite vier Plätze. Steht sie an Platz 2, bleiben drei. Insgesamt sind es $4+3+2+1=10$ Möglichkeiten. Jede Wahl legt zugleich die drei Trefferplätze fest.\n\nFür $p=0$ ist $X=0$ sicher, für $p=1$ ist $X=n$ sicher. Betrachte nun $0<p<1$. Die $k$ Trefferplätze unter $n$ Plätzen kannst du auf $\\binom{n}{k}$ Arten wählen, gesprochen „$n$ über $k$“. Jede Folge hat die Wahrscheinlichkeit $p^k(1-p)^{n-k}$. Die Folgen schließen einander aus, also addierst du ihre Wahrscheinlichkeiten. So entsteht die Binomialverteilung $P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$ für $k=0,\\ldots,n$.",
+      "descriptionEn": "Using a suitable Bernoulli-chain example, the learner can justify why the binomial formula for exactly k successes multiplies the number of possible success placements by the probability of one fixed success-failure sequence.\n\nThe random variable $X$ assigns each sequence of Bernoulli trials its number of successes. In three trials, SFF, FSF and FFS all give $X=1$ (S for success, F for failure). Independence lets you multiply the individual probabilities. Write repeated factors as a power. With $p=1/3$, the two failures contribute a factor of $(2/3)^2=(2/3)\\cdot(2/3)=4/9$. If every trial succeeds, there are no failure factors. The empty product is $1$, so $a^0=1$ for $a>0$.\n\nIn five throws with exactly two failures, count the pairs of failure positions. If the first failure is in position 1, four positions remain for the second. If it is in position 2, three remain. Altogether there are $4+3+2+1=10$ choices. Each choice also fixes the three success positions.\n\nIf $p=0$, then $X=0$ with certainty. If $p=1$, then $X=n$ with certainty. Now consider $0<p<1$. There are $\\binom{n}{k}$ ways to choose the $k$ success positions out of $n$, read as “$n$ choose $k$”. Each such sequence has probability $p^k(1-p)^{n-k}$. The sequences are mutually exclusive, so you add their probabilities. This gives the binomial distribution $P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$ for $k=0,\\ldots,n$."
+    }
+  },
+  "rounds": {
+    "first": {
+      "campaignId": "math-path-b-verteilungen-20261218-v1-a",
+      "campaignDigest": "sha256:3ef0f27bf770904747056978f231b956752e2f4074106732fd7cc1ef243b2086",
+      "roundId": "math-path-b-verteilungen-20261218-v1-first-pass-a",
+      "independenceGroupId": "math-path-b-verteilungen-20261218-v1-independent-a",
+      "reviewInputFingerprint": "sha256:526bca14beabd7d884a45795db8e43c608431446a6d47ebc4c8ee92eeb64c699",
+      "goalReviewContextFingerprint": "sha256:a8a4607925e94c2a6a8e6ecac7f98b1b8c5b88997815e55365feb541e9e93caf",
+      "batchId": "math-path-b-verteilungen-20261218-v1-first-pass-a.batch-001",
+      "runId": "math-path-b-verteilungen-20261218-v1-first-pass-a.batch-001-codex",
+      "runManifestDigest": "sha256:f6c9eb1b6728b4199dbfd96be62afbcbfef5549d0cb809b98d8fea70e460379c",
+      "resultsDigest": "sha256:955f329e3aaabc0fc07e8bd9a58942ebd50ac8dbd38ae4cbf6b005c352deaccf",
+      "recordId": "math-path-b-verteilungen-20261218-v1-first-pass-a.batch-001-codex-9b6f4d7d-a804-5666-b7ea-85bb3c73da4a",
+      "recordDigest": "sha256:0b25050cd42a563da0e279005fd6a4199028611dd455446c75b718ac3d74cc2d"
+    },
+    "second": {
+      "campaignId": "math-path-b-verteilungen-20261218-v1-b",
+      "campaignDigest": "sha256:82ddd67babb429266b8793ce2f0ffcf88cfd25a2da3e716b1566e8b395cf343d",
+      "roundId": "math-path-b-verteilungen-20261218-v1-first-pass-b",
+      "independenceGroupId": "math-path-b-verteilungen-20261218-v1-independent-b",
+      "reviewInputFingerprint": "sha256:526bca14beabd7d884a45795db8e43c608431446a6d47ebc4c8ee92eeb64c699",
+      "goalReviewContextFingerprint": "sha256:a8a4607925e94c2a6a8e6ecac7f98b1b8c5b88997815e55365feb541e9e93caf",
+      "batchId": "math-path-b-verteilungen-20261218-v1-first-pass-b.batch-001",
+      "runId": "math-path-b-verteilungen-20261218-v1-first-pass-b.batch-001-codex",
+      "runManifestDigest": "sha256:4359db357f64d7e41bd126f3d6db81a6cf5b5eb1139176a591bd66263df9b687",
+      "resultsDigest": "sha256:2f73aab44898afa90586f168e9202882b6b901f23a6ce80c0b22ba6cf8a1aeb2",
+      "recordId": "math-path-b-verteilungen-20261218-v1-first-pass-b.batch-001-codex-9b6f4d7d-a804-5666-b7ea-85bb3c73da4a",
+      "recordDigest": "sha256:a91d41911f40c4867a0271604069aa6975312e030accae45a0e64df22b469d49"
+    }
+  },
+  "dualSummary": {
+    "validationContract": "goal-description-dual-round-v1",
+    "digest": "sha256:37d18f60c1246dfa87e4b6b20facd263250f5822e79fbd9c3cfee979c71f587e"
+  },
+  "status": "resolved",
+  "decision": "keep_current",
+  "synthesisDecisionManifest": {
+    "contract": "goal-description-rollout-synthesis-decision-v1",
+    "manifestPath": "synthesis-decisions.json",
+    "manifestId": "math-path-b-verteilungen-20261218-v1-synthesis",
+    "manifestDigest": "sha256:63e69c014f712d4bb7f3dc5842adfb1b47b2a654ea72975801530649f92ff71d",
+    "manifestFingerprint": "sha256:af0ca39dfb5ce645a410b7bfe7f5d1d4655873ebd38f5bee36501e3515e7448a",
+    "decisionId": "math-path-b-verteilungen-20261218-v1-synthesis-decision-004"
+  },
+  "synthesis": {
+    "synthesisId": "math-path-b-verteilungen-20261218-v1-synthesis-decision-004",
+    "authority": "ai_synthesis",
+    "synthesizedBy": "OpenAI Codex",
+    "synthesizedAt": "2026-12-18T15:15:27.000Z",
+    "rationaleDe": "Die Anzahl der möglichen Trefferpositionen erklärt den Faktor vor der Wahrscheinlichkeit einer einzelnen Folge. Sie begründet den Schritt vom Muster zur Trefferzahl.",
+    "rationaleEn": "The possible success positions account for the factor multiplying the probability of one pattern. They explain the transition from pattern to count.",
+    "understandingEvidence": {
+      "essentialUnderstandingDe": "Unabhängigkeit erlaubt das Multiplizieren der Einzelwahrscheinlichkeiten. Bei konstantem p haben alle Folgen mit k Treffern dieselben Faktoren. Jede Wahl der k Trefferplätze ergibt genau eine dieser einander ausschließenden Folgen.",
+      "essentialUnderstandingEn": "Independence allows multiplication of the individual probabilities. With constant p all sequences with k successes have the same factors. Each choice of the k success positions gives exactly one of these mutually exclusive sequences.",
+      "observablePerformanceDe": "An einer kurzen Bernoulli-Kette mit ungleichen Chancen für Treffer und Niete zeigt die lernende Person selbst, welche Folgen die geforderte Trefferzahl liefern. Sie begründet die beiden Exponenten im Pfadprodukt und erklärt, wie dessen wiederholte Addition zum Faktor „n über k“ führt.",
+      "observablePerformanceEn": "For a short Bernoulli chain with unequal chances of success and failure, the learner independently shows which sequences have the required success count. The learner justifies both exponents in the path product and explains how repeated addition of that product gives the factor “n choose k”.",
+      "transferExpectationDe": "In einer neuen Kette sind die Nietenplätze vorgegeben, um die Folgen zu zählen. Die lernende Person begründet selbst, warum jede Wahl der Nietenplätze genau eine Wahl der übrigen Trefferplätze festlegt und damit dieselbe Formel liefert.",
+      "transferExpectationEn": "In a new chain the counting approach is given in terms of failure positions. The learner independently explains why each choice of failure positions fixes exactly one set of remaining success positions and hence gives the same formula."
+    },
+    "dissent": [
+      {
+        "dissentId": "synthesis-dissent-f6d7e7cfff7b0f851a152e829d638ae5d099070d387c0b6c51bf6296cf683949",
+        "source": "both",
+        "textDe": "Die beiden aktuellen keep-Reviews unterscheiden sich in understandingEvidence, rationale; das Manifest wählt ausdrücklich die Evidence-Fassung der ersten Runde.",
+        "textEn": "The two current keep reviews differ in understandingEvidence, rationale; the manifest explicitly selects the evidence formulation from the first round.",
+        "disposition": "accepted_first"
+      }
+    ],
+    "humanAttestation": null
+  },
+  "resolutionFingerprint": "sha256:8824e3247e396ad162f1e6e8efd68ba606e11b5364866e8758bc2cd57fd8b2d0"
+}

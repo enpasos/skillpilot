@@ -78,6 +78,25 @@ class CoachStateProjectionTest {
     }
 
     @Test
+    void examSummariesKeepTheSubjectInBothLanguagesButNoGradingText() throws Exception {
+        var summary = new FrontierGoal("summary", "Abschluss", "Lage der Punkte. Beim Bestehen ist der Nachweis "
+                + "gesichert. Die Bestehensgrenze liegt bei 6 von 8 Punkten.", "atomic", "exam", null, "frontier",
+                List.of(), List.of(), null, null, null, null, true)
+                .withEnglishText("Check", "Position of the points. The pass mark is 6 out of 8. Two points each.");
+        var mapper = new ObjectMapper();
+        for (String language : List.of("de", "en-US")) {
+            var projected = projection.projectNavigationGoals(List.of(summary), language).getFirst();
+            assertThat(projected.description()).isEqualTo(language.equals("de")
+                    ? "Lage der Punkte." : "Position of the points.");
+            assertThat(projected.descriptionEn()).isEqualTo("Position of the points.");
+            assertThat(mapper.writeValueAsString(projected))
+                    .doesNotContain("Bestehen", "pass mark", "Two points each");
+        }
+        assertThat(summary.description()).contains("6 von 8");
+        assertThat(summary.descriptionEn()).contains("6 out of 8");
+    }
+
+    @Test
     void projectSuppressesAnUnreleasedActiveExamCompletely() {
         FrontierGoal draft = draftExam("exam-draft");
         UnifiedLearnerStateResponse source = new UnifiedLearnerStateResponse(

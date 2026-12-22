@@ -77,6 +77,11 @@ export interface LearningMapEntry {
   description: string
   kind: MapEntryKind
   children?: string[]
+  /** Unit map only: the big question of a declared course unit, shown above its board. */
+  question?: string
+  /** Unit map only: where a declared course unit stands. A block has one question and one closing task; a part
+   * holds blocks, the course holds its parts. Units of the Gymnasium carry none. */
+  courseLevel?: 'block' | 'part' | 'course'
   /** The authored first atomic step for guided learning on this board. */
   orientationGoalId?: string
   /** Unit map only: the order of `children` is declared (contract 1.2 `order` and nesting of learning

@@ -54,7 +54,12 @@ class LanguageEditionReaderTests(unittest.TestCase):
                 ("v1.5-cart-axes-20261215", "v15", "ledgers are immutable"),
                 ("v1.5-journey-timing-20261215", "v15", "ledgers are immutable"),
                 ("v1.5-cart-measurement-20261216", "v15", "ledgers are immutable"),
-                ("v1.5-motion-model-20261216", "v13", "requires its exact candidate profile")):
+                ("v1.5-motion-model-20261216", "v15", "ledgers are immutable"),
+                ("v1.5-path-a-20261216", "v15", "ledgers are immutable"),
+                ("v1.5-course-map-20261217", "v15", "ledgers are immutable"),
+                ("v1.5-path-b-20261218", "v15", "ledgers are immutable"),
+                ("v1.5-statistics-20261219", "v15", "ledgers are immutable"),
+                ("v1.5-deck-homes-20261219", "v13", "requires its exact candidate profile")):
             with self.subTest(edition=edition):
                 ledger = directory / f"de-gymnasium-mathematik-{edition}.review.json"
                 before = ledger.read_bytes()

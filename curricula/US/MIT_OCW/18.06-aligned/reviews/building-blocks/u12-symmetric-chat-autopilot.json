@@ -1,0 +1,1482 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "b2960393-9679-56e7-8803-3d3056010a51",
+  "label": "u12-symmetric",
+  "title": "Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen",
+  "taskId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+  "contentSha256": "sha256:beca2e806b2e6a25dc35426d728b7875bc6650b20c6851af03d38c59a60e4a5f",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendBuild": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+          "turn": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+          "turn": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "stoppedAtGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        10
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        17,
+        18
+      ],
+      "presentedInTurn": 17,
+      "taskCoverage": 1,
+      "handedInTurn": 18,
+      "evaluatedInTurn": 18,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.028,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        18
+      ],
+      "earnedPoints": 15,
+      "maxPoints": 15,
+      "passingPoints": 12,
+      "passed": true,
+      "savedInTurn": 18,
+      "receipt": {
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "taskRevision": "sha256:2c6a54fee6505ceed7d382cd7497d04defe5acdaca6f5ff0e7e0f56ddf475a58",
+        "rubricRevision": "sha256:7cf96bab0abcc884451be2b6651b26d92aed3430cb786cacf298e592e947d6de",
+        "fingerprint": "sha256:36222809218198bece317369c28a1c19cd82265fd94184453cc4c2aa506c5dae",
+        "passedAt": "2026-12-21T08:41:23.223788Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        19,
+        20
+      ],
+      "nextGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 3,
+      "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 8,
+      "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 16,
+      "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 20,
+      "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "focusGoalIds": [
+        "b2960393-9679-56e7-8803-3d3056010a51"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": false,
+        "68878913-a88e-5ff2-84ff-290d47629067": false,
+        "4603a52f-da4a-5b04-8282-0131cc1ee23c": false
+      },
+      "closingTask": {
+        "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "focusGoalIds": [
+        "b2960393-9679-56e7-8803-3d3056010a51"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": true,
+        "68878913-a88e-5ff2-84ff-290d47629067": true,
+        "4603a52f-da4a-5b04-8282-0131cc1ee23c": false
+      },
+      "closingTask": {
+        "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "focusGoalIds": [
+        "b2960393-9679-56e7-8803-3d3056010a51"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": true,
+        "68878913-a88e-5ff2-84ff-290d47629067": true,
+        "4603a52f-da4a-5b04-8282-0131cc1ee23c": false
+      },
+      "closingTask": {
+        "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "focusGoalIds": [
+        "d093d65a-097b-59c9-8b24-87fd37b76b4f"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": true,
+        "68878913-a88e-5ff2-84ff-290d47629067": true,
+        "4603a52f-da4a-5b04-8282-0131cc1ee23c": true
+      },
+      "closingTask": {
+        "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 15,
+            "maxPoints": 15,
+            "passingPoints": 12,
+            "taskRevision": "sha256:2c6a54fee6505ceed7d382cd7497d04defe5acdaca6f5ff0e7e0f56ddf475a58",
+            "rubricRevision": "sha256:7cf96bab0abcc884451be2b6651b26d92aed3430cb786cacf298e592e947d6de",
+            "fingerprint": "sha256:36222809218198bece317369c28a1c19cd82265fd94184453cc4c2aa506c5dae",
+            "passedAt": "2026-12-21T08:41:23.223788Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+    "68878913-a88e-5ff2-84ff-290d47629067": "Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen",
+    "4603a52f-da4a-5b04-8282-0131cc1ee23c": "Positive und negative Eigenwerte anhand der Pivots zählen",
+    "7b43e078-6683-5ea0-aed2-a3f33716de5a": "Abschlussaufgabe · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "c2fc0019-59a7-5882-872b-7ecb5c5ee124": "Eigenwerte durch $cI$ verschieben und allgemeine Matrixsummen untersuchen",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "567c2eec-eb0e-5824-ac06-7fe3a681994f": "Positive Definitheit einer symmetrischen Matrix prüfen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 2.3153,
+    "learnerUsd": 1.2517,
+    "totalUsd": 3.567
+  },
+  "durationSeconds": 461,
+  "startedAt": "2026-12-21T08:34:50.640Z",
+  "finishedAt": "2026-12-21T08:42:31.834Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen\n\nBei diesem Ziel geht es um eine Besonderheit symmetrischer Matrizen, also Matrizen mit $A^{\\mathrm T} = A$. Sie haben immer **reelle Eigenwerte**, und Eigenvektoren zu **verschiedenen** Eigenwerten stehen **senkrecht** aufeinander.\n\nEin Beispiel: $A = \\begin{bmatrix} 7 & 14 \\\\ 14 & 52 \\end{bmatrix}$ hat die Eigenwerte $56$ und $3$. Die zugehörigen Eigenvektoren $(2, 7)$ und $(-7, 2)$ haben das Skalarprodukt $-14 + 14 = 0$. Sie stehen also im rechten Winkel zueinander.\n\n**Was meinst du?** Für eine allgemeine symmetrische $2 \\times 2$-Matrix $A = \\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix}$ lautet die charakteristische Gleichung\n\n$$\\lambda^2 - (a + c)\\lambda + (ac - b^2) = 0.$$\n\nWarum können die Lösungen dieser Gleichung **nie komplex** sein? Ein Tipp: Schau dir die Diskriminante an, also den Ausdruck unter der Wurzel.\n\nSchreib einfach deine Idee auf, auch wenn du unsicher bist. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 14.4
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee: Die Lösungen sind genau dann nicht komplex, wenn die Diskriminante nicht negativ ist. Ich rechne sie mal aus:\n\nD = (a + c)² − 4(ac − b²) = a² + 2ac + c² − 4ac + 4b² = a² − 2ac + c² + 4b² = (a − c)² + 4b².\n\nBeides sind Quadrate, also ist (a − c)² ≥ 0 und 4b² ≥ 0. Dann ist D ≥ 0 und die Wurzel ist reell. Deshalb sind die Eigenwerte immer reell.\n\nIch prüfe das kurz am Beispiel mit a = 7, b = 14, c = 52: D = (7 − 52)² + 4·14² = 2025 + 784 = 2809 = 53². Die Eigenwerte sind (59 ± 53)/2, also 56 und 3. Das passt.\n\nStimmt das so? Und was ist, wenn D = 0 ist, wie sieht die Matrix dann aus?",
+      "coach": [
+        "Ja, das stimmt genau so. Deine Rechnung $D = (a-c)^2 + 4b^2$ ist richtig, und deine Begründung passt: Eine Summe von Quadraten ist nie negativ, also ist die Wurzel reell. Auch die Probe am Beispiel ist korrekt.\n\n**Wann ist $D = 0$?** Eine Summe von zwei nichtnegativen Zahlen ist nur dann null, wenn beide null sind:\n- $(a-c)^2 = 0$, also $a = c$\n- $4b^2 = 0$, also $b = 0$\n\nDann gilt $A = \\begin{bmatrix} a & 0 \\\\ 0 & a \\end{bmatrix} = aI$. Diese Matrix multipliziert **jeden** Vektor mit $a$. Deshalb ist jeder Vektor ungleich null ein Eigenvektor. Du kannst also jedes beliebige orthonormale Paar als Eigenbasis wählen, zum Beispiel $(1,0)$ und $(0,1)$ oder $\\tfrac{1}{\\sqrt2}(1,1)$ und $\\tfrac{1}{\\sqrt2}(1,-1)$.\n\nEin schöner Nebeneffekt: Aus der Wurzel bekommst du auch den Abstand der beiden Eigenwerte, nämlich $\\sqrt{D} = \\sqrt{(a-c)^2+4b^2}$.\n\n**Nächster Schritt: die Orthogonalität.** Angenommen, es gilt $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ und $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ mit $\\lambda_1 \\neq \\lambda_2$, und $A$ ist symmetrisch.\n\nZeige, dass dann $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$ gilt.\n\nEin Tipp für den Einstieg: Fang mit $(A\\mathbf{x})^{\\mathrm T}\\mathbf{y}$ an und rechne diesen Ausdruck auf zwei verschiedene Arten aus. Markiere dabei die Stelle, an der du die Symmetrie benutzt."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 8.2,
+        "learner": 5.4
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das hilft mir. Ich versuche den Beweis.\n\nVoraussetzung: A^T = A, Ax = λ₁x, Ay = λ₂y, λ₁ ≠ λ₂.\n\n**Erste Art:** Ich benutze Ax = λ₁x:\n(Ax)^T y = (λ₁x)^T y = λ₁ x^T y.\n\n**Zweite Art:** Ich benutze die Regel (Ax)^T = x^T A^T:\n(Ax)^T y = x^T A^T y = x^T A y   ← hier benutze ich die Symmetrie A^T = A\n= x^T (λ₂y) = λ₂ x^T y.\n\n**Zusammen:** λ₁ x^T y = λ₂ x^T y, also (λ₁ − λ₂) x^T y = 0.\n\nWeil λ₁ ≠ λ₂ ist, ist λ₁ − λ₂ ≠ 0. Man darf also durch diesen Faktor teilen, und es folgt x^T y = 0. Also stehen x und y senkrecht aufeinander.\n\nProbe am Beispiel: A = [[7, 14],[14, 52]], x = (2, 7) zu λ₁ = 56 und y = (−7, 2) zu λ₂ = 3. Ax = (14 + 98, 28 + 364) = (112, 392) = 56·(2, 7). Das stimmt. Ay = (−49 + 28, −98 + 104) = (−21, 6) = 3·(−7, 2). Das stimmt auch. Und x^T y = −14 + 14 = 0.\n\nStimmt der Beweis so? Und wo genau würde er scheitern, wenn A nicht symmetrisch ist?",
+      "coach": [
+        "Ja, dein Beweis ist vollständig und sauber:\n- Beide Rechenwege sind korrekt.\n- Du hast die Stelle markiert, an der die Symmetrie eingeht.\n- Du hast begründet, warum du durch $\\lambda_1 - \\lambda_2$ teilen darfst.\n\nAuch die Probe am Beispiel stimmt.\n\n**Wo scheitert der Beweis ohne Symmetrie?** Genau an deiner markierten Stelle. Ohne $A^{\\mathrm T} = A$ bleibst du bei $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}\\mathbf{y}$ stehen. Du weißt aber nur, was $A$ mit $\\mathbf{y}$ macht, nicht was $A^{\\mathrm T}$ mit $\\mathbf{y}$ macht. Damit kommst du nicht auf $\\lambda_2\\,\\mathbf{x}^{\\mathrm T}\\mathbf{y}$.\n\nEin Gegenbeispiel ist $A = \\begin{bmatrix} 1 & 1 \\\\ 0 & 2 \\end{bmatrix}$. Ihre Eigenvektoren sind $(1,0)$ zum Eigenwert $1$ und $(1,1)$ zum Eigenwert $2$. Ihr Skalarprodukt ist $1 \\neq 0$, sie stehen also nicht senkrecht aufeinander.\n\n**Letzter Baustein: ein mehrfacher Eigenwert.** Gegeben ist die symmetrische Matrix\n\n$$B = \\begin{bmatrix} 2 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2 \\end{bmatrix}.$$\n\n1. Zeige, dass $\\lambda = 1$ ein Eigenwert ist: Bestimme den Rang von $B - I$ und beschreibe den Eigenraum zu $1$. Welche Dimension hat er?\n2. Bestimme mit der Spur den dritten Eigenwert und einen zugehörigen Eigenvektor. Prüfe, dass dieser Eigenvektor senkrecht auf dem Eigenraum aus Teil 1 steht.\n3. Wähle im Eigenraum zu $1$ zwei Eigenvektoren, die **zueinander orthogonal** sind. Gib anschließend alle drei Eigenvektoren mit Länge $1$ an, also als orthonormale Eigenbasis."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 10.2,
+        "learner": 7.1
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke, das mit dem Gegenbeispiel leuchtet mir ein. Ich bearbeite die Aufgabe allein.\n\n**Teil 1:** \nB − I = [[1,1,1],[1,1,1],[1,1,1]]. Alle Zeilen sind gleich, also ist der Rang 1.\nDer Eigenraum zu 1 ist der Kern von B − I: Lösungen von x₁ + x₂ + x₃ = 0.\nDimension = 3 − Rang = 3 − 1 = 2. Also ist 1 ein Eigenwert (der Kern ist nicht trivial), und der Eigenraum ist eine Ebene.\nEine Basis ist u = (1, −1, 0) und v = (1, 0, −1).\nProbe: B·u = (2−1, 1−2, 1−1) = (1, −1, 0) = 1·u. Stimmt.\n\n**Teil 2:** \nSpur B = 6. Die Eigenwerte sind 1, 1 und λ₃, also 1 + 1 + λ₃ = 6, daher λ₃ = 4.\nEigenvektor zu 4: B − 4I = [[−2,1,1],[1,−2,1],[1,1,−2]]. Für w = (1,1,1) gilt: B·w = (4,4,4) = 4·w. Stimmt.\nOrthogonalität: w·u = 1 − 1 + 0 = 0 und w·v = 1 + 0 − 1 = 0. Also steht w senkrecht auf der Basis und damit auf dem ganzen Eigenraum zu 1. (Das entspricht genau der Gleichung x₁ + x₂ + x₃ = 0 des Eigenraums.)\nProbe mit Determinante: 1·1·4 = 4. Direkt: det B = 2(4−1) − 1(2−1) + 1(1−2) = 6 − 1 − 1 = 4. Stimmt.\n\n**Teil 3:** \nu = (1, −1, 0) und v = (1, 0, −1) sind nicht orthogonal: u·v = 1 ≠ 0. Ich mache v orthogonal zu u (Gram-Schmidt):\nv' = v − (v·u)/(u·u) · u = (1, 0, −1) − (1/2)(1, −1, 0) = (1/2, 1/2, −1).\nZur Vereinfachung nehme ich v'' = (1, 1, −2).\nPrüfung: u·v'' = 1 − 1 + 0 = 0. v''·(1,1,1) = 1 + 1 − 2 = 0. Summe der Komponenten = 0, also liegt v'' im Eigenraum. B·v'' = (2+1−2, 1+2−2, 1+1−4) = (1, 1, −2) = 1·v''. Stimmt.\n\nLängen: |u| = √2, |v''| = √(1+1+4) = √6, |w| = √3.\n\nOrthonormale Eigenbasis:\n- q₁ = (1/√2)(1, −1, 0) zu λ = 1\n- q₂ = (1/√6)(1, 1, −2) zu λ = 1\n- q₃ = (1/√3)(1, 1, 1) zu λ = 4\n\nAlle drei paarweise orthogonal (u·v'' = 0, w·u = 0, w·v'' = 0) und jeweils Länge 1.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Deine Abgabe ist vollständig und durchgehend richtig:\n\n- **Teil 1:** Rang 1, Eigenraum ist die Ebene $x_1+x_2+x_3=0$ der Dimension $2$. Die Begründung über $3 - \\text{Rang}$ stimmt, und die Probe $Bu = u$ ebenfalls.\n- **Teil 2:** Den dritten Eigenwert $4$ hast du sauber über die Spur bestimmt. Die Gegenprobe mit der Determinante war eine schöne Zusatzkontrolle. Du hast auch richtig erkannt, dass $(1,1,1)$ der Normalenvektor der Eigenraum-Ebene ist.\n- **Teil 3:** Genau hier liegt der Kern des mehrfachen Eigenwerts. Du hast gesehen, dass deine erste Basis nicht orthogonal ist, sie mit Gram-Schmidt korrigiert und dabei geprüft, dass der neue Vektor im Eigenraum bleibt. Die orthonormale Eigenbasis $q_1, q_2, q_3$ ist korrekt.\n\nZusammen mit dem Diskriminanten-Argument und dem Orthogonalitätsbeweis hast du alle Teile selbstständig gezeigt. **Dieses Lernziel ist aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes ist eine Lernkarte aus dieser Einheit fällig. Danach geht es weiter mit dem Thema „Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen“. Das passt gut, denn deine Basis $q_1, q_2, q_3$ ist genau die Spalte für Spalte gesuchte Matrix $Q$.\n\nSollen wir weitermachen, oder möchtest du noch Fragen zu diesem Thema stellen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "68878913-a88e-5ff2-84ff-290d47629067",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "68878913-a88e-5ff2-84ff-290d47629067",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 11.9,
+        "learner": 9.7
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe heute noch Zeit und möchte gern weiterlernen. Eine kurze Frage habe ich vorher: Bei Teil 3 habe ich v'' = (1, 1, −2) statt v' = (1/2, 1/2, −1) genommen, weil es einfacher zu rechnen ist. Ist das in Ordnung, weil jedes Vielfache eines Eigenvektors wieder ein Eigenvektor ist? Danach würde ich gern mit dem Thema „Eine symmetrische Matrix als A = QΛQᵀ darstellen“ weitermachen.",
+      "coach": [
+        "Ja, das ist völlig in Ordnung, und deine Begründung stimmt. Aus $Bv' = 1 \\cdot v'$ folgt für jedes $c \\neq 0$:\n\n$$B(cv') = c\\,Bv' = c \\cdot v' \\cdot 1 = 1 \\cdot (cv').$$\n\nAllgemeiner gilt: Der Eigenraum ist ein Unterraum. Er enthält also jedes Vielfache und jede Linearkombination seiner Vektoren, solange das Ergebnis nicht der Nullvektor ist. Auch die Orthogonalität bleibt erhalten, denn $u \\cdot (cv') = c\\,(u \\cdot v') = 0$. Beim Normieren am Ende kommt ohnehin dasselbe heraus: $v'/|v'|$ und $v''/|v''|$ sind derselbe Einheitsvektor.\n\nBevor wir mit dem neuen Thema starten, ist noch **1 Lernkarte** aus dieser Einheit fällig. Die Übung ist jetzt im Kartenfenster geöffnet. Sag einfach Bescheid, wenn du fertig bist. Danach geht es mit $A = Q\\Lambda Q^{\\mathrm T}$ weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "b2960393-9679-56e7-8803-3d3056010a51",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "68878913-a88e-5ff2-84ff-290d47629067",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "68878913-a88e-5ff2-84ff-290d47629067",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 8.3,
+        "learner": 4.1
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Ich möchte jetzt gern mit dem Thema „Eine symmetrische Matrix als A = QΛQᵀ darstellen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen\n\nHier kannst du direkt an deine letzte Aufgabe anknüpfen. Aus dem allgemeinen Diagonalisieren kennst du $A = S\\Lambda S^{-1}$. Bei einer symmetrischen Matrix kannst du die Eigenvektoren orthonormal wählen, so wie deine $q_1, q_2, q_3$. Schreibst du sie als Spalten in eine Matrix $Q$, dann gilt $Q^{-1} = Q^{\\mathrm T}$, und es wird\n\n$$A = Q\\Lambda Q^{\\mathrm T}.$$\n\nDas ist der **Spektralsatz** (auch *Hauptachsensatz*). Spannend wird es, wenn du das Produkt als „Spalten mal Zeilen“ ausschreibst:\n\n$$A = \\lambda_1 q_1 q_1^{\\mathrm T} + \\lambda_2 q_2 q_2^{\\mathrm T} + \\dots + \\lambda_n q_n q_n^{\\mathrm T}.$$\n\nJeder Summand $q_i q_i^{\\mathrm T}$ ist die **Projektionsmatrix** auf die Gerade durch $q_i$. Eine symmetrische Matrix ist also eine gewichtete Summe von Projektionen auf zueinander senkrechte Geraden. Die Gewichte sind die Eigenwerte.\n\n**Zum Einstieg eine Frage an dich:** Warum gilt $Q^{-1} = Q^{\\mathrm T}$, wenn die Spalten von $Q$ orthonormal sind? Und was ergibt die Summe $q_1 q_1^{\\mathrm T} + \\dots + q_n q_n^{\\mathrm T}$ aller Projektionen?\n\nSchreib einfach deine Idee auf, auch wenn du unsicher bist. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "68878913-a88e-5ff2-84ff-290d47629067",
+              "frontierGoalIds": [
+                "4603a52f-da4a-5b04-8282-0131cc1ee23c"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "68878913-a88e-5ff2-84ff-290d47629067",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 12,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Idee:\n\n**Warum Q⁻¹ = Qᵀ:** Die Spalten q₁, …, qₙ sind orthonormal, also gilt qᵢᵀqⱼ = 0 für i ≠ j und qᵢᵀqᵢ = 1. Der Eintrag (i, j) von QᵀQ ist genau qᵢᵀqⱼ. Also ist QᵀQ = I. Weil Q quadratisch ist, ist Qᵀ dann die Inverse, also Q⁻¹ = Qᵀ.\n\n**Summe der Projektionen:** Ich vermute, dass q₁q₁ᵀ + … + qₙqₙᵀ = I ist. Das ist QQᵀ, und weil Qᵀ = Q⁻¹ ist, gilt QQᵀ = I. Anschaulich: Für jeden Vektor x ist (Σ qᵢqᵢᵀ)x = Σ (qᵢᵀx) qᵢ, das ist x, geschrieben in der orthonormalen Basis. Die Summe projiziert also auf alle Achsen und setzt x wieder zusammen.\n\nProbe mit n = 2 und q₁ = (1, 0), q₂ = (0, 1): q₁q₁ᵀ = [[1,0],[0,0]] und q₂q₂ᵀ = [[0,0],[0,1]]. Die Summe ist I. Stimmt.\n\nStimmt das so? Ich würde danach gern an meiner Matrix B das Produkt A = λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ + λ₃q₃q₃ᵀ ausrechnen.",
+      "coach": [
+        "Ja, beides stimmt, und deine Begründungen sind sauber:\n- **$Q^{\\mathrm T}Q = I$:** Der Eintrag $(i,j)$ ist $q_i^{\\mathrm T}q_j$. Wegen der Orthonormalität ergibt sich genau die Einheitsmatrix. Weil $Q$ quadratisch ist, ist $Q^{\\mathrm T}$ dann auch die Inverse.\n- **$\\sum q_i q_i^{\\mathrm T} = QQ^{\\mathrm T} = I$:** Richtig. Deine anschauliche Erklärung trifft den Kern: $\\sum (q_i^{\\mathrm T}x)\\,q_i$ zerlegt $x$ in seine Anteile entlang der Achsen und setzt diese Anteile wieder zu $x$ zusammen.\n\nGerne rechnen wir jetzt an deiner Matrix weiter. Zur Erinnerung:\n\n$$B = \\begin{bmatrix} 2 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2 \\end{bmatrix}, \\quad q_1 = \\tfrac{1}{\\sqrt2}(1,-1,0),\\; q_2 = \\tfrac{1}{\\sqrt6}(1,1,-2) \\text{ zu } \\lambda = 1,\\quad q_3 = \\tfrac{1}{\\sqrt3}(1,1,1) \\text{ zu } \\lambda = 4.$$\n\n**Aufgabe:**\n1. Schreib $Q$ und $\\Lambda$ explizit auf, sodass $B = Q\\Lambda Q^{\\mathrm T}$ gilt.\n2. Berechne die drei Projektionsmatrizen $P_i = q_i q_i^{\\mathrm T}$.\n3. Bestätige, dass $1\\cdot P_1 + 1\\cdot P_2 + 4\\cdot P_3 = B$ gilt.\n4. Kontrolliere an einer der Matrizen, dass $P_i^2 = P_i$ gilt. Zeig außerdem an einem Paar, dass $P_iP_j = 0$ für $i \\neq j$ gilt.\n\nEin kleiner Denkanstoß, den du nutzen kannst, aber nicht musst: Gibt es eine Abkürzung für $P_1 + P_2$, wenn du $P_3$ schon kennst?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "68878913-a88e-5ff2-84ff-290d47629067",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 9.2,
+        "learner": 6.4
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich rechne alles an meiner Matrix B.\n\n**1. Q und Λ**\n\nQ hat die Spalten q₁, q₂, q₃:\n\nQ = [[1/√2, 1/√6, 1/√3], [−1/√2, 1/√6, 1/√3], [0, −2/√6, 1/√3]], Λ = diag(1, 1, 4).\n\nDann ist B = QΛQᵀ, weil die Spalten von Q orthonormale Eigenvektoren zu 1, 1, 4 sind.\n\n**2. Projektionsmatrizen**\n\n- P₁ = q₁q₁ᵀ = ½·[[1, −1, 0], [−1, 1, 0], [0, 0, 0]]\n- P₂ = q₂q₂ᵀ = ⅙·[[1, 1, −2], [1, 1, −2], [−2, −2, 4]]\n- P₃ = q₃q₃ᵀ = ⅓·[[1, 1, 1], [1, 1, 1], [1, 1, 1]]\n\nProbe: Die Spur jeder Matrix ist 1 (P₁: ½+½, P₂: (1+1+4)/6, P₃: 3·⅓). Das passt zu Projektionen auf eine Gerade.\n\n**3. Summe**\n\nIch nutze die Abkürzung: Aus P₁ + P₂ + P₃ = I folgt P₁ + P₂ = I − P₃. Dann ist\n\n1·P₁ + 1·P₂ + 4·P₃ = (I − P₃) + 4P₃ = I + 3P₃ = I + [[1,1,1],[1,1,1],[1,1,1]] = [[2,1,1],[1,2,1],[1,1,2]] = B. ✓\n\nIch prüfe die Abkürzung an einigen Einträgen von P₁ + P₂:\n- Eintrag (1,1): ½ + ⅙ = ⅔, und (I − P₃)₁₁ = 1 − ⅓ = ⅔. ✓\n- Eintrag (1,2): −½ + ⅙ = −⅓, und (I − P₃)₁₂ = −⅓. ✓\n- Eintrag (3,3): 4/6 = ⅔, und 1 − ⅓ = ⅔. ✓\n\n**4. P² = P und PᵢPⱼ = 0**\n\nIch setze M = [[1,−1,0],[−1,1,0],[0,0,0]], also P₁ = ½M. Dann ist M² = [[2,−2,0],[−2,2,0],[0,0,0]] = 2M. Daraus folgt P₁² = ¼·2M = ½M = P₁. ✓\n\nFür P₁P₃ gilt: P₁P₃ = ½·⅓·M·J, wobei J die Matrix aus lauter Einsen ist. Jede Zeile von M hat die Zeilensumme 0, also ist MJ = 0 und damit P₁P₃ = 0. ✓\n\nAllgemein gilt PᵢPⱼ = qᵢ(qᵢᵀqⱼ)qⱼᵀ = 0 für i ≠ j, und PᵢPᵢ = qᵢ(qᵢᵀqᵢ)qᵢᵀ = Pᵢ. Das ist dieselbe Orthonormalität wie vorher.\n\nStimmt das so? Mir fällt auf, dass B = I + 3P₃ ist, weil der Eigenwert 1 doppelt vorkommt. Heißt das, dass man bei einem mehrfachen Eigenwert gar nicht mehr zwei einzelne Projektionen braucht, sondern nur eine Projektion auf den ganzen Eigenraum?",
+      "coach": [
+        "Ja, alles stimmt. Deine Abkürzung $P_1 + P_2 = I - P_3$ war genau die, die ich meinte. Die Probe über die Spur und das allgemeine Argument $P_iP_j = q_i(q_i^{\\mathrm T}q_j)q_j^{\\mathrm T}$ sind sehr elegant.\n\n**Zu deiner Beobachtung:** Ja, genau so ist es. $P_1 + P_2 = I - P_3$ ist die Projektion auf die ganze Ebene $x_1+x_2+x_3=0$, also auf den Eigenraum zu $1$. Dabei ist es egal, welche orthonormale Basis du in dieser Ebene wählst: Jede Wahl liefert dieselbe Summe $I - P_3$. Deshalb kannst du allgemein schreiben:\n\n$$A = \\sum_{\\text{verschiedene } \\lambda} \\lambda \\cdot P_\\lambda,$$\n\nwobei $P_\\lambda$ die Projektion auf den gesamten Eigenraum ist. Für $B$ heißt das: $B = 1\\cdot(I - P_3) + 4\\cdot P_3$.\n\n**Jetzt umgekehrt: konstruieren statt zerlegen.** Bisher hattest du immer eine Matrix gegeben. Jetzt gibst du die Eigenwerte und Eigenvektoren vor und baust die Matrix daraus.\n\nGesucht ist die symmetrische $2\\times 2$-Matrix $A$ mit\n- dem Eigenwert $6$ auf der Geraden durch $(1, 2)$ und\n- dem Eigenwert $1$ auf der Geraden durch $(2, -1)$.\n\n1. Prüfe kurz, dass die beiden Richtungen orthogonal sind.\n2. Konstruiere $A$ ohne eine Matrix zu invertieren, als gewichtete Summe von Projektionen.\n3. Kontrolliere dein Ergebnis: Ist $A$ symmetrisch? Gilt $A(1,2) = 6\\,(1,2)$ und $A(2,-1) = 1\\cdot(2,-1)$?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "68878913-a88e-5ff2-84ff-290d47629067",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 12.7
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich rechne die Aufgabe allein.\n\n**1. Orthogonalität**\n\n(1, 2)·(2, −1) = 2 − 2 = 0. Die Richtungen sind orthogonal.\n\n**2. Konstruktion mit Projektionen**\n\nLängen: |(1,2)|² = 5 und |(2,−1)|² = 5.\n\nP₁ = (1/5)·[[1,2],[2,4]] (Projektion auf die Gerade durch (1,2))\nP₂ = (1/5)·[[4,−2],[−2,1]] (Projektion auf die Gerade durch (2,−1))\n\nProbe: P₁ + P₂ = (1/5)·[[5,0],[0,5]] = I. ✓\n\nA = 6·P₁ + 1·P₂ = (1/5)·[[6,12],[12,24]] + (1/5)·[[4,−2],[−2,1]] = (1/5)·[[10,10],[10,25]] = [[2,2],[2,5]].\n\nAbkürzung: A = I + 5·P₁ = [[1,0],[0,1]] + [[1,2],[2,4]] = [[2,2],[2,5]]. Das ist dasselbe Ergebnis. ✓\n\n**3. Kontrolle**\n\n- Symmetrisch: Die Einträge (1,2) und (2,1) sind beide 2. ✓\n- A(1,2) = (2 + 4, 2 + 10) = (6, 12) = 6·(1,2). ✓\n- A(2,−1) = (4 − 2, 4 − 5) = (2, −1) = 1·(2,−1). ✓\n- Spur: 2 + 5 = 7 = 6 + 1. Determinante: 10 − 4 = 6 = 6·1. ✓\n\nStimmt das so? Ich möchte danach gern verstehen, warum man bei dieser Konstruktion immer eine symmetrische Matrix bekommt. Ich vermute, es liegt daran, dass jedes Pᵢ = qᵢqᵢᵀ symmetrisch ist, weil (qqᵀ)ᵀ = qqᵀ gilt, und eine Summe symmetrischer Matrizen wieder symmetrisch ist.",
+      "coach": [
+        "Ja, alles stimmt. Deine Konstruktion ist korrekt, und du hast sie sogar auf zwei Wegen bestätigt: einmal über die volle Summe und einmal mit der Abkürzung $I + 5P_1$. Die Kontrollen über Eigenvektoren, Spur und Determinante passen ebenfalls.\n\n**Zu deiner Vermutung:** Genau richtig. Es gilt $(qq^{\\mathrm T})^{\\mathrm T} = (q^{\\mathrm T})^{\\mathrm T}q^{\\mathrm T} = qq^{\\mathrm T}$. Ein reelles Vielfaches $\\lambda P$ einer symmetrischen Matrix und eine Summe symmetrischer Matrizen sind wieder symmetrisch. In Matrixform sieht man es genauso schnell:\n\n$$(Q\\Lambda Q^{\\mathrm T})^{\\mathrm T} = Q\\Lambda^{\\mathrm T}Q^{\\mathrm T} = Q\\Lambda Q^{\\mathrm T},$$\n\ndenn eine Diagonalmatrix ist ihre eigene Transponierte. Der Spektralsatz gilt also in beide Richtungen: Jede symmetrische Matrix hat die Form $Q\\Lambda Q^{\\mathrm T}$, und jede Matrix dieser Form ist symmetrisch.\n\nDamit hast du alle Teile selbst gezeigt:\n- die Darstellung $B = Q\\Lambda Q^{\\mathrm T}$,\n- die Zerlegung in gewichtete Projektionen auf senkrechte Geraden,\n- die Konstruktion einer Matrix aus vorgegebenen Eigenwerten und Eigenvektoren.\n\n**Dieses Lernziel ist aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes ist wieder **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema „Positive und negative Eigenwerte anhand der Pivots zählen“.\n\nSollen wir weitermachen, oder möchtest du noch Fragen zu diesem Thema stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "68878913-a88e-5ff2-84ff-290d47629067",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.4,
+        "learner": 6.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, danke für die starke Arbeit heute! Deine beiden Lernziele sind gespeichert. Wenn du wieder einsteigen möchtest, startest du auf skillpilot.com einfach erneut mit „Lernen starten“. Bis zum nächsten Mal!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.6
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Bevor es mit deinem Lernziel weitergeht: In dieser Einheit ist gerade **1 Lernkarte** fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben.\n\nSchreib mir einfach, wenn du fertig bist. Danach geht es mit deinem aktiven Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "b2960393-9679-56e7-8803-3d3056010a51",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.6
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Ich möchte jetzt gern mit dem Thema „Positive und negative Eigenwerte anhand der Pivots zählen\" weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Positive und negative Eigenwerte anhand der Pivots zählen\n\n**Worum es geht:** Bei einer symmetrischen Matrix kannst du ablesen, wie viele Eigenwerte positiv und wie viele negativ sind, ohne die Eigenwerte auszurechnen. Dafür reicht die Elimination.\n\n**Die Regel:** Für eine symmetrische $n \\times n$-Matrix gilt: Wenn die Elimination **ohne Zeilentausch** auskommt und **$n$ Pivots ungleich null** liefert, dann\n\n- ist die Anzahl positiver Pivots gleich der Anzahl positiver Eigenwerte,\n- ist die Anzahl negativer Pivots gleich der Anzahl negativer Eigenwerte,\n- ist $0$ kein Eigenwert, weil $\\det A$ das Produkt der Pivots ist.\n\nDie Pivots und die Eigenwerte selbst sind dabei im Allgemeinen verschieden. Gleich sind nur die Anzahlen nach Vorzeichen und das Produkt $\\det A$.\n\n**Der Trick mit der Verschiebung:** $A - cI$ hat die Eigenwerte $\\lambda - c$. Die positiven Pivots von $A - cI$ zählen also, wie viele Eigenwerte von $A$ **größer als $c$** sind.\n\n**Kurzes Beispiel:** $A = \\begin{bmatrix} 3 & 1 \\\\ 1 & -1 \\end{bmatrix}$ hat die Pivots $3$ und $-1 - \\tfrac{1}{3} = -\\tfrac{4}{3}$. Also hat $A$ einen positiven und einen negativen Eigenwert.\n\n---\n\n**Deine erste Aufgabe:**\n\n$$A = \\begin{bmatrix} 1 & 2 & 0 \\\\ 2 & 1 & 1 \\\\ 0 & 1 & 2 \\end{bmatrix}$$\n\n1. Bestimme die Pivots von $A$ (ohne Zeilentausch).\n2. Wie viele Eigenwerte von $A$ sind positiv, wie viele negativ? Kann $0$ ein Eigenwert sein? Begründe kurz.\n\nSchreib mir deinen Rechenweg. Wenn du irgendwo hängst, frag einfach nach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 13.8,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Pivots (ohne Zeilentausch)**\n\n- Pivot 1: a₁₁ = 1.\n- Zeile 2 − 2·Zeile 1: (2, 1, 1) − (2, 4, 0) = (0, −3, 1). Pivot 2 = −3.\n- Zeile 3 hat in Spalte 1 schon eine 0, also ist l₃₁ = 0. Der Multiplikator in Spalte 2 ist l₃₂ = 1/(−3) = −1/3.\n- Zeile 3 + (1/3)·(neue Zeile 2): (0, 1, 2) + (0, −1, 1/3) = (0, 0, 7/3). Pivot 3 = 7/3.\n\nDie Pivots sind also 1, −3 und 7/3.\n\n**Probe mit der Determinante:** Das Produkt der Pivots ist 1·(−3)·(7/3) = −7. Direkt nach der ersten Zeile entwickelt: det A = 1·(2·1 − 1·1) − 2·(2·2 − 1·0) + 0 = 1 − 8 = −7. ✓\n\n**2. Vorzeichen der Eigenwerte**\n\n- Es gibt zwei positive Pivots (1 und 7/3) und einen negativen Pivot (−3). Die Elimination kam ohne Zeilentausch aus. Also hat A **2 positive und 1 negativen Eigenwert**.\n- **0 ist kein Eigenwert**, denn det A = −7 ≠ 0. Das Produkt der drei Eigenwerte ist ebenfalls −7. Das passt zu einem negativen Eigenwert und zwei positiven.\n\nKurze Plausibilitätsprobe: Die Spur ist 1 + 1 + 2 = 4, und die Summe der Eigenwerte muss 4 sein. Das ist mit zwei positiven und einem negativen Eigenwert gut möglich.\n\nStimmt das so? Ich möchte danach gern mit der Verschiebung A − cI ausprobieren, wie viele Eigenwerte größer als c = 1 sind.",
+      "coach": [
+        "Ja, das stimmt alles. Du hast die Elimination sauber durchgeführt und die Pivots $1$, $-3$ und $\\tfrac{7}{3}$ korrekt bestimmt. Die Probe über die Determinante war eine gute Idee, und auch die Begründung ist vollständig: kein Zeilentausch, drei Pivots ungleich null, also 2 positive und 1 negativer Eigenwert, und $0$ ist kein Eigenwert. Die Kontrolle über die Spur ist ebenfalls passend.\n\nDamit ist **diese Aufgabe** gelöst. Zum Lernziel gehört aber noch mehr, vor allem die Verschiebung. Dein Vorschlag mit $c = 1$ passt also gut.\n\n---\n\n**Aufgabe 2:** Für dieselbe Matrix\n\n$$A = \\begin{bmatrix} 1 & 2 & 0 \\\\ 2 & 1 & 1 \\\\ 0 & 1 & 2 \\end{bmatrix}$$\n\n1. Stelle $A - I$ auf und versuche, die Pivots ohne Zeilentausch zu bestimmen. Was fällt dir auf? Darfst du die Regel hier direkt anwenden?\n2. Findest du einen erlaubten Weg, trotzdem zu zählen, wie viele Eigenwerte von $A$ größer als $1$ sind? Begründe, warum dein Weg die Eigenwerte nicht verändert.\n3. Fasse zusammen: Wie viele Eigenwerte von $A$ liegen unter $0$, wie viele zwischen $0$ und $1$ und wie viele über $1$? Ist $1$ selbst ein Eigenwert?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 8.7
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. A − I und die Pivots**\n\nA − I = [[0, 2, 0], [2, 0, 1], [0, 1, 1]].\n\nDer erste Pivot wäre 0. Ich kann also nicht mit Zeile 1 eliminieren, und die Regel gilt so nicht direkt, weil ein Zeilentausch nötig wäre. Ein normaler Zeilentausch würde die Matrix außerdem unsymmetrisch machen und die Eigenwerte verändern.\n\n**2. Erlaubter Weg: symmetrisch vertauschen**\n\nIch vertausche Zeile und Spalte 1 mit Zeile und Spalte 3, also M' = PᵀMP mit der Permutationsmatrix P. Dabei ist M = A − I.\n\nM' = [[1, 1, 0], [1, 0, 2], [0, 2, 0]].\n\nWarum das die Eigenwerte nicht ändert: P ist orthogonal, also Pᵀ = P⁻¹. Damit ist PᵀMP ähnlich zu M und hat dieselben Eigenwerte. Außerdem bleibt die Matrix symmetrisch, denn (PᵀMP)ᵀ = PᵀMᵀP = PᵀMP.\n\nElimination an M':\n- Pivot 1 = 1.\n- Zeile 2 − Zeile 1: (0, −1, 2). Pivot 2 = −1.\n- Zeile 3 + 2·(neue Zeile 2): (0, 2, 0) + (0, −2, 4) = (0, 0, 4). Pivot 3 = 4.\n\nDie Pivots sind 1, −1 und 4.\n\nProbe: Das Produkt ist 1·(−1)·4 = −4. Direkt ist det(A − I) = 0 − 2·(2·1 − 1·0) + 0 = −4. ✓\n\nAlso hat A − I zwei positive und einen negativen Eigenwert, und 0 ist kein Eigenwert von A − I. Die Eigenwerte von A − I sind λ − 1. Daraus folgt:\n- Zwei Eigenwerte von A sind größer als 1.\n- Ein Eigenwert von A ist kleiner als 1.\n- 1 ist kein Eigenwert von A, denn det(A − I) = −4 ≠ 0.\n\n**3. Zusammenfassung**\n\nAus Aufgabe 1 hat A einen negativen und zwei positive Eigenwerte. Davon sind zwei größer als 1, und einer ist kleiner als 1. Der Eigenwert kleiner als 1 muss der negative sein. Denn wären beide positiven größer als 1, könnte kein positiver Eigenwert unter 1 liegen.\n\n- Unter 0: 1 Eigenwert\n- Zwischen 0 und 1: 0 Eigenwerte\n- Über 1: 2 Eigenwerte\n- 1 ist kein Eigenwert.\n\nPlausibilitätsprobe: Die Spur ist 4. Mit einem negativen Eigenwert λ₁ muss also λ₂ + λ₃ > 4 sein, und beide sind über 1. Das passt. Das Produkt ist (negativ)·(positiv)·(positiv) = −7, also negativ. Auch das passt.\n\nStimmt das so? Ich würde danach gern verstehen, warum die Anzahl der positiven Pivots wirklich die Anzahl der positiven Eigenwerte ergibt, obwohl Pivots und Eigenwerte verschiedene Zahlen sind.",
+      "coach": [
+        "Ja, auch das stimmt vollständig. Besonders gut:\n\n- Du hast erkannt, dass die $0$ an der ersten Pivotposition den direkten Rechenweg blockiert und dass ein einfacher Zeilentausch nicht erlaubt ist.\n- Die gemeinsame Vertauschung von Zeilen und Spalten mit $P^{\\mathsf T} M P$ hast du richtig begründet: Ähnlichkeit erhält die Eigenwerte, Transponieren zeigt die Symmetrie.\n- Die Pivots $1$, $-1$, $4$ sind korrekt. Die Übersetzung über $\\lambda - 1$ und die Zusammenfassung „1 unter 0, keiner zwischen 0 und 1, 2 über 1“ sind sauber hergeleitet.\n\n**Diese Aufgabe** ist damit erledigt.\n\n---\n\n**Zu deiner Frage: Warum stimmen die Anzahlen überein?**\n\nOhne Zeilentausch lässt sich eine symmetrische Matrix schreiben als $A = LDL^{\\mathsf T}$. Dabei hat $L$ Einsen auf der Diagonalen, und $D$ enthält die Pivots. Die Idee für den allgemeinen Fall:\n\n- Ersetze $L$ schrittweise durch die Einheitsmatrix, zum Beispiel mit $L_t$, das die Einträge unterhalb der Diagonalen mit $t$ multipliziert, wobei $t$ von $1$ nach $0$ läuft.\n- Jede Matrix $L_t D L_t^{\\mathsf T}$ ist symmetrisch und hat die Determinante $\\det D \\neq 0$. Ihre Eigenwerte sind also reell und **nie gleich null**.\n- Die Eigenwerte ändern sich stetig. Weil sie nie durch $0$ laufen können, wechselt keiner sein Vorzeichen.\n- Bei $t = 0$ ist die Matrix einfach $D$, und ihre Eigenwerte sind die Pivots selbst.\n\nDie **Anzahlen** der Vorzeichen bleiben also auf dem ganzen Weg erhalten, die Zahlenwerte aber nicht. Die allgemeine Aussage darfst du ohne Beweis verwenden. Den Fall $2 \\times 2$ beweist du jetzt selbst, und dafür brauchst du nur Determinante und Spur.\n\n---\n\n**Aufgabe 3: Beweis für $2 \\times 2$**\n\nSei $A = \\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix}$ mit $a \\neq 0$ und den Eigenwerten $\\lambda_1, \\lambda_2$.\n\n1. Bestimme die beiden Diagonaleinträge nach der Elimination und ihr Produkt.\n2. Zeige: Gilt $\\det A < 0$, sind genau ein Pivot und genau ein Eigenwert negativ.\n3. Zeige: Gilt $\\det A > 0$, haben beide Pivots und beide Eigenwerte dasselbe Vorzeichen, nämlich das von $a$. *Tipp: Was folgt aus $ac > b^2$ für das Vorzeichen von $c$?*\n4. Was passiert bei $\\det A = 0$? Wie viele Pivots gibt es, welche Eigenwerte hat $A$ und welches Vorzeichen hat der Eigenwert ungleich null? Stimmen die Anzahlen nach Vorzeichen auch hier überein?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 15.6,
+        "learner": 14.3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Allgemein:** A = [[a, b], [b, c]] mit a ≠ 0. Die Eigenwerte λ₁, λ₂ sind reell, weil A symmetrisch ist. Es gilt λ₁ + λ₂ = a + c (Spur) und λ₁λ₂ = ac − b² = det A.\n\n**1. Elimination**\n\nZeile 2 − (b/a)·Zeile 1 ergibt (0, c − b²/a).\n\n- Pivot 1 = a\n- Pivot 2 = c − b²/a = (ac − b²)/a = det A / a\n- Produkt der Pivots = a · det A / a = det A\n\n**2. Fall det A < 0**\n\n- Pivots: Ihr Produkt ist det A < 0. Also haben sie verschiedene Vorzeichen, und genau ein Pivot ist negativ.\n- Eigenwerte: Auch λ₁λ₂ = det A < 0. Die beiden reellen Zahlen haben verschiedene Vorzeichen, also ist genau ein Eigenwert negativ.\n- Die Anzahlen stimmen überein: 1 positiv, 1 negativ.\n\n**3. Fall det A > 0**\n\nAus ac − b² > 0 folgt ac > b² ≥ 0, also ac > 0. Damit hat c dasselbe Vorzeichen wie a.\n\n- Pivots: Pivot 1 = a. Pivot 2 = det A / a hat wegen det A > 0 ebenfalls das Vorzeichen von a.\n- Eigenwerte: Aus λ₁λ₂ > 0 folgt, dass beide dasselbe Vorzeichen haben. Die Spur a + c hat das Vorzeichen von a, weil a und c es haben. Die Summe der beiden Eigenwerte hat also das Vorzeichen von a, und damit haben auch beide Eigenwerte dieses Vorzeichen.\n- Beide Pivots und beide Eigenwerte haben das Vorzeichen von a. Die Anzahlen stimmen überein.\n\n**4. Fall det A = 0**\n\n- Pivots: Pivot 1 = a ≠ 0 und Pivot 2 = det A / a = 0. Es gibt also nur einen Pivot ungleich null (Rang 1). Die Regel mit n Pivots gilt hier nicht mehr direkt.\n- Eigenwerte: Aus λ₁λ₂ = 0 ist ein Eigenwert 0. Der andere ist gleich der Spur, also a + c. Wegen det A = 0 ist c = b²/a, also a + c = a + b²/a = (a² + b²)/a. Da a² + b² > 0 ist, hat dieser Eigenwert das Vorzeichen von a.\n- Vergleich: Der einzige Pivot ungleich null (a) und der einzige Eigenwert ungleich null haben dasselbe Vorzeichen. Die Anzahlen positiver und negativer Pivots stimmen also mit denen der Eigenwerte überein. Auch die Anzahl der Nullen stimmt: 1 Pivot gleich 0 und 1 Eigenwert gleich 0.\n\n**Probe an Beispielen**\n\n- A = [[3, 1], [1, −1]]: Pivots 3 und −4/3, det = −4 < 0. Die Eigenwerte sind 1 ± √5, also einer positiv und einer negativ. ✓\n- A = [[1, 1], [1, 1]]: Pivots 1 und 0, Eigenwerte 2 und 0. ✓\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Das ist ein vollständiger und sauberer Beweis. Alle vier Teile stimmen:\n\n- **Elimination:** Die Pivots $a$ und $\\tfrac{\\det A}{a}$ hast du richtig bestimmt, und ihr Produkt ist $\\det A$.\n- **$\\det A < 0$:** Du argumentierst über das Produkt, und zwar getrennt für Pivots und für Eigenwerte. Das ist korrekt.\n- **$\\det A > 0$:** Der entscheidende Schritt $ac > b^2 \\ge 0 \\Rightarrow$ „$c$ hat das Vorzeichen von $a$“ ist da. Über die Spur folgt dann, dass beide Eigenwerte dieses Vorzeichen haben.\n- **$\\det A = 0$:** Der zweite Pivot fehlt, ein Eigenwert ist $0$, und der andere ist $\\tfrac{a^2+b^2}{a}$ mit dem Vorzeichen von $a$. Gut ist auch, dass du ausdrücklich gesagt hast, dass die Regel mit $n$ Pivots hier nicht direkt gilt.\n\nDie beiden Beispiele zur Probe passen ebenfalls.\n\n**Diese Aufgabe** ist damit gelöst. Zum Lernziel fehlt nur noch ein Punkt: **Warum ist die Symmetrie entscheidend?** In deinem Beweis hast du sie benutzt, nämlich für reelle Eigenwerte und für den gleichen Eintrag $b$ oben rechts und unten links. Jetzt sollst du zeigen, was ohne Symmetrie schiefgeht.\n\n---\n\n**Aufgabe 4: Ein Gegenbeispiel ohne Symmetrie**\n\n1. Konstruiere selbst eine **nicht symmetrische** $2 \\times 2$-Matrix, deren beide Pivots (ohne Zeilentausch) **positiv** sind, deren beide Eigenwerte aber **reell und negativ** sind.\n   *Tipp: Leg die gewünschten Pivots $d_1, d_2$ fest und wähle die zweite Zeile so, dass nach Abzug von $m$-mal der ersten Zeile genau $d_2$ übrig bleibt.*\n2. Weise mit Spur, Determinante und Diskriminante nach, dass die Eigenwerte wirklich reell und beide negativ sind.\n3. Erkläre in ein bis zwei Sätzen, warum negative Spur und positive Determinante allein noch **nicht** reichen."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 10.8,
+        "learner": 14.1
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**Aufgabe 4**\n\n**1. Konstruktion**\n\nIch wähle a = 1 als ersten Pivot und die Matrix A = [[1, b], [c, d]].\nDer zweite Pivot ist d − c·b. Er soll positiv sein, also d > bc.\nDie Spur 1 + d soll negativ sein, also d < −1.\nDie Diskriminante ist (1 − d)² + 4bc. Sie soll ≥ 0 sein, also bc ≥ −(1 − d)²/4.\n\nIch nehme d = −5. Dann muss −9 ≤ bc < −5 gelten, und ich wähle bc = −6 mit b = 6 und c = −1:\n\nA = [[1, 6], [−1, −5]]\n\nDie Matrix ist nicht symmetrisch, denn 6 ≠ −1.\n\nElimination: Zeile 2 − (−1)·Zeile 1 = (−1, −5) + (1, 6) = (0, 1).\nDie Pivots sind 1 und 1, beide positiv.\n\n**2. Eigenwerte**\n\n- Spur = 1 + (−5) = −4\n- Determinante = 1·(−5) − 6·(−1) = −5 + 6 = 1. Das ist auch das Produkt der Pivots. ✓\n- Charakteristische Gleichung: λ² + 4λ + 1 = 0\n- Diskriminante: 16 − 4 = 12 > 0, also sind die Eigenwerte reell.\n- λ = (−4 ± √12)/2 = −2 ± √3, also ≈ −0,27 und ≈ −3,73.\n\nBeide Eigenwerte sind negativ. Das sieht man auch daran, dass ihr Produkt 1 > 0 ist (gleiches Vorzeichen) und ihre Summe −4 < 0.\n\nProbe: Für λ = −2 + √3 gilt λ² + 4λ + 1 = (4 − 4√3 + 3) + (−8 + 4√3) + 1 = 0. ✓\n\n**3. Warum Spur und Determinante allein nicht reichen**\n\nNegative Spur und positive Determinante garantieren nur, dass der Realteil der Eigenwerte negativ ist. Reell sind die Eigenwerte erst, wenn die Diskriminante ≥ 0 ist. Bei einer nicht symmetrischen Matrix kann sie negativ sein, zum Beispiel bei [[1, 10], [−1, −3]] mit Spur −2, Determinante 7 und Diskriminante −24. Dann sind die Eigenwerte komplex.\n\nBei symmetrischen Matrizen ist die Diskriminante (a − c)² + 4b² immer ≥ 0. Außerdem sind Pivots und Eigenwerte nur dort über die Zerlegung A = LDLᵀ so verbunden, dass die Vorzeichenanzahlen übereinstimmen. Hier sind beide Pivots positiv, beide Eigenwerte aber negativ.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Sehr stark. Deine Konstruktion war systematisch: Du hast die Bedingungen an Pivot, Spur und Diskriminante zuerst als Ungleichungen aufgestellt und dann gezielt $bc = -6$ gewählt. Die Matrix $\\begin{bmatrix} 1 & 6 \\\\ -1 & -5 \\end{bmatrix}$ hat zwei positive Pivots, aber die Eigenwerte $-2 \\pm \\sqrt{3}$, beide reell und negativ. Mit $\\begin{bmatrix} 1 & 10 \\\\ -1 & -3 \\end{bmatrix}$ hast du außerdem gezeigt, dass negative Spur und positive Determinante auch komplexe Eigenwerte zulassen. Dazu kam der Hinweis, dass bei symmetrischen Matrizen $(a-c)^2 + 4b^2 \\ge 0$ immer gilt. Das trifft genau den Punkt.\n\nInsgesamt hast du alles selbstständig gezeigt, was zu diesem Lernziel gehört:\n- Eigenwerte nach Vorzeichen über die Pivots zählen\n- über $A - cI$ zählen, wie viele Eigenwerte über einer Schwelle liegen, auch wenn eine $0$ an der Pivotposition eine symmetrische Umordnung nötig macht\n- den Fall $2 \\times 2$ beweisen, mit allen drei Fällen für $\\det A$\n- erklären, warum die Symmetrie entscheidend ist\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**: **„Positive und negative Eigenwerte anhand der Pivots zählen“** ist als gelernt gespeichert. 🎉\n\nAls Nächstes ist in dieser Einheit wieder **1 Lernkarte** fällig. Danach folgt die **Abschlussaufgabe · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen**.\n\nMöchtest du so weitermachen, oder hast du vorher noch Fragen zum Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "7b43e078-6683-5ea0-aed2-a3f33716de5a"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 13.8
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe heute noch Zeit und möchte gern weiterlernen. Ich mache gern die Lernkarte und danach die Abschlussaufgabe „Symmetrische Matrizen, QΛQᵀ und Pivotvorzeichen“.",
+      "coach": [
+        "Gerne! Zuerst ist **1 Lernkarte** dieser Einheit fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben.\n\nSchreib mir einfach, wenn du fertig bist. Dann starten wir die Abschlussaufgabe."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "b2960393-9679-56e7-8803-3d3056010a51",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 8,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 3.6,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Ich möchte jetzt gern mit der Abschlussaufgabe „Symmetrische Matrizen, QΛQᵀ und Pivotvorzeichen\" weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n\nDiese Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie **einmal komplett** ab. Vorher prüfe oder bespreche ich keine Teile und gebe keine Hinweise. Es gibt keine Zeitvorgabe. Insgesamt sind **15 Punkte** erreichbar.\n\n---\n\n**1.** Zeige, dass jede reelle symmetrische Matrix $\\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix}$ reelle Eigenwerte hat. Für welche $a$, $b$ und $c$ fallen die beiden Eigenwerte zusammen?\n\nSei $A$ reell und symmetrisch. Es gelte $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ und $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ für die Vektoren $\\mathbf{x}$ und $\\mathbf{y}$ ungleich null und mit $\\lambda_1 \\neq \\lambda_2$. Was folgt aus der Symmetrie von $A$ für $\\mathbf{x}^{\\mathrm T}\\mathbf{y}$? Zeige es.\n\nEine symmetrische $3 \\times 3$-Matrix $C$ hat den Eigenvektor $(1, 4, -4)$ zum Eigenwert $5$ und den Eigenvektor $(4, k, 5)$ zum Eigenwert $-1$. Bestimme $k$. Ihr dritter Eigenwert ist $3$. Finde einen zugehörigen Eigenvektor, ohne $C$ zu kennen.\n\nEine andere symmetrische $3 \\times 3$-Matrix $D$ hat die Eigenwerte $7$, $7$ und $-2$, mit dem Eigenvektor $(3, -1, 3)$ zu $-2$. Gib zwei orthogonale Eigenvektoren von $D$ zu $7$ an und begründe, warum sie Eigenvektoren sind.\n\nKehre nun zur symmetrischen Zweiermatrix zurück. Zeige mit deinen allgemeinen Ergebnissen, dass es immer eine orthonormale Eigenbasis gibt. Wann lassen sich zwei solche Basen ohne gemeinsame Richtung finden? Beweise eine notwendige und hinreichende Bedingung an $a$, $b$ und $c$. Kläre dabei auch, wie frei sich die Eigenbasis in diesem Fall wählen lässt. Ein bloßer Vorzeichenwechsel oder Tausch der Basisvektoren ändert die Richtungen nicht.\n\n**2.** Sei $S = \\begin{bmatrix} 5 & 10 \\\\ 10 & 26 \\end{bmatrix}$. Schreibe $S = Q\\Lambda Q^{\\mathrm T}$ mit einer orthogonalen Matrix $Q$.\n\nGehe dann von $A = Q\\Lambda Q^{\\mathrm T}$ für eine beliebige reelle symmetrische $2 \\times 2$-Matrix $A$ aus, mit den Eigenvektoren $\\mathbf{q}_1$ und $\\mathbf{q}_2$ der Länge eins in den Spalten von $Q$. Leite her, wie sich $A$ aus ihren Eigenwerten und den Projektionsmatrizen auf die Geraden durch $\\mathbf{q}_1$ und $\\mathbf{q}_2$ zusammensetzt.\n\nGib für $S$ die beiden Projektionsmatrizen $P_1$ und $P_2$ mit ihren Koeffizienten an und prüfe $P_1 + P_2 = I$ und $P_1P_2 = 0$.\n\nBestimme ohne Elimination und ohne die Formel für die Inverse einer $2 \\times 2$-Matrix die Inverse $S^{-1}$ aus denselben $P_1$ und $P_2$ und begründe.\n\nKonstruiere aus der Wirkung auf die beiden Eigenrichtungen oder mit Projektoren die symmetrische Matrix mit Eigenwert $6$ auf der Geraden durch $\\mathbf{0}$ und $(1, 5)$ und Eigenwert $-20$ auf der zu ihr senkrechten Geraden durch $\\mathbf{0}$.\n\n**3.** Sei\n\n$$T = \\begin{bmatrix} 1 & 2 & 0 \\\\ 2 & 1 & 3 \\\\ 0 & 3 & 2 \\end{bmatrix}$$\n\nEin Gerät bildet ein Eingangssignal $\\mathbf{x}$ auf $B\\mathbf{x}$ ab, wobei $B=\\frac{1}{2}RTR^{\\mathrm T}$ gilt. Die reelle $3\\times3$-Matrix $R$ ist orthogonal. Ein Einheitsvektor eignet sich als Testsignal, wenn die Ausgabe ein positives Vielfaches des Eingangs ist und eine Länge strikt unter $1$ hat. Wie viele paarweise orthogonale Testsignale sind höchstens möglich? Die Signale dürfen von $R$ abhängen. Begründe den Höchstwert für jedes solche $R$.\n\nZähle dazu anhand der Pivots von $T$ und $T-2I$ die positiven und die negativen Eigenwerte von $T$. Wie viele Eigenwerte von $T$ liegen über $2$, wie viele im offenen Intervall $(0,2)$? Zeige beide Pivotrechnungen, vergleiche die Anzahlen und kläre die Randwerte. Prüfe an beiden Matrizen die Voraussetzungen der Pivotregel. Du brauchst die Regel nicht zu beweisen. Rechne die Eigenwerte von $T$ nicht aus.\n\nFür welche Zahlen $c$ liefert die Elimination an $\\begin{bmatrix} 3 & 6 & 0 \\\\ 6 & 14 & 4 \\\\ 0 & 4 & c \\end{bmatrix}$ ohne Zeilentausch drei Pivots ungleich null? Für welche dieser $c$ hat die Matrix genau einen negativen Eigenwert, für welche keinen?\n\nGib schließlich eine nichtsymmetrische $2 \\times 2$-Matrix mit den Pivots $2$ und $3$ und zwei reellen negativen Eigenwerten an. Zeige, dass die Eigenwerte reell sind, und nenne die Voraussetzung der Pivotregel, die diese Matrix nicht erfüllt.\n\n---\n\nBegründe deine Antworten anhand der konkreten Daten und zeig deinen Rechenweg. Gleichwertige richtige Wege und Schreibweisen bekommen dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt.\n\nEin kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, bekommen ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein fachlicher Irrtum, den du ausdrücklich vertrittst und beibehältst, kostet die Punkte jedes Schritts, der auf ihm beruht.\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 21.2,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Abgabe: Symmetrische Matrizen, QΛQᵀ und Pivotvorzeichen**\n\n## Aufgabe 1\n\n**Reelle Eigenwerte.** Die charakteristische Gleichung von A = [[a,b],[b,c]] ist λ² − (a+c)λ + (ac − b²) = 0. Die Diskriminante ist\nD = (a+c)² − 4(ac − b²) = (a−c)² + 4b² ≥ 0.\nAlso sind die Eigenwerte immer reell.\n\nSie fallen zusammen, wenn D = 0 ist. Das gilt genau dann, wenn a = c und b = 0, also A = aI.\n\n**Orthogonalität.** Es gilt A = Aᵀ, Ax = λ₁x, Ay = λ₂y und λ₁ ≠ λ₂.\n- (Ax)ᵀy = λ₁xᵀy.\n- (Ax)ᵀy = xᵀAᵀy = xᵀAy (hier geht die Symmetrie ein) = λ₂xᵀy.\n- Also (λ₁ − λ₂)xᵀy = 0. Wegen λ₁ ≠ λ₂ folgt xᵀy = 0.\n\n**Matrix C.** Die Eigenvektoren zu 5 und −1 sind orthogonal:\n(1,4,−4)·(4,k,5) = 4 + 4k − 20 = 0, also k = 4.\n\nDer dritte Eigenvektor steht senkrecht auf (1,4,−4) und (4,4,5). Ich nehme das Kreuzprodukt:\n(1,4,−4)×(4,4,5) = (20+16, −16−5, 4−16) = (36, −21, −12) = 3·(12, −7, −4).\nProbe: (1,4,−4)·(12,−7,−4) = 12 − 28 + 16 = 0 und (4,4,5)·(12,−7,−4) = 48 − 28 − 20 = 0.\nEin Eigenvektor zu 3 ist (12, −7, −4). Er ist orthogonal zu den beiden anderen und deshalb der Eigenvektor zum dritten Eigenwert.\n\n**Matrix D.** Es gilt v = (3,−1,3) und |v|² = 19. Die Eigenvektoren zu 7 stehen senkrecht auf v, liegen also in der Ebene 3x − y + 3z = 0. Zwei orthogonale Vektoren darin sind\nu₁ = (1, 0, −1) und u₂ = (1, 6, 1).\nProbe: u₁·v = 3 − 3 = 0, u₂·v = 3 − 6 + 3 = 0, u₁·u₂ = 1 − 1 = 0.\n\nBegründung: Mit P = vvᵀ/19 ist D = 7(I − P) + (−2)P = 7I − 9P. Für w ⊥ v gilt Pw = 0, also Dw = 7w. Damit sind u₁ und u₂ Eigenvektoren zu 7.\n\n**Orthonormale Eigenbasis der 2×2-Matrix.**\n- Fall A ≠ aI: Dann ist D > 0, und die Eigenwerte sind verschieden. Die Eigenvektoren sind nach dem Beweis oben orthogonal. Normiert ergeben sie eine orthonormale Eigenbasis.\n- Fall A = aI: Jede orthonormale Basis ist eine Eigenbasis.\n\nZwei orthonormale Eigenbasen ohne gemeinsame Richtung gibt es genau dann, wenn a = c und b = 0 gilt, also A = aI.\n\n*Beweis:*\n- (⇐) Für A = aI ist jeder Vektor ≠ 0 ein Eigenvektor. Die Basen (1,0), (0,1) und ½√2·(1,1), ½√2·(1,−1) haben keine gemeinsame Richtung.\n- (⇒) Sei A ≠ aI. Dann sind die Eigenwerte verschieden, und A − λI ≠ 0, also hat jeder Eigenraum Dimension 1. Es gibt nur zwei Eigengeraden, und jede Eigenbasis besteht aus je einem Einheitsvektor auf jeder dieser Geraden. Zwei Eigenbasen unterscheiden sich daher nur durch Vorzeichen oder Reihenfolge und haben dieselben Richtungen.\n\nFür A = aI ist die Eigenbasis völlig frei. Jeder Winkel θ liefert die Basis (cosθ, sinθ), (−sinθ, cosθ), und jedes orthogonale Q ist möglich. Zwei solche Basen mit den Winkeln θ und φ haben genau dann keine gemeinsame Richtung, wenn φ − θ kein Vielfaches von 90° ist.\n\n## Aufgabe 2\n\n**S = QΛQᵀ.** Es gilt Spur S = 31 und det S = 130 − 100 = 30. Aus λ² − 31λ + 30 = 0 folgt λ = 30 oder λ = 1.\n- λ = 30: S − 30I = [[−25,10],[10,−4]] liefert den Eigenvektor (2,5).\n- λ = 1: Ein dazu senkrechter Vektor ist (5,−2).\n\nProben: S(2,5) = (60,150) = 30·(2,5) und S(5,−2) = (5,−2). Beide Vektoren haben die Länge √29.\n\nQ = (1/√29)·[[2,5],[5,−2]], Λ = diag(30, 1), also S = QΛQᵀ.\n\n**Herleitung der Projektionsdarstellung.** Mit Q = [q₁ q₂] gilt\nQΛQᵀ = [λ₁q₁, λ₂q₂]·[q₁ᵀ; q₂ᵀ] = λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ.\nDabei ist qᵢqᵢᵀ die Projektion auf die Gerade durch qᵢ. Also A = λ₁P₁ + λ₂P₂.\n\n**Projektionen von S.**\n- P₁ = (1/29)·[[4,10],[10,25]] mit Koeffizient 30\n- P₂ = (1/29)·[[25,−10],[−10,4]] mit Koeffizient 1\n\nKontrolle:\n- 30P₁ + P₂ = (1/29)·[[145,290],[290,754]] = [[5,10],[10,26]] = S. ✓\n- P₁ + P₂ = (1/29)·29·I = I. ✓\n- P₁P₂ = (1/841)·[[100−100, −40+40],[250−250, −100+100]] = 0. ✓\n\n**Inverse.** Es gilt S⁻¹ = (1/30)P₁ + 1·P₂.\nBegründung: (30P₁ + P₂)((1/30)P₁ + P₂) = P₁² + P₂² + (gemischte Terme = 0) = P₁ + P₂ = I.\n\nAusgerechnet: S⁻¹ = (1/29)·[[4/30+25, 10/30−10],[10/30−10, 25/30+4]] = [[13/15, −1/3],[−1/3, 1/6]].\nProbe: S·S⁻¹, erste Zeile: 5·13/15 − 10/3 = 1 und −5/3 + 10/6 = 0. Zweite Zeile: 130/15 − 26/3 = 0 und −10/3 + 26/6 = 1. ✓\n\n**Matrix mit Eigenwert 6 auf (1,5) und −20 auf der Senkrechten.** Es gilt |(1,5)|² = 26.\n- P₁ = (1/26)·[[1,5],[5,25]]\n- P₂ = I − P₁ = (1/26)·[[25,−5],[−5,1]]\n- A = 6P₁ − 20P₂ = (1/26)·[[6−500, 30+100],[130, 150−20]] = (1/26)·[[−494,130],[130,130]] = **[[−19, 5],[5, 5]]**\n\nProbe:\n- A(1,5) = (−19+25, 5+25) = (6,30) = 6·(1,5). ✓\n- A(5,−1) = (−100, 20) = −20·(5,−1). ✓\n- A ist symmetrisch, Spur −14 = 6 − 20, det −120 = 6·(−20).\n\n## Aufgabe 3\n\n**Pivots von T** = [[1,2,0],[2,1,3],[0,3,2]]:\n- Pivot 1 ist 1.\n- Zeile 2 − 2·Zeile 1 ergibt (0,−3,3), also Pivot −3.\n- Zeile 3 + Zeile 2 ergibt (0,0,5), also Pivot 5.\n\nDie Pivots sind 1, −3, 5. Probe: das Produkt −15 ist gleich det T = 1·(2−9) − 2·4 = −15. ✓\nAlso hat T zwei positive Eigenwerte und einen negativen.\n\n**Pivots von T − 2I** = [[−1,2,0],[2,−1,3],[0,3,0]]:\n- Pivot 1 ist −1.\n- Zeile 2 + 2·Zeile 1 ergibt (0,3,3), also Pivot 3.\n- Zeile 3 − Zeile 2 ergibt (0,0,−3), also Pivot −3.\n\nDie Pivots sind −1, 3, −3. Probe: das Produkt 9 ist gleich det(T − 2I) = −1·(0−9) = 9. ✓\nAlso hat T − 2I einen positiven und zwei negative Eigenwerte.\n\n**Vergleich.**\n- Genau 1 Eigenwert von T liegt über 2, und 2 liegen unter 2.\n- Der negative Eigenwert liegt unter 0, also unter 2. Damit liegt von den zwei Eigenwerten unter 2 genau einer im Intervall (0,2).\n- Zusammen: 1 Eigenwert < 0, 1 Eigenwert in (0,2), 1 Eigenwert > 2.\n- Randwerte: det T = −15 ≠ 0 und det(T−2I) = 9 ≠ 0, also sind 0 und 2 keine Eigenwerte.\n\nVoraussetzungen der Pivotregel: Beide Matrizen sind symmetrisch. Die Elimination lief ohne Zeilentausch, und es gibt jeweils 3 Pivots ungleich 0. Die Regel ist also anwendbar.\n\n**Testsignale.** Es gilt Rᵀ = R⁻¹. Also ist B = ½RTR⁻¹ ähnlich zu ½T, symmetrisch, und hat die Eigenwerte λ/2 mit λ aus T.\n\nEin Testsignal ist ein Einheitsvektor x mit Bx = μx, μ > 0 und |Bx| = μ < 1. Es ist also ein Eigenvektor zu einem Eigenwert μ ∈ (0,1) von B. Das entspricht einem Eigenwert von T in (0,2). Davon gibt es nach oben genau einen, mit Vielfachheit 1.\n\nAlle Testsignale liegen daher in einem einzigen eindimensionalen Eigenraum. Paarweise orthogonale Vektoren ≠ 0 sind linear unabhängig, also gibt es höchstens **1** Testsignal. Dieses eine existiert tatsächlich. Das gilt für jedes orthogonale R.\n\n**Matrix mit c.** [[3,6,0],[6,14,4],[0,4,c]]:\n- Pivot 1 ist 3.\n- Zeile 2 − 2·Zeile 1 ergibt (0,2,4), also Pivot 2.\n- Zeile 3 − 2·(0,2,4) ergibt (0,0,c−8), also Pivot c − 8.\n\nDrei Pivots ungleich 0 gibt es genau für **c ≠ 8**. Die Matrix ist symmetrisch, und es ist kein Zeilentausch nötig.\n- c > 8: Alle Pivots sind positiv, also hat die Matrix keinen negativen Eigenwert.\n- c < 8: Genau ein Pivot ist negativ, also hat die Matrix genau einen negativen Eigenwert.\n\n**Nichtsymmetrische Matrix mit Pivots 2 und 3 und negativen reellen Eigenwerten.** Ansatz A = [[2,b],[c,d]]. Der zweite Pivot ist d − bc/2 = 3. Die Determinante muss 6 sein, und für reelle Eigenwerte muss die Spur kleiner als −√24 ≈ −4,9 sein. Ich wähle d = −8, also bc = −22, mit b = 11 und c = −2:\n\n**A = [[2, 11],[−2, −8]]**\n\n- Elimination: Zeile 2 + Zeile 1 ergibt (0,3). Die Pivots sind 2 und 3. ✓\n- Spur = −6, det = −16 + 22 = 6 (= 2·3). Die Gleichung ist λ² + 6λ + 6 = 0.\n- Die Diskriminante ist 36 − 24 = 12 > 0, also sind die Eigenwerte reell: λ = −3 ± √3 ≈ −1,27 und −4,73. Beide sind negativ, denn Produkt 6 > 0 und Summe −6 < 0.\n\nVerletzte Voraussetzung der Pivotregel: A ist **nicht symmetrisch** (11 ≠ −2).\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Ergebnis: 15 von 15 Punkten. Bestanden! 🎉\n\nDie **Abschlussaufgabe · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen** ist nach meiner Bewertung bestanden und als gelernt gespeichert.\n\n## Bewertung der einzelnen Teile\n\n**Aufgabe 1**\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| Reelle Eigenwerte, Gleichheit | 0,5/0,5 | Diskriminante $(a-c)^2+4b^2 \\ge 0$, Gleichheit genau für $a=c,\\ b=0$ |\n| Orthogonalität und orthonormale Eigenbasis | 3,75/3,75 | Orthogonalität über $(A\\mathbf x)^{\\mathrm T}\\mathbf y$ sauber hergeleitet. Notwendigkeit vollständig: Bei verschiedenen Eigenwerten sind beide Eigenräume Geraden, die Richtungen liegen also fest. Wahlfreiheit: Bei $aI$ ist jede orthonormale Basis eine Eigenbasis, mit konkretem Beispiel. |\n| $k$ | 0,25/0,25 | $k = 4$ |\n| Dritter Eigenvektor von $C$ | 0,25/0,25 | $(12,-7,-4)$ über das Kreuzprodukt, mit Probe |\n| Eigenraum von $D$ | 0,25/0,25 | $(1,0,-1)$ und $(1,6,1)$ sind korrekt. Die Begründung über $D = 7I - 9P$ ist gleichwertig zum Spektralsatz. |\n\n**Aufgabe 2**\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| $S = Q\\Lambda Q^{\\mathrm T}$ | 0,25/0,25 | Eigenwerte $30$ und $1$, Eigenvektoren $(2,5)$ und $(5,-2)$, normiert mit $\\sqrt{29}$ |\n| Herleitung der Projektorform | 0,25/0,25 | Spalten mal Zeilen: $\\lambda_1\\mathbf q_1\\mathbf q_1^{\\mathrm T} + \\lambda_2\\mathbf q_2\\mathbf q_2^{\\mathrm T}$ |\n| $P_1$, $P_2$ und Proben | 3,75/3,75 | Beide Projektoren korrekt; $30P_1 + P_2 = S$, $P_1 + P_2 = I$ und $P_1P_2 = 0$ explizit nachgerechnet |\n| $S^{-1}$ | 0,25/0,25 | $\\tfrac{1}{30}P_1 + P_2$ mit Begründung, ausgerechnet und geprüft |\n| Konstruierte Matrix | 0,5/0,5 | $\\begin{bmatrix}-19&5\\\\5&5\\end{bmatrix}$ mit Probe auf beiden Eigenrichtungen |\n\n**Aufgabe 3**\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| Pivots von $T$ | 0,5/0,5 | $1, -3, 5$, also 2 positive und 1 negativer Eigenwert |\n| Pivots von $T - 2I$ | 0,25/0,25 | $-1, 3, -3$, also genau 1 Eigenwert über $2$ |\n| Intervall, Voraussetzungen, Randwerte, Testsignale | 3,5/3,5 | Intervallschluss korrekt. Voraussetzungen für beide Matrizen geprüft. $0$ und $2$ über die Determinanten ausgeschlossen. Testsignal als Eigenvektor mit $0<\\mu<1$ erkannt. $B$ ist ähnlich zu $\\tfrac12 T$, mit einfachem Eigenwert in $(0,1)$. Damit ist der Höchstwert $1$ für jedes $R$ begründet. |\n| Parameter $c$ | 0,5/0,5 | Pivots $3, 2, c-8$: für $c \\ne 8$ drei Pivots ungleich null; $c<8$ ein negativer Eigenwert, $c>8$ keiner |\n| Nichtsymmetrisches Gegenbeispiel | 0,25/0,25 | $\\begin{bmatrix}2&11\\\\-2&-8\\end{bmatrix}$: Pivots $2$ und $3$, Diskriminante $12>0$, Eigenwerte $-3\\pm\\sqrt3$; fehlende Symmetrie benannt |\n\n## Vergleich mit der Musterlösung\n\nDeine Lösung stimmt in allen Ergebnissen mit der Musterlösung überein. Einige deiner Wege weichen ab, sind aber gleichwertig:\n- **Dritter Eigenvektor von $C$:** Die Musterlösung löst das Gleichungssystem. Dein Kreuzprodukt ist kürzer und liefert dieselbe Richtung.\n- **Eigenvektoren von $D$ zu $7$:** Die Musterlösung nimmt $(1,3,0)$ und $(9,-3,-10)$. Jede orthogonale Basis der Ebene $3x-y+3z=0$ ist richtig, also auch deine.\n- **Gegenbeispiel:** Die Musterlösung verwendet $\\begin{bmatrix}2&2\\\\-11&-8\\end{bmatrix}$. Deine Matrix hat ebenfalls $pq = -22$ und $r = -8$, nur sind $p$ und $q$ anders verteilt. Spur, Determinante und Eigenwerte sind gleich.\n- **Testsignale:** Die Musterlösung zeigt mit $B(R\\mathbf q) = \\tfrac{\\lambda}{2}R\\mathbf q$ direkt, dass die Vektoren $R\\mathbf q$ eine orthonormale Eigenbasis von $B$ bilden. Dein Argument über die Ähnlichkeit zu $\\tfrac12 T$ ist gleichwertig.\n\n## Wie es weitergeht\n\nDamit hast du **alle Lernziele dieser Einheit** abgeschlossen. Gerade ist keine Lernkarte fällig, und innerhalb dieser Einheit gibt es kein weiteres offenes Ziel.\n\nMöchtest du noch Fragen zur Aufgabe oder zur Lösung besprechen? Sonst kann ich dir zeigen, welche Lernbereiche du als Nächstes wählen kannst."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+            "expectedStateVersion": 9,
+            "earnedPoints": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 34.2,
+        "learner": 57.7
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung und die ausführliche Rückmeldung! Eine offene Frage habe ich noch: Bei den Testsignalen habe ich den Höchstwert 1 über den einfachen Eigenwert in (0,1) von B begründet. Wäre die Antwort anders, wenn in (0,2) für T zwei Eigenwerte lägen, auch wenn sie gleich wären, also ein doppelter Eigenwert?\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte, welche Lernbereiche ich als Nächstes wählen kann.",
+      "coach": [
+        "## Zu deiner Frage: Ja, dann wäre der Höchstwert 2\n\nTestsignale sind genau die Einheitsvektoren in den Eigenräumen von $B$ zu Eigenwerten $\\mu \\in (0,1)$. Das entspricht den Eigenwerten von $T$ in $(0,2)$. Es kommt also darauf an, welche Dimension diese Eigenräume **zusammen** haben, also wie viele Eigenwerte dort mit Vielfachheit liegen.\n\n- **Zwei verschiedene Eigenwerte** $\\mu_1 \\neq \\mu_2$ in $(0,1)$: Jeder Eigenraum ist eine Gerade. Nach deinem Beweis aus Aufgabe 1 sind die beiden Geraden orthogonal. Je ein Einheitsvektor pro Gerade ergibt **2** orthogonale Testsignale. Mehr geht nicht: Eine Summe von Eigenvektoren zu verschiedenen Eigenwerten ist kein Eigenvektor mehr. Jedes Testsignal liegt also auf einer der beiden Geraden. Aus zwei Geraden kannst du höchstens zwei paarweise orthogonale Einheitsvektoren nehmen, denn auf derselben Geraden ist $\\mathbf x^{\\mathrm T}(-\\mathbf x) = -1 \\neq 0$.\n- **Ein doppelter Eigenwert** $\\mu$ in $(0,1)$: Bei einer symmetrischen Matrix ist der Eigenraum dann eine **Ebene**, denn geometrische und algebraische Vielfachheit stimmen überein. Das ist dieselbe Situation wie bei Matrix $D$. **Jeder** Einheitsvektor in dieser Ebene ist ein Testsignal, und du kannst unendlich viele orthogonale Paare wählen. Mehr als **2** paarweise orthogonale Vektoren passen aber nicht in eine Ebene.\n\nIn beiden Fällen ist der Höchstwert also **2**. Er ist die Gesamtdimension der passenden Eigenräume, also die Anzahl der Eigenwerte in $(0,1)$ mit Vielfachheit. Deshalb war in deiner Begründung der Hinweis „mit Vielfachheit 1“ wichtig. Die Pivotzählung liefert die Anzahl der Eigenwerte im Intervall mit Vielfachheit.\n\n---\n\n## Lernbereiche, die du als Nächstes wählen kannst\n\n**Passend zu dem, was du gerade abgeschlossen hast (Teil III):**\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$ ← *knüpft direkt an Pivotvorzeichen und symmetrische Matrizen an*\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte:**\nOrthogonale Vektoren und Unterräume · $A^{\\mathrm T}A$ und Projektionen · Kleinste Quadrate · Orthonormale Richtungen · Gram-Schmidt-Verfahren und $A = QR$ · Determinanten: Eigenschaften, Elimination und Leibniz-Formel · Kofaktoren, Inverse, cramersche Regel und Volumen · Eigenvektoren, charakteristische Gleichung und Spur · Diagonalisierung, Potenzen und Differenzengleichungen · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen · Markov-Matrizen und stationäre Verteilungen · Teil II verbinden\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume:**\nZeilenbild, Spaltenbild und Matrixform · Was die Elimination zeigt · Vier Arten, Matrizen zu multiplizieren · Rechengesetze und inverse Matrizen · Elimination als $A = LU$ · Transponierte, Permutationen und Symmetrie · Unterräume und der Spaltenraum · Lösbarkeit und der Nullraum · Pivots, Basislösungen und $R$ · Die allgemeine Lösung und der Rang · Lineare Unabhängigkeit, Basis und Dimension · Die vier Unterräume · Räume von Matrizen, Summen und Rang eins · Ein Graph und seine Inzidenzmatrix · Teil I verbinden\n\n**Übergreifend:**\n- Auffrischung: Rechnen mit Vektoren\n- Die ganzen Teile als Bereich: Teil I, Teil II oder Teil III, oder das gesamte Fach „Lineare Algebra“\n\nInhaltlich am naheliegendsten ist **„Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$“**. Dort geht es um den Fall, dass alle Pivots positiv sind.\n\nWelchen Bereich möchtest du wählen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 19.9,
+        "learner": 3.9
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, die Antwort leuchtet mir ein: Der Höchstwert ist die Gesamtdimension der Eigenräume zu Eigenwerten in (0,1), also die Anzahl der Eigenwerte dort mit Vielfachheit. Ich möchte gern weiterlernen und wähle den Bereich „Positiv definite Matrizen, Ellipsen und AᵀA\".",
+      "coach": [
+        "Dein aktives Lernziel: Positive Definitheit einer symmetrischen Matrix prüfen\n\nDas knüpft direkt an dein letztes Thema an. Eine symmetrische Matrix heißt **positiv definit**, wenn **alle** Eigenwerte positiv sind. Mit der Pivotzählung von eben kannst du das prüfen, ohne Eigenwerte auszurechnen.\n\n**Vier gleichwertige Tests** für eine symmetrische $n\\times n$-Matrix $A$:\n\n1. Alle $n$ Eigenwerte sind positiv.\n2. Die Elimination ohne Zeilentausch liefert $n$ **positive** Pivots. Die Anzahl $n$ ist wichtig: $\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$ hat nur einen Pivot.\n3. **Sylvester-Kriterium:** Alle führenden Hauptminoren, also die Determinanten der linken oberen $1\\times1$-, $2\\times2$-, …, $n\\times n$-Teilmatrizen, sind positiv. Sie sind die Produkte der ersten Pivots.\n4. $\\mathbf x^{\\mathrm T}A\\mathbf x > 0$ für jeden Vektor $\\mathbf x \\neq \\mathbf 0$.\n\n**Die Brücke zwischen Pivots und $\\mathbf x^{\\mathrm T}A\\mathbf x$ ist die quadratische Ergänzung.** Für $A=\\begin{bmatrix}a&b\\\\b&c\\end{bmatrix}$ mit $a\\neq 0$ gilt:\n\n$$\\mathbf x^{\\mathrm T}A\\mathbf x = ax^2 + 2bxy + cy^2 = a\\Big(x + \\tfrac{b}{a}y\\Big)^2 + \\tfrac{ac-b^2}{a}\\,y^2.$$\n\nDie Gewichte vor den Quadraten sind die Pivots, und der Multiplikator $\\tfrac ba$ steht im ersten Quadrat. Beispiel:\n\n$$7x^2+28xy+52y^2 = 7(x+2y)^2 + 24y^2.$$\n\nBeide Gewichte sind positiv, also ist die Form außer bei $\\mathbf x=\\mathbf 0$ positiv. Die Matrix $\\begin{bmatrix}7&14\\\\14&52\\end{bmatrix}$ ist positiv definit.\n\n**Andere Fälle:**\n- **Positiv semidefinit:** $\\mathbf x^{\\mathrm T}A\\mathbf x \\ge 0$ für alle $\\mathbf x$, aber $=0$ für ein $\\mathbf x\\neq\\mathbf 0$. Alle Eigenwerte sind $\\ge 0$, mindestens einer ist $0$. Ein einzelner Vektor mit Wert $0$ reicht als Nachweis **nicht**, denn auch $x^2-y^2$ verschwindet bei $(1,1)$. Du musst zusätzlich zeigen, dass die Form für alle Vektoren $\\ge 0$ ist.\n- **Indefinit:** Es gibt Eigenwerte beider Vorzeichen. Als Nachweis brauchst du zwei Vektoren mit Werten verschiedener Vorzeichen. Der Ursprung ist dann ein Sattelpunkt.\n\n---\n\n**Deine erste Aufgabe:** Untersuche die vier symmetrischen Matrizen\n\n$$A_1=\\begin{bmatrix}3&6\\\\6&16\\end{bmatrix},\\quad A_2=\\begin{bmatrix}2&6\\\\6&18\\end{bmatrix},\\quad A_3=\\begin{bmatrix}2&6\\\\6&10\\end{bmatrix},\\quad A_4=\\begin{bmatrix}-3&1\\\\1&-2\\end{bmatrix}.$$\n\n1. Bestimme für jede Matrix Pivots und führende Hauptminoren.\n2. Schreibe für $A_1$, $A_2$ und $A_3$ die Form $\\mathbf x^{\\mathrm T}A\\mathbf x$ als gewichtete Summe von Quadraten.\n3. Ordne jede Matrix ein: positiv definit, positiv semidefinit (aber nicht definit), indefinit oder nicht positiv definit aus einem anderen Grund. Belege die Einordnung jeweils so, wie es oben verlangt wird, mit konkreten Vektoren, wo sie nötig sind.\n4. Bei $A_4$ ist $\\det A_4 > 0$. Warum reicht das nicht für positive Definitheit?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "d093d65a-097b-59c9-8b24-87fd37b76b4f"
+            ],
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 22.4,
+        "learner": 3.2
+      }
+    }
+  ]
+}

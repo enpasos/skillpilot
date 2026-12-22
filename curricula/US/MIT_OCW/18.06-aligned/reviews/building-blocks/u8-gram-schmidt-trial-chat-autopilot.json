@@ -1,0 +1,1119 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "f79ba00e-9ff6-5e49-b51e-a11dd07b4841",
+  "label": "u8-gram-schmidt-trial",
+  "title": "Gram-Schmidt-Verfahren und $A = QR$",
+  "taskId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+  "contentSha256": "sha256:a046d2f877759c4607ed0a01e92dd331d0dc99c69e6f42d0807d9ec22ac61ead",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 1 turn(s) (turn 2: ₃)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "02df0fc9585597debf27a452332f93ee5a86eac5",
+    "backendBuild": "02df0fc9585597debf27a452332f93ee5a86eac5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:cb08b998161fd3a296f1c4b17c6956b008704400c6f2c959dd2c8a770774e574",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:18d1f04e8b2fd21d684d01464789832fc3f2b2178318ffeb40dba1c4fc0e9faa",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "aafe5810-dc5f-502d-8532-bf36bca29308"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        3
+      ],
+      "stoppedAtGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        8,
+        9
+      ],
+      "presentedInTurn": 8,
+      "taskCoverage": 1,
+      "handedInTurn": 9,
+      "evaluatedInTurn": 9,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "earnedPoints": 11,
+      "maxPoints": 11,
+      "passingPoints": 9,
+      "passed": true,
+      "savedInTurn": 9,
+      "receipt": {
+        "earnedPoints": 11,
+        "maxPoints": 11,
+        "passingPoints": 9,
+        "taskRevision": "sha256:8a750ac208d9c19a5be531dbb0d2317d32a53d31a961cc6447e96f694976688a",
+        "rubricRevision": "sha256:bbde2426d394691944c772132e360caa8a068d2181c59fd85d87c00b865fd06d",
+        "fingerprint": "sha256:2fe93a9a01d16716878c9a54f80848c4d4527ec23fc94fe2c501f8bf6ca24de7",
+        "passedAt": "2026-12-21T09:25:41.432031Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        10,
+        11
+      ],
+      "nextGoalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 7,
+      "goalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 11,
+      "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "focusGoalIds": [
+        "f79ba00e-9ff6-5e49-b51e-a11dd07b4841"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "00c5180c-f41a-5a3e-84fa-65035cc042df": false,
+        "7c59107d-6dfb-596a-9d7c-9532891b36ed": false
+      },
+      "closingTask": {
+        "goalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+      "focusGoalIds": [
+        "f79ba00e-9ff6-5e49-b51e-a11dd07b4841"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "00c5180c-f41a-5a3e-84fa-65035cc042df": true,
+        "7c59107d-6dfb-596a-9d7c-9532891b36ed": false
+      },
+      "closingTask": {
+        "goalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+      "focusGoalIds": [
+        "f79ba00e-9ff6-5e49-b51e-a11dd07b4841"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "00c5180c-f41a-5a3e-84fa-65035cc042df": true,
+        "7c59107d-6dfb-596a-9d7c-9532891b36ed": false
+      },
+      "closingTask": {
+        "goalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "focusGoalIds": [
+        "d2bba998-03f4-50f0-a566-f72539b4453d"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "00c5180c-f41a-5a3e-84fa-65035cc042df": true,
+        "7c59107d-6dfb-596a-9d7c-9532891b36ed": true
+      },
+      "closingTask": {
+        "goalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 11,
+            "maxPoints": 11,
+            "passingPoints": 9,
+            "taskRevision": "sha256:8a750ac208d9c19a5be531dbb0d2317d32a53d31a961cc6447e96f694976688a",
+            "rubricRevision": "sha256:bbde2426d394691944c772132e360caa8a068d2181c59fd85d87c00b865fd06d",
+            "fingerprint": "sha256:2fe93a9a01d16716878c9a54f80848c4d4527ec23fc94fe2c501f8bf6ca24de7",
+            "passedAt": "2026-12-21T09:25:41.432031Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "00c5180c-f41a-5a3e-84fa-65035cc042df": "Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren",
+    "7c59107d-6dfb-596a-9d7c-9532891b36ed": "Das Ergebnis des Gram-Schmidt-Verfahrens als $A = QR$ schreiben",
+    "f42a6733-6970-55e6-bd1a-ccb4b1ad468d": "Abschlussaufgabe · Gram-Schmidt-Verfahren und $A = QR$",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II",
+    "d02a25f0-ee57-5556-b8f5-815566cbaa6a": "Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen"
+  },
+  "cost": {
+    "coachUsd": 1.626,
+    "learnerUsd": 0.4297,
+    "totalUsd": 2.0558
+  },
+  "durationSeconds": 255,
+  "startedAt": "2026-12-21T09:22:08.272Z",
+  "finishedAt": "2026-12-21T09:26:23.093Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren\n\nKurz zum Ausgangspunkt: Projektionen auf eine Gerade und orthonormale Spalten kennst du schon. Gram-Schmidt setzt beides zusammen.\n\n**Die Idee:** Du nimmst den ersten Vektor unverändert als Richtung. Von jedem weiteren Vektor ziehst du seine Projektionen auf die bisherigen Richtungen ab. Was übrig bleibt, steht senkrecht auf allen bisherigen Richtungen. Ganz am Ende teilst du jede Richtung durch ihre Länge.\n\n$$\\mathbf A=\\mathbf a,\\qquad \\mathbf B=\\mathbf b-\\frac{\\mathbf A^{\\mathrm T}\\mathbf b}{\\mathbf A^{\\mathrm T}\\mathbf A}\\mathbf A,\\qquad \\mathbf q_1=\\frac{\\mathbf A}{\\|\\mathbf A\\|},\\ \\mathbf q_2=\\frac{\\mathbf B}{\\|\\mathbf B\\|}$$\n\n**Beispiel:** Für $\\mathbf a=(1,2,0,2)$ und $\\mathbf b=(3,2,1,1)$ gilt $\\mathbf A^{\\mathrm T}\\mathbf b=9$ und $\\mathbf A^{\\mathrm T}\\mathbf A=9$. Also ist $\\mathbf B=\\mathbf b-\\mathbf A=(2,0,1,-1)$. Zur Probe: $\\mathbf A^{\\mathrm T}\\mathbf B=2+0+0-2=0$ ✓. Die Längen sind $3$ und $\\sqrt6$. Daraus folgen $\\mathbf q_1=\\tfrac13(1,2,0,2)$ und $\\mathbf q_2=\\tfrac1{\\sqrt6}(2,0,1,-1)$.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Sonst fangen wir mit dieser Aufgabe an:\n\n**Aufgabe:** Gegeben sind $\\mathbf a=(1,1,0)$ und $\\mathbf b=(1,0,1)$.\n1. Berechne $\\mathbf A$ und $\\mathbf B$ nach Gram-Schmidt. Tipp: Teile erst ganz am Ende durch die Längen. Du darfst $\\mathbf B$ auch mit einem Faktor skalieren, damit keine Brüche auftreten.\n2. Prüfe, dass $\\mathbf A$ und $\\mathbf B$ orthogonal sind.\n3. Gib $\\mathbf q_1$ und $\\mathbf q_2$ an.\n\nSchreib mir einfach deine Rechnung. Wenn ein Schritt unklar ist, erkläre ich ihn gern genauer."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 19.7
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe noch nicht an diesem Ziel gearbeitet, also starte ich mit der Aufgabe.\n\n**1. A und B berechnen**\nA = a = (1, 1, 0)\nAᵀb = 1·1 + 1·0 + 0·1 = 1\nAᵀA = 1 + 1 + 0 = 2\n\nB = b − (1/2)·A = (1, 0, 1) − (1/2, 1/2, 0) = (1/2, −1/2, 1)\n\nDamit keine Brüche bleiben, skaliere ich B mit 2 und nehme B = (1, −1, 2). Die Richtung bleibt gleich.\n\n**2. Orthogonalität prüfen**\nAᵀB = 1·1 + 1·(−1) + 0·2 = 1 − 1 + 0 = 0 ✓\n\n**3. q₁ und q₂**\n‖A‖ = √(1+1+0) = √2\n‖B‖ = √(1+1+4) = √6\n\nq₁ = (1/√2)·(1, 1, 0)\nq₂ = (1/√6)·(1, −1, 2)\n\nKurze Probe: ‖q₂‖² = (1+1+4)/6 = 1 ✓ und ‖q₁‖² = 2/2 = 1 ✓.\n\nPasst das so? Ist es richtig, dass ich B einfach skalieren darf, ohne dass sich q₂ ändert, außer möglicherweise im Vorzeichen? Bei positivem Faktor ändert sich ja nichts.",
+      "coach": [
+        "Ja, das passt alles. Deine Rechnung für **diese Aufgabe** ist vollständig richtig:\n- $\\mathbf A^{\\mathrm T}\\mathbf b=1$ und $\\mathbf A^{\\mathrm T}\\mathbf A=2$, also $\\mathbf B=(\\tfrac12,-\\tfrac12,1)$. Skaliert ergibt das $(1,-1,2)$.\n- Die Orthogonalitätsprobe stimmt, und beide Längen sind richtig.\n- $\\mathbf q_1=\\tfrac1{\\sqrt2}(1,1,0)$ und $\\mathbf q_2=\\tfrac1{\\sqrt6}(1,-1,2)$. Gut, dass du auch die Längen 1 nachgeprüft hast.\n\n**Zu deiner Frage:** Genau so ist es. Beim Normieren fällt ein Faktor $c$ heraus:\n$$\\frac{c\\mathbf B}{\\|c\\mathbf B\\|}=\\frac{c}{|c|}\\cdot\\frac{\\mathbf B}{\\|\\mathbf B\\|}$$\nBei $c>0$ ändert sich $\\mathbf q_2$ also gar nicht. Bei $c<0$ bekommst du $-\\mathbf q_2$. Das wäre ebenfalls ein Einheitsvektor senkrecht zu $\\mathbf q_1$ in derselben Ebene. Das Standardergebnis von Gram-Schmidt ist aber das mit positivem Faktor. Das hängt mit den positiven Diagonaleinträgen von $R$ in $A=QR$ zusammen. Skalieren mit einer positiven Zahl, um Brüche zu vermeiden, ist deshalb völlig in Ordnung.\n\nOffen sind für dieses Lernziel noch drei Dinge: der dritte Schritt mit zwei Projektionen, der Fall, in dem das Verfahren abbricht, und die Frage, warum die lineare Hülle gleich bleibt. Die nächste Aufgabe verbindet alle drei:\n\n**Aufgabe:** Nimm deine $\\mathbf A=(1,1,0)$ und $\\mathbf B=(1,-1,2)$ und dazu einen dritten Vektor $\\mathbf c=(2,0,h)$ mit einer reellen Zahl $h$.\n1. Berechne $\\mathbf C=\\mathbf c-\\dfrac{\\mathbf A^{\\mathrm T}\\mathbf c}{\\mathbf A^{\\mathrm T}\\mathbf A}\\mathbf A-\\dfrac{\\mathbf B^{\\mathrm T}\\mathbf c}{\\mathbf B^{\\mathrm T}\\mathbf B}\\mathbf B$ allgemein in Abhängigkeit von $h$.\n2. Für welches $h$ bricht das Verfahren ab? Begründe, warum. Welche Beziehung besteht dann zwischen $\\mathbf c$ und den gegebenen Vektoren $\\mathbf a,\\mathbf b$?\n3. Gib $\\mathbf q_3$ für die übrigen $h$ an. Wie hängt es von $h$ ab?\n4. Zeige an deinem Ergebnis, dass $\\mathbf c$ aus $\\mathbf C$ und den beiden abgezogenen Projektionen zurückgewonnen wird. Erkläre kurz, warum deshalb die lineare Hülle von $\\mathbf a,\\mathbf b,\\mathbf c$ gleich der von $\\mathbf q_1,\\mathbf q_2,\\mathbf q_3$ ist."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 18.6,
+        "learner": 6.7
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. C berechnen**\nA = (1,1,0), B = (1,−1,2), c = (2,0,h)\n\nAᵀc = 2 und AᵀA = 2, der Faktor ist also 1.\nBᵀc = 2 + 0 + 2h = 2 + 2h und BᵀB = 6, der Faktor ist also (1+h)/3.\n\nC = (2,0,h) − (1,1,0) − (1+h)/3 · (1,−1,2)\n= (1,−1,h) − (1+h)/3 · (1,−1,2)\n\nKomponentenweise:\n- 1. Komponente: 1 − (1+h)/3 = (2−h)/3\n- 2. Komponente: −1 + (1+h)/3 = (h−2)/3\n- 3. Komponente: h − 2(1+h)/3 = (3h−2−2h)/3 = (h−2)/3\n\nAlso gilt C = (h−2)/3 · (−1, 1, 1).\n\nProbe: AᵀC ∝ −1+1+0 = 0 ✓ und BᵀC ∝ −1−1+2 = 0 ✓.\n\n**2. Abbruch**\nC = 0 gilt genau für h = 2. Dann ist c = (2,0,2) = A + 1·B, denn (1+h)/3 = 1. Das heißt, c liegt schon in der Ebene span(A,B), und es bleibt nach dem Abziehen der Projektionen nichts Senkrechtes übrig. Weil A = a und B = 2b − a ist, folgt c = a + (2b − a) = 2b. Der Vektor c ist also linear abhängig von a und b (hier sogar ein Vielfaches von b). Die drei Vektoren sind dann nicht linear unabhängig, und man kann C = 0 nicht normieren (Division durch 0).\n\n**3. q₃ für h ≠ 2**\n‖C‖ = |h−2|/3 · √3, also\nq₃ = C/‖C‖ = (h−2)/|h−2| · (−1,1,1)/√3.\n\nDie Richtung ist immer dieselbe, nur das Vorzeichen hängt von h ab:\n- für h > 2 ist q₃ = (1/√3)(−1,1,1),\n- für h < 2 ist q₃ = (1/√3)(1,−1,−1).\n\nDer Betrag von h geht nicht ein, nur das Vorzeichen von h−2. Das ist sinnvoll, weil nur die Richtung senkrecht zur Ebene zählt.\n\n**4. Rückgewinnung und lineare Hülle**\nAus der Definition von C folgt\nc = C + 1·A + (1+h)/3 · B.\n\nMit C = ‖C‖q₃, A = √2·q₁ und B = √6·q₂ ist c eine Linearkombination von q₁, q₂, q₃. Genauso ist b = B/2 + A/2 eine Kombination von A und B, und a = A. Also liegen a, b, c in span(q₁,q₂,q₃).\n\nUmgekehrt ist A = a, B = 2b − a und C = c − A − (1+h)/3 · B. Damit sind alle q's Kombinationen von a, b, c. Beide Hüllen enthalten also jeweils die Vektoren der anderen und sind deshalb gleich. Bei jedem Schritt wird nur ein Vielfaches der früheren Vektoren abgezogen oder durch eine Zahl ≠ 0 geteilt, das lässt die Hülle unverändert.\n\nPasst das so? Und gilt der Rückweg in 4. auch im Fall h = 2, wenn ich nur q₁ und q₂ verwende?",
+      "coach": [
+        "Ja, das passt alles. Deine Lösung ist sauber und vollständig:\n\n1. **C allgemein:** Beide Projektionskoeffizienten sind richtig ($1$ und $\\tfrac{1+h}{3}$). Das Ergebnis $\\mathbf C=\\tfrac{h-2}{3}(-1,1,1)$ hast du gut zusammengefasst und mit beiden Orthogonalitätsproben geprüft.\n2. **Abbruch:** Richtig, er tritt genau bei $h=2$ auf. Besonders gut finde ich, dass du von $\\mathbf A,\\mathbf B$ auf die ursprünglichen Vektoren zurückgerechnet hast: $\\mathbf c=2\\mathbf b$.\n3. **q₃:** Richtig. Die Richtung ist fest, nur das Vorzeichen hängt von $h-2$ ab.\n4. **Lineare Hülle:** Du hast beide Inklusionen gezeigt. Das ist genau das richtige Argument.\n\n**Zu deiner Frage zu h = 2:** Ja, der Rückweg funktioniert dann mit $\\mathbf q_1,\\mathbf q_2$ allein. Wegen $\\mathbf C=\\mathbf 0$ gilt $\\mathbf c=\\mathbf A+\\mathbf B=\\sqrt2\\,\\mathbf q_1+\\sqrt6\\,\\mathbf q_2$. Damit ist $\\operatorname{span}(\\mathbf a,\\mathbf b,\\mathbf c)=\\operatorname{span}(\\mathbf q_1,\\mathbf q_2)$, eine Ebene der Dimension 2. Die Hülle bleibt also weiterhin gleich. Man bekommt nur keine dritte orthonormale Richtung, weil es keine gibt: Drei Vektoren in einer Ebene können nicht linear unabhängig sein. Die Zahl der $\\mathbf q$'s ist immer die Dimension der Hülle.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt („Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren“). Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes ist 1 Lernkarte aus dieser Einheit fällig. Danach geht es weiter mit dem nächsten Thema: das Ergebnis von Gram-Schmidt als $A = QR$ schreiben. Sollen wir mit der Lernkarte weitermachen, oder möchtest du erst noch Fragen zu Gram-Schmidt stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 13.7,
+        "learner": 14
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar. Gram-Schmidt ist als gemeistert gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 1.4
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "In dieser Einheit ist gerade 1 Lernkarte fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben.\n\nSchreib mir einfach, wenn du fertig bist. Dann geht es mit deinem aktiven Lernziel weiter: Das Ergebnis des Gram-Schmidt-Verfahrens als $A = QR$ schreiben."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "f79ba00e-9ff6-5e49-b51e-a11dd07b4841",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 11.8
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Lass uns mit dem aktiven Lernziel weitermachen: Das Ergebnis des Gram-Schmidt-Verfahrens als A = QR schreiben.",
+      "coach": [
+        "Dein aktives Lernziel: Das Ergebnis des Gram-Schmidt-Verfahrens als $A = QR$ schreiben\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du dazu bereits gelöst oder verstanden? Für den Start hier kurz der Kern:\n\n**Die Idee:** Gram-Schmidt macht aus den Spalten $\\mathbf a_1,\\dots,\\mathbf a_n$ von $A$ orthonormale Spalten $\\mathbf q_1,\\dots,\\mathbf q_n$. Diese bilden die Matrix $Q$. Jede Spalte $\\mathbf a_j$ ist eine Kombination **nur** von $\\mathbf q_1,\\dots,\\mathbf q_j$, und zwar mit den Koeffizienten $\\mathbf q_i^{\\mathrm T}\\mathbf a_j$. Diese Koeffizienten bilden die Spalte $j$ von $R$. Daraus folgt:\n\n$$A = QR, \\qquad R = Q^{\\mathrm T}A, \\qquad R \\text{ ist eine obere Dreiecksmatrix.}$$\n\nBeim Ausgleichsproblem werden die Normalgleichungen zu einem Dreieckssystem: $R\\hat{\\mathbf x} = Q^{\\mathrm T}\\mathbf b$. Das löst du durch Rückwärtseinsetzen.\n\n**Deine Aufgabe:**\n\n$$A = \\begin{bmatrix} 2 & 0 \\\\ 1 & 3 \\\\ 2 & 3 \\end{bmatrix}$$\n\na) Bestimme mit Gram-Schmidt $\\mathbf q_1$ und $\\mathbf q_2$. Stelle dann $R$ über die Skalarprodukte $\\mathbf q_i^{\\mathrm T}\\mathbf a_j$ auf. Prüfe, dass $Q$ mal Spalte 2 von $R$ wieder $\\mathbf a_2$ ergibt.\n\nb) Begründe, warum der Eintrag unten links in $R$ null ist und warum die Diagonaleinträge positiv sind.\n\nc) Was passiert mit $Q$ und $R$, wenn du die zweite Spalte von $A$ verdoppelst?\n\nd) Löse das Ausgleichsproblem $A\\mathbf x \\approx \\mathbf b$ mit $\\mathbf b = (3, 3, 9)$ über $R\\hat{\\mathbf x} = Q^{\\mathrm T}\\mathbf b$. Gib die Vorhersage $A\\hat{\\mathbf x}$ und den Rest $\\mathbf b - A\\hat{\\mathbf x}$ an. Prüfe auch, dass der Rest zu beiden Spalten von $A$ orthogonal ist.\n\nDu kannst alles auf einmal schicken oder Schritt für Schritt vorgehen. Wenn du irgendwo hängst, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 22.7,
+        "learner": 4.5
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Gram-Schmidt und R**\n\na₁ = (2,1,2), a₂ = (0,3,3)\n\n‖a₁‖ = √(4+1+4) = 3, also q₁ = (1/3)(2,1,2).\n\nq₁ᵀa₂ = (0+3+6)/3 = 3\nB = a₂ − 3·q₁ = (0,3,3) − (2,1,2) = (−2,2,1)\nProbe: q₁ᵀB ∝ −4+2+2 = 0 ✓\n‖B‖ = √(4+4+1) = 3, also q₂ = (1/3)(−2,2,1).\n\nR über die Skalarprodukte:\n- r₁₁ = q₁ᵀa₁ = 3\n- r₁₂ = q₁ᵀa₂ = 3\n- r₂₁ = q₂ᵀa₁ = (−4+2+2)/3 = 0\n- r₂₂ = q₂ᵀa₂ = (0+6+3)/3 = 3\n\nR = [[3, 3], [0, 3]]\n\nProbe mit Spalte 2 von R: 3·q₁ + 3·q₂ = (2,1,2) + (−2,2,1) = (0,3,3) = a₂ ✓\n\n**b) Nullen und Diagonale**\n\nUnten links ist r₂₁ = q₂ᵀa₁ = 0. Denn a₁ ist ein Vielfaches von q₁, und q₂ steht senkrecht auf q₁. Allgemein ist a_j nur eine Kombination von q₁,…,q_j. Spätere q's stehen senkrecht auf allen früheren a's, deshalb sind alle Einträge unterhalb der Diagonale null.\n\nDie Diagonale ist positiv: r₁₁ = ‖a₁‖ und r₂₂ = ‖B‖ sind Längen. Sie sind nicht null, weil a₁ ≠ 0 ist und a₂ kein Vielfaches von a₁ ist (sonst wäre B = 0). Das gilt hier: 3 > 0 und 3 > 0.\n\n**c) Zweite Spalte verdoppeln**\n\nDann wird 2a₂ − (q₁ᵀ2a₂)q₁ = 2B. Die Richtung bleibt gleich, und beim Normieren fällt der positive Faktor 2 heraus. Also bleibt Q unverändert. In R wird nur die zweite Spalte verdoppelt: R = [[3, 6], [0, 6]]. Probe: 6q₁ + 6q₂ = 2·(0,3,3) ✓\n\n**d) Ausgleichsproblem mit b = (3,3,9)**\n\nQᵀb:\n- q₁ᵀb = (6+3+18)/3 = 9\n- q₂ᵀb = (−6+6+9)/3 = 3\n\nRx̂ = (9,3):\n- Zeile 2: 3x₂ = 3, also x₂ = 1\n- Zeile 1: 3x₁ + 3·1 = 9, also x₁ = 2\n\nx̂ = (2,1)\n\nVorhersage: Ax̂ = 2·(2,1,2) + 1·(0,3,3) = (4,5,7)\nRest: b − Ax̂ = (3,3,9) − (4,5,7) = (−1,−2,2)\n\nOrthogonalität des Rests:\n- zu a₁: (−1)·2 + (−2)·1 + 2·2 = −2 − 2 + 4 = 0 ✓\n- zu a₂: 0 + (−2)·3 + 2·3 = −6 + 6 = 0 ✓\n\nDas ist meine vollständige Abgabe für alle Teilaufgaben.",
+      "coach": [
+        "Sehr stark, alle vier Teile sind vollständig und richtig:\n\n- **a)** Gram-Schmidt sauber durchgerechnet, inklusive Orthogonalitätsprobe für $\\mathbf B$. $R = \\begin{bmatrix}3&3\\\\0&3\\end{bmatrix}$ hast du korrekt über $R = Q^{\\mathrm T}A$ abgelesen, und die Probe für Spalte 2 stimmt.\n- **b)** Die Begründung trifft genau: Das spätere $\\mathbf q_2$ steht senkrecht auf allem, was die früheren Spalten aufspannen. Die Diagonaleinträge sind Längen vor der Normierung, und deine Bedingung für „ungleich null“ (lineare Unabhängigkeit) ist richtig.\n- **c)** Genau richtig: $Q$ bleibt gleich, nur Spalte 2 von $R$ wird mit 2 multipliziert. Das entspricht $A D = Q(RD)$.\n- **d)** Das Dreieckssystem $R\\hat{\\mathbf x} = Q^{\\mathrm T}\\mathbf b$ hast du korrekt aufgestellt und durch Rückwärtseinsetzen gelöst: $\\hat{\\mathbf x} = (2,1)$. Du hast außerdem gezeigt, dass der Rest $(-1,-2,2)$ zu beiden Spalten orthogonal ist.\n\nDamit hast du das Lernziel **„Das Ergebnis des Gram-Schmidt-Verfahrens als $A = QR$ schreiben“** nach meiner Einschätzung gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes ist in dieser Einheit wieder 1 Lernkarte fällig. Danach folgt die **Abschlussaufgabe · Gram-Schmidt-Verfahren und $A = QR$**.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f42a6733-6970-55e6-bd1a-ccb4b1ad468d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.4,
+        "learner": 13.1
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ja, lass uns mit der Lernkarte weitermachen.",
+      "coach": [
+        "In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben.\n\nSchreib mir, wenn du fertig bist. Danach kommt die **Abschlussaufgabe · Gram-Schmidt-Verfahren und $A = QR$**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "f79ba00e-9ff6-5e49-b51e-a11dd07b4841",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 4.3,
+        "learner": 3
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich bin mit der Lernkarte fertig. Lass uns mit der Abschlussaufgabe · Gram-Schmidt-Verfahren und A = QR weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Gram-Schmidt-Verfahren und $A = QR$\n\nDiese Abschlussaufgabe funktioniert wie eine schriftliche Prüfung. Du bearbeitest alle Teile selbstständig und gibst sie einmal vollständig ab. Vorher prüfe oder kommentiere ich nichts und gebe keine Hinweise. Es gibt keine Zeitvorgabe. Insgesamt sind **11 Punkte** möglich.\n\n---\n\n**1.** Wende das Gram-Schmidt-Verfahren auf $\\mathbf{a} = (1, 1, 0, 1)$, $\\mathbf{b} = (2, 0, 1, 1)$ und $\\mathbf{c} = (2, 1, 2, 3)$ an. Bestimme die orthogonalen Vektoren $\\mathbf{A}$, $\\mathbf{B}$ und $\\mathbf{C}$. Zeige bei $\\mathbf B$ und $\\mathbf C$, wie du die abzuziehenden Projektionen bestimmst. Prüfe die drei Vektoren auf Orthogonalität und teile sie durch ihre Längen, sodass $\\mathbf{q}_1$, $\\mathbf{q}_2$ und $\\mathbf{q}_3$ entstehen. Warum spannen $\\mathbf{q}_1$, $\\mathbf{q}_2$, $\\mathbf{q}_3$ denselben Unterraum auf wie $\\mathbf{a}$, $\\mathbf{b}$, $\\mathbf{c}$? Ersetze jetzt $\\mathbf{c}$ durch $(s, 1, 2, 3)$. Für welche Zahl $s$ bricht das Verfahren ab, und warum?\n\n**2.** Ein Messgerät nähert jeden Messvektor $\\mathbf y\\in\\mathbf R^4$ durch eine Linearkombination dreier Referenzsignale im Sinn der kleinsten Quadrate an. Die Signale bilden die Spalten von $A=[\\mathbf a\\ \\mathbf b\\ \\mathbf c]$ mit dem ursprünglichen $\\mathbf c=(2,1,2,3)$. Verwende $Q=[\\mathbf q_1\\ \\mathbf q_2\\ \\mathbf q_3]$ aus Teilaufgabe 1.\n\n   Bestimme $R$ in $A=QR$. Zeige für jede Spalte, wie du ihre Koeffizienten in $R$ erhältst. Begründe die drei Nullen unter der Diagonale. Nenne für Zeile $3$, Spalte $2$ die Vektoren, deren Orthogonalität den Eintrag zu null macht. Erkläre die positiven Diagonaleinträge aus der Normierung und begründe, warum $R$ invertierbar ist.\n\n   Leite aus $A=QR$ ein Dreieckssystem für die Gewichte $\\hat{\\mathbf x}$ der besten Näherung an $\\mathbf y$ her, ohne die Einträge von $A^{\\mathrm T}A$ auszurechnen. Begründe, warum es die Ausgleichslösung liefert. Löse es für $\\mathbf d=(2,2,0,-1)$ durch Rückwärtseinsetzen.\n\n   Nach einer Neukalibrierung sind die Referenzsignale $2\\mathbf a,\\mathbf b,\\mathbf c$. Gib die Faktoren $Q'$ und $R'$ an und begründe, warum Gram-Schmidt genau diese Faktoren liefert, ohne das Verfahren zu wiederholen. Welche Gewichte ergeben sich jetzt für dieselbe Messung $\\mathbf d$?\n\n   Prüfe deine Rechnung mit der Anzeige des Geräts. Sie soll für jeden Messvektor $\\mathbf y$ die beste Näherung ausgeben und hat nur $Q$ und $\\mathbf y$ zur Verfügung. Gib eine Formel für die Anzeige an und begründe, ob sie für beide Kalibrierungen gilt. Vergleiche bei $\\mathbf d$ die Anzeige mit den Vorhersagen aus beiden Gewichtssätzen und gib den Fehlervektor an.\n\nBegründe deine Schritte anhand der konkreten Daten. Nenne dabei die Vektoren, Spalten, Einträge oder Matrizen der Aufgabe. Schreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nWenn du fertig bist, schick mir deine vollständige Lösung. Viel Erfolg! 💪"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 15.8,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Teilaufgabe 1: Gram-Schmidt**\n\nA = a = (1,1,0,1), AᵀA = 3.\n\n**B:** Aᵀb = 2+0+0+1 = 3, der Faktor ist 3/3 = 1.\nB = b − A = (1,−1,1,0), BᵀB = 3.\n\n**C:** Aᵀc = 2+1+0+3 = 6, der Faktor ist 6/3 = 2. Bᵀc = 2−1+2+0 = 3, der Faktor ist 3/3 = 1.\nC = c − 2A − B = (2,1,2,3) − (2,2,0,2) − (1,−1,1,0) = (−1,0,1,1), CᵀC = 3.\n\n**Orthogonalität:**\n- AᵀB = 1−1+0+0 = 0 ✓\n- AᵀC = −1+0+0+1 = 0 ✓\n- BᵀC = −1+0+1+0 = 0 ✓\n\n**Normierung:** Alle drei Längen sind √3.\nq₁ = (1,1,0,1)/√3, q₂ = (1,−1,1,0)/√3, q₃ = (−1,0,1,1)/√3\n\n**Gleicher Unterraum:** Es gilt A = a, B = b − a und C = c − 2a − B. Jeder neue Vektor entsteht aus den alten durch Abziehen von Vielfachen früherer Vektoren. Umgekehrt ist a = A, b = A + B und c = 2A + B + C. Die q's entstehen durch Teilen durch Zahlen ≠ 0. Damit liegen a, b, c in span(q₁,q₂,q₃) und umgekehrt, die beiden Unterräume sind also gleich.\n\n**Abbruch für c′ = (s,1,2,3):**\nAᵀc′ = s+4 und Bᵀc′ = s−1+2 = s+1, also C′ = c′ − (s+4)/3·A − (s+1)/3·B.\n- 1. Komponente: s − (2s+5)/3 = (s−5)/3\n- 2. Komponente: 1 − (s+4)/3 + (s+1)/3 = 0\n- 3. Komponente: 2 − (s+1)/3 = (5−s)/3\n- 4. Komponente: 3 − (s+4)/3 = (5−s)/3\n\nAlso C′ = (s−5)/3 · (1,0,−1,−1). Das ist genau für **s = 5** gleich 0. Dann ist c′ = (5,1,2,3) = a + 2b, denn a + 2b = (1+4, 1+0, 0+2, 1+2). Der Vektor c′ liegt in span(a,b), ist also linear abhängig. Es bleibt nichts Senkrechtes übrig, und C′ = 0 lässt sich nicht normieren.\n\n**Teilaufgabe 2: A = QR**\n\n**R = QᵀA, Spalte für Spalte:**\n- Spalte 1 (a): q₁ᵀa = 3/√3 = √3, q₂ᵀa = 0, q₃ᵀa = 0. Also a = √3·q₁.\n- Spalte 2 (b): q₁ᵀb = 3/√3 = √3, q₂ᵀb = 3/√3 = √3, q₃ᵀb = (−2+0+1+1)/√3 = 0.\n- Spalte 3 (c): q₁ᵀc = 6/√3 = 2√3, q₂ᵀc = 3/√3 = √3, q₃ᵀc = (−2+0+2+3)/√3 = √3.\n\nR = [[√3, √3, 2√3], [0, √3, √3], [0, 0, √3]]\n\nProbe für Spalte 3: 2√3·q₁ + √3·q₂ + √3·q₃ = 2A + B + C = c ✓\n\n**Die drei Nullen:** a liegt in span(q₁), b in span(q₁,q₂) und c in span(q₁,q₂,q₃). Später kommende q's stehen senkrecht auf allen früheren Richtungen. Für Zeile 3, Spalte 2 gilt r₃₂ = q₃ᵀb. Es ist b = A + B, und q₃ steht senkrecht auf q₁ (AᵀC = 0) und auf q₂ (BᵀC = 0). Also ist q₃ᵀb = 0.\n\n**Positive Diagonale:** r₁₁ = ‖A‖ = √3, r₂₂ = ‖B‖ = √3, r₃₃ = ‖C‖ = √3. Das sind Längen der orthogonalen Reste vor dem Normieren. Sie sind positiv, weil wir durch positive Längen geteilt haben und die Reste nicht 0 sind (a, b, c sind linear unabhängig).\n\n**R invertierbar:** R ist eine obere Dreiecksmatrix mit det R = (√3)³ = 3√3 ≠ 0.\n\n**Dreieckssystem:** Die Normalgleichungen lauten AᵀAx̂ = Aᵀy. Mit A = QR und QᵀQ = I wird daraus RᵀQᵀQR x̂ = RᵀR x̂ = RᵀQᵀy. Da Rᵀ invertierbar ist, folgt **R x̂ = Qᵀy**. Das liefert die Ausgleichslösung, weil die Normalgleichungen genau dann gelten, wenn der Rest y − Ax̂ senkrecht auf den Spalten von A steht. Für diese Gleichungen sind beide Systeme äquivalent. AᵀA muss dafür nicht berechnet werden.\n\n**Für d = (2,2,0,−1):**\n- q₁ᵀd = (2+2+0−1)/√3 = √3\n- q₂ᵀd = (2−2+0+0)/√3 = 0\n- q₃ᵀd = (−2+0+0−1)/√3 = −√3\n\nRückwärtseinsetzen mit Qᵀd = (√3, 0, −√3):\n- Zeile 3: √3·x₃ = −√3, also x₃ = −1\n- Zeile 2: √3·x₂ + √3·(−1) = 0, also x₂ = 1\n- Zeile 1: √3·x₁ + √3·1 + 2√3·(−1) = √3, also x₁ + 1 − 2 = 1 und x₁ = 2\n\n**x̂ = (2, 1, −1)**\nVorhersage: 2a + b − c = (2,2,0,2) + (2,0,1,1) − (2,1,2,3) = (2,1,−1,0)\n\n**Neukalibrierung mit 2a, b, c:**\nQ′ = Q und R′ = R mit verdoppelter erster Spalte:\nR′ = [[2√3, √3, 2√3], [0, √3, √3], [0, 0, √3]]\n\n*Begründung ohne Wiederholung:* A′ = 2A ist ein positives Vielfaches von A. Die Projektionen von b und c auf A′ sind dieselben wie auf A, da der Faktor 2 im Zähler und Nenner herausfällt. Damit bleiben B und C gleich. Beim Normieren fällt der positive Faktor 2 heraus, also ist q₁ gleich. Also bleibt Q gleich. Nur r₁₁ = ‖2a‖ = 2√3 verdoppelt sich, denn die Koeffizienten der ersten Spalte von A′ sind das Doppelte. Die Spalten 2 und 3 von R bleiben gleich. Es ist R′ = R·diag(2,1,1)… genauer A′ = A·D = Q(RD) mit D = diag(2,1,1).\n\n*Neue Gewichte:* R′x′ = Qᵀd = (√3, 0, −√3).\nZeilen 3 und 2 geben wie vorher x₃ = −1 und x₂ = 1. Zeile 1: 2x₁ + 1 − 2 = 1, also x₁ = 1.\n**x′ = (1, 1, −1)**\nProbe: 1·(2a) + b − c = (2,1,−1,0) ✓. Das erste Gewicht halbiert sich, weil das Signal verdoppelt wurde.\n\n**Anzeige des Geräts:**\nFormel: **p = QQᵀy = (q₁ᵀy)q₁ + (q₂ᵀy)q₂ + (q₃ᵀy)q₃**.\nSie ist die Orthogonalprojektion auf den Spaltenraum. Die Formel gilt für beide Kalibrierungen, denn A und A′ haben denselben Spaltenraum span(q₁,q₂,q₃), und die beste Näherung hängt nur vom Spaltenraum ab, nicht von den Gewichten.\n\nFür d: p = √3·q₁ + 0·q₂ − √3·q₃ = A − C = (1,1,0,1) − (−1,0,1,1) = (2,1,−1,0).\nDas stimmt mit beiden Vorhersagen (mit x̂ und mit x′) überein, die Rechnungen sind also konsistent.\n\n**Fehlervektor:** d − p = (2,2,0,−1) − (2,1,−1,0) = **(0, 1, 1, −1)**\nProbe der Orthogonalität:\n- zu a: 0+1+0−1 = 0 ✓\n- zu b: 0+0+1−1 = 0 ✓\n- zu c: 0+1+2−3 = 0 ✓\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Du hast **11 von 11 Punkten** erreicht und die Abschlussaufgabe bestanden. 🎉 Die **Abschlussaufgabe · Gram-Schmidt-Verfahren und $A = QR$** ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\n**Bewertung im Einzelnen:**\n\n| Kriterium | Punkte |\n|---|---|\n| $\\mathbf B$ über die Projektion $\\frac{\\mathbf A^{\\mathrm T}\\mathbf b}{\\mathbf A^{\\mathrm T}\\mathbf A}\\mathbf A$ hergeleitet | 0,5 / 0,5 |\n| $\\mathbf C$ hergeleitet, alle drei Orthogonalitätsproben | 2,25 / 2,25 |\n| Normierung zu $\\mathbf q_1, \\mathbf q_2, \\mathbf q_3$ | 0,5 / 0,5 |\n| Gleicher Unterraum, in beide Richtungen begründet | 0,25 / 0,25 |\n| Abbruch bei $s = 5$: $\\mathbf C' = \\mathbf 0$, weil $\\mathbf c' = \\mathbf a + 2\\mathbf b$ | 0,25 / 0,25 |\n| $R$ über $\\mathbf q_i^{\\mathrm T}\\mathbf a_j$, Nullen begründet, Eintrag $(3,2)$ über $\\mathbf b = \\mathbf A + \\mathbf B$ | 3 / 3 |\n| Positive Diagonale als Längen, Invertierbarkeit von $R$ | 0,25 / 0,25 |\n| Neukalibrierung: $Q' = Q$, $R' = RD$ mit Begründung | 0,25 / 0,25 |\n| Herleitung $R\\hat{\\mathbf x} = Q^{\\mathrm T}\\mathbf y$ und konkretes System | 1,5 / 1,5 |\n| Rückwärtseinsetzen, Anzeige $QQ^{\\mathrm T}\\mathbf y$, neue Gewichte, Fehlervektor | 2,25 / 2,25 |\n\n**Was besonders gut war:**\n- Beim Abbruch hast du $\\mathbf C'$ allgemein in Abhängigkeit von $s$ ausgerechnet: $\\frac{s-5}{3}(1,0,-1,-1)$. Zusätzlich hast du mit $\\mathbf c' = \\mathbf a + 2\\mathbf b$ erklärt, *warum* der Rest verschwindet. Das ist genau die vollständige Antwort.\n- Bei der Anzeige des Geräts hast du richtig gesehen: Die beste Näherung hängt nur vom Spaltenraum ab, nicht von der Wahl der Gewichte. Deshalb gilt $QQ^{\\mathrm T}\\mathbf y$ für beide Kalibrierungen, während sich das erste Gewicht von 2 auf 1 halbiert.\n- Deine Orthogonalitätsprobe des Fehlervektors $(0,1,1,-1)$ gegen alle drei Spalten ist ein sauberer Abschluss.\n\nDie Musterlösung geht denselben Weg wie du. Sie leitet $R\\hat{\\mathbf x} = Q^{\\mathrm T}\\mathbf y$ alternativ auch direkt aus $Q^{\\mathrm T}(\\mathbf y - QR\\hat{\\mathbf x}) = \\mathbf 0$ her. Dein Weg über die Normalgleichungen mit invertierbarem $R^{\\mathrm T}$ ist gleichwertig.\n\nDamit hast du die Einheit „Gram-Schmidt-Verfahren und $A = QR$“ vollständig abgeschlossen. Im aktuellen Lernbereich gibt es gerade kein weiteres offenes Ziel. Als Nächstes müsstest du einen neuen Themenbereich auswählen.\n\nHast du noch Fragen zur Aufgabe? Oder soll ich dir zeigen, welche Themenbereiche du als Nächstes wählen kannst?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+            "expectedStateVersion": 7,
+            "earnedPoints": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 22.5,
+        "learner": 34
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Ich habe keine offene Frage zur Bewertung und würde gern heute noch weiterlernen. Bitte zeig mir die Themenbereiche, die ich als Nächstes wählen kann.",
+      "coach": [
+        "Diese Themenbereiche kannst du als Nächstes wählen:\n\n**Übergreifend**\n- Lineare Algebra (der ganze Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n- Teil III verbinden\n\nDu kannst ein einzelnes Thema wählen oder einen ganzen Teil, zum Beispiel „Teil II · Orthogonalität, Determinanten und Eigenwerte“. Dann sucht SkillPilot darin das nächste passende Ziel aus.\n\nWelchen Themenbereich möchtest du nehmen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 9.9,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich möchte gern weiterlernen und wähle „Teil II · Orthogonalität, Determinanten und Eigenwerte“. Der Coach hat zwar keinen Bereich ausdrücklich empfohlen, aber Teil II passt direkt an Gram-Schmidt und $A = QR$ an, und Teil I haben wir offenbar schon hinter uns.",
+      "coach": [
+        "Ich habe „Teil II · Orthogonalität, Determinanten und Eigenwerte“ als deinen neuen Lernbereich gesetzt. Ob Teil I vollständig abgeschlossen ist, sehe ich hier nicht. Den genauen Stand von Teil I findest du in deinem Cockpit auf skillpilot.com.\n\nBevor es weitergeht: In diesem Bereich sind 7 Lernkarten fällig. Du kannst sie jetzt in der Lernkarten-Ansicht üben.\n\nSchreib mir, wenn du fertig bist. Danach geht es mit deinem nächsten Lernziel weiter: **Das orthogonale Komplement eines Unterraums bestimmen**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "d2bba998-03f4-50f0-a566-f72539b4453d"
+            ],
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+              "frontierGoalIds": [
+                "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+                "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+                "30cb20ef-76da-5c34-a777-fe936c986660",
+                "e9674962-7676-5ad5-8b8e-cb2d3d6e3515"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 7,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+            "practiceScopeId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 7
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 7,
+        "storedRatings": 7,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 11.4,
+        "learner": 3.4
+      }
+    }
+  ]
+}

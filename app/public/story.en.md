@@ -28,6 +28,8 @@ Under **Let’s go**, select **Claude learning coach**, then **Set up plugin**. 
 
 ![The coach selector showing Claude, ChatGPT Desktop and Gemini.](quickstart-provider.en.webp)
 
+You install the **beta version** through the SkillPilot Marketplace. When the plugin changes, Claude gets the new version there automatically. The production version in Claude’s public directory is still in preparation.
+
 1. **Open the marketplace menu.** Sign in to Claude in your browser and open **Settings → Plugins**. The **Open plugins in Claude** button on the SkillPilot setup page takes you there directly. From the **Add** menu at the top right, choose **Add marketplace → Add from a repository**.
 2. **Enter the address.** Copy this address into the repository field, leave **Sync automatically** on and select **Sync**.
 
@@ -37,14 +39,14 @@ Under **Let’s go**, select **Claude learning coach**, then **Set up plugin**. 
 
     ![The Claude Web dialog shows the repository field, automatic updates and the Sync button.](quickstart-claude-marketplace.en.webp)
 
-3. **Add the plugin.** Under **Discover**, find **SkillPilot Coach** from **skillpilot-claude-marketplace**. Compare the version with the one shown in the **SkillPilot plugins** tab, then select **Add**. You should now see the coach enabled under **Your plugins**. The plugin used to be called **SkillPilot Coach v1**, and Claude does not update it to the new name. If the marketplace offers only **SkillPilot Coach v1**, use the plugin file from the **SkillPilot plugins** tab. Remove a **SkillPilot Coach v1** that is still installed only once you have **SkillPilot Coach** at hand: offered in the marketplace or downloaded as a file.
+3. **Add the plugin.** Under **Discover**, find **SkillPilot Coach** from **skillpilot-claude-marketplace**. Compare the version with the one shown in the **SkillPilot plugins** tab, then select **Add**. You should now see the coach enabled under **Your plugins**.
 4. **Connect it.** In the installed plugin, open **Connectors → skillpilot**. If needed, select **Connect**, sign in and approve access. Once you see **Connected**, you’re ready to start learning.
 
 ![Under Connectors, Claude shows Connected next to skillpilot.](quickstart-claude-connector.en.webp)
 
 *Claude Web, September 13, 2026.*
 
-If the marketplace is missing, offers an older version or offers only **SkillPilot Coach v1**, download the current `.plugin` file from the SkillPilot setup page. In Claude, select the file under **Plugins → Add → Upload plugin**, then connect it as described above. [SkillPilot setup page](https://skillpilot.com/plugins#claude-plugin)
+If the marketplace is missing or offers an older version, download the current `.plugin` file from the SkillPilot setup page. In Claude, select the file under **Plugins → Add → Upload plugin**, then connect it as described above. [SkillPilot setup page](https://skillpilot.com/plugins#claude-plugin)
 
 ## 4. Try your first problem in the chat
 
@@ -62,4 +64,12 @@ Now it’s your turn. Describe where you would place **407 and 470** on a number
 
 Take a break whenever you need one. If your session has expired when you return, start a new one with the same ID. Your saved progress carries over. To see your progress on the learning map, select **Open Cockpit**.
 
-**Other providers.** The **Work** section in ChatGPT Desktop requires the **SkillPilot Coach** plugin, version 1.1.3 or later. As of November 24, 2026, the public marketplace still offers the previous version, 1.1.2. Gemini is available for accounts set up for the controlled test. [Access requirements](https://skillpilot.com/faq/coach-setup) · [Setup guides by provider](https://skillpilot.com/plugins)
+## Join the ChatGPT desktop beta test
+
+In the Windows app, open **Plugins → Add → Add marketplace**. You can also reach the plugin browser from **Work**. Paste the GitHub address from the installation guide into **Source** and leave **Git ref** and **Sparse paths** blank. When the marketplace offers **SkillPilot Coach** version **1.2.0** or later, install or update the coach and check the installed version. Follow the sign-in steps if ChatGPT asks to connect it. [Installation guide](https://skillpilot.com/plugins#chatgpt-desktop)
+
+If the sign-in button is missing, [sign in through Windows PowerShell](../deploy/openai-personal-marketplace-release.md#windows-oauth-fallback).
+
+Select **ChatGPT Desktop** and **Start learning with ChatGPT** in SkillPilot. SkillPilot opens a new chat in the desktop app with the **SkillPilot Coach** chip and your start message already filled in. The chat must be set to **Codex** when you send (**Switch mode → Codex**). Select a local project and **This Computer**, and send the message in the chat. Keep it private. If no chat opens, you find the start message in SkillPilot under **The chat does not open?**. You do not need a terminal to learn. Learning in Work is being tested separately.
+
+Gemini is available for accounts set up for the controlled test. [Access requirements by provider](https://skillpilot.com/faq/coach-setup)

@@ -228,9 +228,6 @@ fi
 echo "Pruefe unveraenderten OpenAI-Plugin-V1-Snapshot..."
 node scripts/openai_plugin_release.mjs verify
 
-echo "Deploying Vocabulary Decks..."
-python3 scripts/deploy_decks.py
-
 echo "Deploying Whitepaper assets..."
 python3 scripts/deploy_whitepaper.py
 
@@ -250,6 +247,7 @@ fi
 
 echo "Baue Anwendung..."
 npm run build
+python3 ../scripts/deploy_decks.py --backend-only
 
 echo "Pruefe KI-Transparenznachweis..."
 npm run check:ai-transparency-inventory
@@ -500,9 +498,7 @@ separate operational decisions.
 
 - `scripts/deploy_decks.py`
   - scans `curricula/**/json/` for filenames ending in `_deck.json`, `_deck.<language>.json` or `_deck_<language>.json` (regex `_deck([._][a-z]{2})?\.json$`)
-  - copies them to:
-    - `app/public/data/`
-    - `backend/src/main/resources/static/data/`
+  - Production copies them into `backend/src/main/resources/static/data/` after Vite assembles the frontend. The default local command also updates `app/public/data/`.
 - `scripts/deploy_whitepaper.py`
   - copies `docs/whitepaper/` into `app/public/whitepaper/`
   - copies comic assets for `comic1`, `comic2`, and `comic3`

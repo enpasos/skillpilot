@@ -98,6 +98,15 @@ class ForeignDemandRetirementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'still-selected learning atom'):
             self.run_build({'math-atom': []}, places, [])
 
+    def test_canonical_time_labels_keep_the_two_introductory_semesters_separate(self):
+        for label, stage, unit in [('Klasse 8', 'SekI', 'J8'), ('E1 · Einführungsphase', 'SekII', 'E1'),
+                                   ('E2 · Einführungsphase', 'SekII', 'E2'), ('Halbjahr Q1', 'SekII', 'Q1')]:
+            self.assertEqual(policy.time_unit({'label': label}, stage), (stage, unit))
+        self.assertIsNone(policy.time_unit({'label': 'Erweiterungen ohne festes Halbjahr'}, 'SekII'))
+        rank = policy.Normalizer().placement_rank
+        self.assertLess(rank(('SekII', 'E1')), rank(('SekII', 'E2')))
+        self.assertLess(rank(('SekII', 'E2')), rank(('SekII', 'Q1')))
+
     def test_nested_source_year_title_does_not_replace_authored_phase(self):
         def structure(identity, label, children):
             return {'kind': 'structure', 'id': identity, 'label': label, 'children': children}

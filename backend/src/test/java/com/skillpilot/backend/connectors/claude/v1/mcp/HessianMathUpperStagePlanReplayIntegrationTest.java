@@ -6,6 +6,7 @@ import com.skillpilot.backend.api.LevelCompletionActionRequest;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.MasteryUpdateRequest;
 import com.skillpilot.backend.domain.Mastery;
+import com.skillpilot.backend.service.CourseTaskScopeTestData;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -161,28 +162,39 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         // dd550132 and f1a95baf, which the cut opens in the two pure upper-stage views.
         learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
         configureSubjectTestCurriculum(duration, stage, course, "DE-HE", MATH);
-        var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91");
+        var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91",
+                CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK, CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
+        assertThat(block.atomicGoalIds()).doesNotContain(CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK);
+        if (section.equals("learner/q3")) {
+            assertThat(block.atomicGoalIds()).contains(CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK,
+                    CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
+            var fresh = freshLearningPlanSelection(section, block);
+            assertThat(fresh).doesNotContain(CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK,
+                    CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
+            var current = List.of(CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK);
+            if (course.equals("GK")) assertThat(fresh).doesNotContainAnyElementsOf(current);
+            else assertThat(fresh).containsAll(current);
+        }
         String target = capture.required("target").asText();
         if (section.equals("learner/he-upper-3-q3-1")) {
             // The prediction-interval goal moved from Q3.1 to Q3.4, but an existing Q3.1 plan keeps its selection.
             assertThat(block.atomicGoalIds()).contains(target);
             assertThat(learners.resolveLearningPlanGoalIds(learnerId, MATH, block.focusGoalIds())).doesNotContain(target);
         }
-        // The course rule of tasks (Product Owner, 5 December 2026): the Grundkurs does not offer the Q3 tasks 9cf020ee,
-        // 99e45593, 3c8c4a64 and c83dc2d1, and the goals only they brought into the learning basis leave it with them.
-        // The stored block is unchanged; its reading leaves exactly these entries out, as computed here independently.
-        var hidden = hiddenByTheHessianGrundkurs(course,
-                com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
+        // The course filter removes four current tasks from GK. The archived editions leave every course.
+        var hidden = hiddenByTheHessianGrundkurs(course, CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
         assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
                 .as("the entries the course rule hides").isEqualTo(
                         block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
+        var leftOut = new java.util.TreeSet<>(hidden);
+        leftOut.add(CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK);
+        leftOut.add(CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
-        if (hidden.contains(target)) {
-            // Grundkurs, in all four configurations. The target of "Übungen Q3" (learner and authored reading) and of
-            // its catalog cluster f24096c6 is the data task c83dc2d1, which directly requires four goals of the
-            // Leistungskurs only. The target of Q3.4 is 410221ed "Stichprobenumfang für vorgegebene Konfidenzniveaus
+        if (leftOut.contains(target)) {
+            // In GK, "Übungen Q3" and f24096c6 targeted the archived data task c83dc2d1.
+            // The target of Q3.4 is 410221ed "Stichprobenumfang für vorgegebene Konfidenzniveaus
             // planen (LK)", which was in the Grundkurs basis only as a prerequisite of 3c8c4a64.
-            var left = block.atomicGoalIds().stream().filter(id -> !hidden.contains(id)).distinct().toList();
+            var left = block.atomicGoalIds().stream().filter(id -> !leftOut.contains(id)).distinct().toList();
             if (left.isEmpty()) {
                 // Q3.4 (410221ed, 77d607e0) and the learner reading of the exercises (9cf020ee, c83dc2d1): nothing of
                 // the block is left, so the plan is not evaluable (outdated, ordinary learning open) and no path offers
@@ -201,12 +213,12 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             assertThat(next).isNotNull();
             assertContinuationBeyondTheBlock(block, target, next.goalId());
             assertThat(historicalTargetLeftTheCourse(MATH, target, today)).isTrue();
-            assertHistoricalPlanProgress(MATH, block, target, hidden, today);
+            assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
             return;
         }
         var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
-        assertHistoricalPlanProgress(MATH, block, target, hidden, today);
+        assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
         assertHistoricalHessianResume(offered);
     }
 
@@ -225,6 +237,10 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         // de-he-sekii-gk and de-he-sekii-lk, the E-phase sections AO touches.
         learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
         configureSubjectTestCurriculum(duration, stage, course, "DE-HE", MATH);
+        var capturedBlock = mapper.treeToValue(capture.required("block"),
+                com.skillpilot.backend.api.LearnerLearningPlanApi.Block.class);
+        boolean checkNotation = "SekII".equals(stage) && "LK".equals(course) && "learner/he-upper-0-e-1".equals(section);
+        var ordinary = checkNotation ? freshLearningPlanSelection(section, capturedBlock) : List.<String>of();
         var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91", ARCHIVED_Q43_EXAM);
         // The course rule of tasks (Product Owner, 5 December 2026): the Grundkurs does not offer the Q4 tasks 1969d4dc,
         // 4c319dfd, 7337049a, 99b3435a, b9a501c4, e45a39e5 and f77b9b40 (each directly requires a goal of the
@@ -248,8 +264,8 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var leftOut = new java.util.TreeSet<>(hidden);
         leftOut.addAll(outsideTheGrundkurs);
         leftOut.add(ARCHIVED_Q43_EXAM);
-        // A stored block keeps every goal it captured; a new selection of the same focus differs exactly by the goals
-        // the cut moved out of it or into it and, in the Grundkurs, by the entries left out there. The moved goal
+        // A stored block keeps every goal it captured. A fresh selection reflects moves, new preparations and
+        // assessments and, in the Grundkurs, the entries left out there. The moved goal
         // 8e18154d is one of them, so a new Q4.2 or Q4.3 selection of the Grundkurs shows its move no longer.
         var moved = mathQ4MovedGoals(stage, course, section);
         var fresh = freshLearningPlanSelection(section, block);
@@ -259,6 +275,11 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         expected.removeAll(moved.getKey());
         expected.addAll(moved.getValue());
         expected.removeAll(leftOut);
+        if (checkNotation) {
+            assertThat(ordinary).containsExactlyInAnyOrderElementsOf(expected);
+            assertThat(learners.getPlanningScope(learnerId, MATH).scopeAtomicGoalIds())
+                    .contains("9278bc5e-a77f-5f72-8636-0d0d3e3d32ae");
+        }
         assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
         String target = capture.required("target").asText();
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
@@ -359,7 +380,23 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
                 if (upperLk) out.add(vertex);
                 if (upperGk && !learner) in.add(exponential);
             }
-            case "he-upper-0-e-1", "he-upper-0-e-1-special-points" -> in.add(vertex);
+            case "he-upper-0-e-1" -> {
+                in.add(vertex);
+                // Only the LK learner selection of the full E.1 now includes simplifying fractional expressions.
+                if (upperLk && learner) {
+                    in.add("c420e0be-1e74-4050-834c-d8da7f41095a");
+                    // The older E.1 selection alone held the general notation preparation here.
+                    out.add("9278bc5e-a77f-5f72-8636-0d0d3e3d32ae");
+                }
+            }
+            case "he-upper-0-e-1-special-points" -> in.add(vertex);
+            case "he-upper-0-e-4" -> {
+                // Both readings of E.4 include the new tasks on the illuminated sign and the light pulse.
+                if (upperGk || upperLk) {
+                    in.add("9c63daa7-f20b-5434-8a48-6b3caa06719c");
+                    in.add("c6ed91ff-81e9-5945-a40f-2febf34be21d");
+                }
+            }
             default -> { }
         }
         return Map.entry(List.copyOf(out), List.copyOf(in));

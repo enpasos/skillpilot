@@ -35,15 +35,23 @@ for (const goal of landscape.goals) {
 const dir = 'curricula/DE/Gymnasium/composition-views/mathematik'
 let views = 0
 const actualScopes = new Map<string, string[]>()
+// The full LK includes both sets of reflections. Each Land still needs its own source route.
+const fullLkViews = new Set(['de-de-gym-math-lk', 'de-de-gym-sekii-math-lk'])
 for (const file of readdirSync(resolve(root, dir)).filter(file => file.endsWith('.view.json'))) {
   const view = normalizeCompositionView(read(`${dir}/${file}`))
   const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, byId)
   assert.ok(!targetGoalIds.has(legacy), `${file} exposes retired distance mastery as target`)
   const heLk = view.scope.jurisdiction === 'DE-HE' && view.scope.courseProfile === 'LK' && view.scope.stage !== 'SekI'
   const bwLk = view.scope.jurisdiction === 'DE-BW' && view.scope.courseProfile === 'LK' && view.scope.stage !== 'SekI'
+  const fullLk = fullLkViews.delete(view.viewId)
+  if (fullLk) {
+    assert.equal(view.scope.jurisdiction, undefined)
+    assert.equal(view.scope.courseProfile, 'LK')
+  }
   for (const id of [...trio, heExam, bwLine, bwExam]) {
-    if (targetGoalIds.has(id)) (actualScopes.get(id) ?? actualScopes.set(id, []).get(id)!).push(file)
-    assert.equal(targetGoalIds.has(id), [bwLine, bwExam].includes(id) ? bwLk : heLk, `${file}: incorrect authored scope for ${id}`)
+    if (!fullLk && targetGoalIds.has(id)) (actualScopes.get(id) ?? actualScopes.set(id, []).get(id)!).push(file)
+    const landTarget = [bwLine, bwExam].includes(id) ? bwLk : heLk
+    assert.equal(targetGoalIds.has(id), fullLk || landTarget, `${file}: incorrect authored scope for ${id}`)
   }
   if (heLk) for (const id of [pointLine, pointPlane, lineLine, parallelObjects]) assert.ok(targetGoalIds.has(id), `${file} lost a former c2 distance skill`)
   if (['DE-BB', 'DE-BE'].includes(view.scope.jurisdiction ?? '') && view.scope.stage !== 'SekI') {
@@ -55,6 +63,7 @@ for (const file of readdirSync(resolve(root, dir)).filter(file => file.endsWith(
   views++
 }
 for (const id of [...trio, heExam, bwLine, bwExam]) assert.ok(actualScopes.get(id)?.length, `No target route for ${id}`)
+assert.equal(fullLkViews.size, 0, 'both full LK views must be checked')
 for (const state of ['BB', 'BE']) {
   const mapping = read(`curricula/DE/Gymnasium/mapping/DE-${state}/upper-secondary/${state.toLowerCase()}_math_upper_secondary_source_extraction_to_canonical_math.review.json`)
   assert.ok(mapping.mappings.every((edge: MappingEdge) => edge.canonicalGoalId !== legacy))

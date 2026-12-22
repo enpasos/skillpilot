@@ -92,6 +92,16 @@ class Findings(unittest.TestCase):
         self.assertEqual(found["noTask"], ["g6"])
         self.assertEqual(by_id(self.report())["child"]["findings"]["noTask"], ["c1"])
 
+    def test_empty_coverage_leaves_prerequisites_without_a_task(self):
+        self.goals["t1"]["nodeKind"] = "exam"
+        self.goals["t1"]["examData"]["coveredGoalIds"] = []
+        field = by_id(self.report(bound=6))["field"]
+        self.assertEqual(len(field["findings"]["noTask"]), 7)
+        self.assertTrue(all(not entry["tasks"] for entry in field["goals"]))
+        self.assertEqual(field["firstCut"]["tasksCoveringNoGoalHere"], ["t1"])
+        del self.goals["t1"]["examData"]["coveredGoalIds"]
+        self.assertEqual(by_id(self.report())["field"]["findings"]["noTask"], ["g6"])
+
     def test_rows_requires_and_tasks_of_a_goal(self):
         goals = {entry["id"]: entry for entry in by_id(self.report())["field"]["goals"]}
         self.assertEqual(goals["g1"]["rows"], {"T1": 2})
@@ -229,6 +239,16 @@ class WholeReport(unittest.TestCase):
         self.assertEqual((report["sourceMapping"]["reviews"], report["notes"]), ([REVIEW], []))
         self.assertEqual(by_id(report)["unit"]["findings"]["noDirectRow"]["neededByGoalWithRow"], [])
         self.assertEqual(by_id(report)["unit"]["findings"]["noDirectRow"]["notNeeded"], ["g2"])
+
+    def test_national_teaching_exceptions_come_from_the_selected_revision(self):
+        store = self.store()
+        store.documents[VIEW]["scope"] = {"schoolForm": "Gymnasium", "stage": "SekII", "courseProfile": "GK"}
+        store.documents[CATALOG]["goals"][0]["tags"] = ["LK"]
+        self.assertEqual(by_id(self.assemble(store))["unit"]["counts"]["goals"], 1)
+        store.add(dashboard.NATIONAL_TARGETS, [{"landscapeId": "L", "courseProfile": "GK", "views": {"SekII": "v-one"},
+                                                "blockByGoal": {"g1": "unit"}}])
+        self.assertIn(dashboard.NATIONAL_TARGETS, dashboard.inputs(PLAN["subjects"]["x"], store.files))
+        self.assertEqual(by_id(self.assemble(store))["unit"]["counts"]["goals"], 2)
 
     def test_tasks_follow_their_goals_only_where_the_commit_carries_the_rule(self):
         store = self.store()

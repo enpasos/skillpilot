@@ -67,12 +67,25 @@ working order, a map readable on laptop and phone, and one independent
 reading of the whole. It then appears under "Lernkarte erkunden". M9 is
 awarded to the single block first: the path can be walked, the closing task
 proves the ability, the path has been walked through in chat, and the review
-is independent. It unlocks and disables nothing. Award and display are
-decided, not built. The public map is built for Linear Algebra: the Cockpit
-without signing in (`app/src/utils/publicLearningMap.ts`). Until the award
-follows the criteria of 12 December stay in force for the existing M8 of Linear
-Algebra. Earlier decisions that name M8 as the target for reviewed units mean
-M9. Sprint goals and the dashboard keep their measure until the Product Owner
+is independent. It unlocks and disables nothing. M9 is the last level that
+can be checked without real learners, so a course with M9 is finished in
+that sense; each criterion names its evidence, and a changed block loses M9
+until its evidence is renewed, without CI stopping the change (18 December 2026). Built for Linear Algebra:
+the central award gives M8 by these rules (`learning-unit-quality-v2`; cut,
+blocks, folders and order computed, readability and the whole as recorded
+readings bound to the map), and the public map is the Cockpit without signing
+in (`app/src/utils/publicLearningMap.ts`). School courses get no M8 yet. M9
+per block comes from the central report
+`docs/qa-ci/status/building-block-quality-status.json`: criterion 2 is
+computed from the indispensable performances named beside the course
+(`indispensable-performances.json`, never in the course JSON, which would
+change the M7 and M8 fingerprints), the other criteria are records in
+`reviews/building-blocks/` bound to the block's digest, and CI keeps only the
+report current (Linear Algebra: "M8 · 38 of 38 blocks at M9"). Linear Algebra
+is the lead course brought to M9 first; the dashboard
+(`?kurs=lineare-algebra`) shows per block what is there and what is missing.
+Earlier decisions that name M8 as the target
+for reviewed units mean M9. Sprint goals and the dashboard keep their measure until the Product Owner
 changes it. See the decision at the top of `AGENTS.md`.
 
 **Folders above blocks, in every course (Product Owner, 17 December 2026).**
@@ -81,7 +94,8 @@ worthwhile only with a larger question of its own and a connecting block at
 its end. Only such a folder has an opening, and the course keeps its own.
 A block needs none. Stages, grades and semesters order a course in time and
 need no question, connecting block or opening. Apply this to new cuts and
-whenever an existing cut is revised. Decided, not built. Existing openings,
+whenever an existing cut is revised. Built in the Linear Algebra course,
+decided for all others. Existing openings,
 sections, IDs and checks stay. Removals need an approved list. See the
 decision at the top of `AGENTS.md`.
 
@@ -462,14 +476,12 @@ complete unit being the first piece for the trial with learners
 (MIT OpenCourseWare is CC BY-NC-SA 4.0: link, never copy; own wording;
 "aligned with"; it is the only entry for 18.06, titled "Lineare Algebra ·
 angelehnt an MIT 18.06 (MIT OpenCourseWare)", in English "Linear Algebra ·
-aligned with MIT 18.06 (MIT OpenCourseWare)"; units U0–U14 with U6b and a
-Fourier unit, three parts by the 2010 exams; since 30 November 2026 the course
-is a learning unit (`course`) that contains U0 and the three parts and owns its
-opening "Einstieg in die Lineare Algebra" ("Start Linear Algebra"); the parts
-are nested units (Part I U1–U6b, Part II U7–U10, Part III U11–U15), the former
-review units being the parts themselves, each part ending with its integrating
-goals and part exam; sibling
-units follow a declared `after` order; goal images per goal in the
+aligned with MIT 18.06 (MIT OpenCourseWare)"; 37 building blocks, a vector
+arithmetic refresher and three parts by the 2010 exams; only the course
+(opening "Einstieg in die Lineare Algebra", "Start Linear Algebra") and the
+parts have an opening, each part ends with its connecting block and its
+flashcard deck; the `after` order of the blocks is derived from the
+requirements of their goals; goal images per goal in the
 Mathematics and Physics style, see `AGENTS.md`). Automated scenario tests of plugin and backend with cheap
 models, nightly and at low cost, are decided and not built. See the strategy
 at the top of `AGENTS.md`.
@@ -950,12 +962,16 @@ child units and own goals) is one rule since 30 November 2026: declared
 `after`, the demand lifted from `requires` to the board's nodes, "opening
 first" and "closing goals last" generate it (a closing goal is an own goal,
 not the opening, that no child unit follows; every child unit comes before
-it), they must be acyclic (`LU-E2`), and its Hasse diagram is what is modelled
+it; a card deck needs the goals of its cards, follows the nodes that hold them
+and closes a board only where it needs nothing there but the opening, 19
+December 2026), they must be acyclic (`LU-E2`), and its Hasse diagram is what is modelled
 (`app/src/utils/boardOrder.ts`; the order of own goals is derived, no field).
-The board of a course unit draws exactly that, the declared order and the
-order between a unit and an own goal both solid, the closing goals on the
+Every board of the learner map draws exactly that (since 19 December 2026
+also a stage and the top level; sections a learning material binds and course
+units that do not cover their goals keep their arrows), the declared order and
+the order between a unit and an own goal both solid, the closing goals on the
 last unit, every arrow on its own route, and the goal book's pages follow it
-(`GBU-011`); for the Gymnasium the rule is a report only
+(`GBU-011`); for the Gymnasium the checks are a report only
 (`npm --prefix app run report:board-order`). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
 Goal marks (Product Owner, 1 December 2026; `docs/concept/skill-graph/goal-marks.md`):
@@ -1020,10 +1036,16 @@ what machines need goes into the head and into the files. Reviewed originals
 stay unchanged; published images are derived by hand
 (`scripts/derive_comic_web_images.py`, needs Pillow) and show the frame
 signature `skillpilot.com`. A curriculum alignment is published only after a
-check against its official text. `python3 scripts/deploy_comics.py`
+check against its official text. Every formula in a comic text is TeX between
+`$…$`, set by KaTeX on pages and sheets (18 December 2026, without exception).
+`python3 scripts/deploy_comics.py`
 generates, `python3 scripts/preview_comic_site.py` shows the result locally,
-`npm --prefix app run test:comic-site` checks it. See the decision near the
-top of `AGENTS.md` and `docs/concept/idea-comics.md`.
+`npm --prefix app run test:comic-site` checks it. A comic belongs to exactly
+one learning goal and a goal has at most one comic (Product Owner,
+18 December 2026); inside SkillPilot it stands at its goal: a mark on the box
+in the learning map, the comic with its preview in the goal card, and its
+links on the goal's page in the goal book. See the decision near the top
+of `AGENTS.md` and `docs/concept/idea-comics.md`.
 
 ## What SkillPilot is
 
@@ -1252,7 +1274,12 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   under `contracts/drafts/`. New review evidence stays small: no evidence file
   above 5 MiB and no evidence folder above 30 MiB without the approval of the
   agent who takes the package over; full inventory tables and logs stay
-  outside the repository with their SHA-256 named (`AGENTS.md` §9).
+  outside the repository with their SHA-256 named (`AGENTS.md` §9). Since
+  22 December 2026 (Product Owner) only what a running check reads is
+  immutable evidence; for everything else Git history is enough, and a
+  deletion needs its list approved by him. CI refuses new files in the review
+  folders that no register, config or script names
+  (`scripts/check_review_evidence_inflow.py`).
 - **Scope of authorization**: no publishing, deployment, portal writes,
   credential changes or `record-published` without explicit user instruction.
   Local tests are not real-host acceptance; owner-reported observations are
@@ -1354,7 +1381,8 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   in use with its notice, use cases in a learner's words). See `AGENTS.md`
   §0.1.
 - **ChatGPT Coach 1.2.3 (8 December 2026; its backend runs on production
-  since that day, commit `cdad75d6851c`; not published, not submitted)**: the `get_skillpilot_context` read names the
+  since that day, commit `cdad75d6851c`; published in the Git marketplace on
+  21 December 2026, tag `v1.2.3`; not submitted)**: the `get_skillpilot_context` read names the
   AutoPilot choice in its `instruction` (the schemas of the installed 1.2.2
   take no new field) and the coach starts it in chat; an ordinary start with
   AutoPilot on has already activated the choice, so the read names one only
@@ -1395,7 +1423,7 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   approved, the project's residency global) and set no country restriction.
   A daily `cron` entry on the server removes database dumps older than 30
   days. That evening he decided nine open points: the system journal gets a
-  30-day limit (step prepared, not yet run); the age boundary of the ChatGPT
+  30-day limit (installed on 21 December 2026); the age boundary of the ChatGPT
   lane is OpenAI's own (from 13, under 18 with a parent's permission), with a
   paragraph in the next terms version; the privacy notice names the retention
   periods and the review entrance before the submission; the nginx access log
@@ -1403,10 +1431,15 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   hoster's snapshot period goes into that text; a Cockpit entry to continue
   card practice only as a fallback; host acceptance and the demo recording
   after the flashcard correction; Claude plugin 1.2.3 published only after
-  Anthropic's decision; no static `/legal` and `/imprint` pages now. Open: his
-  approval of the wording, the server steps, host acceptance with the demo
-  recording, the portal attestations. See "ChatGPT Coach 1.2.3" in
-  `AGENTS.md`.
+  Anthropic's decision; no static `/legal` and `/imprint` pages now. On
+  21 December 2026 he approved the privacy notice, which production had
+  already served since a deployment after 9 December 2026. The same day he
+  limited the journal and deleted its older entries, so the notice's period
+  for the application log holds, and switched the access log off for
+  `/api/ui/learners/` and `/api/ai/<language>/learners/`. Open: the age
+  wording, whether the hoster keeps snapshots made by hand (no backup is
+  booked), host acceptance with the demo recording, the portal attestations.
+  See "ChatGPT Coach 1.2.3" in `AGENTS.md`.
 - **ChatGPT flashcard practice stays usable while the conversation goes on
   (8 December 2026)**: the start result hands the practice over (the coach
   replies with at most one short sentence and waits; thinking aloud or silence
@@ -1502,8 +1535,23 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   evening of that day run `2026-12-07T22-24-44.457Z` on the build with the
   shortened tool descriptions (approved by him on 8 December 2026). The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
-  Cockpit offers the plugin file as the one installation route until the
-  Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
+  Cockpit offered the plugin file as the one installation route until the
+  Product Owner approved the Marketplace guide on 22 December 2026.
+  On 22 December 2026 the Product Owner distinguished two routes for the
+  Claude plugin: the beta version through the SkillPilot Marketplace, which
+  updates an installed plugin automatically when it changes, and the
+  production route through Claude's directory, which is in preparation and
+  still lacks the MCP connector. The portal showed that day: plugin 1.2.2
+  "Published", connector "Needs changes" with a reviewer's note to address and
+  resubmit; this supersedes the plugin status and the open appeal of 10
+  December. Quickstart and Claude guide describe the beta route, with the
+  plugin file as the fallback. The same day he approved the Marketplace guide
+  for 1.2.2, so the app's installation page shows the Marketplace as the main
+  route from the next deployment on (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED`
+  is `true`; a later version needs its own approval). Installation texts name
+  only the current plugin and never its earlier name, because no users are
+  affected.
+  Version 1.2.1
   (published in the personal Marketplace on 5 December 2026, public revision
   `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
   icon and `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
@@ -1544,7 +1592,10 @@ Full rules: `docs/dev/documentation-guidelines.md`.
   the PDFs and diagrams `00`, `08`–`16`) are build outputs — edit the source
   chapters/JSON instead.
 - A new durable document goes into its section `index.md` **and** `mkdocs.yml`;
-  dated dossiers and generated reports go into the section index only.
+  dated dossiers and generated reports go into the section index only. A dated
+  record that no longer guides current work moves from its section index to
+  `docs/archive/index.md`; the file stays where it is, and the site search
+  leaves out every page listed there.
 - Terminology is enforced: one concept, one name (`check:terminology` names
   the replacement for retired wording).
 

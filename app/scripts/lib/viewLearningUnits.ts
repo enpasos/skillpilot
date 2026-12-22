@@ -24,8 +24,10 @@
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isOrientationGoal, type UiGoal } from '../../src/goalTypes'
-import { prepareLandscapeEntries } from '../../src/hooks/useLandscapes'
+import { prepareLandscapeEntries, type LandscapeEntry } from '../../src/hooks/useLandscapes'
 import type { SkillLandscape } from '../../src/landscapeTypes'
+import nationalCourseTargets from '../../../backend/src/main/resources/curriculum-compatibility/national-course-targets.json'
+import { normalizeCompositionView, type CompositionStructureNode } from '../../src/utils/authoring/compositionViewAuthoring'
 import type { MapPracticeMaterial } from '../../src/components/learningUnitMap/types'
 import {
   EXTENSION_SELECTIONS, selectCompositionViewExtensions,
@@ -36,11 +38,11 @@ import {
   compareViewUnitFamily, mergeViewUnitProjections, projectViewLearningUnits, viewUnitsAsCourse,
   type ViewUnitFamilyMember, type ViewUnitFinding, type ViewUnitFindingLevel, type ViewUnitProjection,
 } from '../../src/utils/compositionViewUnits'
-import { courseOfTaskRule, tasksOutsideCourse } from '../../src/utils/courseTaskScope'
+import { courseOfTaskRule, goalInCourse, tasksOutsideCourse, type CourseProfile } from '../../src/utils/courseTaskScope'
 import { goalMatchesFilters } from '../../src/utils/goalFilters'
 import { normalizeLearnerProjectedEntries } from '../../src/utils/learnerTreeProjection'
 import {
-  annotateTaskUnitPlacement, materialBindsUnit, placeTasksInLearnerTree, placeTasksInViewUnits,
+  annotateTaskUnitPlacement, atomicGoalKind, materialBindsUnit, placeTasksInLearnerTree, placeTasksInViewUnits,
   type TaskUnitGraph, type TaskUnitTreeOptions,
 } from '../../src/utils/taskUnitPlacement'
 import { buildDirectChildrenMap } from '../../src/utils/treeProjectionRuntime'
@@ -107,6 +109,62 @@ const MERGED_PROFILES = new Set(['GK', 'LK'])
 const scopeOf = (view: SourceView): Record<string, string> =>
   view.scope && typeof view.scope === 'object' ? view.scope as Record<string, string> : {}
 
+/** Match NationalCourseTargets after extension selection. An older course tag on a reviewed
+ * teaching goal can exclude its own block's closing exam. Restore that exam alone, after
+ * the ordinary task rule has finished, so no other task inherits the exception. */
+function admitNationalClosingTasks(canonical: SkillLandscape, view: SourceView, course: CourseProfile | undefined,
+  entries: readonly LandscapeEntry[], isTarget: (goal: UiGoal) => boolean, outside: Set<string>) {
+  const scope = scopeOf(view)
+  const { stage } = scope
+  if (!course || !outside.size || canonical.landscapeId !== view.landscapeId || scope.schoolForm !== 'Gymnasium'
+    || Object.hasOwn(scope, 'jurisdiction') || scope.courseProfile !== course || (stage !== 'SekII' && stage !== 'CrossStage')) return
+  const review = nationalCourseTargets.find(row => row.landscapeId === view.landscapeId
+    && row.courseProfile === course && row.views[stage] === view.viewId)
+  if (!review) return
+  const blockByGoal: Record<string, string | undefined> = review.blockByGoal
+  const blocks = new Set(Object.values(blockByGoal))
+  const projected = new Map(entries.flatMap(entry => entry.goals.map(goal => [goal.id, goal] as const)))
+  // The UI infers nodeKind from examData on older tasks. Only an explicit exam qualifies.
+  const catalog = new Map(canonical.goals.map(goal => [goal.id, goal]))
+  const checkBlock = (block: CompositionStructureNode) => {
+    const seen = new Set<string>()
+    const regular: string[] = []
+    for (const child of block.children) {
+      if (child.kind !== 'goalEntry' || seen.has(child.goalId)) return
+      seen.add(child.goalId)
+      if (child.projectionRole === 'prerequisiteOnly') continue
+      if (child.projectionRole !== undefined && child.projectionRole !== 'target') return
+      const goal = projected.get(child.goalId)
+      if (!goal || !isTarget(goal)) return
+      regular.push(child.goalId)
+    }
+    const exam = catalog.get(regular.pop() ?? '')
+    if (!exam || !outside.has(exam.id) || exam.nodeKind !== 'exam' || exam.type === 'cluster' || exam.contains.length
+      || exam.examData?.reviewStatus !== 'released' || !goalInCourse(exam, course)) return
+    const taught = new Set(regular)
+    const covered = exam.examData.coveredGoalIds
+    if (!covered || covered.length !== taught.size || new Set(covered).size !== taught.size
+      || !covered.every(id => taught.has(id)) || !exam.requires.length || new Set(exam.requires).size !== exam.requires.length
+      || !exam.requires.every(id => taught.has(id))) return
+    const admitted = new Set<string>()
+    for (const id of taught) {
+      const goal = catalog.get(id)
+      if (!goal || goal.type === 'cluster' || goal.contains.length || atomicGoalKind(goal) !== 'ordinary') return
+      if (goalInCourse(goal, course)) continue
+      if (blockByGoal[id] !== block.id || goal.release?.courseLevel != null) return
+      admitted.add(id)
+    }
+    if (exam.requires.some(id => admitted.has(id))) outside.delete(exam.id)
+  }
+  const pending = [...normalizeCompositionView(view).rootNodes]
+  while (pending.length) {
+    const node = pending.pop()!
+    if (node.kind !== 'structure') continue
+    if (blocks.has(node.id)) checkBlock(node)
+    pending.push(...node.children)
+  }
+}
+
 /**
  * The order in which a GK and an LK view merge, as the backend merges them for a learner who takes both: the
  * Leistungskurs first, then by view ID. The backend ranks the matching views of a combined course-profile request by
@@ -150,7 +208,9 @@ export function projectSourceViewUnitsBoth(canonical: SkillLandscape, view: Sour
   const isTarget = (goal: UiGoal) => goalMatchesFilters(goal, filters)
   // The course rule for tasks (5 December 2026, `src/utils/courseTaskScope.ts`): in the learner's reading a task that the
   // learner's one course does not offer is no target, as the backend does not offer it; the authored reading keeps it.
-  const outsideCourse = tasksOutsideCourse(canonicalGoals, courseOfTaskRule(canonical, course, scope.jurisdiction))
+  const taskCourse = courseOfTaskRule(canonical, course, scope.jurisdiction)
+  const outsideCourse = tasksOutsideCourse(canonicalGoals, taskCourse)
+  admitNationalClosingTasks(canonical, view, taskCourse, entries, isTarget, outsideCourse)
   const isLearnerTarget = (goal: UiGoal) => isTarget(goal) && !outsideCourse.has(goal.id)
   const project = (projected: typeof entries, targetTest = isTarget) => {
     const goals = new Map(projected.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))

@@ -6,9 +6,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.TreeMap;
+import java.util.zip.GZIPInputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -474,7 +476,9 @@ class CourseProfileCompositionViewMergerTest {
                         .as("Unique profile %s in %s", profile, key).isNull();
             }
         }
+        assertFormerPhysicsExaminations(mapper, graph);
         int checked = 0;
+        int canonicalPhysicsPairs = 0;
         int physicsPairs = 0;
         for (var entry : groups.entrySet()) {
             if (entry.getValue().size() != 2) continue;
@@ -491,6 +495,12 @@ class CourseProfileCompositionViewMergerTest {
                         .as(entry.getKey() + " package subtree deduplication").isNotEmpty();
             }
             if (entry.getKey().startsWith(physicsLandscapeId + "|")) {
+                boolean canonical = !entry.getKey().contains("jurisdiction=") || entry.getKey().contains("jurisdiction=DE,");
+                if (canonical) {
+                    assertFlatCanonicalExaminations(entry.getValue().get("GK"), "physics-q4", GK_Q4);
+                    assertFlatCanonicalExaminations(entry.getValue().get("LK"), "physics-extensions", LK_EXTENSIONS);
+                    canonicalPhysicsPairs++;
+                }
                 // The source schema and a single-profile projection cannot
                 // catch one stable unit being packed under different parents
                 // in GK and LK. Exercise the real merged global-ID/role/order
@@ -504,8 +514,10 @@ class CourseProfileCompositionViewMergerTest {
                         if (entry.getKey().contains("jurisdiction=DE-HE")) {
                             assertNoEmptyContextUnits(physicsMerged);
                         }
-                        if (!entry.getKey().contains("jurisdiction=") || entry.getKey().contains("jurisdiction=DE,")) {
-                            assertFlatCanonicalExaminations(physicsMerged);
+                        if (canonical) {
+                            // One section, under the parent of the first profile in the merge.
+                            assertFlatCanonicalExaminations(physicsMerged,
+                                    order == sources ? "physics-extensions" : "physics-q4", CURRENT_EXAMS);
                         }
                     }
                 }
@@ -518,6 +530,7 @@ class CourseProfileCompositionViewMergerTest {
         assertThat(checked).as("All currently authored exact GK/LK scope pairs").isGreaterThanOrEqualTo(96);
         assertThat(physicsViews).as("Complete authored Physics stage-view inventory").isEqualTo(90);
         assertThat(physicsPairs).as("Every exact Physics GK/LK scope pair").isEqualTo(36);
+        assertThat(canonicalPhysicsPairs).as("National CrossStage and SekII pairs").isEqualTo(2);
     }
 
     @SuppressWarnings("unchecked")
@@ -532,19 +545,72 @@ class CourseProfileCompositionViewMergerTest {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    private static void assertFlatCanonicalExaminations(List<Map<String, Object>> nodes) {
-        for (var node : nodes) {
-            if (!"structure".equals(node.get("kind"))) continue;
-            var children = (List<Map<String, Object>>) node.get("children");
-            if ("physics-abitur".equals(node.get("id"))) {
-                assertThat(children).as("Exact canonical atomic examination collection").allSatisfy(child ->
-                        assertThat(child.get("kind")).isNotEqualTo("structure"));
-                assertThat(children.stream().filter(child -> !"prerequisiteOnly".equals(child.get("projectionRole"))).toList())
-                        .as("All eight GK and eight LK examination atoms").hasSize(16);
+    // The national Physics course places the two GK A options in Q4. The eight LK
+    // options need extensions. The other six GK options remain in the saved-plan views.
+    private static final List<String> GK_Q4 = List.of(
+            "26c1e946-e858-57ef-a19b-d6bb295c76f4", "58c4b989-5cd0-5bf2-99d1-a0163fc837a1");
+    private static final List<String> LK_EXTENSIONS = List.of(
+            "86015397-23c4-5ed7-b893-bc619ec961a8", "fa333c2f-3150-5831-a649-28615164b2f2",
+            "e73de7c5-5f09-5e84-8a95-8d764b422ec3", "5733c2c5-be2d-5879-89db-4ed4e5f3eff3",
+            "cf892388-6cb4-5981-adf2-7168aeb948b1", "99954602-819d-57f3-9c09-737e69f162df",
+            "422dcfaa-b082-57f0-a987-eec83a63937e", "5c6d2ec8-d692-5ad2-a72a-8a9e5544a6c7");
+    private static final List<String> CURRENT_EXAMS = java.util.stream.Stream.concat(
+            GK_Q4.stream(), LK_EXTENSIONS.stream()).toList();
+
+    private void assertFormerPhysicsExaminations(ObjectMapper mapper, Map<String, List<String>> graph) throws Exception {
+        var formerGk = new ArrayList<>(GK_Q4);
+        formerGk.addAll(List.of(
+                "d8a08f79-befc-5a29-9b74-6481d40c02c3", "706703af-b936-5e64-8fe2-ab1128feaf49",
+                "d82ac375-2aa8-578a-893a-025e0a27e60f", "7be8cb95-7174-5beb-94c5-c0e7bb9b1836",
+                "66100588-17bb-58c6-91dd-2349c880dd87", "c3c24489-4907-585f-8b56-2cb069aa6bf2"));
+        var formerExams = new ArrayList<>(formerGk);
+        formerExams.addAll(LK_EXTENSIONS);
+        assertThat(formerExams).as("All eight GK and eight LK examination atoms").hasSize(16).doesNotHaveDuplicates();
+        for (String id : formerExams) assertThat(graph.get(id)).as("Atomic examination %s", id).isEmpty();
+
+        String resource = "/curriculum-compatibility/physik-20261217.json.gz";
+        try (var stream = new GZIPInputStream(getClass().getResourceAsStream(resource))) {
+            Map<String, String> files = mapper.readValue(stream, new TypeReference<>() {});
+            for (String stage : List.of("de-de-gym-physics-", "de-de-gym-sekii-physics-")) {
+                TypeReference<List<Map<String, Object>>> roots = new TypeReference<>() {};
+                var gk = mapper.convertValue(mapper.readTree(files.get(stage + "gk.view.json")).get("rootNodes"), roots);
+                var lk = mapper.convertValue(mapper.readTree(files.get(stage + "lk.view.json")).get("rootNodes"), roots);
+                assertFlatCanonicalExaminations(gk, "physics-sekii-gk", formerGk);
+                assertFlatCanonicalExaminations(lk, "physics-sekii-lk", LK_EXTENSIONS);
+                for (var order : List.of(List.of(lk, gk), List.of(gk, lk))) {
+                    for (boolean deduplicate : new boolean[] {false, true}) {
+                        assertFlatCanonicalExaminations(CourseProfileCompositionViewMerger.mergeViews(order, graph, deduplicate),
+                                "physics-sekii-gk-lk", formerExams);
+                    }
+                }
             }
-            assertFlatCanonicalExaminations(children);
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void assertFlatCanonicalExaminations(List<Map<String, Object>> nodes,
+            String expectedParent, List<String> expectedIds) {
+        var parents = new ArrayList<String>();
+        var pending = new ArrayDeque<>(nodes);
+        while (!pending.isEmpty()) {
+            var parent = pending.removeFirst();
+            if (!"structure".equals(parent.get("kind"))) continue;
+            var children = (List<Map<String, Object>>) parent.get("children");
+            pending.addAll(children);
+            for (var child : children) {
+                if (!"physics-abitur".equals(child.get("id"))) continue;
+                parents.add((String) parent.get("id"));
+                var exams = (List<Map<String, Object>>) child.get("children");
+                assertThat(exams).as("Flat Physics examination targets under %s", expectedParent)
+                        .allSatisfy(exam -> {
+                            assertThat(exam.get("kind")).isIn("goalEntry", "canonicalSubtree");
+                            assertThat(exam.getOrDefault("projectionRole", "target")).isEqualTo("target");
+                        })
+                        .extracting(exam -> (String) exam.get("goalId"))
+                        .containsExactlyInAnyOrderElementsOf(expectedIds);
+            }
+        }
+        assertThat(parents).as("Exactly one physics-abitur section").containsExactly(expectedParent);
     }
 
     @Test

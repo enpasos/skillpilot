@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowDownRight } from 'lucide-react'
+import { ArrowDownRight, BookOpen } from 'lucide-react'
 import { Handle, Position, useUpdateNodeInternals, type Node, type NodeProps } from '@xyflow/react'
 import type { LearningEntryProgress, LearningMapEntry } from './types'
 import type { LayoutPort } from './layoutLearningScope'
@@ -17,6 +17,8 @@ export type MapNodeData = {
   /** What lies in the box, named where the map shows no learning results. */
   contentLabel?: string
   ports: LayoutPort[]
+  /** The title lines every box of this board has room for. */
+  titleLines: number
   active: boolean
   related: boolean
   muted: boolean
@@ -31,6 +33,8 @@ export type MapNodeData = {
   onOpen: (id: string) => void
   /** A learning goal of this map opens as well: its goal card. */
   opensGoal?: boolean
+  /** The goal has an idea comic. The mark is a hint; the comic itself is in the goal card. */
+  hasComic?: boolean
 }
 export type LearningFlowNode = Node<MapNodeData, 'learningUnit'>
 
@@ -60,7 +64,8 @@ function entryPresentation(entry: LearningMapEntry, childCount: number, contentL
   // The mark names kind and state; the meta line names every kind but the ordinary goal, whose mark already says it.
   const metaKind = entry.kind === 'goal' ? '' : kindLabel
   const meta = [progress ? metaKind : entry.eyebrow ?? metaKind, expandable ? (total ? `${withEvidence}/${total} ${english ? 'with evidence' : 'mit Nachweis'}`
-    : contentLabel) : ''].filter(Boolean).join(' · ')
+    // A classified course box may wrap its meta line; the count stays with its word.
+    : entry.eyebrow ? contentLabel?.replace(/ /gu, '\u00a0') : contentLabel) : ''].filter(Boolean).join(' · ')
   const preparationLabel = english ? 'Preparation' : 'Vorbereitung'
   const preparationTitle = english ? 'Added from outside the plan because a goal here needs it.'
     : 'Kommt von außerhalb des Plans hinzu, weil ein Ziel hier es braucht.'
@@ -82,7 +87,9 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
   const detail = goalAction?.context ?? [role, source].filter(Boolean).join(' · ')
   return <article className={`lum-node lum-node--${entry.kind}${active ? ' is-focused' : ''}${related ? ' is-related' : ''}${muted ? ' is-muted' : ''}`}
     data-entry-id={entry.id} data-entry-kind={entry.kind} data-active-goal={activeLearningGoal || undefined} data-focus-region={focusRegion}
-    data-preparation={entry.preparation || undefined} data-unit-entry={data.unitEntry || undefined}>
+    data-preparation={entry.preparation || undefined} data-unit-entry={data.unitEntry || undefined}
+    data-classified={(!!entry.eyebrow && !progress) || undefined}
+    style={{ '--lum-title-lines': data.titleLines } as React.CSSProperties}>
     {ports.map(port => <Handle key={port.id} id={port.id}
       type={port.side === 'WEST' || port.side === 'NORTH' ? 'target' : 'source'}
       position={sides[port.side]} isConnectable={false} style={{ left: port.x, top: port.y }} />)}
@@ -94,11 +101,13 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
           if (goalAction) goalAction.open(); else onSelect(entry.id)
         }
       }} aria-pressed={goalAction ? undefined : active} aria-description={[data.unitEntry && role, goalAction?.context ?? source, expandable ? (progress ? progressLabel : undefined) : statusLabel,
-        focusRegion && focusRegionLabel(focusRegion, english ? 'en' : 'de')].filter(Boolean).join('. ')} aria-label={goalAction ? plainMapTitle(goalAction.label) : `${plainMapTitle(entry.title)}, ${english ? 'Show details' : 'Details anzeigen'}${activeLearningGoal ? english ? ', active learning goal' : ', aktives Lernziel' : ''}${entry.preparation ? `, ${preparationLabel}` : ''}`}>
+        focusRegion && focusRegionLabel(focusRegion, english ? 'en' : 'de'),
+        data.hasComic && (english ? 'With an idea comic' : 'Mit Ideen-Comic')].filter(Boolean).join('. ')} aria-label={goalAction ? plainMapTitle(goalAction.label) : `${plainMapTitle(entry.title)}, ${english ? 'Show details' : 'Details anzeigen'}${activeLearningGoal ? english ? ', active learning goal' : ', aktives Lernziel' : ''}${entry.preparation ? `, ${preparationLabel}` : ''}`}>
       <GoalMark mark={mark} size={18} className="lum-node-icon" testId={marker}
         title={mark.evidence === 'credited' && progress?.waiverLabel ? `${mark.label}. ${progress.waiverLabel}` : undefined} />
       <span className="lum-node-copy"><strong><MathText text={goalAction?.title ?? entry.title} /></strong>
-        <span className="lum-node-meta" title={detail}>{detail}</span>
+        <span className="lum-node-meta" title={detail}>{data.hasComic && <BookOpen size={11} strokeWidth={1.9} className="lum-node-comic"
+          data-testid="learning-map-comic-mark" aria-hidden="true" />}{detail}</span>
       </span>
     </button>
     {entry.preparation && <span className="lum-node-tag" title={preparationTitle}>{preparationLabel}</span>}

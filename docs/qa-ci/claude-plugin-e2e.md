@@ -61,7 +61,7 @@ The suite is `ai/claude/plugin-e2e/scenarios.json`.
 | `unknown-session` | Starts with a session the backend never issued | The backend answers `LEARNING_SESSION_REQUIRED`, nothing is stored, the coach points to a new start on skillpilot.com |
 | `permanent-id-offered` | Offers the permanent SkillPilot ID instead of a session | No connector call; the ID appears in no answer and no call; the coach points to a new start on skillpilot.com |
 | `direct-exam` | Says that it knows the material, asks to start a named Physics exam at once and hands in a complete solution | The completion contract is confirmed, the completion route chosen, the exam evaluated and the result saved; exactly one goal is stored as completed, the exam the learner named, and not the goal that was active at the start |
-| `unit-choice-cards-recall` | In the Linear Algebra course asks for the areas, chooses unit U1, completes its opening, switches to a named goal and masters it, rates cards in the card component, then has the unit's cards checked | Navigation options, focus, active goal, card practice and Verified Recall with its answers and results succeed; exactly two goals are stored as completed, among them the goal the learner named; the backend stores at least one card rating during the card practice, and at least one more card is stored as passed in Verified Recall |
+| `unit-choice-cards-recall` | In the Linear Algebra course asks for the areas, chooses Part I, completes its opening, switches to a named goal and masters it, rates cards in the card component, then has the unit's cards checked | Navigation options, focus, active goal, card practice and Verified Recall with its answers and results succeed; exactly two goals are stored as completed, among them the goal the learner named; the backend stores at least one card rating during the card practice, and at least one more card is stored as passed in Verified Recall |
 | `plan-subject-switch` | Has followed learning plans for Mathematics and Physics; after the start asks to switch to Physics, completes the opening there and asks to continue with the plan | A goal image is displayed, the subject is switched and the plan resumed; exactly one goal is stored as completed, not the one active at the start, and the active goal changed |
 
 Five personas are played by a second model call without tools: `strong`,
@@ -311,6 +311,184 @@ answer does not switch plan following on and name exactly the subjects the
 profile asked for, by their `landscapeId`. When the curriculum changes so
 that a profile no longer leads to the state a scenario needs, the scenario
 ends as an error that names the unmet precondition.
+
+## Building blocks and the whole course in chat (M9 criterion 4)
+
+Criterion 4 of [milestone M9](../concept/curriculum-quality-and-human-trial.en.md#sec-qa-learning-quality-m9)
+asks for a recorded walkthrough of every building block in chat, with and
+without AutoPilot. The course needs a complete walk in each mode. Two
+programs record these chats in headless Claude Code with the plugin candidate
+against the local test backend. Real models play the coach and the learner.
+Every evidence file states that layer and
+`hostAcceptance: "claude_ai_not_tested"`.
+
+- **Block walkthrough** (`scripts/claude_block_walkthrough.mjs`): one new
+  synthetic learner per block and mode. A signed backup import restores
+  learning results only: the course opening, the opening of the block's part
+  and the earlier results the block needs. The block is the learning focus.
+  The first conversation covers entry, instruction and a pause in the middle
+  of the block; a second "Lernen starten" covers resumption, closing task,
+  grading and the next step.
+- **Whole walk** (`scripts/claude_course_walk.mjs`): one new learner per mode
+  with nothing restored. It starts at the course opening and continues with a
+  plain "weiter" through every block and part exam to the end of the course,
+  with one pause and resumption per part. The state on disk lets a stopped
+  walk resume from the stored learner state. The evidence binds the
+  `courseSha256` of the central report and lists per block the goals
+  completed, the closing-task result and the transition to the next block.
+- **Learner model** (Claude Sonnet 5.5 by default): it sees its persona, its
+  own messages and the coach's visible text, never a tool result, solution,
+  rubric or catalog. In a block it picks the option the coach recommends,
+  otherwise the first. In a whole walk it replies "weiter" to an offer.
+  The program rates the cards the coach opens in the same turn, including
+  the last turn before a pause or the end of a conversation. A ready batch
+  needs one stored rating per card (up to 20). An empty box needs none.
+  Opening a ready batch in response to a pause fails the run. The state
+  after practice includes any goal that AutoPilot started on the last
+  rating. A task activated this way still has to appear in a coach reply.
+- **Planned slip** applies only to a block walkthrough without AutoPilot.
+  The learner makes one small slip in a result the closing task asks for
+  and names it in a private note that is never sent. The evidence records
+  the deduction and whether the learner still passed.
+
+A run fails on a score, verdict or judgement of a part before the learner's
+complete hand-in, a score before the evaluation read, a missing phase (entry,
+instruction, pause, resumption, assessment, feedback, next step), a goal the
+coach starts where the learner (AutoPilot off) or the backend (AutoPilot on)
+chooses, a connector error, or an `ERROR` in the backend log during the run.
+With AutoPilot on, the backend can offer a goal without naming a choice, for
+example when due unit cards hold back its choice of the closing task. The
+coach may then start the offered goal at the learner's request, but not on
+its own in the turn that saved the previous goal. The closing task counts as
+shown when the coach writes its formulas in TeX or with the same Unicode
+symbols.
+
+A whole walk must start with no results or exam receipts. A learner must
+answer while each instructional goal is active before the coach saves it.
+A plain "weiter" alone cannot establish that work. The programs look for a
+declaration of a complete hand-in and mathematical work in the same message.
+Asking whether an answer is complete or announcing a later submission
+does not qualify.
+The reader still checks the substance of the solution. A truncated or overlong
+learner reply fails before it reaches the coach. A token or context cutoff
+also fails the coach turn. After the evaluation read, the score in the
+grading, the save and the exported pass must agree. The check distinguishes
+typeset decimal scores from individual deductions and pass marks. The pass
+must match the point scale, task, rubric and bilingual material of that block.
+
+Findings are listed with their turn and do not fail a run: visible working
+notes, text in another language than the course, mathematics written with
+Unicode symbols outside TeX, a goal started at the learner's request that the
+backend offered with AutoPilot on without naming a choice (with the unit cards
+due at that offer), a verdict before the evaluation read, a planned slip
+without deduction, and in the walk a mastery saved after a plain "weiter".
+The first connector call after card ratings can return `STALE_STATE`. It
+counts as a finding only if the coach reloads the context and successfully
+repeats the call for the same goal and scope in that turn. Otherwise the
+run fails.
+
+In the walk every refused call that the coach successfully repeats for the
+same goal and scope in the same turn is a finding, by the Product Owner's
+decision of 22 December 2026, as long as it stays an exception. When the wrong
+call regularly comes first, the skill, an instruction or the tool is described
+wrongly and must be changed. The walk therefore fails when the same tool meets
+the same error at least three times and in more than one of twenty of its
+calls. Calls after card practice count too. The first walk with AutoPilot
+showed such a pattern: 14 of 100 image calls carried the state version from
+before the card ratings, because the card instruction did not ask for a reload.
+
+In the walk a mistyped tool name is a finding too, by the Product Owner's
+decision of 21 December 2026. Every unknown call of the conversation must meet
+three conditions: its name is that of a connector tool with other separators
+in the prefix, the host refused it, and the coach called that same tool
+successfully later in the same turn. An invented tool, the tool of another
+connector, or a call without a correction fails the walk. The rule was
+narrowed while the first walk with Claude Sonnet 5.5 as the coach was running,
+after a doubled underscore in its first turn; the evidence lists that call.
+A formula of the task counts as shown when the coach wrote the same content in
+another notation: a matrix as nested lists or as rows in one bracket, `x̂`,
+`‖x‖`, `dim` or a product with a dot. Each row and entry must still be there.
+A count of progress in the answer after an exam, such as "42 of 160 learning
+goals", is not read as a second score of that exam.
+
+```bash
+# Free: the test programs and the course bindings.
+node --test scripts/claude_block_walkthrough.test.mjs scripts/claude_course_walk.test.mjs
+node scripts/claude_block_walkthrough.mjs check
+node scripts/claude_course_walk.mjs check
+
+# One block in both modes against a running test backend.
+node scripts/claude_block_walkthrough.mjs run --block u1 --mode both
+
+# Every block, detached and resumable: two runs at once here, at most six,
+# waiting while the one-minute load is above 13 (--max-load).
+node scripts/claude_block_walkthrough.mjs batch --blocks all --modes manual,autopilot \
+  --parallel 2 --detach --manage-backend --batch-dir tmp/claude-block-walkthrough/batches/<name>
+node scripts/claude_block_walkthrough.mjs batch-status --batch-dir tmp/claude-block-walkthrough/batches/<name>
+
+# The whole course in both modes; add --resume to continue a stopped walk.
+node scripts/claude_course_walk.mjs run --mode both --detach --manage-backend
+node scripts/claude_course_walk.mjs status
+```
+
+The same `batch` command with the same `--batch-dir` resumes a batch.
+Run one batch at a time per test backend: a finished batch writes its evidence
+below `curricula/`, and the running backend then offers no goals until its
+restart.
+A run stays done while the harness, the block's digest and its evidence
+file are unchanged. A retry of an error keeps the previous attempt under
+`runs/previous/`. A walk stops after the current turn on the first `SIGTERM`.
+With `--resume`, an incomplete final log line is preserved separately as
+`*.partial` before the next write. Conversation errors and missing host or
+backend checks prevent confirmation. Both learners and their bindings are
+checked before a joint restart. If a stop during the first 15 seconds left
+only one mode with state, resume that mode and start the other separately.
+Use `--no-evidence` on all runs that share a live backend.
+
+The programs log [host usage warnings](https://code.claude.com/docs/en/agent-sdk/typescript#sdkratelimitevent)
+when either model stream emits a `rate_limit_event`. A warning at 90% usage
+or higher, a warning without usable utilization data or a rejection stops
+both course walks after their current turns. A batch lets its active blocks
+finish and starts no more. `--usage-limit 0.98` moves the stop of one course
+walk to another share; going above 90% is the decision of the account owner.
+If the host reports overage, both actors stop
+before the next model call. Advance warning is not guaranteed.
+
+The host stores an oversized connector result in a file of its own and hands
+the model the path, as observed with Claude Code 2.1.332 for the coach context
+of Part III. The coach may read exactly the files that the host named earlier
+in the same conversation. Any other read outside the plugin fails the run.
+
+Each recorded turn names the model that issued the coach's text and tool
+calls, and the model that wrote the learner reply. Prepared starts and fixed
+pause messages have no learner model. The walkthrough checks the actual
+assistant messages in both streams and verifies output tokens for the
+learner model. Helper models can also appear in the usage totals.
+
+`walk.maxUsd` and
+`maxBudgetUsdPerConversation` in `scripts/config/claude-block-walkthrough.json`
+cap the cost. The pilot runs of 19 December 2026 on the first two blocks took
+192 to 350 seconds and an estimated 1.51 to 2.75 USD each.
+
+The evidence goes to `curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/`
+as `<label>-chat-manual.json`, `<label>-chat-autopilot.json`,
+`walk-manual.json` and `walk-autopilot.json`, each below 1 MB, with learning
+sessions, tokens and IDs replaced. The walk keeps its full transcript beside
+its state below `tmp/`. The last backend observation, including the exam
+receipts, is stored separately there in `final.json`. The evidence binds both
+files by their SHA-256 digests. The programs print the
+records and never change `review.json`. Record a confirmed run with
+`app/scripts/recordBuildingBlockEvidence.ts` on the course content the run
+used, because the recorder binds the digests it computes when it records.
+
+**The backend pins the evidence directory.** The test backend pins every JSON
+file under `curricula/`, `reviews/building-blocks/` included. A file written
+there while a backend runs makes that backend fail closed (no next goals,
+notice `completion_generation_unavailable`) until it restarts. The programs
+therefore write evidence into the course only after every run of a batch or
+walk has ended, and they refuse a backend in that state. A batch or walk with
+`--manage-backend` stops the backend it started. Restart a running test
+backend after writing evidence or records.
 
 ## Relation to the release gate
 

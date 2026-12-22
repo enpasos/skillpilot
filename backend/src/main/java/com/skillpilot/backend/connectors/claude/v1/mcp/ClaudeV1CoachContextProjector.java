@@ -4,6 +4,7 @@ import com.skillpilot.backend.ai.AssessmentShortcutDiscovery;
 import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.ai.CoachGoalOffers;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
+import com.skillpilot.backend.ai.GoalEvidenceGuidance;
 import com.skillpilot.backend.ai.OrientationPurposeGuidance;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.skillpilot.backend.ai.CoachStateProjection;
@@ -237,7 +238,11 @@ public class ClaudeV1CoachContextProjector {
                     unsupportedCompletion ? "completionUnavailable" : "chooseCompletionRoute"));
         }
 
-        context.put("activeGoal", formatGoal(activeGoal));
+        Map<String, Object> shownGoal = formatGoal(activeGoal);
+        if (GoalEvidenceGuidance.applies(activeGoal)) {
+            shownGoal.put("evidenceRule", GoalEvidenceGuidance.EN);
+        }
+        context.put("activeGoal", shownGoal);
         boolean focusedUnitOnly = activeGoal == null && !guidedPlan && !completionRoute && stateMachine != null
                 && stateMachine.requiredAction() != null
                 && List.of("getFrontier", "setActiveGoal", "setScope").contains(stateMachine.requiredAction());
@@ -335,6 +340,7 @@ public class ClaudeV1CoachContextProjector {
     /** An offered frontier goal; the backend's AutoPilot choice carries {@code autopilotChoice=true}. */
     private Map<String, Object> formatFrontierGoal(FrontierGoal goal, boolean autopilotChoice) {
         Map<String, Object> formatted = formatGoal(goal);
+        formatted.put("description", CoachGoalOffer.choiceDescription(goal.description()));
         if (autopilotChoice) formatted.put("autopilotChoice", true);
         return formatted;
     }
@@ -777,6 +783,7 @@ public class ClaudeV1CoachContextProjector {
     public Map<String, Object> formatNavigationGoal(FrontierGoal goal) {
         Map<String, Object> formatted = formatGoal(goal);
         if (formatted != null) {
+            formatted.put("description", CoachGoalOffer.choiceDescription(goal.description()));
             formatted.put("goalIds", goal.selectionGoalIds());
         }
         return formatted;

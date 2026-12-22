@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+      "de": {
+        "title": "Was verrät die Gutschrift?",
+        "prompt": "Ein Paket kommt pünktlich oder mit einem, zwei oder drei Tagen Verspätung an. Für jeden Tag Verspätung schreibt der Händler dir 2 Euro gut, höchstens 4 Euro pro Paket.\n\nBeschreibe die Zufallsgröße $G$ für die Gutschrift in Euro. Ordne jedem möglichen Ergebnis seinen Wert zu. Bei welcher Gutschrift kannst du den Liefertag nicht mehr eindeutig bestimmen? Erkläre daran den Unterschied zwischen einem Ergebnis und einem Wert der Zufallsgröße.",
+        "hint": "Was steht in der Sendungsverfolgung und was auf dem Kontoauszug? Stelle die beiden Angaben für jeden möglichen Liefertag nebeneinander.",
+        "solution": "Das Ergebnis beschreibt, wann das Paket ankommt. Die Zufallsgröße $G$ ordnet jedem Ergebnis genau einen Geldbetrag zu. Bei pünktlicher Lieferung sind es 0 Euro, bei einem Tag Verspätung 2 Euro und bei zwei oder drei Tagen jeweils 4 Euro. Wegen der Obergrenze ergeben zwei verschiedene Liefertage denselben Wert $G=4$.",
+        "evidenceCriteria": [
+          "Die Zuordnung erfasst jeden möglichen Liefertag mit genau einem Betrag in Euro.",
+          "Die Erklärung unterscheidet den Ausgang der Lieferung vom zugeordneten Wert und begründet, wann der Rückschluss auf den Liefertag scheitert."
+        ]
+      },
+      "en": {
+        "title": "What does the refund tell you?",
+        "prompt": "A parcel arrives on time or one, two or three days late. The shop refunds 2 euros for each day of delay, up to 4 euros per parcel.\n\nDescribe the random variable $G$ for the refund in euros. Assign a value to each possible outcome. For which refund can you no longer tell exactly when the parcel arrived? Use this example to explain the difference between an outcome and a value of the random variable.",
+        "hint": "What would you see in the tracking history and on your bank statement? Put the two entries side by side for each possible delivery date.",
+        "solution": "The outcome tells you when the parcel arrives. The random variable $G$ assigns exactly one amount to each outcome. The refund is 0 euros for delivery on time, 2 euros for a delay of one day and 4 euros for a delay of either two or three days. Because of the limit, two different delivery dates give the same value $G=4$.",
+        "evidenceCriteria": [
+          "The assignment gives exactly one amount in euros for each possible delivery date.",
+          "The explanation distinguishes the delivery outcome from the assigned value and justifies when the refund leaves the delivery date uncertain."
+        ]
+      }
+    },
+    {
+      "goalId": "da95ab35-bac2-54f2-b38f-8b612cde8b54",
+      "de": {
+        "title": "Wie oft wird der Expresszuschlag erstattet?",
+        "prompt": "Eine Expresssendung kommt mit Wahrscheinlichkeit $0{,}65$ pünktlich, mit $0{,}25$ einen Tag und mit $0{,}10$ zwei Tage zu spät. Bei jeder Verspätung bekommt die Kundin den vollen Expresszuschlag von 5 Euro zurück.\n\nDie Buchhaltung will wissen, mit welchen Rückzahlungen sie pro Sendung rechnen muss. Wähle eine passende Zufallsgröße und beschreibe ihre vollständige Wahrscheinlichkeitsverteilung. Ein Kollege rechnet bei zwei Dritteln der Sendungen mit einer Rückzahlung, weil zwei der drei möglichen Lieferzeiten verspätet sind. Wie beurteilst du seine Rechnung?",
+        "hint": "Welche Angabe zu einer einzelnen Sendung braucht die Buchhaltung? Prüfe, welche Annahme der Kollege über die drei Lieferzeiten macht.",
+        "solution": "Ich wähle die Rückzahlung $R$ in Euro pro Sendung. Nur bei pünktlicher Lieferung gilt $R=0$, also $P(R=0)=0{,}65$. Ein und zwei Tage Verspätung schließen sich aus und führen beide zur vollen Rückzahlung. Daher gilt $P(R=5)=0{,}25+0{,}10=0{,}35$. Die beiden Wahrscheinlichkeiten ergeben zusammen eins. Der Kollege gewichtet alle drei Lieferzeiten gleich, obwohl sie unterschiedlich wahrscheinlich sind.",
+        "evidenceCriteria": [
+          "Die gewählte Größe beantwortet die Frage der Buchhaltung. Die Antwort ordnet allen möglichen Rückzahlungen begründete Wahrscheinlichkeiten zu.",
+          "Die Beurteilung erklärt anhand der gegebenen Wahrscheinlichkeiten, ob das Abzählen der Lieferzeiten zulässig ist."
+        ]
+      },
+      "en": {
+        "title": "How often is the express fee refunded?",
+        "prompt": "An express parcel arrives on time with probability $0.65$, one day late with probability $0.25$ and two days late with probability $0.10$. If it is late, the customer gets the full express fee of 5 euros back.\n\nThe accounts team wants to know what refunds to expect per parcel. Choose a suitable random variable and describe its complete probability distribution. A colleague expects a refund for two thirds of the parcels because two of the three possible delivery times are late. How would you assess this reasoning?",
+        "hint": "What does the accounts team need to know about a single parcel? Check what the colleague assumes about the three delivery times.",
+        "solution": "I choose the refund $R$ in euros per parcel. Only an on-time delivery gives $R=0$, so $P(R=0)=0.65$. Delays of one and two days are mutually exclusive and both lead to a full refund. Thus $P(R=5)=0.25+0.10=0.35$. The probabilities add up to one. The colleague gives equal weight to all three delivery times even though their probabilities differ.",
+        "evidenceCriteria": [
+          "The chosen variable answers the accounts team's question. The response gives and justifies the probability of each possible refund.",
+          "The assessment uses the given probabilities to explain whether counting delivery times is valid."
+        ]
+      }
+    },
+    {
+      "goalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+      "de": {
+        "title": "Wann wird das Paket abgeholt?",
+        "prompt": "Zum Einstieg\n\nEin faires Glücksrad hat vier gleich große Felder mit den Zahlen $1,1,1,4$. Die Zufallsgröße $X$ gibt die gedrehte Zahl an. Beschrifte die beiden Spalten deiner Tabelle mit „Zahl $x$“ und „Wahrscheinlichkeit $P(X=x)$“. Jeder Wert bekommt eine Zeile. Neben $1$ steht $3/4$, neben $4$ steht $1/4$. Im Säulendiagramm wird die Wahrscheinlichkeit zur Höhe der Säule über $x$. Sie fasst alle Felder zusammen, die denselben Wert ergeben.\n\nJetzt bist du dran\n\nEin Paket wird am ersten, zweiten, dritten oder vierten Tag aus einer Paketbox abgeholt. Die ersten beiden Tage sind kostenlos. Jeder weitere Tag kostet 2 Euro. Ein Säulendiagramm zeigt die Verteilung der Gebühr $X$ in Euro. Die senkrechte Achse zeigt die Wahrscheinlichkeit. Die Säulen über 0, 2 und 4 Euro haben der Reihe nach die Höhen $0{,}58$, $0{,}22$ und $0{,}20$.\n\nOrdne die Abholtage den Säulen zu. Stelle die Verteilung der Gebühr in einer beschrifteten Tabelle dar. Wie wahrscheinlich ist eine Abholung nach dem zweiten Tag? Lässt sich auch die Wahrscheinlichkeit für eine Abholung genau am zweiten Tag ablesen? Falls ja, gib sie an. Andernfalls zeige an zwei passenden Verteilungen der Abholtage, was offenbleibt.",
+        "hint": "Welche Gebühren kommen vor? Überlege für jede Gebühr, welche Abholtage zu ihr gehören und was die Säulenhöhe bedeutet.",
+        "solution": "$$\\begin{array}{c|c}\\text{Gebühr }x\\text{ in Euro}&P(X=x)\\\\ \\hline 0&0{,}58\\\\ 2&0{,}22\\\\ 4&0{,}20\\end{array}$$\n\nDie Säule über 0 Euro steht für Tag 1 und Tag 2 zusammen. Tag 3 gehört zu 2 Euro und Tag 4 zu 4 Euro. Für eine Abholung nach Tag 2 ergibt sich $0{,}22+0{,}20=0{,}42$.\n\nFür Tag 1 bis Tag 4 passen etwa die Wahrscheinlichkeiten $0{,}30$, $0{,}28$, $0{,}22$, $0{,}20$ oder $0{,}48$, $0{,}10$, $0{,}22$, $0{,}20$. Die ersten beiden Anteile ergeben in beiden Fällen zusammen $0{,}58$. Wie viel davon auf Tag 2 entfällt, bleibt offen.",
+        "evidenceCriteria": [
+          "Die beschriftete Tabelle zeigt jede Gebühr mit ihrer Wahrscheinlichkeit. Die Antwort ordnet die Tage den Gebühren zu und ermittelt die Chance für eine Abholung nach dem zweiten Tag.",
+          "Zwei gültige Verteilungen ergeben dieselben Säulenhöhen und begründen die Aussage über den zweiten Tag. Eine allgemeine Beschreibung, aus der sich beide Beispiele ablesen lassen, zählt ebenfalls."
+        ]
+      },
+      "en": {
+        "title": "When is the parcel collected?",
+        "prompt": "Getting started\n\nA fair spinner has four equal sectors labelled $1,1,1,4$. The random variable $X$ is the number the pointer lands on. Label the two columns of your table “Number $x$” and “Probability $P(X=x)$”. Give each value one row. Write $3/4$ next to $1$ and $1/4$ next to $4$. In a bar chart, the probability gives the height of the bar at $x$. It combines all sectors that give the same value.\n\nYour turn\n\nA parcel is collected from a locker on day one, two, three or four. The first two days are free. Each extra day costs 2 euros. A bar chart shows the distribution of the fee $X$ in euros. The bars at 0, 2 and 4 euros have heights $0.58$, $0.22$ and $0.20$, respectively. The vertical axis shows probability.\n\nMatch the collection days to the bars. Show the fee distribution in a labelled table. What is the probability of collection after day two? Can you also read off the probability of collection on day two itself? If so, give that probability. Otherwise, use two distributions of collection days that fit the chart to show what remains unknown.",
+        "hint": "Which fees are possible? For each fee, consider which collection days it represents and what its bar height means.",
+        "solution": "$$\\begin{array}{c|c}\\text{Fee }x\\text{ in euros}&P(X=x)\\\\ \\hline 0&0.58\\\\ 2&0.22\\\\ 4&0.20\\end{array}$$\n\nThe bar at 0 euros represents days 1 and 2 together. Day 3 corresponds to 2 euros and day 4 to 4 euros. The probability of collection after day 2 is $0.22+0.20=0.42$.\n\nFor days 1 to 4, two possible distributions are $0.30$, $0.28$, $0.22$, $0.20$ and $0.48$, $0.10$, $0.22$, $0.20$. The first two probabilities add up to $0.58$ in both cases. The chart leaves the share for day 2 open.",
+        "evidenceCriteria": [
+          "A labelled table gives each fee and its probability. The response matches the days to the fees and finds the probability of collection after day two.",
+          "Two valid distributions reproduce the same bar heights and justify the conclusion about day two. A general description from which both examples can be read also counts."
+        ]
+      }
+    },
+    {
+      "goalId": "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+      "de": {
+        "title": "Lohnt sich eine Runde am Automaten?",
+        "prompt": "Eine Runde kostet 3 Punkte. Der Automat zahlt mit Wahrscheinlichkeit $\\tfrac45$ einen Punkt aus, sonst 16 Punkte. Die Runden sind unabhängig.\n\nBestimme Erwartungswert, Varianz und Standardabweichung des Gewinns nach Abzug des Einsatzes. Was sagen die Kennwerte über die Gewinne aus? Pia meint, wer in den meisten Runden Punkte verliert, müsse auch auf lange Sicht im Mittel Punkte verlieren. Beurteile ihre Aussage an diesem Spiel.\n\nNur die höhere Auszahlung darf geändert werden. Wie hoch müsste sie sein, damit sich Gewinne und Verluste im Mittel ausgleichen?",
+        "hint": "Vergleiche den Punktestand vor und nach einer Runde für beide möglichen Auszahlungen. Von welchem Wert aus misst du die Abstände für die Streuung?",
+        "solution": "Der Gewinn $X$ beträgt $-2$ oder $13$ Punkte. Damit ist $E(X)=\\tfrac45\\cdot(-2)+\\tfrac15\\cdot13=1$. Die Abweichungen vom Mittelwert betragen $-3$ und $12$ Punkte. Das gewichtete Mittel ihrer Quadrate ist die Varianz $\\tfrac45\\cdot(-3)^2+\\tfrac15\\cdot12^2=36$ Quadratpunkte. Die Standardabweichung $\\sqrt{36}=6$ Punkte beschreibt die Streuung um den Mittelwert in der Einheit des Gewinns.\n\nAuf lange Sicht kommt auf vier Verluste von je 2 Punkten ungefähr ein Gewinn von 13 Punkten. Das ergibt im Mittel 1 Punkt Gewinn pro Runde. Pia übersieht die Höhe des seltenen Gewinns. Für einen Ausgleich müsste dieser Gewinn die 8 verlorenen Punkte decken. Zusammen mit dem Einsatz ergibt das eine Auszahlung von 11 Punkten.",
+        "evidenceCriteria": [
+          "Die Rechnung berücksichtigt den Einsatz und die Wahrscheinlichkeiten. Alle drei Kennwerte sind nachvollziehbar und mit passenden Einheiten im Spiel gedeutet. Gleichwertige Rechenwege zählen.",
+          "Die Antwort prüft Pias Aussage anhand von Häufigkeit und Höhe der Gewinne und Verluste und begründet die für den Ausgleich nötige Auszahlung."
+        ]
+      },
+      "en": {
+        "title": "Is it worth playing a round?",
+        "prompt": "A round costs 3 points. The machine pays out 1 point with probability $\\tfrac45$ and 16 points otherwise. Rounds are independent.\n\nFind the expected value, variance and standard deviation of the net gain after deducting the stake. What do these measures tell you about the gains? Pia thinks that anyone who loses points in most rounds must also lose points on average in the long run. Assess her claim using this game.\n\nOnly the larger payout can change. How large should it be for gains and losses to balance on average?",
+        "hint": "Compare the score before and after a round for each possible payout. From which value do you measure distances when working out the spread?",
+        "solution": "The net gain $X$ is $-2$ or $13$ points. Hence $E(X)=\\tfrac45\\cdot(-2)+\\tfrac15\\cdot13=1$. The deviations from the mean are $-3$ and $12$ points. The weighted mean of their squares is the variance $\\tfrac45\\cdot(-3)^2+\\tfrac15\\cdot12^2=36$ square points. The standard deviation of $\\sqrt{36}=6$ points describes the spread around the mean in the same unit as the gain.\n\nIn the long run, there is roughly one gain of 13 points for every four losses of 2 points each. This gives an average net gain of 1 point per round. Pia overlooks the size of the rare gain. To break even, that gain would have to cover the 8 points lost. Adding back the stake gives a payout of 11 points.",
+        "evidenceCriteria": [
+          "The calculation accounts for the stake and the probabilities. The response justifies all three measures and interprets them in the game with appropriate units. Equivalent methods count.",
+          "The response tests Pia's claim using both the frequency and the size of gains and losses and justifies the payout needed to break even."
+        ]
+      }
+    },
+    {
+      "goalId": "e495fa38-b198-5280-a405-9e41cafd6d17",
+      "de": {
+        "title": "Wie oft springt die Tanzgruppe?",
+        "prompt": "Eine App stellt vier Tanzschritte zusammen. Unter zehn verschiedenen Schritten sind drei Sprünge. Im Modus A wählt die App für jede Stelle unabhängig und mit gleichen Chancen aus allen zehn Schritten. Im Modus B wählt sie mit gleichen Chancen aus den Schritten, die in dieser Folge noch nicht vorkamen.\n\nDu zählst die Sprünge. Was ist hier der einzelne Bernoulli-Versuch? Prüfe für beide Modi, ob eine Bernoulli-Kette vorliegt. Gib, wo das möglich ist, ihre Länge $n$ und die Trefferwahrscheinlichkeit $p$ an.",
+        "hint": "Vergleiche im Modus B die Auswahl für die zweite Stelle nach zwei verschiedenen Anfängen.",
+        "solution": "Bei jedem Schritt zählt nur, ob die Gruppe springt oder nicht. Ein Sprung ist ein Treffer. Im Modus A gibt es vier unabhängige Versuche mit derselben Trefferwahrscheinlichkeit. Das ist eine Bernoulli-Kette mit $n=4$ und $p=\\tfrac{3}{10}$.\n\nIm Modus B bleiben nach einem Sprung zwei Sprünge unter neun Schritten, nach einem anderen Schritt drei unter neun. Die Chance beim zweiten Schritt hängt also vom ersten ab. Damit scheidet die Bernoulli-Kette aus.",
+        "evidenceCriteria": [
+          "Die Antwort beschreibt beide Ausgänge des einzelnen Versuchs und begründet die Wahl von Länge und Trefferwahrscheinlichkeit im passenden Modus.",
+          "Die Beurteilung prüft die Unabhängigkeit für beide Modi und erklärt, wie eine frühere Wahl die nächste beeinflussen kann."
+        ]
+      },
+      "en": {
+        "title": "How often will the dance group jump?",
+        "prompt": "An app puts together a sequence of four dance moves. Three of the ten different moves are jumps. In mode A, the app picks each move independently, giving all ten moves equal chances. In mode B, it picks with equal chances from the moves it has yet to use in this sequence.\n\nYou count the jumps. What is a single Bernoulli trial here? Decide whether each mode gives a Bernoulli sequence. Where it does, give the length $n$ and the success probability $p$.",
+        "hint": "In mode B, compare the options for the second move after two different opening moves.",
+        "solution": "For each move, all that matters is whether the group jumps. A jump counts as a success. In mode A, the four trials are independent and the success probability stays the same. This gives a Bernoulli sequence with $n=4$ and $p=\\tfrac{3}{10}$.\n\nIn mode B, a jump leaves two jumps among nine moves. Any other opening move leaves three jumps among nine. So the chance of a jump on the second move depends on the first move. This rules out a sequence of independent trials.",
+        "evidenceCriteria": [
+          "The response describes both outcomes of a single trial and justifies the length and success probability for the appropriate mode.",
+          "The reasoning checks independence in both modes and explains how an earlier choice can affect the next one."
+        ]
+      }
+    },
+    {
+      "goalId": "0408ac7f-0530-5de5-b248-cf581c9b5a17",
+      "de": {
+        "title": "Zweimal schnipsen im Takt",
+        "prompt": "Zum Einstieg\n\nBei gleich wahrscheinlichen Losen ist $p$ der Anteil der Trefferlose. Du legst jedes Los zurück und mischst gründlich. Egal, welche Lose du vorher gezogen hast, vor jedem neuen Zug liegen wieder alle Lose mit gleichen Chancen bereit. Die Trefferchance bleibt also gleich. Sind alle Lose Trefferlose, ist $p=1$. Sind alle Lose Nieten, ist $p=0$. Sonst gilt $0<p<1$. Nach der Pfadregel multiplizierst du die Einzelwahrscheinlichkeiten. Eine Potenz kürzt gleiche Faktoren ab, auch bei Brüchen. So ist $(1/3)^2=(1/3)\\cdot(1/3)=1/9$. Kommt ein Faktor keinmal vor, bleibt das Produkt unverändert. Dieses leere Produkt ist $1$, also $a^0=1$ für $a>0$.\n\nFür $p=0$ gibt es sicher keinen Treffer, für $p=1$ sind alle $n$ Züge Treffer. Im Folgenden gilt $0<p<1$. Halte nach jedem Zug nur „Treffer“ oder „Niete“ fest. Jedes feste Muster mit $k$ Treffern in $n$ Zügen hat die Wahrscheinlichkeit $p^k(1-p)^{n-k}$. Für die $k$ Trefferplätze gibt es $\\binom{n}{k}$ Möglichkeiten. Jede Wahl ergibt ein anderes Muster. Addiere die Wahrscheinlichkeiten aller dieser Muster, um die Wahrscheinlichkeit für genau $k$ Treffer zu erhalten.\n\nJetzt bist du dran\n\nIm Rhythmusworkshop erfindet ihr einen Takt mit vier Schlägen. Auf zwei von fünf Karten steht „Schnipsen“, auf drei „Stampfen“. Für jeden Schlag ziehst du blind eine Karte, legst sie zurück und mischst gründlich. Jede Karte hat bei jeder Ziehung die gleiche Chance.\n\nWie wahrscheinlich ist ein Takt, in dem ihr genau zweimal schnipst? Verwende einen Binomialkoeffizienten. Erkläre, was das Zurücklegen und die Reihenfolge der Bewegungen für deine Rechnung bedeuten.",
+        "hint": "Schreibe einen passenden Takt mit vier Zeichen auf. Welche anderen Takte passen ebenfalls?",
+        "solution": "Durch das Zurücklegen sind vor jedem Zug alle fünf Karten da. Das gründliche Mischen macht den neuen Zug unabhängig vom vorherigen. Die Chance für Schnipsen ist immer $\\tfrac25$, für Stampfen $\\tfrac35$. Für eine bestimmte Abfolge wie Schnipsen, Stampfen, Schnipsen, Stampfen ergibt sich $(\\tfrac25)^2(\\tfrac35)^2$.\n\nDie beiden Schläge zum Schnipsen lassen sich auf $\\binom42=6$ Arten wählen. Jede dieser Folgen ist gleich wahrscheinlich und pro Takt tritt nur eine ein. Zusammen ergibt das $\\binom42(\\tfrac25)^2(\\tfrac35)^2=\\tfrac{216}{625}=0{,}3456$.",
+        "evidenceCriteria": [
+          "Die Rechnung gewinnt die Einzelwahrscheinlichkeiten aus der Kartenzahl und erklärt, warum sie bei jedem Schlag gelten.",
+          "Die Antwort verbindet den Binomialkoeffizienten mit den möglichen Positionen im Takt und berechnet die Wahrscheinlichkeit für genau zweimal Schnipsen."
+        ]
+      },
+      "en": {
+        "title": "Two finger snaps in a bar",
+        "prompt": "Getting started\n\nWith equally likely tickets, $p$ is the fraction of winning tickets. You replace each ticket and mix thoroughly. Whatever you drew earlier, all tickets are equally likely again on the next draw. The success probability stays the same. If all the tickets are winning tickets, $p=1$. If none are winning tickets, $p=0$. Otherwise $0<p<1$. Multiply the individual probabilities along the path. A power is shorthand for repeated multiplication, even with fractions. For example, $(1/3)^2=(1/3)\\cdot(1/3)=1/9$. If a factor occurs zero times, it leaves the product unchanged. This empty product is $1$, so $a^0=1$ for $a>0$.\n\nIf $p=0$, there are no successes. If $p=1$, all $n$ draws are successes. Now assume $0<p<1$. After each draw, record only success or failure. Each particular pattern with $k$ successes in $n$ draws has probability $p^k(1-p)^{n-k}$. There are $\\binom{n}{k}$ ways to choose the $k$ success positions. Each choice gives a different pattern. Add their probabilities to find the probability of exactly $k$ successes.\n\nYour turn\n\nIn a rhythm workshop, you create a bar of four beats. Two of five cards say “snap” and three say “stomp”. For each beat, you draw a card without looking, put it back and shuffle thoroughly. Each card is equally likely on every draw.\n\nHow likely is a bar with exactly two finger snaps? Use a binomial coefficient. Explain how replacing the card and the order of the movements affect your calculation.",
+        "hint": "Write down four symbols for one possible bar that fits. What other bars would fit?",
+        "solution": "Replacing the card and shuffling make each draw an independent choice from the same five cards. On every beat, the chance of a snap is $\\tfrac25$ and the chance of a stomp is $\\tfrac35$. One particular sequence such as snap, stomp, snap, stomp has probability $(\\tfrac25)^2(\\tfrac35)^2$.\n\nThere are $\\binom42=6$ ways to choose the two beats for snapping. The sequences are equally likely and mutually exclusive. Together they give $\\binom42(\\tfrac25)^2(\\tfrac35)^2=\\tfrac{216}{625}=0.3456$.",
+        "evidenceCriteria": [
+          "The calculation uses the numbers of cards to find the individual probabilities and explains why they apply on every beat.",
+          "The response links the binomial coefficient to the possible positions in the bar and calculates the probability of exactly two snaps."
+        ]
+      }
+    },
+    {
+      "goalId": "9b6f4d7d-a804-5666-b7ea-85bb3c73da4a",
+      "de": {
+        "title": "Müssen die Treffer zuerst kommen?",
+        "prompt": "Sam hat sieben Freiwürfe. Im Modell trifft Sam bei jedem Wurf unabhängig von den anderen mit Wahrscheinlichkeit $0{,}8$. Leo will wissen, wie wahrscheinlich genau fünf Treffer sind. Er berechnet für fünf Treffer gefolgt von zwei Fehlwürfen $0{,}8^5\\cdot0{,}2^2$.\n\nWas hat Leo damit schon erfasst? Leite aus seiner Rechnung die Wahrscheinlichkeit für genau fünf Treffer her. Erkläre an diesem Beispiel, warum die Binomialformel für genau $k$ Treffer bei $n$ Würfen funktioniert.",
+        "hint": "Stell dir vor, du hast sieben leere Kästchen für das Wurfprotokoll. Wodurch ist ein passendes Protokoll vollständig festgelegt?",
+        "solution": "Leos Produkt ist die Wahrscheinlichkeit für eine bestimmte Reihenfolge. Wegen der Unabhängigkeit gilt $0{,}8^5\\cdot0{,}2^2=0{,}0131072$. Jede andere Folge mit fünf Treffern enthält dieselben sieben Faktoren in anderer Reihenfolge.\n\nEs reicht, die beiden Plätze der Fehlwürfe zu wählen. Fällt der erste Fehlwurf auf Platz 1, bleiben für den zweiten sechs Plätze. Auf Platz 2 bleiben fünf und so weiter. So zählen wir jede Folge genau einmal und erhalten $6+5+4+3+2+1=21$ Folgen. Das entspricht $\\binom{7}{5}$ Möglichkeiten für die fünf Treffer. Die Folgen schließen sich gegenseitig aus. Ihre Wahrscheinlichkeiten addieren sich zu $21\\cdot0{,}0131072=0{,}2752512$.\n\nAllgemein gibt es $\\binom nk$ Möglichkeiten für die Trefferpositionen. Bei unabhängigen Würfen mit gleicher Trefferchance $p$ hat jede dieser Folgen die Wahrscheinlichkeit $p^k(1-p)^{n-k}$. Für die Trefferzahl $X$ folgt $P(X=k)=\\binom nk p^k(1-p)^{n-k}$.",
+        "evidenceCriteria": [
+          "Die Erklärung ordnet Leos Produkt einer bestimmten Folge zu und begründet, weshalb jede Folge mit derselben Trefferzahl gleich wahrscheinlich ist.",
+          "Die Antwort zählt die Trefferpositionen ohne Doppelzählung, begründet das Addieren und überträgt die Rechnung auf beliebige zulässige Werte von $n$ und $k$."
+        ]
+      },
+      "en": {
+        "title": "Do the baskets have to come first?",
+        "prompt": "Sam takes seven free throws. In the model, each shot goes in with probability $0.8$, independently of the others. Leo wants the probability that Sam makes exactly five shots. For five baskets followed by two misses he calculates $0.8^5\\cdot0.2^2$.\n\nWhat has Leo accounted for so far? Starting from his calculation, derive the probability of exactly five baskets. Use this example to explain why the binomial formula works for exactly $k$ successes in $n$ shots.",
+        "hint": "Imagine seven empty boxes on a score sheet. What choices would completely determine a record that fits?",
+        "solution": "Leo’s product gives the probability of one particular sequence. By independence, it is $0.8^5\\cdot0.2^2=0.0131072$. Every other sequence with five baskets has the same seven factors in a different order.\n\nIt is enough to choose the positions of the two misses. If the first miss is on shot 1, there are six positions left for the second miss. If it is on shot 2, there are five, and so on. This counts each sequence once and gives $6+5+4+3+2+1=21$ sequences. That is the same as the $\\binom{7}{5}$ choices for the five baskets. The sequences are mutually exclusive, so their probabilities add up to $21\\cdot0.0131072=0.2752512$.\n\nIn general, there are $\\binom nk$ choices for the positions of the successes. With independent shots and a constant success probability $p$, each such sequence has probability $p^k(1-p)^{n-k}$. For the number of successes $X$, this gives $P(X=k)=\\binom nk p^k(1-p)^{n-k}$.",
+        "evidenceCriteria": [
+          "The explanation links Leo’s product to one specific sequence and shows why all sequences with the same number of successes are equally likely.",
+          "The response counts success positions without double counting, justifies adding the probabilities and extends the calculation to all valid values of $n$ and $k$."
+        ]
+      }
+    },
+    {
+      "goalId": "837b015a-c2a2-5f31-831c-ae16ee2ee6ce",
+      "de": {
+        "title": "Passt das Schalenset zusammen?",
+        "prompt": "Du möchtest ein Set aus drei türkisfarbenen und einer grauen Schale verschenken. Beim Brennen wird die Glasur mit Wahrscheinlichkeit $0{,}75$ türkis, sonst grau. Eine Werkstatt brennt vier Schalen einzeln und unabhängig voneinander.\n\nWähle ein Modell für die Anzahl der türkisfarbenen Schalen und berechne die Chance auf genau dein Wunschset.\n\nEine zweite Werkstatt brennt vier Schalen paarweise. Jede einzelne wird ebenfalls mit Wahrscheinlichkeit $0{,}75$ türkis. Die beiden Schalen eines Paars haben immer dieselbe Farbe. Wie ändert sich die Chance auf dein Set? Erkläre, welche Annahme aus deiner Rechnung hier zu prüfen ist.",
+        "hint": "Schreibe für jede Werkstatt auf, welche Anzahlen türkisfarbener Schalen überhaupt vorkommen können.",
+        "solution": "Ich zähle jede türkisfarbene Schale als Treffer. Vier unabhängige Versuche mit je zwei möglichen Farben und derselben Trefferwahrscheinlichkeit ergeben eine Binomialverteilung mit $n=4$ und $p=0{,}75$. Für die Anzahl $X$ der türkisfarbenen Schalen gilt $P(X=3)=\\binom43\\cdot0{,}75^3\\cdot0{,}25=0{,}421875$.\n\nIn der zweiten Werkstatt verrät die Farbe einer Schale auch die Farbe der zweiten im Paar. Damit fehlt die Unabhängigkeit. Jedes Paar liefert null oder zwei türkisfarbene Schalen. Insgesamt sind nur null, zwei oder vier möglich. Die Chance auf das Wunschset beträgt also null.",
+        "evidenceCriteria": [
+          "Die Antwort definiert die gezählte Größe, begründet das Modell und berechnet mit der Binomialformel die Wahrscheinlichkeit der gewünschten Farbkombination. Die grauen Schalen zu zählen ist gleichwertig.",
+          "Die Erklärung zeigt, wie die Paarbildung die Modellannahmen und die möglichen Anzahlen verändert, und leitet daraus die zweite Wahrscheinlichkeit ab."
+        ]
+      },
+      "en": {
+        "title": "Will the bowls make a matching set?",
+        "prompt": "You want to give someone a set of three turquoise bowls and one grey bowl. During firing, the glaze turns turquoise with probability $0.75$ and grey otherwise. A workshop fires four bowls one at a time, independently of one another.\n\nChoose a model for the number of turquoise bowls and calculate the chance of getting exactly the set you want.\n\nA second workshop fires four bowls in pairs. Each bowl still has probability $0.75$ of turning turquoise. Both bowls in a pair always turn the same colour. How does this change the chance of getting your set? Explain which assumption in your calculation needs checking here.",
+        "hint": "For each workshop, list the possible numbers of turquoise bowls.",
+        "solution": "I count each turquoise bowl as a success. Four independent trials with two possible colours and a constant success probability give a binomial distribution with $n=4$ and $p=0.75$. For the number $X$ of turquoise bowls, $P(X=3)=\\binom43\\cdot0.75^3\\cdot0.25=0.421875$.\n\nIn the second workshop, the colour of one bowl reveals the colour of the other in its pair. The outcomes are dependent. Each pair contributes zero or two turquoise bowls, so the total can only be zero, two or four. The chance of getting your set is therefore zero.",
+        "evidenceCriteria": [
+          "The response defines the count, justifies the model and uses the binomial formula to calculate the probability of the desired colour combination. Counting grey bowls is equally valid.",
+          "The explanation shows how pairing changes the model assumptions and the possible counts and uses this to deduce the second probability."
+        ]
+      }
+    },
+    {
+      "goalId": "aa00edfa-cf8d-500e-994f-7e33a5ebd045",
+      "de": {
+        "title": "Braucht die Theatergruppe die Aula?",
+        "prompt": "Probiere es zuerst mit fünf unabhängigen Würfen einer fairen Münze. Zähle, wie oft Kopf fällt. Wähle am Rechner die kumulierte Binomialverteilung mit $n=5$ und $p=0{,}5$. Die obere Grenze $2$ ergibt $F(2)=0{,}5$ für höchstens zweimal Kopf. Fragt der Rechner nach der unteren Grenze, gib $0$ ein. Zeigt er $0{,}3125$, hast du genau zweimal Kopf berechnet. Für zwei oder drei Köpfe rechnest du $F(3)-F(1)$, weil nur null und eins wegfallen. Du kannst auch direkt die Grenzen $2$ und $3$ eingeben, wenn beide mitzählen.\n\nAcht Mitglieder der Theatergruppe sind zur Probe eingeladen. Im Modell kommt jede Person unabhängig von den anderen mit Wahrscheinlichkeit $0{,}75$. Bei weniger als vier Personen fällt die Probe aus. Der kleine Proberaum hat sechs Plätze. Kommen mehr als sechs Personen, wechselt die Gruppe in die Aula.\n\nWie wahrscheinlich ist es, dass der kleine Proberaum genau voll wird? Wie wahrscheinlich ist eine Probe im kleinen Raum? Wie wahrscheinlich ist es, dass die Aula frei bleibt? Gib jeweils an, welche Anzahlen du einbeziehst. Erkläre den Unterschied zwischen den letzten beiden Ergebnissen.",
+        "hint": "Lege für jede mögliche Teilnehmerzahl fest, was an diesem Tag mit der Probe passiert.",
+        "solution": "Die Zahl $X$ der Anwesenden ist binomialverteilt mit $n=8$ und $p=0{,}75$. Ich schreibe $b(j)=\\binom8j\\,0{,}75^j\\cdot0{,}25^{8-j}$ und $F(k)=P(X\\le k)$.\n\nGenau voll ist der kleine Raum bei sechs Personen. Das hat die Wahrscheinlichkeit $b(6)\\approx0{,}3115$. Die Gruppe probt dort bei vier, fünf oder sechs Personen. Dafür gilt $P(4\\le X\\le6)=F(6)-F(3)\\approx0{,}6056$.\n\nDie Aula bleibt bei null bis sechs Personen frei. Dafür ist die Wahrscheinlichkeit $F(6)\\approx0{,}6329$. In der Differenz $F(3)\\approx0{,}0273$ stecken alle Tage, an denen die Probe ausfällt.\n\nWähle am Rechner die kumulierte Binomialverteilung $P(X\\le k)$. Gib für acht Einladungen $n=8$, für die Teilnahmewahrscheinlichkeit $p=0{,}75$ und als obere Grenze $k=6$ ein. Fragt das Gerät nach einer unteren Grenze, nimm $0$. Rund $0{,}6329$ bedeutet, dass höchstens sechs kommen. Zeigt es $0{,}3115$, hast du die Chance für genau sechs berechnet. Für die Probe im kleinen Raum ziehst du vom ersten Ergebnis den Wert mit $k=3$ ab, denn vier Anwesende zählen schon mit. Wenn dein Rechner beide Grenzen einschließt, kannst du auch direkt $4$ bis $6$ eingeben. Runde erst am Schluss.",
+        "evidenceCriteria": [
+          "Die Antwort übersetzt alle drei Situationen in die passenden Trefferzahlen und berechnet die Wahrscheinlichkeiten nachvollziehbar. Summen und geeignete Rechnereingaben sind gleichwertig.",
+          "Die Erklärung ordnet den Unterschied zwischen einer Probe im kleinen Raum und einer freien Aula den passenden Fällen zu."
+        ]
+      },
+      "en": {
+        "title": "Will the drama group need the hall?",
+        "prompt": "Try five independent tosses of a fair coin first. Count the heads. Select the cumulative binomial distribution on your calculator with $n=5$ and $p=0.5$. An upper bound of $2$ gives $F(2)=0.5$ for at most two heads. If the calculator asks for a lower bound, enter $0$. If it shows $0.3125$, you calculated the probability of exactly two heads. For two or three heads, use $F(3)-F(1)$ because you only need to exclude zero and one. You can also enter the bounds $2$ and $3$ directly if the calculator includes both.\n\nEight members of a drama group are invited to a rehearsal. In the model, each person attends with probability $0.75$, independently of the others. If fewer than four turn up, the rehearsal is cancelled. The small rehearsal room has six seats. If more than six people attend, the group moves to the hall.\n\nHow likely is it that the small room is exactly full? How likely is a rehearsal in the small room? How likely is it that the hall stays free? Give the attendance figures you include in each case. Explain the difference between the last two results.",
+        "hint": "For each possible number of people attending, work out what happens to the rehearsal that day.",
+        "solution": "The number $X$ of people attending has a binomial distribution with $n=8$ and $p=0.75$. Write $b(j)=\\binom8j\\,0.75^j\\cdot0.25^{8-j}$ and $F(k)=P(X\\le k)$.\n\nThe small room is exactly full with six people. The probability is $b(6)\\approx0.3115$. The group rehearses there if four, five or six people attend. This gives $P(4\\le X\\le6)=F(6)-F(3)\\approx0.6056$.\n\nThe hall stays free if attendance is between zero and six inclusive, with probability $F(6)\\approx0.6329$. The difference of $F(3)\\approx0.0273$ accounts for all the days when the rehearsal is cancelled.\n\nSelect the cumulative binomial distribution $P(X\\le k)$ on your calculator. Enter $n=8$ invitations, an attendance probability of $p=0.75$ and an upper bound of $k=6$. If it asks for a lower bound, enter $0$. A result of about $0.6329$ gives the probability that at most six attend. If you see $0.3115$, you calculated the probability that exactly six attend. To find the probability of rehearsing in the small room, subtract the result for $k=3$ from the first result because four people already make a rehearsal possible. If your calculator includes both endpoints, you can also enter the interval from $4$ to $6$ directly. Round only at the end.",
+        "evidenceCriteria": [
+          "The response identifies the counts for all three situations and shows how to calculate the probabilities. Sums and appropriate calculator inputs are equally valid.",
+          "The explanation identifies the cases that account for the difference between rehearsing in the small room and leaving the hall free."
+        ]
+      }
+    },
+    {
+      "goalId": "21fa0c22-976e-59b3-a871-899f0c0177f3",
+      "de": {
+        "title": "Die vergessene Regieanweisung",
+        "prompt": "Für eine Szene soll der Zufall entscheiden, wer einen roten Schal trägt und wer einen blauen. Von der Idee der Regisseurin ist nur diese Rechnung übrig.\n\n$$1-\\left(0{,}75^6+\\binom61\\cdot0{,}25\\cdot0{,}75^5\\right)$$\n\nBeschreibe ein Verfahren zur Farbwahl, das ihr bei einer Probe tatsächlich durchführen könnt. Formuliere eine Frage zu den Schals, die der Term beantwortet. Erkläre jeden Teil der Rechnung.",
+        "hint": "Welche beiden Fälle könnten in der Klammer stehen? Überlege, wie ihr die angegebenen Chancen bei der Probe herstellen könnt.",
+        "solution": "Sechs Personen ziehen nacheinander blind je eine Karte aus vier gleichartigen Karten, einer roten und drei blauen. Jede legt die Karte zurück und mischt neu. Die Farbe bestimmt ihren Schal. So sind die Wahlen unabhängig und die Chancen für Rot und Blau betragen $0{,}25$ und $0{,}75$.\n\nMeine Frage lautet „Wie wahrscheinlich ist es, dass mindestens zwei Personen einen roten Schal tragen?“ Bei sechs blauen Schals ergibt sich $0{,}75^6$. Bei genau einem roten gibt es $\\binom61$ Möglichkeiten für die Person mit Rot. Jede dieser Farbfolgen hat die Wahrscheinlichkeit $0{,}25\\cdot0{,}75^5$. Diese Fälle schließen sich aus. Die Klammer erfasst zusammen null oder einen roten Schal. Der Rest bis eins ist die gesuchte Wahrscheinlichkeit.",
+        "evidenceCriteria": [
+          "Das Verfahren legt Anzahl, Einzelchancen und Abhängigkeiten fest und passt zur Rechnung. Andere passende Verfahren und vertauschte Farbrollen sind zulässig.",
+          "Die Frage beschreibt das zum gesamten Term passende Ereignis. Die Erklärung ordnet Potenzen, Koeffizient, Addition und Subtraktion den jeweiligen Teilen des Experiments zu."
+        ]
+      },
+      "en": {
+        "title": "The missing stage direction",
+        "prompt": "In one scene, chance will decide who wears a red scarf and who wears a blue one. All that remains of the director’s idea is this calculation.\n\n$$1-\\left(0.75^6+\\binom61\\cdot0.25\\cdot0.75^5\\right)$$\n\nDescribe a way to choose the colours that you could actually use at rehearsal. Write a question about the scarves that the expression answers. Explain every part of the calculation.",
+        "hint": "Which two cases might the brackets describe? Think about how to produce the given probabilities at rehearsal.",
+        "solution": "We use four cards with identical backs, one red and three blue. Six people take turns drawing one card without looking. Each person replaces the card and shuffles again. Its colour determines their scarf. The choices are independent, with probabilities $0.25$ for red and $0.75$ for blue.\n\nMy question is “What is the probability that at least two people wear red scarves?” Six blue scarves have probability $0.75^6$. With exactly one red scarf, there are $\\binom61$ choices for who wears it. Each such colour sequence has probability $0.25\\cdot0.75^5$. These cases are mutually exclusive. Together the brackets account for zero or one red scarf. Subtracting from one gives the required probability.",
+        "evidenceCriteria": [
+          "The procedure specifies the number of choices, their probabilities and how they relate to each other in a way that fits the expression. Other suitable procedures and swapped colour roles are valid.",
+          "The question describes an event matching the entire expression. The explanation links the powers, coefficient, addition and subtraction to the appropriate parts of the experiment."
+        ]
+      }
+    },
+    {
+      "goalId": "d8305a49-6d45-52aa-ab88-9163c3b9f198",
+      "de": {
+        "title": "Welche Tanzfigur seht ihr öfter?",
+        "prompt": "Zum Einstieg\n\nBei drei unabhängigen Würfen einer fairen Münze zählt Kopf als Treffer und Zahl als Niete. Vertausche in einer Folge jeden Treffer mit einer Niete und umgekehrt. Aus Kopf–Zahl–Kopf wird Zahl–Kopf–Zahl. Bei $p=1/2$ sind beide Folgen gleich wahrscheinlich. Ein zweiter Tausch führt zurück. So hat jede Folge mit zwei Treffern genau einen Partner mit einem Treffer und umgekehrt. Deshalb sind beide Trefferzahlen gleich wahrscheinlich. Für die Trefferzahl $X$ liefern die beiden Terme denselben Wert. Es gilt $P(X=1)=\\binom{3}{1}(1/2)^3=3/8$ und $P(X=2)=\\binom{3}{2}(1/2)^3=3/8$.\n\nJetzt bist du dran\n\nIn einer Improvisation entscheiden sich sechs Personen unabhängig voneinander für eine Drehung oder einen Sprung. Die Chance auf eine Drehung beträgt jeweils $0{,}36$. Die Tanzgruppe vergleicht zwei Varianten für die Schlussfigur. Im Probenheft stehen dafür die Terme\n\n$$A=\\sum_{j=1}^{2}\\binom6j\\,0{,}36^j\\cdot0{,}64^{6-j}$$\n\n$$B=\\sum_{j=2}^{3}\\binom6j\\,0{,}36^j\\cdot0{,}64^{6-j}.$$\n\nBeschreibe beide Varianten in Worten. Eine Tänzerin erwartet beide gleich oft, weil beide Summen zwei Glieder haben. Beurteile ihre Begründung und vergleiche die Chancen. Welche Glieder entscheiden den Vergleich?\n\nEine zweite Gruppe tanzt zu siebt. Alle wählen unabhängig und mit gleichen Chancen zwischen Drehung und Sprung. Vergleiche die Chancen auf genau drei und auf genau vier Drehungen. Begründe deinen Vergleich.",
+        "hint": "Welches Bild siehst du auf der Bühne für jeden Wert von $j$? Markiere, was in beiden Varianten vorkommt.\n\nSchreibe für die zweite Gruppe eine mögliche Folge von sieben Entscheidungen auf. Welche andere Folge könntest du ihr zuordnen?",
+        "solution": "Der Index $j$ zählt die Personen, die sich drehen. Die übrigen springen. Bei A drehen sich eine oder zwei Personen, bei B zwei oder drei.\n\nDie Chance auf genau zwei Drehungen steckt in beiden Summen. Es genügt, eine mit drei Drehungen zu vergleichen. Für genau eine ergibt sich $6\\cdot0{,}36\\cdot0{,}64^5\\approx 0{,}231928$, für genau drei $20\\cdot0{,}36^3\\cdot0{,}64^3\\approx 0{,}244612$. Also ist B wahrscheinlicher. Die Zahl der Glieder sagt nichts darüber aus, welches Gewicht jedes einzelne hat.\n\nIn der zweiten Gruppe vertausche ich bei jeder Person Drehung und Sprung. So gehört zu jeder Folge mit drei Drehungen genau eine mit vier Drehungen und umgekehrt. Alle Folgen haben dieselbe Wahrscheinlichkeit $(1/2)^7$. Also sind drei und vier Drehungen gleich wahrscheinlich.",
+        "evidenceCriteria": [
+          "Die Antwort deutet die Summen samt Grenzen durch die Anzahl der Drehungen oder gleichwertig durch die Anzahl der Sprünge.",
+          "Der Vergleich erklärt den gemeinsamen Anteil und begründet die Rangfolge anhand der unterschiedlichen Wahrscheinlichkeiten. Wer beide Summen vollständig berechnet und den gemeinsamen Anteil erklärt, erfüllt das Kriterium ebenfalls.",
+          "Die Antwort begründet den Vergleich für sieben Personen. Eine eindeutige Paarung gleich wahrscheinlicher Folgen und eine Rechnung mit der Binomialformel sind gleichwertig."
+        ]
+      },
+      "en": {
+        "title": "Which dance formation is more likely?",
+        "prompt": "Getting started\n\nToss a fair coin three times independently. Heads counts as a success and tails as a failure. Swap every success for a failure and every failure for a success. Heads–tails–heads becomes tails–heads–tails. With $p=1/2$ both sequences are equally likely. Swapping again gives the original sequence. Each sequence with two successes therefore has exactly one partner with one success and vice versa. The two success counts are equally likely. For the success count $X$, both expressions give the same value. We have $P(X=1)=\\binom{3}{1}(1/2)^3=3/8$ and $P(X=2)=\\binom{3}{2}(1/2)^3=3/8$.\n\nYour turn\n\nIn an improvisation, six dancers independently choose between a turn and a jump. Each has probability $0.36$ of turning. The group is comparing two possible endings. The rehearsal notes give these expressions\n\n$$A=\\sum_{j=1}^{2}\\binom6j\\,0.36^j\\cdot0.64^{6-j}$$\n\n$$B=\\sum_{j=2}^{3}\\binom6j\\,0.36^j\\cdot0.64^{6-j}.$$\n\nDescribe both endings in words. One dancer expects them to occur equally often because both sums have two terms. Assess her reasoning and compare the probabilities. Which terms decide the comparison?\n\nA second group has seven dancers. Each independently chooses a turn or a jump with equal probability. Compare the probabilities of exactly three turns and exactly four turns. Justify your comparison.",
+        "hint": "What would you see on stage for each value of $j$? Mark what the two endings have in common.\n\nWrite down one possible sequence of seven choices for the second group. Which other sequence could you pair it with?",
+        "solution": "The index $j$ counts the dancers who turn. The rest jump. In A, one or two dancers turn. In B, two or three turn.\n\nBoth sums include the probability of exactly two turns. It is enough to compare one turn with three. Exactly one has probability $6\\cdot0.36\\cdot0.64^5\\approx 0.231928$ and exactly three has probability $20\\cdot0.36^3\\cdot0.64^3\\approx 0.244612$. So B is more likely. The number of terms tells us nothing about the weight of each one.\n\nIn the second group, I swap each turn for a jump and each jump for a turn. This pairs every sequence with three turns with exactly one sequence with four turns and vice versa. Every sequence has probability $(1/2)^7$. So three turns and four turns are equally likely.",
+        "evidenceCriteria": [
+          "The response interprets the sums and their limits in terms of the number of turns or equivalently the number of jumps.",
+          "The comparison explains the shared contribution and justifies the ranking using the differing probabilities. Comparing the complete sums with this explanation is also valid.",
+          "The response justifies the comparison for seven dancers. Pairing equally likely sequences one to one and using the binomial formula are equally valid."
+        ]
+      }
+    },
+    {
+      "goalId": "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+      "de": {
+        "title": "Wie viele Schalen kannst du zusagen?",
+        "prompt": "Zum Einstieg\n\nWie ändert sich $P(X\\ge k)$, wenn du nur eine Größe änderst? Ein zusätzlicher Versuch kann die Trefferzahl nur erhöhen oder gleich lassen. Ein größeres $p$ wirkt ebenso. Stell dir vor, du vergrößerst das Trefferfeld auf einem Glücksrad und vergleichst dieselben Zeigerstellungen. Kein bisheriger Treffer geht verloren. Damit kann die Wahrscheinlichkeit bei größerem $n$ oder $p$ nicht sinken. Erhöhst du $k$, wird die Bedingung strenger und die Wahrscheinlichkeit kann nicht steigen. Bei $P(X\\le k)$ ist es umgekehrt. Erhöhst du $k$ um eins, kommt die Trefferzahl $k+1$ hinzu. Die Wahrscheinlichkeit kann also nicht sinken. Diese feste Richtung heißt Monotonie. Prüfe, ob dein Wert die Forderung erfüllt. Suchst du den kleinsten passenden Wert, muss der nächstkleinere Skalenwert die Forderung verfehlen. Beim größten passenden Wert prüfst du den nächstgrößeren. Gibt es in dieser Richtung keinen Nachbarn, begründe das mit dem Ende der Skala. Wenn selbst beim günstigsten Skalenwert die Wahrscheinlichkeit zu klein ist, gibt es keine Lösung.\n\nPrüfe zuerst die Richtung der Änderung. Bei genau einem Treffer in zwei Versuchen ist die Wahrscheinlichkeit $2p(1-p)$. Für $p=1/4$ und $p=3/4$ beträgt sie jeweils $3/8$, dazwischen bei $p=1/2$ sogar $1/2$. Hier reicht der Vergleich mit einem Nachbarwert allein nicht aus.\n\nAuch eine Obergrenze kannst du als Mindestchance lesen. Wenn die Wahrscheinlichkeit für mindestens $k$ Treffer höchstens $20\\,\\%$ betragen darf, müssen mit mindestens $80\\,\\%$ Wahrscheinlichkeit höchstens $k-1$ Treffer auftreten. Die beiden Ereignisse ergänzen sich zu allen möglichen Fällen.\n\nJetzt bist du dran\n\nEine Keramikwerkstatt nimmt einen Auftrag an, wenn sie die bestellte Zahl türkisfarbener Schalen mit mindestens $90\\,\\%$ Wahrscheinlichkeit erreicht oder übertrifft. Die Farben fallen unabhängig voneinander aus. Innerhalb einer Serie hat jede Schale dieselbe Chance auf Türkis. Überschüssige Schalen bleiben im Laden.\n\nFür einen Auftrag über eine Schale beträgt die Chance auf Türkis pro Stück $0{,}4$. Wie viele Schalen musst du mindestens brennen?\n\nFür einen anderen Auftrag über eine Schale hast du genau vier Plätze im Ofen. Für jede Glasur steht die Trefferchance pro Stück als ganzer Prozentwert fest. Ab welchem Prozentwert reicht sie aus? Kannst du den Auftrag auch annehmen, wenn du nur Glasuren mit höchstens $35\\,\\%$ Trefferchance auf Lager hast?\n\nMit einer dritten Glasur brennst du acht Schalen. Pro Stück beträgt die Chance auf Türkis $0{,}75$. Welche Stückzahl kannst du nach der Regel höchstens zusagen?\n\nBegründe bei jeder Entscheidung, warum du die gesuchte Grenze gefunden hast. Prüfe bei ganzzahligen Grenzen auch den entscheidenden Nachbarwert.\n\nBei einem Schreibwettbewerb werden Texte mit höchstens $k$ Tippfehlern gewertet. Für die Fehlerzahl $X$ gilt im Modell $P(X\\le 12)=0{,}82$ und $P(X\\le 13)=0{,}87$. Mindestens $85\\,\\%$ der Texte sollen in die Wertung kommen. Wie streng darf die Grenze sein? Begründe.",
+        "hint": "Notiere für jeden Auftrag, was sich ändern lässt und was feststeht. Wann wäre der Auftrag verfehlt? Überlege, ob die Erfüllung bei einem größeren Wert der gesuchten Größe leichter oder schwerer wird.\n\nWas passiert mit der Zahl der gewerteten Texte, wenn die Jury mehr Fehler erlaubt?",
+        "solution": "Für eine bestellte Schale genügt mindestens ein Treffer. Der Auftrag scheitert, wenn alle $n$ Schalen die gewünschte Farbe verfehlen. Die Chance auf Erfüllung ist also $1-(1-p)^n$.\n\nBei $p=0{,}4$ steigt die Chance mit jeder weiteren Schale, weil $0{,}6^n$ fällt. Vier Schalen ergeben $1-0{,}6^4=0{,}8704$, fünf ergeben $1-0{,}6^5=0{,}92224$. Du brauchst mindestens fünf.\n\nBei vier Plätzen steigt $1-(1-p)^4$ mit der Einzelchance $p$. Bei $43\\,\\%$ ergibt sich $1-0{,}57^4=0{,}89443999$, bei $44\\,\\%$ schon $1-0{,}56^4=0{,}90165504$. Damit reichen erstmals $44\\,\\%$. Mit den vorrätigen Glasuren geht es nicht. Selbst bei $35\\,\\%$ beträgt die Chance nur $1-0{,}65^4=0{,}82149375$. Kleinere Einzelchancen können sie nur weiter senken.\n\nIn der letzten Serie zählt $X$ die türkisfarbenen Schalen unter acht. Mit $F(j)=P(X\\le j)$ für $n=8$ und $p=0{,}75$ gilt $P(X\\ge k)=1-F(k-1)$. Diese Chance sinkt mit jeder weiteren zugesagten Schale. Für vier ergibt sich $1-F(3)\\approx0{,}9727$, für fünf $1-F(4)\\approx0{,}8862$. Du kannst höchstens vier zusagen.\n\nBei höchstens 13 Fehlern kommen nach dem Modell $87\\,\\%$ der Texte in die Wertung. Bei höchstens 12 sind es nur $82\\,\\%$. Eine kleinere Grenze schließt weitere Texte aus oder lässt die Auswahl gleich. Deshalb ist $k=13$ die strengste zulässige Grenze.",
+        "evidenceCriteria": [
+          "Die Antwort begründet die kleinste Zahl der Versuche durch eine passende Wahrscheinlichkeit, ihre Änderungsrichtung und die Prüfung der nächstkleineren Zahl.",
+          "Die Antwort begründet die kleinste ausreichende Einzelchance in ganzen Prozent. Der Nachweis grenzt sie vom nächstkleineren Prozentwert ab. Sie begründet, warum keine verfügbare Glasur genügt.",
+          "Die Antwort übersetzt die zugesagte Menge in ein Ereignis mit passender Grenze und belegt das Maximum anhand der Änderungsrichtung und der nächsthöheren Menge. Gleichwertige Rechenwege zählen.",
+          "Die Antwort bestimmt die strengste zulässige Fehlergrenze und begründet anhand der Modellwerte, warum jede strengere Regel das Ziel verfehlt."
+        ]
+      },
+      "en": {
+        "title": "How many bowls can you promise?",
+        "prompt": "Getting started\n\nHow does $P(X\\ge k)$ change if you vary just one quantity? An extra trial can only increase the success count or leave it unchanged. A larger $p$ has the same effect. Imagine enlarging the winning sector of a spinner and comparing the same pointer positions. Every previous success still counts. So increasing $n$ or $p$ cannot lower the probability. Raising $k$ makes the condition stricter and cannot increase the probability. For $P(X\\le k)$ the direction is reversed. Raising $k$ by one adds the count $k+1$, so the probability cannot decrease. This consistent direction of change is called monotonicity. Check that your value meets the requirement. For the smallest qualifying value, the next lower value on the scale must fall short. For the largest, check the next higher value. If there is no neighbour in that direction, explain where the scale ends. If even the most favourable value on the scale gives too low a probability, there is no solution.\n\nCheck the direction of change first. The probability of exactly one success in two trials is $2p(1-p)$. It is $3/8$ at both $p=1/4$ and $p=3/4$, but rises to $1/2$ in between at $p=1/2$. Here, comparing with one adjacent value is insufficient.\n\nYou can also turn an upper bound into a minimum probability. If the probability of at least $k$ successes must be at most $20\\,\\%$, the probability of at most $k-1$ successes must be at least $80\\,\\%$. These events are complements.\n\nYour turn\n\nA pottery workshop accepts an order if the probability of producing at least the requested number of turquoise bowls is $90\\,\\%$ or more. The colours develop independently. Within a batch, each bowl has the same chance of turning turquoise. Any extra bowls stay in the shop.\n\nFor an order of one bowl, each bowl has probability $0.4$ of turning turquoise. What is the smallest number of bowls you need to fire?\n\nFor another order of one bowl, you have exactly four spaces in the kiln. Each glaze has a fixed success probability per bowl given as a whole percentage. What is the lowest percentage that works? Can you still accept the order if all glazes in stock have success probabilities of at most $35\\,\\%$?\n\nWith a third glaze, you fire eight bowls. Each has probability $0.75$ of turning turquoise. What is the largest number you can promise under the rule?\n\nJustify each threshold. For integer thresholds, also check the relevant neighbouring value.\n\nA typing contest accepts texts with at most $k$ typing errors. In a model for the number of errors $X$, $P(X\\le 12)=0.82$ and $P(X\\le 13)=0.87$. At least $85\\,\\%$ of texts should qualify. How strict can the limit be? Justify your answer.",
+        "hint": "For each order, write down what can change and what stays fixed. When would the order fall short? Think about whether increasing the unknown makes it easier or harder to fill the order.\n\nWhat happens to the number of qualifying texts when the judges allow more errors?",
+        "solution": "An order of one bowl takes at least one success. It falls short if all $n$ bowls fail to turn turquoise. The probability of filling the order is therefore $1-(1-p)^n$.\n\nWith $p=0.4$, the chance increases with every extra bowl because $0.6^n$ decreases. Four bowls give $1-0.6^4=0.8704$ and five give $1-0.6^5=0.92224$. You need at least five.\n\nWith four spaces, $1-(1-p)^4$ increases with the probability $p$ for each bowl. At $43\\,\\%$ we get $1-0.57^4=0.89443999$, and at $44\\,\\%$ we get $1-0.56^4=0.90165504$. So $44\\,\\%$ is the lowest whole percentage that works. None of the glazes in stock will do. Even at $35\\,\\%$, the chance is only $1-0.65^4=0.82149375$. Lower individual probabilities can only reduce it further.\n\nIn the last batch, $X$ counts the turquoise bowls among eight. Write $F(j)=P(X\\le j)$ for $n=8$ and $p=0.75$. Then $P(X\\ge k)=1-F(k-1)$. This probability decreases with each additional bowl promised. For four it is $1-F(3)\\approx0.9727$ and for five it is $1-F(4)\\approx0.8862$. You can promise at most four.\n\nWith a limit of 13 errors, the model predicts that $87\\,\\%$ of texts qualify. A limit of 12 allows only $82\\,\\%$ to qualify. A lower limit either excludes more texts or leaves the selection unchanged. So $k=13$ is the strictest limit that meets the target.",
+        "evidenceCriteria": [
+          "The response justifies the minimum number of trials using a suitable probability, its direction of change and a check of the next smaller number.",
+          "The response justifies the lowest whole percentage that works for an individual bowl and shows why the next lower percentage fails. It explains why none of the available glazes qualify.",
+          "The response translates the promised quantity into an event with the correct boundary and establishes the maximum using the direction of change and the next larger quantity. Equivalent methods count.",
+          "The response finds the strictest acceptable error limit and uses the model probabilities to explain why every stricter rule misses the target."
+        ]
+      }
+    }
+  ]
+}

@@ -72,6 +72,53 @@ class LearningPlanScopeResolverTest {
                 .isInstanceOf(ResponseStatusException.class);
     }
 
+    @Test
+    void resumeKeepsTheExactExamFromBeforeTheDeckMoveButNewSelectionsUseTodaysE1() {
+        String e1 = "composition:de-de-gym-sekii-physics-gk:structure:physics-e1";
+        String speed = "327d1635-b6fe-546d-a779-3c82b57b6f62";
+        String prediction = "c1812ded-4ed2-50af-80ae-7f3e52af9b1a";
+        var first = exam("first", TODAY.minusDays(1), List.of(e1), true);
+        var second = exam("second", TODAY.plusDays(2), List.of("next"), true);
+        var blocks = List.of(first, second);
+        var former = List.of("a", "b");
+        var current = List.of("a", prediction, "b", speed);
+        java.util.function.Function<List<String>, List<String>> expand = roots -> roots.stream()
+                .flatMap(root -> (e1.equals(root) ? current : List.of(root)).stream()).distinct().toList();
+
+        var resume = LearningPlanScopeResolver.resolve(blocks, TODAY, expand, former);
+        assertThat(resume.sourceBlockId()).isEqualTo("first");
+        assertThat(resume.goalIds()).containsExactlyElementsOf(former);
+        assertThat(LearningPlanScopeResolver.resolve(blocks, TODAY.minusDays(2), expand, List.of()).goalIds())
+                .containsExactlyElementsOf(current);
+        for (var other : List.of(List.<String>of(), List.of("a"), List.of("a", "b", prediction))) {
+            assertThat(LearningPlanScopeResolver.resolve(blocks, TODAY, expand, other).sourceBlockId())
+                    .isEqualTo("second");
+        }
+        var same = exam("exact", TODAY.plusDays(3), former, true);
+        assertThat(LearningPlanScopeResolver.resolve(List.of(first, same), TODAY, expand, former).sourceBlockId())
+                .isEqualTo("exact");
+        var unrelated = exam("unrelated", TODAY.minusDays(1), List.of("other"), true);
+        assertThat(LearningPlanScopeResolver.resolve(List.of(unrelated, second), TODAY,
+                roots -> roots.contains("other") ? current : roots, former).sourceBlockId()).isEqualTo("second");
+
+        // The combined selection can require an assessment omitted by an individual root.
+        var multi = exam("multi", TODAY.minusDays(1), List.of(e1, "other"), true);
+        java.util.function.Function<List<String>, List<String>> withTask = roots -> roots.size() > 1
+                ? List.of("a", "b", speed, prediction, "other", "task") : expand.apply(roots);
+        var pair = List.of(multi, second);
+        assertThat(LearningPlanScopeResolver.resolve(pair, TODAY, withTask, List.of("a", "b", "other"))
+                .sourceBlockId()).isEqualTo("second");
+        assertThat(LearningPlanScopeResolver.resolve(pair, TODAY, withTask, List.of("a", "b", "other", "task"))
+                .sourceBlockId()).isEqualTo("multi");
+
+        var withDeck = exam("both", TODAY.minusDays(1), List.of(e1, prediction), true);
+        var selected = List.of("a", prediction, "b");
+        assertThat(LearningPlanScopeResolver.resolve(List.of(withDeck, second), TODAY, expand, selected).goalIds())
+                .containsExactlyElementsOf(selected);
+        assertThat(LearningPlanScopeResolver.resolve(List.of(withDeck, second), TODAY, expand, former).sourceBlockId())
+                .isEqualTo("second");
+    }
+
     private LearnerLearningPlanApi.Block exam(String id, LocalDate date, List<String> roots, boolean active) {
         return new LearnerLearningPlanApi.Block(id, "milestone", null, "Klausur " + id,
                 null, null, date, null, roots, active);

@@ -43,6 +43,10 @@ extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
+# Keeps the pages listed in docs/archive/index.md out of the site search.
+hooks:
+  - scripts/mkdocs_archive_search.py
+
 exclude_docs: |
   **/source/**
   **/*-source/**
@@ -50,7 +54,7 @@ exclude_docs: |
 # Navigation policy: this tree lists the section index pages plus the durable
 # entry documents per section. Generated status artifacts and dated audit or
 # rollout dossiers are intentionally not listed here; they stay reachable
-# through the section index pages, which `npm run check:docs-indexes` keeps
+# through the section index pages and the archive page, which `npm run check:docs-indexes` keeps
 # complete. See docs/dev/documentation-guidelines.md, "Site Navigation".
 nav:
   - Home: index.md
@@ -321,8 +325,6 @@ nav:
       - Canonical Gymnasium:
           - Kanonischer Kurs Mathematik und Physik (DE): dev/kanonischer-kurs-konzept.md
           - Mathematik und Physik als Ganzes, Fassung 3 (DE): dev/kern-vertiefung-erweiterung.md
-          - Implementation Plan (EN): dev/canonical-gymnasium-implementation-plan.md
-          - Umsetzungsplan (DE): dev/canonical-gymnasium-implementation-plan.de.md
           - Math Bundeslaender Status (EN): dev/canonical-gymnasium-math-bundeslaender-status.md
           - Mathematik Bundesländer-Status (DE): dev/canonical-gymnasium-math-bundeslaender-status.de.md
           - Physics Bundeslaender Status (EN): dev/canonical-gymnasium-physics-bundeslaender-status.md
@@ -331,3 +333,4 @@ nav:
           - Chemie Bundesländer-Status (DE): dev/canonical-gymnasium-chemistry-bundeslaender-status.de.md
           - Dual Curriculum Package Implementation Status (EN): dev/dual-curriculum-package-implementation-status.md
           - Duale Curriculum-Pakete Umsetzungsstand (DE): dev/dual-curriculum-package-implementation-status.de.md
+  - Archive: archive/index.md

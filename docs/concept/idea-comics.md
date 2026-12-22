@@ -4,6 +4,20 @@ An idea comic shows the one idea a learning goal turns on, as a short conversati
 
 The comics are outreach. The sheet a teacher prints carries SkillPilot into the classroom, and its one job beyond the lesson is to lead back to SkillPilot and to make that step attractive (Product Owner, 14 December 2026).
 
+## One comic, one learning goal
+
+A comic belongs to exactly one learning goal, and a learning goal has at most one comic; not every goal needs one (Product Owner, 18 December 2026). The goal stays when a course is cut anew into building blocks or placed in another view, so its comic goes with it everywhere the goal appears. A building block has no comic of its own: its face is its big question, and where that question deserves a comic, the comic belongs to the goal that carries the idea. `scripts/comic_sets.py` refuses a manifest whose comic names no goal or a goal that already has a comic.
+
+Inside SkillPilot a comic stands at its goal:
+
+| Where | What |
+| --- | --- |
+| Learning map | A small comic mark on the goal's box. It is a hint and no link; the box opens the goal as before. |
+| Goal card | The comic with its preview image and the printable sheet |
+| Goal book | On the goal's page, in the PDF and in the web view: the comic's title linking its page, the printable sheet, and the page address printed for readers on paper. The book shows no comic image. |
+
+An overview of all comics of a unit or building block belongs on the public comic pages, not into the map or the goal card.
+
 ## What a visitor gets
 
 **The page** shows only what a visitor came for:
@@ -37,7 +51,11 @@ Everything published about the comics of a unit is read from one file, `oer-hand
 | The index the application links through (`app/src/generated/comicIndex.ts`) | `scripts/generate_comic_pages.py` | Yes |
 | Web images of each comic (`web/` beside the originals) | `scripts/derive_comic_web_images.py`, by hand | Yes |
 
-`scripts/deploy_comics.py` runs all of it except the image derivation as part of every application build. The generators use the Python standard library only. The image derivation needs Pillow and therefore runs by hand whenever an original is added or replaced; a test binds every derived image to its original by SHA-256.
+`scripts/deploy_comics.py` runs all of it except the image derivation as part of every application build. The generators use the Python standard library and call node with the application's `node_modules`: KaTeX sets the formulas, and the Chromium of the goal-book build prints the sheets. The image derivation needs Pillow and therefore runs by hand whenever an original is added or replaced; a test binds every derived image to its original by SHA-256.
+
+## Formulas
+
+Every formula in a text of a comic manifest is TeX between `$…$`, never an imitation with superscript characters or `e^(At)`. Pages and sheets show it set by KaTeX; the image description stays plain, because a screen reader reads it aloud. Fields only machines read (page title, description, Open Graph, structured data, sitemap, catalog, PDF metadata) carry the same authored source with its `$…$`. `scripts/check_course_formulas.py` holds every visible text of every comic to this rule and has KaTeX parse each formula; a formula KaTeX refuses also stops the build and names its text.
 
 The pages are static files. The server delivers each one complete, so title, description, licence and structured data are in the first response and no script has to run. An address that names no comic answers 404. The application has no route for the comics and links to them with plain anchors. A package-consumer build of the application carries no comics: it gets the empty index `app/src/packageConsumer/comicIndex.ts` in place of the generated one, because the index names goals of the repository's curricula.
 

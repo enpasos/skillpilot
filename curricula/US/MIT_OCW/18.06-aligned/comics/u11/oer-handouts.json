@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "linear-algebra",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitSlug": "u11",
+  "unitId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Lineare Algebra",
+    "en": "Linear Algebra"
+  },
+  "courseNote": {
+    "de": "angelehnt an MIT 18.06 (MIT OpenCourseWare)",
+    "en": "aligned with MIT 18.06 (MIT OpenCourseWare)"
+  },
+  "unitTitle": {
+    "de": "Differentialgleichungen und Markov-Matrizen",
+    "en": "Differential equations and Markov matrices"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Lineare Algebra · Teil III · Eigenwerte, Singulärwerte und Basiswechsel · Bausteine „du/dt = Au lösen“ und „Markov-Matrizen und stationäre Verteilungen“ (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Part III · Eigenvalues at work, the SVD and changes of basis · Building blocks “Solving du/dt = Au” and “Markov matrices and steady states” (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-17",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-17",
+  "educationalLevel": {
+    "de": "Oberstufe Vertiefung und erstes Semester MINT",
+    "en": "Upper secondary enrichment and first-year university STEM"
+  },
+  "about": {
+    "de": [
+      "Lineare Algebra",
+      "Exponentialfunktion e^(λt) und lineare Differentialgleichungssysteme du/dt = A·u",
+      "Matrixexponential e^(At) = S·e^(Λt)·S⁻¹ und Differentialgleichungen zweiter Ordnung",
+      "Markov-Matrizen, Eigenwert 1 und stationäre Verteilungen von Markov-Ketten"
+    ],
+    "en": [
+      "Linear algebra",
+      "Exponential function e^(λt) and linear differential equation systems du/dt = A·u",
+      "Matrix exponential e^(At) = S·e^(Λt)·S⁻¹ and second-order differential equations",
+      "Markov matrices, eigenvalue 1, and steady states of Markov chains"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "exponential",
+      "assetSlug": "u11-01-exponential",
+      "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "628928a6-4f48-54dc-952d-dec0e69dc856",
+        "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+        "d0a9e407-e654-5940-958f-6f608bf3d654"
+      ],
+      "de": {
+        "title": "Exponentialfunktion $e^{\\lambda t}$ & ihre Ableitung: Warum entscheidet hier $\\lambda < 0$ statt $|\\lambda| < 1$ über das Abklingen?",
+        "goalTitle": "Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden",
+        "summary": "Für reelles $\\lambda$ gilt $\\frac{d}{dt}\\,e^{\\lambda t} = \\lambda e^{\\lambda t}$, und das Vorzeichen von $\\lambda$ entscheidet, ob $e^{\\lambda t}$ wächst, konstant bleibt oder abklingt!",
+        "coreIdea": "Für jede reelle Zahl $\\lambda$ und jede Zeit $t$ ist $e^{\\lambda t}$ positiv ($e \\approx 2{,}718$), es gilt $e^0 = 1$ und $e^a \\cdot e^b = e^{a+b}$. Die Ableitung liefert das $\\lambda$-Fache des Funktionswerts: $\\frac{d}{dt}\\,e^{\\lambda t} = \\lambda \\cdot e^{\\lambda t}$. Wegen der Linearität des Ableitens löst $y(t) = C \\cdot e^{\\lambda t}$ die Differentialgleichung $dy/dt = \\lambda \\cdot y$ zum Anfangswert $y(0) = C$. Dass diese Lösung eindeutig ist, nutzen wir als Satz der Differentialrechnung ohne Beweis. Für $y(t) \\neq 0$ ist $y'(t)/y(t) = \\lambda$ die konstante relative Änderungsrate (während aus $y(0) = 0$ stets $y(t) = 0$ folgt und $\\lambda$ daraus nicht ablesbar ist). Anders als bei diskreten Potenzen $\\lambda^k$ (Grenze $|\\lambda| = 1$) entscheidet bei $e^{\\lambda t}$ das Vorzeichen von $\\lambda$ (weil $e^0 = 1$ gilt): Für $\\lambda > 0$ wächst $e^{\\lambda t}$ unbeschränkt, für $\\lambda = 0$ bleibt es konstant 1 und für $\\lambda < 0$ klingt es gegen 0 ab – selbst wenn $C < 0$ negativ ist und die Kurve von unten mit positiver Steigung $y'(t) = \\lambda \\cdot y(t) > 0$ gegen 0 steigt!",
+        "stumblingBlock": "„Bei Matrixpotenzen hieß Abklingen $|\\lambda| < 1$ – warum liegt die Grenze bei $e^{\\lambda t}$ plötzlich bei $\\lambda = 0$ statt bei 1? Und wenn $y(0) = -6$ negativ startet, aber $y'(0) = +3$ positiv steigt: Wächst der Betrag dann oder klingt $y(t)$ ab?!“",
+        "openQuestion": "Gegeben ist $y(t) = 4e^{-3t} + 2e^t$: Wie groß sind $y(0)$ und die Anfangsrate $y'(0)$? Und für $g(t) = C \\cdot e^{\\lambda t}$ mit $g(0) = 8$ und $g'(0) = -4$: Wie lauten $C$ und $\\lambda$ – und für welche Zahlen $a$ klingt $e^{(4 - a)t}$ bei wachsendem $t$ gegen 0 ab?",
+        "openQuestionAnswer": "Wegen $e^0 = 1$ ist $y(0) = 4 + 2 = 6$, und aus $y'(t) = -12e^{-3t} + 2e^t$ folgt $y'(0) = -12 + 2 = -10$! Für $g(t)$ liefern $g(0) = C = 8$ und $g'(0) = \\lambda \\cdot 8 = -4$ sofort $\\lambda = -1/2 < 0$ ($g(t) = 8e^{-t/2}$ klingt ab). Und $e^{(4 - a)t}$ klingt genau dann gegen 0 ab, wenn der Koeffizient $4 - a < 0$ negativ ist, also für alle $a > 4$!",
+        "prerequisites": "Potenzgesetze, lineare Kombinationen und elementarer Ableitungsbegriff als momentane Änderungsrate $dy/dt$.",
+        "learningPath": {
+          "before": "Comic „Differenzengleichungen $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$“",
+          "current": "Baustein „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“ · Ableitung $\\frac{d}{dt}\\,e^{\\lambda t} = \\lambda \\cdot e^{\\lambda t}$, $dy/dt = \\lambda \\cdot y$ & Vorzeichentest an $\\lambda$",
+          "next": "Comic „Systeme $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ lösen“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Exponentialfunktion $e^{\\lambda t}$ und Änderungsrate, im Baustein „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“) · Brücke zur Sek II (natürliche Exponentialfunktion, Kettenregel sowie Wachstums- und Zerfallsmodelle mit Differenzialgleichungen 1. Ordnung, z. B. KCGO Hessen Themenfelder E.4 & Q1.3 sowie Wahlthemenfeld Q1.5)",
+        "keywords": [
+          "Exponentialfunktion e hoch lambda t Ableitung",
+          "Differentialgleichung dy nach dt gleich lambda y",
+          "Abklingen Wachstum Vorzeichen lambda",
+          "relative Änderungsrate",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Exponentialfunktion e^(λt) und ihrer Ableitung: Links zeigt das t-y-Diagramm ab (0, 1) das Wachstum für λ > 0, Konstanz für λ = 0 und Abklingen gegen 0 für λ < 0 (im Kontrast zu λᵏ mit |λ| < 1); rechts werden y(t) = 2e³ᵗ + 5e⁻ᵗ (y(0) = 7, y'(0) = 1) sowie die Rückwärtsaufgabe y(0) = −6, y'(0) = +3 mit λ = −1/2 < 0 (y(t) = −6e^(−t/2) steigt von unten gegen 0, Betrag nimmt ab!) ausgewertet.",
+        "panels": [
+          "Panel 1 – Grundregel für reelles $\\lambda$: $e^0 = 1$, $e^a \\cdot e^b = e^{a+b}$, $\\frac{d}{dt}\\,e^{\\lambda t} = \\lambda \\cdot e^{\\lambda t}$; $y(t) = C \\cdot e^{\\lambda t}$ löst eindeutig $dy/dt = \\lambda \\cdot y$ zu $y(0) = C$, und für $e^{\\lambda t}$ entscheidet das Vorzeichen von $\\lambda$ über Wachstum ($\\lambda > 0$), Konstanz 1 ($\\lambda = 0$) oder Abklingen gegen 0 ($\\lambda < 0$)!",
+          "Panel 2 – Aminas Denkanstoß: Warum wechselt die Abklinggrenze von $|\\lambda| < 1$ (bei $\\lambda^k$) zu $\\lambda < 0$ (bei $e^{\\lambda t}$) – und wächst oder schrumpft der Betrag, wenn $y(0) = -6$ negativ und $y'(0) = +3$ positiv ist?",
+          "Panel 3 – Vorzeichen von $\\lambda$ vs. Vorzeichen von $C$: Links startet $e^{\\lambda t}$ für alle $\\lambda$ bei $(0, 1)$ ($\\lambda = 0$ entspricht $e^0 = 1$, während $\\lambda = +1/2$ wegen $e^{t/2} > 1$ für $t > 0$ wächst!) und trennt $\\lambda > 0$, $\\lambda = 0$ und $\\lambda < 0$. Rechts liefert $y(t) = 2e^{3t} + 5e^{-t}$ sofort $y(0) = 7$ und $y'(0) = 6 - 5 = 1$, während aus $y(0) = -6$ und $y'(0) = +3$ über $\\lambda \\cdot (-6) = 3$ der negative Wert $\\lambda = -1/2 < 0$ folgt: $y(t) = -6e^{-t/2}$ steigt von unten gegen 0, sein Betrag klingt ab!",
+          "Panel 4 – Schnelltest für $y(t) = 4e^{-3t} + 2e^t$ ($y(0)$, $y'(0)$?) sowie $g(t) = C \\cdot e^{\\lambda t}$ mit $g(0) = 8$, $g'(0) = -4$ und Abklingbedingung für $e^{(4 - a)t}$!"
+        ]
+      },
+      "en": {
+        "title": "The Exponential $\\exp(\\lambda t)$ & Its Rate of Change: Why Does $\\lambda < 0$ Decide Decay Here Instead of $|\\lambda| < 1$?",
+        "goalTitle": "Use the exponential $e^{\\lambda t}$ and its rate of change",
+        "summary": "For real $\\lambda$, we have $\\frac{d}{dt}\\,e^{\\lambda t} = \\lambda e^{\\lambda t}$, and the sign of $\\lambda$ tells us whether $e^{\\lambda t}$ grows, stays constant, or decays!",
+        "coreIdea": "For every real number $\\lambda$ and every time $t$, $e^{\\lambda t}$ is positive ($e \\approx 2.718$), obeying $e^0 = 1$ and $e^a \\cdot e^b = e^{a+b}$. Its rate of change is $\\lambda$ times its own value: $\\frac{d}{dt}\\,e^{\\lambda t} = \\lambda \\cdot e^{\\lambda t}$. By linearity of differentiation, $y(t) = C \\cdot e^{\\lambda t}$ solves $dy/dt = \\lambda \\cdot y$ with initial value $y(0) = C$. We use the uniqueness theorem from calculus without proof. Whenever $y(t) \\neq 0$, $y'(t)/y(t) = \\lambda$ is the constant relative rate of change (whereas $y(0) = 0$ forces $y(t) = 0$ for every $\\lambda$, so $\\lambda$ cannot be identified from it). Unlike discrete powers $\\lambda^k$ (boundary $|\\lambda| = 1$), continuous exponentials split at $\\lambda = 0$ because $e^0 = 1$: for $\\lambda > 0$, $e^{\\lambda t}$ grows without bound; for $\\lambda = 0$, it stays 1; and for $\\lambda < 0$, it decays toward 0—even when $C < 0$ starts negative and rises upward toward 0 with positive slope $y'(t) = \\lambda \\cdot y(t) > 0$!",
+        "stumblingBlock": "“For matrix powers, decay meant $|\\lambda| < 1$—why did the cutoff for $e^{\\lambda t}$ suddenly shift to $\\lambda < 0$? And if $y(0) = -6$ starts negative while $y'(0) = +3$ slopes upward, is its magnitude growing or decaying?!”",
+        "openQuestion": "Given $y(t) = 4e^{-3t} + 2e^t$: what are $y(0)$ and its initial rate of change $y'(0)$? And for $g(t) = C \\cdot e^{\\lambda t}$ with $g(0) = 8$ and $g'(0) = -4$: what are $C$ and $\\lambda$—and for which numbers $a$ does $e^{(4 - a)t}$ decay toward 0 as $t$ increases?",
+        "openQuestionAnswer": "Since $e^0 = 1$, $y(0) = 4 + 2 = 6$, and differentiating gives $y'(t) = -12e^{-3t} + 2e^t$ so $y'(0) = -12 + 2 = -10$! For $g(t)$, $g(0) = C = 8$ and $g'(0) = \\lambda \\cdot 8 = -4$ immediately yield $\\lambda = -1/2 < 0$ (so $g(t) = 8e^{-t/2}$ decays). Finally, $e^{(4 - a)t}$ decays toward 0 if and only if $4 - a < 0$, that is for all $a > 4$!",
+        "prerequisites": "Exponent rules, linear combinations, and basic rate of change (derivative $dy/dt$).",
+        "learningPath": {
+          "before": "Comic “Difference Equations $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$”",
+          "current": "Building block “Solving $d\\mathbf{u}/dt = A\\mathbf{u}$” · Derivative $\\frac{d}{dt}\\,e^{\\lambda t} = \\lambda \\cdot e^{\\lambda t}$, $dy/dt = \\lambda \\cdot y$ & Sign Test on $\\lambda$",
+          "next": "Comic “Solving Systems $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Exponential $e^{\\lambda t}$ and Rate of Change, in the building block “Solving $d\\mathbf{u}/dt = A\\mathbf{u}$”) · Upper Secondary Bridge (natural exponential function, chain rule on $e^{k\\mathbf{x}}$, and first-order exponential growth and decay differential equations)",
+        "keywords": [
+          "exponential e to lambda t derivative",
+          "dy dt equals lambda y",
+          "growth decay sign of lambda",
+          "relative rate of change",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the exponential e^(λt) and its derivative: left card plots e^(λt) starting at (0, 1) for λ > 0 (growth), λ = 0 (constant 1), and λ < 0 (decay to 0, contrasting with |λ| < 1 for λᵏ); right card evaluates y(t) = 2e³ᵗ + 5e⁻ᵗ (y(0) = 7, y'(0) = 1) and solves backward from y(0) = −6, y'(0) = +3 to get λ = −1/2 < 0 (y(t) = −6e^(−t/2) rises toward 0 as its magnitude shrinks).",
+        "panels": [
+          "Panel 1 – Core rule for real $\\lambda$: $e^0 = 1$, $e^a \\cdot e^b = e^{a+b}$, $\\frac{d}{dt}\\,e^{\\lambda t} = \\lambda \\cdot e^{\\lambda t}$; $y(t) = C \\cdot e^{\\lambda t}$ uniquely solves $dy/dt = \\lambda \\cdot y$ with $y(0) = C$, and for $e^{\\lambda t}$ the sign of $\\lambda$ decides growth ($\\lambda > 0$), constant 1 ($\\lambda = 0$), or decay to 0 ($\\lambda < 0$)!",
+          "Panel 2 – Amina’s question: Why does decay switch from $|\\lambda| < 1$ (for $\\lambda^k$) to $\\lambda < 0$ (for $e^{\\lambda t}$)—and does magnitude grow or shrink when $y(0) = -6$ is negative while $y'(0) = +3$ is positive?",
+          "Panel 3 – Sign of $\\lambda$ vs. sign of $C$: Left card plots $e^{\\lambda t}$ from $(0, 1)$ (where $\\lambda = 0$ gives $e^0 = 1$, while $\\lambda = +1/2$ gives $e^{t/2} > 1$ for $t > 0$ and grows!) to separate $\\lambda > 0$, $\\lambda = 0$, and $\\lambda < 0$. Right card computes $y(0) = 7$ and $y'(0) = 6 - 5 = 1$ for $y(t) = 2e^{3t} + 5e^{-t}$, then solves $y(0) = -6$, $y'(0) = +3$ via $\\lambda \\cdot (-6) = 3$ to get $\\lambda = -1/2 < 0$: $y(t) = -6e^{-t/2}$ rises upward toward 0 while its magnitude decays!",
+          "Panel 4 – Quick check on $y(t) = 4e^{-3t} + 2e^t$ ($y(0)$, $y'(0)$?) plus $g(t) = C \\cdot e^{\\lambda t}$ with $g(0) = 8$, $g'(0) = -4$ and decay condition for $e^{(4 - a)t}$!"
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "solve-system",
+      "assetSlug": "u11-02-solve-system",
+      "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "5fe4218e-4fb0-5339-8764-c989befa244e",
+        "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+        "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad"
+      ],
+      "de": {
+        "title": "Systeme $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ lösen: Wie entkoppeln Eigenvektoren die Zeit – und warum reicht $\\operatorname{Spur}(A) < 0$ nicht für Stabilität?",
+        "goalTitle": "$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen und das Verhalten bei wachsendem $t$ bestimmen",
+        "summary": "Mit einer Eigenbasis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ und reellen Eigenwerten von $A$ liefert der Start $\\mathbf{u}(0) = \\sum_i c_i\\mathbf{v}_i$ die Lösung $\\mathbf{u}(t) = \\sum_i c_i e^{\\lambda_i t}\\mathbf{v}_i$, die genau dann für jeden Start abklingt, wenn alle $\\lambda_i < 0$ sind!",
+        "coreIdea": "Für eine konstante $n \\times n$-Matrix $A$ löst ein Ansatz fester Richtung $\\mathbf{u}(t) = e^{\\lambda t} \\cdot \\mathbf{v}$ ($\\mathbf{v} \\neq \\mathbf{0}$) das System $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ genau dann, wenn $A \\cdot \\mathbf{v} = \\lambda \\cdot \\mathbf{v}$ gilt: Jeder Eigenvektor liefert eine reine Exponentiallösung auf seiner Ursprungsgeraden. Hat $A$ eine Basis aus $n$ Eigenvektoren $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ (Spalten von $S$), bestimmt der Anfangswert bei $t = 0$ (da $e^0 = 1$) eindeutig die Gewichte $\\mathbf{u}(0) = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ ($\\mathbf{c} = S^{-1}\\mathbf{u}(0)$), und die Lösung lautet $\\mathbf{u}(t) = c_1e^{\\lambda_1t}\\mathbf{v}_1 + \\dots + c_ne^{\\lambda_nt}\\mathbf{v}_n$ (mit $e^{\\lambda t}$ anstelle von $\\lambda^k$ aus den Differenzengleichungen). Bei reellen Eigenwerten klingen Anteile mit $\\lambda_i < 0$ gegen $\\mathbf{0}$ ab, Anteile mit $\\lambda_i = 0$ bleiben konstant (ihre Summe ist der Grenzwert, falls kein $\\lambda_j > 0$ aktiv ist) und jeder aktive Anteil mit $\\lambda_i > 0$ ($c_i \\neq 0$) wächst unbeschränkt. Alle Starts klingen genau dann gegen $\\mathbf{0}$ ab, wenn alle $\\lambda_i < 0$ sind – bei einer $2 \\times 2$-Matrix mit reellen Eigenwerten heißt das $\\operatorname{Spur}(A) < 0 \\text{ UND } \\det A > 0$ (negative Spur allein reicht bei $\\det A < 0$ nicht!).",
+        "stumblingBlock": "„In $u_1' = -2u_1 + 2u_2$ und $u_2' = u_1 - 3u_2$ hängen beide Änderungsraten kreuz und quer voneinander ab – wie trennen Eigenvektoren sie sofort, und warum genügt $\\operatorname{Spur}(A) < 0$ bei $2 \\times 2$-Matrizen NICHT für Abklingen?!“",
+        "openQuestion": "Gegeben ist $d\\mathbf{u}/dt = B \\cdot \\mathbf{u}$ mit $B = \\begin{bmatrix} -1 & 3 \\\\ 1 & -3 \\end{bmatrix}$, den Eigenwerten $\\lambda_1 = 0$ zu $\\mathbf{v}_1 = (3, 1)$ und $\\lambda_2 = -4$ zu $\\mathbf{v}_2 = (1, -1)$ sowie dem Startwert $\\mathbf{u}(0) = (7, 1)$: Wie lauten die Gewichte $c_1$ und $c_2$, die Lösung $\\mathbf{u}(t)$ – und welchem stationären Zustand nähert sich $\\mathbf{u}(t)$ für $t \\to \\infty$?",
+        "openQuestionAnswer": "Aus $\\mathbf{u}(0) = (7, 1) = c_1(3, 1) + c_2(1, -1)$ folgen $3c_1 + c_2 = 7$ und $c_1 - c_2 = 1$, also $4c_1 = 8$ und damit $c_1 = 2$ sowie $c_2 = 1$! Wegen $e^{0 \\cdot t} = 1$ lautet die Lösung $\\mathbf{u}(t) = 2 \\cdot (3, 1) + e^{-4t} \\cdot (1, -1) = (6 + e^{-4t}, 2 - e^{-4t})$. Für $t \\to \\infty$ klingt $e^{-4t} \\to 0$ ab und $\\mathbf{u}(t)$ nähert sich dem stationären Zustand $2 \\cdot (3, 1) = (6, 2)$!",
+        "prerequisites": "Ableitung von $e^{\\lambda t}$ sowie Diagonalisierung und Eigenvektorbasis $S$ einer $n \\times n$-Matrix (Comics „Exponentialfunktion $e^{\\lambda t}$ & ihre Ableitung“ und „Diagonalisierung $A = S\\Lambda S^{-1}$“).",
+        "learningPath": {
+          "before": "Comics „Exponentialfunktion $e^{\\lambda t}$ & ihre Ableitung“ und „Diagonalisierung $A = S\\Lambda S^{-1}$“",
+          "current": "Baustein „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“ · Reine Moden $e^{\\lambda t} \\cdot \\mathbf{v}$, Lösung $\\mathbf{u}(t) = \\sum c_ie^{\\lambda_it}\\mathbf{v}_i$ & Langzeitverhalten",
+          "next": "Comics „Matrixexponential $e^{At} = S \\cdot \\exp(\\Lambda t) \\cdot S^{-1}$“ und „Gleichungen 2. Ordnung $y'' + by' + ky = 0$“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Lineare Differentialgleichungssysteme und Stabilität, im Baustein „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“) · Brücke zur Sek II (exponentielle Wachstums- und Zerfallsmodelle sowie gewöhnliche Differenzialgleichungen 1. Ordnung, z. B. KCGO Hessen Themenfeld E.4 und Wahlthemenfeld Q1.5)",
+        "keywords": [
+          "Differentialgleichungssystem mit Eigenvektoren lösen",
+          "du nach dt gleich A u",
+          "asymptotische Stabilität Spur und Determinante",
+          "stationärer Zustand Eigenwert null",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zum Lösen von du/dt = A·u: Links hat A = [[−2, 2], [1, −3]] (Spur −5, det 4) die Eigenpaare λ₁ = −1 zu v₁ = (2, 1) und λ₂ = −4 zu v₂ = (1, −1) und löst u(0) = (5, 1) zu u(t) = 2e⁻ᵗ(2, 1) + e⁻⁴ᵗ(1, −1) → (0, 0); rechts kontrastiert M₀ = [[−1, 2], [1, −2]] (λ = 0, −3 → stationärer Grenzwert (4, 2)) mit der Spur-Falle H = [[0, 2], [2, −3]] (Spur −3 < 0, aber det −4 < 0 → λ₁ = +1 bewirkt exponentielles Wachstum in der zugehörigen Richtung).",
+        "panels": [
+          "Panel 1 – Entkopplung mit $n$ unabhängigen Eigenvektoren $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$: $\\mathbf{u}(0) = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ liefert $\\mathbf{u}(t) = c_1e^{\\lambda_1t}\\mathbf{v}_1 + \\dots + c_ne^{\\lambda_nt}\\mathbf{v}_n$; für reelle $\\lambda_i$ klingen alle Lösungen genau für alle $\\lambda_i < 0$ gegen $\\mathbf{0}$ ab!",
+          "Panel 2 – Noahs Denkanstoß: Wie lösen Eigenvektoren ein kreuzweise gekoppeltes $2 \\times 2$-System sofort – und warum kann eine Lösung trotz $\\operatorname{Spur}(A) < 0$ unbeschränkt wachsen?",
+          "Panel 3 – Komplettlösung & Spur-Determinanten-Test (reelle $\\lambda$): Links liefert $A = \\begin{bmatrix} -2 & 2 \\\\ 1 & -3 \\end{bmatrix}$ ($\\operatorname{Spur} A = -5 < 0$, $\\det A = 4 > 0$) die Eigenwerte $\\lambda_1 = -1$ zu $\\mathbf{v}_1 = (2, 1)$ und $\\lambda_2 = -4$ zu $\\mathbf{v}_2 = (1, -1)$; aus $\\mathbf{u}(0) = (5, 1) = 2(2, 1) + 1(1, -1)$ folgt $\\mathbf{u}(t) = 2e^{-t}(2, 1) + e^{-4t}(1, -1) \\to (0, 0)$. Rechts konvergiert die Lösung für $M_0 = \\begin{bmatrix} -1 & 2 \\\\ 1 & -2 \\end{bmatrix}$ ($\\lambda_1 = 0$, $\\lambda_2 = -3$) vom selben Start $(5, 1)$ gegen den stationären Zustand $2(2, 1) = (4, 2)$, während $H = \\begin{bmatrix} 0 & 2 \\\\ 2 & -3 \\end{bmatrix}$ trotz $\\operatorname{Spur}(H) = -3 < 0$ wegen $\\det H = -4 < 0$ die Eigenwerte $\\lambda_1 = +1$ und $\\lambda_2 = -4$ hat. Die Lösung zu $H$ wächst beim Start $(2, 1)$ mit $e^t$!",
+          "Panel 4 – Schnelltest für $B = \\begin{bmatrix} -1 & 3 \\\\ 1 & -3 \\end{bmatrix}$ ($\\lambda_1 = 0$ zu $\\mathbf{v}_1 = (3, 1)$, $\\lambda_2 = -4$ zu $\\mathbf{v}_2 = (1, -1)$) mit Start $\\mathbf{u}(0) = (7, 1)$: Wie lauten $c_1, c_2$, $\\mathbf{u}(t)$ und der Grenzwert für $t \\to \\infty$?"
+        ]
+      },
+      "en": {
+        "title": "Solving Systems $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$: How Do Eigenvectors Uncouple Time — and Why Isn't $\\operatorname{trace}(A) < 0$ Enough for Decay?",
+        "goalTitle": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ and tell how its solutions behave as $t$ grows",
+        "summary": "When $A$ has an eigenbasis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ with real eigenvalues, the initial state $\\mathbf{u}(0) = \\sum_i c_i\\mathbf{v}_i$ gives the solution $\\mathbf{u}(t) = \\sum_i c_i e^{\\lambda_i t}\\mathbf{v}_i$, which decays for every initial state exactly when all $\\lambda_i < 0$!",
+        "coreIdea": "For a constant $n \\times n$ matrix $A$, a fixed-direction trial $\\mathbf{u}(t) = e^{\\lambda t} \\cdot \\mathbf{v}$ ($\\mathbf{v} \\neq \\mathbf{0}$) solves $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ if and only if $A \\cdot \\mathbf{v} = \\lambda \\cdot \\mathbf{v}$: every eigenvector yields a pure exponential solution staying on its line through $\\mathbf{0}$. When $A$ has $n$ independent eigenvectors $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ (columns of $S$), setting $t = 0$ (since $e^0 = 1$) fixes the weights from $\\mathbf{u}(0) = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ ($\\mathbf{c} = S^{-1}\\mathbf{u}(0)$), giving $\\mathbf{u}(t) = c_1e^{\\lambda_1t}\\mathbf{v}_1 + \\dots + c_ne^{\\lambda_nt}\\mathbf{v}_n$ (with $e^{\\lambda t}$ replacing $\\lambda^k$ from difference equations). For real eigenvalues, modes with $\\lambda_i < 0$ decay to $\\mathbf{0}$, modes with $\\lambda_i = 0$ stay constant (their sum is the limit whenever no $\\lambda_j > 0$ is active), and any active mode with $\\lambda_i > 0$ ($c_i \\neq 0$) blows up. Every start decays to $\\mathbf{0}$ iff all $\\lambda_i < 0$—for a $2 \\times 2$ matrix with real eigenvalues, that requires $\\operatorname{trace}(A) < 0 \\text{ AND } \\det A > 0$ (a negative trace alone fails whenever $\\det A < 0$!).",
+        "stumblingBlock": "“In $u_1' = -2u_1 + 2u_2$ and $u_2' = u_1 - 3u_2$ both rates depend on each other—how do eigenvectors uncouple them at once, and why isn't $\\operatorname{trace}(A) < 0$ enough to make a $2 \\times 2$ system decay?!”",
+        "openQuestion": "Given $d\\mathbf{u}/dt = B \\cdot \\mathbf{u}$ for $B = \\begin{bmatrix} -1 & 3 \\\\ 1 & -3 \\end{bmatrix}$ with eigenvalues $\\lambda_1 = 0$ on $\\mathbf{v}_1 = (3, 1)$ and $\\lambda_2 = -4$ on $\\mathbf{v}_2 = (1, -1)$, starting from $\\mathbf{u}(0) = (7, 1)$: what are the weights $c_1$ and $c_2$, the solution $\\mathbf{u}(t)$—and what steady state does $\\mathbf{u}(t)$ approach as $t \\to \\infty$?",
+        "openQuestionAnswer": "Expanding $\\mathbf{u}(0) = (7, 1) = c_1(3, 1) + c_2(1, -1)$ gives $3c_1 + c_2 = 7$ and $c_1 - c_2 = 1$, so $4c_1 = 8$, yielding $c_1 = 2$ and $c_2 = 1$! Since $e^{0 \\cdot t} = 1$, $\\mathbf{u}(t) = 2 \\cdot (3, 1) + e^{-4t} \\cdot (1, -1) = (6 + e^{-4t}, 2 - e^{-4t})$. As $t \\to \\infty$, $e^{-4t} \\to 0$ and $\\mathbf{u}(t)$ approaches the steady state $2 \\cdot (3, 1) = (6, 2)$!",
+        "prerequisites": "Rate of change of $e^{\\lambda t}$ plus diagonalization and an eigenbasis $S$ of an $n \\times n$ matrix (comics “The Exponential $\\exp(\\lambda t)$ & Its Rate of Change” and “Diagonalization $A = S\\Lambda S^{-1}$”).",
+        "learningPath": {
+          "before": "Comics “The Exponential $\\exp(\\lambda t)$ & Its Rate of Change” and “Diagonalization $A = S\\Lambda S^{-1}$”",
+          "current": "Building block “Solving $d\\mathbf{u}/dt = A\\mathbf{u}$” · Pure Modes $e^{\\lambda t} \\cdot \\mathbf{v}$, Solution $\\mathbf{u}(t) = \\sum c_ie^{\\lambda_it}\\mathbf{v}_i$ & Long-Run Behavior",
+          "next": "Comics “Matrix Exponential $e^{At} = S \\cdot \\exp(\\Lambda t) \\cdot S^{-1}$” and “Second-Order Equations $y'' + by' + ky = 0$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Linear Systems of Differential Equations and Stability, in the building block “Solving $d\\mathbf{u}/dt = A\\mathbf{u}$”) · Upper Secondary Bridge (exponential growth/decay models and first-order ordinary differential equations)",
+        "keywords": [
+          "solve system of differential equations eigenvectors",
+          "du dt equals A u",
+          "stability trace and determinant",
+          "steady state zero eigenvalue",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on solving du/dt = A·u: left card solves A = [[−2, 2], [1, −3]] (trace −5, det 4, λ₁ = −1 on v₁ = (2, 1), λ₂ = −4 on v₂ = (1, −1)) from u(0) = (5, 1) to get u(t) = 2e⁻ᵗ(2, 1) + e⁻⁴ᵗ(1, −1) → (0, 0); right card compares M₀ = [[−1, 2], [1, −2]] (λ = 0, −3 → steady state (4, 2)) against the trace trap H = [[0, 2], [2, −3]] (trace −3 < 0 yet det −4 < 0 → λ₁ = +1 causes exponential growth along its eigendirection).",
+        "panels": [
+          "Panel 1 – Uncoupling with $n$ independent eigenvectors $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$: $\\mathbf{u}(0) = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ gives $\\mathbf{u}(t) = c_1e^{\\lambda_1t}\\mathbf{v}_1 + \\dots + c_ne^{\\lambda_nt}\\mathbf{v}_n$; for real $\\lambda_i$, every start decays to $\\mathbf{0}$ iff all $\\lambda_i < 0$!",
+          "Panel 2 – Noah’s question: How do eigenvectors uncouple a cross-linked $2 \\times 2$ system in one move—and how can a solution grow without bound even when $\\operatorname{trace}(A) < 0$?",
+          "Panel 3 – Full solution & trace-determinant test (real $\\lambda$): Left card solves $A = \\begin{bmatrix} -2 & 2 \\\\ 1 & -3 \\end{bmatrix}$ ($\\operatorname{trace} A = -5 < 0$, $\\det A = 4 > 0$) with $\\lambda_1 = -1$ on $\\mathbf{v}_1 = (2, 1)$ and $\\lambda_2 = -4$ on $\\mathbf{v}_2 = (1, -1)$; from $\\mathbf{u}(0) = (5, 1) = 2(2, 1) + 1(1, -1)$ we get $\\mathbf{u}(t) = 2e^{-t}(2, 1) + e^{-4t}(1, -1) \\to (0, 0)$. Right card shows the solution for $M_0 = \\begin{bmatrix} -1 & 2 \\\\ 1 & -2 \\end{bmatrix}$ ($\\lambda_1 = 0$, $\\lambda_2 = -3$) approaching steady state $2(2, 1) = (4, 2)$ from $(5, 1)$, while $H = \\begin{bmatrix} 0 & 2 \\\\ 2 & -3 \\end{bmatrix}$ has $\\operatorname{trace}(H) = -3 < 0$ yet $\\det H = -4 < 0$, giving $\\lambda_1 = +1$ and $\\lambda_2 = -4$ so any part along $(2, 1)$ blows up as $e^t$!",
+          "Panel 4 – Quick check on $B = \\begin{bmatrix} -1 & 3 \\\\ 1 & -3 \\end{bmatrix}$ ($\\lambda_1 = 0$ on $\\mathbf{v}_1 = (3, 1)$, $\\lambda_2 = -4$ on $\\mathbf{v}_2 = (1, -1)$) from $\\mathbf{u}(0) = (7, 1)$: What are $c_1, c_2$, $\\mathbf{u}(t)$, and the limit as $t \\to \\infty$?"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "matrix-exponential",
+      "assetSlug": "u11-03-matrix-exponential",
+      "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+        "ce198bc9-b014-52ba-814f-25cc3e020668",
+        "d0a9e407-e654-5940-958f-6f608bf3d654"
+      ],
+      "de": {
+        "title": "Matrixexponential $e^{At} = S \\cdot \\exp(\\Lambda t) \\cdot S^{-1}$: Warum nie eintragsweise – und wieso ist $e^{At}$ immer invertierbar?",
+        "goalTitle": "Die Lösung mit dem Matrixexponential $e^{At}$ schreiben",
+        "summary": "Für $A = S\\Lambda S^{-1}$ bündelt $e^{At} = S \\cdot e^{\\Lambda t} \\cdot S^{-1}$ mit $e^{\\Lambda t} = \\operatorname{diag}(e^{\\lambda_1t}, \\dots, e^{\\lambda_nt})$ die Lösung $\\mathbf{u}(t) = e^{At} \\cdot \\mathbf{u}(0)$ für jeden Start zugleich! Bei $t = 0$ gilt $e^{A \\cdot 0} = I$, die Ableitung bei $t = 0$ liefert $A$ zurück, und die Inverse ist immer $e^{-At}$!",
+        "coreIdea": "Substituiert man $\\mathbf{u} = S \\cdot \\mathbf{v}$ für eine Matrix $A = S\\Lambda S^{-1}$ mit $n$ unabhängigen Eigenvektoren, entkoppelt sich $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ zu $d\\mathbf{v}/dt = S^{-1}AS \\cdot \\mathbf{v} = \\Lambda \\cdot \\mathbf{v}$ mit der Diagonallösung $\\mathbf{v}(t) = e^{\\Lambda t} \\cdot \\mathbf{v}(0)$, wobei $e^{\\Lambda t} = \\operatorname{diag}(e^{\\lambda_1t}, \\dots, e^{\\lambda_nt})$ nur auf der Diagonale Exponentialfunktionen trägt. Rückeinsetzen mit $\\mathbf{v}(0) = S^{-1}\\mathbf{u}(0)$ ergibt $\\mathbf{u}(t) = S \\cdot e^{\\Lambda t} \\cdot S^{-1} \\cdot \\mathbf{u}(0) = e^{At} \\cdot \\mathbf{u}(0)$: Spalte $j$ von $e^{At}$ ist die Lösung zum $j$-ten Einheitsvektor als Start! Man darf NIEMALS einfach $e^{a_{ij}t}$ in die Einträge von $A$ schreiben (bei $t = 0$ stünden überall Einsen statt $I = SIS^{-1}$!). Für jeden Eigenvektor gilt direkt $e^{At} \\cdot \\mathbf{v}_i = e^{\\lambda_it} \\cdot \\mathbf{v}_i$; da $e^{\\lambda_it}$ nie 0 wird (für reelle $\\lambda_i$ positiv!), ist $e^{At}$ für jedes $t$ invertierbar – selbst für singuläres $A$ – mit Inverser $(e^{At})^{-1} = e^{-At}$. Wegen $\\frac{d}{dt}\\,e^{At} = A \\cdot e^{At}$ sind die Ableitungen der Einträge von $e^{At}$ bei $t = 0$ exakt die Matrix $A$!",
+        "stumblingBlock": "„Warum darf ich bei $e^{At}$ NICHT einfach $e^{a_{ij}t}$ in jeden einzelnen Eintrag von $A$ schreiben – und wieso ist $e^{At}$ sogar dann für jedes $t$ invertierbar, wenn $A$ selbst singulär ($\\det A = 0$) ist?!“",
+        "openQuestion": "Für eine $2 \\times 2$-Matrix $M$ gilt $e^{Mt} = \\begin{bmatrix} 3 - 2e^{2t} & -1 + e^{2t} \\\\ 6 - 6e^{2t} & -2 + 3e^{2t} \\end{bmatrix}$: Wie lautet $M$ aus den Änderungsraten bei $t = 0$, welche Eigenwerte hat $M$ (ist $M$ selbst invertierbar?) – und wie lautet ohne $2 \\times 2$-Inversion sofort die Inverse $(e^{Mt})^{-1}$?",
+        "openQuestionAnswer": "Ableiten jedes Eintrags nach $t$ und Einsetzen von $t = 0$ liefert direkt $M = \\begin{bmatrix} -4 & 2 \\\\ -12 & 6 \\end{bmatrix}$! Aus $\\operatorname{Spur}(M) = 2$ und $\\det M = -24 + 24 = 0$ folgen die Eigenwerte $\\lambda_1 = 0$ und $\\lambda_2 = 2$, also ist $M$ selbst NICHT invertierbar. Trotzdem hat $e^{Mt}$ die positiven Eigenwerte $e^0 = 1$ und $e^{2t} > 0$ und besitzt für jedes $t$ die Inverse $e^{-Mt} = \\begin{bmatrix} 3 - 2e^{-2t} & -1 + e^{-2t} \\\\ 6 - 6e^{-2t} & -2 + 3e^{-2t} \\end{bmatrix}$!",
+        "prerequisites": "Differentialgleichungssysteme $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ mit Eigenvektorbasis $S$ lösen (Comic „Systeme $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ lösen“).",
+        "learningPath": {
+          "before": "Comic „Systeme $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ lösen“",
+          "current": "Baustein „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“ · Entwicklungsmatrix $e^{At} = S \\cdot e^{\\Lambda t} \\cdot S^{-1}$, Rückgewinnung von $A$ bei $t = 0$ & Inverse $e^{-At}$",
+          "next": "Comic „Gleichungen 2. Ordnung $y'' + by' + ky = 0$“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Matrixexponential $e^{At} = S \\cdot e^{\\Lambda t} \\cdot S^{-1}$, im Baustein „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“) · Brücke zur Sek II (Matrixprodukte, inverse $2 \\times 2$-Matrizen sowie Ableitungsregeln für Exponentialfunktionen, z. B. KCGO Hessen Themenfelder E.4 & Q1.3 und Wahlthemenfelder Q2.4 & Q2.5)",
+        "keywords": [
+          "Matrixexponential berechnen S e hoch Lambda t S hoch minus 1",
+          "u von t gleich e hoch At u0",
+          "Inverse des Matrixexponentials",
+          "Ableitung Matrixexponential bei t gleich 0",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zum Matrixexponential e^(At) = S·e^(Λt)·S⁻¹: Links ergibt A = [[1, −4], [2, −5]] mit S = [[2, 1], [1, 1]], Λ = diag(−1, −3), S⁻¹ = [[1, −1], [−1, 2]] sofort e^(At) = [[2e⁻ᵗ − e⁻³ᵗ, −2e⁻ᵗ + 2e⁻³ᵗ], [e⁻ᵗ − e⁻³ᵗ, −e⁻ᵗ + 2e⁻³ᵗ]] (bei t = 0 exakt I statt [[1, 1], [1, 1]]!); rechts zeigt e^(Ct) = [[2 − e⁻²ᵗ, −1 + e⁻²ᵗ], [2 − 2e⁻²ᵗ, −1 + 2e⁻²ᵗ]] die Rückgewinnung des singulären C = [[2, −2], [4, −4]] bei t = 0 sowie die stets existierende Inverse e^(−Ct).",
+        "panels": [
+          "Panel 1 – Alle Starts auf einen Streich: Für $A = S\\Lambda S^{-1}$ gilt $\\mathbf{u}(t) = e^{At} \\cdot \\mathbf{u}(0)$ mit $e^{At} = S \\cdot e^{\\Lambda t} \\cdot S^{-1}$; es gelten $e^{A \\cdot 0} = I$, $\\frac{d}{dt}\\,e^{At} = A \\cdot e^{At}$, $e^{At} \\cdot \\mathbf{v}_i = e^{\\lambda_it} \\cdot \\mathbf{v}_i$ und $(e^{At})^{-1} = e^{-At}$!",
+          "Panel 2 – Mias Denkanstoß: Warum ist $e^{At}$ NICHT die Matrix der $e^{a_{ij}t}$ – und warum bleibt $e^{At}$ selbst bei einer singulären Matrix $A$ mit $\\lambda = 0$ für jedes $t$ invertierbar?",
+          "Panel 3 – Konstruktion $S \\cdot e^{\\Lambda t} \\cdot S^{-1}$ & Rückwärtsprobe bei $t = 0$: Links liefert $A = \\begin{bmatrix} 1 & -4 \\\\ 2 & -5 \\end{bmatrix}$ ($\\lambda_1 = -1$ zu $(2, 1)$, $\\lambda_2 = -3$ zu $(1, 1)$) mit $S = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$ und $S^{-1} = \\begin{bmatrix} 1 & -1 \\\\ -1 & 2 \\end{bmatrix}$ die Matrix $e^{At} = \\begin{bmatrix} 2e^{-t} - e^{-3t} & -2e^{-t} + 2e^{-3t} \\\\ e^{-t} - e^{-3t} & -e^{-t} + 2e^{-3t} \\end{bmatrix}$ ($t = 0$ ergibt $I$ statt $\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$ und $e^{At}(2, 1) = e^{-t}(2, 1)$ ohne Matrixprodukt!). Rechts liefert die Ableitung von $e^{Ct} = \\begin{bmatrix} 2 - e^{-2t} & -1 + e^{-2t} \\\\ 2 - 2e^{-2t} & -1 + 2e^{-2t} \\end{bmatrix}$ bei $t = 0$ das singuläre $C = \\begin{bmatrix} 2 & -2 \\\\ 4 & -4 \\end{bmatrix}$ ($\\lambda = 0, -2$) – dennoch sind die Eigenwerte von $e^{Ct}$ positiv ($e^0 = 1$, $e^{-2t} > 0$) mit Inverser $e^{-Ct}$!",
+          "Panel 4 – Schnelltest für $e^{Mt} = \\begin{bmatrix} 3 - 2e^{2t} & -1 + e^{2t} \\\\ 6 - 6e^{2t} & -2 + 3e^{2t} \\end{bmatrix}$: Wie lauten $M$ (aus der Ableitung bei $t = 0$), die Eigenwerte von $M$ und die Inverse $(e^{Mt})^{-1}$?"
+        ]
+      },
+      "en": {
+        "title": "Matrix Exponential $e^{At} = S \\cdot \\exp(\\Lambda t) \\cdot S^{-1}$: Why Never Entrywise — and Why Is $e^{At}$ Always Invertible?",
+        "goalTitle": "Write the solution with the matrix exponential $e^{At}$",
+        "summary": "For $A = S\\Lambda S^{-1}$, $e^{At} = S \\cdot e^{\\Lambda t} \\cdot S^{-1}$ with $e^{\\Lambda t} = \\operatorname{diag}(e^{\\lambda_1t}, \\dots, e^{\\lambda_nt})$ maps every start $\\mathbf{u}(0)$ to $\\mathbf{u}(t) = e^{At} \\cdot \\mathbf{u}(0)$ at once! At $t = 0$ we get $e^{A \\cdot 0} = I$, its derivative at $t = 0$ recovers $A$, and its inverse is always $e^{-At}$!",
+        "coreIdea": "Substituting $\\mathbf{u} = S \\cdot \\mathbf{v}$ for a matrix $A = S\\Lambda S^{-1}$ with $n$ independent eigenvectors uncouples $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ into $d\\mathbf{v}/dt = S^{-1}AS \\cdot \\mathbf{v} = \\Lambda \\cdot \\mathbf{v}$ with diagonal solution $\\mathbf{v}(t) = e^{\\Lambda t} \\cdot \\mathbf{v}(0)$, where $e^{\\Lambda t} = \\operatorname{diag}(e^{\\lambda_1t}, \\dots, e^{\\lambda_nt})$ exponentiates ONLY the diagonal eigenvalues. Transforming back with $\\mathbf{v}(0) = S^{-1}\\mathbf{u}(0)$ yields $\\mathbf{u}(t) = S \\cdot e^{\\Lambda t} \\cdot S^{-1} \\cdot \\mathbf{u}(0) = e^{At} \\cdot \\mathbf{u}(0)$: Column $j$ of $e^{At}$ is the solution starting at Column $j$ of $I$! You must NEVER exponentiate the individual entries $a_{ij}t$ of $A$ (at $t = 0$ that would produce all ones instead of $I = SIS^{-1}$!). On any eigenvector, $e^{At} \\cdot \\mathbf{v}_i = e^{\\lambda_it} \\cdot \\mathbf{v}_i$ right away; because $e^{\\lambda_it}$ is never 0 (positive for real $\\lambda_i$!), $e^{At}$ is invertible for every $t$—even when $A$ is singular—with inverse $(e^{At})^{-1} = e^{-At}$. And since $\\frac{d}{dt}\\,e^{At} = A \\cdot e^{At}$, differentiating the entries of $e^{At}$ at $t = 0$ recovers $A$ directly!",
+        "stumblingBlock": "“Why can’t I just put $e^{a_{ij}t}$ into every entry of $A$ to get $e^{At}$—and how on earth is $e^{At}$ invertible for every $t$ even when $A$ itself is singular ($\\det A = 0$)?!”",
+        "openQuestion": "A $2 \\times 2$ matrix $M$ has matrix exponential $e^{Mt} = \\begin{bmatrix} 3 - 2e^{2t} & -1 + e^{2t} \\\\ 6 - 6e^{2t} & -2 + 3e^{2t} \\end{bmatrix}$: what is $M$ from the rates of change at $t = 0$, what are the eigenvalues of $M$ (is $M$ itself invertible?)—and without inverting a $2 \\times 2$ matrix, what is $(e^{Mt})^{-1}$?",
+        "openQuestionAnswer": "Differentiating each entry with respect to $t$ and plugging in $t = 0$ immediately recovers $M = \\begin{bmatrix} -4 & 2 \\\\ -12 & 6 \\end{bmatrix}$! Since $\\operatorname{trace}(M) = 2$ and $\\det M = -24 + 24 = 0$, $M$ has eigenvalues $\\lambda_1 = 0$ and $\\lambda_2 = 2$, so $M$ itself is NOT invertible. Yet $e^{Mt}$ has positive eigenvalues $e^0 = 1$ and $e^{2t} > 0$, and its inverse for every $t$ is simply $e^{-Mt} = \\begin{bmatrix} 3 - 2e^{-2t} & -1 + e^{-2t} \\\\ 6 - 6e^{-2t} & -2 + 3e^{-2t} \\end{bmatrix}$!",
+        "prerequisites": "Solving systems $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ using an eigenbasis $S$ (comic “Solving Systems $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$”).",
+        "learningPath": {
+          "before": "Comic “Solving Systems $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$”",
+          "current": "Building block “Solving $d\\mathbf{u}/dt = A\\mathbf{u}$” · Evolution Matrix $e^{At} = S \\cdot e^{\\Lambda t} \\cdot S^{-1}$, Recovering $A$ at $t = 0$ & Inverse $e^{-At}$",
+          "next": "Comic “Second-Order Equations $y'' + by' + ky = 0$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Matrix Exponential $e^{At} = S \\cdot e^{\\Lambda t} \\cdot S^{-1}$, in the building block “Solving $d\\mathbf{u}/dt = A\\mathbf{u}$”) · Upper Secondary Bridge (matrix multiplication, $2 \\times 2$ matrix inverses, and chain rule derivatives of exponential functions)",
+        "keywords": [
+          "matrix exponential S e to Lambda t S inverse",
+          "u of t equals e to At u0",
+          "inverse of matrix exponential",
+          "derivative of matrix exponential at t equals 0",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the matrix exponential e^(At) = S·e^(Λt)·S⁻¹: left card uses A = [[1, −4], [2, −5]] with S = [[2, 1], [1, 1]], Λ = diag(−1, −3), S⁻¹ = [[1, −1], [−1, 2]] to build e^(At) = [[2e⁻ᵗ − e⁻³ᵗ, −2e⁻ᵗ + 2e⁻³ᵗ], [e⁻ᵗ − e⁻³ᵗ, −e⁻ᵗ + 2e⁻³ᵗ]] (giving I at t = 0 instead of [[1, 1], [1, 1]]!); right card differentiates e^(Ct) = [[2 − e⁻²ᵗ, −1 + e⁻²ᵗ], [2 − 2e⁻²ᵗ, −1 + 2e⁻²ᵗ]] at t = 0 to recover singular C = [[2, −2], [4, −4]] while showing (e^(Ct))⁻¹ = e^(−Ct) always exists.",
+        "panels": [
+          "Panel 1 – Every start at once: For $A = S\\Lambda S^{-1}$, $\\mathbf{u}(t) = e^{At} \\cdot \\mathbf{u}(0)$ with $e^{At} = S \\cdot e^{\\Lambda t} \\cdot S^{-1}$; it satisfies $e^{A \\cdot 0} = I$, $\\frac{d}{dt}\\,e^{At} = A \\cdot e^{At}$, $e^{At} \\cdot \\mathbf{v}_i = e^{\\lambda_it} \\cdot \\mathbf{v}_i$, and $(e^{At})^{-1} = e^{-At}$!",
+          "Panel 2 – Mia’s question: Why isn’t $e^{At}$ just the matrix of entrywise $e^{a_{ij}t}$—and why does $e^{At}$ stay invertible for every $t$ even when $A$ has eigenvalue $\\lambda = 0$?",
+          "Panel 3 – Building $S \\cdot e^{\\Lambda t} \\cdot S^{-1}$ & backward check at $t = 0$: Left card factors $A = \\begin{bmatrix} 1 & -4 \\\\ 2 & -5 \\end{bmatrix}$ ($\\lambda_1 = -1$ on $(2, 1)$, $\\lambda_2 = -3$ on $(1, 1)$) with $S = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$ and $S^{-1} = \\begin{bmatrix} 1 & -1 \\\\ -1 & 2 \\end{bmatrix}$ to obtain $e^{At} = \\begin{bmatrix} 2e^{-t} - e^{-3t} & -2e^{-t} + 2e^{-3t} \\\\ e^{-t} - e^{-3t} & -e^{-t} + 2e^{-3t} \\end{bmatrix}$ (at $t = 0$ it equals $I$ rather than $\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$, and $e^{At}(2, 1) = e^{-t}(2, 1)$ directly!). Right card differentiates $e^{Ct} = \\begin{bmatrix} 2 - e^{-2t} & -1 + e^{-2t} \\\\ 2 - 2e^{-2t} & -1 + 2e^{-2t} \\end{bmatrix}$ at $t = 0$ to recover singular $C = \\begin{bmatrix} 2 & -2 \\\\ 4 & -4 \\end{bmatrix}$ ($\\lambda = 0, -2$)—yet $e^{Ct}$ has positive eigenvalues $e^0 = 1$ and $e^{-2t} > 0$ with inverse $e^{-Ct}$!",
+          "Panel 4 – Quick check on $e^{Mt} = \\begin{bmatrix} 3 - 2e^{2t} & -1 + e^{2t} \\\\ 6 - 6e^{2t} & -2 + 3e^{2t} \\end{bmatrix}$: What are $M$ (from the derivative at $t = 0$), the eigenvalues of $M$, and the inverse $(e^{Mt})^{-1}$?"
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "second-order",
+      "assetSlug": "u11-04-second-order",
+      "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "58fda9b4-4336-5594-99ce-722c4a453372",
+        "9023226b-fc17-412b-807c-2bb45cd551d5",
+        "28cdee95-3c8e-5760-a68a-405b7f9c6cbf"
+      ],
+      "de": {
+        "title": "Gleichungen 2. Ordnung $y'' + by' + ky = 0$: Wie macht $\\mathbf{u} = (y', y)$ daraus ein $2 \\times 2$-System erster Ordnung?",
+        "goalTitle": "$y'' + by' + ky = 0$ in ein $2 \\times 2$-System überführen",
+        "summary": "Mit dem Zustandsvektor $\\mathbf{u} = (y', y)$ und der Hilfszeile $y' = y'$ wird $y'' + by' + ky = 0$ zu $d\\mathbf{u}/dt = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix} \\cdot \\mathbf{u}$ mit $\\det(A - \\lambda I) = \\lambda^2 + b\\lambda + k = 0$! Zu zwei verschiedenen reellen Wurzeln $\\lambda_1 \\neq \\lambda_2$ gehören die Eigenvektoren $(\\lambda_1, 1), (\\lambda_2, 1)$ und als 2. Komponente $y(t) = c_1e^{\\lambda_1t} + c_2e^{\\lambda_2t}$!",
+        "coreIdea": "Um eine lineare Differentialgleichung zweiter Ordnung $y'' + by' + ky = 0$ mit konstanten Koeffizienten auf $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ zurückzuführen, stapelt man Änderungsrate und Wert im Zustandsvektor $\\mathbf{u} = (y', y)$ (wie $\\mathbf{u}_k = (y_{k+1}, y_k)$ bei Rekursionen im Comic „Differenzengleichungen $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$“!). Zusammen mit der Identität $y' = y'$ entsteht $d\\mathbf{u}/dt = (y'', y') = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix} \\cdot (y', y)$: Zeile 1 lautet $y'' = -by' - ky$, Zeile 2 lautet $y' = 1 \\cdot y' + 0 \\cdot y$. Ihre charakteristische Gleichung $\\det\\begin{bmatrix} -b - \\lambda & -k \\\\ 1 & -\\lambda \\end{bmatrix} = \\lambda^2 + b\\lambda + k = 0$ stimmt exakt mit der Bedingung aus dem Ansatz $y = e^{\\lambda t}$ überein ($(\\lambda^2 + b\\lambda + k)e^{\\lambda t} = 0$, da $e^{\\lambda t} \\neq 0$). Für einen Eigenvektor $(p,q)$ ergibt die zweite Zeile $p=\\lambda q$. Also ist $q \\neq 0$, und wir können durch $q$ teilen und $(\\lambda,1)$ wählen! Bei zwei verschiedenen reellen Nullstellen $\\lambda_1 \\neq \\lambda_2$ liefert die zweite Komponente von $\\mathbf{u}(t) = c_1e^{\\lambda_1t}(\\lambda_1, 1) + c_2e^{\\lambda_2t}(\\lambda_2, 1)$ die Lösung $y(t) = c_1e^{\\lambda_1t} + c_2e^{\\lambda_2t}$, wobei $c_1 + c_2 = y(0)$ und $\\lambda_1c_1 + \\lambda_2c_2 = y'(0)$ gelten.",
+        "stumblingBlock": "„Unser Matrixverfahren $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ kennt doch nur erste Ableitungen! Wie verstecke ich eine zweite Ableitung $y''$ in einer $2 \\times 2$-Matrix – und wieso kann ich zu jedem Eigenwert $\\lambda$ den Vektor $(\\lambda, 1)$ wählen?!“",
+        "openQuestion": "Überführe $y'' - y' - 6y = 0$ mit $y(0) = 5$ und $y'(0) = 5$ mithilfe von $\\mathbf{u} = (y', y)$ in $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$: Wie lautet die $2 \\times 2$-Matrix $A$, welche Eigenwerte $\\lambda_1 > \\lambda_2$ und Eigenvektoren $(\\lambda_i, 1)$ hat $A$ – und wie lautet die Lösung $y(t)$?",
+        "openQuestionAnswer": "Mit $b = -1$ und $k = -6$ lautet die Systemmatrix $A = \\begin{bmatrix} 1 & 6 \\\\ 1 & 0 \\end{bmatrix}$ zum Start $\\mathbf{u}(0) = (y'(0), y(0)) = (5, 5)$! Aus $\\det(A - \\lambda I) = \\lambda^2 - \\lambda - 6 = (\\lambda - 3)(\\lambda + 2) = 0$ folgen $\\lambda_1 = 3$ mit $\\mathbf{v}_1 = (3, 1)$ und $\\lambda_2 = -2$ mit $\\mathbf{v}_2 = (-2, 1)$. Die Gleichungen $c_1 + c_2 = 5$ und $3c_1 - 2c_2 = 5$ ergeben $5c_1 = 15$, also $c_1 = 3$ und $c_2 = 2$ – die zweite Komponente von $\\mathbf{u}(t)$ liefert $y(t) = 3e^{3t} + 2e^{-2t}$!",
+        "prerequisites": "Lineare Differentialgleichungssysteme $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ mit Eigenvektoren lösen (Comic „Systeme $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ lösen“).",
+        "learningPath": {
+          "before": "Comic „Systeme $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ lösen“",
+          "current": "Baustein „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“ · Zustandsvektor $\\mathbf{u} = (y', y)$, Begleitmatrix $\\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix}$ & Eigenvektor $(\\lambda, 1)$",
+          "next": "Abschlussaufgabe des Bausteins „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“ & Comic „Markov-Matrizen & Eigenwert 1“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Differentialgleichungen zweiter Ordnung als $2 \\times 2$-System, im Baustein „$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen“) · Brücke zur Sek I & Sek II (quadratische Gleichungen sowie gewöhnliche Differenzialgleichungen 1. Ordnung und im LK 2. Ordnung, z. B. KCGO Hessen Wahlthemenfeld Q1.5)",
+        "keywords": [
+          "Differentialgleichung zweiter Ordnung in 2x2 System",
+          "Zustandsvektor y Strich und y",
+          "Begleitmatrix charakteristische Gleichung",
+          "Eigenvektor lambda 1",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Überführung von y'' + by' + ky = 0 in du/dt = [[−b, −k], [1, 0]]·u für u = (y', y): Links ergibt y'' + 5y' + 6y = 0 (y(0) = 1, y'(0) = −1) die Matrix A = [[−5, −6], [1, 0]] mit λ² + 5λ + 6 = 0, also λ₁ = −2 zu (−2, 1), λ₂ = −3 zu (−3, 1) und y(t) = 2e⁻²ᵗ − e⁻³ᵗ; rechts erklärt Zeile 2 von A·(p, q) = λ·(p, q) (p = λq) den Eigenvektor (λ, 1) und bestimmt rückwärts k = −28 in y'' + 3y' + ky = 0 zur Eigenrichtung (4, 1).",
+        "panels": [
+          "Panel 1 – Stapel-Idee $\\mathbf{u} = (y', y)$: Mit $y' = y'$ wird $y'' + by' + ky = 0$ zu $d\\mathbf{u}/dt = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix} \\cdot \\mathbf{u}$; $\\det(A - \\lambda I) = \\lambda^2 + b\\lambda + k = 0$ liefert für $\\lambda_1 \\neq \\lambda_2$ (reell) die Eigenvektoren $(\\lambda_1, 1), (\\lambda_2, 1)$ und als 2. Eintrag $y(t) = c_1e^{\\lambda_1t} + c_2e^{\\lambda_2t}$!",
+          "Panel 2 – Leos Denkanstoß: Wie ersetzt ein $2 \\times 2$-System erster Ordnung eine Gleichung mit $y''$ – und warum kann man zum Eigenwert $\\lambda$ den Eigenvektor $(\\lambda, 1)$ wählen?",
+          "Panel 3 – Komplettbeispiel & Rückwärts-Frage: Links übersetzt $\\mathbf{u} = (y', y)$ die Gleichung $y'' + 5y' + 6y = 0$ mit $y(0) = 1$, $y'(0) = -1$ in $A = \\begin{bmatrix} -5 & -6 \\\\ 1 & 0 \\end{bmatrix}$ und $\\mathbf{u}(0) = (-1, 1)$; $\\lambda^2 + 5\\lambda + 6 = (\\lambda + 2)(\\lambda + 3) = 0$ liefert $\\lambda_1 = -2$ zu $(-2, 1)$ und $\\lambda_2 = -3$ zu $(-3, 1)$, und aus $c_1 + c_2 = 1$, $-2c_1 - 3c_2 = -1$ ($c_1 = 2$, $c_2 = -1$) folgt im 2. Eintrag $y(t) = 2e^{-2t} - e^{-3t}$. Rechts zeigt Zeile 2 von $A \\cdot (p, q) = \\lambda \\cdot (p, q)$ sofort $p = \\lambda q$ (für $q = 1$ also $\\mathbf{v} = (\\lambda, 1)$), und die Vorgabe $(4, 1)$ bei $y'' + 3y' + ky = 0$ erzwingt $\\lambda_1 = 4$ sowie $16 + 12 + k = 0 \\to k = -28$ ($\\lambda_2 = -7$)!",
+          "Panel 4 – Schnelltest für $y'' - y' - 6y = 0$ mit $y(0) = 5$, $y'(0) = 5$ und $\\mathbf{u} = (y', y)$: Wie lauten $A$, die Eigenpaare und die Lösung $y(t)$?"
+        ]
+      },
+      "en": {
+        "title": "Second-Order Equations $y'' + by' + ky = 0$: How Does $\\mathbf{u} = (y', y)$ Turn Them Into a $2 \\times 2$ First-Order System?",
+        "goalTitle": "Turn $y'' + by' + ky = 0$ into a $2 \\times 2$ system",
+        "summary": "Stacking $\\mathbf{u} = (y', y)$ with the trivial row $y' = y'$ rewrites $y'' + by' + ky = 0$ as $d\\mathbf{u}/dt = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix} \\cdot \\mathbf{u}$ with $\\det(A - \\lambda I) = \\lambda^2 + b\\lambda + k = 0$! Two distinct real roots $\\lambda_1 \\neq \\lambda_2$ have eigenvectors $(\\lambda_1, 1), (\\lambda_2, 1)$ and 2nd component $y(t) = c_1e^{\\lambda_1t} + c_2e^{\\lambda_2t}$!",
+        "coreIdea": "To solve a constant-coefficient second-order differential equation $y'' + by' + ky = 0$ via $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$, stack the rate of change above the value in the state vector $\\mathbf{u} = (y', y)$ (matching $\\mathbf{u}_k = (y_{k+1}, y_k)$ for recursions in the comic “Difference Equations $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$”!). Pairing $y'' = -by' - ky$ with the identity $y' = y'$ gives $d\\mathbf{u}/dt = (y'', y') = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix} \\cdot (y', y)$. Its characteristic equation $\\det\\begin{bmatrix} -b - \\lambda & -k \\\\ 1 & -\\lambda \\end{bmatrix} = \\lambda^2 + b\\lambda + k = 0$ is the exact condition forced by trying $y = e^{\\lambda t}$ ($(\\lambda^2 + b\\lambda + k)e^{\\lambda t} = 0$, since $e^{\\lambda t} \\neq 0$). For an eigenvector $(p,q)$, the second row gives $p=\\lambda q$. Thus $q \\neq 0$, and we can divide by $q$ to choose $(\\lambda,1)$! When $\\lambda_1 \\neq \\lambda_2$ are two distinct real roots, the second component of $\\mathbf{u}(t) = c_1e^{\\lambda_1t}(\\lambda_1, 1) + c_2e^{\\lambda_2t}(\\lambda_2, 1)$ gives $y(t) = c_1e^{\\lambda_1t} + c_2e^{\\lambda_2t}$, with $c_1 + c_2 = y(0)$ and $\\lambda_1c_1 + \\lambda_2c_2 = y'(0)$.",
+        "stumblingBlock": "“Our matrix solver $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ only knows first derivatives! How do I pack a second derivative $y''$ into a $2 \\times 2$ matrix—and why can I choose $(\\lambda, 1)$ as an eigenvector for each root $\\lambda$?!”",
+        "openQuestion": "Rewrite $y'' - y' - 6y = 0$ with $y(0) = 5$ and $y'(0) = 5$ as $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ using $\\mathbf{u} = (y', y)$: what is the $2 \\times 2$ matrix $A$, what are its eigenvalues $\\lambda_1 > \\lambda_2$ and eigenvectors $(\\lambda_i, 1)$—and what is the solution $y(t)$?",
+        "openQuestionAnswer": "With $b = -1$ and $k = -6$, the system matrix is $A = \\begin{bmatrix} 1 & 6 \\\\ 1 & 0 \\end{bmatrix}$ with initial state $\\mathbf{u}(0) = (y'(0), y(0)) = (5, 5)$! Solving $\\det(A - \\lambda I) = \\lambda^2 - \\lambda - 6 = (\\lambda - 3)(\\lambda + 2) = 0$ gives $\\lambda_1 = 3$ on $\\mathbf{v}_1 = (3, 1)$ and $\\lambda_2 = -2$ on $\\mathbf{v}_2 = (-2, 1)$. From $c_1 + c_2 = 5$ and $3c_1 - 2c_2 = 5$ we get $5c_1 = 15$, so $c_1 = 3$ and $c_2 = 2$—reading off the second component of $\\mathbf{u}(t)$ yields $y(t) = 3e^{3t} + 2e^{-2t}$!",
+        "prerequisites": "Solving first-order linear differential equation systems $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ with eigenvectors (comic “Solving Systems $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$”).",
+        "learningPath": {
+          "before": "Comic “Solving Systems $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$”",
+          "current": "Building block “Solving $d\\mathbf{u}/dt = A\\mathbf{u}$” · State Vector $\\mathbf{u} = (y', y)$, Companion Matrix $\\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix}$ & Eigenvector $(\\lambda, 1)$",
+          "next": "Closing task of the building block “Solving $d\\mathbf{u}/dt = A\\mathbf{u}$” & comic “Markov Matrices & Eigenvalue 1”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Second-Order Differential Equations as $2 \\times 2$ Systems, in the building block “Solving $d\\mathbf{u}/dt = A\\mathbf{u}$”) · Secondary Bridge (quadratic equations and first- and second-order ordinary differential equations)",
+        "keywords": [
+          "second order differential equation 2x2 system",
+          "state vector y prime and y",
+          "companion matrix characteristic equation",
+          "eigenvector lambda 1",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on turning y'' + by' + ky = 0 into du/dt = [[−b, −k], [1, 0]]·u for u = (y', y): left card rewrites y'' + 5y' + 6y = 0 (y(0) = 1, y'(0) = −1) with A = [[−5, −6], [1, 0]] and λ² + 5λ + 6 = 0 to get λ₁ = −2 on (−2, 1), λ₂ = −3 on (−3, 1), and y(t) = 2e⁻²ᵗ − e⁻³ᵗ; right card shows why Row 2 forces eigenvector (λ, 1) and solves backward for k = −28 when (4, 1) is prescribed in y'' + 3y' + ky = 0.",
+        "panels": [
+          "Panel 1 – Stacking $\\mathbf{u} = (y', y)$: Adding $y' = y'$ turns $y'' + by' + ky = 0$ into $d\\mathbf{u}/dt = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix} \\cdot \\mathbf{u}$; $\\det(A - \\lambda I) = \\lambda^2 + b\\lambda + k = 0$ gives eigenvectors $(\\lambda_1, 1), (\\lambda_2, 1)$ for distinct real roots $\\lambda_1 \\neq \\lambda_2$ and 2nd component $y(t) = c_1e^{\\lambda_1t} + c_2e^{\\lambda_2t}$!",
+          "Panel 2 – Leo’s question: How does a $2 \\times 2$ first-order system replace an equation with $y''$—and why can we choose $(\\lambda, 1)$ as an eigenvector for $\\lambda$?",
+          "Panel 3 – Worked solution & reverse design: Left card converts $y'' + 5y' + 6y = 0$ with $y(0) = 1$, $y'(0) = -1$ via $\\mathbf{u} = (y', y)$ into $A = \\begin{bmatrix} -5 & -6 \\\\ 1 & 0 \\end{bmatrix}$ and $\\mathbf{u}(0) = (-1, 1)$; $\\lambda^2 + 5\\lambda + 6 = (\\lambda + 2)(\\lambda + 3) = 0$ gives $\\lambda_1 = -2$ on $(-2, 1)$ and $\\lambda_2 = -3$ on $(-3, 1)$, and $c_1 + c_2 = 1$, $-2c_1 - 3c_2 = -1$ ($c_1 = 2$, $c_2 = -1$) yields 2nd entry $y(t) = 2e^{-2t} - e^{-3t}$. Right card shows Row 2 of $A \\cdot (p, q) = \\lambda \\cdot (p, q)$ forcing $p = \\lambda q$ (so $q = 1$ gives $\\mathbf{v} = (\\lambda, 1)$), and prescribing $(4, 1)$ for $y'' + 3y' + ky = 0$ fixes $\\lambda_1 = 4$ and $16 + 12 + k = 0 \\to k = -28$ ($\\lambda_2 = -7$)!",
+          "Panel 4 – Quick check on $y'' - y' - 6y = 0$ with $y(0) = 5$, $y'(0) = 5$ and $\\mathbf{u} = (y', y)$: What are A, its eigenpairs, and the solution $y(t)$?"
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "markov-matrices",
+      "assetSlug": "u11-05-markov-matrices",
+      "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "9bf67cce-4c8f-5497-8e64-825b83c6aa40",
+        "6aa593a3-6690-581d-9b7d-37cac78187a1",
+        "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf"
+      ],
+      "de": {
+        "title": "Warum ist $A - I$ für eine Markov-Matrix $A$ singulär und wann ist $(1,\\dots,1)$ ein rechter Eigenvektor von $A$?",
+        "goalTitle": "Eine Markov-Matrix und ihren Eigenwert $1$ erkennen",
+        "summary": "Eine quadratische Matrix $A$ mit $a_{ij} \\geq 0$ und allen Spaltensummen $= 1$ ($(1, \\dots, 1)^{\\mathrm T}A = (1, \\dots, 1)^{\\mathrm T}$) heißt Markov-Matrix! Die Zeilen von $A - I$ addieren sich zur Nullzeile, also ist $\\lambda_1 = 1$ immer Eigenwert; jeder reelle Eigenwert erfüllt $|\\lambda| \\leq 1$, und zu $\\lambda \\neq 1$ haben Eigenvektoren von $A$ die Komponentensumme 0!",
+        "coreIdea": "Eine Markov-Matrix (spaltenstochastische Matrix) ist quadratisch, besitzt ausschließlich nichtnegative Einträge $a_{ij} \\geq 0$ und in jeder Spalte die Summe 1 ($(1, \\dots, 1)^{\\mathrm T}A = (1, \\dots, 1)^{\\mathrm T}$; Produkte $AB$ und Potenzen $A^k$ sind wieder Markov-Matrizen). Weil jede Spalte von $A - I$ die Summe $1 - 1 = 0$ hat, addieren sich die Zeilen von $A - I$ zur Nullzeile: Sie sind linear abhängig, $A - I$ ist singulär, und $\\lambda_1 = 1$ ist ohne jede Determinante ein Eigenwert! Dabei ist der Einsvektor $(1, \\dots, 1)$ wegen $(A - I)^{\\mathrm T} \\cdot (1, \\dots, 1) = (0, \\dots, 0)$ ein Eigenvektor von $A^{\\mathrm T}$ zu $1$. Er ist genau dann auch ein rechter Eigenvektor von $A$ zum Eigenwert $1$, wenn alle Zeilensummen $1$ sind! Für jeden Eigenvektor $\\mathbf{x} \\neq \\mathbf{0}$ zu einem reellen Eigenwert $\\lambda$ liefert die Dreiecksungleichung $\\sum_i |(A\\mathbf{x})_i| \\leq \\sum_j (\\sum_i a_{ij})|x_j| = \\sum_j |x_j|$, nach Division durch $\\sum_j |x_j| > 0$ also $|\\lambda| \\leq 1$. Für $\\lambda \\neq 1$ erhält Multiplikation mit $A$ die Komponentensumme $\\sum_i x_i = \\sum_i (A\\mathbf{x})_i = \\lambda \\cdot \\sum_i x_i$ und erzwingt damit $\\sum_i x_i = 0$! Bei einer $2 \\times 2$-Markov-Matrix $A \\neq I$ liefert die Spur sofort $\\lambda_2 = a_{11} + a_{22} - 1$ mit Eigenvektor $(1, -1)$ (strikt $|\\lambda_2| < 1$, falls alle $a_{ij} > 0$).",
+        "stumblingBlock": "„Wenn sich jede Spalte von $A$ zu 1 addiert, ist dann nicht einfach $(1, 1, \\dots, 1)$ der Eigenvektor von $A$ zum Eigenwert 1 – und warum müssen sich bei jedem Eigenwert $\\lambda \\neq 1$ die Komponenten des Eigenvektors ausgerechnet zu 0 aufheben?!“",
+        "openQuestion": "Betrachte $C = \\begin{bmatrix} 3/4 & 1/8 \\\\ 1/4 & 7/8 \\end{bmatrix}$: Warum ist $C$ eine Markov-Matrix, wie lauten ganz ohne charakteristische Gleichung beide Eigenwerte $\\lambda_1, \\lambda_2$ sowie ein Eigenvektor zu $\\lambda_2 \\neq 1$ – und warum kann $(2, 3)$ niemals ein Eigenvektor einer Markov-Matrix zu $\\lambda \\neq 1$ sein?",
+        "openQuestionAnswer": "Alle vier Einträge von $C$ sind $\\geq 0$ und beide Spaltensummen betragen $3/4 + 1/4 = 1$ sowie $1/8 + 7/8 = 1$ – also ist $C$ eine Markov-Matrix! Damit ist $\\lambda_1 = 1$ automatisch Eigenwert, und die Spur liefert $\\lambda_2 = \\operatorname{Spur}(C) - 1 = 3/4 + 7/8 - 1 = 5/8$ mit Nullsummen-Eigenvektor $\\mathbf{v}_2 = (1, -1)$ (Probe: $C \\cdot (1, -1) = (5/8, -5/8)$). Der Vektor $(2, 3)$ hat die Komponentensumme $2 + 3 = 5 \\neq 0$ und kann deshalb bei keiner Markov-Matrix zu einem Eigenwert $\\lambda \\neq 1$ gehören!",
+        "prerequisites": "Eigenwerte mit Spur und Determinante prüfen sowie Nullraum einer singulären Matrix $N(A - \\lambda I)$ (Comics „Spur und Determinante“ und „Charakteristische Gleichung $\\det(A - \\lambda I) = 0$“).",
+        "learningPath": {
+          "before": "Comic „Spur und Determinante“",
+          "current": "Baustein „Markov-Matrizen und stationäre Verteilungen“ · Spaltensummen $= 1$, Eigenwert 1 ohne Determinantenrechnung, Schranke $|\\lambda| \\leq 1$ & Nullsumme bei $\\lambda \\neq 1$",
+          "next": "Comic „Stationäre Verteilung von $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Spaltenstochastische Markov-Matrizen und Eigenwertschranke, im Baustein „Markov-Matrizen und stationäre Verteilungen“) · Brücke zur Sek II (stochastische Übergangsmatrizen, Spaltenkonvention und Fixvektoren $A \\cdot \\mathbf{p} = \\mathbf{p}$, z. B. KCGO Hessen Wahlthemenfeld Q2.4)",
+        "keywords": [
+          "Markov Matrix erkennen Spaltensumme 1",
+          "spaltenstochastische Matrix Eigenwert 1",
+          "Eigenwertschranke Betrag lambda kleiner gleich 1",
+          "Eigenvektor Komponentensumme null",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Markov-Matrizen und ihrem Eigenwert 1: Links hat A = [[1/2, 1/3, 0], [1/2, 1/3, 1/2], [0, 1/3, 1/2]] nichtnegative Einträge und Spaltensummen 1 (wobei A·(1, 1, 1) = (5/6, 4/3, 5/6) ≠ (1, 1, 1) ist, aber die Zeilen von A − I sich zu (0, 0, 0) addieren und v₁ = (2, 3, 2) in N(A − I) liefern); rechts begründet ∑ᵢ |(Ax)ᵢ| ≤ ∑ⱼ |xⱼ| die Schranke |λ| ≤ 1, zeigt ∑ᵢ xᵢ = 0 für λ ≠ 1 und liest an B = [[4/5, 1/2], [1/5, 1/2]] sofort λ₂ = 3/10 mit v₂ = (1, −1) ab.",
+        "panels": [
+          "Panel 1 – Zwei Bedingungen & Eigenwert 1: Quadratisch, alle $a_{ij} \\geq 0$ und jede Spaltensumme $= 1$ ($(1, \\dots, 1)^{\\mathrm T}A = (1, \\dots, 1)^{\\mathrm T}$); Zeilen von $A - I$ addieren sich zur Nullzeile $\\to A - I$ singulär $\\to \\lambda_1 = 1$, reelle $|\\lambda| \\leq 1$ und $\\sum_i x_i = 0$ für $\\lambda \\neq 1$!",
+          "Panel 2 – Aminas Denkanstoß: Warum ist $(1, \\dots, 1)$ meist nur Eigenvektor von $A^{\\mathrm T}$ statt von $A$ – und warum müssen sich bei jedem Eigenwert $\\lambda \\neq 1$ die Einträge des Eigenvektors zu 0 addieren?",
+          "Panel 3 – Nullraum $N(A - I)$ vs. Schranke $|\\lambda| \\leq 1$: Links erfüllt $A = \\begin{bmatrix} 1/2 & 1/3 & 0 \\\\ 1/2 & 1/3 & 1/2 \\\\ 0 & 1/3 & 1/2 \\end{bmatrix}$ alle $a_{ij} \\geq 0$ und Spaltensummen 1, 1, 1; $A \\cdot (1, 1, 1) = (5/6, 4/3, 5/6) \\neq (1, 1, 1)$, aber in $A - I$ ergibt $\\text{Zeile }1 + \\text{Zeile }2 + \\text{Zeile }3 = (0, 0, 0)$ und $N(A - I)$ liefert $\\mathbf{v}_1 = (2, 3, 2)$ mit $A \\cdot (2, 3, 2) = (2, 3, 2)$. Rechts beweist $\\sum_i |(A\\mathbf{x})_i| \\leq \\sum_j |x_j|$ für $\\mathbf{x} \\neq \\mathbf{0}$ direkt $|\\lambda| \\leq 1$, $\\sum_i (A\\mathbf{x})_i = \\sum_i x_i = \\lambda \\cdot \\sum_i x_i$ erzwingt $\\sum_i x_i = 0$ für $\\lambda \\neq 1$, und an $B = \\begin{bmatrix} 4/5 & 1/2 \\\\ 1/5 & 1/2 \\end{bmatrix}$ liefert die Spur ohne Determinante $\\lambda_2 = 4/5 + 1/2 - 1 = 3/10$ zu $\\mathbf{v}_2 = (1, -1)$!",
+          "Panel 4 – Schnelltest für $C = \\begin{bmatrix} 3/4 & 1/8 \\\\ 1/4 & 7/8 \\end{bmatrix}$: Warum ist $C$ eine Markov-Matrix, wie lauten ohne Determinante $\\lambda_1, \\lambda_2$ und ein Eigenvektor zu $\\lambda_2$ – und kann $(2, 3)$ zu $\\lambda \\neq 1$ gehören?"
+        ]
+      },
+      "en": {
+        "title": "Why Is $A - I$ Singular for a Markov Matrix $A$ and When Is $(1,\\dots,1)$ a Right Eigenvector of $A$?",
+        "goalTitle": "Recognize a Markov matrix and its eigenvalue $1$",
+        "summary": "A square matrix $A$ with all $a_{ij} \\geq 0$ and every column sum $= 1$ ($(1, \\dots, 1)^{\\mathrm T}A = (1, \\dots, 1)^{\\mathrm T}$) is a Markov matrix! The rows of $A - I$ add to the zero row, so $\\lambda_1 = 1$ is always an eigenvalue; every real eigenvalue obeys $|\\lambda| \\leq 1$, and eigenvectors of $A$ for $\\lambda \\neq 1$ have component sum 0!",
+        "coreIdea": "A Markov matrix (column-stochastic matrix) is square, has nonnegative entries $a_{ij} \\geq 0$, and has column sums equal to 1 ($(1, \\dots, 1)^{\\mathrm T}A = (1, \\dots, 1)^{\\mathrm T}$; products $AB$ and powers $A^k$ are Markov matrices too). Because every column of $A - I$ adds up to $1 - 1 = 0$, the rows of $A - I$ add up to the zero row: the rows are dependent, $A - I$ is singular, and $\\lambda_1 = 1$ is an eigenvalue without computing any determinant! Since $(A - I)^{\\mathrm T} \\cdot (1, \\dots, 1) = (0, \\dots, 0)$, the all-ones vector $(1, \\dots, 1)$ is an eigenvector of $A^{\\mathrm T}$ for $1$. It is also a right eigenvector of $A$ for eigenvalue $1$ exactly when every row sum is $1$! For any eigenvector $\\mathbf{x} \\neq \\mathbf{0}$ with real eigenvalue $\\lambda$, the triangle inequality gives $\\sum_i |(A\\mathbf{x})_i| \\leq \\sum_j (\\sum_i a_{ij})|x_j| = \\sum_j |x_j|$, and dividing by $\\sum_j |x_j| > 0$ proves $|\\lambda| \\leq 1$. Whenever $\\lambda \\neq 1$, column-sum conservation gives $\\sum_i x_i = \\sum_i (A\\mathbf{x})_i = \\lambda \\cdot \\sum_i x_i$ and forces the components of $\\mathbf{x}$ to sum to 0! For any $2 \\times 2$ Markov matrix $A \\neq I$, the trace immediately gives $\\lambda_2 = a_{11} + a_{22} - 1$ on eigenvector $(1, -1)$ (strictly $|\\lambda_2| < 1$ when all $a_{ij} > 0$).",
+        "stumblingBlock": "“If every column of $A$ adds up to 1, why isn’t $(1, 1, \\dots, 1)$ automatically $A$’s eigenvector for $\\lambda = 1$—and why must the components of any eigenvector for $\\lambda \\neq 1$ cancel out to 0?!”",
+        "openQuestion": "Inspect $C = \\begin{bmatrix} 3/4 & 1/8 \\\\ 1/4 & 7/8 \\end{bmatrix}$: why is $C$ a Markov matrix, what are both eigenvalues $\\lambda_1, \\lambda_2$ and an eigenvector for $\\lambda_2 \\neq 1$ without using a characteristic equation—and why can $(2, 3)$ never be an eigenvector of any Markov matrix for $\\lambda \\neq 1$?",
+        "openQuestionAnswer": "All four entries of $C$ are $\\geq 0$ and its columns sum to $3/4 + 1/4 = 1$ and $1/8 + 7/8 = 1$—so $C$ is a Markov matrix! That guarantees $\\lambda_1 = 1$, and the trace gives $\\lambda_2 = \\operatorname{trace}(C) - 1 = 3/4 + 7/8 - 1 = 5/8$ with zero-sum eigenvector $\\mathbf{v}_2 = (1, -1)$ (check: $C \\cdot (1, -1) = (5/8, -5/8)$). Because the components of $(2, 3)$ sum to $2 + 3 = 5 \\neq 0$, it can never belong to an eigenvalue $\\lambda \\neq 1$ of a Markov matrix!",
+        "prerequisites": "Checking eigenvalues with trace and determinant and finding the nullspace $N(A - \\lambda I)$ of a singular matrix (comics “Trace and Determinant” and “Characteristic Equation $\\det(A - \\lambda I) = 0$”).",
+        "learningPath": {
+          "before": "Comic “Trace and Determinant”",
+          "current": "Building block “Markov matrices and steady states” · Column Sums $= 1$, Eigenvalue 1 Without Computing a Determinant, Bound $|\\lambda| \\leq 1$ & Zero-Sum Modes",
+          "next": "Comic “Steady State of $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Column-Stochastic Markov Matrices and Eigenvalue Bounds, in the building block “Markov matrices and steady states”) · Upper Secondary Bridge (stochastic transition matrices, column convention, and fixed vectors $A \\cdot \\mathbf{p} = \\mathbf{p}$)",
+        "keywords": [
+          "recognize Markov matrix column sum 1",
+          "column stochastic matrix eigenvalue 1",
+          "eigenvalue bound magnitude at most 1",
+          "eigenvector components sum to zero",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on Markov matrices and eigenvalue 1: left card checks A = [[1/2, 1/3, 0], [1/2, 1/3, 1/2], [0, 1/3, 1/2]] (entries ≥ 0, column sums 1; A·(1, 1, 1) = (5/6, 4/3, 5/6) ≠ (1, 1, 1), while the rows of A − I add to (0, 0, 0) and N(A − I) yields v₁ = (2, 3, 2)); right card proves |λ| ≤ 1 via ∑ᵢ |(Ax)ᵢ| ≤ ∑ⱼ |xⱼ|, shows ∑ᵢ xᵢ = 0 for λ ≠ 1, and reads λ₂ = 3/10 on v₂ = (1, −1) off B = [[4/5, 1/2], [1/5, 1/2]].",
+        "panels": [
+          "Panel 1 – Two rules & eigenvalue 1: Square, all $a_{ij} \\geq 0$, and every column sum $= 1$ ($(1, \\dots, 1)^{\\mathrm T}A = (1, \\dots, 1)^{\\mathrm T}$); rows of $A - I$ sum to the zero row $\\to A - I$ singular $\\to \\lambda_1 = 1$, real $|\\lambda| \\leq 1$, and $\\sum_i x_i = 0$ for $\\lambda \\neq 1$!",
+          "Panel 2 – Amina’s question: Why is $(1, \\dots, 1)$ usually an eigenvector of $A^{\\mathrm T}$ rather than $A$—and why must every eigenvector of $A$ for $\\lambda \\neq 1$ have components adding up to 0?",
+          "Panel 3 – Nullspace $N(A - I)$ vs. bound $|\\lambda| \\leq 1$: Left card checks $A = \\begin{bmatrix} 1/2 & 1/3 & 0 \\\\ 1/2 & 1/3 & 1/2 \\\\ 0 & 1/3 & 1/2 \\end{bmatrix}$ (all $a_{ij} \\geq 0$, column sums 1, 1, 1); $A \\cdot (1, 1, 1) = (5/6, 4/3, 5/6) \\neq (1, 1, 1)$, yet $\\text{Row }1 + \\text{Row }2 + \\text{Row }3$ of $A - I$ equals $(0, 0, 0)$ and $N(A - I)$ gives $\\mathbf{v}_1 = (2, 3, 2)$ with $A \\cdot (2, 3, 2) = (2, 3, 2)$. Right card proves $|\\lambda| \\leq 1$ from $\\sum_i |(A\\mathbf{x})_i| \\leq \\sum_j |x_j|$ ($\\mathbf{x} \\neq \\mathbf{0}$), deduces $\\sum_i x_i = 0$ for $\\lambda \\neq 1$ from $\\sum_i (A\\mathbf{x})_i = \\sum_i x_i = \\lambda \\cdot \\sum_i x_i$, and reads $\\lambda_2 = 4/5 + 1/2 - 1 = 3/10$ on $\\mathbf{v}_2 = (1, -1)$ off $B = \\begin{bmatrix} 4/5 & 1/2 \\\\ 1/5 & 1/2 \\end{bmatrix}$!",
+          "Panel 4 – Quick check on $C = \\begin{bmatrix} 3/4 & 1/8 \\\\ 1/4 & 7/8 \\end{bmatrix}$: Why is $C$ a Markov matrix, what are $\\lambda_1, \\lambda_2$ and an eigenvector for $\\lambda_2$ without a determinant—and can $(2, 3)$ belong to $\\lambda \\neq 1$?"
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "markov-steady-state",
+      "assetSlug": "u11-06-markov-steady-state",
+      "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "10a33d93-dc20-5edd-ae3b-32338d05407c",
+        "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+        "922d89fc-1cbd-56e9-ac5d-5cb59085de6c"
+      ],
+      "de": {
+        "title": "Stationäre Verteilung von $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$: Wie gleichen sich Flüsse aus – und wann konvergiert eine Markov-Kette?",
+        "goalTitle": "Die stationäre Verteilung einer Markov-Kette $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ bestimmen",
+        "summary": "Bei einer Markov-Matrix $A$ mit ausschließlich positiven Einträgen nähern sich die erwarteten Bestände $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ dem Wert $N\\mathbf{p}$, wobei $N$ die Gesamtzahl ist und die stationäre Verteilung $\\mathbf{p}$ in jedem Zustand den erwarteten Zu- und Abfluss ausgleicht.",
+        "coreIdea": "In einer Markov-Kette $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$ steht in Eintrag $a_{ij}$ die Übergangswahrscheinlichkeit in einem Schritt von Zustand $j$ nach Zustand $i$: Spalte $j$ erfasst alle Übergänge von $j$ aus, auch den Verbleib in $j$ (Summe $1$), sodass der Gesamtbestand $N = \\sum_i (\\mathbf{u}_k)_i = \\sum_i (\\mathbf{u}_0)_i$ erhalten bleibt. Eine stationäre Verteilung $\\mathbf{p}$ hat Einträge $p_i \\geq 0$ mit Summe 1 und erfüllt $A \\cdot \\mathbf{p} = \\mathbf{p}$ (stationäre erwartete Bestände: $N \\cdot \\mathbf{p}$, bei denen erwarteter Zu- und Abfluss in jedem Zustand gleich groß sind). Hat $A$ eine Basis aus $n$ Eigenvektoren, ist $\\lambda_1 = 1$ einfach und gilt $|\\lambda_i| < 1$ für alle $i \\geq 2$, so liefert $\\mathbf{u}_k = c_1\\mathbf{v}_1 + c_2\\lambda_2^k\\mathbf{v}_2 + \\dots + c_n\\lambda_n^k\\mathbf{v}_n$ den Grenzwert $c_1\\mathbf{v}_1 = N \\cdot \\mathbf{p}$ (weil alle übrigen $\\mathbf{v}_i$ die Summe 0 haben!). Sind alle Einträge $a_{ij} > 0$ strikt positiv, gilt dies für jeden Start sogar ohne Eigenbasis-Voraussetzung, und $A^k$ konvergiert gegen $\\begin{bmatrix} \\mathbf{p} & \\dots & \\mathbf{p} \\end{bmatrix}$. Dagegen besitzt die Vertauschungsmatrix $P = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ ($\\lambda_2 = -1$, $|\\lambda_2| = 1$) zwar $\\mathbf{p} = (1/2, 1/2)$ als stationäre Verteilung, aber der Start $(1, 0)$ springt periodisch zwischen $(1, 0)$ und $(0, 1)$ hin und her!",
+        "stumblingBlock": "„Warum vergisst eine positive Markov-Kette ihren genauen Startwert bis auf den Gesamtbestand $N$ komplett – und wieso existiert bei $P = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ eine stationäre Verteilung, obwohl $(1, 0)$ nie konvergiert?!“",
+        "openQuestion": "Zwei Servergruppen teilen sich $N = 100$ Aufträge nach $M = \\begin{bmatrix} 3/4 & 3/8 \\\\ 1/4 & 5/8 \\end{bmatrix}$ ab $\\mathbf{u}_0 = (20, 80)$: Wie lauten aus der Flussbilanz $\\frac{1}{4}p_1 = \\frac{3}{8}p_2$ die stationäre Verteilung $\\mathbf{p}$ und der stationäre Erwartungsbestand $100 \\cdot \\mathbf{p}$, wie groß ist $\\lambda_2$ – und wie lautet $\\mathbf{u}_k$ für jedes $k$?",
+        "openQuestionAnswer": "Aus $\\frac{1}{4}p_1 = \\frac{3}{8}p_2$ folgt $2p_1 = 3p_2$, also mit $p_1 + p_2 = 1$ die stationäre Verteilung $\\mathbf{p} = (3/5, 2/5)$ und bei $N = 100$ der stationäre Erwartungsbestand $100 \\cdot \\mathbf{p} = (60, 40)$! Der zweite Eigenwert ist $\\lambda_2 = \\operatorname{Spur}(M) - 1 = 3/4 + 5/8 - 1 = 3/8$ zu $\\mathbf{v}_2 = (1, -1)$. Mit der Anfangsabweichung $\\mathbf{u}_0 - (60, 40) = (-40, 40) = -40 \\cdot (1, -1)$ gilt für jedes $k$ exakt $\\mathbf{u}_k = (60, 40) - 40 \\cdot (3/8)^k \\cdot (1, -1)$ (Probe $k = 1$: $\\mathbf{u}_1 = (45, 55)$)!",
+        "prerequisites": "Markov-Matrizen, Eigenwert 1 und Nullsummen-Eigenvektoren sowie Differenzengleichungen $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$ (Comics „Markov-Matrizen & Eigenwert 1“ und „Differenzengleichungen $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$“).",
+        "learningPath": {
+          "before": "Comics „Markov-Matrizen & Eigenwert 1“ und „Differenzengleichungen $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$“",
+          "current": "Baustein „Markov-Matrizen und stationäre Verteilungen“ · Flussgleichgewicht $A \\cdot \\mathbf{p} = \\mathbf{p}$, Entwicklung $\\mathbf{u}_k = N \\cdot \\mathbf{p} + \\sum c_i\\lambda_i^k\\mathbf{v}_i$ & Grenzmatrix $A^k$",
+          "next": "Abschlussaufgabe des Bausteins „Markov-Matrizen und stationäre Verteilungen“ & Baustein „Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Markov-Ketten, stationäre Verteilungen und Konvergenz, im Baustein „Markov-Matrizen und stationäre Verteilungen“) · Brücke zur Sek II (Übergangsprozesse, Fixvektoren $A \\cdot \\mathbf{p} = \\mathbf{p}$ sowie im LK langfristige Entwicklung und Grenzmatrizen, z. B. KCGO Hessen Wahlthemenfeld Q2.4)",
+        "keywords": [
+          "stationäre Verteilung Markov Kette bestimmen",
+          "Flussbilanz Gleichgewichtszustand",
+          "Grenzmatrix A hoch k",
+          "erwartete Bestände Markov Prozess",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur stationären Verteilung von uₖ₊₁ = A·uₖ: Links modelliert A = [[3/4, 1/2], [1/4, 1/2]] den täglichen Wechsel von N = 90 Lieferboxen zwischen Lager Ost und West (Bilanz (1/4)p₁ = (1/2)p₂ → p = (2/3, 1/3), 90·p = (60, 30), λ₂ = 1/4 zu (1, −1), Start u₀ = (30, 60) liefert erwartete Bestände uₖ = (60, 30) − 30·(1/4)ᵏ(1, −1)); rechts zeigt Aᵏ → [[2/3, 2/3], [1/3, 1/3]] für aᵢⱼ > 0 im Kontrast zum Zustandstausch P = [[0, 1], [1, 0]] (p = (1/2, 1/2) fest, aber (1, 0) wechselt ewig).",
+        "panels": [
+          "Panel 1 – Stationäre Verteilung & Konvergenz: Spalte $j$ erfasst alle Übergänge von $j$ aus, auch den Verbleib in $j$. Die Gesamtsumme $N$ bleibt fest. $\\mathbf{p}$ mit $p_i \\geq 0$, $\\sum p_i = 1$ und $A \\cdot \\mathbf{p} = \\mathbf{p}$ ist stationär, und für $a_{ij} > 0$ (oder Eigenbasis mit einfachem $\\lambda_1 = 1$ & übrigen $|\\lambda_i| < 1$) gilt $\\mathbf{u}_k \\to N \\cdot \\mathbf{p}$!",
+          "Panel 2 – Noahs Denkanstoß: Warum hängt der Grenzwert $N \\cdot \\mathbf{p}$ einer positiven Markov-Kette nur von $N$ ab – und wieso hat $P = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ eine stationäre Verteilung, obwohl $(1, 0)$ nie zur Ruhe kommt?",
+          "Panel 3 – Flussbilanz & Grenzmatrix vs. periodischer Tausch: Links wechseln $N = 90$ Boxen nach $A = \\begin{bmatrix} 3/4 & 1/2 \\\\ 1/4 & 1/2 \\end{bmatrix}$ (Ost $\\to$ West: 1/4, West $\\to$ Ost: 1/2); Bilanz $\\frac{1}{4}p_1 = \\frac{1}{2}p_2$ ergibt $p_1 = 2p_2$, also $\\mathbf{p} = (2/3, 1/3)$ und $90 \\cdot \\mathbf{p} = (60, 30)$, und mit $\\lambda_2 = 1/4$ zu $(1, -1)$ sowie $\\mathbf{u}_0 = (30, 60) = (60, 30) - 30(1, -1)$ folgt für die erwarteten Bestände $\\mathbf{u}_k = (60, 30) - 30 \\cdot (1/4)^k(1, -1)$ ($\\mathbf{u}_1 = (52{,}5; 37{,}5)$). Rechts strebt für $a_{ij} > 0$ jede Spalte von $A^k$ gegen $\\mathbf{p}$, also $A^k \\to \\begin{bmatrix} 2/3 & 2/3 \\\\ 1/3 & 1/3 \\end{bmatrix}$, während beim Zustandstausch $P = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ ($\\lambda_2 = -1$, $|\\lambda_2| = 1$!) zwar $P \\cdot (1/2, 1/2) = (1/2, 1/2)$ fest bleibt, aber $\\mathbf{u}_0 = (1, 0)$ ewig zwischen $(1, 0)$ und $(0, 1)$ pendelt!",
+          "Panel 4 – Schnelltest für $N = 100$ Aufträge unter $M = \\begin{bmatrix} 3/4 & 3/8 \\\\ 1/4 & 5/8 \\end{bmatrix}$ ab $\\mathbf{u}_0 = (20, 80)$: Wie lauten $\\mathbf{p}$, $100 \\cdot \\mathbf{p}$, $\\lambda_2$ und der erwartete Bestandsvektor $\\mathbf{u}_k$ für jedes $k$?"
+        ]
+      },
+      "en": {
+        "title": "Steady State of $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$: How Do Flows Balance — and When Does a Markov Chain Converge?",
+        "goalTitle": "Find the steady state of a Markov chain $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$",
+        "summary": "For a Markov matrix $A$ with strictly positive entries, the expected counts $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ approach $N\\mathbf{p}$, where $N$ is the total count and the stationary distribution $\\mathbf{p}$ balances expected inflow and outflow at every state.",
+        "coreIdea": "In a Markov chain $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$, entry $a_{ij}$ is the one-step transition probability from state $j$ to state $i$: Column $j$ covers all transitions from $j$, including staying in $j$ (sum $1$), conserving the total count $N = \\sum_i (\\mathbf{u}_k)_i = \\sum_i (\\mathbf{u}_0)_i$. A stationary distribution $\\mathbf{p}$ has entries $p_i \\geq 0$ summing to 1 with $A \\cdot \\mathbf{p} = \\mathbf{p}$ (stationary expected counts: $N \\cdot \\mathbf{p}$, where expected outflow equals expected inflow in every state). When $A$ has $n$ independent eigenvectors, $\\lambda_1 = 1$ is simple, and $|\\lambda_i| < 1$ for all $i \\geq 2$, $\\mathbf{u}_k = c_1\\mathbf{v}_1 + c_2\\lambda_2^k\\mathbf{v}_2 + \\dots + c_n\\lambda_n^k\\mathbf{v}_n$ converges to $c_1\\mathbf{v}_1 = N \\cdot \\mathbf{p}$ (because all other $\\mathbf{v}_i$ sum to 0!). Whenever all entries $a_{ij} > 0$ are strictly positive, convergence $\\mathbf{u}_k \\to N \\cdot \\mathbf{p}$ holds from every start even without assuming $n$ independent eigenvectors, and $A^k$ approaches $\\begin{bmatrix} \\mathbf{p} & \\dots & \\mathbf{p} \\end{bmatrix}$. By contrast, the swap matrix $P = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ ($\\lambda_2 = -1$, $|\\lambda_2| = 1$) still has stationary distribution $\\mathbf{p} = (1/2, 1/2)$, even though starting at $(1, 0)$ alternates between $(1, 0)$ and $(0, 1)$ forever!",
+        "stumblingBlock": "“Why does a positive Markov chain forget everything about its initial distribution except the total count $N$—and how can $P = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ have a stationary distribution when starting at $(1, 0)$ never converges?!”",
+        "openQuestion": "Two server pools share $N = 100$ jobs under $M = \\begin{bmatrix} 3/4 & 3/8 \\\\ 1/4 & 5/8 \\end{bmatrix}$ starting from $\\mathbf{u}_0 = (20, 80)$: from the flow balance $\\frac{1}{4}p_1 = \\frac{3}{8}p_2$, what are the stationary distribution $\\mathbf{p}$ and stationary expected counts $100 \\cdot \\mathbf{p}$, what is $\\lambda_2$—and what is $\\mathbf{u}_k$ for every step $k$?",
+        "openQuestionAnswer": "Balancing flows gives $\\frac{1}{4}p_1 = \\frac{3}{8}p_2$, or $2p_1 = 3p_2$, which with $p_1 + p_2 = 1$ yields $\\mathbf{p} = (3/5, 2/5)$ and stationary expected counts $100 \\cdot \\mathbf{p} = (60, 40)$! The second eigenvalue is $\\lambda_2 = \\operatorname{trace}(M) - 1 = 3/4 + 5/8 - 1 = 3/8$ on $\\mathbf{v}_2 = (1, -1)$. Using the initial deviation $\\mathbf{u}_0 - (60, 40) = (-40, 40) = -40 \\cdot (1, -1)$, we obtain $\\mathbf{u}_k = (60, 40) - 40 \\cdot (3/8)^k \\cdot (1, -1)$ for every $k$ (check at $k = 1$: $\\mathbf{u}_1 = (45, 55)$)!",
+        "prerequisites": "Markov matrices, eigenvalue 1, and zero-sum eigenvectors plus solving difference equations $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$ (comics “Markov Matrices & Eigenvalue 1” and “Difference Equations $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$”).",
+        "learningPath": {
+          "before": "Comics “Markov Matrices & Eigenvalue 1” and “Difference Equations $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$”",
+          "current": "Building block “Markov matrices and steady states” · Flow Balance $A \\cdot \\mathbf{p} = \\mathbf{p}$, Evolution $\\mathbf{u}_k = N \\cdot \\mathbf{p} + \\sum c_i\\lambda_i^k\\mathbf{v}_i$ & Limit Matrix $A^k$",
+          "next": "Closing task of the building block “Markov matrices and steady states” & building block “Symmetric matrices, $Q\\Lambda Q^{\\mathrm T}$ and the signs of pivots”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Markov Chains, Stationary Distributions, and Convergence, in the building block “Markov matrices and steady states”) · Upper Secondary Bridge (transition processes, fixed vectors $A \\cdot \\mathbf{p} = \\mathbf{p}$, long-term behavior, and limiting matrices)",
+        "keywords": [
+          "steady state of a Markov chain",
+          "stationary distribution flow balance",
+          "limiting matrix A to the k",
+          "expected counts Markov process",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the steady state of uₖ₊₁ = A·uₖ: left card models N = 90 delivery crates moving daily between East and West hubs via A = [[3/4, 1/2], [1/4, 1/2]] (flow balance (1/4)p₁ = (1/2)p₂ → p = (2/3, 1/3), 90·p = (60, 30), λ₂ = 1/4 on (1, −1), start u₀ = (30, 60) gives expected counts uₖ = (60, 30) − 30·(1/4)ᵏ(1, −1)); right card contrasts Aᵏ → [[2/3, 2/3], [1/3, 1/3]] for aᵢⱼ > 0 against swap matrix P = [[0, 1], [1, 0]] (p = (1/2, 1/2) fixed, while (1, 0) alternates forever).",
+        "panels": [
+          "Panel 1 – Stationary distribution & convergence: Column $j$ covers all transitions from $j$, including staying in $j$. The total $N$ stays fixed. A vector $\\mathbf{p}$ with $p_i \\geq 0$, $\\sum p_i = 1$ and $A \\cdot \\mathbf{p} = \\mathbf{p}$ is stationary, and when all $a_{ij} > 0$ (or with an eigenbasis, simple $\\lambda_1 = 1$, and other $|\\lambda_i| < 1$), $\\mathbf{u}_k \\to N \\cdot \\mathbf{p}$!",
+          "Panel 2 – Noah’s question: Why does the limit $N \\cdot \\mathbf{p}$ of a positive Markov chain depend only on $N$—and how can $P = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ have a stationary distribution when $(1, 0)$ never settles down?",
+          "Panel 3 – Flow balance & limit matrix vs. periodic swap: Left card tracks $N = 90$ crates under $A = \\begin{bmatrix} 3/4 & 1/2 \\\\ 1/4 & 1/2 \\end{bmatrix}$ (East $\\to$ West: 1/4, West $\\to$ East: 1/2); flow balance $\\frac{1}{4}p_1 = \\frac{1}{2}p_2$ gives $p_1 = 2p_2$, so $\\mathbf{p} = (2/3, 1/3)$ and $90 \\cdot \\mathbf{p} = (60, 30)$, and with $\\lambda_2 = 1/4$ on $(1, -1)$ from $\\mathbf{u}_0 = (30, 60) = (60, 30) - 30(1, -1)$ we get expected counts $\\mathbf{u}_k = (60, 30) - 30 \\cdot (1/4)^k(1, -1)$ ($\\mathbf{u}_1 = (52.5, 37.5)$). Right card shows every column of $A^k$ approaching $\\mathbf{p}$ when $a_{ij} > 0$ so $A^k \\to \\begin{bmatrix} 2/3 & 2/3 \\\\ 1/3 & 1/3 \\end{bmatrix}$, whereas swap $P = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ ($\\lambda_2 = -1$, $|\\lambda_2| = 1$!) keeps $P \\cdot (1/2, 1/2) = (1/2, 1/2)$ fixed while $\\mathbf{u}_0 = (1, 0)$ alternates between $(1, 0)$ and $(0, 1)$ forever!",
+          "Panel 4 – Quick check on $N = 100$ jobs under $M = \\begin{bmatrix} 3/4 & 3/8 \\\\ 1/4 & 5/8 \\end{bmatrix}$ from $\\mathbf{u}_0 = (20, 80)$: What are $\\mathbf{p}$, $100 \\cdot \\mathbf{p}$, $\\lambda_2$, and the expected count vector $\\mathbf{u}_k$ for every $k$?"
+        ]
+      }
+    }
+  ]
+}

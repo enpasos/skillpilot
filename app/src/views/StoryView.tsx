@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { BackLink } from '../components/BackLink'
 import { MarkdownDocumentH1 } from '../components/MarkdownDocumentHeading'
 import { MarkdownDocumentVideoCard } from '../components/MarkdownDocumentVideoCard'
 import { getMarkdownDocumentViewCopy } from '../utils/markdownDocumentViewCopy'
@@ -97,10 +97,7 @@ export const StoryView: React.FC = () => {
         <div className="min-h-screen bg-chat-bg text-text-primary px-4 py-6 sm:px-6 lg:px-10 flex justify-center transition-colors">
             <div className="max-w-4xl w-full">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
-                    <Link to="/" className="flex items-center text-text-secondary hover:text-text-primary transition-colors">
-                        <ArrowLeft size={20} className="mr-2" />
-                        {labels.back}
-                    </Link>
+                    <BackLink />
                     <div className="flex items-center gap-4 text-sm">
                         <Link
                             to={`${basePath}/${switchLanguage}`}

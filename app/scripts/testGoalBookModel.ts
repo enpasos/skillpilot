@@ -69,7 +69,8 @@ for (const suffix of ['', '-de']) {
 await testGoalBookInputIsolation(prerequisiteReductionContext)
 
 const PILOT_GOAL_ID = '8dd9f210-2683-5902-acab-e3be22725232'
-const PILOT_PREREQUISITE_ID = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
+const PILOT_PREREQUISITE_ID = '65365dce-f33f-49d8-9516-42f75883aa86'
+const LEGACY_PILOT_PREREQUISITE_ID = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
 const LANDSCAPE_PATH = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'
 const SEKI_VIEW_PATH = 'curricula/DE/Gymnasium/composition-views/mathematik/de-de-seki.view.json'
 const SEMANTIC_KIND_LEDGER_PATH = 'curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json'
@@ -98,6 +99,10 @@ const BOOK_MODEL_SCHEMA_PATH = 'contracts/goal-book/v1/goal-book-model-1.1.schem
 const LEGACY_BOOK_MODEL_FIXTURE_PATH = (
   'curricula/DE/Gymnasium/quality/goal-description-review/mathematik/'
   + 'calibration-v2/2026-08-25/thales-current/bundle/book-model.json'
+)
+const LEGACY_PILOT_BOOK_MODEL_PATH = (
+  'curricula/DE/Gymnasium/quality/goal-description-review/mathematik/'
+  + 'calibration-v2/2026-08-25/representation-metadata-current/bundle/book-model.json'
 )
 const FIXTURE_ASSET_DIGEST = `sha256:${'1'.repeat(64)}`
 
@@ -1275,17 +1280,25 @@ const sekIIGkBook = (await loadGoalBookBuildInputs(sekIIGkBookConfigPath, undefi
 assert.equal(sekIIGkBook.book.viewId, 'de-de-gym-sekii-math-gk')
 assert.ok(sekIIGkBook.pages.length > 100)
 assert.equal(new Set(sekIIGkBook.pages.map(({ goalId }) => goalId)).size, sekIIGkBook.pages.length)
-assert.ok(sekIIGkBook.pages.some(({ goalId }) => goalId === PILOT_GOAL_ID))
+// The common Sek I course teaches the pilot. The upper course only needs it as preparation.
+const sekIIGkView = normalizeCompositionView(JSON.parse(await readFile(
+  new URL(`../../${sekIIGkBook.source.compositionViewPath}`, import.meta.url), 'utf8',
+)))
+const sekIIGkRoles = collectCompositionProjectionRoleGoalIds(sekIIGkView.rootNodes, canonicalGoalById)
+assert.ok(sekIIGkRoles.prerequisiteOnlyGoalIds.has(PILOT_GOAL_ID))
+assert.ok(!sekIIGkRoles.targetGoalIds.has(PILOT_GOAL_ID))
+assert.ok(!sekIIGkBook.pages.some(({ goalId }) => goalId === PILOT_GOAL_ID))
 assert.ok(sekIIGkBook.excludedTargetGoals.some(({ semanticKind }) => semanticKind === 'memory'))
 assert.ok(sekIIGkBook.excludedTargetGoals.some(({ semanticKind }) => semanticKind === 'orientation'))
 assert.ok(sekIIGkBook.excludedTargetGoals.some(({ semanticKind }) => semanticKind === 'practiceAssessment'))
-const sekIIPilotPage = sekIIGkBook.pages.find(({ goalId }) => goalId === PILOT_GOAL_ID)
-assert.ok(sekIIPilotPage)
+const sekIPilotPage = sekIBook.pages.find(({ goalId }) => goalId === PILOT_GOAL_ID)
+assert.ok(sekIPilotPage)
+assert.deepEqual(sekIPilotPage.externalPrerequisites.map(({ goalId }) => goalId), [PILOT_PREREQUISITE_ID])
 assert.equal(
-  sekIIPilotPage.visualization?.originalDigest,
+  sekIPilotPage.visualization?.originalDigest,
   'sha256:c016cda41bb13375f1ec5eec23ca3fdace458322e4bd174ce9b7601e7fca5cd2',
 )
-assert.equal(sekIIPilotPage.evidenceReview, null)
+assert.equal(sekIPilotPage.evidenceReview, null)
 
 const nationalAtlasConfigPath = fileURLToPath(new URL(
   './config/goal-books/de-gym-math-national-atlas.json',
@@ -1316,13 +1329,21 @@ assert.equal(nationalAtlas.book.id, 'de-gym-mathematik-bundesweit')
 assert.equal(nationalAtlas.book.viewId, 'de-gym-math-national-atlas')
 assert.equal(nationalAtlas.book.scope.schoolForm, 'Gymnasium')
 assert.deepEqual(Object.keys(nationalAtlas.book.scope), ['schoolForm'])
-// The two vector steps and reading coordinates in the complex plane only
-// prepare other targets. The atlas lists the translation itself after addition.
+// The Länder use these three steps only as preparations. The course without a Land
+// teaches the two vector steps in Sek I and the complex plane in the full LK.
 const MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS = [
   'b2fab23f-4b80-5f94-97a8-4e821a1bb642',
   '3b6fa042-af1e-5c48-a9d0-798a2ab876d0',
   'b954088f-edef-5009-b82e-02a2f05d3bc8',
 ]
+const [complexPlane, vectorLength, vectorAngle] = MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS
+const courseTargets = new Map<string, string[]>([
+  ['de-de-gym-seki-math', [vectorLength, vectorAngle]],
+  ['de-de-gym-sekii-math-gk', []],
+  ['de-de-gym-sekii-math-lk', [complexPlane]],
+  ['de-de-gym-math-gk', [vectorLength, vectorAngle]],
+  ['de-de-gym-math-lk', [complexPlane, vectorLength, vectorAngle]],
+])
 const mathAtlasSources = new Set(nationalAtlas.source.compositionViewSources?.map(source => source.path))
 const mathViewDirectory = 'curricula/DE/Gymnasium/composition-views/mathematik/'
 const mathViewFiles = await readdir(new URL(`../../${mathViewDirectory}`, import.meta.url))
@@ -1336,11 +1357,19 @@ for (const file of mathViewFiles.filter(name => name.endsWith('.view.json'))) {
   const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(
     view.rootNodes, canonicalGoalById, mathRootGoalIds,
   )
+  const targets = courseTargets.get(view.viewId)
+  if (targets) {
+    assert.ok(!mathAtlasSources.has(path), `${view.viewId} cannot supply Land applicability`)
+    assert.deepEqual(MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS.filter(id => targetGoalIds.has(id)), targets)
+    courseTargets.delete(view.viewId)
+    continue
+  }
   for (const id of MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS) {
     assert.ok(!targetGoalIds.has(id), `${id} is now a target of ${view.viewId}; review the atlas exception`)
     if (mathAtlasSources.has(path) && prerequisiteOnlyGoalIds.has(id)) preparedInAtlasSources.add(id)
   }
 }
+assert.equal(courseTargets.size, 0, 'all five views without a Land must be checked')
 for (const id of MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS) {
   assert.ok(curricularAtomicGoalIds.has(id), `${id} must remain an authoritative curricularAtomic goal`)
   assert.ok(preparedInAtlasSources.has(id), `${id} must have a preparation role in an atlas source view`)
@@ -1627,7 +1656,7 @@ const pilotBuildInput: GoalBookBuildInput = {
   compositionView: {
     viewId: 'pilot-goal-book-test',
     landscapeId: canonicalLandscape.landscapeId,
-    scope: { schoolForm: 'Gymnasium', stage: 'SekII' },
+    scope: { schoolForm: 'Gymnasium', stage: 'SekI' },
     rootNodes: [{
       kind: 'structure',
       id: 'pilot',
@@ -1730,6 +1759,19 @@ assert.equal(
   `archived 1.0 model must remain valid: ${JSON.stringify(validateLegacyBookModel.errors)}`,
 )
 assert.equal(validateBookModel(legacyBookModel), false, '1.1 schema must reject an archived 1.0 model')
+// Keep the original Sek II pilot and its orientation bound to the reviewed 1.0 edition.
+const legacyPilotBook = JSON.parse(await readFile(
+  new URL(`../../${LEGACY_PILOT_BOOK_MODEL_PATH}`, import.meta.url), 'utf8',
+)) as Pick<typeof sekIBook, 'book' | 'pages'>
+assert.equal(validateLegacyBookModel(legacyPilotBook), true)
+assert.equal(legacyPilotBook.book.scope.stage, 'SekII')
+assert.equal(legacyPilotBook.pages.length, 1)
+const [legacyPilotPage] = legacyPilotBook.pages
+assert.equal(legacyPilotPage.goalId, PILOT_GOAL_ID)
+assert.equal(legacyPilotPage.goalFingerprint, pilotPage.goalFingerprint)
+assert.deepEqual(legacyPilotPage.externalPrerequisites.map(({ goalId }) => goalId), [LEGACY_PILOT_PREREQUISITE_ID])
+assert.equal(legacyPilotPage.visualization?.originalDigest, sekIPilotPage.visualization?.originalDigest)
+assert.equal(legacyPilotPage.evidenceReview, null)
 for (const [label, model] of [
   ['SekI', sekIBook],
   ['SekII-GK', sekIIGkBook],

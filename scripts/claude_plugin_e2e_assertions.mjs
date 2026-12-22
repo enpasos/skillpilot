@@ -8,6 +8,12 @@ import { createHash } from 'node:crypto'
 
 export const SKILL_TOOL = 'Skill'
 export const READ_TOOL = 'Read'
+
+/** A read of the file in which the host stored an earlier, oversized connector result of this conversation. */
+export function readsStoredResult(event, tools) {
+  const path = event.input?.file_path
+  return typeof path === 'string' && tools.slice(0, tools.indexOf(event)).some(earlier => earlier.source === 'skillpilot' && earlier.storedResultPath === path)
+}
 export const CONTEXT = 'get_skillpilot_coach_context'
 export const MASTERY = 'set_skillpilot_mastery'
 export const MEMORY_PRACTICE = 'start_skillpilot_memory_practice'
@@ -263,7 +269,8 @@ export function evaluateScenario(scenario, run) {
     check('host-no-permission-denials', (run?.permissionDenials ?? []).length === 0, 'The host denied no tool call.')
     check('tools-known', tools.every(event => event.source === 'skillpilot' ? catalog.has(event.name) : [SKILL_TOOL, READ_TOOL].includes(event.name)), 'Every tool call names a candidate connector tool or the host skill loader.')
     const pluginDirectory = run?.pluginDirectory
-    check('host-read-inside-plugin', tools.filter(event => event.name === READ_TOOL).every(event => typeof event.input?.file_path === 'string' && typeof pluginDirectory === 'string' && event.input.file_path.startsWith(`${pluginDirectory}/`) && !event.input.file_path.includes('/../')), 'The host read only files of the plugin package.')
+    check('host-read-inside-plugin', tools.filter(event => event.name === READ_TOOL).every(event => typeof event.input?.file_path === 'string' && !event.input.file_path.includes('/../')
+      && ((typeof pluginDirectory === 'string' && event.input.file_path.startsWith(`${pluginDirectory}/`)) || readsStoredResult(event, tools))), 'The host read only files of the plugin package and connector results that it had stored itself.')
   }
 
   // Tool hygiene.

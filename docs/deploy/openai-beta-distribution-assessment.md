@@ -8,7 +8,7 @@ is `skillpilot-coach-v1` 1.1.16. The earlier public ChatGPT Git release is
 `skillpilot-coach-v1` 1.1.2. Its entry targets the retired versioned endpoint.
 The desktop beta package introduced the permanent identity `skillpilot-coach`
 in version 1.2.0; the beta version in the public Git marketplace has been
-1.2.2 since 29 November 2026. External testers can check the current beta version and
+1.2.3 since 21 December 2026. External testers can check the current beta version and
 install it in their own account using the [public installation guide](https://github.com/enpasos/skillpilot-chatgpt-marketplace#readme).
 Use a private upload for the first host check. On Windows,
 the client must offer **Add marketplace**. Work can provide the installation
@@ -198,6 +198,26 @@ comparison and the marketplace validator. Its seven install files have the
 package digest `c3e7a1f181573eeecc13bfd0917d643a643b4fe8e4fbea05907a2ffe0c2adf86`.
 Host acceptance of 1.2.2 is pending: no Desktop OAuth sign-in, tool call or
 learning flow has been recorded with this version.
+
+On 21 December 2026, on the Product Owner's explicit instruction, version
+**1.2.3** was published on the public marketplace's default branch. With
+AutoPilot on, the coach starts the goal SkillPilot chose in chat. A write the
+host did not run saves nothing, and the coach says so. Formulas stay readable
+in voice mode, and an orientation presents topic areas. Its backend has run on
+production since 8 December 2026. The plugin was exported from commit
+`5c0270477818`, which production has served since a deployment that day
+(build time 12:42 UTC). The commit served before it, `29c9163cd45c`, has the
+same plugin sources. The
+[marketplace release](https://github.com/enpasos/skillpilot-chatgpt-marketplace/pull/4)
+passed its [PR validation](https://github.com/enpasos/skillpilot-chatgpt-marketplace/actions/runs/50805264894)
+and was merged with a head-SHA guard at `cd3e1ab3825f70b59a2d3a5239180c7bae44ea9d`.
+The annotated tag `v1.2.3` points to that commit. The
+[default-branch validation](https://github.com/enpasos/skillpilot-chatgpt-marketplace/actions/runs/50809513309)
+and [v1.2.3 tag validation](https://github.com/enpasos/skillpilot-chatgpt-marketplace/actions/runs/50809650212)
+both passed. An anonymous fresh clone passed both the canonical export
+comparison and the marketplace validator. Its eight install files have the
+package digest `f04b547489a9a710f8b5e504197c6e68fba5a80be7494cb9753476af19ef9068`.
+Host acceptance of 1.2.3 is pending.
 
 ## Historical distribution assessment of 12 September 2026
 

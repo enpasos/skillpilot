@@ -1,6 +1,7 @@
 package com.skillpilot.backend.service.srs;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -16,8 +17,8 @@ import java.util.Set;
  * card that names a goal the rule took out and keeps no understanding goal among
  * the goals that count with the rule ({@code courseCountedGoalIds}): its counted
  * understanding goals all left, also when another one was outside the scope
- * before. Cards without understanding goals stay in the deck. No card state is
- * written for an exclusion.</p>
+ * before. Cards without understanding goals stay in the deck unless a reviewed scope
+ * requires an origin. Excluding a card leaves its stored state unchanged.</p>
  */
 public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalIds,
         Set<String> removedOriginGoalIds, Set<String> courseLeftGoalIds, Set<String> courseCountedGoalIds,
@@ -70,7 +71,11 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
     }
 
     public boolean countsCard(SrsCard card) {
-        if (card == null || !scope.includes(card)) return false;
+        return card != null && countsProjected(scope.project(card));
+    }
+
+    private boolean countsProjected(SrsCard card) {
+        if (!scope.includes(card)) return false;
         List<String> origins = card.understandingGoalIds();
         if (origins.isEmpty()) return true;
         if (removedOriginGoalIds.containsAll(origins)) return false;
@@ -81,13 +86,13 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
     /** Deck order is retained for practice, recall and the derived mastery outcome. */
     public List<SrsCard> countedCards(List<SrsCard> cards) {
         return scope == SrsCardScope.UNCHANGED && removedOriginGoalIds.isEmpty() && courseLeftGoalIds.isEmpty() ? cards
-                : cards.stream().filter(this::countsCard).toList();
+                : cards.stream().filter(Objects::nonNull).map(scope::project).filter(this::countsProjected).toList();
     }
 
     public boolean isReleased(SrsCard card) {
-        if (!countsCard(card)) {
-            return false;
-        }
+        if (card == null) return false;
+        card = scope.project(card);
+        if (!countsProjected(card)) return false;
         for (String goalId : card.understandingGoalIds()) {
             if (countedGoalIds.contains(goalId) && !passedGoalIds.contains(goalId)) {
                 return false;

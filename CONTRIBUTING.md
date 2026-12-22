@@ -27,14 +27,26 @@ You do not need Git for this. An issue is enough.
 
 ### Clone without pulling gigabytes
 
-The repository carries around 3 GB of generated learning-goal images plus a large history. A plain `git clone` transfers roughly 7 GB. Use a blobless, shallow clone instead:
+A complete checkout of the repository takes almost 50 GB on disk, mostly review evidence and images. Application development does not need them. This partial clone leaves them out. It transfers about 1.3 GB and takes 3 GB on disk:
 
 ```bash
-git clone --filter=blob:none --depth 1 https://github.com/enpasos/skillpilot.git
+git clone --filter=blob:none --depth 1 --no-checkout https://github.com/enpasos/skillpilot.git
 cd skillpilot
+git sparse-checkout set --no-cone '/*' \
+  '!/qa-artifacts/' \
+  '!/curricula/DE/Gymnasium/quality/goal-evidence/' \
+  '!/curricula/DE/Gymnasium/quality/goal-visualization-review/' \
+  '!/curricula/DE/Gymnasium/quality/goal-description-review/' \
+  '!/curricula/DE/Gymnasium/visualizations/' \
+  '!/app/public/assets/goal-visualizations/' \
+  '!/app/public/comics/' \
+  '!/curricula/US/MIT_OCW/18.06-aligned/comics/'
+git checkout
 ```
 
-Git then fetches file contents only when something actually needs them. If you later need full history for one path, `git fetch --unshallow` still works.
+With it you can start the frontend development server, type-check and bundle the frontend (`npx tsc -b && npx vite build` in `app/`) and compile the backend. Learning-goal images and comics are missing in the app.
+
+The production build (`npm run build`) and several curriculum checks, for example `npm run validate:graph`, read files that this clone leaves out. The CI of your pull request runs them on the complete repository. To run them yourself, add the files with `git sparse-checkout disable`; this downloads the remaining gigabytes.
 
 ### Toolchain
 

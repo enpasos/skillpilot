@@ -389,8 +389,8 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
         ...(viewUnit.openingGoalId !== undefined ? { openingGoalId: viewUnit.openingGoalId } : {}),
         ...(viewUnit.declaration ? {} : { presentsSingleGoalDirectly: true as const }) }
       : stage ? { key: stage.key, label: stage.label[language] }
-        : hesseCompatibility.has(id) ? { key: keyOf(goal), label: hesseCompatibility.get(id)!.label }
-          : { key: keyOf(goal), ...(material ? {} : { presentationGroup: true }) })
+        : hesseCompatibility.has(id) ? { key: keyOf(goal), label: hesseCompatibility.get(id)!.label, ...(material ? { materialBound: true as const } : {}) }
+          : { key: keyOf(goal), ...(material ? { materialBound: true as const } : { presentationGroup: true as const }) })
   }
   // A section unit names its child units by the keys they have in this map.
   const goalIdOfUnit = new Map([...viewUnits.values()].map(unit => [`${unit.viewId}\u0000${unit.id}`, unit.goalId]))
@@ -477,8 +477,10 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
       if (!hierarchy.scopeGoalIds(unit.id).length) continue
       // The declared parent passes on unchanged, so that the projection reports a cycle or a self-parent.
       const parent = unit.parentUnitId !== undefined && unitIds.has(unit.parentUnitId) ? unit.parentUnitId : undefined
+      const question = language === 'en' ? unit.promiseEn ?? unit.promise : unit.promise
       memberUnits.push({ key: keyOf(unit.id),
         label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds: ownGoals.get(unit.id)!,
+        ...(question ? { question } : {}),
         withAssessments: (unit.coverageReviews?.length ?? 0) > 0,
         ...(parent !== undefined ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}),
         // The board of a course unit draws its modelled order; a unit of a partial unit layer keeps the present arrows.

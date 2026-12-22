@@ -8,7 +8,6 @@ import React, {
 import { Link, useLocation } from 'react-router-dom'
 import {
   AlertTriangle,
-  ArrowLeft,
   BookOpen,
   ChevronLeft,
   ChevronRight,
@@ -16,6 +15,7 @@ import {
   FlaskConical,
   Search,
 } from 'lucide-react'
+import { BackLink } from '../components/BackLink'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { InlineMathText } from '../components/InlineMathText'
@@ -66,7 +66,6 @@ import { goalBookFeedbackUrl } from '../utils/goalBookFeedback'
 
 const copy = {
   de: {
-    back: 'Zurück zur Startseite',
     eyebrow: 'LERNZIELBUCH · REVIEW-PILOT',
     titleFallback: 'Lernzielbuch',
     subtitleFallback: 'Gymnasium · Sekundarstufe I und II · Deutschland',
@@ -160,13 +159,14 @@ const copy = {
     task: 'Aufgabe',
     coveredGoals: 'Geprüfte Lernziele',
     linkedPassages: 'Vorlesungsabschnitte',
+    ideaComic: 'Ideen-Comic',
+    comicSheet: 'Blatt zum Ausdrucken (PDF · CC BY 4.0)',
     finalReview: 'Schlussrückblick',
     reviewAndPractice: 'Wiederholung und Übung',
     pageShort: 'S.',
     materialLanguage: (language: string) => ({ de: 'deutsch', en: 'englisch' } as Record<string, string>)[language] ?? language,
   },
   en: {
-    back: 'Back to home',
     eyebrow: 'LEARNING GOAL BOOK · REVIEW PILOT',
     titleFallback: 'Learning goal book',
     subtitleFallback: 'Gymnasium · lower and upper secondary · Germany',
@@ -260,6 +260,8 @@ const copy = {
     task: 'Task',
     coveredGoals: 'Learning goals this assessment covers',
     linkedPassages: 'Linked lecture passages',
+    ideaComic: 'Idea comic',
+    comicSheet: 'Printable sheet (PDF · CC BY 4.0)',
     finalReview: 'Final review',
     reviewAndPractice: 'Review and practice',
     pageShort: 'p.',
@@ -681,6 +683,17 @@ const GoalPage: React.FC<{
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {page.comic && (
+        <section data-testid="goal-book-comic" className="mt-6">
+          <h3 className="text-lg font-semibold text-text-primary">{materialHeading(c.ideaComic, [page.comic], model.book.locale, language, c)}</h3>
+          <p className="mt-2 text-sm text-text-primary">
+            <a href={page.comic.url} rel="noreferrer noopener" className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300"><MathText text={page.comic.title} /></a>
+            <span className="text-text-secondary"> · </span>
+            <a href={page.comic.sheetUrl} rel="noreferrer noopener" className="text-sky-700 underline underline-offset-2 dark:text-sky-300">{c.comicSheet}</a>
+          </p>
         </section>
       )}
 
@@ -1194,10 +1207,7 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
       </a>
       <header className="border-b border-border-color bg-white/75 backdrop-blur dark:bg-slate-950/75">
         <div className="mx-auto flex max-w-[110rem] items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-text-secondary transition hover:text-sky-600">
-            <ArrowLeft size={18} aria-hidden="true" />
-            {c.back}
-          </Link>
+          <BackLink route="/lernzielbuch" />
           <div className="flex items-center gap-3">
             <LanguageToggle />
             <ThemeToggle />

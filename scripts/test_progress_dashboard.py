@@ -176,6 +176,51 @@ class Counting(unittest.TestCase):
         self.assertEqual(dashboard.beyond_course(sections, goals, lookup, True), {"after"})
         self.assertEqual(dashboard.beyond_course(sections, goals, lookup, False), {"both", "built", "after"})
 
+    def test_national_course_keeps_only_the_reviewed_goal_and_its_own_complete_closing(self):
+        goals = catalog(a="goal", legacy="goal", closing=["legacy", "a"], old=["legacy"], after=[])
+        goals["legacy"]["tags"] = ["LK"]
+        task = goals["closing"]
+        task.update(nodeKind="exam", requires=["legacy"])
+        task["examData"]["reviewStatus"] = "released"
+        goals["old"]["requires"], goals["after"]["requires"] = ["legacy"], ["closing"]
+        prep, = entries("prep", projectionRole="prerequisiteOnly")
+        rows = [{"landscapeId": "p", "courseProfile": "GK", "views": {"SekII": "national"},
+                 "blockByGoal": {"legacy": "block"}}]
+        scope = {"stage": "SekII", "courseProfile": "GK", "schoolForm": "Gymnasium"}
+        good = [*entries("a", "legacy"), prep, *entries("closing")]
+
+        def project(children=good, block="block", reviews=rows, **fields):
+            view = {"landscapeId": "p", "viewId": "national", "scope": scope, **fields,
+                    "rootNodes": [structure(block, *children), structure("other", *entries("old", "after"))]}
+            sections = dashboard.sections_of(view, goals, national_targets=reviews)
+            excluded = dashboard.tasks_outside_course(goals, goals, sections.root.offered)
+            return "legacy" in sections[0].own, excluded, dashboard.beyond_course(sections, goals, course_rule=True)
+
+        self.assertEqual(project(), (True, {"old", "after"}, set()))
+        blocked = {"closing", "old", "after"}
+        for change in (dict(reviews=()), dict(block="old"), dict(landscapeId="other"), dict(viewId="other"),
+                       dict(scope={**scope, "jurisdiction": "DE-HE"}), dict(scope={**scope, "stage": "CrossStage"}),
+                       dict(scope={**scope, "schoolForm": "other"}), dict(reviews=[{**rows[0], "courseProfile": "LK"}]),
+                       dict(children=[good[0], {**good[1], "projectionRole": "prerequisiteOnly"}, *good[2:]]),
+                       dict(children=[good[0], {**good[1], "kind": "canonicalSubtree"}, *good[2:]])):
+            with self.subTest(change=change):
+                self.assertEqual(project(**change)[:2], (False, blocked))
+        for children in (good[:-1], list(reversed(good)), [prep, *good], [good[0], *good], [structure("x"), *good],
+                         [{**prep, "projectionRole": "bad"}, *entries("a", "legacy", "closing")],
+                         entries("legacy", "old", "closing")):
+            with self.subTest(children=children):
+                self.assertEqual(project(children)[:2], (True, blocked))
+        for fields in (dict(nodeKind=None), dict(requires=["legacy", "legacy"]), dict(requires=["legacy", "old"]),
+                       dict(examData={"coveredGoalIds": ["legacy"], "reviewStatus": "released"}),
+                       dict(examData={"coveredGoalIds": ["a", "legacy", "a"], "reviewStatus": "released"}),
+                       dict(examData={"coveredGoalIds": ["a", "legacy"], "reviewStatus": "draft"})):
+            with self.subTest(fields=fields), patch.dict(task, fields):
+                self.assertEqual(project()[:2], (True, blocked))
+        for fields in (dict(release={"courseLevel": "LK"}), dict(nodeKind="memory"), dict(semanticKind="orientation"),
+                       dict(tags=["LK", "motivation"]), dict(type="cluster"), dict(semanticKind="assessment")):
+            with self.subTest(fields=fields), patch.dict(goals["legacy"], fields):
+                self.assertEqual(project()[:2], (False, blocked))
+
     def test_a_requirement_of_another_subject_is_read_in_its_own_catalog(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", task=[])
         maths = {"m1": {"id": "m1", "contains": ["m2"]}, "m2": {"id": "m2", "tags": ["LK"], "requires": ["m3"]},
@@ -252,6 +297,22 @@ class Counting(unittest.TestCase):
         self.assertEqual(outcome, {"opened": ("staysNoExaminedGoal", None), "mixed": ("moves", "a"),
                                    "split": ("staysNoCommonUnit", None)})
         self.assertEqual({s.id: s.own for s in sections}["exercises"], {"opened", "split"})
+
+    def test_review_in_the_national_course_keeps_its_place_in_q4(self):
+        goals = catalog(g="goal", exam=[])
+        goals["exam"]["requires"] = ["g"]
+        for subject, group in (("math", "math-abitur"), ("physics", "physics-q4-review")):
+            def place(view_id, term):
+                roots = structure("root", structure("block", *entries("g")),
+                                  structure(term, structure(group, *entries("exam"))))
+                sections = dashboard.sections_of({"viewId": view_id, "rootNodes": [roots]}, goals)
+                return dashboard.place_tasks(sections, goals)["exam"]
+
+            q4 = subject + "-q4"
+            national = "de-de-gym-sekii-" + subject + "-gk"
+            self.assertEqual(place(national, q4), ("stays", group))
+            self.assertEqual(place(national, subject + "-extensions"), ("moves", "block"))
+            self.assertEqual(place("regional", q4), ("moves", "block"))
 
     def test_a_declared_unit_takes_no_moved_task(self):
         goals = catalog(g1="goal", g2="goal", one=[])
@@ -457,6 +518,18 @@ class Counting(unittest.TestCase):
         config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
         counts = dashboard.measure_subject(config, store.files, store, "rule.md")
         self.assertEqual(counts["DE-HE/all"]["sources"], [1, 3])  # g1 is named; g2 only through its cluster
+
+    def test_only_missing_coverage_falls_back_to_prerequisites(self):
+        goals = catalog(g1="goal", g2="goal", task=[])
+        goals["task"].update(nodeKind="exam", requires=["g1", "g2"])
+        root = structure("root", *entries("g1", "g2", "task"))
+        counts, _ = count(goals, root)
+        self.assertEqual(counts["closing"], [0, 2])
+        self.assertEqual(counts["tasked"], [1, 1])
+        goals["task"]["examData"]["coveredGoalIds"] = ["g1"]
+        self.assertEqual(count(goals, root)[0]["closing"], [1, 2])
+        del goals["task"]["examData"]["coveredGoalIds"]
+        self.assertEqual(count(goals, root)[0]["closing"], [2, 2])
 
     def test_a_closing_task_counts_only_inside_its_unit_or_the_one_above(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", near=["g1"], above=["g2"], far=["g3"])

@@ -95,8 +95,8 @@
 .lum-flow--entering { opacity: .55; pointer-events: none; }
 /* The surface takes the keyboard focus after a level change; a frame around the whole board says nothing. */
 .lum-flow:focus { outline: none; }
-/* One size for every box, NODE_WIDTH × NODE_HEIGHT in layoutTypes.ts: three title lines and the meta line. */
-.lum-node { position: relative; width: 220px; height: 88px; display: flex; align-items: stretch; border: 1px solid var(--lum-node-line); border-left: 3px solid #7897b1; border-radius: 5px; background: var(--lum-surface); transition: opacity 120ms, border-color 120ms; }
+/* Every box of a board has the size the layout gave it, see boxSize.ts. */
+.lum-node { position: relative; width: 100%; height: 100%; display: flex; align-items: stretch; border: 1px solid var(--lum-node-line); border-left: 3px solid #7897b1; border-radius: 5px; background: var(--lum-surface); transition: opacity 120ms, border-color 120ms; }
 .lum-node:hover { border-color: var(--lum-node-hover); }
 .lum-node.is-focused { border-color: var(--lum-node-focus); box-shadow: 0 0 0 1px var(--lum-node-focus); background: var(--lum-node-focus-bg); }
 .lum-node.is-related { border-color: var(--lum-node-related); }
@@ -118,8 +118,9 @@
 .lum-node-icon { flex-shrink: 0; }
 /* A title with a tall formula (a matrix) may also use the button's vertical padding (2 × 8px), then it gives way at its bottom: the meta line stays in the box. */
 .lum-node-copy { display: flex; min-width: 0; max-height: calc(100% + 16px); flex-direction: column; gap: 4px; }
-.lum-node-copy > strong { font-size: 12px; line-height: 1.3; font-weight: 550; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 13 5 6; }
+.lum-node-copy > strong { font-size: 12px; line-height: 1.3; font-weight: 550; display: -webkit-box; -webkit-line-clamp: var(--lum-title-lines, 3); -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 13 5 6; }
 .lum-node-meta { flex-shrink: 0; font-size: 9px; line-height: 1.35; color: var(--lum-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lum-node-comic { display: inline-block; vertical-align: -2px; margin-right: 4px; color: var(--lum-meta); }
 .lum-node-open { flex-shrink: 0; align-self: center; display: grid; place-items: center; width: 21px; height: 40px; border: 0; background: none; color: var(--lum-faint) !important; border-radius: 3px; padding: 0; }
 .lum-node-open:hover { color: var(--lum-edge-highlight) !important; background: var(--lum-hover); }
 .lum-node--motivation, .lum-node[data-unit-entry] { border-left-color: #bd9c62; }
@@ -128,13 +129,15 @@
 .lum-node[data-focus-region="outside"]:not(.is-focused):not(.is-related):not(:hover) { border-left-color: var(--lum-node-line); }
 /* Unit map: preparation goals and the order legend. */
 .lum-node-tag { position: absolute; top: -8px; right: 8px; padding: 0 5px; border: 1px solid var(--lum-tag-line); border-radius: 3px; background: var(--lum-tag-bg); color: var(--lum-tag-ink); font-size: 9px; line-height: 14px; white-space: nowrap; }
+/* A course box that names its subject and kind of course may take more lines than the usual one-line meta. */
+.lum-node[data-classified] .lum-node-meta { white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 .lum-location-bar--toolbar { flex-wrap: wrap; }
 .lum-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-left: auto; font-size: 11px; color: var(--lum-meta); }
 .lum-order-legend { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; color: var(--lum-meta); font-size: 10px; pointer-events: auto; }
 .lum-order-legend > span { display: inline-flex; align-items: center; gap: 5px; }
 .lum-legend-line { display: inline-block; width: 20px; height: 0; border-top: 1.5px solid var(--lum-edge-declared); }
 .lum-legend-arrow { flex-shrink: 0; color: var(--lum-edge-declared); }
-.lum-legend-line--derived { border-top: 1.2px dashed var(--lum-edge); }
+.lum-legend-arrow--derived { color: var(--lum-edge); }
 .lum-legend-line--backward { border-top: 2px dotted var(--lum-edge-backward); }
 .lum-legend-backward { color: var(--lum-backward-ink); font-weight: 600; }
 /* A selected goal's connections to other units: two rails at the edges of the board, two rows above the footer at phone width. */
@@ -174,6 +177,12 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 .lum-sheet-error { margin: 0 6px; font-size: 11px; color: #9a5d5d; }
 .lum-control-divider { height: 15px; width: 1px; background: var(--lum-line); margin: 0 3px; }
 /* Keep both the controls and the interactive overview outside the pannable drawing. */
+/* The big question of a course unit stands in a row of its own, so that it never covers a box. Below the top level
+   the button to the level above stands in the same row (212 px wide and 16 px from the edge). */
+.lum-question { flex-shrink: 0; margin: 0; padding: 12px 48px 6px; text-align: center; text-wrap: balance; font-size: 19px; line-height: 1.35; }
+.lum-question--below-top { min-height: 52px; padding-inline: 244px; }
+/* A formula of the question stays on one line. */
+.lum-question .katex { white-space: nowrap; }
 .lum-map-bottom-bar { display: flex; align-items: center; gap: 12px; padding: 3px 20px 4px; flex-shrink: 0; }
 .lum-map-footer { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1px 18px; pointer-events: none; }
 .lum-map-hint { color: var(--lum-faint); font-size: 10px; pointer-events: auto; }
@@ -207,12 +216,12 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   .lum-map-summary h1 { font-size: 12px; }
   .lum-map-summary > span { font-size: 9px; }
   .lum-workspace { flex-direction: column; }
-  .lum-map-bottom-bar { gap: 5px 8px; padding: 3px 8px 4px; }
-  .lum-map-footer { gap: 1px 6px; }
+  /* Beside the controls the hint keeps at most two lines; with less room it moves below them. */
+  .lum-map-bottom-bar { flex-wrap: wrap; gap: 5px 8px; padding: 3px 8px 4px; }
+  .lum-map-footer { min-width: 72px; gap: 1px 6px; }
   .lum-map-hint { font-size: 8px; }
   .lum-map-hint > .lum-map-hint-wheel { display: none; }
-  /* NARROW_NODE_SIZE in layoutTypes.ts. */
-  .lum-node { width: 272px; height: 78px; }
+  .lum-question, .lum-question--below-top { min-height: 0; padding: 8px 12px 4px; font-size: 15px; }
   .lum-connections--rows .lum-rail-copy > small { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
   .lum-order-legend { gap: 2px 8px; font-size: 8.5px; }
   /* The legend already says how the arrows read; both lines do not fit beside the overview map. */

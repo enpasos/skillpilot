@@ -34,6 +34,8 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
         var stored = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, subject).orElseThrow();
         stored.setBlocksJson(mapper.writeValueAsString(captured));
         stored.setScopeFingerprint(capture.required("scopeFingerprint").asText());
+        // Replay the pre-migration row. A plan created today instead carries an empty list.
+        stored.setNationalCourseHistory(null);
         storedPlans.saveAndFlush(stored);
         // Replay the general focus saved with the original section.
         focus.deleteAll(focus.findByLearner_SkillpilotId(learnerId));

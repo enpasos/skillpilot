@@ -2,7 +2,10 @@ import type { UiGoal } from '../goalTypes'
 import { normalizeDurationModel } from './durationModel'
 import { normalizeJurisdictionCode } from './jurisdictionMetadata'
 
+// Only the selected view may supply this fact. It never becomes a catalog tag or a serialized claim.
+export const NATIONAL_COURSE_TARGET = Symbol('nationalCourseTarget')
 type FilterableGoal = Pick<UiGoal, 'tags' | 'applicability' | 'personalCurriculumProjection'>
+  & { [NATIONAL_COURSE_TARGET]?: string }
 type FilterDimension = 'courseProfile' | 'durationModel' | 'jurisdiction' | 'generic'
 
 const COURSE_FILTER_VALUES = new Set(['GK', 'LK', 'GK+LK'])
@@ -131,6 +134,7 @@ export const goalMatchesFilter = (goal: FilterableGoal, filterId?: string): bool
   const dimension = inferFilterDimension(normalizedFilterId)
 
   if (dimension === 'courseProfile') {
+    if (goal[NATIONAL_COURSE_TARGET] === normalizedFilterId) return true
     const explicitCourseValues = getExplicitCourseValues(goal)
     if (explicitCourseValues.size === 0) return true
     if (normalizedFilterId === 'GK+LK') {
@@ -172,5 +176,8 @@ export const goalMatchesFilters = (
     return true
   }
 
-  return effectiveFilters.every((filterId) => goalMatchesFilter(goal, filterId))
+  // A compatibility check may apply a Land's filters to a national view.
+  const source = goal[NATIONAL_COURSE_TARGET] && effectiveFilters.some(id => normalizeJurisdictionCode(id))
+    ? { ...goal, [NATIONAL_COURSE_TARGET]: undefined } : goal
+  return effectiveFilters.every((filterId) => goalMatchesFilter(source, filterId))
 }

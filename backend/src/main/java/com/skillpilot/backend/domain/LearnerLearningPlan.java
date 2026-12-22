@@ -61,6 +61,9 @@ public class LearnerLearningPlan {
     @Column(name = "blocks_json", nullable = false, columnDefinition = "TEXT")
     private String blocksJson;
 
+    @Column(name = "national_course_history", columnDefinition = "TEXT")
+    private String nationalCourseHistory;
+
     @Column(name = "captured_at", nullable = false)
     private Instant capturedAt;
 
@@ -134,6 +137,14 @@ public class LearnerLearningPlan {
 
     public void setBlocksJson(String blocksJson) {
         this.blocksJson = blocksJson;
+    }
+
+    public String getNationalCourseHistory() {
+        return nationalCourseHistory;
+    }
+
+    public void setNationalCourseHistory(String nationalCourseHistory) {
+        this.nationalCourseHistory = nationalCourseHistory;
     }
 
     public Instant getCapturedAt() {

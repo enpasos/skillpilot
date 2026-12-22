@@ -588,7 +588,7 @@ try {
     if (mobile) await progress.tap()
     else await progress.click()
     await tooltip.waitFor({ state: 'visible' })
-    await tree.getByText('Meine Lernziele', { exact: true }).click()
+    await tree.getByText('Gliederung', { exact: true }).click()
     await tooltip.waitFor({ state: 'detached' })
     assert.equal(await h.page.locator('[data-fixture-selected-goal]').getAttribute('data-fixture-selected-goal'), 'math-upper',
       'hover, focus, click and touch on progress never select the cluster')
@@ -782,7 +782,7 @@ try {
     if (mobile) await waiver.tap()
     else await waiver.hover()
     await tooltip.waitFor({ state: 'visible' })
-    await h.page.locator('#learner-goal-sidebar').getByText('Meine Lernziele', { exact: true }).click()
+    await h.page.locator('#learner-goal-sidebar').getByText('Gliederung', { exact: true }).click()
     await tooltip.waitFor({ state: 'detached' })
     if (mobile) await h.page.getByRole('button', { name: 'Lernzielmenü schließen', exact: true }).click()
     await card.getByRole('button', { name: 'Im Lernzielbaum anzeigen: Skalarprodukt prüfen', exact: true }).click()

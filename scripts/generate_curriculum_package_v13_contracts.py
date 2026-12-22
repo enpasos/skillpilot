@@ -32,6 +32,9 @@ PUBLICATION_PROFILE_20261211_DERIVATIVE = ROOT / source_verification.V13_CANDIDA
 PUBLICATION_PROFILE_20261212_TANGENT = ROOT / source_verification.V13_CANDIDATE_20261212_TANGENT.profile_path
 PUBLICATION_PROFILE_20261212_COMPLEX = ROOT / source_verification.V13_CANDIDATE_20261212_COMPLEX.profile_path
 PUBLICATION_PROFILE_20261213_CISTERN = ROOT / source_verification.V13_CANDIDATE_20261213_CISTERN.profile_path
+PUBLICATION_PROFILE_20261214_MATRIX = ROOT / source_verification.V13_CANDIDATE_20261214_MATRIX.profile_path
+PUBLICATION_PROFILE_20261216_PATH_A = ROOT / source_verification.V13_CANDIDATE_20261216_PATH_A.profile_path
+PUBLICATION_PROFILE_20261217_COURSE_MAP = ROOT / source_verification.V13_CANDIDATE_20261217_COURSE_MAP.profile_path
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -48,6 +51,22 @@ V2_ASSESSMENT_SOURCES = (
     "data/assessment-sources/cistern-20261213-v1/author-assessment.json",
     "data/assessment-sources/complex-core-20261214-v1/author-assessment.json",
     "data/assessment-sources/complex-matrix-20261214-v1/author-assessment.json",
+    "data/assessment-sources/bright-pulse-20261216-v1/author-assessment.json",
+    "data/assessment-sources/fading-glow-20261216-v1/author-assessment.json",
+    "data/assessment-sources/fountain-20261216-v1/author-assessment.json",
+    "data/assessment-sources/mill-20261216-v1/author-assessment.json",
+    "data/assessment-sources/pellet-store-20261216-v1/author-assessment.json",
+    "data/assessment-sources/polynomial-rules-20261216-v1/author-assessment.json",
+    "data/assessment-sources/print-head-20261216-v3/author-assessment.json",
+    "data/assessment-sources/slope-graphs-20261216-v1/author-assessment.json",
+    "data/assessment-sources/tank-rate-20261216-v1/author-assessment.json",
+    "data/assessment-sources/weighing-20261216-v1/author-assessment.json",
+    "data/assessment-sources/harmonic-steps-20261217-v1/author-assessment.json",
+    "data/assessment-sources/colour-patterns-20261218-v5/author-assessment.json",
+    "data/assessment-sources/game-spread-20261218-v9/author-assessment.json",
+    "data/assessment-sources/harbour-raffle-20261218-v5/author-assessment.json",
+    "data/assessment-sources/late-packets-20261218-v7/author-assessment.json",
+    "data/assessment-sources/seedling-trays-20261218-v7/author-assessment.json",
 )
 PUBLICATION_EXTREMUM_SUCCESSIONS = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/math-extremum-p1-AM/successions.actual.json"
@@ -531,17 +550,52 @@ def publication_evidence_20261213_cistern_profile() -> dict:
     )
 
 
-def publication_evidence_profile() -> dict:
+def publication_evidence_20261214_matrix_profile() -> dict:
     predecessor = publication_evidence_20261213_cistern_profile()
     if PUBLICATION_PROFILE_20261213_CISTERN.read_bytes() != raw(predecessor):
         raise ValueError("Immutable 13 December cistern publication profile differs from its derivation")
     folder = ROOT / "curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-complex-v1/recall-and-atomicity"
     successions = folder / "successions.actual.json"
     successor = apply_review_successions(
-        predecessor, successions, PUBLICATION_PROFILE_ID, "1.3.13", advance_cards=True,
+        predecessor, successions, source_verification.V13_CANDIDATE_20261214_MATRIX.profile_id, "1.3.13", advance_cards=True,
     )
     return apply_quality_count_record(
         successor, PUBLICATION_PROFILE_20261213_CISTERN, successions,
+        folder / "package-publication-quality-counts.actual.json", PUBLICATION_PROFILE_20261214_MATRIX,
+    )
+
+
+def publication_evidence_20261216_path_a_profile() -> dict:
+    predecessor = publication_evidence_20261214_matrix_profile()
+    if PUBLICATION_PROFILE_20261214_MATRIX.read_bytes() != raw(predecessor):
+        raise ValueError("Immutable 14 December matrix publication profile differs from its derivation")
+    folder = ROOT / "curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-path-a-v1/recall-and-atomicity/math"
+    return apply_review_successions(
+        predecessor, folder / "successions.actual.json", source_verification.V13_CANDIDATE_20261216_PATH_A.profile_id, "1.3.14", advance_cards=True,
+    )
+
+
+def publication_evidence_20261217_course_map_profile() -> dict:
+    predecessor = publication_evidence_20261216_path_a_profile()
+    if PUBLICATION_PROFILE_20261216_PATH_A.read_bytes() != raw(predecessor):
+        raise ValueError("Immutable 16 December path A publication profile differs from its derivation")
+    folder = ROOT / "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-20261217-v1/voraussetzungen/mathematik/recall-and-atomicity"
+    return apply_review_successions(
+        predecessor, folder / "successions.actual.json", source_verification.V13_CANDIDATE_20261217_COURSE_MAP.profile_id, "1.3.15",
+    )
+
+
+def publication_evidence_profile() -> dict:
+    predecessor = publication_evidence_20261217_course_map_profile()
+    if PUBLICATION_PROFILE_20261217_COURSE_MAP.read_bytes() != raw(predecessor):
+        raise ValueError("Immutable 17 December course map publication profile differs from its derivation")
+    folder = ROOT / "curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/recall-and-atomicity"
+    successions = folder / "successions.actual.json"
+    successor = apply_review_successions(
+        predecessor, successions, PUBLICATION_PROFILE_ID, "1.3.16", advance_cards=True,
+    )
+    return apply_quality_count_record(
+        successor, PUBLICATION_PROFILE_20261217_COURSE_MAP, successions,
         folder / "package-publication-quality-counts.actual.json", PUBLICATION_PROFILE,
     )
 
@@ -614,6 +668,7 @@ def renderer_review_schema(previous: dict) -> dict:
         override = copy.deepcopy(structured_source)
         override["properties"]["pathPrefix"] = {"const": path}
         overrides.append(override)
+    schema["properties"]["pathClassificationOverrides"]["maxItems"] = len(overrides)
     return schema
 
 
@@ -720,6 +775,9 @@ def generated() -> dict[Path, bytes]:
     result[PUBLICATION_PROFILE_20261212_TANGENT] = raw(publication_evidence_20261212_tangent_profile())
     result[PUBLICATION_PROFILE_20261212_COMPLEX] = raw(publication_evidence_20261212_complex_profile())
     result[PUBLICATION_PROFILE_20261213_CISTERN] = raw(publication_evidence_20261213_cistern_profile())
+    result[PUBLICATION_PROFILE_20261214_MATRIX] = raw(publication_evidence_20261214_matrix_profile())
+    result[PUBLICATION_PROFILE_20261216_PATH_A] = raw(publication_evidence_20261216_path_a_profile())
+    result[PUBLICATION_PROFILE_20261217_COURSE_MAP] = raw(publication_evidence_20261217_course_map_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
     result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
     result[source_verification.V13_CANDIDATE_20261202.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261202))
@@ -734,6 +792,9 @@ def generated() -> dict[Path, bytes]:
     result[source_verification.V13_CANDIDATE_20261212_TANGENT.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261212_TANGENT))
     result[source_verification.V13_CANDIDATE_20261212_COMPLEX.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261212_COMPLEX))
     result[source_verification.V13_CANDIDATE_20261213_CISTERN.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261213_CISTERN))
+    result[source_verification.V13_CANDIDATE_20261214_MATRIX.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261214_MATRIX))
+    result[source_verification.V13_CANDIDATE_20261216_PATH_A.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261216_PATH_A))
+    result[source_verification.V13_CANDIDATE_20261217_COURSE_MAP.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261217_COURSE_MAP))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)

@@ -1,9 +1,10 @@
+import { midpoint, midpointTask, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, type NationalCourse } from './lib/nationalCourseEndpoints'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { normalizeCanonicalLandscape } from '../src/utils/authoring/canonicalAuthoring'
-import { compileCompositionView, normalizeCompositionView, type CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
+import { collectCompositionProjectionRoleGoalIds, compileCompositionView, normalizeCompositionView, type CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 import {
   collectCanonicalMathSek1AssessmentCollectionFindings,
   collectCanonicalMathSek1ReviewedExamRouteFindings,
@@ -152,7 +153,7 @@ console.log('Canonical Mathematics Sek-I reviewed exam-route regression tests pa
 // Real materialized J9/J10 collections retain their authored source identity.
 // Check the actual preview and every applicable endpoint, not a folder label.
 const materializedScopes: Array<[string, string[]]> = [
-  ['de-de-seki', ['10']], ['de-hb-gk', ['10']], ['de-hb-lk', ['10']],
+  ['de-de-seki', ['9', '10']], ['de-hb-gk', ['10']], ['de-hb-lk', ['10']],
   ['de-sh-gk', ['9', '10']], ['de-sh-lk', ['9', '10']],
   ['de-sh-gk-g8', ['9']], ['de-sh-lk-g8', ['9']], ['de-sh-seki-g8', ['9']],
   ['de-sh-gk-g9', ['9', '10']], ['de-sh-lk-g9', ['9', '10']], ['de-sh-seki-g9', ['9', '10']],
@@ -182,6 +183,14 @@ for (const [name, years] of materializedScopes) {
   const visitNodes = (nodes: CompositionViewNode[], action: (node: CompositionViewNode) => void): void => {
     for (const node of nodes) { action(node); if (node.kind === 'structure') visitNodes(node.children, action) }
   }
+  const tooEarly = structuredClone(view)
+  tooEarly.rootNodes.push({ kind: 'goalEntry', goalId: midpoint })
+  assert(evaluate(tooEarly).some(finding => finding.code === 'CPV-211' && finding.goalId === materializedFolderIds['9']),
+    'An early spatial midpoint demands its entire source exam in the same scope.')
+  const missingInLand = structuredClone(view)
+  missingInLand.scope.jurisdiction = 'DE-BW'
+  assert(evaluate(missingInLand).some(finding => finding.code === 'CPV-211' && finding.goalId === materializedFolderIds['9']),
+    'A national placement never changes the Baden-Württemberg assessment obligation.')
   const noBinding = structuredClone(view)
   visitNodes(noBinding.rootNodes, (node) => { if (node.canonicalSourceGoalId === folderId) delete node.canonicalSourceGoalId })
   assert(evaluate(noBinding).some((finding) => finding.code === 'CPV-211'),
@@ -207,4 +216,44 @@ for (const [name, years] of materializedScopes) {
   assert(evaluate(missingTask).some((finding) => finding.code === 'CPV-211' && finding.message.includes('Aufgabenknoten')),
     'Removing a required real task must still fail even though its source-bound collection remains.')
 }
-console.log('Materialized assessment collections passed: 16 real J9/J10 collections in 11 views, explicit source binding and missing-task negative checks.')
+console.log('Materialized assessment collections passed: 17 real J9/J10 collections in 11 views, explicit source binding and missing-task negative checks.')
+
+// Both national courses must keep the original spatial-midpoint assessment in E2.
+// Removing it from just one view or placing it in E1 fails independently.
+const plan = JSON.parse(readFileSync(resolve(process.cwd(),
+  '../scripts/config/canonical-course-mathematik.json'), 'utf8')) as NationalCourse
+const byId = new Map(currentLandscape.goals.map(goal => [goal.id, goal]))
+const plans = new Map([...nationalCourseViewIds('mathematik')].map(([viewId, key]) => [
+  viewId, nationalCourseTargets('mathematik', plan, key, new Set(byId.keys())),
+]))
+const scheduled = new Set([...plans.values()].flatMap(ids => [...ids.keys()]))
+for (const key of ['gk', 'lk', 'sekii-gk', 'sekii-lk']) {
+  const view = normalizeCompositionView(JSON.parse(readFileSync(resolve(process.cwd(),
+    `../curricula/DE/Gymnasium/composition-views/mathematik/de-de-${key}.view.json`), 'utf8')))
+  const check = () => nationalCoursePlacementIssues(view, key, plan, plans.get(view.viewId)!,
+    collectCompositionProjectionRoleGoalIds(view.rootNodes, byId).targetGoalIds, scheduled)
+  assert.deepEqual(check(), [])
+  const children = (nodes: CompositionViewNode[], id: string): CompositionViewNode[] | undefined => {
+    for (const node of nodes) {
+      if (node.kind !== 'structure') continue
+      if (node.id === id) return node.children
+      const result = children(node.children, id)
+      if (result) return result
+    }
+  }
+  // The LK deck spans several blocks inside the complex numbers folder.
+  const complexDeck = '1eb0b286-2dac-5164-8d39-cd36c5704bc4'
+  const complexNumbers = children(view.rootNodes, '85b537b7-7dc6-59d3-ad44-b7300580a27f') ?? []
+  const direct = complexNumbers.filter(node => node.kind === 'goalEntry' && node.goalId === complexDeck
+    && node.projectionRole !== 'prerequisiteOnly')
+  assert.equal(direct.length, key.endsWith('lk') ? 1 : 0, view.viewId)
+  assert.equal(collectCompositionProjectionRoleGoalIds(view.rootNodes, byId).targetGoalIds.has(complexDeck),
+    key.endsWith('lk'), view.viewId)
+  const tasks = children(view.rootNodes, 'math-e2-practice')!
+  const index = tasks.findIndex(node => node.kind === 'goalEntry' && node.goalId === midpointTask)
+  assert(index >= 0)
+  const [removed] = tasks.splice(index, 1)
+  assert(check().some(detail => detail.includes('Missing national target: ' + midpointTask)))
+  children(view.rootNodes, 'math-e1')!.push(removed)
+  assert(check().some(detail => detail.includes('Expected ' + midpointTask + ' in E2')))
+}

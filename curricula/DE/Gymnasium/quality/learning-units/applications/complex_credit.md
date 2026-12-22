@@ -1,5 +1,7 @@
 # Was können Lernende nach dem Abschluss zu komplexen Zahlen?
 
+**Ohne Landeswahl** gehören komplexe Zahlen zu den Erweiterungen des Leistungskurses. Dort gibt es beide Aufgaben und die Karten. Der Grundkurs kommt ohne diesen Stoff aus. In Ländern, die komplexe Zahlen schon im Grundkurs vorsehen, gilt der gemeinsame Abschluss auch dort.
+
 Wer die Gleichung $(z-3)^2=-16$ löst, findet zwei Punkte. Im selben Abschluss berechnet die lernende Person ein Produkt und einen Quotienten und erklärt an der Lage der Punkte, wie Drehung und Streckung zusammenwirken. Diese vier Leistungen zählen in beiden Kursen. Fehlt eine ganz, sind höchstens 12 von 16 Punkten möglich. Zum Bestehen braucht man 13.
 
 **Im Grundkurs** kann die Einheit damit ohne Matrizen abgeschlossen werden. Die frühere gemeinsame Prüfung verlangte auch Matrizen und fiel im Grundkurs deshalb ganz weg.

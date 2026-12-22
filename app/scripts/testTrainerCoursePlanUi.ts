@@ -6,6 +6,7 @@ import { chromium, type Browser, type Download, type Page } from 'playwright'
 import tailwindcss from '@tailwindcss/vite'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router-dom'
 
 import { startViteTestServer } from './viteTestServer'
 import { CURRENT_TERMS_VERSION } from '../src/utils/legalTermsVersion'
@@ -738,18 +739,18 @@ const appRoot = fileURLToPath(new URL('../', import.meta.url))
 for (const definition of GOAL_BOOK_PUBLICATION_REGISTRY) {
   const selectedGoal = convertLearningGoal(landscape.goals[2] as Parameters<typeof convertLearningGoal>[0], { landscapeId: definition.landscapeId })
   const outside = { ...selectedGoal, id: 'outside-current-course', title: 'OUTSIDE COURSE MUST NOT RENDER' }
-  const markup = renderToStaticMarkup(createElement(CoursePlanLearningBook, {
+  const markup = renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: ['/trainer/root?view=plan'] }, createElement(CoursePlanLearningBook, {
     goals: new Map([[selectedGoal.id, selectedGoal]]),
     options: [{ goal: outside, count: 1, totalCount: 1, atomicGoalIds: [outside.id] },
       { goal: selectedGoal, count: 1, totalCount: 1, atomicGoalIds: [selectedGoal.id] }],
     plannedGoalIds: new Set<string>(), language: definition.language, onPrepareGoal: () => { throw new Error('render cannot prepare or save a plan') },
-  }))
+  })))
   // A course in two languages links the edition of the interface language; an unlisted edition is never offered.
   const edition = goalBookDefinitionForLanguage(definition.landscapeId, definition.language)!
   assert(definition.listed === false ? edition.bookId !== definition.bookId : edition.bookId === definition.bookId,
     'the language lookup offers every listed edition and no unlisted one')
   assert(markup.includes(`${goalBookRoute(edition.bookId)}#goal-${selectedGoal.id}`), 'compatible ordinary atoms link to the exact registered public book route')
-  assert(markup.includes('rel="noopener noreferrer"'), 'public book links keep new-tab navigation isolated')
+  assert(!markup.includes('target="_blank"'), 'the public book opens in this tab and leads back to the course planning')
   assert(!markup.includes(outside.title), 'the authoritative goal map excludes a foreign picker option')
 }
 const trainerViewSource = await readFile(

@@ -21,6 +21,9 @@ PUBLIC_COMICS_DIR = PROJECT_ROOT / "app" / "public" / "comics"
 
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LANGUAGE = re.compile(r"^[a-z]{2}$")
+GOAL_ID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+# `/comics/katex` holds KaTeX's stylesheet and fonts for the formulas of the pages.
+RESERVED_COURSE_SLUGS = {"katex"}
 
 
 @dataclass(frozen=True)
@@ -107,6 +110,8 @@ def _check(comic_set: ComicSet) -> None:
     for slug in (comic_set.course_slug, comic_set.unit_slug):
         if not SLUG.match(slug) or LANGUAGE.match(slug):
             raise ValueError(f"{where}: '{slug}' is no valid course or unit slug")
+    if comic_set.course_slug in RESERVED_COURSE_SLUGS:
+        raise ValueError(f"{where}: '{comic_set.course_slug}' is reserved below /comics")
     languages = comic_set.languages
     if not languages or any(not LANGUAGE.match(lang) for lang in languages):
         raise ValueError(f"{where}: languages must be two-letter codes")
@@ -135,4 +140,23 @@ def load_comic_sets() -> list[ComicSet]:
     keys = [(s.course_slug, s.unit_slug) for s in sets]
     if len(keys) != len(set(keys)):
         raise ValueError("comic-sets.json names one course unit twice")
+    check_one_goal_per_comic(sets)
     return sets
+
+
+def check_one_goal_per_comic(sets: list[ComicSet]) -> None:
+    """A comic shows the idea of exactly one learning goal, and a goal has at most one comic.
+
+    The goal stays when a course is cut anew into building blocks, so its comic goes with it
+    into every view that holds the goal (Product Owner, 18 December 2026).
+    """
+    owners: dict[str, str] = {}
+    for comic_set in sets:
+        where = str(comic_set.manifest_path.relative_to(PROJECT_ROOT))
+        for comic in comic_set.comics:
+            goal_id = comic.get("goalId")
+            if not isinstance(goal_id, str) or not GOAL_ID.match(goal_id):
+                raise ValueError(f"{where}: '{comic['routeSlug']}' must name exactly one learning goal (goalId)")
+            if goal_id in owners:
+                raise ValueError(f"{where}: '{comic['routeSlug']}' names goal {goal_id}, which already has the comic {owners[goal_id]}")
+            owners[goal_id] = f"{comic_set.unit_path}/{comic['routeSlug']}"

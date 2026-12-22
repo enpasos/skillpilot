@@ -1,5 +1,9 @@
 # Part III quality card · Eigenvalues at work, the SVD and changes of basis
 
+This card describes the edition of 13 December 2026. Its integrating goals and exam form the building block *Connecting Part III* today; the [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of each unit of that edition.
+
+> Findings fix, 18 December 2026. The exam samples Markov and Fourier work and a compression error. Leaving them out costs at most one point. The worked solution now says that the squared error halves at each step. Each of the four declared passing performances keeps its ceiling of 16.75. [Scoring review, 18 December 2026](reviews/assessment-omissions.md#findings-fix--18-december-2026)
+
 > Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
 
 | Question | State on 30 November 2026 |

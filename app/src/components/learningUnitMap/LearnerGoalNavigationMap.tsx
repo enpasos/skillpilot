@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { MemoryCardOriginFields } from '../../utils/memoryCardOrigins'
+import { cardOriginGoalIds, type MemoryCardOriginFields } from '../../utils/memoryCardOrigins'
+import { selectPracticeCards } from '../../utils/flashcardPractice'
+import { getSrsFilterTagsForGoal } from '../../utils/srsTags'
 import type { UiGoal } from '../../goalTypes'
 import type { LearnerGoalNavigationMapProps } from '../../views/LearnerView'
 import { buildTreeCompletionProgressMap } from '../../utils/treeCompletionProgress'
 import { completionLabel } from '../../utils/levelCompletionApi'
 import { LearningUnitMap } from './LearningUnitMap'
-import { UNIT_MAP_LEARNING_MATERIALS } from '../../utils/learnerNavigation/learnerUnitMapPreviewSubjects'
-import { filterLearnerUnitMapToSubjects } from '../../utils/learnerNavigation/learnerUnitMapProjection'
+import { UNIT_MAP_DECK_ORIGINS, UNIT_MAP_LEARNING_MATERIALS } from '../../utils/learnerNavigation/learnerUnitMapPreviewSubjects'
+import { filterLearnerUnitMapToSubjects, orderDecksByCardOrigins } from '../../utils/learnerNavigation/learnerUnitMapProjection'
 import { learnerMapSubjectFilter, learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAPE_ID, PHYSICS_LANDSCAPE_ID,
   UNIT_MAP_PREVIEW_SUBJECT_IDS } from '../../utils/learnerNavigation/learnerUnitMapPreview'
 import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerUnitFixture'
-import type { LearningEntryProgress } from './types'
+import type { LearningEntryProgress, LearningMapFixture } from './types'
+import { courseClassification } from '../../utils/curriculumCategory'
 import { buildFocusRegions, focusRegionOf } from '../../utils/focusRegion'
 import { buildUnitAssessmentActions, buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
   placeUnitLearningResources, unitResourcePlacements, unitStudyScopeGoalId } from './unitLearningMaterialActions'
@@ -22,6 +25,23 @@ const subjectLabel = (landscapeId: string, english: boolean, courseTitles: Reado
       : courseTitles.get(landscapeId) ?? (english ? 'Course' : 'Kurs')
 
 /** Lazy product adapter; the original GoalCard remains the only goal detail view. */
+/** The course boxes on the top level name their subject and kind of course in place of the bare word „Kurs“. */
+function withCourseClassification(fixture: LearningMapFixture, sources: LearnerGoalNavigationMapProps['canonicalGoalSources'],
+  language: 'de' | 'en'): LearningMapFixture {
+  const metas = new Map((sources ?? []).flatMap(({ meta }) => meta?.landscapeId ? [[meta.landscapeId, meta] as const] : []))
+  const entries = { ...fixture.entries }
+  let changed = false
+  for (const id of fixture.entries[fixture.rootId]?.children ?? []) {
+    const entry = entries[id]
+    const meta = entry?.subjects?.length === 1 ? metas.get(entry.subjects[0]) : undefined
+    const classification = meta && courseClassification(meta, language)
+    if (!entry || !classification) continue
+    entries[id] = { ...entry, eyebrow: classification }
+    changed = true
+  }
+  return changed ? { ...fixture, entries } : fixture
+}
+
 export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMapProps) {
   const { goalIndexAll, visibleGoalIds,
     getMastery, completionWaivers, onPracticeFlashcards, getFlashcardSource, onOpenGoal, onRequestUnitStudy } = props
@@ -77,6 +97,17 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     })
     return () => controller.abort()
   }, [sourceList])
+  // A deck follows on its board the units its cards come from (Graph Definition §11.5). Like the placement, the
+  // origins pass through a key, so a refresh that rebuilds the goal index leaves the board and its layout alone.
+  const cardOriginsKey = useMemo(() => JSON.stringify([...deckSources].flatMap(([id, source]) => {
+    const cards = decks.get(source), deckGoal = goalIndexAll.get(id)
+    if (!cards || !deckGoal) return []
+    const allowed = UNIT_MAP_DECK_ORIGINS.find(rule => rule.deckId === id && rule.viewId === deckGoal.extendedData?.compositionViewId)?.goalIds
+    const origins = [...new Set(selectPracticeCards(cards, getSrsFilterTagsForGoal(deckGoal)).flatMap(cardOriginGoalIds))]
+      .filter(goalId => !allowed || allowed.includes(goalId))
+    return origins.length ? [[id, origins]] : []
+  })), [deckSources, decks, goalIndexAll])
+  const cardOrigins = useMemo(() => new Map<string, string[]>(JSON.parse(cardOriginsKey)), [cardOriginsKey])
   const cardActions = useMemo(() => new Map([...deckSources].flatMap(([id, source]) => {
     const actions = buildUnitFlashcardActions(id, progressFixture, goalIndexAll, visibleGoalIds, decks.get(source), language)
     return actions.size ? [[id, actions] as const] : []
@@ -94,7 +125,12 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
       unitResourcePlacements({ material, scopes, cardDeckIds, assessments })),
     ...unitResourcePlacements({ scopes: cardScopes, cardDeckIds, assessments: new Map() })])
   }, [resources, cardActions, materialScopes])
-  const fixture = useMemo(() => placeUnitLearningResources(progressFixture, JSON.parse(placementKey)), [progressFixture, placementKey])
+  // Decks also follow their card goals on the unit boards that offer their cards, so the placement comes first.
+  const placedFixture = useMemo(() => orderDecksByCardOrigins(placeUnitLearningResources(progressFixture, JSON.parse(placementKey)), cardOrigins),
+    [progressFixture, placementKey, cardOrigins])
+  // A visitor who has chosen nothing yet sees where each course belongs: subject and school, university or other.
+  const fixture = useMemo(() => props.guest ? withCourseClassification(placedFixture, props.canonicalGoalSources, english ? 'en' : 'de')
+    : placedFixture, [placedFixture, props.guest, props.canonicalGoalSources, english])
   const requestStudy = useCallback(async (scopeId: string, goalId: string) => {
     return !onRequestUnitStudy || await onRequestUnitStudy(unitStudyScopeGoalId(progressFixture, scopeId, goalId, goalIndexAll))
   }, [progressFixture, goalIndexAll, onRequestUnitStudy])
@@ -103,10 +139,17 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     const home = progressFixture.entries[id]?.sourceSections?.filter(source => source.kind !== 'canonicalSubtree').at(-1)?.title ?? (homeId && progressFixture.entries[homeId]?.title)
     const cards = cardActions.get(id)?.get(scopeId)
     if (cards && onPracticeFlashcards) {
-      const context = cards.goalIds && home ? (english ? `From the deck “${home}”` : `Aus dem Stapel „${home}“`) : undefined
-      return { title: cards.title, context, label: cards.title, open: async () => {
+      const open = async () => {
         if (await requestStudy(scopeId, id)) onPracticeFlashcards(cards)
-      } }
+      }
+      // A deck keeps its name on every board; the line below says what it offers there (the whole deck or this unit's cards).
+      // On another unit's board the deck's own title says which deck it is, also where a view labels it
+      // shortly on its home ("Lernkarten"); its home keeps the view's label.
+      const deckGoal = cards.goalIds ? goalIndexAll.get(id) : undefined
+      const ownTitle = deckGoal?.extendedData?.compositionCanonicalTitle
+      const deckTitle = (typeof ownTitle === 'string' && ownTitle) || deckGoal?.title || progressFixture.entries[id]?.title
+      if (deckTitle) return { title: deckTitle, context: cards.title, label: `${cards.title}: ${deckTitle}`, open }
+      return { title: cards.title, label: cards.title, open }
     }
     for (const { assessments } of resources) {
       const assessment = assessments.get(scopeId)
@@ -115,7 +158,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
         return { title: fixture.entries[id].title, context, label: assessment.title, open: () => onOpenGoal(id) }
       }
     }
-  }, [resources, cardActions, english, fixture, progressFixture, onPracticeFlashcards, onOpenGoal, requestStudy])
+  }, [resources, cardActions, english, fixture, progressFixture, goalIndexAll, onPracticeFlashcards, onOpenGoal, requestStudy])
   const progress = useMemo(() => {
     const fixture = progressFixture
     // Synthetic unit nodes stand in as clusters; only real goals count as atoms.
@@ -189,6 +232,9 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     data-selected-goal-id={props.selectedGoalId} data-map-active={props.active}>
     <LearningUnitMap fixture={fixture} embedded active={props.active} headingMode="context"
       rootLabel={props.guest ? english ? 'Learning goals' : 'Lernziele' : english ? 'My learning goals' : 'Meine Lernziele'}
+      // Looking around without signing in shows only courses whose map is finished; the visitor learns why there are few.
+      rootNote={props.guest ? english ? 'These are the courses whose learning map is finished. More will follow.'
+        : 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.' : undefined}
       language={props.language} learnerProgress={props.guest ? undefined : progress} activeGoalId={props.activeGoalId}
       getFocusRegion={getFocusRegion}
       initialScopeId={props.guest ? fixture.rootId : undefined}

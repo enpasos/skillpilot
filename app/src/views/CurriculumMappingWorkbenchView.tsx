@@ -1,16 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import {
-  ArrowLeft,
   BookOpenCheck,
   CheckCircle2,
   FileText,
   GitBranch,
-  Home,
   Link2,
   RefreshCw,
   Split,
 } from 'lucide-react'
+import { BackLink } from '../components/BackLink'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { InlineMathText } from '../components/InlineMathText'
 import { FlashcardMarkdown } from '../components/srs/FlashcardMarkdown'
@@ -235,8 +233,6 @@ const COPY = {
     title: 'Curriculum Mapping Workbench',
     subtitle: 'Nachvollziehbare Sicht von offiziellen PDF-Passagen über extrahierte Ziele bis zum SkillPilot-Tree.',
     badge: 'Mapping Audit',
-    workbench: 'Workbench',
-    home: 'Startseite',
     refresh: 'Aktualisieren',
     sourceDocument: 'Lehrplan-Snapshot',
     subjectFilter: 'Fachfilter',
@@ -288,8 +284,6 @@ const COPY = {
     title: 'Curriculum Mapping Workbench',
     subtitle: 'Traceable view from official PDF passages through extracted goals into the SkillPilot tree.',
     badge: 'Mapping Audit',
-    workbench: 'Workbench',
-    home: 'Home',
     refresh: 'Refresh',
     sourceDocument: 'Curriculum snapshot',
     subjectFilter: 'Subject filter',
@@ -1067,6 +1061,9 @@ export const CurriculumMappingWorkbenchView: React.FC = () => {
     <div className="min-h-screen bg-chat-bg p-4 text-text-primary md:p-6">
       <div className="mx-auto flex max-w-[1700px] flex-col gap-4">
         <header className="rounded-2xl border border-border-color bg-white/70 p-4 backdrop-blur-sm dark:bg-slate-900/70 md:p-6">
+          <div className="mb-3">
+            <BackLink />
+          </div>
           <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-4xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-sky-700 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-sky-300">
@@ -1090,20 +1087,6 @@ export const CurriculumMappingWorkbenchView: React.FC = () => {
                 <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
                 <span>{copy.refresh}</span>
               </button>
-              <Link
-                to="/workbench"
-                className="inline-flex items-center gap-2 rounded-lg border border-border-color px-3 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                <ArrowLeft size={16} />
-                <span>{copy.workbench}</span>
-              </Link>
-              <Link
-                to="/"
-                className="inline-flex items-center gap-2 rounded-lg border border-border-color px-3 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                <Home size={16} />
-                <span>{copy.home}</span>
-              </Link>
               <LanguageToggle />
             </div>
           </div>

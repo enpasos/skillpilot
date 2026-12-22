@@ -10,7 +10,10 @@ The visible page stays small on purpose: title, one sentence, the printable shee
 Pilot's question with its answer, and the way on. What search engines, directories of open
 educational resources and AI assistants need stands in the head as machine-readable tags.
 
-Python standard library only.
+Every formula a visitor reads is set by KaTeX (`comic_tex.py`); the fields only machines read carry
+the authored text with its TeX between `$…$` unchanged.
+
+Python standard library, and node with the KaTeX of `app/node_modules` for the formulas.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ import html
 import json
 from pathlib import Path
 
+import comic_tex
 from comic_sets import PROJECT_ROOT, PUBLIC_COMICS_DIR, ComicSet, load_comic_sets
 
 APP_INDEX = PROJECT_ROOT / "app" / "src" / "generated" / "comicIndex.ts"
@@ -30,6 +34,9 @@ LOCALES = {"de": "de_DE", "en": "en_US"}
 # The address without a language of its own, used where a visitor's language is unknown.
 DEFAULT_LANGUAGE = "en"
 DIGITAL_SOURCE = "https://schema.org/CompositeWithTrainedAlgorithmicMediaDigitalSource"
+# KaTeX's stylesheet and fonts, copied below the comics as they ship (`comic_tex.copy_assets`).
+KATEX_FOLDER = "katex"
+KATEX_STYLESHEET = f"/comics/{KATEX_FOLDER}/katex.min.css"
 
 TEXTS = {
     "de": {
@@ -135,6 +142,23 @@ LOGO = (
 
 def esc(text: object) -> str:
     return html.escape(str(text), quote=True)
+
+
+def tex(text: str) -> str:
+    """A text a visitor reads: escaped prose with every formula set by KaTeX."""
+    return comic_tex.html(text)
+
+
+def katex_stylesheet() -> str:
+    version = json.loads((comic_tex.KATEX_DIST.parent / "package.json").read_text(encoding="utf-8"))["version"]
+    return f'<link rel="stylesheet" href="{KATEX_STYLESHEET}?v={esc(version)}">'
+
+
+def page_head(body: list[str], **head_arguments) -> str:
+    """The head of a page; it loads KaTeX's stylesheet only where the body sets a formula."""
+    if any('class="katex"' in part for part in body):
+        head_arguments["extra"] = [*head_arguments["extra"], katex_stylesheet()]
+    return head(**head_arguments)
 
 
 def json_ld(data: dict) -> str:
@@ -348,50 +372,52 @@ def render_comic_page(comic_set: ComicSet, comic: dict, lang: str, images: dict)
     )
     extra.append(json_ld(graph))
 
-    parts = [
-        head(lang=lang, title=title, description=description, canonical=url, alternates=alternates,
-             x_default=alternates[default_language(langs, comic_set.first_language)], extra=extra),
+    body = [
         "<body>",
         top_bar(lang, {other: comic_set.comic_page_path(comic, other) for other in langs}),
         "<main>",
         f'<p class="kicker">{esc(texts["comicOf"].format(index=position + 1, total=len(series)))} · '
-        f'<a href="{esc(unit_path)}">{esc(unit_heading(comic_set, lang))}</a></p>',
-        f"<h1>{esc(edition['title'])}</h1>",
-        f'<p class="lead">{esc(edition["summary"])}</p>',
+        f'<a href="{esc(unit_path)}">{tex(unit_heading(comic_set, lang))}</a></p>',
+        f"<h1>{tex(edition['title'])}</h1>",
+        f'<p class="lead">{tex(edition["summary"])}</p>',
         f'<a class="button" href="{esc(pdf_path)}" type="application/pdf">{esc(texts["pdf"])}</a>',
         f'<p class="note">{esc(texts["pdfNote"])}</p>',
         f'<figure><img src="{esc(page_image)}" width="{files["page"]["width"]}" height="{files["page"]["height"]}" '
         f'alt="{esc(edition["altText"])}" fetchpriority="high"></figure>',
-        f'<section class="box"><h2>{esc(texts["question"])}</h2><p>{esc(edition["openQuestion"])}</p>'
+        f'<section class="box"><h2>{esc(texts["question"])}</h2><p>{tex(edition["openQuestion"])}</p>'
         f'<details id="answer"><summary>{esc(texts["showAnswer"])}</summary>'
-        f'<p>{esc(edition["openQuestionAnswer"])}</p></details></section>',
+        f'<p>{tex(edition["openQuestionAnswer"])}</p></details></section>',
         f'<div class="go"><p>{esc(texts["pilot"].format(learner=comic.get("learner", "Mia")))}</p>'
         f'<a class="button" href="{esc(learn_path)}">{esc(texts["learn"])}</a>'
         + (
             f'<a class="button quiet" href="{esc(comic_set.comic_page_path(next_comic, lang))}">'
-            f'{esc(texts["nextComic"])}: {esc(next_comic[lang]["title"])}</a>'
+            f'{esc(texts["nextComic"])}: {tex(next_comic[lang]["title"])}</a>'
             if next_comic else ""
         )
         + "</div>",
         f'<details><summary>{esc(texts["asText"])}</summary><ul>'
-        + "".join(f"<li>{esc(panel)}</li>" for panel in edition["panels"])
+        + "".join(f"<li>{tex(panel)}</li>" for panel in edition["panels"])
         + "</ul></details>",
         '<nav class="pager">'
         + (
             f'<a rel="prev" href="{esc(comic_set.comic_page_path(previous_comic, lang))}">← '
-            f'{esc(previous_comic[lang]["title"])}</a>' if previous_comic else "<span></span>"
+            f'{tex(previous_comic[lang]["title"])}</a>' if previous_comic else "<span></span>"
         )
         + f'<a href="{esc(unit_path)}">{esc(texts["allComics"])}</a></nav>',
         "</main>",
         footer(lang, [
             f'{esc(texts["license"])} {esc(manifest["imageDisclosure"][lang])}',
-            esc(course_line),
+            tex(course_line),
         ]),
         f"<script>{QR_SCRIPT}</script>",
         "</body>",
         "</html>",
     ]
-    return "\n".join(parts) + "\n"
+    return "\n".join([
+        page_head(body, lang=lang, title=title, description=description, canonical=url, alternates=alternates,
+                  x_default=alternates[default_language(langs, comic_set.first_language)], extra=extra),
+        *body,
+    ]) + "\n"
 
 
 def root_page_path(lang: str) -> str:
@@ -424,7 +450,7 @@ def render_hub_page(*, lang: str, path: str, title: str, lead: str, switches: di
             cards.append(
                 f'<li><a href="{esc(comic_path)}"><img src="{esc(thumb)}" width="{files["thumb"]["width"]}" '
                 f'height="{files["thumb"]["height"]}" alt="" loading="lazy" decoding="async">'
-                f'{esc(comic[shown]["title"])}</a></li>'
+                f'{tex(comic[shown]["title"])}</a></li>'
             )
             items.append({
                 "@type": "ListItem",
@@ -435,7 +461,7 @@ def render_hub_page(*, lang: str, path: str, title: str, lead: str, switches: di
             })
         sections.append(
             f'<section lang="{shown}"><h2><a href="{esc(comic_set.unit_page_path(shown))}">'
-            f'{esc(unit_heading(comic_set, shown))}</a></h2>'
+            f'{tex(unit_heading(comic_set, shown))}</a></h2>'
             f'<p class="note">{esc(manifest["courseNote"][shown])}</p>'
             f'<ul class="grid">{"".join(cards)}</ul></section>'
         )
@@ -460,14 +486,11 @@ def render_hub_page(*, lang: str, path: str, title: str, lead: str, switches: di
             other_languages=[other for other in switches if other != lang],
         )
     extra.append(json_ld(data))
-    parts = [
-        head(lang=lang, title=f"{title} | {PUBLISHER}", description=lead, canonical=url,
-             alternates={other: origin + other_path for other, other_path in switches.items()},
-             x_default=origin + x_default, extra=extra),
+    body = [
         "<body>",
         top_bar(lang, switches),
         "<main>",
-        f"<h1>{esc(title)}</h1>",
+        f"<h1>{tex(title)}</h1>",
         f'<p class="lead">{esc(lead)}</p>',
         *sections,
         "</main>",
@@ -475,7 +498,12 @@ def render_hub_page(*, lang: str, path: str, title: str, lead: str, switches: di
         "</body>",
         "</html>",
     ]
-    return "\n".join(parts) + "\n"
+    return "\n".join([
+        page_head(body, lang=lang, title=f"{title} | {PUBLISHER}", description=lead, canonical=url,
+                  alternates={other: origin + other_path for other, other_path in switches.items()},
+                  x_default=origin + x_default, extra=extra),
+        *body,
+    ]) + "\n"
 
 
 def render_not_found(origin: str) -> str:
@@ -501,6 +529,8 @@ def render_not_found(origin: str) -> str:
 
 def build_site(sets: list[ComicSet]) -> dict[str, str]:
     """Every generated file as a path below the comics folder and its text."""
+    # One KaTeX run sets every formula of every page; a formula KaTeX refuses names its text.
+    comic_tex.prepare(text for comic_set in sets for text in comic_tex.visible_texts(comic_set))
     images = {id(comic_set): load_web_images(comic_set) for comic_set in sets}
     origins = {comic_set.origin for comic_set in sets}
     if len(origins) != 1:
@@ -649,6 +679,7 @@ def build_app_index(sets: list[ComicSet]) -> str:
                         "title": comic[lang]["title"],
                         "path": comic_set.comic_page_path(comic, lang),
                         "pdfPath": comic_set.asset_path(comic, lang, "oer.pdf"),
+                        "thumbPath": comic_set.asset_path(comic, lang, "thumb.webp"),
                     }
                     for lang in editions(comic_set, comic)
                 },
@@ -665,6 +696,7 @@ def build_app_index(sets: list[ComicSet]) -> str:
         "  readonly title: string",
         "  readonly path: string",
         "  readonly pdfPath: string",
+        "  readonly thumbPath: string",
         "}",
         "",
         "export interface ComicIndexEntry {",
@@ -695,10 +727,11 @@ def build_app_index(sets: list[ComicSet]) -> str:
 
 
 def generate_all_pages(out_root: Path | None = None) -> int:
-    """Write the pages, the sitemap and the catalog. `out_root` replaces `app/public/comics`."""
+    """Write the pages, the sitemap, the catalog and KaTeX's stylesheet. `out_root` replaces `app/public/comics`."""
     root = PUBLIC_COMICS_DIR if out_root is None else out_root
     sets = load_comic_sets()
     files = build_site(sets)
+    comic_tex.copy_assets(root / KATEX_FOLDER)
     if out_root is None:
         APP_INDEX.write_text(build_app_index(sets), encoding="utf-8")
     for name, text in files.items():

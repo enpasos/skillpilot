@@ -25,8 +25,8 @@
     "en": "Factorization, Permutations and Transposes"
   },
   "courseLabel": {
-    "de": "SkillPilot-Kurs: Lineare Algebra · Einheit U3: Zerlegung, Permutationen & Transponierte (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
-    "en": "SkillPilot Course: Linear Algebra · Unit U3: Factorization, Permutations & Transposes (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+    "de": "SkillPilot-Kurs: Lineare Algebra · Teil I · Lineare Gleichungssysteme und die vier Unterräume · Bausteine „Elimination als A = LU“ und „Transponierte, Permutationen und Symmetrie“ (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Part I · Linear systems and the four subspaces · Building blocks “Elimination as A = LU” and “Transposes, permutations and symmetry” (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
   },
   "frame": {
     "signature": "skillpilot.com",
@@ -78,19 +78,19 @@
       ],
       "de": {
         "title": "Eliminationsmatrizen: Zeilenschritte als Matrixprodukt",
-        "goalTitle": "Eliminationsschritte als Matrizen schreiben, verketten und umkehren",
-        "summary": "Die Eliminationsmatrix E_ij ist die Einheitsmatrix I mit −ℓ_ij auf Platz (i, j): Von links zieht E_ij·A das ℓ_ij-Fache von Zeile j von Zeile i ab, und E_ij⁻¹ addiert +ℓ_ij wieder.",
-        "coreIdea": "Die Eliminationsmatrix E_ij ist die Einheitsmatrix I mit −ℓ_ij in Zeile i, Spalte j. Nach der Zeilensicht aus U2 kombiniert E_ij · A die Zeilen von A so, dass genau Zeile i minus ℓ_ij · Zeile j entsteht. Mehrere Schritte wirken von rechts nach links nacheinander (E₃₂ · E₃₁ · E₂₁ · A = U: der erste Schritt E₂₁ steht direkt links vor A), und E_ij⁻¹ hat auf demselben Platz +ℓ_ij.",
-        "stumblingBlock": "„Wenn E₃₁ das 2-Fache von Zeile 1 abzieht – wo genau sitzt die −2 in E₃₁, und warum steht in E₃₂ · E₃₁ · E₂₁ · A der erste Schritt E₂₁ direkt links vor A statt ganz vorne links?!“",
-        "openQuestion": "Wie lautet die 3×3-Eliminationsmatrix E₃₂, die im nächsten Schritt 1-mal Zeile 2 zu Zeile 3 addiert (also ℓ₃₂ = −1), um die −3 in [0, −3, 7] zu löschen?",
-        "openQuestionAnswer": "Da ℓ₃₂ = −1 ist, steht in Zeile 3, Spalte 2 von E₃₂ der Eintrag −ℓ₃₂ = +1: E₃₂ = [[1, 0, 0], [0, 1, 0], [0, 1, 1]]. Damit wird die neue Zeile 3 zu [0, 3, 1] + [0, −3, 7] = [0, 0, 8].",
-        "prerequisites": "Eliminationsschritte mit Multiplikatoren (U1-05), Zeilensicht auf Matrizenprodukte (U2-02) und Begriff der Inversen (U2-06).",
+        "goalTitle": "Eliminationsschritte als Matrizen schreiben",
+        "summary": "Für $i \\neq j$ ist die Eliminationsmatrix $E_{ij}$ die Einheitsmatrix $I$ mit $-\\ell_{ij}$ auf Platz $(i, j)$: Von links zieht $E_{ij} \\cdot A$ das $\\ell_{ij}$-Fache von Zeile $j$ von Zeile $i$ ab, und $E_{ij}^{-1}$ addiert $+\\ell_{ij}$ wieder.",
+        "coreIdea": "Für $i \\neq j$ ist die Eliminationsmatrix $E_{ij}$ die Einheitsmatrix $I$ mit $-\\ell_{ij}$ in Zeile $i$, Spalte $j$. Nach der Zeilensicht auf Matrizenprodukte (Comic „Ganze Spalten und Zeilen“) kombiniert $E_{ij} \\cdot A$ die Zeilen von $A$ so, dass genau Zeile $i$ minus $\\ell_{ij} \\cdot \\text{Zeile } j$ entsteht. Mehrere Schritte wirken von rechts nach links nacheinander ($E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A = U$: der erste Schritt $E_{21}$ steht direkt links vor $A$), und $E_{ij}^{-1}$ hat auf demselben Platz $+\\ell_{ij}$.",
+        "stumblingBlock": "„Wenn $E_{31}$ das 2-Fache von Zeile 1 abzieht – wo genau sitzt die $-2$ in $E_{31}$, und warum steht in $E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A$ der erste Schritt $E_{21}$ direkt links vor $A$ statt ganz vorne links?!“",
+        "openQuestion": "Wie lautet die $3 \\times 3$-Eliminationsmatrix $E_{32}$, die im nächsten Schritt 1-mal Zeile 2 zu Zeile 3 addiert (also $\\ell_{32} = -1$), um die $-3$ in $\\begin{bmatrix} 0 & -3 & 7 \\end{bmatrix}$ zu löschen?",
+        "openQuestionAnswer": "Da $\\ell_{32} = -1$ ist, steht in Zeile 3, Spalte 2 von $E_{32}$ der Eintrag $-\\ell_{32} = +1$: $E_{32} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 1 & 1 \\end{bmatrix}$. Damit wird die neue Zeile 3 zu $\\begin{bmatrix} 0 & 3 & 1 \\end{bmatrix} + \\begin{bmatrix} 0 & -3 & 7 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 & 8 \\end{bmatrix}$.",
+        "prerequisites": "Eliminationsschritte mit Multiplikatoren, Zeilensicht auf Matrizenprodukte und Begriff der Inversen (Comics „Elimination“, „Ganze Spalten und Zeilen“ und „Invertierbar oder nicht?“).",
         "learningPath": {
-          "before": "Zeilensicht (U2-02) & Invertierbarkeit (U2-06)",
-          "current": "U3-01 · Eliminationsmatrizen E_ij",
-          "next": "Produkt invertieren (U3-02) & A = L · U (U3-03)"
+          "before": "Comics „Ganze Spalten und Zeilen“ und „Invertierbar oder nicht?“",
+          "current": "Baustein „Elimination als $A = LU$“ · Eliminationsmatrizen $E_{ij}$",
+          "next": "Comics „Produkt invertieren“ und „$A = L \\cdot U$ und $L \\cdot D \\cdot U$“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U3: Elementar- und Eliminationsmatrizen) · Brücke zur Sek II (Gauß-Elimination & Matrizenmultiplikation, z. B. KCGO Hessen Q2.3 & Q2.4/Q2.5)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Elementar- und Eliminationsmatrizen, im Baustein „Elimination als $A = LU$“) · Brücke zur Sek II (Gauß-Elimination & Matrizenmultiplikation, z. B. KCGO Hessen Q2.3 & Q2.4/Q2.5)",
         "keywords": [
           "Eliminationsmatrix",
           "Elementarmatrix",
@@ -104,27 +104,27 @@
         ],
         "altText": "Vier-Panel-Lerncomic zu Eliminationsmatrizen an A = [[1, 4, 0], [0, 3, 1], [2, 5, 7]]: E₃₁ = [[1, 0, 0], [0, 1, 0], [−2, 0, 1]] erzeugt Zeile 3 minus 2·Zeile 1 = [0, −3, 7], Verkettung E₃₂·E₃₁·E₂₁·A = U von rechts nach links und Rückschritt mit E₃₁⁻¹ (+2 statt −2).",
         "panels": [
-          "Panel 1 – Ein Eliminationsschritt an A: In A = [[1, 4, 0], [0, 3, 1], [2, 5, 7]] löscht Zeile 3 − 2·Zeile 1 (Multiplikator ℓ₃₁ = 2) die 2 unten links.",
-          "Panel 2 – Leos Denkanstoß: Wo sitzt die −2 in E₃₁, und warum steht im Gesamtprodukt E₃₂ · E₃₁ · E₂₁ · A = U der erste Schritt E₂₁ direkt links vor A statt ganz vorne links?",
-          "Panel 3 – Zeilensicht & Rückgängigmachen: E₃₁ = [[1, 0, 0], [0, 1, 0], [−2, 0, 1]] liefert E₃₁·A = [[1, 4, 0], [0, 3, 1], [0, −3, 7]]. Schritte wachsen von A aus nach links, und E₃₁⁻¹ tauscht −2 gegen +2.",
-          "Panel 4 – Nächster Schritt an [0, −3, 7]: Welche Matrix E₃₂ addiert 1-mal Zeile 2 zu Zeile 3 (ℓ₃₂ = −1)?"
+          "Panel 1 – Ein Eliminationsschritt an $A$: In $A = \\begin{bmatrix} 1 & 4 & 0 \\\\ 0 & 3 & 1 \\\\ 2 & 5 & 7 \\end{bmatrix}$ löscht $\\text{Zeile } 3 - 2 \\cdot \\text{Zeile } 1$ (Multiplikator $\\ell_{31} = 2$) die 2 unten links.",
+          "Panel 2 – Leos Denkanstoß: Wo sitzt die $-2$ in $E_{31}$, und warum steht im Gesamtprodukt $E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A = U$ der erste Schritt $E_{21}$ direkt links vor $A$ statt ganz vorne links?",
+          "Panel 3 – Zeilensicht & Rückgängigmachen: $E_{31} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ -2 & 0 & 1 \\end{bmatrix}$ liefert $E_{31} \\cdot A = \\begin{bmatrix} 1 & 4 & 0 \\\\ 0 & 3 & 1 \\\\ 0 & -3 & 7 \\end{bmatrix}$. Schritte wachsen von $A$ aus nach links, und $E_{31}^{-1}$ tauscht $-2$ gegen $+2$.",
+          "Panel 4 – Nächster Schritt an $\\begin{bmatrix} 0 & -3 & 7 \\end{bmatrix}$: Welche Matrix $E_{32}$ addiert 1-mal Zeile 2 zu Zeile 3 ($\\ell_{32} = -1$)?"
         ]
       },
       "en": {
         "title": "Elimination Matrices: Row Steps as a Matrix Product",
-        "goalTitle": "Write elimination steps as matrices, chain them, and undo a step",
-        "summary": "Elimination matrix E_ij is the identity I with −ℓ_ij in slot (i, j): multiplying on the left subtracts ℓ_ij · Row j from Row i in E_ij · A, while E_ij⁻¹ puts +ℓ_ij back.",
-        "coreIdea": "Elimination matrix E_ij is the identity matrix I with −ℓ_ij placed in row i, column j. By the row view from U2, multiplying E_ij · A on the left replaces Row i by Row i − ℓ_ij · Row j while keeping all other rows intact. Chained steps act from right to left (E₃₂ · E₃₁ · E₂₁ · A = U puts the first step right next to A), and E_ij⁻¹ simply flips −ℓ_ij to +ℓ_ij.",
-        "stumblingBlock": "“If E₃₁ subtracts 2 times Row 1 from Row 3, where does −2 sit inside E₃₁—and why does the first step stand on the right next to A in E₃₂ · E₃₁ · E₂₁ · A?!”",
-        "openQuestion": "What 3×3 elimination matrix E₃₂ adds 1 times Row 2 to Row 3 next (multiplier ℓ₃₂ = −1) to clear −3 in [0, −3, 7]?",
-        "openQuestionAnswer": "With ℓ₃₂ = −1, entry (3, 2) of E₃₂ is −ℓ₃₂ = +1: E₃₂ = [[1, 0, 0], [0, 1, 0], [0, 1, 1]]. Multiplying adds Row 2 to Row 3, turning [0, −3, 7] into [0, 0, 8].",
-        "prerequisites": "Gaussian elimination multipliers (U1-05), row view of matrix multiplication (U2-02), and matrix inverses (U2-06).",
+        "goalTitle": "Write elimination steps as matrices",
+        "summary": "For $i \\neq j$, the elimination matrix $E_{ij}$ is the identity $I$ with $-\\ell_{ij}$ in slot $(i, j)$: multiplying on the left subtracts $\\ell_{ij} \\cdot \\text{Row } j$ from Row $i$ in $E_{ij} \\cdot A$, while $E_{ij}^{-1}$ puts $+\\ell_{ij}$ back.",
+        "coreIdea": "For $i \\neq j$, the elimination matrix $E_{ij}$ is the identity matrix $I$ with $-\\ell_{ij}$ placed in row $i$, column $j$. By the row view of matrix products (comic “Whole Columns and Rows”), multiplying $E_{ij} \\cdot A$ on the left replaces Row $i$ by $\\text{Row } i - \\ell_{ij} \\cdot \\text{Row } j$ while keeping all other rows intact. Chained steps act from right to left ($E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A = U$ puts the first step right next to $A$), and $E_{ij}^{-1}$ simply flips $-\\ell_{ij}$ to $+\\ell_{ij}$.",
+        "stumblingBlock": "“If $E_{31}$ subtracts 2 times Row 1 from Row 3, where does $-2$ sit inside $E_{31}$—and why does the first step stand on the right next to $A$ in $E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A$?!”",
+        "openQuestion": "What $3 \\times 3$ elimination matrix $E_{32}$ adds 1 times Row 2 to Row 3 next (multiplier $\\ell_{32} = -1$) to clear $-3$ in $\\begin{bmatrix} 0 & -3 & 7 \\end{bmatrix}$?",
+        "openQuestionAnswer": "With $\\ell_{32} = -1$, entry $(3, 2)$ of $E_{32}$ is $-\\ell_{32} = +1$: $E_{32} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 1 & 1 \\end{bmatrix}$. Multiplying adds Row 2 to Row 3, turning $\\begin{bmatrix} 0 & -3 & 7 \\end{bmatrix}$ into $\\begin{bmatrix} 0 & 0 & 8 \\end{bmatrix}$.",
+        "prerequisites": "Gaussian elimination multipliers, row view of matrix multiplication, and matrix inverses (comics “Elimination”, “Whole Columns and Rows”, and “Invertible or Not?”).",
         "learningPath": {
-          "before": "Row View (U2-02) & Invertibility (U2-06)",
-          "current": "U3-01 · Elimination Matrices E_ij",
-          "next": "Product Inverse (U3-02) & A = L · U (U3-03)"
+          "before": "Comics “Whole Columns and Rows” and “Invertible or Not?”",
+          "current": "Building block “Elimination as $A = LU$” · Elimination Matrices $E_{ij}$",
+          "next": "Comics “Inverting a Product” and “$A = L \\cdot U$ and $L \\cdot D \\cdot U$”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 3: Elimination & Elementary Matrices) · Upper Secondary Bridge (Gaussian elimination & matrix products)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Elimination & Elementary Matrices, in the building block “Elimination as $A = LU$”) · Upper Secondary Bridge (Gaussian elimination & matrix products)",
         "keywords": [
           "elimination matrix",
           "elementary matrix",
@@ -137,10 +137,10 @@
         ],
         "altText": "Four-panel learning comic on elimination matrices for A = [[1, 4, 0], [0, 3, 1], [2, 5, 7]]: E₃₁ = [[1, 0, 0], [0, 1, 0], [−2, 0, 1]] produces Row 3 − 2·Row 1 = [0, −3, 7], chaining E₃₂·E₃₁·E₂₁·A = U from right to left, and undoing with E₃₁⁻¹ (+2 in slot (3, 1)).",
         "panels": [
-          "Panel 1 – One elimination step on A: In A = [[1, 4, 0], [0, 3, 1], [2, 5, 7]], Row 3 − 2·Row 1 (multiplier ℓ₃₁ = 2) clears the 2 at bottom-left.",
-          "Panel 2 – Leo’s question: Where does −2 sit inside E₃₁, and why does the first step stand directly in front of A on the right end of E₃₂ · E₃₁ · E₂₁ · A = U?",
-          "Panel 3 – Row view & undoing: E₃₁ = [[1, 0, 0], [0, 1, 0], [−2, 0, 1]] gives E₃₁·A = [[1, 4, 0], [0, 3, 1], [0, −3, 7]]. Steps stack leftward from A, and E₃₁⁻¹ flips −2 to +2.",
-          "Panel 4 – Next step on [0, −3, 7]: Which matrix E₃₂ adds 1 times Row 2 to Row 3 (ℓ₃₂ = −1)?"
+          "Panel 1 – One elimination step on $A$: In $A = \\begin{bmatrix} 1 & 4 & 0 \\\\ 0 & 3 & 1 \\\\ 2 & 5 & 7 \\end{bmatrix}$, $\\text{Row } 3 - 2 \\cdot \\text{Row } 1$ (multiplier $\\ell_{31} = 2$) clears the 2 at bottom-left.",
+          "Panel 2 – Leo’s question: Where does $-2$ sit inside $E_{31}$, and why does the first step stand directly in front of $A$ on the right end of $E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A = U$?",
+          "Panel 3 – Row view & undoing: $E_{31} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ -2 & 0 & 1 \\end{bmatrix}$ gives $E_{31} \\cdot A = \\begin{bmatrix} 1 & 4 & 0 \\\\ 0 & 3 & 1 \\\\ 0 & -3 & 7 \\end{bmatrix}$. Steps stack leftward from $A$, and $E_{31}^{-1}$ flips $-2$ to $+2$.",
+          "Panel 4 – Next step on $\\begin{bmatrix} 0 & -3 & 7 \\end{bmatrix}$: Which matrix $E_{32}$ adds 1 times Row 2 to Row 3 ($\\ell_{32} = -1$)?"
         ]
       }
     },
@@ -155,20 +155,20 @@
         "ce198bc9-b014-52ba-814f-25cc3e020668"
       ],
       "de": {
-        "title": "Produkt invertieren: Warum (A · B)⁻¹ = B⁻¹ · A⁻¹ die Plätze tauscht",
-        "goalTitle": "Ein Produkt invertierbarer Matrizen in umgekehrter Reihenfolge invertieren",
-        "summary": "Für invertierbare n×n-Matrizen gilt (A · B)⁻¹ = B⁻¹ · A⁻¹: Nur in umgekehrter Reihenfolge treffen sich innen B und B⁻¹ zu I, danach A und A⁻¹ zu I.",
-        "coreIdea": "Sind A und B invertierbare n×n-Matrizen, wird ihr Produkt in umgekehrter Reihenfolge invertiert: (A · B)⁻¹ = B⁻¹ · A⁻¹. Denn in (A · B) · (B⁻¹ · A⁻¹) stehen B und B⁻¹ direkt nebeneinander, kürzen sich innen zu I weg, und anschließend ergibt A · A⁻¹ = I – der zuletzt ausgeführte Schritt wird zuerst rückgängig gemacht.",
-        "stumblingBlock": "„Warum ist (A · B)⁻¹ nicht einfach A⁻¹ · B⁻¹ in derselben Reihenfolge – wieso müssen die Faktoren beim Invertieren die Plätze tauschen?!“",
-        "openQuestion": "Wie lautet nach genau derselben Regel die Inverse eines Dreierprodukts (A · B · C)⁻¹?",
-        "openQuestionAnswer": "(A · B · C)⁻¹ = C⁻¹ · B⁻¹ · A⁻¹: In (A · B · C) · (C⁻¹ · B⁻¹ · A⁻¹) heben sich von innen nach außen erst C·C⁻¹ = I, dann B·B⁻¹ = I und zuletzt A·A⁻¹ = I auf.",
-        "prerequisites": "Assoziativgesetz und Nicht-Kommutativität der Matrizenmultiplikation (U2-05) sowie inverse Matrizen (U2-06).",
+        "title": "Produkt invertieren: Warum $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$ die Plätze tauscht",
+        "goalTitle": "Ein Produkt von Matrizen invertieren",
+        "summary": "Für invertierbare $n \\times n$-Matrizen gilt $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$: Nur in umgekehrter Reihenfolge treffen sich innen $B$ und $B^{-1}$ zu $I$, danach $A$ und $A^{-1}$ zu $I$.",
+        "coreIdea": "Sind $A$ und $B$ invertierbare $n \\times n$-Matrizen, wird ihr Produkt in umgekehrter Reihenfolge invertiert: $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$. Denn in $(A \\cdot B) \\cdot (B^{-1} \\cdot A^{-1})$ stehen $B$ und $B^{-1}$ direkt nebeneinander, kürzen sich innen zu $I$ weg, und anschließend ergibt $A \\cdot A^{-1} = I$ – der zuletzt ausgeführte Schritt wird zuerst rückgängig gemacht.",
+        "stumblingBlock": "„Warum ist $(A \\cdot B)^{-1}$ nicht einfach $A^{-1} \\cdot B^{-1}$ in derselben Reihenfolge – wieso müssen die Faktoren beim Invertieren die Plätze tauschen?!“",
+        "openQuestion": "Wie lautet die Regel für $(A \\cdot B \\cdot C)^{-1}$ bei drei invertierbaren $n \\times n$-Matrizen?",
+        "openQuestionAnswer": "$(A \\cdot B \\cdot C)^{-1} = C^{-1} \\cdot B^{-1} \\cdot A^{-1}$: In $(A \\cdot B \\cdot C) \\cdot (C^{-1} \\cdot B^{-1} \\cdot A^{-1})$ heben sich von innen nach außen erst $C \\cdot C^{-1} = I$, dann $B \\cdot B^{-1} = I$ und zuletzt $A \\cdot A^{-1} = I$ auf.",
+        "prerequisites": "Assoziativgesetz und Nicht-Kommutativität der Matrizenmultiplikation sowie inverse Matrizen (Comics „Rechengesetze“ und „Invertierbar oder nicht?“).",
         "learningPath": {
-          "before": "Rechengesetze (U2-05) & Invertierbarkeit (U2-06)",
-          "current": "U3-02 · Produkt invertieren (AB)⁻¹",
-          "next": "Zerlegung A = L · U (U3-03)"
+          "before": "Comics „Rechengesetze“ und „Invertierbar oder nicht?“",
+          "current": "Baustein „Elimination als $A = LU$“ · Produkt invertieren $(AB)^{-1}$",
+          "next": "Comic „$A = L \\cdot U$ und $L \\cdot D \\cdot U$“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U3: Inverse eines Matrizenprodukts) · Brücke zur Sek II (Matrizenmultiplikation & inverse 2×2-Matrizen, z. B. KCGO Hessen Q2.4/Q2.5)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Inverse eines Matrizenprodukts, im Baustein „Elimination als $A = LU$“) · Brücke zur Sek II (Matrizenmultiplikation & inverse $2 \\times 2$-Matrizen, z. B. KCGO Hessen Q2.4/Q2.5)",
         "keywords": [
           "Produkt invertieren Matrizen",
           "AB hoch minus 1",
@@ -182,27 +182,27 @@
         ],
         "altText": "Vier-Panel-Lerncomic zu (A · B)⁻¹ = B⁻¹ · A⁻¹ an A = [[2, 0], [0, 1]] und B = [[1, 3], [0, 1]]: Innen kürzt sich B·B⁻¹ = I in A·(B·B⁻¹)·A⁻¹ = I, sodass B⁻¹·A⁻¹ = [[1/2, −3], [0, 1]] exakt A·B = [[2, 6], [0, 1]] invertiert, während A⁻¹·B⁻¹ = [[1/2, −3/2], [0, 1]] scheitert.",
         "panels": [
-          "Panel 1 – Zwei 2×2-Matrizen und ihr Produkt: Für A = [[2, 0], [0, 1]] und B = [[1, 3], [0, 1]] ist A · B = [[2, 6], [0, 1]], A⁻¹ = [[1/2, 0], [0, 1]] und B⁻¹ = [[1, −3], [0, 1]].",
-          "Panel 2 – Mias Denkanstoß: Warum klappt (A · B)⁻¹ = A⁻¹ · B⁻¹ nicht einfach in derselben Reihenfolge?",
-          "Panel 3 – Innen trifft Innen vs. Gegenprobe: In (A·B)·(B⁻¹·A⁻¹) = A·(B·B⁻¹)·A⁻¹ = A·I·A⁻¹ = I stehen B und B⁻¹ nebeneinander. Konkret ist B⁻¹·A⁻¹ = [[1/2, −3], [0, 1]] die wahre Inverse, während A⁻¹·B⁻¹ = [[1/2, −3/2], [0, 1]] bei (A·B)·(A⁻¹·B⁻¹) = [[1, 3], [0, 1]] ≠ I scheitert.",
-          "Panel 4 – Erweiterung auf drei Faktoren: Wie lautet (A · B · C)⁻¹?"
+          "Panel 1 – Zwei $2 \\times 2$-Matrizen und ihr Produkt: Für $A = \\begin{bmatrix} 2 & 0 \\\\ 0 & 1 \\end{bmatrix}$ und $B = \\begin{bmatrix} 1 & 3 \\\\ 0 & 1 \\end{bmatrix}$ ist $A \\cdot B = \\begin{bmatrix} 2 & 6 \\\\ 0 & 1 \\end{bmatrix}$, $A^{-1} = \\begin{bmatrix} 1/2 & 0 \\\\ 0 & 1 \\end{bmatrix}$ und $B^{-1} = \\begin{bmatrix} 1 & -3 \\\\ 0 & 1 \\end{bmatrix}$.",
+          "Panel 2 – Mias Denkanstoß: Warum klappt $(A \\cdot B)^{-1} = A^{-1} \\cdot B^{-1}$ nicht einfach in derselben Reihenfolge?",
+          "Panel 3 – Innen trifft Innen vs. Gegenprobe: In $(A \\cdot B) \\cdot (B^{-1} \\cdot A^{-1}) = A \\cdot (B \\cdot B^{-1}) \\cdot A^{-1} = A \\cdot I \\cdot A^{-1} = I$ stehen $B$ und $B^{-1}$ nebeneinander. Konkret ist $B^{-1} \\cdot A^{-1} = \\begin{bmatrix} 1/2 & -3 \\\\ 0 & 1 \\end{bmatrix}$ die wahre Inverse, während $A^{-1} \\cdot B^{-1} = \\begin{bmatrix} 1/2 & -3/2 \\\\ 0 & 1 \\end{bmatrix}$ bei $(A \\cdot B) \\cdot (A^{-1} \\cdot B^{-1}) = \\begin{bmatrix} 1 & 3 \\\\ 0 & 1 \\end{bmatrix} \\neq I$ scheitert.",
+          "Panel 4 – Erweiterung auf drei Faktoren: Wie lautet $(A \\cdot B \\cdot C)^{-1}$?"
         ]
       },
       "en": {
-        "title": "Inverting a Product: Why (A · B)⁻¹ = B⁻¹ · A⁻¹ Reverses Order",
-        "goalTitle": "Invert a product of invertible matrices in reverse order and verify it",
-        "summary": "For invertible n×n matrices, (A · B)⁻¹ = B⁻¹ · A⁻¹: reversing order places B next to B⁻¹ in the middle so B·B⁻¹ = I cancels first, followed by A·A⁻¹ = I.",
-        "coreIdea": "For invertible n×n matrices A and B, the inverse of their product reverses factor order: (A · B)⁻¹ = B⁻¹ · A⁻¹. Inside (A · B) · (B⁻¹ · A⁻¹), B meets B⁻¹ in the middle and collapses to I, leaving A · A⁻¹ = I—undoing the last-applied operation first, like taking off shoes before socks.",
-        "stumblingBlock": "“Why isn’t (A · B)⁻¹ simply A⁻¹ · B⁻¹ in the same order—why do the inverses have to swap places?!”",
-        "openQuestion": "By the exact same rule, what is the inverse of a three-matrix product (A · B · C)⁻¹?",
-        "openQuestionAnswer": "(A · B · C)⁻¹ = C⁻¹ · B⁻¹ · A⁻¹: multiplying (A · B · C) · (C⁻¹ · B⁻¹ · A⁻¹) collapses from the middle outward—first C·C⁻¹ = I, then B·B⁻¹ = I, and finally A·A⁻¹ = I.",
-        "prerequisites": "Associativity and non-commutativity of matrix multiplication (U2-05) and matrix inverses (U2-06).",
+        "title": "Inverting a Product: Why $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$ Reverses Order",
+        "goalTitle": "Invert a product of matrices",
+        "summary": "For invertible $n \\times n$ matrices, $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$: reversing order places $B$ next to $B^{-1}$ in the middle so $B \\cdot B^{-1} = I$ cancels first, followed by $A \\cdot A^{-1} = I$.",
+        "coreIdea": "For invertible $n \\times n$ matrices $A$ and $B$, the inverse of their product reverses factor order: $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$. Inside $(A \\cdot B) \\cdot (B^{-1} \\cdot A^{-1})$, $B$ meets $B^{-1}$ in the middle and collapses to $I$, leaving $A \\cdot A^{-1} = I$—undoing the last-applied operation first, like taking off shoes before socks.",
+        "stumblingBlock": "“Why isn’t $(A \\cdot B)^{-1}$ simply $A^{-1} \\cdot B^{-1}$ in the same order—why do the inverses have to swap places?!”",
+        "openQuestion": "For three invertible $n \\times n$ matrices, what is $(A \\cdot B \\cdot C)^{-1}$?",
+        "openQuestionAnswer": "$(A \\cdot B \\cdot C)^{-1} = C^{-1} \\cdot B^{-1} \\cdot A^{-1}$: multiplying $(A \\cdot B \\cdot C) \\cdot (C^{-1} \\cdot B^{-1} \\cdot A^{-1})$ collapses from the middle outward—first $C \\cdot C^{-1} = I$, then $B \\cdot B^{-1} = I$, and finally $A \\cdot A^{-1} = I$.",
+        "prerequisites": "Associativity and non-commutativity of matrix multiplication and matrix inverses (comics “Matrix Laws” and “Invertible or Not?”).",
         "learningPath": {
-          "before": "Matrix Laws (U2-05) & Invertibility (U2-06)",
-          "current": "U3-02 · Product Inverse (AB)⁻¹",
-          "next": "Factorization A = L · U (U3-03)"
+          "before": "Comics “Matrix Laws” and “Invertible or Not?”",
+          "current": "Building block “Elimination as $A = LU$” · Product Inverse $(AB)^{-1}$",
+          "next": "Comic “$A = L \\cdot U$ and $L \\cdot D \\cdot U$”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 3: Inverse of a Matrix Product) · Upper Secondary Bridge (2×2 matrix products & inverses)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Inverse of a Matrix Product, in the building block “Elimination as $A = LU$”) · Upper Secondary Bridge ($2 \\times 2$ matrix products & inverses)",
         "keywords": [
           "inverse of matrix product",
           "shoes and socks rule",
@@ -215,10 +215,10 @@
         ],
         "altText": "Four-panel learning comic on (A · B)⁻¹ = B⁻¹ · A⁻¹ for A = [[2, 0], [0, 1]] and B = [[1, 3], [0, 1]]: middle cancellation A·(B·B⁻¹)·A⁻¹ = I makes B⁻¹·A⁻¹ = [[1/2, −3], [0, 1]] the true inverse of A·B = [[2, 6], [0, 1]], whereas A⁻¹·B⁻¹ = [[1/2, −3/2], [0, 1]] fails.",
         "panels": [
-          "Panel 1 – Two 2×2 matrices and their product: For A = [[2, 0], [0, 1]] and B = [[1, 3], [0, 1]], A · B = [[2, 6], [0, 1]], with A⁻¹ = [[1/2, 0], [0, 1]] and B⁻¹ = [[1, −3], [0, 1]].",
-          "Panel 2 – Mia’s question: Why doesn’t A⁻¹ · B⁻¹ in the original order invert A · B?",
-          "Panel 3 – Middle cancellation & numerical check: (A·B)·(B⁻¹·A⁻¹) = A·(B·B⁻¹)·A⁻¹ = A·I·A⁻¹ = I. Numerically B⁻¹·A⁻¹ = [[1/2, −3], [0, 1]] works, whereas A⁻¹·B⁻¹ = [[1/2, −3/2], [0, 1]] gives (A·B)·(A⁻¹·B⁻¹) = [[1, 3], [0, 1]] ≠ I.",
-          "Panel 4 – Three-factor chain: What is (A · B · C)⁻¹?"
+          "Panel 1 – Two $2 \\times 2$ matrices and their product: For $A = \\begin{bmatrix} 2 & 0 \\\\ 0 & 1 \\end{bmatrix}$ and $B = \\begin{bmatrix} 1 & 3 \\\\ 0 & 1 \\end{bmatrix}$, $A \\cdot B = \\begin{bmatrix} 2 & 6 \\\\ 0 & 1 \\end{bmatrix}$, with $A^{-1} = \\begin{bmatrix} 1/2 & 0 \\\\ 0 & 1 \\end{bmatrix}$ and $B^{-1} = \\begin{bmatrix} 1 & -3 \\\\ 0 & 1 \\end{bmatrix}$.",
+          "Panel 2 – Mia’s question: Why doesn’t $A^{-1} \\cdot B^{-1}$ in the original order invert $A \\cdot B$?",
+          "Panel 3 – Middle cancellation & numerical check: $(A \\cdot B) \\cdot (B^{-1} \\cdot A^{-1}) = A \\cdot (B \\cdot B^{-1}) \\cdot A^{-1} = A \\cdot I \\cdot A^{-1} = I$. Numerically $B^{-1} \\cdot A^{-1} = \\begin{bmatrix} 1/2 & -3 \\\\ 0 & 1 \\end{bmatrix}$ works, whereas $A^{-1} \\cdot B^{-1} = \\begin{bmatrix} 1/2 & -3/2 \\\\ 0 & 1 \\end{bmatrix}$ gives $(A \\cdot B) \\cdot (A^{-1} \\cdot B^{-1}) = \\begin{bmatrix} 1 & 3 \\\\ 0 & 1 \\end{bmatrix} \\neq I$.",
+          "Panel 4 – Three-factor chain: What is $(A \\cdot B \\cdot C)^{-1}$?"
         ]
       }
     },
@@ -232,20 +232,20 @@
         "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6"
       ],
       "de": {
-        "title": "A = L · U und L · D · U: Multiplikatoren sauber in L speichern",
-        "goalTitle": "Die Zerlegungen A = LU und A = LDU ohne Zeilenvertauschung bestimmen",
-        "summary": "Aus E₃₂·E₃₁·E₂₁·A = U folgt A = E₂₁⁻¹·E₃₁⁻¹·E₃₂⁻¹·U = L·U: In dieser umgekehrten Reihenfolge landet jeder Multiplikator ℓ_ij unvermischt in L; D spaltet die Pivots ab.",
-        "coreIdea": "Ohne Zeilenvertauschung liefert die Elimination E₃₂ · E₃₁ · E₂₁ · A = U. Invertiert man das Produkt in umgekehrter Reihenfolge zu A = E₂₁⁻¹ · E₃₁⁻¹ · E₃₂⁻¹ · U = L · U, fällt jeder Multiplikator ℓ_ij unverändert und ohne Überlagerung auf seinen Platz (i, j) in der unteren Dreiecksmatrix L (mit Einsen auf der Diagonale). Sind alle Pivots ≠ 0, spaltet D = diag(Pivots) sie zu A = L · D · U₁ ab.",
-        "stumblingBlock": "„Im Vorwärtsprodukt E = E₃₂ · E₃₁ · E₂₁ steht unten links plötzlich −7 statt eines Multiplikators! Warum stehen in L = E₂₁⁻¹ · E₃₁⁻¹ · E₃₂⁻¹ alle Multiplikatoren völlig unvermischt auf ihren Plätzen?!“",
-        "openQuestion": "Wenn wir in A = [[3, −1, 2], [−6, 6, −3], [3, 11, 3]] nur den letzten Eintrag rechts unten von 3 auf 3 + s ändern – warum bleiben L und die ersten zwei Zeilen von U komplett unverändert?",
-        "openQuestionAnswer": "Der Eintrag rechts unten wird erst ganz am Ende verrechnet und steuert keinen der drei Multiplikatoren ℓ₂₁ = −2, ℓ₃₁ = 1, ℓ₃₂ = 3. Deshalb ändert sich in U allein der letzte Eintrag von −2 auf −2 + s (und bei s = 2 verschwindet das dritte Pivot).",
-        "prerequisites": "Eliminationsmatrizen (U3-01) und Produktinverse (A · B)⁻¹ = B⁻¹ · A⁻¹ (U3-02).",
+        "title": "$A = L \\cdot U$ und $L \\cdot D \\cdot U$: Multiplikatoren sauber in $L$ speichern",
+        "goalTitle": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+        "summary": "Aus $E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A = U$ folgt $A = E_{21}^{-1} \\cdot E_{31}^{-1} \\cdot E_{32}^{-1} \\cdot U = L \\cdot U$: In dieser umgekehrten Reihenfolge landet jeder Multiplikator $\\ell_{ij}$ unvermischt in $L$; $D$ spaltet die Pivots ab.",
+        "coreIdea": "Ohne Zeilenvertauschung liefert die Elimination $E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A = U$. Invertiert man das Produkt in umgekehrter Reihenfolge zu $A = E_{21}^{-1} \\cdot E_{31}^{-1} \\cdot E_{32}^{-1} \\cdot U = L \\cdot U$, fällt jeder Multiplikator $\\ell_{ij}$ unverändert und ohne Überlagerung auf seinen Platz $(i, j)$ in der unteren Dreiecksmatrix $L$ (mit Einsen auf der Diagonale). Sind alle Pivots $\\neq 0$, spaltet $D = \\operatorname{diag}(\\text{Pivots})$ sie zu $A = L \\cdot D \\cdot U_1$ ab.",
+        "stumblingBlock": "„Im Vorwärtsprodukt $E = E_{32} \\cdot E_{31} \\cdot E_{21}$ steht unten links plötzlich $-7$ statt eines Multiplikators! Warum stehen in $L = E_{21}^{-1} \\cdot E_{31}^{-1} \\cdot E_{32}^{-1}$ alle Multiplikatoren völlig unvermischt auf ihren Plätzen?!“",
+        "openQuestion": "Wenn wir in $A = \\begin{bmatrix} 3 & -1 & 2 \\\\ -6 & 6 & -3 \\\\ 3 & 11 & 3 \\end{bmatrix}$ nur den letzten Eintrag rechts unten von 3 auf $3 + s$ ändern – warum bleiben $L$ und die ersten zwei Zeilen von $U$ komplett unverändert?",
+        "openQuestionAnswer": "Die Multiplikatoren $\\ell_{21} = -2$, $\\ell_{31} = 1$ und $\\ell_{32} = 3$ hängen nur von den ersten beiden Spalten ab. In Zeile 3 wird rechts aus $3 + s$ zunächst $1 + s$, dann $-2 + s$. Nur dieser Eintrag von $U$ ändert sich. Bei $s = 2$ fehlt das dritte Pivot.",
+        "prerequisites": "Eliminationsmatrizen und Produktinverse $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$ (Comics „Eliminationsmatrizen“ und „Produkt invertieren“).",
         "learningPath": {
-          "before": "Eliminationsmatrizen (U3-01) & Produktinverse (U3-02)",
-          "current": "U3-03 · Zerlegung A = LU & LDU",
-          "next": "Rechenaufwand (U3-04) & PA = LU (U3-07)"
+          "before": "Comics „Eliminationsmatrizen“ und „Produkt invertieren“",
+          "current": "Baustein „Elimination als $A = LU$“ · Zerlegung $A = LU$ & $LDU$",
+          "next": "Comics „Rechenaufwand“ und „$P \\cdot A = L \\cdot U$“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra & Numerik / MIT 18.06 Einheit U3: LU- und LDU-Zerlegung)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra & Numerik / MIT 18.06: LU- und LDU-Zerlegung, im Baustein „Elimination als $A = LU$“)",
         "keywords": [
           "LU-Zerlegung",
           "LR-Zerlegung",
@@ -259,27 +259,27 @@
         ],
         "altText": "Vier-Panel-Lerncomic zu A = L · U und A = L · D · U₁ für A = [[3, −1, 2], [−6, 6, −3], [3, 11, 3]]: L = [[1, 0, 0], [−2, 1, 0], [1, 3, 1]] speichert ℓ₂₁ = −2, ℓ₃₁ = 1, ℓ₃₂ = 3 unvermischt, U = [[3, −1, 2], [0, 4, 1], [0, 0, −2]] trägt die Pivots 3, 4, −2 für D.",
         "panels": [
-          "Panel 1 – Von A nach U mit drei Multiplikatoren: Für A = [[3, −1, 2], [−6, 6, −3], [3, 11, 3]] liefern ℓ₂₁ = −2, ℓ₃₁ = 1 und ℓ₃₂ = 3 die obere Dreiecksmatrix U = [[3, −1, 2], [0, 4, 1], [0, 0, −2]].",
-          "Panel 2 – Aminas Denkanstoß: Warum vermischt E = E₃₂·E₃₁·E₂₁ unten links die Zahlen zu −7, während L = E₂₁⁻¹·E₃₁⁻¹·E₃₂⁻¹ exakt −2, 1 und 3 zeigt?",
-          "Panel 3 – Unvermischtes L und Pivot-Abspaltung L·D·U₁: In E₂₁⁻¹·E₃₁⁻¹·E₃₂⁻¹ wirkt E₃₂⁻¹ auf unveränderte Einheitszeilen, sodass jedes ℓ_ij direkt in L = [[1, 0, 0], [−2, 1, 0], [1, 3, 1]] landet. Teilen der Zeilen von U durch die Pivots 3, 4, −2 liefert D = diag(3, 4, −2) und U₁ = [[1, −1/3, 2/3], [0, 1, 1/4], [0, 0, 1]].",
-          "Panel 4 – Empfindlichkeit des letzten Eintrags: Was passiert mit L und U, wenn rechts unten in A aus 3 die Zahl 3 + s wird?"
+          "Panel 1 – Von $A$ nach $U$ mit drei Multiplikatoren: Für $A = \\begin{bmatrix} 3 & -1 & 2 \\\\ -6 & 6 & -3 \\\\ 3 & 11 & 3 \\end{bmatrix}$ liefern $\\ell_{21} = -2$, $\\ell_{31} = 1$ und $\\ell_{32} = 3$ die obere Dreiecksmatrix $U = \\begin{bmatrix} 3 & -1 & 2 \\\\ 0 & 4 & 1 \\\\ 0 & 0 & -2 \\end{bmatrix}$.",
+          "Panel 2 – Aminas Denkanstoß: Warum vermischt $E = E_{32} \\cdot E_{31} \\cdot E_{21}$ unten links die Zahlen zu $-7$, während $L = E_{21}^{-1} \\cdot E_{31}^{-1} \\cdot E_{32}^{-1}$ exakt $-2$, 1 und 3 zeigt?",
+          "Panel 3 – Unvermischtes $L$ und Pivot-Abspaltung $L \\cdot D \\cdot U_1$: In $E_{21}^{-1} \\cdot E_{31}^{-1} \\cdot E_{32}^{-1}$ wirkt $E_{32}^{-1}$ auf unveränderte Einheitszeilen, sodass jedes $\\ell_{ij}$ direkt in $L = \\begin{bmatrix} 1 & 0 & 0 \\\\ -2 & 1 & 0 \\\\ 1 & 3 & 1 \\end{bmatrix}$ landet. Teilen der Zeilen von $U$ durch die Pivots 3, 4, $-2$ liefert $D = \\operatorname{diag}(3, 4, -2)$ und $U_1 = \\begin{bmatrix} 1 & -1/3 & 2/3 \\\\ 0 & 1 & 1/4 \\\\ 0 & 0 & 1 \\end{bmatrix}$.",
+          "Panel 4 – Empfindlichkeit des letzten Eintrags: Was passiert mit $L$ und $U$, wenn rechts unten in $A$ aus 3 die Zahl $3 + s$ wird?"
         ]
       },
       "en": {
-        "title": "A = L · U and L · D · U: Why L Stores Every Multiplier Cleanly",
-        "goalTitle": "Factor a square matrix as A = LU and split off nonzero pivots as A = LDU",
-        "summary": "Inverting E₃₂·E₃₁·E₂₁·A = U in reverse order gives A = E₂₁⁻¹·E₃₁⁻¹·E₃₂⁻¹·U = L·U, placing every multiplier ℓ_ij directly into L without mixing; D factors out the pivots.",
-        "coreIdea": "Without row exchanges, elimination gives E₃₂ · E₃₁ · E₂₁ · A = U. Inverting in reverse order yields A = E₂₁⁻¹ · E₃₁⁻¹ · E₃₂⁻¹ · U = L · U: in that order, no later multiplier alters an earlier row combination, so each ℓ_ij drops unchanged into slot (i, j) of unit lower-triangular L. When all pivots are nonzero, dividing each row of U by its pivot splits U = D · U₁ so A = L · D · U₁.",
-        "stumblingBlock": "“In the forward product E = E₃₂ · E₃₁ · E₂₁, slot (3, 1) tangles into −7! Why do all three multipliers −2, 1, and 3 land cleanly without mixing inside L = E₂₁⁻¹ · E₃₁⁻¹ · E₃₂⁻¹?!”",
-        "openQuestion": "If we change only the bottom-right entry of A = [[3, −1, 2], [−6, 6, −3], [3, 11, 3]] from 3 to 3 + s, why do L and the first two rows of U stay completely unchanged?",
-        "openQuestionAnswer": "That bottom-right entry never serves as a pivot or multiplier for earlier steps, so ℓ₂₁ = −2, ℓ₃₁ = 1, and ℓ₃₂ = 3 do not change. Only the final entry u₃₃ shifts from −2 to −2 + s (losing the third pivot at s = 2).",
-        "prerequisites": "Elimination matrices (U3-01) and reverse-order product inverses (A · B)⁻¹ = B⁻¹ · A⁻¹ (U3-02).",
+        "title": "$A = L \\cdot U$ and $L \\cdot D \\cdot U$: Why $L$ Stores Every Multiplier Cleanly",
+        "goalTitle": "Factor $A = LU$ and $A = LDU$",
+        "summary": "Inverting $E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A = U$ in reverse order gives $A = E_{21}^{-1} \\cdot E_{31}^{-1} \\cdot E_{32}^{-1} \\cdot U = L \\cdot U$, placing every multiplier $\\ell_{ij}$ directly into $L$ without mixing; $D$ factors out the pivots.",
+        "coreIdea": "Without row exchanges, elimination gives $E_{32} \\cdot E_{31} \\cdot E_{21} \\cdot A = U$. Inverting in reverse order yields $A = E_{21}^{-1} \\cdot E_{31}^{-1} \\cdot E_{32}^{-1} \\cdot U = L \\cdot U$: in that order, no later multiplier alters an earlier row combination, so each $\\ell_{ij}$ drops unchanged into slot $(i, j)$ of unit lower-triangular $L$. When all pivots are nonzero, dividing each row of $U$ by its pivot splits $U = D \\cdot U_1$ so $A = L \\cdot D \\cdot U_1$.",
+        "stumblingBlock": "“In the forward product $E = E_{32} \\cdot E_{31} \\cdot E_{21}$, slot $(3, 1)$ tangles into $-7$! Why do all three multipliers $-2$, 1, and 3 land cleanly without mixing inside $L = E_{21}^{-1} \\cdot E_{31}^{-1} \\cdot E_{32}^{-1}$?!”",
+        "openQuestion": "If we change only the bottom-right entry of $A = \\begin{bmatrix} 3 & -1 & 2 \\\\ -6 & 6 & -3 \\\\ 3 & 11 & 3 \\end{bmatrix}$ from 3 to $3 + s$, why do $L$ and the first two rows of $U$ stay completely unchanged?",
+        "openQuestionAnswer": "The multipliers $\\ell_{21} = -2$, $\\ell_{31} = 1$ and $\\ell_{32} = 3$ depend only on the first two columns. The last entry of Row 3 goes from $3 + s$ to $1 + s$ and then to $-2 + s$. Only this entry of $U$ changes. At $s = 2$ the third pivot is missing.",
+        "prerequisites": "Elimination matrices and reverse-order product inverses $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$ (comics “Elimination Matrices” and “Inverting a Product”).",
         "learningPath": {
-          "before": "Elimination Matrices (U3-01) & Product Inverse (U3-02)",
-          "current": "U3-03 · A = LU & LDU Factorization",
-          "next": "Elimination Cost (U3-04) & PA = LU (U3-07)"
+          "before": "Comics “Elimination Matrices” and “Inverting a Product”",
+          "current": "Building block “Elimination as $A = LU$” · $A = LU$ & $LDU$ Factorization",
+          "next": "Comics “Cost of Elimination” and “$P \\cdot A = L \\cdot U$”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra & Scientific Computing / MIT 18.06 Unit 3: LU and LDU Factorization)",
+        "curriculumAnchor": "University STEM (Linear Algebra & Scientific Computing / MIT 18.06: LU and LDU Factorization, in the building block “Elimination as $A = LU$”)",
         "keywords": [
           "LU factorization",
           "LDU factorization",
@@ -292,10 +292,10 @@
         ],
         "altText": "Four-panel learning comic on A = L · U and A = L · D · U₁ for A = [[3, −1, 2], [−6, 6, −3], [3, 11, 3]]: L = [[1, 0, 0], [−2, 1, 0], [1, 3, 1]] stores ℓ₂₁ = −2, ℓ₃₁ = 1, ℓ₃₂ = 3 cleanly, while U = [[3, −1, 2], [0, 4, 1], [0, 0, −2]] splits off pivots 3, 4, −2 into D.",
         "panels": [
-          "Panel 1 – From A to U with three multipliers: For A = [[3, −1, 2], [−6, 6, −3], [3, 11, 3]], multipliers ℓ₂₁ = −2, ℓ₃₁ = 1, ℓ₃₂ = 3 produce U = [[3, −1, 2], [0, 4, 1], [0, 0, −2]].",
-          "Panel 2 – Amina’s question: Why does forward E = E₃₂·E₃₁·E₂₁ tangle slot (3, 1) into −7, while L = E₂₁⁻¹·E₃₁⁻¹·E₃₂⁻¹ keeps −2, 1, and 3 separate?",
-          "Panel 3 – Clean L and pivot split L·D·U₁: Reversed order prevents row cross-mixing so each ℓ_ij drops into L = [[1, 0, 0], [−2, 1, 0], [1, 3, 1]]. Dividing rows of U by pivots 3, 4, −2 gives D = diag(3, 4, −2) and U₁ = [[1, −1/3, 2/3], [0, 1, 1/4], [0, 0, 1]].",
-          "Panel 4 – Changing the corner entry: What happens to L and U if bottom-right 3 in A becomes 3 + s?"
+          "Panel 1 – From $A$ to $U$ with three multipliers: For $A = \\begin{bmatrix} 3 & -1 & 2 \\\\ -6 & 6 & -3 \\\\ 3 & 11 & 3 \\end{bmatrix}$, multipliers $\\ell_{21} = -2$, $\\ell_{31} = 1$, $\\ell_{32} = 3$ produce $U = \\begin{bmatrix} 3 & -1 & 2 \\\\ 0 & 4 & 1 \\\\ 0 & 0 & -2 \\end{bmatrix}$.",
+          "Panel 2 – Amina’s question: Why does forward $E = E_{32} \\cdot E_{31} \\cdot E_{21}$ tangle slot $(3, 1)$ into $-7$, while $L = E_{21}^{-1} \\cdot E_{31}^{-1} \\cdot E_{32}^{-1}$ keeps $-2$, 1, and 3 separate?",
+          "Panel 3 – Clean $L$ and pivot split $L \\cdot D \\cdot U_1$: Reversed order prevents row cross-mixing so each $\\ell_{ij}$ drops into $L = \\begin{bmatrix} 1 & 0 & 0 \\\\ -2 & 1 & 0 \\\\ 1 & 3 & 1 \\end{bmatrix}$. Dividing rows of $U$ by pivots 3, 4, $-2$ gives $D = \\operatorname{diag}(3, 4, -2)$ and $U_1 = \\begin{bmatrix} 1 & -1/3 & 2/3 \\\\ 0 & 1 & 1/4 \\\\ 0 & 0 & 1 \\end{bmatrix}$.",
+          "Panel 4 – Changing the corner entry: What happens to $L$ and $U$ if bottom-right 3 in $A$ becomes $3 + s$?"
         ]
       }
     },
@@ -306,20 +306,20 @@
       "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
       "learner": "Noah",
       "de": {
-        "title": "Rechenaufwand: Einmal n³/3 für A – danach nur n² pro rechter Seite!",
-        "goalTitle": "Den Rechenaufwand der Elimination und des Lösens mit L und U abschätzen",
-        "summary": "Die Zerlegung A = L·U kostet einmalig n² + (n−1)² + … + 1² ≈ (1/3)·n³ Operationen; jede neue rechte Seite b braucht über L·y = b und U·x = y nur noch ≈ n² Operationen.",
-        "coreIdea": "Zählt man je eine Multiplikation samt Subtraktion als eine Operation, braucht die Elimination einer n×n-Matrix A über die Stufen n² + (n − 1)² + … + 1² etwa (1/3) · n³ Operationen. Bewahrt man L und U auf, kostet jede neue rechte Seite b über Vorwärtseinsetzen L · y = b (≈ n²/2) und Rückwärtseinsetzen U · x = y (≈ n²/2) zusammen nur noch etwa n² Operationen.",
-        "stumblingBlock": "„Wenn ich A · x = b für 100 verschiedene rechte Seiten b lösen muss – muss ich dann wirklich 100-mal die teure Elimination der gesamten Matrix A bezahlen?!“",
-        "openQuestion": "Auf das Wievielfache wächst der Eliminationsaufwand ≈ (1/3) · n³ für A – und der Aufwand ≈ n² pro rechter Seite b –, wenn sich die Matrixgröße von n auf 2n verdoppelt?",
-        "openQuestionAnswer": "Wegen (2n)³ = 8 · n³ wächst die Elimination von A auf etwa das 8-Fache! Das Lösen für eine rechte Seite b wächst wegen (2n)² = 4 · n² dagegen nur auf etwa das 4-Fache.",
-        "prerequisites": "Zerlegung A = L · U (U3-03) und Lösen gestaffelter Dreieckssysteme durch Einsetzen (U1-06).",
+        "title": "Rechenaufwand: Einmal $n^3/3$ für $A$ – danach nur $n^2$ pro rechter Seite!",
+        "goalTitle": "Den Rechenaufwand der Elimination abschätzen",
+        "summary": "Die Zerlegung $A = L \\cdot U$ kostet einmalig etwa $n^3/3$ Operationen und mit den gespeicherten Faktoren braucht jede neue rechte Seite $\\mathbf{b}$ nur noch etwa $n^2$ Operationen.",
+        "coreIdea": "Zähle eine Multiplikation samt Subtraktion als eine Operation. Bei einer dicht besetzten $n \\times n$-Matrix $A$ kosten die Änderungen der Restmatrix nach dem ersten Pivot $(n-1)^2$ Operationen, dann $(n-2)^2$ und so weiter. Die Summe ist für große $n$ ungefähr $n^3/3$. Bewahrt man $L$ und $U$ auf, kostet jede neue rechte Seite $\\mathbf{b}$ über Vorwärtseinsetzen $L \\cdot \\mathbf{y} = \\mathbf{b}$ ($\\approx n^2/2$) und Rückwärtseinsetzen $U \\cdot \\mathbf{x} = \\mathbf{y}$ ($\\approx n^2/2$) zusammen nur noch etwa $n^2$ Operationen.",
+        "stumblingBlock": "„Wenn ich $A \\cdot \\mathbf{x} = \\mathbf{b}$ für 100 verschiedene rechte Seiten $\\mathbf{b}$ lösen muss – muss ich dann wirklich 100-mal die teure Elimination der gesamten Matrix $A$ bezahlen?!“",
+        "openQuestion": "Auf das Wievielfache wächst der Eliminationsaufwand $\\approx (1/3) \\cdot n^3$ für $A$ – und der Aufwand $\\approx n^2$ pro rechter Seite $\\mathbf{b}$ –, wenn sich die Matrixgröße von $n$ auf $2n$ verdoppelt?",
+        "openQuestionAnswer": "Wegen $(2n)^3 = 8 \\cdot n^3$ wächst die Elimination von $A$ auf etwa das 8-Fache! Das Lösen für eine rechte Seite $\\mathbf{b}$ wächst wegen $(2n)^2 = 4 \\cdot n^2$ dagegen nur auf etwa das 4-Fache.",
+        "prerequisites": "Zerlegung $A = L \\cdot U$ und Lösen gestaffelter Dreieckssysteme durch Einsetzen (Comics „$A = L \\cdot U$ und $L \\cdot D \\cdot U$“ und „Rückwärtseinsetzen“).",
         "learningPath": {
-          "before": "Zerlegung A = L · U (U3-03)",
-          "current": "U3-04 · Rechenaufwand (1/3)·n³ vs. n²",
-          "next": "Abschlussaufgabe 1 (A = LU & Aufwand)"
+          "before": "Comic „$A = L \\cdot U$ und $L \\cdot D \\cdot U$“",
+          "current": "Baustein „Elimination als $A = LU$“ · Rechenaufwand $(1/3) \\cdot n^3$ vs. $n^2$",
+          "next": "Abschlussaufgabe des Bausteins „Elimination als $A = LU$“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra & Numerische Mathematik / MIT 18.06 Einheit U3: Komplexität der Gauß-Elimination)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra & Numerische Mathematik / MIT 18.06: Komplexität der Gauß-Elimination, im Baustein „Elimination als $A = LU$“)",
         "keywords": [
           "Rechenaufwand Gauß-Elimination",
           "ein Drittel n hoch 3",
@@ -333,27 +333,27 @@
         ],
         "altText": "Vier-Panel-Lerncomic zum Rechenaufwand der Elimination: Einmalige Pyramide n² + (n−1)² + … + 1² ≈ (1/3)·n³ für A = L·U (bei n = 300 ca. 9·10⁶ Operationen) gegenüber nur ≈ n² pro rechter Seite b über L·y = b und U·x = y (bei n = 300 nur 9·10⁴ Operationen).",
         "panels": [
-          "Panel 1 – Eine Matrix A, viele rechte Seiten b: Bei n = 300 Gleichungen treffen immer neue Vektoren b₁, b₂, … auf dieselbe Matrix A.",
-          "Panel 2 – Noahs Denkanstoß: Kostet jede von 100 rechten Seiten eine komplett neue Elimination von A?",
-          "Panel 3 – Einmal (1/3)·n³ vs. jedes Mal n²: Links summiert sich A → L·U über n² + (n−1)² + … + 1² ≈ (1/3)·n³ (bei n = 300: ≈ 9 000 000 Operationen). Rechts kosten L·y = b (≈ n²/2) und U·x = y (≈ n²/2) zusammen nur ≈ n² (bei n = 300: 90 000 Operationen – 100-mal schneller!).",
-          "Panel 4 – Skalierung bei doppelter Größe: Wie stark wachsen (1/3)·n³ und n² beim Übergang von n zu 2n?"
+          "Panel 1 – Pilot zeigt eine feste $300 \\times 300$-Matrix $A$ und 100 verschiedene rechte Seiten $\\mathbf{b}_1, \\mathbf{b}_2, \\dots, \\mathbf{b}_{100}$. Wie viel Rechenarbeit kostet das?",
+          "Panel 2 – Noahs Denkanstoß: Kostet jede von 100 rechten Seiten eine komplett neue Elimination von $A$?",
+          "Panel 3 – Bei $n = 300$ schätzt die Quadratsumme links die Kosten der Zerlegung $A = L \\cdot U$ auf $n^3/3 = 9\\,000\\,000$ Operationen. Rechts brauchen $L \\cdot \\mathbf{y} = \\mathbf{b}$ und $U \\cdot \\mathbf{x} = \\mathbf{y}$ zusammen rund $n^2 = 90\\,000$ Operationen. Das ist etwa ein Hundertstel der Rechenarbeit. Die Laufzeit hängt auch vom Rechner ab.",
+          "Panel 4 – Skalierung bei doppelter Größe: Wie stark wachsen $(1/3) \\cdot n^3$ und $n^2$ beim Übergang von $n$ zu $2n$?"
         ]
       },
       "en": {
-        "title": "Cost of Elimination: Pay n³/3 Once, Then Only n² per Right-Hand Side!",
-        "goalTitle": "Estimate how the operation count of elimination and triangular solves grows with n",
-        "summary": "Factoring A = L·U costs n² + (n−1)² + … + 1² ≈ (1/3)·n³ operations once; keeping L and U solves each new right-hand side b via L·y = b and U·x = y in only ≈ n² operations.",
-        "coreIdea": "Counting one multiply-and-subtract pair as one operation, eliminating an n×n matrix A across stages n² + (n − 1)² + … + 1² takes about (1/3) · n³ operations. Once L and U are saved, each new right-hand side b takes only about n² operations—roughly n²/2 for forward solve L · y = b plus n²/2 for back substitution U · x = y.",
-        "stumblingBlock": "“If I need to solve A · x = b for 100 different right-hand sides b, do I really have to pay for the full elimination of A 100 times?!”",
-        "openQuestion": "By what factor does the elimination work ≈ (1/3) · n³ on A—and the solve work ≈ n² per right-hand side b—grow when matrix size doubles from n to 2n?",
-        "openQuestionAnswer": "Since (2n)³ = 8 · n³, doubling n multiplies the elimination work on A by about 8! Meanwhile (2n)² = 4 · n², so each right-hand-side solve grows by a factor of only about 4.",
-        "prerequisites": "A = L · U factorization (U3-03) and solving triangular systems by substitution (U1-06).",
+        "title": "Cost of Elimination: Pay $n^3/3$ Once, Then Only $n^2$ per Right-Hand Side!",
+        "goalTitle": "Estimate the cost of elimination",
+        "summary": "Factoring $A = L \\cdot U$ takes about $n^3/3$ operations once, and using the saved factors takes only about $n^2$ operations per new right-hand side $\\mathbf{b}$.",
+        "coreIdea": "Count one multiply-and-subtract pair as one operation. For a dense $n \\times n$ matrix $A$, updating the remaining block after the first pivot takes $(n-1)^2$ operations, then $(n-2)^2$ and so on. For large $n$ the sum is about $n^3/3$. Once $L$ and $U$ are saved, each new right-hand side $\\mathbf{b}$ takes only about $n^2$ operations—roughly $n^2/2$ for forward solve $L \\cdot \\mathbf{y} = \\mathbf{b}$ plus $n^2/2$ for back substitution $U \\cdot \\mathbf{x} = \\mathbf{y}$.",
+        "stumblingBlock": "“If I need to solve $A \\cdot \\mathbf{x} = \\mathbf{b}$ for 100 different right-hand sides $\\mathbf{b}$, do I really have to pay for the full elimination of $A$ 100 times?!”",
+        "openQuestion": "By what factor does the elimination work $\\approx (1/3) \\cdot n^3$ on $A$—and the solve work $\\approx n^2$ per right-hand side $\\mathbf{b}$—grow when matrix size doubles from $n$ to $2n$?",
+        "openQuestionAnswer": "Since $(2n)^3 = 8 \\cdot n^3$, doubling $n$ multiplies the elimination work on $A$ by about 8! Meanwhile $(2n)^2 = 4 \\cdot n^2$, so each right-hand-side solve grows by a factor of only about 4.",
+        "prerequisites": "$A = L \\cdot U$ factorization and solving triangular systems by substitution (comics “$A = L \\cdot U$ and $L \\cdot D \\cdot U$” and “Back Substitution”).",
         "learningPath": {
-          "before": "A = L · U Factorization (U3-03)",
-          "current": "U3-04 · Operation Count (1/3)·n³ vs. n²",
-          "next": "Closing Task 1 (A = LU & Cost)"
+          "before": "Comic “$A = L \\cdot U$ and $L \\cdot D \\cdot U$”",
+          "current": "Building block “Elimination as $A = LU$” · Operation Count $(1/3) \\cdot n^3$ vs. $n^2$",
+          "next": "Closing task of the building block “Elimination as $A = LU$”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra & Scientific Computing / MIT 18.06 Unit 3: Operation Count of Elimination)",
+        "curriculumAnchor": "University STEM (Linear Algebra & Scientific Computing / MIT 18.06: Operation Count of Elimination, in the building block “Elimination as $A = LU$”)",
         "keywords": [
           "cost of Gaussian elimination",
           "one third n cubed",
@@ -366,10 +366,10 @@
         ],
         "altText": "Four-panel learning comic on elimination cost: one-time pyramid n² + (n−1)² + … + 1² ≈ (1/3)·n³ to factor A = L·U (≈ 9×10⁶ operations at n = 300) versus only ≈ n² per right-hand side b via L·y = b and U·x = y (9×10⁴ operations at n = 300).",
         "panels": [
-          "Panel 1 – Same matrix A, many right-hand sides b: At size n = 300, dozens of right-hand sides b₁, b₂, … share one matrix A.",
-          "Panel 2 – Noah’s question: Does solving for 100 right-hand sides force 100 full eliminations of A?",
-          "Panel 3 – Pay (1/3)·n³ once vs. n² per b: Left card sums n² + (n−1)² + … + 1² ≈ (1/3)·n³ for A = L·U (≈ 9,000,000 ops at n = 300). Right card solves L·y = b (≈ n²/2) + U·x = y (≈ n²/2) = n² (90,000 ops at n = 300—100× cheaper!).",
-          "Panel 4 – Scaling law: What happens to (1/3)·n³ and n² when n doubles to 2n?"
+          "Panel 1 – Pilot shows a fixed $300 \\times 300$ matrix $A$ and 100 different right-hand sides $\\mathbf{b}_1, \\mathbf{b}_2, \\dots, \\mathbf{b}_{100}$. How much work does that take?",
+          "Panel 2 – Noah’s question: Does solving for 100 right-hand sides force 100 full eliminations of $A$?",
+          "Panel 3 – For $n = 300$, the sum of squares on the left estimates the work to factor $A = L \\cdot U$ at $n^3/3 = 9{,}000{,}000$ operations. On the right, solving $L \\cdot \\mathbf{y} = \\mathbf{b}$ and $U \\cdot \\mathbf{x} = \\mathbf{y}$ takes about $n^2 = 90{,}000$ operations in total. That is about one hundredth of the work. Run time also depends on the computer.",
+          "Panel 4 – Scaling law: What happens to $(1/3) \\cdot n^3$ and $n^2$ when $n$ doubles to $2n$?"
         ]
       }
     },
@@ -383,20 +383,20 @@
         "304111dd-426b-520b-a275-3fa37da1b0e0"
       ],
       "de": {
-        "title": "Transponierte: Zeilen werden Spalten – und (S · T)ᵀ = Tᵀ · Sᵀ dreht um!",
-        "goalTitle": "Matrizen, Produkte und Inverse mit (AB)ᵀ = BᵀAᵀ und (A⁻¹)ᵀ = (Aᵀ)⁻¹ transponieren",
-        "summary": "Aᵀ klappt Zeilen in Spalten um (Format m×n wird n×m); ein Produkt transponiert in umgekehrter Reihenfolge (S·T)ᵀ = Tᵀ·Sᵀ, und für Inverse gilt (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
-        "coreIdea": "Die Transponierte Aᵀ macht jede Zeile von A zur entsprechenden Spalte ((Aᵀ)_ij = A_ji, Format m × n wird n × m). Beim Produkt S · T treffen Zeilen von S auf Spalten von T – nach dem Umklappen sind das die Spalten von Sᵀ (rechts!) und die Zeilen von Tᵀ (links!), weshalb (S · T)ᵀ = Tᵀ · Sᵀ die Reihenfolge umdreht. Aus A · A⁻¹ = I folgt ebenso (A⁻¹)ᵀ · Aᵀ = I, also (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
-        "stumblingBlock": "„Beim Transponieren klappen doch bloß Zeilen in Spalten um – warum muss sich bei (S · T)ᵀ = Tᵀ · Sᵀ schon wieder die Reihenfolge der beiden Matrizen umdrehen?!“",
-        "openQuestion": "Wenn A das Format 3 × 2 und B das Format 2 × 4 hat: Warum ist Aᵀ · Bᵀ gar nicht definiert, während Bᵀ · Aᵀ exakt das Format von (A · B)ᵀ trifft?",
-        "openQuestionAnswer": "A · B hat Format 3 × 4, also hat (A · B)ᵀ Format 4 × 3. Mit Aᵀ (2 × 3) und Bᵀ (4 × 2) passt bei Bᵀ · Aᵀ = (4 × 2) · (2 × 3) innen 2 = 2 zum Ergebnis 4 × 3 – bei Aᵀ · Bᵀ = (2 × 3) · (4 × 2) stoßen innen 3 ≠ 4 aufeinander!",
-        "prerequisites": "Formatregel und Skalarprodukt bei Matrizenprodukten (U2-01) sowie inverse Matrizen (U2-06).",
+        "title": "Transponierte: Zeilen werden Spalten – und $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$ dreht um!",
+        "goalTitle": "Produkte und Inverse transponieren",
+        "summary": "$A^{\\mathrm T}$ klappt Zeilen in Spalten um (Format $m \\times n$ wird $n \\times m$); ein Produkt transponiert in umgekehrter Reihenfolge $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$, und für Inverse gilt $(A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T}$.",
+        "coreIdea": "Die Transponierte $A^{\\mathrm T}$ macht jede Zeile von $A$ zur entsprechenden Spalte ($(A^{\\mathrm T})_{ij} = A_{ji}$, Format $m \\times n$ wird $n \\times m$). Beim Produkt $S \\cdot T$ treffen Zeilen von $S$ auf Spalten von $T$ – nach dem Umklappen sind das die Spalten von $S^{\\mathrm T}$ (rechts!) und die Zeilen von $T^{\\mathrm T}$ (links!), weshalb $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$ die Reihenfolge umdreht. Aus $A \\cdot A^{-1} = I$ folgt ebenso $(A^{-1})^{\\mathrm T} \\cdot A^{\\mathrm T} = I$, also $(A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T}$.",
+        "stumblingBlock": "„Beim Transponieren klappen doch bloß Zeilen in Spalten um – warum muss sich bei $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$ schon wieder die Reihenfolge der beiden Matrizen umdrehen?!“",
+        "openQuestion": "Wenn $A$ das Format $3 \\times 2$ und $B$ das Format $2 \\times 4$ hat: Warum ist $A^{\\mathrm T} \\cdot B^{\\mathrm T}$ gar nicht definiert, während $B^{\\mathrm T} \\cdot A^{\\mathrm T}$ exakt das Format von $(A \\cdot B)^{\\mathrm T}$ trifft?",
+        "openQuestionAnswer": "$A \\cdot B$ hat Format $3 \\times 4$, also hat $(A \\cdot B)^{\\mathrm T}$ Format $4 \\times 3$. Mit $A^{\\mathrm T}$ ($2 \\times 3$) und $B^{\\mathrm T}$ ($4 \\times 2$) passt bei $B^{\\mathrm T} \\cdot A^{\\mathrm T} = (4 \\times 2) \\cdot (2 \\times 3)$ innen $2 = 2$ zum Ergebnis $4 \\times 3$ – bei $A^{\\mathrm T} \\cdot B^{\\mathrm T} = (2 \\times 3) \\cdot (4 \\times 2)$ stoßen innen $3 \\neq 4$ aufeinander!",
+        "prerequisites": "Formatregel und Skalarprodukt bei Matrizenprodukten sowie inverse Matrizen (Comics „Eintrag für Eintrag“ und „Invertierbar oder nicht?“).",
         "learningPath": {
-          "before": "Produkteintrag (U2-01) & Invertierbarkeit (U2-06)",
-          "current": "U3-05 · Transponierte (AB)ᵀ & (Aᵀ)⁻¹",
-          "next": "Permutationen (U3-06) & Symmetrie (U3-08)"
+          "before": "Comics „Eintrag für Eintrag“ und „Invertierbar oder nicht?“",
+          "current": "Baustein „Transponierte, Permutationen und Symmetrie“ · Transponierte $(AB)^{\\mathrm T}$ & $(A^{\\mathrm T})^{-1}$",
+          "next": "Comics „Permutationsmatrizen“ und „Symmetrische Matrizen“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U3: Transponierte von Produkten und Inversen)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Transponierte von Produkten und Inversen, im Baustein „Transponierte, Permutationen und Symmetrie“)",
         "keywords": [
           "Transponierte Matrix",
           "Produkt transponieren Reihenfolge",
@@ -409,27 +409,27 @@
         ],
         "altText": "Vier-Panel-Lerncomic zum Transponieren: 2×3-Matrix M = [[1, 0, 4], [−2, 3, 5]] wird zur 3×2-Matrix Mᵀ = [[1, −2], [0, 3], [4, 5]]; an S = [[2, −1], [0, 3]] und T = [[1, 4], [2, 0]] stimmt (S·T)ᵀ = [[0, 6], [8, 0]] mit Tᵀ·Sᵀ überein, plus (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
         "panels": [
-          "Panel 1 – Zeilen klappen zu Spalten um: Aus der 2×3-Matrix M = [[1, 0, 4], [−2, 3, 5]] wird die 3×2-Matrix Mᵀ = [[1, −2], [0, 3], [4, 5]].",
-          "Panel 2 – Leos Denkanstoß: Warum dreht sich beim Transponieren eines Produkts in (S · T)ᵀ = Tᵀ · Sᵀ die Faktorenreihenfolge um?",
-          "Panel 3 – Zeilen/Spalten-Rollentausch & Inverse: Für S = [[2, −1], [0, 3]] und T = [[1, 4], [2, 0]] ist S·T = [[0, 8], [6, 0]], also (S·T)ᵀ = [[0, 6], [8, 0]] = Tᵀ·Sᵀ (während Sᵀ·Tᵀ = [[2, 4], [11, −2]] abweicht). Rechts liefert A·A⁻¹ = I transponiert (A⁻¹)ᵀ·Aᵀ = I → (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
-          "Panel 4 – Format-Beweis auf einen Blick: Warum passt für A (3×2) und B (2×4) nur Bᵀ · Aᵀ und niemals Aᵀ · Bᵀ?"
+          "Panel 1 – Zeilen klappen zu Spalten um: Aus der $2 \\times 3$-Matrix $M = \\begin{bmatrix} 1 & 0 & 4 \\\\ -2 & 3 & 5 \\end{bmatrix}$ wird die $3 \\times 2$-Matrix $M^{\\mathrm T} = \\begin{bmatrix} 1 & -2 \\\\ 0 & 3 \\\\ 4 & 5 \\end{bmatrix}$.",
+          "Panel 2 – Leos Denkanstoß: Warum dreht sich beim Transponieren eines Produkts in $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$ die Faktorenreihenfolge um?",
+          "Panel 3 – Zeilen/Spalten-Rollentausch & Inverse: Für $S = \\begin{bmatrix} 2 & -1 \\\\ 0 & 3 \\end{bmatrix}$ und $T = \\begin{bmatrix} 1 & 4 \\\\ 2 & 0 \\end{bmatrix}$ ist $S \\cdot T = \\begin{bmatrix} 0 & 8 \\\\ 6 & 0 \\end{bmatrix}$, also $(S \\cdot T)^{\\mathrm T} = \\begin{bmatrix} 0 & 6 \\\\ 8 & 0 \\end{bmatrix} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$ (während $S^{\\mathrm T} \\cdot T^{\\mathrm T} = \\begin{bmatrix} 2 & 4 \\\\ 11 & -2 \\end{bmatrix}$ abweicht). Rechts liefert $A \\cdot A^{-1} = I$ transponiert $(A^{-1})^{\\mathrm T} \\cdot A^{\\mathrm T} = I \\to (A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T}$.",
+          "Panel 4 – Format-Beweis auf einen Blick: Warum passt für $A$ ($3 \\times 2$) und $B$ ($2 \\times 4$) nur $B^{\\mathrm T} \\cdot A^{\\mathrm T}$ und niemals $A^{\\mathrm T} \\cdot B^{\\mathrm T}$?"
         ]
       },
       "en": {
-        "title": "Transposes: Rows Become Columns—and (S · T)ᵀ = Tᵀ · Sᵀ Reverses!",
-        "goalTitle": "Transpose matrices, products, and inverses using (AB)ᵀ = BᵀAᵀ and (A⁻¹)ᵀ = (Aᵀ)⁻¹",
-        "summary": "Aᵀ turns rows into columns (shape m×n becomes n×m); products transpose in reverse order (S·T)ᵀ = Tᵀ·Sᵀ, and transposing commutes with inversion via (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
-        "coreIdea": "The transpose Aᵀ turns each row of A into the matching column ((Aᵀ)_ij = A_ji, flipping shape m × n to n × m). In S · T, rows of S dot columns of T; after transposing, those become columns of Sᵀ (on the right!) and rows of Tᵀ (on the left!), forcing (S · T)ᵀ = Tᵀ · Sᵀ. Transposing A · A⁻¹ = I likewise yields (A⁻¹)ᵀ · Aᵀ = I, so (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
-        "stumblingBlock": "“Transposing just flips rows into columns—so why on earth do the two matrices have to reverse order again in (S · T)ᵀ = Tᵀ · Sᵀ?!”",
-        "openQuestion": "If A has shape 3 × 2 and B has shape 2 × 4, why is Aᵀ · Bᵀ not even defined while Bᵀ · Aᵀ matches the exact shape of (A · B)ᵀ?",
-        "openQuestionAnswer": "A · B is 3 × 4, so (A · B)ᵀ has shape 4 × 3. With Aᵀ (2 × 3) and Bᵀ (4 × 2), Bᵀ · Aᵀ = (4 × 2) · (2 × 3) has matching inner numbers 2 = 2 and output 4 × 3, whereas Aᵀ · Bᵀ = (2 × 3) · (4 × 2) fails with inner mismatch 3 ≠ 4!",
-        "prerequisites": "Matrix product shape rule and dot products (U2-01) together with matrix inverses (U2-06).",
+        "title": "Transposes: Rows Become Columns—and $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$ Reverses!",
+        "goalTitle": "Transpose products and inverses",
+        "summary": "$A^{\\mathrm T}$ turns rows into columns (shape $m \\times n$ becomes $n \\times m$); products transpose in reverse order $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$, and transposing commutes with inversion via $(A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T}$.",
+        "coreIdea": "The transpose $A^{\\mathrm T}$ turns each row of $A$ into the matching column ($(A^{\\mathrm T})_{ij} = A_{ji}$, flipping shape $m \\times n$ to $n \\times m$). In $S \\cdot T$, rows of $S$ dot columns of $T$; after transposing, those become columns of $S^{\\mathrm T}$ (on the right!) and rows of $T^{\\mathrm T}$ (on the left!), forcing $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$. Transposing $A \\cdot A^{-1} = I$ likewise yields $(A^{-1})^{\\mathrm T} \\cdot A^{\\mathrm T} = I$, so $(A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T}$.",
+        "stumblingBlock": "“Transposing just flips rows into columns—so why on earth do the two matrices have to reverse order again in $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$?!”",
+        "openQuestion": "If $A$ has shape $3 \\times 2$ and $B$ has shape $2 \\times 4$, why is $A^{\\mathrm T} \\cdot B^{\\mathrm T}$ not even defined while $B^{\\mathrm T} \\cdot A^{\\mathrm T}$ matches the exact shape of $(A \\cdot B)^{\\mathrm T}$?",
+        "openQuestionAnswer": "$A \\cdot B$ is $3 \\times 4$, so $(A \\cdot B)^{\\mathrm T}$ has shape $4 \\times 3$. With $A^{\\mathrm T}$ ($2 \\times 3$) and $B^{\\mathrm T}$ ($4 \\times 2$), $B^{\\mathrm T} \\cdot A^{\\mathrm T} = (4 \\times 2) \\cdot (2 \\times 3)$ has matching inner numbers $2 = 2$ and output $4 \\times 3$, whereas $A^{\\mathrm T} \\cdot B^{\\mathrm T} = (2 \\times 3) \\cdot (4 \\times 2)$ fails with inner mismatch $3 \\neq 4$!",
+        "prerequisites": "Matrix product shape rule and dot products together with matrix inverses (comics “Entry by Entry” and “Invertible or Not?”).",
         "learningPath": {
-          "before": "Product Entry (U2-01) & Invertibility (U2-06)",
-          "current": "U3-05 · Transposes (AB)ᵀ & (Aᵀ)⁻¹",
-          "next": "Permutations (U3-06) & Symmetry (U3-08)"
+          "before": "Comics “Entry by Entry” and “Invertible or Not?”",
+          "current": "Building block “Transposes, permutations and symmetry” · Transposes $(AB)^{\\mathrm T}$ & $(A^{\\mathrm T})^{-1}$",
+          "next": "Comics “Permutation Matrices” and “Symmetric Matrices”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 3: Transposes of Products and Inverses)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Transposes of Products and Inverses, in the building block “Transposes, permutations and symmetry”)",
         "keywords": [
           "matrix transpose",
           "transpose of a product",
@@ -442,10 +442,10 @@
         ],
         "altText": "Four-panel learning comic on transposes: 2×3 matrix M = [[1, 0, 4], [−2, 3, 5]] flips to 3×2 matrix Mᵀ = [[1, −2], [0, 3], [4, 5]]; on S = [[2, −1], [0, 3]] and T = [[1, 4], [2, 0]], (S·T)ᵀ = [[0, 6], [8, 0]] equals Tᵀ·Sᵀ, plus (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
         "panels": [
-          "Panel 1 – Rows flip into columns: 2×3 matrix M = [[1, 0, 4], [−2, 3, 5]] becomes 3×2 transpose Mᵀ = [[1, −2], [0, 3], [4, 5]].",
-          "Panel 2 – Leo’s question: Why must factor order reverse in (S · T)ᵀ = Tᵀ · Sᵀ?",
-          "Panel 3 – Row/column role swap & inverse transpose: For S = [[2, −1], [0, 3]] and T = [[1, 4], [2, 0]], S·T = [[0, 8], [6, 0]], so (S·T)ᵀ = [[0, 6], [8, 0]] = Tᵀ·Sᵀ (whereas Sᵀ·Tᵀ = [[2, 4], [11, −2]]). Right card transposes A·A⁻¹ = I into (A⁻¹)ᵀ·Aᵀ = I → (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
-          "Panel 4 – Instant shape check: For A (3×2) and B (2×4), why is Bᵀ · Aᵀ defined while Aᵀ · Bᵀ is impossible?"
+          "Panel 1 – Rows flip into columns: $2 \\times 3$ matrix $M = \\begin{bmatrix} 1 & 0 & 4 \\\\ -2 & 3 & 5 \\end{bmatrix}$ becomes $3 \\times 2$ transpose $M^{\\mathrm T} = \\begin{bmatrix} 1 & -2 \\\\ 0 & 3 \\\\ 4 & 5 \\end{bmatrix}$.",
+          "Panel 2 – Leo’s question: Why must factor order reverse in $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$?",
+          "Panel 3 – Row/column role swap & inverse transpose: For $S = \\begin{bmatrix} 2 & -1 \\\\ 0 & 3 \\end{bmatrix}$ and $T = \\begin{bmatrix} 1 & 4 \\\\ 2 & 0 \\end{bmatrix}$, $S \\cdot T = \\begin{bmatrix} 0 & 8 \\\\ 6 & 0 \\end{bmatrix}$, so $(S \\cdot T)^{\\mathrm T} = \\begin{bmatrix} 0 & 6 \\\\ 8 & 0 \\end{bmatrix} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$ (whereas $S^{\\mathrm T} \\cdot T^{\\mathrm T} = \\begin{bmatrix} 2 & 4 \\\\ 11 & -2 \\end{bmatrix}$). Right card transposes $A \\cdot A^{-1} = I$ into $(A^{-1})^{\\mathrm T} \\cdot A^{\\mathrm T} = I \\to (A^{\\mathrm T})^{-1} = (A^{-1})^{\\mathrm T}$.",
+          "Panel 4 – Instant shape check: For $A$ ($3 \\times 2$) and $B$ ($2 \\times 4$), why is $B^{\\mathrm T} \\cdot A^{\\mathrm T}$ defined while $A^{\\mathrm T} \\cdot B^{\\mathrm T}$ is impossible?"
         ]
       }
     },
@@ -456,20 +456,20 @@
       "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
       "learner": "Mia",
       "de": {
-        "title": "Permutationsmatrizen: Zeilen ordnen mit P – kostenlos umkehren mit Pᵀ!",
-        "goalTitle": "Zeilen und Spalten mit Permutationsmatrizen umordnen und P⁻¹ = Pᵀ nutzen",
-        "summary": "Eine Permutationsmatrix P hat umgeordnete Zeilen von I (eine 1 pro Zeile/Spalte): P·A ordnet Zeilen um, A·P ordnet Spalten um, und die Inverse ist einfach P⁻¹ = Pᵀ.",
-        "coreIdea": "Eine n×n-Permutationsmatrix P entsteht durch Umordnen der Zeilen der Einheitsmatrix I (genau eine 1 in jeder Zeile und jeder Spalte; insgesamt n! Möglichkeiten). Von links sortiert P · A die Zeilen von A um, von rechts sortiert A · P die Spalten um – und weil verschiedene Spalten von P ihre 1 in verschiedenen Zeilen tragen, gilt immer Pᵀ · P = I, also P⁻¹ = Pᵀ ganz ohne Rechnung!",
-        "stumblingBlock": "„P · A von links sortiert die Zeilen von A um – aber was passiert bei A · P von rechts, und muss ich für P⁻¹ etwa das ganze Gauß-Jordan-Verfahren durchrechnen?!“",
-        "openQuestion": "Wie viele 3×3-Permutationsmatrizen gibt es insgesamt (3!), und für welche davon gilt sogar Pᵀ = P (also P⁻¹ = P selbst)?",
-        "openQuestionAnswer": "Es gibt 3! = 3 · 2 · 1 = 6 Permutationsmatrizen der Größe 3×3. Für die Einheitsmatrix I und die drei Einzel-Vertauschungen zweier Zeilen gilt Pᵀ = P (einmal zurücktauschen hebt sich sofort auf); die zwei Dreier-Zyklen haben P⁻¹ = Pᵀ ≠ P.",
-        "prerequisites": "Spalten- und Zeilensicht auf Matrizenprodukte (U2-02) sowie Transponierte einer Matrix (U3-05).",
+        "title": "Permutationsmatrizen: Zeilen ordnen mit $P$ – kostenlos umkehren mit $P^{\\mathrm T}$!",
+        "goalTitle": "Zeilen mit Permutationsmatrizen umordnen",
+        "summary": "Eine Permutationsmatrix $P$ hat umgeordnete Zeilen von $I$ (eine 1 pro Zeile/Spalte): $P \\cdot A$ ordnet Zeilen um, $A \\cdot P$ ordnet Spalten um, und die Inverse ist einfach $P^{-1} = P^{\\mathrm T}$.",
+        "coreIdea": "Eine $n \\times n$-Permutationsmatrix $P$ entsteht durch Umordnen der Zeilen der Einheitsmatrix $I$ (genau eine 1 in jeder Zeile und jeder Spalte; insgesamt $n!$ Möglichkeiten). Von links sortiert $P \\cdot A$ die Zeilen von $A$ um, von rechts sortiert $A \\cdot P$ die Spalten um – und weil verschiedene Spalten von $P$ ihre 1 in verschiedenen Zeilen tragen, gilt immer $P^{\\mathrm T} \\cdot P = I$, also $P^{-1} = P^{\\mathrm T}$ ganz ohne Rechnung!",
+        "stumblingBlock": "„$P \\cdot A$ von links sortiert die Zeilen von $A$ um – aber was passiert bei $A \\cdot P$ von rechts, und muss ich für $P^{-1}$ etwa das ganze Gauß-Jordan-Verfahren durchrechnen?!“",
+        "openQuestion": "Wie viele $3 \\times 3$-Permutationsmatrizen gibt es insgesamt ($3!$), und für welche davon gilt sogar $P^{\\mathrm T} = P$ (also $P^{-1} = P$ selbst)?",
+        "openQuestionAnswer": "Es gibt $3! = 3 \\cdot 2 \\cdot 1 = 6$ Permutationsmatrizen der Größe $3 \\times 3$. Für die Einheitsmatrix $I$ und die drei Einzel-Vertauschungen zweier Zeilen gilt $P^{\\mathrm T} = P$ (einmal zurücktauschen hebt sich sofort auf); die zwei Dreier-Zyklen haben $P^{-1} = P^{\\mathrm T} \\neq P$.",
+        "prerequisites": "Spalten- und Zeilensicht auf Matrizenprodukte sowie Transponierte einer Matrix (Comics „Ganze Spalten und Zeilen“ und „Transponierte“).",
         "learningPath": {
-          "before": "Spalten-/Zeilensicht (U2-02) & Transponierte (U3-05)",
-          "current": "U3-06 · Permutationsmatrizen (P⁻¹ = Pᵀ)",
-          "next": "Zerlegung P · A = L · U (U3-07)"
+          "before": "Comics „Ganze Spalten und Zeilen“ und „Transponierte“",
+          "current": "Baustein „Transponierte, Permutationen und Symmetrie“ · Permutationsmatrizen ($P^{-1} = P^{\\mathrm T}$)",
+          "next": "Comic „$P \\cdot A = L \\cdot U$“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U3: Permutationsmatrizen & P⁻¹ = Pᵀ)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Permutationsmatrizen & $P^{-1} = P^{\\mathrm T}$, im Baustein „Transponierte, Permutationen und Symmetrie“)",
         "keywords": [
           "Permutationsmatrix",
           "Zeilen vertauschen Matrix",
@@ -483,27 +483,27 @@
         ],
         "altText": "Vier-Panel-Lerncomic zu Permutationsmatrizen an P = [[0, 1, 0], [0, 0, 1], [1, 0, 0]]: P·A ordnet Zeilen als (Zeile 2, Zeile 3, Zeile 1), A·P ordnet Spalten als (Spalte 3, Spalte 1, Spalte 2), und Pᵀ·P = I liefert kostenlos P⁻¹ = Pᵀ.",
         "panels": [
-          "Panel 1 – Einheitsmatrix I mit umgeordneten Zeilen: P = [[0, 1, 0], [0, 0, 1], [1, 0, 0]] hat in jeder Zeile und jeder Spalte genau eine 1.",
-          "Panel 2 – Mias Denkanstoß: Was bewirkt A · P von rechts im Vergleich zu P · A von links – und wie findet man P⁻¹ ohne Eliminationsrechnung?",
-          "Panel 3 – Links Zeilen, rechts Spalten & P⁻¹ = Pᵀ: P·A holt (Zeile 2, Zeile 3, Zeile 1) von A; A·P holt über die Spalten von P die Reihenfolge (Spalte 3, Spalte 1, Spalte 2). Rechts zeigt Pᵀ·P = [[0, 0, 1], [1, 0, 0], [0, 1, 0]]·P = I sofort P⁻¹ = Pᵀ!",
-          "Panel 4 – Alle n! Möglichkeiten zählen: Wie viele 3×3-Permutationsmatrizen gibt es, und wann gilt sogar Pᵀ = P?"
+          "Panel 1 – Einheitsmatrix $I$ mit umgeordneten Zeilen: $P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$ hat in jeder Zeile und jeder Spalte genau eine 1.",
+          "Panel 2 – Mias Denkanstoß: Was bewirkt $A \\cdot P$ von rechts im Vergleich zu $P \\cdot A$ von links – und wie findet man $P^{-1}$ ohne Eliminationsrechnung?",
+          "Panel 3 – Links Zeilen, rechts Spalten & $P^{-1} = P^{\\mathrm T}$: $P \\cdot A$ holt (Zeile 2, Zeile 3, Zeile 1) von $A$; $A \\cdot P$ holt über die Spalten von $P$ die Reihenfolge (Spalte 3, Spalte 1, Spalte 2). Rechts zeigt $P^{\\mathrm T} \\cdot P = \\begin{bmatrix} 0 & 0 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{bmatrix} \\cdot P = I$ sofort $P^{-1} = P^{\\mathrm T}$!",
+          "Panel 4 – Alle $n!$ Möglichkeiten zählen: Wie viele $3 \\times 3$-Permutationsmatrizen gibt es, und wann gilt sogar $P^{\\mathrm T} = P$?"
         ]
       },
       "en": {
-        "title": "Permutation Matrices: Reorder Rows with P—Undo for Free with Pᵀ!",
-        "goalTitle": "Reorder rows and columns with permutation matrices and invert via P⁻¹ = Pᵀ",
-        "summary": "A permutation matrix P has reordered rows of I (one 1 per row and column): P·A reorders rows, A·P reorders columns, and its inverse is always P⁻¹ = Pᵀ.",
-        "coreIdea": "An n×n permutation matrix P is the identity matrix I with its rows reordered (exactly one 1 in each row and column; n! choices in total). Multiplying P · A on the left reorders the rows of A, multiplying A · P on the right reorders the columns of A, and because distinct columns of P hold their 1s in distinct rows, Pᵀ · P = I always holds—giving P⁻¹ = Pᵀ with zero elimination work!",
-        "stumblingBlock": "“Multiplying P · A on the left shuffles the rows of A—what happens when P stands on the right in A · P, and do I have to run Gauss–Jordan to find P⁻¹?!”",
-        "openQuestion": "How many 3×3 permutation matrices exist in total (3!), and which ones even satisfy Pᵀ = P (so P is its own inverse)?",
-        "openQuestionAnswer": "There are 3! = 3 · 2 · 1 = 6 permutation matrices of size 3×3. The identity I and the three single-pair row swaps satisfy Pᵀ = P (swapping the same pair twice restores the start), whereas the two 3-cycles have P⁻¹ = Pᵀ ≠ P.",
-        "prerequisites": "Column and row views of matrix products (U2-02) together with matrix transposes (U3-05).",
+        "title": "Permutation Matrices: Reorder Rows with $P$—Undo for Free with $P^{\\mathrm T}$!",
+        "goalTitle": "Reorder rows with permutation matrices",
+        "summary": "A permutation matrix $P$ has reordered rows of $I$ (one 1 per row and column): $P \\cdot A$ reorders rows, $A \\cdot P$ reorders columns, and its inverse is always $P^{-1} = P^{\\mathrm T}$.",
+        "coreIdea": "An $n \\times n$ permutation matrix $P$ is the identity matrix $I$ with its rows reordered (exactly one 1 in each row and column; $n!$ choices in total). Multiplying $P \\cdot A$ on the left reorders the rows of $A$, multiplying $A \\cdot P$ on the right reorders the columns of $A$, and because distinct columns of $P$ hold their 1s in distinct rows, $P^{\\mathrm T} \\cdot P = I$ always holds—giving $P^{-1} = P^{\\mathrm T}$ with zero elimination work!",
+        "stumblingBlock": "“Multiplying $P \\cdot A$ on the left shuffles the rows of $A$—what happens when $P$ stands on the right in $A \\cdot P$, and do I have to run Gauss–Jordan to find $P^{-1}$?!”",
+        "openQuestion": "How many $3 \\times 3$ permutation matrices exist in total ($3!$), and which ones even satisfy $P^{\\mathrm T} = P$ (so $P$ is its own inverse)?",
+        "openQuestionAnswer": "There are $3! = 3 \\cdot 2 \\cdot 1 = 6$ permutation matrices of size $3 \\times 3$. The identity $I$ and the three single-pair row swaps satisfy $P^{\\mathrm T} = P$ (swapping the same pair twice restores the start), whereas the two 3-cycles have $P^{-1} = P^{\\mathrm T} \\neq P$.",
+        "prerequisites": "Column and row views of matrix products together with matrix transposes (comics “Whole Columns and Rows” and “Transposes”).",
         "learningPath": {
-          "before": "Column/Row Views (U2-02) & Transposes (U3-05)",
-          "current": "U3-06 · Permutation Matrices (P⁻¹ = Pᵀ)",
-          "next": "Factorization P · A = L · U (U3-07)"
+          "before": "Comics “Whole Columns and Rows” and “Transposes”",
+          "current": "Building block “Transposes, permutations and symmetry” · Permutation Matrices ($P^{-1} = P^{\\mathrm T}$)",
+          "next": "Comic “$P \\cdot A = L \\cdot U$”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 3: Permutation Matrices & P⁻¹ = Pᵀ)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Permutation Matrices & $P^{-1} = P^{\\mathrm T}$, in the building block “Transposes, permutations and symmetry”)",
         "keywords": [
           "permutation matrix",
           "row exchange matrix",
@@ -517,10 +517,10 @@
         ],
         "altText": "Four-panel learning comic on permutation matrices for P = [[0, 1, 0], [0, 0, 1], [1, 0, 0]]: P·A selects (Row 2, Row 3, Row 1), A·P selects (Col 3, Col 1, Col 2), and Pᵀ·P = I gives P⁻¹ = Pᵀ instantly.",
         "panels": [
-          "Panel 1 – Identity matrix with reordered rows: P = [[0, 1, 0], [0, 0, 1], [1, 0, 0]] has exactly one 1 in every row and every column.",
-          "Panel 2 – Mia’s question: How does A · P on the right differ from P · A on the left—and how do we invert P without Gauss–Jordan?",
-          "Panel 3 – Rows on the left, columns on the right & P⁻¹ = Pᵀ: P·A picks (Row 2, Row 3, Row 1) of A, while A·P picks (Col 3, Col 1, Col 2). Right card checks Pᵀ·P = [[0, 0, 1], [1, 0, 0], [0, 1, 0]]·P = I → P⁻¹ = Pᵀ for free!",
-          "Panel 4 – Counting all n! matrices: How many 3×3 permutation matrices exist, and which ones satisfy Pᵀ = P?"
+          "Panel 1 – Identity matrix with reordered rows: $P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$ has exactly one 1 in every row and every column.",
+          "Panel 2 – Mia’s question: How does $A \\cdot P$ on the right differ from $P \\cdot A$ on the left—and how do we invert $P$ without Gauss–Jordan?",
+          "Panel 3 – Rows on the left, columns on the right & $P^{-1} = P^{\\mathrm T}$: $P \\cdot A$ picks (Row 2, Row 3, Row 1) of $A$, while $A \\cdot P$ picks (Col 3, Col 1, Col 2). Right card checks $P^{\\mathrm T} \\cdot P = \\begin{bmatrix} 0 & 0 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{bmatrix} \\cdot P = I \\to P^{-1} = P^{\\mathrm T}$ for free!",
+          "Panel 4 – Counting all $n!$ matrices: How many $3 \\times 3$ permutation matrices exist, and which ones satisfy $P^{\\mathrm T} = P$?"
         ]
       }
     },
@@ -534,20 +534,20 @@
         "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6"
       ],
       "de": {
-        "title": "P · A = L · U: Wenn eine Null auf dem Pivotplatz den Weg versperrt",
-        "goalTitle": "Invertierbare Matrizen mit Zeilenvertauschungen als PA = LU zerlegen",
-        "summary": "Steht auf einem Pivotplatz eine 0 mit einem Eintrag ≠ 0 darunter, bringt P die Zeilen vorab in die richtige Reihenfolge – danach gelingt P · A = L · U ohne weiteren Tausch.",
-        "coreIdea": "Trifft die Elimination auf einem Pivotplatz auf eine 0, unter der noch ein Eintrag ≠ 0 steht, ist die Matrix trotzdem weiter reduzierbar – sie braucht nur einen Zeilentausch! Sammelt man alle nötigen Vertauschungen in einer Permutationsmatrix P und ordnet die Zeilen vorab zu P · A um, läuft die Elimination von P · A ohne jeden weiteren Tausch durch und liefert für jede invertierbare Matrix P · A = L · U.",
-        "stumblingBlock": "„Oben links in A = [[0, 2, 1], [3, 1, 0], [6, 4, 5]] steht eine 0 auf dem ersten Pivotplatz! A = L · U scheitert sofort – wie rettet P die Dreieckszerlegung zu P · A = L · U?“",
-        "openQuestion": "Was unterscheidet eine 0 auf dem Pivotplatz MIT einem Eintrag ≠ 0 darunter von einer 0, unter der in derselben Spalte bis ganz unten NUR Nullen stehen?",
-        "openQuestionAnswer": "Steht darunter ein Eintrag ≠ 0, holt ein Zeilentausch P ein gültiges Pivot nach oben (die quadratische Matrix kann invertierbar sein). Stehen vom Pivotplatz abwärts nur Nullen, kann kein Zeilentausch der Welt dort ein Pivot erzeugen – die quadratische Matrix ist singulär (nicht invertierbar)!",
-        "prerequisites": "Zerlegung A = L · U ohne Zeilentausch (U3-03) und Permutationsmatrizen P (U3-06).",
+        "title": "$P \\cdot A = L \\cdot U$: Wenn eine Null auf dem Pivotplatz den Weg versperrt",
+        "goalTitle": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+        "summary": "Steht auf einem Pivotplatz eine 0 mit einem Eintrag $\\neq 0$ darunter, bringt $P$ die Zeilen vorab in die richtige Reihenfolge – danach gelingt $P \\cdot A = L \\cdot U$ ohne weiteren Tausch.",
+        "coreIdea": "Trifft die Elimination auf einem Pivotplatz auf eine 0, unter der noch ein Eintrag $\\neq 0$ steht, ist die Matrix trotzdem weiter reduzierbar – sie braucht nur einen Zeilentausch! Sammelt man alle nötigen Vertauschungen in einer Permutationsmatrix $P$ und ordnet die Zeilen vorab zu $P \\cdot A$ um, läuft die Elimination von $P \\cdot A$ ohne jeden weiteren Tausch durch und liefert für jede invertierbare Matrix $P \\cdot A = L \\cdot U$.",
+        "stumblingBlock": "„Oben links in $A = \\begin{bmatrix} 0 & 2 & 1 \\\\ 3 & 1 & 0 \\\\ 6 & 4 & 5 \\end{bmatrix}$ steht eine 0 auf dem ersten Pivotplatz! $A = L \\cdot U$ scheitert sofort – wie rettet $P$ die Dreieckszerlegung zu $P \\cdot A = L \\cdot U$?“",
+        "openQuestion": "Was unterscheidet eine 0 auf dem Pivotplatz MIT einem Eintrag $\\neq 0$ darunter von einer 0, unter der in derselben Spalte bis ganz unten NUR Nullen stehen?",
+        "openQuestionAnswer": "Steht darunter ein Eintrag $\\neq 0$, holt ein Zeilentausch $P$ ein gültiges Pivot nach oben (die quadratische Matrix kann invertierbar sein). Stehen vom Pivotplatz abwärts nur Nullen, kann kein Zeilentausch der Welt dort ein Pivot erzeugen – die quadratische Matrix ist singulär (nicht invertierbar)!",
+        "prerequisites": "Zerlegung $A = L \\cdot U$ ohne Zeilentausch und Permutationsmatrizen $P$ (Comics „$A = L \\cdot U$ und $L \\cdot D \\cdot U$“ und „Permutationsmatrizen“).",
         "learningPath": {
-          "before": "A = L · U (U3-03) & Permutationen (U3-06)",
-          "current": "U3-07 · Zerlegung P · A = L · U",
-          "next": "Abschlussaufgabe 2 (Transponierte, P & Symmetrie)"
+          "before": "Comics „$A = L \\cdot U$ und $L \\cdot D \\cdot U$“ und „Permutationsmatrizen“",
+          "current": "Baustein „Transponierte, Permutationen und Symmetrie“ · Zerlegung $P \\cdot A = L \\cdot U$",
+          "next": "Abschlussaufgabe des Bausteins „Transponierte, Permutationen und Symmetrie“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra & Numerik / MIT 18.06 Einheit U3: Pivotisierung & PA = LU)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra & Numerik / MIT 18.06: Pivotisierung & $PA = LU$, im Baustein „Transponierte, Permutationen und Symmetrie“)",
         "keywords": [
           "PA gleich LU",
           "LU-Zerlegung mit Zeilenvertauschung",
@@ -560,27 +560,27 @@
         ],
         "altText": "Vier-Panel-Lerncomic zu P · A = L · U für A = [[0, 2, 1], [3, 1, 0], [6, 4, 5]]: P = [[0, 1, 0], [1, 0, 0], [0, 0, 1]] tauscht Zeile 1 und 2 zu P·A = [[3, 1, 0], [0, 2, 1], [6, 4, 5]], das sauber in L = [[1, 0, 0], [0, 1, 0], [2, 1, 1]] mal U = [[3, 1, 0], [0, 2, 1], [0, 0, 4]] zerfällt.",
         "panels": [
-          "Panel 1 – Null auf Pivotplatz 1: In A = [[0, 2, 1], [3, 1, 0], [6, 4, 5]] blockiert a₁₁ = 0 den ersten Eliminationsschritt, obwohl darunter 3 ≠ 0 wartet.",
-          "Panel 2 – Mias Denkanstoß: Ohne Zeilentausch bricht A = L · U sofort ab – wie bringt P alle Zeilen und Multiplikatoren wieder in eine saubere Zerlegung?",
-          "Panel 3 – Vorab tauschen mit P, dann glatt zu L · U: P = [[0, 1, 0], [1, 0, 0], [0, 0, 1]] tauscht Zeile 1 und 2 zu P·A = [[3, 1, 0], [0, 2, 1], [6, 4, 5]]. Danach liefern ℓ₃₁ = 2 und ℓ₃₂ = 1 ohne weiteren Tausch P·A = [[1, 0, 0], [0, 1, 0], [2, 1, 1]] · [[3, 1, 0], [0, 2, 1], [0, 0, 4]] = L·U!",
-          "Panel 4 – Rettbare Null vs. verlorenes Pivot: Wann hilft ein Zeilentausch P, und wann ist die Matrix endgültig singulär?"
+          "Panel 1 – Null auf Pivotplatz 1: In $A = \\begin{bmatrix} 0 & 2 & 1 \\\\ 3 & 1 & 0 \\\\ 6 & 4 & 5 \\end{bmatrix}$ blockiert $a_{11} = 0$ den ersten Eliminationsschritt, obwohl darunter $3 \\neq 0$ wartet.",
+          "Panel 2 – Mias Denkanstoß: Ohne Zeilentausch bricht $A = L \\cdot U$ sofort ab – wie bringt $P$ alle Zeilen und Multiplikatoren wieder in eine saubere Zerlegung?",
+          "Panel 3 – Vorab tauschen mit $P$, dann glatt zu $L \\cdot U$: $P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$ tauscht Zeile 1 und 2 zu $P \\cdot A = \\begin{bmatrix} 3 & 1 & 0 \\\\ 0 & 2 & 1 \\\\ 6 & 4 & 5 \\end{bmatrix}$. Danach liefern $\\ell_{31} = 2$ und $\\ell_{32} = 1$ ohne weiteren Tausch $P \\cdot A = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 2 & 1 & 1 \\end{bmatrix} \\cdot \\begin{bmatrix} 3 & 1 & 0 \\\\ 0 & 2 & 1 \\\\ 0 & 0 & 4 \\end{bmatrix} = L \\cdot U$!",
+          "Panel 4 – Rettbare Null vs. verlorenes Pivot: Wann hilft ein Zeilentausch $P$, und wann ist die Matrix endgültig singulär?"
         ]
       },
       "en": {
-        "title": "P · A = L · U: When a Zero in the Pivot Slot Blocks the Way",
-        "goalTitle": "Factor any invertible matrix requiring row exchanges as PA = LU",
-        "summary": "When a pivot slot holds 0 with a nonzero entry below it, permutation matrix P puts the rows of A into the right order upfront so P · A = L · U factors cleanly.",
-        "coreIdea": "When a 0 appears in a pivot position with a nonzero entry below it, elimination is not finished—it simply needs a row exchange! Collecting all required swaps into one permutation matrix P reorders A into P · A upfront, after which elimination runs without further swaps to factor every invertible matrix as P · A = L · U.",
-        "stumblingBlock": "“Top-left slot a₁₁ = 0 in A = [[0, 2, 1], [3, 1, 0], [6, 4, 5]] blocks division right away! Plain A = L · U fails—how does P rescue the triangular factorization as P · A = L · U?”",
+        "title": "$P \\cdot A = L \\cdot U$: When a Zero in the Pivot Slot Blocks the Way",
+        "goalTitle": "Factor with row exchanges as $PA = LU$",
+        "summary": "When a pivot slot holds 0 with a nonzero entry below it, permutation matrix $P$ puts the rows of $A$ into the right order upfront so $P \\cdot A = L \\cdot U$ factors cleanly.",
+        "coreIdea": "When a 0 appears in a pivot position with a nonzero entry below it, elimination is not finished—it simply needs a row exchange! Collecting all required swaps into one permutation matrix $P$ reorders $A$ into $P \\cdot A$ upfront, after which elimination runs without further swaps to factor every invertible matrix as $P \\cdot A = L \\cdot U$.",
+        "stumblingBlock": "“Top-left slot $a_{11} = 0$ in $A = \\begin{bmatrix} 0 & 2 & 1 \\\\ 3 & 1 & 0 \\\\ 6 & 4 & 5 \\end{bmatrix}$ blocks division right away! Plain $A = L \\cdot U$ fails—how does $P$ rescue the triangular factorization as $P \\cdot A = L \\cdot U$?”",
         "openQuestion": "What is the difference between a 0 in a pivot slot WITH a nonzero entry below it versus a 0 that has ONLY zeros all the way down its column?",
-        "openQuestionAnswer": "With a nonzero entry below, a row swap P brings a valid pivot into the slot (the square matrix can still be invertible). If every entry from the pivot slot downward is 0, no row exchange can produce a pivot there—the square matrix is singular (non-invertible)!",
-        "prerequisites": "A = L · U factorization without row swaps (U3-03) and permutation matrices P (U3-06).",
+        "openQuestionAnswer": "With a nonzero entry below, a row swap $P$ brings a valid pivot into the slot (the square matrix can still be invertible). If every entry from the pivot slot downward is 0, no row exchange can produce a pivot there—the square matrix is singular (non-invertible)!",
+        "prerequisites": "$A = L \\cdot U$ factorization without row swaps and permutation matrices $P$ (comics “$A = L \\cdot U$ and $L \\cdot D \\cdot U$” and “Permutation Matrices”).",
         "learningPath": {
-          "before": "A = L · U (U3-03) & Permutations (U3-06)",
-          "current": "U3-07 · P · A = L · U Factorization",
-          "next": "Closing Task 2 (Transposes, P & Symmetry)"
+          "before": "Comics “$A = L \\cdot U$ and $L \\cdot D \\cdot U$” and “Permutation Matrices”",
+          "current": "Building block “Transposes, permutations and symmetry” · $P \\cdot A = L \\cdot U$ Factorization",
+          "next": "Closing task of the building block “Transposes, permutations and symmetry”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra & Scientific Computing / MIT 18.06 Unit 3: Row Exchanges & PA = LU)",
+        "curriculumAnchor": "University STEM (Linear Algebra & Scientific Computing / MIT 18.06: Row Exchanges & $PA = LU$, in the building block “Transposes, permutations and symmetry”)",
         "keywords": [
           "PA equals LU",
           "LU factorization with pivoting",
@@ -593,9 +593,9 @@
         ],
         "altText": "Four-panel learning comic on P · A = L · U for A = [[0, 2, 1], [3, 1, 0], [6, 4, 5]]: P = [[0, 1, 0], [1, 0, 0], [0, 0, 1]] swaps Rows 1 and 2 to give P·A = [[3, 1, 0], [0, 2, 1], [6, 4, 5]], factoring into L = [[1, 0, 0], [0, 1, 0], [2, 1, 1]] times U = [[3, 1, 0], [0, 2, 1], [0, 0, 4]].",
         "panels": [
-          "Panel 1 – Zero in Pivot Slot 1: In A = [[0, 2, 1], [3, 1, 0], [6, 4, 5]], entry a₁₁ = 0 blocks step 1 even though 3 ≠ 0 sits right below it.",
-          "Panel 2 – Mia’s question: Plain A = L · U breaks immediately—how does P restore a clean triangular factorization?",
-          "Panel 3 – Swap upfront with P, then factor L · U: P = [[0, 1, 0], [1, 0, 0], [0, 0, 1]] swaps Rows 1 and 2 into P·A = [[3, 1, 0], [0, 2, 1], [6, 4, 5]]. Multipliers ℓ₃₁ = 2 and ℓ₃₂ = 1 then give P·A = [[1, 0, 0], [0, 1, 0], [2, 1, 1]] · [[3, 1, 0], [0, 2, 1], [0, 0, 4]] = L·U!",
+          "Panel 1 – Zero in Pivot Slot 1: In $A = \\begin{bmatrix} 0 & 2 & 1 \\\\ 3 & 1 & 0 \\\\ 6 & 4 & 5 \\end{bmatrix}$, entry $a_{11} = 0$ blocks step 1 even though $3 \\neq 0$ sits right below it.",
+          "Panel 2 – Mia’s question: Plain $A = L \\cdot U$ breaks immediately—how does $P$ restore a clean triangular factorization?",
+          "Panel 3 – Swap upfront with $P$, then factor $L \\cdot U$: $P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$ swaps Rows 1 and 2 into $P \\cdot A = \\begin{bmatrix} 3 & 1 & 0 \\\\ 0 & 2 & 1 \\\\ 6 & 4 & 5 \\end{bmatrix}$. Multipliers $\\ell_{31} = 2$ and $\\ell_{32} = 1$ then give $P \\cdot A = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 2 & 1 & 1 \\end{bmatrix} \\cdot \\begin{bmatrix} 3 & 1 & 0 \\\\ 0 & 2 & 1 \\\\ 0 & 0 & 4 \\end{bmatrix} = L \\cdot U$!",
           "Panel 4 – Fixable zero vs. missing pivot: When does a row swap rescue elimination, and when is the matrix truly singular?"
         ]
       }
@@ -607,20 +607,20 @@
       "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
       "learner": "Noah",
       "de": {
-        "title": "Symmetrische Matrizen: Warum Rᵀ · R für JEDE Matrix R symmetrisch ist!",
-        "goalTitle": "Symmetrische Matrizen (Aᵀ = A) erkennen und die Symmetrie von RᵀR begründen",
-        "summary": "Symmetrisch heißt Aᵀ = A (quadratisch, spiegelbildlich zur Hauptdiagonale); für jede m×n-Matrix R ist Rᵀ·R wegen (Rᵀ·R)ᵀ = Rᵀ·(Rᵀ)ᵀ = Rᵀ·R automatisch symmetrisch!",
-        "coreIdea": "Eine Matrix A heißt symmetrisch, wenn Aᵀ = A gilt – sie ist quadratisch und spiegelt jeden Eintrag A_ij = A_ji an der Hauptdiagonale. Nimmt man eine beliebige (auch rechteckige!) m×n-Matrix R, so ist Rᵀ · R immer quadratisch (n×n) und symmetrisch: Einerseits liefert die Produktregel (Rᵀ · R)ᵀ = Rᵀ · (Rᵀ)ᵀ = Rᵀ · R, andererseits stehen auf (i, j) und (j, i) dieselben Skalarprodukte (Spalte i)·(Spalte j) = (Spalte j)·(Spalte i).",
-        "stumblingBlock": "„R = [[1, 2], [0, 1], [−1, 3]] hat Format 3 × 2 und ist nicht einmal quadratisch! Wieso entsteht bei Rᵀ · R garantiert IMMER eine quadratische symmetrische Matrix?!“",
-        "openQuestion": "Welches Format hat umgekehrt das Produkt R · Rᵀ für unsere 3×2-Matrix R – und ist R · Rᵀ ebenfalls immer symmetrisch?",
-        "openQuestionAnswer": "R (3 × 2) mal Rᵀ (2 × 3) hat das Format 3 × 3 – und wegen (R · Rᵀ)ᵀ = (Rᵀ)ᵀ · Rᵀ = R · Rᵀ ist auch R · Rᵀ für jede Matrix R garantiert symmetrisch!",
-        "prerequisites": "Skalarprodukt von Spalten (U0/U2-01) und Transponieren eines Produkts (A · B)ᵀ = Bᵀ · Aᵀ (U3-05).",
+        "title": "Symmetrische Matrizen: Warum $R^{\\mathrm T} \\cdot R$ für JEDE Matrix $R$ symmetrisch ist!",
+        "goalTitle": "Symmetrische Matrizen erkennen",
+        "summary": "Symmetrisch heißt $A^{\\mathrm T} = A$ (quadratisch, spiegelbildlich zur Hauptdiagonale); für jede $m \\times n$-Matrix $R$ ist $R^{\\mathrm T} \\cdot R$ wegen $(R^{\\mathrm T} \\cdot R)^{\\mathrm T} = R^{\\mathrm T} \\cdot (R^{\\mathrm T})^{\\mathrm T} = R^{\\mathrm T} \\cdot R$ automatisch symmetrisch!",
+        "coreIdea": "Eine Matrix $A$ heißt symmetrisch, wenn $A^{\\mathrm T} = A$ gilt – sie ist quadratisch und spiegelt jeden Eintrag $A_{ij} = A_{ji}$ an der Hauptdiagonale. Nimmt man eine beliebige (auch rechteckige!) $m \\times n$-Matrix $R$, so ist $R^{\\mathrm T} \\cdot R$ immer quadratisch ($n \\times n$) und symmetrisch: Einerseits liefert die Produktregel $(R^{\\mathrm T} \\cdot R)^{\\mathrm T} = R^{\\mathrm T} \\cdot (R^{\\mathrm T})^{\\mathrm T} = R^{\\mathrm T} \\cdot R$, andererseits stehen auf $(i, j)$ und $(j, i)$ dieselben Skalarprodukte $(\\text{Spalte } i) \\cdot (\\text{Spalte } j) = (\\text{Spalte } j) \\cdot (\\text{Spalte } i)$.",
+        "stumblingBlock": "„$R = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\\\ -1 & 3 \\end{bmatrix}$ hat Format $3 \\times 2$ und ist nicht einmal quadratisch! Wieso entsteht bei $R^{\\mathrm T} \\cdot R$ garantiert IMMER eine quadratische symmetrische Matrix?!“",
+        "openQuestion": "Welches Format hat umgekehrt das Produkt $R \\cdot R^{\\mathrm T}$ für unsere $3 \\times 2$-Matrix $R$ – und ist $R \\cdot R^{\\mathrm T}$ ebenfalls immer symmetrisch?",
+        "openQuestionAnswer": "$R$ ($3 \\times 2$) mal $R^{\\mathrm T}$ ($2 \\times 3$) hat das Format $3 \\times 3$ – und wegen $(R \\cdot R^{\\mathrm T})^{\\mathrm T} = (R^{\\mathrm T})^{\\mathrm T} \\cdot R^{\\mathrm T} = R \\cdot R^{\\mathrm T}$ ist auch $R \\cdot R^{\\mathrm T}$ für jede Matrix $R$ garantiert symmetrisch!",
+        "prerequisites": "Skalarprodukt von Spalten und Transponieren eines Produkts $(A \\cdot B)^{\\mathrm T} = B^{\\mathrm T} \\cdot A^{\\mathrm T}$ (Auffrischung: Rechnen mit Vektoren; Comics „Eintrag für Eintrag“ und „Transponierte“).",
         "learningPath": {
-          "before": "Transponierte (AB)ᵀ = BᵀAᵀ (U3-05)",
-          "current": "U3-08 · Symmetrische Matrizen & RᵀR",
-          "next": "Abschlussaufgabe 2 (Transponierte, P & Symmetrie)"
+          "before": "Comic „Transponierte“",
+          "current": "Baustein „Transponierte, Permutationen und Symmetrie“ · Symmetrische Matrizen & $R^{\\mathrm T}R$",
+          "next": "Abschlussaufgabe des Bausteins „Transponierte, Permutationen und Symmetrie“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra, Statistik & Data Science / MIT 18.06 Einheit U3: Symmetrische Matrizen & RᵀR)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra, Statistik & Data Science / MIT 18.06: Symmetrische Matrizen & $R^{\\mathrm T}R$, im Baustein „Transponierte, Permutationen und Symmetrie“)",
         "keywords": [
           "symmetrische Matrix",
           "A transponiert gleich A",
@@ -634,27 +634,27 @@
         ],
         "altText": "Vier-Panel-Lerncomic zu symmetrischen Matrizen und Rᵀ·R: Spiegelbedingung Aᵀ = A sowie 3×2-Matrix R = [[1, 2], [0, 1], [−1, 3]] mit Rᵀ·R = [[2, −1], [−1, 14]], bewiesen über (Rᵀ·R)ᵀ = Rᵀ·(Rᵀ)ᵀ = Rᵀ·R und kommutative Spalten-Skalarprodukte −1 = −1.",
         "panels": [
-          "Panel 1 – Spiegelbild an der Hauptdiagonale: Symmetrisch heißt Aᵀ = A (quadratisch, A_ij = A_ji wie in [[2, −1, 5], [−1, 4, 3], [5, 3, 0]]).",
-          "Panel 2 – Noahs Denkanstoß: R = [[1, 2], [0, 1], [−1, 3]] ist 3×2 und unsymmetrisch – wieso wird Rᵀ · R trotzdem immer symmetrisch?",
-          "Panel 3 – Ein-Zeilen-Beweis & 3×2-Beispiel: Links zeigt (Rᵀ·R)ᵀ = Rᵀ·(Rᵀ)ᵀ = Rᵀ·R sofort die Symmetrie. Rechts liefert Rᵀ (2×3) · R (3×2) = [[2, −1], [−1, 14]], weil Eintrag (1, 2) und Eintrag (2, 1) dasselbe Skalarprodukt 1·2 + 0·1 + (−1)·3 = −1 der beiden Spalten von R sind!",
-          "Panel 4 – Umgekehrte Reihenfolge R · Rᵀ: Welches Format hat R · Rᵀ für eine 3×2-Matrix R, und bleibt auch R · Rᵀ symmetrisch?"
+          "Panel 1 – Spiegelbild an der Hauptdiagonale: Symmetrisch heißt $A^{\\mathrm T} = A$ (quadratisch, $A_{ij} = A_{ji}$ wie in $\\begin{bmatrix} 2 & -1 & 5 \\\\ -1 & 4 & 3 \\\\ 5 & 3 & 0 \\end{bmatrix}$).",
+          "Panel 2 – Noahs Denkanstoß: $R = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\\\ -1 & 3 \\end{bmatrix}$ ist $3 \\times 2$ und unsymmetrisch – wieso wird $R^{\\mathrm T} \\cdot R$ trotzdem immer symmetrisch?",
+          "Panel 3 – Ein-Zeilen-Beweis & $3 \\times 2$-Beispiel: Links zeigt $(R^{\\mathrm T} \\cdot R)^{\\mathrm T} = R^{\\mathrm T} \\cdot (R^{\\mathrm T})^{\\mathrm T} = R^{\\mathrm T} \\cdot R$ sofort die Symmetrie. Rechts liefert $R^{\\mathrm T}$ ($2 \\times 3$) $\\cdot$ $R$ ($3 \\times 2$) $= \\begin{bmatrix} 2 & -1 \\\\ -1 & 14 \\end{bmatrix}$, weil Eintrag $(1, 2)$ und Eintrag $(2, 1)$ dasselbe Skalarprodukt $1 \\cdot 2 + 0 \\cdot 1 + (-1) \\cdot 3 = -1$ der beiden Spalten von $R$ sind!",
+          "Panel 4 – Umgekehrte Reihenfolge $R \\cdot R^{\\mathrm T}$: Welches Format hat $R \\cdot R^{\\mathrm T}$ für eine $3 \\times 2$-Matrix $R$, und bleibt auch $R \\cdot R^{\\mathrm T}$ symmetrisch?"
         ]
       },
       "en": {
-        "title": "Symmetric Matrices: Why Rᵀ · R Is Symmetric for EVERY Matrix R!",
-        "goalTitle": "Recognize symmetric matrices (Aᵀ = A) and prove that RᵀR is always symmetric",
-        "summary": "Symmetric means Aᵀ = A (square, mirrored across the main diagonal); for any m×n matrix R, Rᵀ·R is automatically n×n symmetric because (Rᵀ·R)ᵀ = Rᵀ·(Rᵀ)ᵀ = Rᵀ·R!",
-        "coreIdea": "A matrix A is symmetric when Aᵀ = A—it must be square with entries mirrored across the main diagonal (A_ij = A_ji). Take ANY rectangular m×n matrix R: the product Rᵀ · R is always square (n×n) and symmetric, both by the reverse-order transpose proof (Rᵀ · R)ᵀ = Rᵀ · (Rᵀ)ᵀ = Rᵀ · R and because entries (i, j) and (j, i) are the equal dot products (Col i)·(Col j) = (Col j)·(Col i).",
-        "stumblingBlock": "“R = [[1, 2], [0, 1], [−1, 3]] has shape 3 × 2—it isn’t even square! Why does Rᵀ · R ALWAYS come out square and symmetric?!”",
-        "openQuestion": "What shape does the reverse product R · Rᵀ have for our 3×2 matrix R—and is R · Rᵀ guaranteed to be symmetric too?",
-        "openQuestionAnswer": "R (3 × 2) times Rᵀ (2 × 3) has shape 3 × 3—and since (R · Rᵀ)ᵀ = (Rᵀ)ᵀ · Rᵀ = R · Rᵀ, the reverse product R · Rᵀ is guaranteed symmetric for every matrix R as well!",
-        "prerequisites": "Column dot products (U0/U2-01) and reverse-order product transposes (A · B)ᵀ = Bᵀ · Aᵀ (U3-05).",
+        "title": "Symmetric Matrices: Why $R^{\\mathrm T} \\cdot R$ Is Symmetric for EVERY Matrix $R$!",
+        "goalTitle": "Recognize symmetric matrices",
+        "summary": "Symmetric means $A^{\\mathrm T} = A$ (square, mirrored across the main diagonal); for any $m \\times n$ matrix $R$, $R^{\\mathrm T} \\cdot R$ is automatically $n \\times n$ symmetric because $(R^{\\mathrm T} \\cdot R)^{\\mathrm T} = R^{\\mathrm T} \\cdot (R^{\\mathrm T})^{\\mathrm T} = R^{\\mathrm T} \\cdot R$!",
+        "coreIdea": "A matrix $A$ is symmetric when $A^{\\mathrm T} = A$—it must be square with entries mirrored across the main diagonal ($A_{ij} = A_{ji}$). Take ANY rectangular $m \\times n$ matrix $R$: the product $R^{\\mathrm T} \\cdot R$ is always square ($n \\times n$) and symmetric, both by the reverse-order transpose proof $(R^{\\mathrm T} \\cdot R)^{\\mathrm T} = R^{\\mathrm T} \\cdot (R^{\\mathrm T})^{\\mathrm T} = R^{\\mathrm T} \\cdot R$ and because entries $(i, j)$ and $(j, i)$ are the equal dot products $(\\text{Col } i) \\cdot (\\text{Col } j) = (\\text{Col } j) \\cdot (\\text{Col } i)$.",
+        "stumblingBlock": "“$R = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\\\ -1 & 3 \\end{bmatrix}$ has shape $3 \\times 2$—it isn’t even square! Why does $R^{\\mathrm T} \\cdot R$ ALWAYS come out square and symmetric?!”",
+        "openQuestion": "What shape does the reverse product $R \\cdot R^{\\mathrm T}$ have for our $3 \\times 2$ matrix $R$—and is $R \\cdot R^{\\mathrm T}$ guaranteed to be symmetric too?",
+        "openQuestionAnswer": "$R$ ($3 \\times 2$) times $R^{\\mathrm T}$ ($2 \\times 3$) has shape $3 \\times 3$—and since $(R \\cdot R^{\\mathrm T})^{\\mathrm T} = (R^{\\mathrm T})^{\\mathrm T} \\cdot R^{\\mathrm T} = R \\cdot R^{\\mathrm T}$, the reverse product $R \\cdot R^{\\mathrm T}$ is guaranteed symmetric for every matrix $R$ as well!",
+        "prerequisites": "Column dot products and reverse-order product transposes $(A \\cdot B)^{\\mathrm T} = B^{\\mathrm T} \\cdot A^{\\mathrm T}$ (Vector arithmetic refresher; comics “Entry by Entry” and “Transposes”).",
         "learningPath": {
-          "before": "Transposes (AB)ᵀ = BᵀAᵀ (U3-05)",
-          "current": "U3-08 · Symmetric Matrices & RᵀR",
-          "next": "Closing Task 2 (Transposes, P & Symmetry)"
+          "before": "Comic “Transposes”",
+          "current": "Building block “Transposes, permutations and symmetry” · Symmetric Matrices & $R^{\\mathrm T}R$",
+          "next": "Closing task of the building block “Transposes, permutations and symmetry”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra, Statistics & Data Science / MIT 18.06 Unit 3: Symmetric Matrices & RᵀR)",
+        "curriculumAnchor": "University STEM (Linear Algebra, Statistics & Data Science / MIT 18.06: Symmetric Matrices & $R^{\\mathrm T}R$, in the building block “Transposes, permutations and symmetry”)",
         "keywords": [
           "symmetric matrix",
           "A transpose equals A",
@@ -668,10 +668,10 @@
         ],
         "altText": "Four-panel learning comic on symmetric matrices and Rᵀ·R: diagonal mirror rule Aᵀ = A and 3×2 matrix R = [[1, 2], [0, 1], [−1, 3]] giving Rᵀ·R = [[2, −1], [−1, 14]], proved via (Rᵀ·R)ᵀ = Rᵀ·(Rᵀ)ᵀ = Rᵀ·R and equal off-diagonal column dot products −1 = −1.",
         "panels": [
-          "Panel 1 – Mirror across the main diagonal: Symmetric means Aᵀ = A (square, A_ij = A_ji as in [[2, −1, 5], [−1, 4, 3], [5, 3, 0]]).",
-          "Panel 2 – Noah’s question: R = [[1, 2], [0, 1], [−1, 3]] is 3×2 rectangular—why is Rᵀ · R guaranteed symmetric every single time?",
-          "Panel 3 – One-line proof & 3×2 example: Left card proves (Rᵀ·R)ᵀ = Rᵀ·(Rᵀ)ᵀ = Rᵀ·R. Right card computes Rᵀ (2×3) · R (3×2) = [[2, −1], [−1, 14]], where entries (1, 2) and (2, 1) are both Col 1 · Col 2 = 1·2 + 0·1 + (−1)·3 = −1!",
-          "Panel 4 – Reversed order R · Rᵀ: What shape is R · Rᵀ for a 3×2 matrix R, and is R · Rᵀ symmetric too?"
+          "Panel 1 – Mirror across the main diagonal: Symmetric means $A^{\\mathrm T} = A$ (square, $A_{ij} = A_{ji}$ as in $\\begin{bmatrix} 2 & -1 & 5 \\\\ -1 & 4 & 3 \\\\ 5 & 3 & 0 \\end{bmatrix}$).",
+          "Panel 2 – Noah’s question: $R = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\\\ -1 & 3 \\end{bmatrix}$ is $3 \\times 2$ rectangular—why is $R^{\\mathrm T} \\cdot R$ guaranteed symmetric every single time?",
+          "Panel 3 – One-line proof & $3 \\times 2$ example: Left card proves $(R^{\\mathrm T} \\cdot R)^{\\mathrm T} = R^{\\mathrm T} \\cdot (R^{\\mathrm T})^{\\mathrm T} = R^{\\mathrm T} \\cdot R$. Right card computes $R^{\\mathrm T}$ ($2 \\times 3$) $\\cdot$ $R$ ($3 \\times 2$) $= \\begin{bmatrix} 2 & -1 \\\\ -1 & 14 \\end{bmatrix}$, where entries $(1, 2)$ and $(2, 1)$ are both $\\text{Col } 1 \\cdot \\text{Col } 2 = 1 \\cdot 2 + 0 \\cdot 1 + (-1) \\cdot 3 = -1$!",
+          "Panel 4 – Reversed order $R \\cdot R^{\\mathrm T}$: What shape is $R \\cdot R^{\\mathrm T}$ for a $3 \\times 2$ matrix $R$, and is $R \\cdot R^{\\mathrm T}$ symmetric too?"
         ]
       }
     }

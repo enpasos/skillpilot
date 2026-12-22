@@ -1,0 +1,374 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Compile the common course into ordinary composition views. Land timetables are separate."""
+import json
+from functools import lru_cache
+from pathlib import Path
+
+from generate_physics_partial_orders import partial_order
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / 'scripts/config'
+CATALOG = ROOT / 'curricula/DE/Gymnasium/canonical'
+SUBJECTS = {'mathematik': 'math', 'physik': 'physics'}
+LOWER = ('5', '6', '7', '8', '9', '10')
+UPPER = ('E1', 'E2', 'Q1', 'Q2', 'Q3', 'Q4', 'frei')
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def section(key, label, english, children, after=()):
+    return {'kind': 'structure', 'id': key, 'label': label, 'labelEn': english,
+            'children': children, 'childOrder': {'after': [
+                {'unit': unit, 'after': prior} for unit, prior in after]}}
+
+
+def target(key):
+    return {'kind': 'goalEntry', 'goalId': key}
+
+
+def members(node):
+    if node['kind'] == 'structure':
+        for child in node['children']:
+            yield from members(child)
+    else:
+        yield node['goalId']
+
+
+def deck_container(sections, origins):
+    """Descend only while one section holds all the original teaching goals.
+
+    A prerequisite-only excerpt or a course filter can make a mixed deck
+    appear local. Never assign the whole deck based on that fragment.
+    """
+    if not origins:
+        return None
+    for node in sections:
+        if node['kind'] == 'structure' and origins <= set(members(node)):
+            return deck_container(node['children'], origins) or node
+    return None
+
+
+def card_origins(deck):
+    source = deck['extendedData']['vocabularySource']
+    data = read(CATALOG.parent / 'memory-decks' / Path(source).name)
+    if 'srs-deck:' + data['deckId'] not in deck['tags']:
+        raise ValueError(f"{deck['id']}: wrong deck source {source}")
+    origins = set()
+    for card in data['cards']:
+        if not card.get('originGoalIds'):
+            return set()
+        origins.update(card['originGoalIds'])
+    return origins
+
+
+def ordered(keys, need, context):
+    """Stable topological order, with only direct dependencies between siblings."""
+    keys = list(keys)
+    if len(set(keys)) != len(keys):
+        raise ValueError(f'{context}: duplicate children')
+    result, reach = [], {}
+    todo = {k: (set(need.get(k, ())) & set(keys)) - {k} for k in keys}
+    edges = []
+    while todo:
+        key = next((k for k, deps in todo.items() if deps <= reach.keys()), None)
+        if key is None:
+            raise ValueError(f'{context}: cycle ' + str({k: sorted(ds - reach.keys()) for k, ds in todo.items()}))
+        direct = todo.pop(key)
+        indirect = set().union(*(reach[i] for i in direct))
+        reach[key] = direct | indirect
+        edges.extend((key, dep) for dep in sorted(direct - indirect))
+        result.append(key)
+    return result, edges
+
+
+class Course:
+    def __init__(self, source, goals):
+        if source.get('schemaVersion') != 1:
+            raise ValueError('Unsupported national course version')
+        self.data = source
+        self.goals = goals
+        self.subject = SUBJECTS[source['subject']]
+        self.blocks = {b['id']: b for b in source['blocks']}
+        if len(self.blocks) != len(source['blocks']):
+            raise ValueError('Duplicate block identifier')
+        self.owner = {}
+        for bid, block in self.blocks.items():
+            term, level = block['term'], block['level']
+            allowed = {'I': LOWER, 'E': ('E1', 'E2'), 'G': ('Q1', 'Q2', 'Q3'),
+                       'L': ('Q1', 'Q2', 'Q3'), 'X': ('frei',)}
+            if term not in allowed.get(level, ()) or not all(block.get(k) for k in ('title', 'titleEn', 'question', 'idea')):
+                raise ValueError(f'{bid}: incomplete block or conflicting time and level')
+            planned = set(block.get('plannedGoalIds', []))
+            if planned & goals.keys() or not planned <= set(block['goalIds']):
+                raise ValueError(f'{bid}: review the planned goals')
+            if not 1 <= len(block['goalIds']) <= 8:
+                raise ValueError(f'{bid}: block size')
+            for g in block['goalIds']:
+                if g in self.owner or (g not in goals and g not in planned):
+                    raise ValueError(f'{bid}: unknown or repeated goal {g}')
+                self.owner[g] = bid
+            task = block.get('taskId')
+            if task:
+                if task in self.owner:
+                    raise ValueError(f'{bid}: repeated closing task {task}')
+                exam = goals[task]['examData']
+                if exam.get('reviewStatus') != 'released' or set(exam['coveredGoalIds']) != set(block['goalIds']):
+                    raise ValueError(f'{bid}: task {task} is not a released exact match')
+                self.owner[task] = bid
+        self.requires = {g: set(row.get('requires', ())) for g, row in goals.items()}
+        for dependent, bid in self.owner.items():
+            block = self.blocks[bid]
+            earlier = {self.owner[g] for g in self.requires.get(dependent, ()) if g in self.owner}
+            for previous in earlier | set(block.get('after', ())):
+                prior = self.blocks[previous]
+                if (LOWER + UPPER).index(prior['term']) > (LOWER + UPPER).index(block['term']):
+                    raise ValueError(f'{bid}: {previous} is scheduled too late')
+                if block['level'] == 'G' and prior['level'] == 'L':
+                    raise ValueError(f'{bid}: basic course requires advanced material')
+
+    def demand(self, selected):
+        needed = set(selected)
+        todo = list(needed)
+        while todo:
+            for g in self.requires.get(todo.pop(), ()):
+                if g not in needed:
+                    needed.add(g)
+                    todo.append(g)
+        return needed
+
+    def project(self, view):
+        scope = view['scope']
+        stage = scope['stage']
+        track = scope.get('courseProfile', '').lower()
+        profile = {'SekI': 'seki', 'SekII': 'sekii-' + track, 'CrossStage': track}[stage]
+        levels = {'seki': 'I', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX', 'gk': 'IEG', 'lk': 'IEGLX'}[profile]
+        if scope.get('jurisdiction') or not view['viewId'].startswith('de-de-'):
+            raise ValueError('National course requires a view without a jurisdiction')
+        root, = (n for n in view['rootNodes'] if n['kind'] == 'structure')
+        blocks = {k: b for k, b in self.blocks.items() if b['level'] in levels}
+        present = {g for g, bid in self.owner.items() if bid in blocks and g in self.goals}
+        missing = (self.demand(present) & self.owner.keys()) - present
+        if stage == 'SekII':
+            missing = {g for g in missing if self.blocks[self.owner[g]]['level'] != 'I'}
+        if missing:
+            raise ValueError(f'{profile}: unprepared course {sorted(missing)}')
+        practice = {}
+        for row in self.data['practice']:
+            if profile in row['profiles']:
+                for task in row['taskIds']:
+                    # Historical Abitur options have examData but predate reviewStatus.
+                    exam = self.goals[task].get('examData')
+                    if not exam or exam.get('reviewStatus', 'released' if row['kind'] == 'abitur' else None) != 'released':
+                        raise ValueError(f'{profile}: inactive practice task {task}')
+                practice.setdefault((row['term'], row['kind']), []).extend(row['taskIds'])
+
+        entries = {}
+        for bid, block in blocks.items():
+            goals = [g for g in block['goalIds'] if g in self.goals]
+            if not goals:
+                continue  # The first goal of this block has not been authored yet.
+            keys, _ = ordered(goals, self.requires, bid)
+            for task in block.get('practiceIds', ()):
+                # Insert each single-goal check after the last skill it uses.
+                demand = self.demand([task]) | set(self.goals[task]['examData'].get('coveredGoalIds', ()))
+                positions = [i for i, g in enumerate(keys) if g in demand]
+                if not positions:
+                    raise ValueError(f'{bid}: unrelated practice {task}')
+                keys.insert(max(positions) + 1, task)
+            if 'taskId' in block:
+                keys.append(block['taskId'])
+            children = list(map(target, keys))
+            # The assessment keeps the block's name. Label its role in the view
+            # so the parent and the closing entry are distinguishable (CPV-203).
+            if 'taskId' in block and self.goals[block['taskId']]['title'] == block['title']:
+                children[-1]['displayLabel'] = 'Abschlussaufgabe · ' + block['title']
+            entries[bid] = section(bid, block['title'], block['titleEn'], children)
+        subtrees = {k: [k] for k in entries}
+        needs = {k: set(b.get('after', ())) for k, b in blocks.items()}
+        for g in present:
+            needs[self.owner[g]].update(self.owner[p] for p in self.requires[g] if p in present)
+        ordered(entries, needs, view['viewId'])
+
+        def siblings(keys, parent, closing=None):
+            owner = {bid: child for child in keys for bid in subtrees[child]}
+            deps = {child: {owner[p] for bid in subtrees[child] for p in needs[bid] if p in owner}
+                    for child in keys}
+            if closing in owner:
+                deps[owner[closing]].update(keys)
+            order, edges = ordered(keys, deps, parent)
+            return [entries[i] for i in order], edges
+
+        def semester(term, folders):
+            children = [k for k, b in blocks.items() if k in entries and b['term'] == term]
+            def group(k):
+                if k not in folders:
+                    return k
+                if k not in subtrees:
+                    folder = folders[k]
+                    parts = [group(i) for i in folder['children'] if i in entries or i in folders]
+                    subtrees[k] = [bid for i in parts for bid in subtrees[i]]
+                    nodes, edges = siblings(parts, k, folder['closingBlockId'])
+                    if folder.get('openingId'):
+                        nodes.insert(0, target(folder['openingId']))
+                    if folder.get('closingTaskId'):
+                        nodes.append(target(folder['closingTaskId']))
+                    entries[k] = section(k, folder['title'], folder['titleEn'], nodes, edges)
+                return k
+            parents = {i: k for k, f in folders.items() for i in f['children']}
+            if len(parents) != sum(len(f['children']) for f in folders.values()):
+                raise ValueError('A block or folder belongs to more than one folder')
+
+            def outer(k):
+                seen = set()
+                while k in parents:
+                    if k in seen:
+                        raise ValueError(f'{k}: cyclic folder nesting')
+                    seen.add(k)
+                    k = parents[k]
+                return group(k)
+            tops = list(dict.fromkeys(outer(i) for i in children))
+            if {b for i in tops for b in subtrees[i]} != set(children):
+                raise ValueError(f'{term}: a folder crosses semester boundaries')
+            nodes, edges = siblings(tops, term)
+            lower = term in LOWER
+            key = self.subject + '-' + ('j' + term if lower else term.lower())
+            if self.subject == 'math' and lower:
+                key = ('j' if stage == 'CrossStage' else 'math-layout-seki-j') + term
+            if term == 'frei':
+                key = self.subject + '-extensions'
+                label, english = 'Erweiterungen ohne festes Halbjahr', 'Extensions with flexible timing'
+            elif lower:
+                label, english = 'Klasse ' + term, 'Year ' + term
+            elif term == 'Q4':
+                label, english = 'Q4 · Wiederholung und Abitur', 'Q4 · Revision and Abitur'
+            elif term.startswith('E'):
+                label, english = term + ' · Einführungsphase', term + ' · Introductory phase'
+            else:
+                label, english = 'Halbjahr ' + term, 'Semester ' + term
+            for kind, title, caption in (
+                ('practice', 'Weitere Aufgaben', 'Additional problems'),
+                ('review', 'Unbekannte Probleme', 'Unfamiliar problems'),
+                ('abitur', 'Abituraufgaben', 'Abitur problems'),
+            ):
+                if (term, kind) in practice:
+                    tasks, _ = ordered(practice[term, kind], self.requires, key)
+                    group_id = key + '-' + kind
+                    if kind == 'abitur' and (term == 'Q4' or (self.subject == 'physics' and ('Q4', kind) not in practice)):
+                        group_id = self.subject + '-abitur'
+                    group = section(group_id, title, caption, list(map(target, tasks)))
+                    if lower and kind == 'practice' and self.subject == 'math':
+                        source_id = self.data['examCollections'][term]
+                        if not set(tasks).intersection(self.goals[source_id]['contains']):
+                            raise ValueError(f'{term}: no exercise from the declared collection')
+                        group['canonicalSourceGoalId'] = source_id
+                    nodes.append(group)
+            return section(key, label, english, nodes, edges)
+
+        placed, stages = set(), []
+        for lower, name, terms, prof in [(True, 'SekI', LOWER, 'seki'), (False, 'SekII', UPPER, track)]:
+            if stage != 'CrossStage' and stage != name:
+                continue
+            folders = {f['id']: f for f in self.data['folders'][prof]}
+            if len(folders) != len(self.data['folders'][prof]) or folders.keys() & self.blocks.keys():
+                raise ValueError(f'{prof}: duplicate folder identifier')
+            for key, folder in folders.items():
+                if set(folder['children']) - folders.keys() - self.blocks.keys():
+                    raise ValueError(f'{key}: unknown folder member')
+            times = [semester(t, folders) for t in terms if t != 'frei' or track == 'lk']
+            timed = [t['id'] for t in times if not t['id'].endswith('-extensions')]
+            children = []
+            opening = self.data['openingIds'][name]
+            if opening not in placed:
+                children.append(target(opening))
+                placed.add(opening)
+            children.extend(times)
+            deck_ids = self.data['decks'][profile]
+            for g in deck_ids:
+                if g not in placed and (not lower or g in self.data['decks']['seki']):
+                    # Use regular targets only, before adding preparations.
+                    destination = deck_container(times, card_origins(self.goals[g]))
+                    container = destination['children'] if destination else children
+                    entry = target(g)
+                    label = self.data.get('deckLabels', {}).get(g)
+                    if label:
+                        entry['displayLabel'] = label
+                    # Keep the closing task last, even when adding a second deck.
+                    if destination and (blocks.get(destination['id'], {}).get('taskId')
+                                        or folders.get(destination['id'], {}).get('closingTaskId')):
+                        container.insert(len(container) - 1, entry)
+                    else:
+                        container.append(entry)
+                    placed.add(g)
+            if self.subject == 'math':
+                key = 'sek1' if lower else ('sek2-' + track if stage == 'CrossStage' else 'sek-ii')
+            else:
+                key = 'physics-seki' if lower else 'physics-sekii-' + track
+            stages.append(section(key, 'Sekundarstufe I' if lower else 'Sekundarstufe II',
+                                  'Lower secondary' if lower else 'Upper secondary',
+                                  children, zip(timed[1:], timed)))
+        top = section(root['id'], root['label'], root.get('labelEn', 'Mathematics' if self.subject == 'math' else 'Physics'),
+                      stages, [(stages[1]['id'], stages[0]['id'])] if len(stages) == 2 else [])
+        regular = list(members(top))
+        if len(set(regular)) != len(regular):
+            raise ValueError(f'{profile}: duplicate learning place')
+        extra = self.demand(regular) - set(regular)
+        if not extra <= self.goals.keys():
+            raise ValueError(f'{profile}: unknown preparation {sorted(extra - self.goals.keys())}')
+        # A preparation needs a real place inside a section. Preserve the course
+        # and calendar levels: put it in the first block that actually uses it.
+        review = next((t for stage_node in stages for t in stage_node['children']
+                       if t.get('id') == self.subject + '-q4'), None)
+        review_demand = self.demand(members(review)) if review else set()
+
+        def prepare(node):
+            children = []
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    prepare(child)
+                else:
+                    # The other subject may use a lower-stage skill earlier.
+                    # Advance only preparations already required by this course.
+                    anchor = blocks.get(node['id'], {}).get('prepareHere', ())
+                    new = self.demand([child['goalId'], *(extra & set(anchor))]) & extra
+                    support, _ = ordered(sorted(new), self.requires, profile)
+                    children.extend(dict(target(i), projectionRole='prerequisiteOnly',
+                                         acquisitionPlacement=True) for i in support)
+                    extra.difference_update(new)
+                children.append(child)
+            # In a stand-alone course the other subject may not be selected.
+            # Finish its remaining preparation before the first Q4 problem.
+            if node['id'] == self.subject + '-q3' and extra & review_demand:
+                support, _ = ordered(sorted(extra & review_demand), self.requires, profile)
+                group = self.data['reviewPreparation']
+                children.append(section(group['id'], group['title'], group['titleEn'], [
+                    dict(target(g), projectionRole='prerequisiteOnly', acquisitionPlacement=True)
+                    for g in support]))
+                extra.difference_update(support)
+            node['children'] = children
+            fixed = [(p['unit'], p['after']) for p in node['childOrder']['after']]
+            node['childOrder'], _ = partial_order(children, members, self.requires.__getitem__, fixed)
+
+        prepare(top)
+        if extra:
+            raise ValueError(f'{profile}: unplaced preparation {sorted(extra)}')
+        seen = set()
+        for key in members(top):
+            if self.requires[key] - seen:
+                raise ValueError(f'{profile}: {key} is earlier than its prerequisites')
+            seen.add(key)
+        return {**view, 'rootNodes': [top]}
+
+
+@lru_cache(maxsize=2)
+def course(subject):
+    src = read(CONFIG / f'canonical-course-{subject}.json')
+    goals = {g['id']: g for code in (*SUBJECTS, "chemie")
+             for g in read(CATALOG / f'DE_DEU_S_GYM_CANONICAL_{code.upper()}.de.json')['goals']}
+    return Course(src, goals)
+
+
+def project(view):
+    subject, = [s for s, slug in SUBJECTS.items() if slug in view['viewId'].split('-')]
+    return course(subject).project(view)

@@ -81,9 +81,9 @@ const learnerCockpitLink = sessionSetupSource.match(
 assert(learnerCockpitLink, 'learner cockpit control is a link')
 assert(
   learnerCockpitLink.includes('href={personalCurriculumReady ? learnerCockpitHref : undefined}')
-    && learnerCockpitLink.includes('target="_blank"')
-    && learnerCockpitLink.includes("rel={rememberId ? 'noopener noreferrer' : 'opener'}"),
-  'learner cockpit opens in a new browser tab; only a tab-only access keeps the opener so the tab receives it',
+    && !learnerCockpitLink.includes('target=')
+    && !learnerCockpitLink.includes('rel='),
+  'learner cockpit opens in this tab, so a tab-only access stays with it',
 )
 assert(
   learnerCockpitLink.includes('onClick={handleOpenLearnerCockpit}')

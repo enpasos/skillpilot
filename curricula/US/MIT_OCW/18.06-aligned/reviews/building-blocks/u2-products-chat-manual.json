@@ -1,0 +1,1820 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1",
+  "label": "u2-products",
+  "title": "Vier Arten, Matrizen zu multiplizieren",
+  "taskId": "ce545069-d669-5883-b64e-020eda904328",
+  "contentSha256": "sha256:a8f9093f506141740f0a47f9b1dcc11660989e2573109ff1055951dcbf98c467",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendBuild": "47fd99450760131b36cc42a754b78dfbd63283e5",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ebc1f25d339228cb3c2959d6274342eb5d88acfe4bb233559d0362ee20cd9061",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:3aff8aefda73fd4382c6fdf1678bb3c128595c2ecf69009eb6617115ffc64d24",
+      "scripts/claude_plugin_e2e.mjs": "sha256:fab8a1c16cc744213db1f37eda0fe303fda79fc8baddd6510a84b6dbf3d46f90",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:83d7a3dbedb3d7af5a9d61fef8c335dc156947b699533765ef1bbad615f9683b",
+      "scripts/config/claude-block-walkthrough.json": "sha256:6a4f7cbe70bf010998f70998640436d80a20091cf576c67219dac2d68b87065d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+          "turn": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+          "turn": 18,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        10
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        11,
+        12,
+        13
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        20,
+        21
+      ],
+      "presentedInTurn": 20,
+      "taskCoverage": 1,
+      "handedInTurn": 21,
+      "evaluatedInTurn": 21,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        21
+      ],
+      "earnedPoints": 15.5,
+      "maxPoints": 16,
+      "passingPoints": 13,
+      "passed": true,
+      "savedInTurn": 21,
+      "receipt": {
+        "earnedPoints": 15.5,
+        "maxPoints": 16,
+        "passingPoints": 13,
+        "taskRevision": "sha256:4ddc15d1286ffdd888464c7ce92b1d0caec8d145f6b575f8f25cebfc2bb6627f",
+        "rubricRevision": "sha256:59c31aa70c7ef0f197c1f07446374e673dc01dc5049ae445e5ed88c4d31e2e32",
+        "fingerprint": "sha256:cb5462450fe2d18db81b4004e7853d2d0c32873a2a9ad239df4d76103fce5abf",
+        "passedAt": "2026-12-21T05:53:54.740681Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "Falsch ist $(BA)_{33}$ in Teil 1. Es müsste 4 sein, ich habe 5 angegeben.",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        22,
+        23
+      ],
+      "nextGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 6,
+      "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 13,
+      "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 2,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 16,
+      "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true,
+      "cardsDueAtOffer": 1
+    },
+    {
+      "turn": 20,
+      "goalId": "ce545069-d669-5883-b64e-020eda904328",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 23,
+      "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": false,
+        "ca5fadbe-bc02-5b8f-93f6-260d282567d6": false,
+        "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": false,
+        "2110ccc4-c980-5557-8ed4-ae8c058f107d": false
+      },
+      "closingTask": {
+        "goalId": "ce545069-d669-5883-b64e-020eda904328",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": true,
+        "ca5fadbe-bc02-5b8f-93f6-260d282567d6": true,
+        "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": false,
+        "2110ccc4-c980-5557-8ed4-ae8c058f107d": false
+      },
+      "closingTask": {
+        "goalId": "ce545069-d669-5883-b64e-020eda904328",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": true,
+        "ca5fadbe-bc02-5b8f-93f6-260d282567d6": true,
+        "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": false,
+        "2110ccc4-c980-5557-8ed4-ae8c058f107d": false
+      },
+      "closingTask": {
+        "goalId": "ce545069-d669-5883-b64e-020eda904328",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "focusGoalIds": [
+        "33f4fdbc-a4f6-5668-989f-385f57232e08"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": true,
+        "ca5fadbe-bc02-5b8f-93f6-260d282567d6": true,
+        "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": true,
+        "2110ccc4-c980-5557-8ed4-ae8c058f107d": true
+      },
+      "closingTask": {
+        "goalId": "ce545069-d669-5883-b64e-020eda904328",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 15.5,
+            "maxPoints": 16,
+            "passingPoints": 13,
+            "taskRevision": "sha256:4ddc15d1286ffdd888464c7ce92b1d0caec8d145f6b575f8f25cebfc2bb6627f",
+            "rubricRevision": "sha256:59c31aa70c7ef0f197c1f07446374e673dc01dc5049ae445e5ed88c4d31e2e32",
+            "fingerprint": "sha256:cb5462450fe2d18db81b4004e7853d2d0c32873a2a9ad239df4d76103fce5abf",
+            "passedAt": "2026-12-21T05:53:54.740681Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "2110ccc4-c980-5557-8ed4-ae8c058f107d": "Matrizen blockweise multiplizieren",
+    "ce545069-d669-5883-b64e-020eda904328": "Abschlussaufgabe · Vier Arten, Matrizen zu multiplizieren",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 2.5647,
+    "learnerUsd": 1.1038,
+    "totalUsd": 3.6685
+  },
+  "durationSeconds": 411,
+  "startedAt": "2026-12-21T05:47:58.424Z",
+  "finishedAt": "2026-12-21T05:54:49.477Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Einen Eintrag eines Matrizenprodukts berechnen\n\nEs geht ums Produkt zweier Matrizen. Matrix mal Vektor kennst du schon, und darauf baut dieses Ziel auf.\n\n**Die Idee in zwei Sätzen:**\n- **Format:** Ist $A$ eine $m \\times n$-Matrix und $B$ eine $n \\times p$-Matrix, dann ist $AB$ eine $m \\times p$-Matrix. Die Spaltenzahl von $A$ muss also gleich der Zeilenzahl von $B$ sein. Die beiden „inneren“ Zahlen müssen übereinstimmen, die „äußeren“ ergeben das Format.\n- **Eintrag:** $c_{ij}$ ist das Skalarprodukt aus **Zeile $i$ von $A$** und **Spalte $j$ von $B$**:\n  $c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \\dots + a_{in}b_{nj}$\n\n**Beispiel:** Die zweite Zeile von $A$ ($2\\times 3$) ist $[\\,1\\;\\;0\\;\\;-2\\,]$, die dritte Spalte von $B$ ($3\\times 4$) ist $(4,5,1)$.\nDann ist $AB$ eine $2\\times 4$-Matrix, und es gilt $c_{23} = 1\\cdot4 + 0\\cdot5 + (-2)\\cdot1 = 2$.\n$BA$ ist dagegen nicht definiert: $B$ hat 4 Spalten, $A$ aber nur 2 Zeilen.\n\n---\n\n**Jetzt du:**\n\n$$A = \\begin{bmatrix} 2 & -1 & 3 \\\\ 0 & 4 & 1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 1 & 5 \\\\ -2 & 0 \\\\ 3 & 2 \\end{bmatrix}$$\n\na) Ist $AB$ definiert? Wenn ja: Welches Format hat es?\nb) Berechne den Eintrag $c_{12}$ von $AB$.\nc) Ist auch $BA$ definiert? Wenn ja: Welches Format hätte es?\n\nSchreib ruhig deinen Rechenweg dazu. Wenn etwas unklar ist, frag einfach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 20
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "a) A ist 2×3, B ist 3×2. Die inneren Zahlen (3 und 3) stimmen überein, also ist AB definiert. Die äußeren Zahlen ergeben das Format: AB ist eine 2×2-Matrix.\n\nb) c₁₂ ist das Skalarprodukt aus Zeile 1 von A, (2, −1, 3), und Spalte 2 von B, (5, 0, 2):\nc₁₂ = 2·5 + (−1)·0 + 3·2 = 10 + 0 + 6 = 16\n\nKurze Kontrolle: 10 + 0 = 10, 10 + 6 = 16. Passt.\n\nc) B ist 3×2, A ist 2×3. Die inneren Zahlen (2 und 2) stimmen überein, also ist BA ebenfalls definiert. Das Format ist 3×3.\n\nStimmt das so? Mich wundert ein bisschen, dass hier beide Produkte definiert sind, aber unterschiedliche Formate haben (2×2 und 3×3).",
+      "coach": [
+        "Alles richtig, sauber begründet und nachgerechnet:\n\n- **a)** $2\\times3$ mal $3\\times2$: Die inneren Zahlen stimmen überein, also ist $AB$ eine **$2\\times2$**-Matrix. ✔\n- **b)** $c_{12} = 2\\cdot5 + (-1)\\cdot0 + 3\\cdot2 = \\mathbf{16}$. ✔\n- **c)** $3\\times2$ mal $2\\times3$ ist ebenfalls definiert, das Format ist **$3\\times3$**. ✔\n\n**Zu deiner Frage:** Du hast gut beobachtet. Wenn $A$ eine $m\\times n$- und $B$ eine $n\\times m$-Matrix ist, sind beide Produkte definiert. $AB$ ist dann $m\\times m$ und $BA$ ist $n\\times n$. Sie haben also verschiedene Formate, solange $m \\neq n$. Daran sieht man schon, dass $AB$ und $BA$ grundsätzlich verschiedene Objekte sind. Selbst bei quadratischen Matrizen gleicher Größe ist meistens $AB \\neq BA$. Die Matrizenmultiplikation ist nicht kommutativ, auch wenn beide Produkte existieren.\n\nDamit ist **diese Aufgabe** abgeschlossen. Zum Lernziel fehlt noch ein Teil: einen Eintrag **rückwärts** nutzen. Ist im Faktor eine Zahl unbekannt, kann man sie aus einem vorgegebenen Eintrag des Produkts bestimmen. Ein zweiter Eintrag an anderer Stelle wäre außerdem eine gute unabhängige Bestätigung.\n\nSoll ich dir dazu eine kurze Aufgabe geben?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 9.9,
+        "learner": 4.9
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, danke für die Erklärung zur Nicht-Kommutativität. Gib mir bitte die Aufgabe zum rückwärts Nutzen eines Eintrags.",
+      "coach": [
+        "Gern! Hier ist die Aufgabe:\n\n$$A = \\begin{bmatrix} 1 & t & 2 \\\\ 3 & -1 & 0 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 2 & 1 \\\\ 4 & -3 \\\\ -1 & 5 \\end{bmatrix}$$\n\nDabei ist $t$ eine unbekannte Zahl.\n\na) Berechne den Eintrag $c_{21}$ von $AB$.\nb) Der Eintrag $c_{12}$ von $AB$ soll $17$ sein. Bestimme $t$.\nc) Welche Einträge von $AB$ hängen überhaupt von $t$ ab und welche nicht? Begründe kurz.\n\nWie vorhin gilt: Schreib deinen Rechenweg dazu."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 4.8,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Zeile 2 von A ist (3, −1, 0), Spalte 1 von B ist (2, 4, −1).\nc₂₁ = 3·2 + (−1)·4 + 0·(−1) = 6 − 4 + 0 = 2\nKontrolle: 6 − 4 = 2, plus 0 bleibt 2. ✔\n\n**b)** Zeile 1 von A ist (1, t, 2), Spalte 2 von B ist (1, −3, 5).\nc₁₂ = 1·1 + t·(−3) + 2·5 = 1 − 3t + 10 = 11 − 3t\nDie Bedingung c₁₂ = 17 ergibt 11 − 3t = 17, also −3t = 6 und damit **t = −2**.\nProbe: 11 − 3·(−2) = 11 + 6 = 17. ✔\n\n**c)** AB ist eine 2×2-Matrix. Der Eintrag cᵢⱼ ist das Skalarprodukt aus Zeile i von A und Spalte j von B. t steht in Zeile 1 von A, und zwar an Position 2, also wird es mit dem zweiten Eintrag der jeweiligen Spalte von B multipliziert.\n- c₁₁ = 1·2 + t·4 + 2·(−1) = 4t. Das hängt von t ab, denn 4 ≠ 0.\n- c₁₂ = 11 − 3t. Das hängt von t ab, denn −3 ≠ 0.\n- c₂₁ = 2 hängt nicht von t ab.\n- c₂₂ = 3·1 + (−1)·(−3) + 0·5 = 3 + 3 = 6 hängt nicht von t ab.\n\nBegründung: t kommt nur in Zeile 1 von A vor. Deshalb hängen genau die Einträge der ersten Zeile von AB (c₁₁ und c₁₂) von t ab. Die Einträge der zweiten Zeile benutzen nur Zeile 2 von A, in der kein t steht.\n\nHabe ich die Begründung in c) so richtig formuliert, oder fehlt etwas?",
+      "coach": [
+        "Alles richtig, und deine Begründung in c) ist vollständig:\n\n- **a)** $c_{21} = 6 - 4 + 0 = 2$ ✔\n- **b)** Du hast $c_{12} = 11 - 3t$ richtig aufgestellt, die Gleichung gelöst und mit der Probe abgesichert. Das Ergebnis ist **$t = -2$**. ✔\n- **c)** Die Begründung trifft genau den Kern: $t$ steht nur in Zeile 1 von $A$, also wirkt es nur auf Zeile 1 von $AB$. Dass du zusätzlich prüfst, ob der Faktor vor $t$ ungleich null ist ($4$ bzw. $-3$), ist nicht nur Zusatz, sondern sogar nötig. Stünde in Zeile 2 der passenden Spalte von $B$ eine $0$, würde der Eintrag trotz $t$ in der Zeile nicht von $t$ abhängen. Diesen Sonderfall hast du mitgedacht. ✔ (Zur Kontrolle: $c_{11} = 4t$ und $c_{22} = 6$ stimmen auch.)\n\nDu hast gezeigt, dass du entscheiden kannst, ob ein Produkt definiert ist, welches Format es hat, und dass du Einträge an verschiedenen Stellen sicher berechnest. Außerdem kannst du einen Eintrag rückwärts nutzen, um eine Unbekannte zu bestimmen. Nach meiner Einschätzung beherrschst du **dieses Lernziel**: „Einen Eintrag eines Matrizenprodukts berechnen“. Das ist jetzt gespeichert. 🎉\n\nAls Nächstes ginge es mit den weiteren Arten weiter, Matrizenprodukte aufzubauen. Wollen wir weitermachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.9,
+        "learner": 8.5
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gerne, ich möchte weitermachen. Danke für die Rückmeldung und die Erklärungen. Lass uns mit den weiteren Arten weitermachen, Matrizenprodukte aufzubauen.",
+      "coach": [
+        "Schön, dass du weitermachen willst!\n\nVorher noch kurz: In dieser Einheit ist **1 Lernkarte** zur Wiederholung fällig. Du kannst sie zuerst durchgehen, wenn du magst.\n\nDanach stehen dir diese drei Lernziele offen:\n\n1. **Ein Produkt spaltenweise und zeilenweise aufbauen**: Eine Spalte von $AB$ ist $A$ mal eine Spalte von $B$, eine Zeile von $AB$ ist eine Zeile von $A$ mal $B$. Beides lässt sich als Linearkombination deuten.\n2. **Ein Produkt als Summe von Spalten mal Zeilen schreiben**: $AB$ entsteht als Summe von Produkten „Spalte mal Zeile“.\n3. **Matrizen blockweise multiplizieren**: Man rechnet mit ganzen Blöcken statt mit einzelnen Einträgen.\n\nMein Vorschlag ist Nummer 1, weil das direkt an deine Rechnung mit Zeilen und Spalten anknüpft.\n\nMöchtest du erst die Lernkarte machen, oder gleich mit einem der Lernziele starten? Wenn ja, mit welchem?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 5,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich möchte gern erst die Lernkarte durchgehen und danach mit Nummer 1 weitermachen: „Ein Produkt spaltenweise und zeilenweise aufbauen“.",
+      "coach": [
+        "Ich habe die Wiederholung der Lernkarten für „Lernkarten · Vier Arten, Matrizen zu multiplizieren“ gestartet. Eine Karte ist fällig. Sie sollte in der eigenen Kartenansicht erscheinen. Dort deckst du die Antwort auf und bewertest dich selbst.\n\nSag einfach Bescheid, wenn du fertig bist. Dann starten wir mit **„Ein Produkt spaltenweise und zeilenweise aufbauen“**."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 6,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Lass uns jetzt mit „Ein Produkt spaltenweise und zeilenweise aufbauen“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Ein Produkt spaltenweise und zeilenweise aufbauen\n\nBisher hast du $AB$ **Eintrag für Eintrag** berechnet. Jetzt schauen wir auf ganze Spalten und ganze Zeilen auf einmal.\n\n**Spaltenweise:** Spalte $j$ von $AB$ ist $A$ mal Spalte $j$ von $B$. Von „Matrix mal Vektor“ kennst du schon: $A\\mathbf{x}$ ist eine **Linearkombination der Spalten von $A$**, und die Einträge von $\\mathbf{x}$ sind die Gewichte. Jede Spalte von $AB$ ist also eine Mischung der Spalten von $A$. Die Gewichte stehen in der passenden Spalte von $B$.\n\n**Zeilenweise:** Zeile $i$ von $AB$ ist Zeile $i$ von $A$ mal $B$. Das ist eine **Linearkombination der Zeilen von $B$**, und die Gewichte stehen in Zeile $i$ von $A$.\n\n**Beispiel:**\n$$\\begin{bmatrix} 1 & 2 \\\\ 3 & -1 \\end{bmatrix}\\begin{bmatrix} 2 & 0 \\\\ 1 & 4 \\end{bmatrix} = \\begin{bmatrix} 4 & 8 \\\\ 5 & -4 \\end{bmatrix}$$\n\n- Spalte 2 des Produkts: Die Gewichte sind $(0, 4)$ aus Spalte 2 von $B$. Also gilt $0\\cdot(1,3) + 4\\cdot(2,-1) = (8,-4)$.\n- Zeile 2 des Produkts: Die Gewichte sind $3$ und $-1$ aus Zeile 2 von $A$. Also gilt $3\\cdot[\\,2\\;\\;0\\,] - 1\\cdot[\\,1\\;\\;4\\,] = [\\,5\\;\\;-4\\,]$.\n\nBeide Wege treffen sich im Eintrag rechts unten, $-4$. Das passt.\n\n---\n\n**Jetzt du:**\n\n$$A = \\begin{bmatrix} 1 & 0 & 2 \\\\ -1 & 3 & 1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 2 & 1 \\\\ 1 & 0 \\\\ 0 & -1 \\end{bmatrix}$$\n\na) Berechne **Spalte 1** von $AB$ als Linearkombination der Spalten von $A$. Schreib die Kombination ausdrücklich hin, also „Zahl · Spalte + …“.\nb) Berechne **Zeile 2** von $AB$ als Linearkombination der Zeilen von $B$, ebenfalls ausdrücklich.\nc) Welcher Eintrag von $AB$ kommt in a) **und** in b) vor? Stimmt er in beiden Rechnungen überein?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+              "frontierGoalIds": [
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 16.9,
+        "learner": 3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Spalte 1 von $B$ ist $(2, 1, 0)$. Das sind die Gewichte für die Spalten von $A$:\n\nSpalte 1 von $AB$ $= 2\\cdot\\begin{bmatrix}1\\\\-1\\end{bmatrix} + 1\\cdot\\begin{bmatrix}0\\\\3\\end{bmatrix} + 0\\cdot\\begin{bmatrix}2\\\\1\\end{bmatrix} = \\begin{bmatrix}2\\\\-2\\end{bmatrix} + \\begin{bmatrix}0\\\\3\\end{bmatrix} + \\begin{bmatrix}0\\\\0\\end{bmatrix} = \\begin{bmatrix}2\\\\1\\end{bmatrix}$\n\n**b)** Zeile 2 von $A$ ist $[-1\\;\\;3\\;\\;1]$. Das sind die Gewichte für die Zeilen von $B$:\n\nZeile 2 von $AB$ $= -1\\cdot[2\\;\\;1] + 3\\cdot[1\\;\\;0] + 1\\cdot[0\\;\\;-1] = [-2\\;\\;-1] + [3\\;\\;0] + [0\\;\\;-1] = [1\\;\\;-2]$\n\n**c)** $AB$ ist eine $2\\times2$-Matrix. Spalte 1 und Zeile 2 teilen sich den Eintrag $c_{21}$.\n- In a) ist es die zweite Komponente der Spalte $(2,1)$, also $1$.\n- In b) ist es die erste Komponente der Zeile $[1\\;\\;-2]$, also $1$.\n\nBeide Rechnungen stimmen überein.\n\nZur Kontrolle habe ich die Einträge auch einzeln berechnet:\n- $c_{11} = 2$\n- $c_{12} = 1 + 0 - 2 = -1$\n- $c_{21} = -2 + 3 + 0 = 1$\n- $c_{22} = -1 + 0 - 1 = -2$\n\nAlso ist $AB = \\begin{bmatrix}2 & -1\\\\1 & -2\\end{bmatrix}$. Spalte 1 ist $(2,1)$ und Zeile 2 ist $[1\\;\\;-2]$. Das passt zu a) und b).\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles stimmt, und du hast es sauber aufgeschrieben:\n\n- **a)** Die Gewichte $(2,1,0)$ aus Spalte 1 von $B$ kombinieren die Spalten von $A$ zu $(2,1)$. ✔\n- **b)** Die Gewichte $-1, 3, 1$ aus Zeile 2 von $A$ kombinieren die Zeilen von $B$ zu $[\\,1\\;\\;-2\\,]$. ✔\n- **c)** Der gemeinsame Eintrag ist $c_{21} = 1$, und er stimmt in beiden Rechnungen überein. ✔\n\nDie Gegenprobe über alle Einzeleinträge war eine gute Idee. Sie zeigt: Eintrag für Eintrag, spaltenweise und zeilenweise sind nur verschiedene Arten, **dieselben Produkte** $a_{ik}b_{kj}$ zu bündeln.\n\nDamit ist **diese Aufgabe** abgeschlossen. Zum Lernziel gehört noch ein Teil, den wir nicht geübt haben: eine **neue Produktspalte aus bereits bekannten Spalten bauen**. Ist eine neue Spalte von $B$ zum Beispiel eine Kombination wie $\\mathbf{b}_1 - 2\\mathbf{b}_2$, dann bekommt man die neue Spalte von $AB$ ohne neue Rechnung mit $A$, nämlich als $A\\mathbf{b}_1 - 2A\\mathbf{b}_2$.\n\nSoll ich dir dazu eine kurze Aufgabe geben?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 7,
+        "learner": 9.4
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, danke für die Rückmeldung. Gib mir bitte die Aufgabe dazu, eine neue Produktspalte aus bereits bekannten Spalten zu bauen.",
+      "coach": [
+        "Gern! Bei dieser Aufgabe ist $A$ selbst **unbekannt**. Du kennst nur das Produkt:\n\n$$B = \\begin{bmatrix} 1 & 0 \\\\ 2 & 1 \\end{bmatrix}, \\qquad AB = \\begin{bmatrix} 3 & 1 \\\\ -1 & 4 \\end{bmatrix}$$\n\nDabei ist $A$ eine $2\\times 2$-Matrix, deren Einträge du nicht kennst. Die Spalten von $B$ nennen wir $\\mathbf{b}_1 = (1,2)$ und $\\mathbf{b}_2 = (0,1)$.\n\na) Schreibe den Vektor $(2,1)$ als Kombination $x\\,\\mathbf{b}_1 + y\\,\\mathbf{b}_2$.\nb) Berechne damit $A\\,(2,1)$, ohne $A$ zu bestimmen. Begründe kurz, warum das erlaubt ist.\nc) Bestimme auf dieselbe Weise $A\\,(1,0)$. Was sagt dir dieses Ergebnis über die Matrix $A$?\n\nWie immer gilt: Schreib deinen Rechenweg dazu."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 7.3,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ich suche $x, y$ mit $x\\,(1,2) + y\\,(0,1) = (2,1)$.\n- 1. Komponente: $x = 2$\n- 2. Komponente: $2x + y = 1$, also $4 + y = 1$ und damit $y = -3$\n\nProbe: $2\\cdot(1,2) - 3\\cdot(0,1) = (2,4) - (0,3) = (2,1)$ ✔\n\nAlso gilt $(2,1) = 2\\,\\mathbf{b}_1 - 3\\,\\mathbf{b}_2$.\n\n**b)** Die Spalten von $AB$ sind $A\\mathbf{b}_1 = (3,-1)$ und $A\\mathbf{b}_2 = (1,4)$. Damit gilt:\n\n$A(2,1) = 2\\,A\\mathbf{b}_1 - 3\\,A\\mathbf{b}_2 = 2\\cdot(3,-1) - 3\\cdot(1,4) = (6,-2) - (3,12) = (3,-14)$\n\nKontrolle: $6-3 = 3$ und $-2-12 = -14$.\n\nDas ist erlaubt, weil die Matrixmultiplikation linear ist: $A(x\\mathbf{u} + y\\mathbf{v}) = xA\\mathbf{u} + yA\\mathbf{v}$. Außerdem kenne ich $A\\mathbf{b}_1$ und $A\\mathbf{b}_2$ schon, weil das die Spalten von $AB$ sind.\n\n**c)** Ich suche $x, y$ mit $x\\,(1,2) + y\\,(0,1) = (1,0)$.\n- 1. Komponente: $x = 1$\n- 2. Komponente: $2 + y = 0$, also $y = -2$\n\nProbe: $(1,2) - 2\\cdot(0,1) = (1,0)$ ✔\n\nDamit gilt:\n\n$A(1,0) = A\\mathbf{b}_1 - 2\\,A\\mathbf{b}_2 = (3,-1) - 2\\cdot(1,4) = (3,-1) - (2,8) = (1,-9)$\n\nDas ist die **erste Spalte von $A$**, denn $A(1,0)$ liefert genau diese Spalte. Ebenso ist $A(0,1) = A\\mathbf{b}_2 = (1,4)$ die zweite Spalte. Also ist\n\n$A = \\begin{bmatrix} 1 & 1 \\\\ -9 & 4 \\end{bmatrix}$\n\nGegenprobe mit $AB$:\n- Zeile 1: $1\\cdot1 + 1\\cdot2 = 3$ und $1\\cdot0 + 1\\cdot1 = 1$\n- Zeile 2: $-9\\cdot1 + 4\\cdot2 = -1$ und $-9\\cdot0 + 4\\cdot1 = 4$\n\nDas ergibt $\\begin{bmatrix} 3 & 1 \\\\ -1 & 4 \\end{bmatrix}$ ✔\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles, und zwar ziemlich elegant:\n\n- **a)** $(2,1) = 2\\mathbf{b}_1 - 3\\mathbf{b}_2$, mit Probe abgesichert. ✔\n- **b)** $A(2,1) = 2(3,-1) - 3(1,4) = (3,-14)$. ✔ Die Begründung trifft den Kern: $A(x\\mathbf{u}+y\\mathbf{v}) = xA\\mathbf{u}+yA\\mathbf{v}$. Die Werte $A\\mathbf{b}_1$ und $A\\mathbf{b}_2$ kennst du, weil sie genau die Spalten von $AB$ sind.\n- **c)** $A(1,0) = (1,-9)$ ist die erste Spalte von $A$. ✔ Du hast sogar weitergedacht und die ganze Matrix $A = \\begin{bmatrix} 1 & 1 \\\\ -9 & 4 \\end{bmatrix}$ rekonstruiert. Die Gegenprobe mit $AB$ stimmt.\n\nTeil c) zeigt etwas Wichtiges: Wenn die Spalten von $B$ eine „gute“ Basis bilden, legt das Produkt $AB$ die Matrix $A$ vollständig fest. Auf diese Idee kommen wir später bei Inversen und beim Basiswechsel zurück.\n\nInsgesamt kannst du Spalten und Zeilen eines Produkts als Linearkombinationen berechnen und deuten. Neue Produktspalten baust du aus bekannten auf. Nach meiner Einschätzung beherrschst du damit **dieses Lernziel**: „Ein Produkt spaltenweise und zeilenweise aufbauen“. Das ist jetzt gespeichert. 🎉\n\nAls Nächstes ginge es mit den weiteren Arten weiter, Matrizenprodukte aufzubauen. Möchtest du weitermachen, oder lieber noch bei diesem Thema bleiben und Fragen stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 9.3,
+        "learner": 11.2
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, gute Arbeit heute! Beide Lernziele von heute sind gespeichert. Wenn du weitermachen möchtest, starte einfach auf skillpilot.com wieder mit „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 1.3
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Schön, dass du weitermachst! In deiner Einheit ist gerade **1 Lernkarte fällig**. Wenn du willst, wiederholen wir die zuerst.\n\nDanach kannst du mit einem dieser beiden Themen weitermachen:\n\n1. **Ein Produkt als Summe von Spalten mal Zeilen schreiben:** Du siehst $AB$ als Summe von Produkten „Spalte $k$ von $A$ mal Zeile $k$ von $B$“. Jedes dieser Produkte ist eine ganze Matrix und keine einzelne Zahl.\n2. **Matrizen blockweise multiplizieren:** Du teilst Matrizen in Blöcke auf und multiplizierst sie wie kleine Matrizen. Dabei müssen die Unterteilungen zueinander passen und die Reihenfolge der Faktoren bleibt erhalten.\n\nWomit möchtest du anfangen: mit der Lernkarte, mit Thema 1 oder mit Thema 2?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 9.5
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich möchte gern zuerst die Lernkarte wiederholen und danach mit Thema 1 weitermachen: „Ein Produkt als Summe von Spalten mal Zeilen schreiben“.",
+      "coach": [
+        "Die Lernkarte aus „Lernkarten · Vier Arten, Matrizen zu multiplizieren“ sollte jetzt im Kartenfenster erscheinen. Dort deckst du die Antwort auf und bewertest dich selbst.\n\nGib mir kurz Bescheid, wenn du fertig bist. Dann machen wir mit „Ein Produkt als Summe von Spalten mal Zeilen schreiben“ weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 5.9,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Die Lernkarte ist fertig. Lass uns jetzt mit „Ein Produkt als Summe von Spalten mal Zeilen schreiben“ weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Ein Produkt als Summe von Spalten mal Zeilen schreiben\n\nBisher hast du $AB$ Eintrag für Eintrag berechnet, also immer **Zeile mal Spalte**, und das ergibt jeweils eine Zahl. Jetzt drehen wir die Reihenfolge um: **Spalte mal Zeile**.\n\nBevor ich etwas erkläre, eine kurze Frage zum Einstieg:\n\n$$\n\\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix}\\begin{bmatrix} 2 & 0 \\end{bmatrix} = \\;?\n$$\n\nWas meinst du: Ist das Ergebnis eine Zahl, ein Vektor oder eine Matrix? Wenn es eine Matrix ist, welches Format hat sie? Rechne es aus, wenn du magst. Du kannst auch einfach sagen, dass ich es erklären soll."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+              "frontierGoalIds": [
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 12.8,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Vermutung: Das Ergebnis ist eine Matrix, weil ich eine 2×1-Spalte mit einer 1×2-Zeile multipliziere. Die inneren Zahlen (1 und 1) stimmen überein, die äußeren (2 und 2) geben das Format, also 2×2.\n\nRechnung: Jeder Eintrag ist Zeile i der Spalte mal Spalte j der Zeile, also ein Produkt aus nur einer Zahl mit einer Zahl:\n- c₁₁ = 1·2 = 2\n- c₁₂ = 1·0 = 0\n- c₂₁ = 3·2 = 6\n- c₂₂ = 3·0 = 0\n\nAlso gilt:\n$$\\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix}\\begin{bmatrix} 2 & 0 \\end{bmatrix} = \\begin{bmatrix} 2 & 0 \\\\ 6 & 0 \\end{bmatrix}$$\n\nKontrolle: Die erste Zeile ist 1·[2 0] und die zweite Zeile ist 3·[2 0]. Das passt zu den Einträgen. Mir fällt auf, dass die zweite Zeile ein Vielfaches der ersten ist.\n\nStimmt das so?",
+      "coach": [
+        "Ja, das stimmt genau. Format, Einträge und Kontrolle sind richtig. Deine Beobachtung ist der wichtigste Punkt dieses Themas: **Spalte mal Zeile ergibt eine ganze Matrix**, und jede ihrer Zeilen ist ein Vielfaches derselben Zeile $[2\\;\\,0]$. Genauso ist jede Spalte ein Vielfaches derselben Spalte $(1,3)$. Die zweite Spalte ist hier das 0-fache davon.\n\n**Der zweite Schritt:** Hat $A$ genau $n$ Spalten und $B$ genau $n$ Zeilen, dann gilt\n$$\nAB = (\\text{Spalte 1 von } A)(\\text{Zeile 1 von } B) + \\dots + (\\text{Spalte } n \\text{ von } A)(\\text{Zeile } n \\text{ von } B).\n$$\nWarum? Der Eintrag $(i,j)$ von $AB$ ist $a_{i1}b_{1j} + a_{i2}b_{2j} + \\dots$. Das $k$-te Produkt „Spalte mal Zeile“ liefert an der Stelle $(i,j)$ genau den Summanden $a_{ik}b_{kj}$. Man addiert also dieselben Zahlen wie beim gewohnten Rechnen und fasst sie nur anders zusammen.\n\nJetzt bist du dran:\n\n**a)** Berechne $AB$ als Summe von zwei Produkten „Spalte mal Zeile“ und prüfe danach eine Zeile auf dem gewohnten Weg:\n$$\nA = \\begin{bmatrix} 2 & 1 \\\\ 0 & -1 \\\\ 1 & 3 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 1 & -2 \\\\ 3 & 1 \\end{bmatrix}\n$$\n\n**b)** Jetzt geht es rückwärts. Schreibe die folgende Matrix als **eine** Spalte mal **eine** Zeile:\n$$\nM = \\begin{bmatrix} 2 & -1 & 4 \\\\ -6 & 3 & -12 \\end{bmatrix}\n$$\n\n**c)** Angenommen, unten rechts stünde $-11$ statt $-12$. Ginge die Zerlegung aus b) dann noch? Begründe kurz."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 11.3,
+        "learner": 5.2
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Spalten von A sind a₁ = (2, 0, 1) und a₂ = (1, −1, 3). Die Zeilen von B sind r₁ = [1 −2] und r₂ = [3 1].\n\na₁·r₁ = $\\begin{bmatrix} 2 & -4 \\\\ 0 & 0 \\\\ 1 & -2 \\end{bmatrix}$\n\na₂·r₂ = $\\begin{bmatrix} 3 & 1 \\\\ -3 & -1 \\\\ 9 & 3 \\end{bmatrix}$\n\nSumme: $AB = \\begin{bmatrix} 5 & -3 \\\\ -3 & -1 \\\\ 10 & 1 \\end{bmatrix}$\n\nKontrolle auf dem gewohnten Weg, alle drei Zeilen von A mal B:\n- Zeile 1: [2 1]·B = [2·1 + 1·3, 2·(−2) + 1·1] = [5, −3] ✔\n- Zeile 2: [0 −1]·B = [−3, −1] ✔\n- Zeile 3: [1 3]·B = [1 + 9, −2 + 3] = [10, 1] ✔\n\n**b)** Zeile 1 von M ist [2 −1 4]. Zeile 2 ist [−6 3 −12], und das ist (−3)·[2 −1 4]. Die Zeilen sind also Vielfache derselben Zeile, mit den Faktoren 1 und −3. Damit gilt:\n\n$M = \\begin{bmatrix} 1 \\\\ -3 \\end{bmatrix}\\begin{bmatrix} 2 & -1 & 4 \\end{bmatrix}$\n\nProbe: 1·[2 −1 4] = [2 −1 4], und −3·[2 −1 4] = [−6 3 −12]. ✔\n\n**c)** Dann wäre Zeile 2 = [−6 3 −11]. Für ein Vielfaches von [2 −1 4] mit dem Faktor −3 bräuchte man unten rechts −12. Der Faktor −3 ist durch −6 = −3·2 und 3 = −3·(−1) festgelegt, aber −3·4 = −12 ≠ −11. Die zweite Zeile ist also kein Vielfaches der ersten, und die Zerlegung als **eine** Spalte mal **eine** Zeile geht nicht mehr. Man bräuchte dann mindestens zwei Produkte „Spalte mal Zeile“.\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles richtig, und sauber begründet:\n\n- **a)** Beide Produkte „Spalte mal Zeile“ und ihre Summe stimmen. Du hast sogar alle drei Zeilen auf dem gewohnten Weg kontrolliert. Damit hast du selbst gezeigt, dass beide Rechenwege dasselbe $AB$ liefern.\n- **b)** Du hast die Zerlegung $M = \\begin{bmatrix} 1 \\\\ -3 \\end{bmatrix}\\begin{bmatrix} 2 & -1 & 4 \\end{bmatrix}$ richtig gefunden und mit einer Probe bestätigt. Dass du über die Zeilen statt über die Spalten gegangen bist, ist genauso gültig.\n- **c)** Die Begründung ist genau richtig: Die ersten Einträge legen den Faktor $-3$ fest, und der letzte Eintrag widerspricht ihm. Deine Ergänzung, dass man dann mindestens zwei Produkte bräuchte, geht sogar schon einen Schritt weiter.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Ein Produkt als Summe von Spalten mal Zeilen schreiben“**. Das ist jetzt gespeichert. 🎉\n\nAls Nächstes käme **„Matrizen blockweise multiplizieren“**. Möchtest du weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 10.1
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, danke für die Rückmeldung. Ich möchte weitermachen und mit „Matrizen blockweise multiplizieren“ anfangen.",
+      "coach": [
+        "Dein aktives Lernziel: Matrizen blockweise multiplizieren\n\nDu hast eben schon blockweise multipliziert, ohne es so zu nennen. Wenn du $A$ in seine Spalten und $B$ in seine Zeilen zerlegst, gilt\n$$\nAB = \\begin{bmatrix} \\mathbf{a}_1 & \\mathbf{a}_2 \\end{bmatrix}\\begin{bmatrix} \\mathbf{r}_1 \\\\ \\mathbf{r}_2 \\end{bmatrix} = \\mathbf{a}_1\\mathbf{r}_1 + \\mathbf{a}_2\\mathbf{r}_2 .\n$$\nDas ist genau „Zeile mal Spalte“, nur dass die Einträge selbst ganze Blöcke sind. Allgemein darfst du Blöcke wie Zahlen behandeln:\n$$\n\\begin{bmatrix} A_1 & A_2 \\\\ A_3 & A_4 \\end{bmatrix}\\begin{bmatrix} B_1 & B_2 \\\\ B_3 & B_4 \\end{bmatrix} = \\begin{bmatrix} A_1B_1 + A_2B_3 & A_1B_2 + A_2B_4 \\\\ A_3B_1 + A_4B_3 & A_3B_2 + A_4B_4 \\end{bmatrix}\n$$\nZwei Dinge musst du dabei beachten. Erstens darfst du die Faktoren nicht vertauschen, also $A_1B_1$ und nicht $B_1A_1$. Zweitens müssen die Unterteilungen zueinander passen.\n\n**Frage zum Einstieg:** $A$ ist eine $3\\times 5$-Matrix und wird zwischen Spalte 2 und Spalte 3 geteilt. Wie musst du dann die Zeilen von $B$ teilen, damit jedes Blockprodukt $A_1B_1$, $A_2B_3$ usw. definiert ist? Und warum?\n\nÜbrigens ist in dieser Einheit wieder **1 Lernkarte fällig**. Die kannst du jederzeit dazwischenschieben."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 13
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 15.1,
+        "learner": 3
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Vermutung: Die Zeilen von B müssen genauso geteilt werden wie die Spalten von A, also zwischen Zeile 2 und Zeile 3. Dann hat B oben 2 Zeilen und unten so viele Zeilen, wie A noch Spalten hat, nämlich 3.\n\nBegründung: A hat 5 Spalten, also ist B eine 5×p-Matrix. A₁ ist 3×2 und A₂ ist 3×3. Damit A₁B₁ definiert ist, muss B₁ 2 Zeilen haben, und damit A₂B₃ definiert ist, muss B₃ 3 Zeilen haben. Die Spaltenzahl der A-Blöcke muss also gleich der Zeilenzahl der passenden B-Blöcke sein, so wie bei den inneren Zahlen. Wie B in den Spalten geteilt wird, ist dagegen egal.\n\nDie Lernkarte schiebe ich gern später ein, erst möchte ich hier weitermachen.",
+      "coach": [
+        "Ja, genau richtig, und gut begründet. Die Spaltenteilung von $A$ muss genau zur Zeilenteilung von $B$ passen, wie die inneren Zahlen beim gewöhnlichen Produkt. Die äußeren Teilungen sind frei: die Zeilen von $A$ und die Spalten von $B$. Die Lernkarte heben wir uns für später auf.\n\nJetzt rechnen wir damit. Wir unterteilen nach Zeile 2 und nach Spalte 2:\n$$\nM = \\begin{bmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 2 \\end{bmatrix} = \\begin{bmatrix} I & \\mathbf{v} \\\\ \\mathbf{0} & 2 \\end{bmatrix}, \\qquad \\mathbf{v} = \\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}\n$$\n\n**a)** Berechne $M^2$ **blockweise**, also jeden der vier Blöcke einzeln, und schreibe das Ergebnis als $3\\times 3$-Matrix auf.\n\n**b)** Jetzt ein unbekannter Block. Es sei\n$$\nD = \\begin{bmatrix} 1 & 1 \\\\ 0 & 2 \\end{bmatrix}, \\qquad \\mathbf{w} = \\begin{bmatrix} 3 \\\\ -4 \\end{bmatrix}.\n$$\nWir multiplizieren\n$$\n\\begin{bmatrix} D & \\mathbf{w} \\\\ \\mathbf{0} & 2 \\end{bmatrix}\\begin{bmatrix} I & \\mathbf{y} \\\\ \\mathbf{0} & 1 \\end{bmatrix}.\n$$\nStelle die Gleichung für den Block rechts oben auf und bestimme $\\mathbf{y}$ so, dass dieser Block null wird. Wie lautet dann der Block rechts unten?\n\n**c)** Warum steht in deiner Gleichung $D\\mathbf{y}$ und nicht $\\mathbf{y}D$?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 9.9,
+        "learner": 5.4
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Mit $A_1 = I$, $A_2 = \\mathbf{v}$, $A_3 = \\mathbf{0}$, $A_4 = 2$ und denselben Blöcken für den zweiten Faktor rechne ich:\n\n- links oben: $I\\cdot I + \\mathbf{v}\\cdot\\mathbf{0} = I$\n- rechts oben: $I\\mathbf{v} + \\mathbf{v}\\cdot 2 = \\mathbf{v} + 2\\mathbf{v} = 3\\mathbf{v} = (3,6)$\n- links unten: $\\mathbf{0}\\cdot I + 2\\cdot\\mathbf{0} = \\mathbf{0}$\n- rechts unten: $\\mathbf{0}\\cdot\\mathbf{v} + 2\\cdot 2 = 4$\n\nAlso gilt\n$$M^2 = \\begin{bmatrix} 1 & 0 & 3 \\\\ 0 & 1 & 6 \\\\ 0 & 0 & 4 \\end{bmatrix}.$$\n\nKontrolle auf dem gewohnten Weg, dritte Spalte von $M^2$ als $M\\cdot(1,2,2)$:\n- Zeile 1: $1 + 0 + 2 = 3$ ✔\n- Zeile 2: $0 + 2 + 4 = 6$ ✔\n- Zeile 3: $0 + 0 + 4 = 4$ ✔\n\nDie ersten beiden Spalten stimmen auch: $(1,0,0)$ und $(0,1,0)$.\n\n**b)** Blockweise gilt:\n$$\\begin{bmatrix} D & \\mathbf{w} \\\\ \\mathbf{0} & 2 \\end{bmatrix}\\begin{bmatrix} I & \\mathbf{y} \\\\ \\mathbf{0} & 1 \\end{bmatrix} = \\begin{bmatrix} DI + \\mathbf{w}\\mathbf{0} & D\\mathbf{y} + \\mathbf{w}\\cdot 1 \\\\ \\mathbf{0}I + 2\\cdot\\mathbf{0} & \\mathbf{0}\\mathbf{y} + 2\\cdot 1 \\end{bmatrix} = \\begin{bmatrix} D & D\\mathbf{y} + \\mathbf{w} \\\\ \\mathbf{0} & 2 \\end{bmatrix}$$\n\nDer Block rechts oben soll null werden, also $D\\mathbf{y} + \\mathbf{w} = \\mathbf{0}$. Das heißt $D\\mathbf{y} = -\\mathbf{w} = (-3, 4)$. Mit $\\mathbf{y} = (y_1, y_2)$ ergibt sich:\n- Zeile 2: $2y_2 = 4$, also $y_2 = 2$\n- Zeile 1: $y_1 + y_2 = -3$, also $y_1 = -5$\n\nEs gilt also $\\mathbf{y} = (-5, 2)$.\n\nProbe: $D\\mathbf{y} = (-5 + 2,\\; 2\\cdot 2) = (-3, 4)$ und $-3 + 3 = 0$, $4 - 4 = 0$ ✔\n\nDer Block rechts unten ist $\\mathbf{0}\\mathbf{y} + 2\\cdot 1 = 2$. Das Produkt ist dann $\\begin{bmatrix} D & \\mathbf{0} \\\\ \\mathbf{0} & 2 \\end{bmatrix}$.\n\n**c)** $D$ steht im ersten Faktor und $\\mathbf{y}$ im zweiten. Die Reihenfolge der Faktoren bleibt auch bei Blöcken erhalten. Der Block rechts oben ist Zeile 1 mal Spalte 2 der Blöcke, also $D\\cdot\\mathbf{y} + \\mathbf{w}\\cdot 1$. Außerdem wäre $\\mathbf{y}D$ gar nicht definiert: $\\mathbf{y}$ ist $2\\times 1$ und $D$ ist $2\\times 2$, die inneren Zahlen $1$ und $2$ passen nicht. $D\\mathbf{y}$ ist dagegen $2\\times 2$ mal $2\\times 1$, also definiert, und ergibt wie $\\mathbf{w}$ einen $2\\times 1$-Block. Nur dann kann man die beiden Summanden addieren.\n\nStimmt das so?",
+      "coach": [
+        "Ja, alles stimmt:\n\n- **a)** Du hast alle vier Blöcke richtig berechnet. Besonders gut: Du hast gesehen, dass $I\\mathbf{v} + 2\\mathbf{v} = 3\\mathbf{v}$ ist, und das Ergebnis dann noch auf dem gewohnten Weg kontrolliert.\n- **b)** Die Gleichung $D\\mathbf{y} + \\mathbf{w} = \\mathbf{0}$ ist richtig aufgestellt. Auch $\\mathbf{y} = (-5, 2)$ und der Block rechts unten $2$ stimmen, und deine Probe bestätigt das Ergebnis.\n- **c)** Deine Begründung hat zwei Teile, und beide stimmen: Die Reihenfolge der Faktoren bleibt erhalten, und $\\mathbf{y}D$ wäre vom Format her gar nicht definiert.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Matrizen blockweise multiplizieren“**. Das ist jetzt gespeichert. 🎉\n\nDamit hast du alle Lernziele dieser Einheit geschafft. Als Nächstes steht die **„Abschlussaufgabe · Vier Arten, Matrizen zu multiplizieren“** an. Außerdem sind jetzt **2 Lernkarten** dieser Einheit fällig, die du vorher noch wiederholen könntest.\n\nMöchtest du weitermachen, zuerst mit den Lernkarten oder direkt mit der Abschlussaufgabe? Oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+            "savedMastery": 1,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "ce545069-d669-5883-b64e-020eda904328"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 8.1,
+        "learner": 14.3
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich möchte gern zuerst die zwei Lernkarten wiederholen und danach mit der „Abschlussaufgabe · Vier Arten, Matrizen zu multiplizieren“ weitermachen. Danke für die Rückmeldung und die Erklärungen.",
+      "coach": [
+        "Die beiden Lernkarten aus „Lernkarten · Vier Arten, Matrizen zu multiplizieren“ sollten jetzt im Kartenfenster erscheinen. Dort deckst du die Antworten auf und bewertest dich selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit der „Abschlussaufgabe · Vier Arten, Matrizen zu multiplizieren“. Sie funktioniert wie eine schriftliche Prüfung: Du bekommst alle Teilaufgaben auf einmal, bearbeitest sie allein und gibst sie dann gesammelt ab."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 14,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 4.8,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die zwei Lernkarten sind fertig. Lass uns jetzt mit der „Abschlussaufgabe · Vier Arten, Matrizen zu multiplizieren“ weitermachen. Ich bin bereit, bitte gib mir alle Teilaufgaben.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Vier Arten, Matrizen zu multiplizieren\n\nHier ist die vollständige Aufgabe. Du bearbeitest alles allein und gibst am Ende alles zusammen ab. Bis dahin prüfe oder kommentiere ich keine Teile und gebe keine Hinweise. Insgesamt kannst du **16 Punkte** erreichen.\n\n---\n\nDie Teilaufgaben 1 bis 3 verwenden\n$$\nA = \\begin{bmatrix} 1 & 3 & 0 \\\\ -2 & 1 & 1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 2 & -1 \\\\ 0 & 1 \\\\ 1 & 4 \\end{bmatrix}\n$$\n\n**1.** Gib die Formate von $AB$ und $BA$ an. Berechne den Eintrag in Zeile 2, Spalte 1 von $AB$ und den Eintrag in Zeile 3, Spalte 3 von $BA$. Bilde dafür jeweils das Skalarprodukt der entsprechenden Zeile mit der Spalte. Ersetze erst jetzt und nur für die folgende Frage den Eintrag $-2$ von $A$ durch eine Zahl $t$. Für welches $t$ ist der Eintrag in Zeile 2, Spalte 2 von $AB$ gleich null? Zeige auch hier, wie der Eintrag aus der Zeile und der Spalte entsteht.\n\n**2.** Schreibe Spalte 2 von $AB$ als Linearkombination der Spalten von $A$, nenne die Koeffizienten und berechne die Linearkombination. Schreibe Zeile 1 von $AB$ als Linearkombination der Zeilen von $B$ und berechne sie. Gib dann eine Spalte $\\mathbf{w}$ an, die du als dritte Spalte an $B$ anhängen kannst. Im neuen Produkt soll die dritte Spalte die Summe der ersten beiden Produktspalten sein. Zeige den Bezug deiner Wahl zu dieser Summe und prüfe $A\\mathbf{w}$ als Linearkombination der Spalten von $A$. Erkläre zusätzlich in einem Satz mit den Spalten des neuen Produkts, warum dein $\\mathbf{w}$ das leistet.\n\n**3.** Schreibe $AB$ als Summe von drei Matrizen, jede das Produkt einer Spalte von $A$ mit der passenden Zeile von $B$, und prüfe, dass die Summe $AB$ ist. Finde eine Spalte und eine Zeile, deren Produkt $\\begin{bmatrix} 10 & -5 & 20 \\\\ -4 & 2 & -8 \\end{bmatrix}$ ist. Erkläre in einem Satz mit einem konkreten Vergleich der Zahlen, warum $\\begin{bmatrix} 2 & 1 \\\\ 6 & 4 \\end{bmatrix}$ nicht das Produkt einer Spalte mit einer Zeile ist. Du kannst den Vergleich in Worten ausdrücken.\n\n**4.** Unterteile die Matrix\n$$\nM = \\begin{bmatrix} 0 & 1 & 2 & 1 \\\\ 1 & 0 & 0 & 3 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}\n$$\nin vier $2 \\times 2$-Blöcke und benenne sie. Berechne $M^2$ blockweise, zeige die Produkte für alle vier Blöcke und schreibe die Matrix aus. Nenne den linken oberen Block $P$. Bestimme dann den $2 \\times 2$-Block $Y$, für den $M$ mal $\\begin{bmatrix} P & Y \\\\ 0 & I \\end{bmatrix}$ die $4 \\times 4$-Einheitsmatrix ist, und prüfe das blockweise.\n\nJeder Teil zählt 4 Punkte. Zeige zum Bestehen in Teil 1 beide Skalarprodukte für die ursprünglichen Einträge von $AB$ und $BA$ mit Rechnung und Ergebnis. Leite auch die Nullbedingung für $t$ aus Zeile und Spalte her oder prüfe deinen Wert damit. In Teil 2 brauchst du die Zeilen- und Spaltensicht und den Bezug zur Summe, in Teil 3 die Zerlegung, das Faktorenpaar und den begründeten Ausschluss. Zeige in Teil 4 alle vier Blöcke des Quadrats, die Blockrechnung rechts oben und die Bestimmung des unbekannten Blocks. Fehlt einer dieser Nachweise, ist die Punktzahl für den betreffenden Teil so begrenzt, dass die Gesamtpunktzahl unter 13 bleibt.\n\nSchreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht. Es gibt keine Zeitvorgabe.\n\n---\n\nLass dir Zeit. Wenn du fertig bist, schick mir deine vollständige Lösung mit allen vier Teilen in einer Nachricht."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "ce545069-d669-5883-b64e-020eda904328"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "ce545069-d669-5883-b64e-020eda904328",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 17
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 17,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ce545069-d669-5883-b64e-020eda904328",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ce545069-d669-5883-b64e-020eda904328",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 17
+      },
+      "seconds": {
+        "coach": 23.2,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 21,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Teil 1**\n\nFormate: $A$ ist $2\\times3$ und $B$ ist $3\\times2$. Also ist $AB$ eine $2\\times2$-Matrix und $BA$ eine $3\\times3$-Matrix.\n\nEintrag (2,1) von $AB$: Zeile 2 von $A$ ist $(-2,1,1)$, Spalte 1 von $B$ ist $(2,0,1)$.\n$(AB)_{21} = (-2)\\cdot2 + 1\\cdot0 + 1\\cdot1 = -4 + 0 + 1 = -3$\n\nEintrag (3,3) von $BA$: Zeile 3 von $B$ ist $(1,4)$, Spalte 3 von $A$ ist $(0,1)$.\n$(BA)_{33} = 1\\cdot0 + 4\\cdot1 = 0 + 5 = 5$\n\nMit $t$ statt $-2$ ist Zeile 2 von $A$ gleich $(t,1,1)$. Spalte 2 von $B$ ist $(-1,1,4)$.\n$(AB)_{22} = t\\cdot(-1) + 1\\cdot1 + 1\\cdot4 = 5 - t$\n$5 - t = 0$ ergibt $t = 5$.\nProbe: $-5 + 1 + 4 = 0$ ✔\n\n**Teil 2**\n\nSpalte 2 von $AB$ hat als Koeffizienten die Spalte 2 von $B$, also $-1, 1, 4$:\n$-1\\cdot\\begin{bmatrix}1\\\\-2\\end{bmatrix} + 1\\cdot\\begin{bmatrix}3\\\\1\\end{bmatrix} + 4\\cdot\\begin{bmatrix}0\\\\1\\end{bmatrix} = \\begin{bmatrix}-1\\\\2\\end{bmatrix} + \\begin{bmatrix}3\\\\1\\end{bmatrix} + \\begin{bmatrix}0\\\\4\\end{bmatrix} = \\begin{bmatrix}2\\\\7\\end{bmatrix}$\n\nZeile 1 von $AB$ hat als Koeffizienten die Zeile 1 von $A$, also $1, 3, 0$:\n$1\\cdot[2\\;\\,-1] + 3\\cdot[0\\;\\;1] + 0\\cdot[1\\;\\;4] = [2\\;\\,-1] + [0\\;\\;3] + [0\\;\\;0] = [2\\;\\;2]$\n\nDie Spalten von $AB$ sind $A\\mathbf{b}_1 = (2,-3)$ und $A\\mathbf{b}_2 = (2,7)$. Ihre Summe ist $(4,4)$.\nIch wähle $\\mathbf{w} = \\mathbf{b}_1 + \\mathbf{b}_2 = (2,0,1) + (-1,1,4) = (1,1,5)$.\n\nPrüfung von $A\\mathbf{w}$ als Linearkombination der Spalten von $A$:\n$1\\cdot\\begin{bmatrix}1\\\\-2\\end{bmatrix} + 1\\cdot\\begin{bmatrix}3\\\\1\\end{bmatrix} + 5\\cdot\\begin{bmatrix}0\\\\1\\end{bmatrix} = \\begin{bmatrix}1+3+0\\\\-2+1+5\\end{bmatrix} = \\begin{bmatrix}4\\\\4\\end{bmatrix}$ ✔\n\nBegründung: Die dritte Spalte des neuen Produkts ist $A\\mathbf{w} = A(\\mathbf{b}_1+\\mathbf{b}_2) = A\\mathbf{b}_1 + A\\mathbf{b}_2$. Das ist die Summe der ersten beiden Produktspalten.\n\n**Teil 3**\n\nDie Spalten von $A$ sind $\\mathbf{a}_1 = (1,-2)$, $\\mathbf{a}_2 = (3,1)$, $\\mathbf{a}_3 = (0,1)$. Die Zeilen von $B$ sind $[2\\;\\,-1]$, $[0\\;\\;1]$, $[1\\;\\;4]$.\n\n$\\mathbf{a}_1\\mathbf{r}_1 = \\begin{bmatrix}2 & -1\\\\-4 & 2\\end{bmatrix}$, $\\quad\\mathbf{a}_2\\mathbf{r}_2 = \\begin{bmatrix}0 & 3\\\\0 & 1\\end{bmatrix}$, $\\quad\\mathbf{a}_3\\mathbf{r}_3 = \\begin{bmatrix}0 & 0\\\\1 & 4\\end{bmatrix}$\n\nSumme: $\\begin{bmatrix}2+0+0 & -1+3+0\\\\-4+0+1 & 2+1+4\\end{bmatrix} = \\begin{bmatrix}2 & 2\\\\-3 & 7\\end{bmatrix}$\n\nDas stimmt mit $AB$ überein. Die Einträge (1,1) und (1,2) habe ich auch direkt geprüft, und beide passen.\n\nFaktorenpaar: Die zweite Zeile $[-4\\;\\;2\\;\\,-8]$ ist $-\\tfrac{2}{5}$ mal die erste Zeile $[10\\;\\,-5\\;\\;20]$. Ich wähle deshalb\n$\\begin{bmatrix}5\\\\-2\\end{bmatrix}\\begin{bmatrix}2 & -1 & 4\\end{bmatrix} = \\begin{bmatrix}10 & -5 & 20\\\\-4 & 2 & -8\\end{bmatrix}$\nProbe: $5\\cdot2=10$, $5\\cdot(-1)=-5$, $5\\cdot4=20$, $-2\\cdot2=-4$, $-2\\cdot(-1)=2$, $-2\\cdot4=-8$ ✔\n\nAusschluss: Bei $\\begin{bmatrix}2 & 1\\\\6 & 4\\end{bmatrix}$ müsste die zweite Zeile ein Vielfaches der ersten sein. Wegen $6 = 3\\cdot2$ wäre der Faktor $3$. Dann müsste unten rechts $3\\cdot1 = 3$ stehen, dort steht aber $4$. Also ist es kein Produkt einer Spalte mit einer Zeile.\n\n**Teil 4**\n\nBlöcke: $P = \\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$ (links oben), $Q = \\begin{bmatrix}2&1\\\\0&3\\end{bmatrix}$ (rechts oben), $\\mathbf{0}$ (links unten), $I$ (rechts unten). Also ist $M = \\begin{bmatrix}P & Q\\\\\\mathbf{0} & I\\end{bmatrix}$.\n\n$M^2$ blockweise:\n- links oben: $P\\cdot P + Q\\cdot\\mathbf{0} = P^2 = I$\n- rechts oben: $PQ + Q\\cdot I = \\begin{bmatrix}0&3\\\\2&1\\end{bmatrix} + \\begin{bmatrix}2&1\\\\0&3\\end{bmatrix} = \\begin{bmatrix}2&4\\\\2&4\\end{bmatrix}$\n- links unten: $\\mathbf{0}\\cdot P + I\\cdot\\mathbf{0} = \\mathbf{0}$\n- rechts unten: $\\mathbf{0}\\cdot Q + I\\cdot I = I$\n\n$M^2 = \\begin{bmatrix}1&0&2&4\\\\0&1&2&4\\\\0&0&1&0\\\\0&0&0&1\\end{bmatrix}$\n\nGesuchter Block $Y$:\n$\\begin{bmatrix}P & Q\\\\\\mathbf{0} & I\\end{bmatrix}\\begin{bmatrix}P & Y\\\\\\mathbf{0} & I\\end{bmatrix} = \\begin{bmatrix}P^2 + Q\\mathbf{0} & PY + Q\\\\\\mathbf{0} & I\\end{bmatrix} = \\begin{bmatrix}I & PY+Q\\\\\\mathbf{0} & I\\end{bmatrix}$\n\nRechts oben muss null sein, also $PY + Q = \\mathbf{0}$. Wegen $P^2 = I$ gilt $PY = -Q$, also $Y = -PQ$:\n$Y = -\\begin{bmatrix}0&3\\\\2&1\\end{bmatrix} = \\begin{bmatrix}0&-3\\\\-2&-1\\end{bmatrix}$\n\nPrüfung blockweise:\n- $PY = \\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\begin{bmatrix}0&-3\\\\-2&-1\\end{bmatrix} = \\begin{bmatrix}-2&-1\\\\0&-3\\end{bmatrix}$\n- $PY + Q = \\begin{bmatrix}-2+2&-1+1\\\\0+0&-3+3\\end{bmatrix} = \\mathbf{0}$ ✔\n- links oben: $P^2 = I$, links unten: $\\mathbf{0}$, rechts unten: $I$\n\nDas Produkt ist also die $4\\times4$-Einheitsmatrix.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "Du hast die Abschlussaufgabe **bestanden**: **15,5 von 16 Punkten**. 🎉 Nach meiner Einschätzung beherrschst du damit die **„Abschlussaufgabe · Vier Arten, Matrizen zu multiplizieren“**. Das ist jetzt gespeichert.\n\n**Teil 1: 3,5 / 4**\n- Die Formate $2\\times2$ und $3\\times3$ stimmen.\n- Auch $(AB)_{21} = -3$ ist richtig.\n- Die Nullbedingung $5 - t = 0$ hast du sauber aus Zeile und Spalte hergeleitet, mit Probe. $t = 5$ ist richtig.\n- Bei $(BA)_{33}$ ist ein kleiner Rechenfehler passiert. Dein Ansatz $1\\cdot0 + 4\\cdot1$ ist richtig, aber $0 + 4$ ergibt $4$ und nicht $5$. Das kostet 0,5 Punkte.\n\n**Teil 2: 4 / 4**\n- Die Spaltensicht stimmt: Koeffizienten $-1, 1, 4$ ergeben $(2,7)$.\n- Die Zeilensicht stimmt ebenso: Gewichte $1, 3, 0$ ergeben $[2\\;\\,2]$.\n- $\\mathbf{w} = \\mathbf{b}_1 + \\mathbf{b}_2 = (1,1,5)$ ist richtig, und deine Probe als Linearkombination ergibt $(4,4)$.\n- Die Begründung über $A(\\mathbf{b}_1+\\mathbf{b}_2) = A\\mathbf{b}_1 + A\\mathbf{b}_2$ ist genau der Kern.\n\n**Teil 3: 4 / 4**\n- Die drei Produkte „Spalte mal Zeile“ und ihre Summe $\\begin{bmatrix}2&2\\\\-3&7\\end{bmatrix}$ stimmen.\n- Das Faktorenpaar $(5,-2)$ und $[2\\;\\,-1\\;\\;4]$ hast du mit Probe belegt.\n- Der Ausschluss ist konkret begründet: Der Faktor 3 ergäbe unten rechts 3 statt 4.\n\n**Teil 4: 4 / 4**\n- Die Blöcke $P, Q, \\mathbf{0}, I$ sind richtig benannt.\n- Alle vier Blöcke von $M^2$ hast du gezeigt, rechts oben mit $PQ + Q$ in der richtigen Reihenfolge.\n- $Y = -PQ$ hast du elegant über $P^2 = I$ hergeleitet und blockweise geprüft.\n\n**Zur Musterlösung:** Sie geht bei Teil 4 einen ähnlichen Weg wie du. Sie nutzt nur noch ausdrücklich, dass $P$ beim Multiplizieren von links die beiden Zeilen vertauscht. Deshalb lassen sich $PQ$ und $Y$ direkt ablesen. In Teil 2 wäre übrigens jedes $\\mathbf{w}$ mit $A\\mathbf{w} = (4,4)$ richtig gewesen, zum Beispiel auch $(4,0,12)$.\n\nDamit ist diese Einheit vollständig abgeschlossen. In diesem Bereich steht gerade kein weiteres Lernziel direkt an. Als Nächstes müsstest du einen neuen Lernbereich auswählen.\n\nMöchtest du weitermachen und dir die nächsten Lernbereiche anzeigen lassen, oder ist jetzt ein guter Moment für eine Pause oder für Fragen zur Abschlussaufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "ce545069-d669-5883-b64e-020eda904328",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ce545069-d669-5883-b64e-020eda904328",
+            "expectedStateVersion": 17,
+            "earnedPoints": 15.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ce545069-d669-5883-b64e-020eda904328",
+            "savedMastery": 1,
+            "stateVersion": 18,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "learnerNote": "Falsch ist $(BA)_{33}$ in Teil 1. Es müsste 4 sein, ich habe 5 angegeben.",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 21.3,
+        "learner": 27.8
+      }
+    },
+    {
+      "index": 22,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung. Den Fehler bei $(BA)_{33}$ sehe ich jetzt: $1\\cdot0 + 4\\cdot1 = 0 + 4 = 4$, nicht 5. Das war ein reiner Additionsfehler.\n\nEine offene Frage habe ich noch zur Bewertung: In Teil 2 hast du geschrieben, dass jedes $\\mathbf{w}$ mit $A\\mathbf{w} = (4,4)$ richtig gewesen wäre, zum Beispiel $(4,0,12)$. Warum gibt es überhaupt mehrere solche $\\mathbf{w}$? Ich habe $A(4,0,12) = 4\\cdot(1,-2) + 0\\cdot(3,1) + 12\\cdot(0,1) = (4,4)$ nachgerechnet, das stimmt. Aber ich verstehe nicht ganz, warum die Lösung nicht eindeutig ist.\n\nDanach möchte ich heute gern weiterlernen und mit dem nächsten Thema anfangen. Wie geht es weiter, welche Lernbereiche stehen zur Auswahl?",
+      "coach": [
+        "## Warum es mehrere $\\mathbf{w}$ gibt\n\n$A$ ist eine $2\\times 3$-Matrix. Für $A\\mathbf{w} = (4,4)$ suchst du also **drei** Unbekannte $w_1, w_2, w_3$, hast aber nur **zwei** Gleichungen. Ein Freiheitsgrad bleibt übrig.\n\nAnders gesagt: $A$ hat drei Spalten im $\\mathbb{R}^2$. Drei Vektoren in der Ebene sind immer voneinander abhängig. Es gibt also eine Kombination ungleich null, die den Nullvektor ergibt. Hier ist das\n$$\n-3\\cdot\\begin{bmatrix}1\\\\-2\\end{bmatrix} + 1\\cdot\\begin{bmatrix}3\\\\1\\end{bmatrix} - 7\\cdot\\begin{bmatrix}0\\\\1\\end{bmatrix} = \\begin{bmatrix}0\\\\0\\end{bmatrix},\n\\qquad\\text{also}\\quad A\\mathbf{n} = \\mathbf{0}\\ \\text{für}\\ \\mathbf{n} = (-3,\\,1,\\,-7).\n$$\nDieses $\\mathbf{n}$ kannst du zu jeder Lösung addieren, ohne dass sich das Ergebnis ändert: $A(\\mathbf{w} + c\\,\\mathbf{n}) = A\\mathbf{w} + c\\cdot\\mathbf{0} = A\\mathbf{w}$.\n\nMit $c = -1$ wird aus deiner Lösung genau das Beispiel:\n$$\n(1,1,5) - (-3,1,-7) = (4,\\,0,\\,12).\n$$\nAlle Lösungen haben also die Form $(1,1,5) + c\\,(-3,1,-7)$. Diese Vektoren $\\mathbf{n}$ mit $A\\mathbf{n} = \\mathbf{0}$ bilden den **Nullraum** von $A$. Genau den lernst du später im Bereich „Lösbarkeit und der Nullraum“ genauer kennen.\n\n## Wie es weitergeht\n\nDiese Einheit ist abgeschlossen. Jetzt wählst du einen neuen Lernbereich. Zur Auswahl stehen die großen Teile und ihre einzelnen Themen:\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Auffrischung: Rechnen mit Vektoren\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**: von „Orthogonale Vektoren und Unterräume“ bis „Diagonalisierung“.\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**: unter anderem Markov-Matrizen, Singulärwertzerlegung und Fourier.\n\nDu kannst auch den ganzen Kurs **„Lineare Algebra“** als Bereich wählen. Dann sucht SkillPilot das nächste passende Thema für dich aus.\n\nWelchen Bereich möchtest du als Nächstes? Ein naheliegender nächster Schritt nach der Matrizenmultiplikation wäre zum Beispiel „Rechengesetze und inverse Matrizen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 18
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 18
+      },
+      "seconds": {
+        "coach": 15.7,
+        "learner": 5.6
+      }
+    },
+    {
+      "index": 23,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, jetzt verstehe ich es: Mit drei Unbekannten und nur zwei Gleichungen bleibt ein Freiheitsgrad, und man kann jedes Vielfache von n = (−3, 1, −7) addieren, ohne dass sich A·w ändert. Ich habe kurz nachgerechnet: A·n = −3·(1,−2) + 1·(3,1) − 7·(0,1) = (−3+3+0, 6+1−7) = (0,0). ✔\n\nIch möchte heute gern weiterlernen und wähle den Bereich „Rechengesetze und inverse Matrizen“, so wie du es als nächsten Schritt vorschlägst.",
+      "coach": [
+        "Dein aktives Lernziel: Die Rechengesetze der Matrizenmultiplikation anwenden\n\nDu kennst schon einiges davon: In der Abschlussaufgabe hatte $AB$ das Format $2\\times2$ und $BA$ das Format $3\\times3$. Bei der Blockmultiplikation hast du immer auf die Reihenfolge der Faktoren geachtet. In diesem Lernziel geht es um drei Rechengesetze:\n\n1. **Kommutativgesetz, das hier nicht gilt:** Im Allgemeinen ist $AB \\neq BA$, selbst bei zwei quadratischen Matrizen.\n2. **Assoziativgesetz, das gilt:** $(AB)C = A(BC)$. Die Klammern dürfen wandern, die Reihenfolge der Faktoren aber nicht.\n3. **Einheitsmatrix:** $AI = IA = A$.\n\n**Einstiegsfrage:** Nimm\n$$\nD = \\begin{bmatrix} 3 & 0 \\\\ 0 & 1 \\end{bmatrix}, \\qquad H = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}.\n$$\nWas macht $D$ mit $H$, wenn es von **links** multipliziert, also bei $DH$? Und was passiert von **rechts**, also bei $HD$? Für welche $H$ gilt dann $DH = HD$?\n\nDu kannst zuerst vermuten und dann nachrechnen. Wenn du lieber eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "33f4fdbc-a4f6-5668-989f-385f57232e08"
+            ],
+            "expectedStateVersion": 18,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 19
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 19,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "d78472df-ce6a-5946-a9e8-b03ab6f81082"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+            "expectedStateVersion": 19,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 20
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 20,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+            "expectedStateVersion": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 20
+      },
+      "seconds": {
+        "coach": 16.7,
+        "learner": 5
+      }
+    }
+  ]
+}

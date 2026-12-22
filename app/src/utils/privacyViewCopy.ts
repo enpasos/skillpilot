@@ -9,7 +9,6 @@ export interface PrivacyViewSectionCopy {
 }
 
 export interface PrivacyViewCopy {
-  backToApp: string
   title: string
   effectiveDate: string
   intro: string
@@ -22,7 +21,6 @@ export interface PrivacyViewCopy {
 export const getPrivacyViewCopy = (language: LabelLanguage): PrivacyViewCopy => (
   language === 'en'
     ? {
-        backToApp: 'Back to App',
         title: 'Privacy Policy',
         effectiveDate: 'Date: December 9, 2026',
         intro:
@@ -166,7 +164,6 @@ export const getPrivacyViewCopy = (language: LabelLanguage): PrivacyViewCopy => 
         imprintLabel: 'Imprint',
       }
     : {
-        backToApp: 'Zurück zur App',
         title: 'Datenschutzerklärung',
         effectiveDate: 'Stand: 9. Dezember 2026',
         intro:

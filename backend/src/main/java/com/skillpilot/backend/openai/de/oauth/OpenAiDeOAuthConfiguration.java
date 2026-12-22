@@ -595,6 +595,9 @@ public class OpenAiDeOAuthConfiguration {
                 .addFilterAfter(
                         bindingFilter,
                         org.springframework.security.web.context.SecurityContextHolderFilter.class)
+                // Outermost, so the learner never sees the Whitelabel page of an authorization error.
+                .addFilterBefore(new OpenAiDeAuthorizationErrorPage(),
+                        org.springframework.security.web.context.SecurityContextHolderFilter.class)
                 .addFilterBefore(new OAuthProfileDiagnosticsFilter("openai"),
                         org.springframework.security.web.context.SecurityContextHolderFilter.class)
                 .addFilterBefore(resourceValidationFilter, OpenAiDeBindingAuthenticationFilter.class)

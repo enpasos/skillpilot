@@ -4,9 +4,12 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 
 const { chromium } = createRequire(new URL('../app/package.json', import.meta.url))('playwright')
 const pageHtml = await readFile(new URL('config/progress-dashboard-home.html', import.meta.url), 'utf8')
+// The page sets its formulas with the app's own KaTeX, which both servers deliver under katex/.
+const katexDist = fileURLToPath(new URL('../app/node_modules/katex/dist/', import.meta.url))
 const goals = [
   {title:'Der Zuschnitt der Einheiten in Hessen ist fertig.',node:'1'},
   {title:'Jedes Ziel in Hessen hat ein geprüftes Bild.',node:'1'},
@@ -120,8 +123,10 @@ try {
     let response = base
     await page.route('**/*',route=>{
       const target = route.request().url()
-      if (target === url) return route.fulfill({contentType:'text/html',body:pageHtml})
+      if (target === url || target === url+'?kurs=lineare-algebra') return route.fulfill({contentType:'text/html',body:pageHtml})
       if (target === url+'data.json') return route.fulfill({json:response,status:response.root?200:202})
+      const katexFile = target.startsWith(url+'katex/') && target.slice((url+'katex/').length)
+      if (katexFile && /^[\w-]+(?:\/\w[\w.-]*|\.[\w.-]+)$/.test(katexFile)) return route.fulfill({path:katexDist+katexFile})
       errors.push('Unexpected request '+target)
       return route.abort()
     })
@@ -134,6 +139,7 @@ try {
     }
     await page.goto(url)
     await page.locator('#report').waitFor()
+    assert.equal(await page.evaluate(()=>typeof window.katex?.renderToString),'function','KaTeX must load under '+prefix)
     assert.match(await page.locator('h1').innerText(),/Gymnasium in neuer Form/)
     assert.match(await page.locator('.intro').innerText(),/Niveau des Kurses Lineare Algebra/)
     const metrics = await page.locator('.metric').allInnerTexts()
@@ -312,6 +318,16 @@ try {
     assert.match(await page.locator('#basis').innerText(),/Einheiten voraussichtlich bis Mai 2028/)
 
     response = structuredClone(measured)
+    const sprintByBlock = response.sprints.current
+    sprintByBlock.total = 1
+    sprintByBlock.reached = 0
+    sprintByBlock.goals = [{...sprintByBlock.goals[0], blocks:['a','b','c','d','e'], current:4, total:5}]
+    await page.reload()
+    await page.locator('#metrics.goal-summary').waitFor()
+    assert.match(await page.locator('#sprint').innerText(),/4 von 5 Bausteinen abgenommen/)
+    await fits()
+
+    response = structuredClone(measured)
     const finished = response.sprints.current
     finished.reached = finished.total
     Object.assign(finished.goals[0],{current:8,status:'erreicht',criteria:criteria('Mathematikkurs',8,8)})
@@ -360,10 +376,48 @@ try {
     const original = await pace.innerText()
     await deadline.fill('2026-12-24')
     assert.notEqual(await pace.innerText(),original)
-    response.overview.blocks.push({...block,id:'c',term:'Q1',name:'Steigung'})
+    response.overview.provisional=false
+    response.overview.blocks.push({...block,id:'c',term:'Q1',name:'Steigung',planned:2,
+      state:0,exercises:0,cards:0,partial:false})
     await page.evaluate(()=>refresh())
     assert.equal(await tiles.count(),3)
+    const summary = await page.locator('#overview').innerText()
+    assert.match(summary,/Zuschnitt auf main.*6 Lernziele/s)
+    assert.match(summary,/4 Lernziele stehen im Katalog, 2 sind geplant.*Steigung/s)
+    assert.doesNotMatch(summary,/Klasse Q1/)
+    await page.locator('#overview [data-block=c]').click()
+    assert.match(await page.locator('#block-info').innerText(),/0 im Katalog, 2 geplant/)
     assert.equal(await deadline.inputValue(),'2026-12-24')
+    assert.match(await pace.locator('thead').innerText(),/Letzte 7 Tage/)
+    // After a recut the change column counts at once from the first state of the new cut.
+    Object.assign(response.overview,{reset:'2026-12-18',since:'2026-12-18'})
+    await page.evaluate(()=>refresh())
+    assert.match(await pace.locator('thead').innerText(),/Seit 18\. Dez\./)
+    assert.match(await page.locator('#pace-note').innerText(),/Neuer Zuschnitt am 18\. Dezember 2026.*seit 18\. Dezember/s)
+    await fits()
+
+    // The local work note never changes either the main counts or the central course award.
+    const m9Criteria = Object.fromEntries(['path','closing','level','chat','acceptance'].map(key=>[key,{met:true,findings:[]}]))
+    const unit = {id:'z',part:'Teil I',name:'Rang',question:'Wann gibt es eine Lösung?',targets:1,cards:1,
+      exceptions:0,comics:0,state:3,m9:{criteria:m9Criteria,performances:[],maxPoints:10,passingPoints:8}}
+    const algebra = {day:'2026-12-20',m8:true,m9Report:true,courseM9:false,blocks:[unit],chatRuns:2,walkRuns:1,
+      walk:{met:false},work:{asOf:response.measuredAt,forecast:'Frühestens morgen.',questions:['Begründung <img src=x>']}}
+    response.linearAlgebra = algebra
+    await page.goto(url+'?kurs=lineare-algebra')
+    const outlook = page.locator('#algebra-outlook')
+    await outlook.waitFor()
+    assert.match(await page.locator('.course-line').innerText(),/1 von 1 Bausteinen.*2 von 2.*1 von 2/s)
+    assert.match(await outlook.innerText(),/Frühestens morgen/)
+    assert.match(await page.locator('#algebra-work').innerText(),/Begründung <img src=x>/)
+    assert.equal(await page.locator('#overview img').count(),0)
+    await fits()
+    delete algebra.work
+    await page.evaluate(()=>refresh())
+    assert.match(await outlook.innerText(),/Kursvergabe steht noch aus/)
+    Object.assign(algebra,{courseM9:true,walkRuns:2,walk:{met:true}})
+    await page.evaluate(()=>refresh())
+    assert.match(await outlook.innerText(),/Kurs auf M9/)
+    assert.doesNotMatch(await page.locator('#overview').innerText(),/Abschluss noch nicht abschätzbar/)
     await fits()
     await page.close()
   }

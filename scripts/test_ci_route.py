@@ -40,6 +40,7 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(ci_route.select([award], {award}), {"legacy-ci", ci_route.AWARD_PROOF, ci_route.AWARD_MARKER})
         self.assertEqual(ci_route.select([historical], {award}), {"legacy-ci"})
         self.assertEqual(ci_route.select([ci_route.AWARD_STATUS]), {"legacy-ci", ci_route.AWARD_PROOF, ci_route.AWARD_MARKER})
+        self.assertEqual(ci_route.select([ci_route.BLOCK_STATUS]), {"legacy-ci", ci_route.AWARD_PROOF, ci_route.AWARD_MARKER})
         self.assertIn("openai-mcp-app-ci", ci_route.select([award, "ai/openai app/package.json"], {award}))
 
     def test_award_consumers_protect_the_real_backend_read_even_for_shadow_drafts(self):
@@ -120,6 +121,36 @@ class RoutingTests(unittest.TestCase):
             self.assertEqual(classify(merge, broken_head, git("rev-parse", "HEAD")), ci_route.ALL | {"legacy-ci", "*"})
             for args in [(head, base, merge), (base, head, head), ("invalid", head, merge)]:
                 self.assertEqual(classify(*args), ci_route.ALL | {"legacy-ci", "*"})
+
+    def test_building_block_report_registers_its_own_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", directory, *args], stderr=subprocess.DEVNULL, text=True).strip()
+
+            def classify(*revs):
+                return set(json.loads(subprocess.check_output([sys.executable, SCRIPT, *revs], cwd=root, stderr=subprocess.DEVNULL)))
+
+            git("init", "-b", "main")
+            git("config", "user.name", "CI fixture")
+            git("config", "user.email", "ci@example.invalid")
+            named = "curricula/US/MIT_OCW/18.06-aligned/indispensable-performances.json"
+            (root / named).parent.mkdir(parents=True)
+            (root / named).write_text("{}\n")
+            report = root / ci_route.BLOCK_STATUS
+            report.parent.mkdir(parents=True)
+            report.write_text(json.dumps({"schemaVersion": 1, "courses": [{"inputs": {named: "sha256:" + "b" * 64}}]}))
+            git("add", ".")
+            git("commit", "-m", "base")
+            base = git("rev-parse", "HEAD")
+            git("switch", "-c", "topic")
+            (root / named).write_text('{"changed": true}\n')
+            git("commit", "-am", "name a performance")
+            head = git("rev-parse", "HEAD")
+            git("switch", "main")
+            git("merge", "--no-ff", "topic", "-m", "integration")
+            # Without a learning-unit report, the building-block report alone registers the input.
+            self.assertIn(ci_route.AWARD_PROOF, classify(base, head, git("rev-parse", "HEAD")))
 
 
 if __name__ == "__main__":

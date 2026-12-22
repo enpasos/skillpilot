@@ -1,6 +1,6 @@
 # Der kanonische Kurs in Mathematik und Physik
 
-*Gymnasium · Entscheidungen vom 16. und 17. Dezember 2026 · Zielbild vor dem Umbau*
+*Gymnasium · Entscheidungen vom 16., 17. und 19. Dezember 2026 · Zielbild vor dem Umbau*
 
 Dieses Konzept bestimmt den Kursaufbau und die Grenze zwischen Kern und Zusatz. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt die fachlichen Bögen und den Bau der Wege. Das [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) und die [Merkliste](merkliste.md) halten Prüfungen und offene Befunde fest.
 
@@ -14,6 +14,8 @@ Dieses Konzept bestimmt den Kursaufbau und die Grenze zwischen Kern und Zusatz. 
 - **Sek II.** Die Einführungsphase (E) ist gemeinsam. Mit Q1 trennen sich Grundkurs (GK) und Leistungskurs (LK). Der GK vermittelt die gemeinsame Abiturgrundlage und ergänzt, was das Fach für einen stimmigen Aufbau braucht. Der LK umfasst den GK, vertieft ihn und enthält die weiteren Themen aller Länder. Die gemeinsame Zeitleiste ordnet den GK und den LK-Kern ein. Erweiterungen haben ohne Landeswahl kein festes Halbjahr.
 
 **Bis Ende Q3** führen wir im kanonischen Kurs ohne Landeswahl den gesamten neuen Stoff für den GK und den LK-Kern ein. **Q4** bleibt für Wiederholung, unbekannte Probleme und vollständige Abiturprüfungen frei. Die Länder behalten ihre eigenen Zeiten.
+
+Eine für Q4 eingeplante Aufgabe bleibt dort, auch wenn sie auf einen einzigen früheren Baustein zurückgreift. So wird die Abituraufgabe D1 beim Lernen in Q2 keine zusätzliche Abschlussprüfung. Wer D1 bereits im früheren Baustein begonnen oder eingeplant hat, kann dort weiterarbeiten.
 
 **Bausteine.** Ein Thema kehrt in Stufen wieder, jedes Mal mit neuem Anspruch. Jede Stufe ist ein Baustein mit eigenen Zielen und eigener Abschlussaufgabe. In beiden Schulstufen lösen Lernende darin auch eine Rückwärtsfrage und deuten einen vorgegebenen Ansatz.
 
@@ -48,8 +50,9 @@ Diese Regel gilt seit dem 17. Dezember 2026 für alle Fächer und Kurse.
 - **Ein Ordner lohnt sich**, wenn er eine eigene, größere Frage hat und mit einem verbindenden Baustein endet. Dessen Abschlussaufgabe führt mehrere Bausteine des Ordners zusammen. Sonst stehen die Bausteine direkt eine Ebene höher.
 - **Nur ein solcher Ordner bekommt einen Einstieg.** Er zeigt, welche Inhalte kommen und wozu sie gut sind. Auch der Kurs als äußerster Ordner behält seinen Einstieg. Ein Baustein braucht keinen und beginnt mit seinem ersten Lernziel.
 - **Schulstufen, Klassen und Halbjahre** gliedern den Kurs zeitlich. Sie brauchen weder eine eigene Frage noch einen verbindenden Baustein oder einen Einstieg.
+- **Ein Zeitraum, ein Ordner.** Zeigt die Lernkarte mehrere Fächer, erscheint jeder gemeinsame Zeitraum genau einmal. In der Sek II öffnen Lernende E1 und sehen darin die Bausteine aus Mathematik und Physik. Ein Fachfilter schränkt den Inhalt ein. Die Karte bleibt in E1. Entscheidend sind Anfang und Ende im gewählten Kurs. So bleibt ein ganzes Einführungsjahr von seinem ersten Halbjahr getrennt.
 
-Ein Beispiel aus der Linearen Algebra ist der Ordner „Lineare Gleichungssysteme und die vier Unterräume“. Seine Frage lautet: Für welche rechten Seiten hat $A\mathbf{x} = \mathbf{b}$ eine Lösung, und wie sehen alle Lösungen aus? Am Ende führt ein Baustein die Antworten zusammen.
+Ein Beispiel aus der Linearen Algebra ist der Ordner „Lineare Gleichungssysteme und die vier Unterräume“. Seine Frage lautet: Wann hat ein lineares Gleichungssystem eine Lösung, und wie sehen alle seine Lösungen aus? Am Ende führt ein Baustein die Antworten zusammen.
 
 Die Regel gilt für neue Zuschnitte und sobald wir einen bestehenden überarbeiten. Bis dahin bleiben vorhandene Einstiege, Abschnitte und Prüfungen unverändert.
 

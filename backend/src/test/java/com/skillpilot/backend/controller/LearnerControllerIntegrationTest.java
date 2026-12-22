@@ -62,9 +62,9 @@ public class LearnerControllerIntegrationTest {
     private static final String CANONICAL_GYMNASIUM_ROOT_ID = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String CANONICAL_MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String CANONICAL_MATH_ROOT_ID = "c01b1ce9-a667-4a46-b251-ec33ae602b15";
-    // The historical combined exam has a legacy equivalent but no current learning place.
-    // Of the 288 remaining exact equivalents, 17 are outside the Grundkurs. Neither new
-    // complex-number exam inherits evidence of the combined performance.
+    // The combined exam and two earlier Q3 editions have no current learning place.
+    // Of the 286 remaining exact equivalents, 15 are outside the Grundkurs.
+    // None of the four replacements inherits evidence from the original exams.
     private static final String COMPLEX_CORE = "95445a98-d6c5-53e5-b4d9-b11e8a0ea962";
     private static final String COMPLEX_MATRIX = "29a3514b-f2fa-577f-8888-f0bd6f408194";
     private static final long HESSEN_GK_MATH_CHAMPION_SEED_GOALS = 271;
@@ -723,13 +723,18 @@ public class LearnerControllerIntegrationTest {
         assertThat(projection.seedAtomicGoalIds()).doesNotContainAnyElementsOf(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
         Set<String> withTasksOutsideCourse = new LinkedHashSet<>(projection.seedAtomicGoalIds());
         withTasksOutsideCourse.addAll(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
+        var historical = Set.of(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK,
+                CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK, CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
         assertThat(projection.seedAtomicGoalIds()).contains(COMPLEX_CORE)
-                .doesNotContain(COMPLEX_MATRIX, CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+                .doesNotContain(COMPLEX_MATRIX).doesNotContainAnyElementsOf(historical);
         assertThat(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS).hasSize(17);
-        withTasksOutsideCourse.add(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+        var legacyTasks = new LinkedHashSet<>(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
+        legacyTasks.removeAll(Set.of(CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK));
+        assertThat(legacyTasks).hasSize(15);
+        withTasksOutsideCourse.addAll(historical);
         assertThat(hessenLegacyEquivalentTopicIds(withTasksOutsideCourse, CANONICAL_MATH_ROOT_ID))
-                .hasSize(288).containsAll(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS)
-                .doesNotContain(COMPLEX_CORE, CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+                .hasSize(286).containsAll(legacyTasks).doesNotContainAnyElementsOf(historical)
+                .doesNotContain(COMPLEX_CORE, CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK);
         long expectedTopicGoals = hessenLegacyEquivalentTopicIds(projection.expectedLearningGoalIds(), CANONICAL_MATH_ROOT_ID).size();
 
         masteryRepository.saveAll(List.of(
@@ -2146,6 +2151,12 @@ public class LearnerControllerIntegrationTest {
             assertThat(jsonTextValues(delta.required("addedSeedAtomicGoalIds")))
                     .contains("d2b8f4e7-2418-412b-881f-917f04d26fca", "65cfab82-2269-4a28-880b-5d702e8cfe7a");
             applyReviewedLearningDelta(fixture, key, delta);
+            // The original RP and SH cross-stage rows pin only the seeds. Bind their
+            // reviewed closures here too, before applying the complex-number delta.
+            if (key.contains("|CrossStage|") && !fixture.has("currentLearningAtomicGoalIdsSha256")) {
+                fixture.set("currentLearningCount", delta.required("currentLearningCount"));
+                fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
+            }
         }
         // Complex numbers: only HE gains the translation and its exercise. Both HE and RP need
         // the coordinate reading as preparation. Compare every retained scope, including unchanged SH.
@@ -2198,6 +2209,8 @@ public class LearnerControllerIntegrationTest {
         }
         applyReviewedMeasurementChanges(scopes);
         applyReviewedAccelerationChanges(scopes);
+        attachReviewedPreparations(scopes, "/course-order-reviewed-preparations.json", 20, 56, 131);
+        attachReviewedPreparations(scopes, "/path-b-reviewed-preparations.json", 8, 6, 20);
         return scopes;
     }
 
@@ -2321,12 +2334,24 @@ public class LearnerControllerIntegrationTest {
         fixture.set(field, objectMapper.valueToTree(currentIds));
     }
 
-    // Every prerequisite of these additions was already in the learning set.
-    // The exact same identities therefore extend both the reviewed seeds and their closure.
-    private static Set<String> reviewedMotionAndCisternAdditions(String landscapeId, String jurisdiction, String stage) {
+    // These identities extend both the reviewed seeds and their closure.
+    // Additional preparations enter only after the seed comparison below.
+    private static Set<String> reviewedBlockAdditions(String landscapeId, String jurisdiction, String stage) {
         if (CANONICAL_MATH_ID.equals(landscapeId) && "CrossStage".equals(stage)
                 && Set.of("DE-HE", "DE-RP", "DE-SH").contains(jurisdiction)) {
-            return Set.of("9cad015d-6dad-5658-bf0e-84529d49dab4"); // cistern in GK and LK
+            return Set.of(
+                    "9cad015d-6dad-5658-bf0e-84529d49dab4", // cistern in GK and LK
+                    // Path A adds the same ten tasks in all twelve cross-stage samples.
+                    "44bfe7b6-53a1-5664-93ab-92fead52648e",
+                    "27c5c260-152c-5252-be39-0a7bbef9c76b",
+                    "7d059b8f-601f-5f7b-b926-0a95025cdc86",
+                    "061a2dea-7521-5a3e-b218-765ba906e050",
+                    "a025cf8a-e853-5ccf-9924-55b27698feed",
+                    "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+                    "9d59ab5b-3359-5ff6-8ece-c34c4869a608",
+                    "8c523d15-865e-5dcf-bf30-4bab96faab30",
+                    "c6ed91ff-81e9-5945-a40f-2febf34be21d",
+                    "9c63daa7-f20b-5434-8a48-6b3caa06719c");
         }
         if (!CANONICAL_PHYSICS_ID.equals(landscapeId) || !"SekI".equals(stage)) return Set.of();
         String areaTask = "092df3f3-a556-547b-a9cc-3c50e9bbedc2";
@@ -2343,21 +2368,76 @@ public class LearnerControllerIntegrationTest {
         };
     }
 
+    // Keep the reviewed changes independent of the current catalog and exported projection.
+    private void attachReviewedPreparations(JsonNode scopes, String resource, int goalCount, int scopeCount,
+            int assignmentCount) throws java.io.IOException {
+        Set<String> reviewedGoals = new LinkedHashSet<>();
+        Set<String> reviewedScopes = new LinkedHashSet<>();
+        int assignments = 0;
+        try (var stream = getClass().getResourceAsStream(resource)) {
+            assertThat(stream).isNotNull();
+            JsonNode changes = objectMapper.reader()
+                    .with(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION).readTree(stream);
+            assertThat(changes.isArray()).isTrue();
+            for (JsonNode change : changes) {
+                String reason = change.required("reason").asText();
+                assertThat(reason).isNotBlank();
+                String landscapeId = change.required("landscapeId").asText();
+                assertThat(change.has("released")).as(reason).isNotEqualTo(change.has("added"));
+                String direction = change.has("released") ? "released" : "added";
+                List<String> ids = jsonTextValues(change.required(direction));
+                List<String> suffixes = jsonTextValues(change.required("scopes"));
+                assertThat(ids).as(reason).isNotEmpty();
+                for (String id : ids) assertThat(reviewedGoals.add(id)).as("unique preparation %s", id).isTrue();
+                assertThat(suffixes).as(reason).isNotEmpty().doesNotHaveDuplicates();
+                for (String suffix : suffixes) {
+                    String key = landscapeId + "|" + suffix;
+                    var row = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
+                    assertThat(row.has("currentLearningAtomicGoalIds") || row.has("currentLearningAtomicGoalIdsSha256"))
+                            .as(key + " has a reviewed closure").isTrue();
+                    var preparations = row.withArray(direction + "Preparations");
+                    ids.forEach(preparations::add);
+                    reviewedScopes.add(key);
+                    assignments += ids.size();
+                }
+            }
+        }
+        assertThat(reviewedGoals).as(resource).hasSize(goalCount);
+        assertThat(reviewedScopes).as(resource).hasSize(scopeCount);
+        assertThat(assignments).as(resource).isEqualTo(assignmentCount);
+    }
+
     private void assertReviewedSeedFixture(SoftAssertions softly, JsonNode fixtures, String landscapeId,
             String jurisdiction, String stage, String duration, String course, RequiredLearningProjection projection)
             throws NoSuchAlgorithmException {
         String key = String.join("|", landscapeId, jurisdiction, stage, duration, course);
         assertThat(fixtures.has(key)).as("reviewed seed fixture exists for %s", key).isTrue();
         JsonNode fixture = fixtures.path(key);
-        Set<String> additions = new LinkedHashSet<>(reviewedMotionAndCisternAdditions(landscapeId, jurisdiction, stage));
-        Set<String> removals = Set.of();
+        Set<String> additions = new LinkedHashSet<>(reviewedBlockAdditions(landscapeId, jurisdiction, stage));
+        Set<String> removals = new LinkedHashSet<>();
         if (CANONICAL_MATH_ID.equals(landscapeId) && "DE-HE".equals(jurisdiction) && "CrossStage".equals(stage)) {
             additions.add(COMPLEX_CORE);
             // The old combined task was already filtered out of the Grundkurs.
             if ("LK".equals(course)) {
                 additions.add(COMPLEX_MATRIX);
-                removals = Set.of(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+                removals.add(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
             }
+        }
+        // Only the HE and RP Leistungskurse in this sample offered the previous Q3 editions.
+        if (CANONICAL_MATH_ID.equals(landscapeId) && "CrossStage".equals(stage) && "LK".equals(course)
+                && Set.of("DE-HE", "DE-RP").contains(jurisdiction)) {
+            removals.add(CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK);
+            removals.add(CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
+            additions.add(CourseTaskScopeTestData.HYPOTHESIS_TASK);
+            additions.add(CourseTaskScopeTestData.DATA_TASK);
+        }
+        if (CANONICAL_PHYSICS_ID.equals(landscapeId) && "SekI".equals(stage)) {
+            // The quotient comparison is already in all twenty reviewed learning sets.
+            assertThat(jsonTextValues(fixture.required("currentLearningAtomicGoalIds"))).as(key)
+                    .contains("c1f50bcc-7848-4e49-b9de-0ec030cc6bca");
+            additions.add("14fc5a25-0c9b-510f-8bdc-b3ec14704d07"); // simultaneous voltage and current
+            additions.add("af4ed192-0202-509a-8e01-8c23844aa54c"); // component selection
+            additions.add("616e5896-9ad0-53a4-96ca-4c941aebe431"); // resistance cards
         }
         List<String> seeds = new ArrayList<>(jsonTextValues(fixture.path("currentSeedAtomicGoalIds")));
         if (!removals.isEmpty()) assertThat(seeds).as(key).containsAll(removals);
@@ -2365,6 +2445,56 @@ public class LearnerControllerIntegrationTest {
         seeds.addAll(additions);
         softly.assertThat(projection.seedAtomicGoalIds()).as(key + " exact reviewed seed identities")
                 .containsExactlyInAnyOrderElementsOf(seeds);
+        if (CANONICAL_MATH_ID.equals(landscapeId) && "SekI".equals(stage)) {
+            // Only preparation changes. A statistical survey needs no differentiation.
+            if (Set.of("DE-BB", "DE-BE").contains(jurisdiction)) {
+                removals = Set.of("858113c5-e53b-57bb-b01f-ba95c3ddcb6f", "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+                        "ae20183e-92b5-5521-b8e0-9a8662cf51f5", "a8c42ee9-2898-4247-819f-c235032ac78a",
+                        "c65ecabf-d00b-4e2d-99ae-b64692325ffb");
+                assertThat(jsonTextValues(fixture.required("currentLearningAtomicGoalIds"))).as(key).containsAll(removals);
+                softly.assertThat(projection.targetGoalIds()).as(key).contains("18293a33-a5ff-4a0f-9b6a-085f171cbffe")
+                        .doesNotContainAnyElementsOf(removals);
+            }
+            if (Set.of("DE-BW", "DE-HH").contains(jurisdiction)
+                    || ("DE-HE".equals(jurisdiction) && "G9".equals(duration))) {
+                // Understand instantaneous change before interpreting the slope at a point.
+                String rate = "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c";
+                additions.add(rate);
+                softly.assertThat(projection.requiredByPaths()).as(key).containsKey(rate);
+            }
+        }
+        if (CANONICAL_MATH_ID.equals(landscapeId) && "CrossStage".equals(stage)) {
+            // Path A changes the prerequisites of existing goals as well as adding new tasks.
+            Set<String> preparations = switch (jurisdiction) {
+                case "DE-HE" -> "G8".equals(duration) ? Set.of(
+                        "3010d965-b9b9-4dc5-9d04-d706725e9a30", // exponential growth
+                        "3c1d6ce7-099e-4267-9ff2-3d1526209a89") : Set.of(); // logarithms
+                case "DE-SH" -> Set.of("c420e0be-1e74-4050-834c-d8da7f41095a"); // rational expressions
+                default -> Set.of();
+            };
+            if (!preparations.isEmpty()) {
+                softly.assertThat(projection.requiredByPaths().keySet()).as(key + " Path A preparations")
+                        .containsAll(preparations);
+                additions.addAll(preparations);
+            }
+        }
+        List<String> added = jsonTextValues(fixture.path("addedPreparations"));
+        if (!added.isEmpty()) {
+            assertThat(seeds).as(key + " only preparations enter the course").doesNotContainAnyElementsOf(added);
+            softly.assertThat(projection.requiredByPaths().keySet()).as(key + " new preparations").containsAll(added);
+            additions.addAll(added);
+        }
+        List<String> released = jsonTextValues(fixture.path("releasedPreparations"));
+        if (!released.isEmpty()) {
+            assertThat(seeds).as(key + " only preparations leave the course").doesNotContainAnyElementsOf(released);
+            if (fixture.has("currentLearningAtomicGoalIds")) {
+                assertThat(jsonTextValues(fixture.required("currentLearningAtomicGoalIds"))).as(key).containsAll(released);
+            }
+            softly.assertThat(projection.requiredByPaths().keySet()).as(key + " released preparations")
+                    .doesNotContainAnyElementsOf(released);
+            removals = new LinkedHashSet<>(removals);
+            removals.addAll(released);
+        }
         if (fixture.has("currentLearningAtomicGoalIds")) {
             List<String> learning = new ArrayList<>(jsonTextValues(fixture.path("currentLearningAtomicGoalIds")));
             learning.removeAll(removals);
@@ -2500,13 +2630,14 @@ public class LearnerControllerIntegrationTest {
         // The separate translation goal, exercise and unit opening are targets in the four Hessian scopes.
         // The cistern task adds one target in each sampled cross-stage course.
         // In HE, GK gains the core exam and LK replaces one combined exam with two.
+        // Path A adds ten shared assessment targets. HE G8 and SH also gain prerequisites.
         String[][] scopes = {
-                { "DE-HE", "GK", "769", "783" },
-                { "DE-HE", "LK", "927", "941" },
-                { "DE-RP", "GK", "704", "714" },
-                { "DE-RP", "LK", "833", "843" },
-                { "DE-SH", "GK", "709", "713" },
-                { "DE-SH", "LK", "812", "816" }
+                { "DE-HE", "GK", "779", "793" },
+                { "DE-HE", "LK", "937", "951" },
+                { "DE-RP", "GK", "714", "724" },
+                { "DE-RP", "LK", "843", "853" },
+                { "DE-SH", "GK", "719", "723" },
+                { "DE-SH", "LK", "822", "826" }
         };
         SoftAssertions softly = new SoftAssertions();
         JsonNode reviewedFixtures = reviewedSeedFixtureScopes();
@@ -2631,17 +2762,17 @@ public class LearnerControllerIntegrationTest {
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "65", "65" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "63", "63" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "67", "67" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "169", "169" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "172", "172" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-HB", "128", "128" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-HE", "132", "132" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "172", "172" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "175", "175" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-HB", "131", "131" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-HE", "135", "135" },
                 // New LAWS source-link activation is deferred; source corrections remain.
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-HH", "130", "130" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-MV", "130", "130" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-SL", "160", "160" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "168", "168" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "150", "150" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-TH", "142", "142" }
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-HH", "133", "133" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-MV", "133", "133" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-SL", "163", "163" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "171", "171" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "153", "153" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-TH", "145", "145" }
         };
         // The verified applicability-cache refresh exposes these already-authored
         // Sek-I targets. Bind their identities as well as both duration totals.

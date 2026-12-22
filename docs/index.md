@@ -16,7 +16,7 @@ SkillPilot shows how learning goals fit together. When a physics topic calls for
 - [Live app](https://skillpilot.com)
 - [Coach setup: Claude, ChatGPT Desktop (Beta) and Gemini (Beta)](https://skillpilot.com/plugins)
 
-Gemini uses an imported coaching Skill and a connected Custom App in Gemini Web. The controlled test with one privately configured operator account confirmed saved learning progress and continuation in a new chat. Public onboarding, additional accounts, mobile and voice still require acceptance; learning-goal images currently have a tested direct-link route. See the [Gemini setup guide](https://skillpilot.com/plugins#gemini) and [integration runbook](deploy/gemini-integration.en.md). Deployment and activation are separate steps.
+The quickstart uses Claude. Gemini is currently limited to accounts set up for a controlled test ([current availability](https://skillpilot.com/plugins#gemini)).
 
 ### Curriculum champions
 - [Curricula & Champions](https://skillpilot.com/curricula)
@@ -48,7 +48,8 @@ Gemini uses an imported coaching Skill and a connected Custom App in Gemini Web.
 - [Rollback: ChatGPT Visible Session](concept/runtime-workflows/chatgpt-visible-session-flow.en.md)
 
 ### Programme status
-- [Canonical Gymnasium implementation plan](dev/canonical-gymnasium-implementation-plan.md)
+- [The canonical course in mathematics and physics (German)](dev/kanonischer-kurs-konzept.md)
+- [Delivery record (German)](dev/stage-plan-management-summary.md)
 - [Dual curriculum package implementation status](dev/dual-curriculum-package-implementation-status.md)
 - [Current curriculum quality status](qa-ci/status/curriculum-quality-status.md)
 
@@ -67,11 +68,12 @@ The docs here are organized by intent: concept-level foundations (skill graph an
 - [Deployment documentation index](deploy/index.md)
 - [Legal and AI transparency evidence](legal/index.md)
 - [Security documentation index](security/index.md)
+- [Archive of dated reviews and earlier plans](archive/index.md)
 
 ## Contribute
 
 - **Curriculum Champions:** Start with the Curricula & Champions entry above.
-- **Developers & designers:** Open Issues/PRs at [github.com/enpasos/skillpilot/issues](https://github.com/enpasos/skillpilot/issues)
+- **Developers & designers:** Read [how to contribute](https://github.com/enpasos/skillpilot/blob/main/CONTRIBUTING.md), the [backend setup](https://github.com/enpasos/skillpilot/blob/main/backend/README.md) and the [developer documentation](dev/index.md). Open issues and pull requests at [github.com/enpasos/skillpilot/issues](https://github.com/enpasos/skillpilot/issues)
 
 </div>
 
@@ -93,7 +95,7 @@ SkillPilot zeigt dir, wie Lernziele zusammenhängen. Brauchst du für ein Physik
 - [Live-App](https://skillpilot.com)
 - [Coach-Einrichtung: Claude, ChatGPT Desktop (Beta) und Gemini (Beta)](https://skillpilot.com/plugins)
 
-Gemini nutzt einen importierten Coaching-Skill und eine verbundene Custom App in Gemini Web. Der kontrollierte Test mit einem privat konfigurierten Betreiberkonto hat gespeicherten Lernfortschritt und die Fortsetzung in einem neuen Chat bestätigt. Öffentliches Onboarding, weitere Konten, Mobile und Sprache erfordern weiterhin eine eigene Abnahme; Lernzielbilder verfügen aktuell über einen getesteten Direktlink-Weg. Siehe die [Gemini-Einrichtungsanleitung](https://skillpilot.com/plugins#gemini) und das [Integrations-Runbook](deploy/gemini-integration.md). Deployment und Aktivierung bleiben getrennte Schritte.
+Der Schnellstart zeigt den Weg mit Claude. Gemini steht zurzeit nur eigens eingerichteten Testkonten offen ([aktuelle Verfügbarkeit](https://skillpilot.com/plugins#gemini)).
 
 ### Curriculum-Champions
 - [Curricula & Champions](https://skillpilot.com/curricula)
@@ -125,7 +127,8 @@ Gemini nutzt einen importierten Coaching-Skill und eine verbundene Custom App in
 - [Rollback: ChatGPT-Session-Flow (sichtbarer Notfallfallback)](concept/runtime-workflows/chatgpt-visible-session-flow.md)
 
 ### Programmstatus
-- [Kanonisches Gymnasium: Umsetzungsplan](dev/canonical-gymnasium-implementation-plan.de.md)
+- [Der kanonische Kurs in Mathematik und Physik](dev/kanonischer-kurs-konzept.md)
+- [Lieferstand](dev/stage-plan-management-summary.md)
 - [Duale Curriculum-Pakete: Umsetzungsstand](dev/dual-curriculum-package-implementation-status.de.md)
 - [Aktueller Curriculum-Qualitätsstatus](qa-ci/status/curriculum-quality-status.de.md)
 
@@ -144,10 +147,11 @@ Die Dokumentation ist nach Aufgabenbereichen gegliedert: konzeptionelle Grundlag
 - [Betriebs- und Rollout-Übersicht](deploy/index.md)
 - [Rechtliches und KI-Transparenznachweise](legal/index.md)
 - [Sicherheits- und Datenschutz-Übersicht](security/index.md)
+- [Archiv datierter Prüfungen und früherer Pläne](archive/index.md)
 
 ## Mitwirken
 
 - **Curriculum-Champions:** Einstieg über Curricula & Champions oben.
-- **Entwicklung & Design:** Issues und Pull Requests unter [github.com/enpasos/skillpilot/issues](https://github.com/enpasos/skillpilot/issues)
+- **Entwicklung & Design:** Lies [wie du mitwirken kannst](https://github.com/enpasos/skillpilot/blob/main/CONTRIBUTING.md), die [Einrichtung des Backends](https://github.com/enpasos/skillpilot/blob/main/backend/README.md) und die [Entwicklungsdokumentation](dev/index.md) (überwiegend auf Englisch). Issues und Pull Requests unter [github.com/enpasos/skillpilot/issues](https://github.com/enpasos/skillpilot/issues)
 
 </div>

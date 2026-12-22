@@ -2,13 +2,35 @@ package com.skillpilot.backend.service.srs;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 /** Reviewed additions only. A scope filters the offer, never grants or clears a result. */
 public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> jointOrigins, Set<String> countedOrigins,
-        Set<String> preparations) {
+        Set<String> preparations, Set<String> nationalOrigins, boolean useProbabilityAlternative,
+        Set<String> coveredCardIds) {
+
+    public SrsCardScope {
+        coveredCardIds = Set.copyOf(coveredCardIds);
+    }
+
+    public SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> jointOrigins, Set<String> countedOrigins,
+            Set<String> preparations, Set<String> nationalOrigins, boolean useProbabilityAlternative) {
+        this(wholeDeck, cards, jointOrigins, countedOrigins, preparations, nationalOrigins,
+                useProbabilityAlternative, Set.of());
+    }
+
+    public SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> jointOrigins, Set<String> countedOrigins,
+            Set<String> preparations) {
+        this(wholeDeck, cards, jointOrigins, countedOrigins, preparations, null, false);
+    }
+
     private record Review(Set<String> views, Set<String> cards, Set<String> jointOrigins) {}
 
     private static final Map<String, Review> REVIEWED = Map.of(
@@ -59,9 +81,87 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
         return new SrsCardScope(whole, review.cards(), review.jointOrigins(), Set.copyOf(origins.get()), preparations);
     }
 
+    private static final String STOCHASTICS = "ffbdd7a9-45c6-54f1-988c-58256ca05eeb";
+    private static final String CONDITIONAL_PROBABILITY = "c3b9c561-dd83-5903-9ec6-49c7f51bafd5";
+    private static final String TREE_AND_TABLE = "508292f2-671b-4fd3-acbf-53d705e44693";
+
+    /** The national course needs a counted origin even on a mixed deck. Stricter card rules still apply. */
+    public SrsCardScope forCourse(String deck, boolean national, Supplier<Set<String>> origins, Set<String> requiredOnly) {
+        if (!national && !STOCHASTICS.equals(deck)) return this;
+        var basis = origins.get();
+        // Both goals teach P(A|B). Keep the authored one whenever it counts, even as a preparation.
+        boolean alternative = STOCHASTICS.equals(deck) && !basis.contains(CONDITIONAL_PROBABILITY)
+                && basis.contains(TREE_AND_TABLE) && !requiredOnly.contains(TREE_AND_TABLE);
+        if (!national && !alternative) return this;
+        return new SrsCardScope(wholeDeck, cards, jointOrigins, countedOrigins, preparations,
+                national ? Set.copyOf(basis) : null, alternative, coveredCardIds);
+    }
+
+    /** Deck metadata, independent of tag order. Rule tags never select cards or identify the deck. */
+    public record Rules(Set<String> regular, String target, Map<String, List<String>> pairs) {
+        private static final Rules NONE = new Rules(Set.of(), null, Map.of());
+        private static final String PREFIX = "srs-deck-rule:";
+        private static final String ID = "[A-Za-z0-9][A-Za-z0-9._-]*";
+        private static final Pattern REGULAR = Pattern.compile(PREFIX + "regular:(" + ID + ")");
+        private static final Pattern COVERED = Pattern.compile(
+                PREFIX + "covered:(" + ID + "):(" + ID + "):(" + ID + "(?:," + ID + ")*)");
+
+        public static Rules read(String deck, List<String> tags) {
+            if (tags == null || tags.stream().noneMatch(tag -> tag != null && tag.startsWith(PREFIX))) return NONE;
+            var regular = new HashSet<String>();
+            var pairs = new HashMap<String, List<String>>();
+            var used = new HashSet<String>();
+            String target = null;
+            for (String tag : tags) {
+                if (tag == null || !tag.startsWith(PREFIX)) continue;
+                var card = REGULAR.matcher(tag);
+                if (card.matches() && regular.add(card.group(1))) continue;
+                var pair = COVERED.matcher(tag);
+                if (!pair.matches() || deck.equals(pair.group(2)) || target != null && !target.equals(pair.group(2))) {
+                    throw new IllegalStateException("Invalid deck rule on " + deck + ": " + tag);
+                }
+                target = pair.group(2);
+                var replacements = List.of(pair.group(3).split(","));
+                if (pairs.putIfAbsent(pair.group(1), replacements) != null || !replacements.stream().allMatch(used::add)) {
+                    throw new IllegalStateException("Repeated card in deck rules on " + deck);
+                }
+            }
+            if (!regular.containsAll(pairs.keySet())) {
+                throw new IllegalStateException("Coverage requires a regular origin on " + deck);
+            }
+            return new Rules(Set.copyOf(regular), target, Map.copyOf(pairs));
+        }
+    }
+
+    /** All substitutes must count in both languages. Only the offer changes, never the saved card state. */
+    public SrsCardScope excludingCovered(Map<String, List<String>> pairs, Map<String, Set<String>> original,
+            SrsCardScope preferred, Map<String, Set<String>> replacement) {
+        Set<String> covered = new HashSet<>();
+        for (var pair : pairs.entrySet()) {
+            String id = pair.getKey();
+            var ids = pair.getValue();
+            var origins = original.get(id);
+            if (cards.contains(id) && preferred.cards().containsAll(ids) && origins != null && !origins.isEmpty()
+                    && ids.stream().allMatch(key -> origins.equals(replacement.get(key)))) covered.add(id);
+        }
+        // Never empty a required deck, even when several cards are covered together.
+        if (covered.isEmpty() || covered.size() == original.size()) return this;
+        return new SrsCardScope(wholeDeck, cards, jointOrigins, countedOrigins, preparations,
+                nationalOrigins, useProbabilityAlternative, covered);
+    }
+
+    /** Project only this edition of the question. The shared deck and the learner's card key stay intact. */
+    SrsCard project(SrsCard card) {
+        if (!useProbabilityAlternative || !"math_stoch_c01".equals(card.id())
+                || !card.understandingGoalIds().equals(List.of(CONDITIONAL_PROBABILITY))) return card;
+        return new SrsCard(card.id(), card.front(), card.back(), card.category(), card.tags(), List.of(TREE_AND_TABLE));
+    }
+
     boolean includes(SrsCard card) {
-        if (!wholeDeck && !cards.contains(card.id())) return true;
+        if (coveredCardIds.contains(card.id())) return false;
         var origins = card.understandingGoalIds();
+        if (nationalOrigins != null && Collections.disjoint(nationalOrigins, origins)) return false;
+        if (!wholeDeck && !cards.contains(card.id())) return true;
         if (origins.isEmpty()) return false;
         // Working with changes of speed can require a preparation alone. The extra card
         // tests a geometrical tangent, a performance of the full extension.

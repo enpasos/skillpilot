@@ -335,10 +335,16 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const expectedAtoms = ['ce431132', '971beafa', '1e459a1b', 'bf8517a9']
     if (estimateLands.includes(land)) expectedAtoms.push('ec183d9d')
     if (land === 'hb') expectedAtoms.push('fb45c7a0')
-    for (const key of [...transferKeys(land), ...preparationKeys(land)]) plan.projections.push({ key, jurisdiction: land === 'de' ? 'DE' : 'DE-' + land.toUpperCase(),
-      requiredGoalIds: expectedAtoms.map(id => fullId(catalog, id)) })
+    // Without a Land all learners test an arrival prediction in E1. Only a
+    // profile including the advanced course has the additional bounds task.
+    if (land === 'de') expectedAtoms.push('ec183d9d')
+    for (const key of [...transferKeys(land), ...preparationKeys(land)]) {
+      const expected = land === 'de' && key.includes('physics-lk') ? [...expectedAtoms, 'fb45c7a0'] : expectedAtoms
+      plan.projections.push({ key, jurisdiction: land === 'de' ? 'DE' : 'DE-' + land.toUpperCase(),
+        ...(land === 'de' && { applicationTaskIds: [cart.id] }), requiredGoalIds: expected.map(id => fullId(catalog, id)) })
+    }
   }
-  for (const key of cameraProfiles) {
+  for (const key of [...cameraCourses, 'catalog:physik']) {
     const whole = key === 'catalog:physik'
     plan.projections.push({ key, jurisdiction: whole ? 'DE' : 'DE-HE', applicationTaskIds: [cart.id],
       requiredGoalIds: (whole ? [...motionClaims, ...estimateClaims] : motionClaims).map(([, goal]) => fullId(catalog, goal)) })
@@ -407,7 +413,10 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     placements.push(...separate)
     const missingOpening = (mandatory.some(id => id !== measurement) && !placements.some(u => u.opening === opening))
       || (mandatory.includes(measurement) && !placements.some(u => u.own.includes(measurement)
-        && (u.opening === opening || u.opening === earlyOpening)))
+        && (u.opening === opening || u.opening === earlyOpening
+          || (key.startsWith('de-de-gym-') && u.ancestry.at(-1) === 'physics-motion-cart'
+            && placements.some(parent => parent.id === 'physics-motion-cart' && parent.opening === opening
+              && parent.own.includes(opening))))))
     const keys = new Set<string>()
     for (const id of [...selected, ...placements.map(u => u.opening)]) {
       if (!id) continue
@@ -547,7 +556,7 @@ const preparationProfiles = new Set(upperLands.flatMap(preparationKeys))
 // have the same application without that contract. Keep both QA cases explicit.
 const cameraContracts = new Set([...courseKeys('he', 'sekii-'), ...courseKeys('he', '', '-g8'), ...courseKeys('he', '', '-g9')])
 const cameraCourses = [...cameraContracts, ...fullCourseKeys('he')]
-const cameraProfiles = new Set([...cameraCourses, 'catalog:physik'])
+const cameraProfiles = new Set([...cameraCourses, ...allCourseKeys('de'), 'catalog:physik'])
 const reviewedKeys = new Set([...lowerLands.map(lowerKey), ...upperProfiles, ...preparationProfiles, ...cameraProfiles])
 const evidence = gym + '/quality/learning-units'
 const stMotion = evidence + '/math-physics-learning-flow-20261214-st-motion-v1'
@@ -706,9 +715,9 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
     const stage = viewStage(key)
     const duration = camera ? key.match(/-g[89](?=[:+])/u)?.[0] ?? '' : ''
     const transfer = [...modelSteps, ...modelTools]
-    if (camera) transfer.push('8aff7aac', 'f6b1d812', 'ee7d5f3d', ...motionClaims.map(([prefix]) => prefix))
+    if (camera || land === 'de') transfer.push('8aff7aac', 'f6b1d812', 'ee7d5f3d', ...motionClaims.map(([prefix]) => prefix))
     if (ramp) transfer.push(land === 'rp' ? 'dfd2628f' : 'd044ffb0')
-    if (estimateLands.includes(land)) transfer.push('f6b1d812', 'b615830a', 'ec183d9d', 'fb45c7a0')
+    if (land === 'de' || estimateLands.includes(land)) transfer.push('f6b1d812', 'b615830a', 'ec183d9d', 'fb45c7a0')
     const places = views.filter(v => v.stage === stage && (!camera || v.duration === duration)
       && (v.subject === 'mathematik' || stage === 'seki-' || key.includes('physics-' + v.level)))
       .map(v => v.view && motionMathPlaces(v.view, goals, v.subject === 'physik' ? transfer : modelTools))
@@ -750,6 +759,144 @@ type MotionUpdate = {
   profiles: Record<string, { inputRevision: string; revisions: Record<Exclude<ReviewRow['criterion'], 'transfer'>, string> }>
 }
 
+type MotionPathDelta = {
+  profiles: Record<string, { previous: string; current: string }>
+  previousPlaces: Record<string, (number | { index: number; ancestry?: string[]; after?: object[] })[]>
+  reviewSha256: string
+}
+
+function motionPathDelta(root: string, inputs: VerificationInputReader) {
+  const folder = resolve(root, evidence, 'math-physics-learning-flow-20261216-path-a-v1')
+  const file = resolve(folder, 'motion-paths.actual.json')
+  const report = resolve(folder, 'motion-paths.md')
+  const text = inputs.exists(file) ? inputs.readText(file) : ''
+  if (digest(text) !== '1b2f4b2ecedab5b68d4b3f9653337327f74f0ab03d01d16e960f2ebba4b3edd4') return undefined
+  const delta = JSON.parse(text) as MotionPathDelta
+  return { ...delta, reviewed: inputs.exists(report) && digest(inputs.readText(report)) === delta.reviewSha256 }
+}
+
+// Only the 55 path reviews with a changed preparation order need both editions.
+// Check the exact current row first, including its order. Rebuild the previous
+// order from the same nodes for the original signature check in motionReviews.
+function previousMotionReview(review: Review, delta: ReturnType<typeof motionPathDelta>): Review | undefined {
+  if (review.row.criterion !== 'path') return review
+  if (!delta) return undefined
+  const binding = delta.profiles[review.row.projectionKeys[0]]
+  if (!binding) return review
+  if (!delta.reviewed || review.revision !== binding.previous || reviewRevision(review) !== binding.current) return undefined
+  const row = review.row as ReviewRow & { mathPlaces: { viewId: string; places: object[] }[] }
+  const mathPlaces = row.mathPlaces.map(view => {
+    const order = delta.previousPlaces[view.viewId]
+    if (!order) return view
+    const places = order.map(position => {
+      if (typeof position === 'number') return view.places[position]
+      const { index, ...previous } = position
+      return { ...view.places[index], ...previous }
+    })
+    return { ...view, places }
+  })
+  const prior = { ...row, mathPlaces }
+  return { ...review, row: prior }
+}
+
+type MotionCourse = {
+  reviewSha256: string
+  findings: Record<Exclude<ReviewRow['criterion'], 'transfer'>, string>
+  profiles: MotionUpdate['profiles']
+  measurementProbes?: ReviewRow['scoringProbes']
+  // Index identical previous rows. Only changed placements need their former context.
+  contexts: { ancestry: string[]; after: object[] }[]
+  previousPlaces: Record<string, (number | { context: number; node: number | object })[]>
+}
+
+function motionCourse(root: string, inputs: VerificationInputReader, subject: string, pin: string, unit = 'wagenfahrt') {
+  const name = evidence + '/kanonischer-kurs-20261217-v1/voraussetzungen/' + subject + '/' + unit
+  const reference = name + '.md'
+  const file = resolve(root, name + '.actual.json')
+  const description = resolve(root, reference)
+  if (!inputs.exists(file)) return undefined
+  const text = inputs.readText(file)
+  if (digest(text) !== pin) return undefined
+  const data = JSON.parse(text) as MotionCourse
+  const reviewed = inputs.exists(description) && digest(inputs.readText(description)) === data.reviewSha256
+  return { ...data, reference, reviewed }
+}
+
+type CourseRevision = NonNullable<ReturnType<typeof motionCourse>>
+
+// Replay the signed path in its original edition. The new path review separately
+// pins every current placement, including the edges to the neighbouring sections.
+function previousCoursePath(observed: Review, course: CourseRevision): Review | undefined {
+  if (observed.row.criterion !== 'path') return observed
+  const row = observed.row as ReviewRow & { mathPlaces: { viewId: string; places: { node: object }[] }[] }
+  const mathPlaces = []
+  for (const view of row.mathPlaces) {
+    const order = course.previousPlaces[view.viewId]
+    if (!order) {
+      mathPlaces.push(view)
+      continue
+    }
+    const places = []
+    for (const entry of order) {
+      if (typeof entry === 'number') {
+        if (!view.places[entry]) return undefined
+        places.push(view.places[entry])
+      } else {
+        const node = typeof entry.node === 'number' ? view.places[entry.node]?.node : entry.node
+        if (!node) return undefined
+        places.push({ ...course.contexts[entry.context], node })
+      }
+    }
+    mathPlaces.push({ ...view, places })
+  }
+  const prior = { ...row, mathPlaces }
+  return { ...observed, row: prior }
+}
+
+// A passing historical review alone cannot certify a revised course. Keep the
+// original rubric and trace checks and require a separately issued receipt for
+// each changed profile and each criterion. Never sign a value read at runtime.
+function courseReview(previous: Review, observed: Review, course: CourseRevision): Review | undefined {
+  const { criterion, projectionKeys: [key] } = previous.row
+  const binding = course.profiles[key]
+  if (!binding) return previous
+  if (!course.reviewed || criterion === 'transfer' || previous.revision !== reviewRevision(previous)) return undefined
+  const row = {
+    ...previous.row,
+    inputRevision: binding.inputRevision,
+    previousRevision: previous.revision,
+    reviewSha256: course.reviewSha256,
+    reviewer: 'Unabhängige KI-Gegenprüfung der Kursänderung',
+    finding: course.findings[criterion],
+    ...(criterion === 'path' && { placementRevision: reviewRevision(observed) }),
+  }
+  return { reference: course.reference, row, revision: binding.revisions[criterion] }
+}
+
+// The national views now offer these separately scored tasks. The targeted
+// coach probes are independent of the two complete motion runs per mode.
+function measurementEvidence(root: string, inputs: VerificationInputReader, review: Review,
+  course: CourseRevision, limits: boolean): Review | undefined {
+  const { row } = review
+  if (row.criterion === 'assessment') {
+    const probes = course.measurementProbes
+      ?.filter(p => p.taskId.startsWith('ee7d5f3d') || p.taskId.startsWith('13f07a51')
+        || (limits && p.taskId.startsWith('7837d03e')))
+    if (probes?.length !== (limits ? 3 : 2)) return undefined
+    return { ...review, row: { ...row, scoringProbes: [...(row.scoringProbes ?? []), ...probes] } }
+  }
+  if (row.criterion !== 'chat') return review
+  const supplementalTraces = []
+  const probes = [estimates + '/chat-de-prediction.json', evidence + '/applications/chat-de-camera.json']
+  if (limits) probes.push(estimates + '/chat-de-limits.json')
+  for (const trace of probes) {
+    if (!inputs.exists(resolve(root, trace))) return undefined
+    supplementalTraces.push({ trace, revision: digest(inputs.readText(resolve(root, trace))) })
+  }
+  const extended = { ...row, supplementalTraces }
+  return { ...review, row: extended }
+}
+
 // The original reports still bind the local placements, individual rubrics and chat exercises.
 // The new report covers the change once and pins the resulting projection and all four decisions
 // separately for every affected profile. The reader never issues its own approval.
@@ -768,7 +915,17 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   const current = new Map(unit.projections.map(p => [p.key, p]))
   const bothModes = (runs: Omit<NonNullable<ReviewRow['chatRuns']>[number], 'steps'>[]) =>
     [true, false].every(mode => runs.some(run => run.autoPilot === mode))
-  return individualReviews(root, unit, inputs).flatMap(previous => {
+  const delta = motionPathDelta(root, inputs)
+  const math = motionCourse(root, inputs, 'mathematik', 'f8ca34cae65671569db3ade695b671eb66c5caff539ce9a292fb1a8be3ea173e')
+  const physics = motionCourse(root, inputs, 'physik', 'aee3f6242bef6b2be205572358f6a08dbbc9c609e78039eaf9ac69db501e9dee')
+  const decks = motionCourse(root, inputs, 'physik', '951d44b62fc5b281dbc8d67841849b6927b7926ec2fa866958764aff17532723', 'wagenfahrt-stapel')
+  if (!math || !physics) return []
+  return individualReviews(root, unit, inputs).flatMap(observed => {
+    const intermediate = previousCoursePath(observed, physics)
+    if (!intermediate) return []
+    const path = previousCoursePath(intermediate, math)
+    const previous = path && previousMotionReview(path, delta)
+    if (!previous) return []
     const { criterion, projectionKeys, landscapeId } = previous.row
     const key = projectionKeys[0]
     const profile = current.get(key)
@@ -796,7 +953,20 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
           steps: run.trace === trace && run.automated === true ? steps : [] })) : [])],
       }),
     }
-    return [{ reference, revision: binding.revisions[criterion], row }]
+    const signed = { reference, revision: binding.revisions[criterion], row }
+    const priorCourse = courseReview(signed, intermediate, math)
+    if (!priorCourse) return []
+    const currentReview = courseReview(priorCourse, observed, physics)
+    if (!currentReview) return []
+    if (key.startsWith('de-de-gym-')) {
+      const extended = measurementEvidence(root, inputs, currentReview, physics, key.includes('physics-lk'))
+      // Verify the complete previous review, including the individual card traces,
+      // before binding the revised deck placements to the same learning path.
+      if (!extended || !decks?.profiles[key]) return []
+      const placed = courseReview(extended, observed, decks)
+      return placed ? [placed] : []
+    }
+    return [currentReview]
   })
 }
 

@@ -13,23 +13,10 @@ import {
 
 const bareGoalId = (goalId: string) => (goalId.includes(':') ? goalId.split(':', 2)[1] : goalId)
 
-export interface ComicUnitLink {
-  readonly path: string
-  readonly comicCount: number
-}
-
 export const comicPageForGoal = (goalId: string | undefined, language: string): ComicPageLink | undefined => {
   if (!goalId) return undefined
   const entry = COMICS.find((comic) => comic.goalId === bareGoalId(goalId))
   return entry ? entry.pages[language] ?? entry.pages[entry.firstLanguage] : undefined
-}
-
-export const comicUnitForGoal = (goalId: string | undefined, language: string): ComicUnitLink | undefined => {
-  if (!goalId) return undefined
-  const unit = COMIC_UNITS.find((entry) => entry.unitId === bareGoalId(goalId))
-  return unit
-    ? { path: unit.paths[language] ?? unit.paths[unit.firstLanguage], comicCount: unit.comicCount }
-    : undefined
 }
 
 export const comicCoursePathForLandscape = (landscapeId: string | undefined, language: string): string | undefined => {

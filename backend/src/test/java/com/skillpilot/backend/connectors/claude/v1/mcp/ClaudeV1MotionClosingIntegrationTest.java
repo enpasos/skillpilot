@@ -28,7 +28,7 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
     @Test
     void nationalCourseRootKeepsAnExplicitAdditionalExam() throws Exception {
         var course = new Walk("DE GK", PHYSICS, "DE", "CrossStage", "GK",
-                "physik/de-de-gym-physics-gk.view.json", "physics-motion-and-acceleration", null);
+                "physik/de-de-gym-physics-gk.view.json", "physics-motion-cart", null);
         createLearner(course, false);
         verifyCourses(course, projection());
         String root = "bf980fff-b62b-4ea4-a20d-31681a7ad785";
@@ -51,7 +51,7 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
     @ValueSource(booleans = {false, true})
     void measureExplainAndFindTheStart(boolean autoPilot) throws Exception {
         var unit = new Walk("DE Sek II", PHYSICS, "DE", "SekII", "GK+LK",
-                "physik/de-de-gym-sekii-physics-gk.view.json", "physics-motion-and-acceleration", null);
+                "physik/de-de-gym-sekii-physics-gk.view.json", "physics-motion-cart", null);
         prepareMotionWalk(unit, autoPilot);
         Object projection = projection();
         verifyCourses(unit, projection);

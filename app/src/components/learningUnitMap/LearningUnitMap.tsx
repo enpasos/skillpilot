@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowDown, ArrowRight, ArrowUpLeft, ChevronRight, Compass, Expand, FileDown,
+import { ArrowDown, ArrowRight, ArrowUpLeft, ChevronRight, CircleHelp, Compass, Expand, FileDown,
   Minus, Plus, Printer, Search, WrapText, X } from 'lucide-react'
 import { Background, BackgroundVariant, MarkerType, MiniMap, ReactFlow, ReactFlowProvider,
   getViewportForBounds, useReactFlow, useStore, type Edge, type Viewport } from '@xyflow/react'
@@ -13,19 +13,23 @@ import { focusRegionLabel, type FocusRegion } from '../goalKindMarks'
 import { MathText } from '../MathText'
 import { mapViewKey, UP_BUTTON_MARGIN, useMapNavigation } from './useMapNavigation'
 import { useMapWheel } from './useMapWheel'
-import { readMapDirection, readMapWrap, writeMapDirection, writeMapWrap } from './mapViewSettings'
+import { readMapDirection, readMapQuestion, readMapWrap, writeMapDirection, writeMapQuestion, writeMapWrap } from './mapViewSettings'
 import { layoutLearningScope, NARROW_NODE_SIZE, NODE_HEIGHT, NODE_WIDTH, restartLearningScopeLayoutWorker, type LayoutDirection,
   type LearningScopeLayout } from './layoutLearningScope'
+import type { LearningBoxSize } from './layoutTypes'
+import { boardBoxSize } from './boxSize'
 import { ElkRoutedEdge } from './ElkRoutedEdge'
 import { mapEntryPath } from './mapEntryPath'
 import { getLearningScopeRelations } from './scopeRelations'
 import { getOutsideConnections } from './outsideConnections'
 import { OutsideConnectionRails } from './OutsideConnectionRails'
+import { comicPageForGoal } from '../../utils/comicLinks'
 import './learningUnitMap.css'
 
 const nodeTypes = { learningUnit: MapNode }
 const edgeTypes = { routed: ElkRoutedEdge }
-const NODE_SIZE = { width: NODE_WIDTH, height: NODE_HEIGHT }
+const NODE_SIZE: LearningBoxSize = { width: NODE_WIDTH, height: NODE_HEIGHT, titleLines: 3 }
+const NARROW_SIZE: LearningBoxSize = { ...NARROW_NODE_SIZE, titleLines: 3 }
 type Example = { id: string; label: string }
 type MapProps = {
   fixture: LearningMapFixture
@@ -36,6 +40,8 @@ type MapProps = {
   active?: boolean
   headingMode?: 'standard' | 'context'
   rootLabel?: string
+  /** A sentence above the top level that says what the visitor sees there. */
+  rootNote?: string
   learnerProgress?: Record<string, LearningEntryProgress>
   activeGoalId?: string | null
   /** The learner's focus region of an entry (goal-marks.md, section 5); absent, the map shows no region. */
@@ -63,9 +69,11 @@ type MapProps = {
   locationBarContainer?: HTMLElement | null
 }
 
-/** The arrow of the modelled order as the board draws it: a solid line with its head. */
-const LegendArrow = () => <svg className="lum-legend-arrow" aria-hidden="true" width="26" height="10" viewBox="0 0 26 10">
-  <path d="M0 5H18" stroke="currentColor" strokeWidth="1.5" /><path d="M17 1L25 5L17 9Z" fill="currentColor" /></svg>
+/** An arrow as the board draws it: a line with its head, solid for the order, dashed for the need of the goals. */
+const LegendArrow = ({ dashed = false }: { dashed?: boolean }) => <svg className={dashed ? 'lum-legend-arrow lum-legend-arrow--derived' : 'lum-legend-arrow'}
+  aria-hidden="true" width="26" height="10" viewBox="0 0 26 10">
+  <path d="M0 5H18" stroke="currentColor" strokeWidth={dashed ? 1.2 : 1.5} {...dashed ? { strokeDasharray: '3 2.5' } : {}} />
+  <path d="M17 1L25 5L17 9Z" fill="currentColor" /></svg>
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -90,7 +98,7 @@ function useNarrowScreen() {
 }
 
 function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = false,
-  active = true, headingMode = 'standard', rootLabel,
+  active = true, headingMode = 'standard', rootLabel, rootNote,
   learnerProgress, activeGoalId, getFocusRegion, initialScopeId, command, assessmentContext, onEntrySelect, onGoalOpen,
   onSelectionChange, materialScopes, getGoalAction, onReturnToTree, onEscape, language = 'de',
   toolbar, locationBarContainer }: MapProps) {
@@ -110,12 +118,16 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   const [wrap, setWrap] = useState(readMapWrap)
   const toggleWrap = () => { writeMapWrap(!wrap); setWrap(!wrap) }
   const singleColumn = narrowScreen && direction === 'DOWN'
-  const nodeSize = narrowScreen ? NARROW_NODE_SIZE : NODE_SIZE
-  const arrangementKey = [direction, narrowScreen && 'narrow', !wrap && 'one-row'].filter(Boolean).join(':')
+  const [questionShown, setQuestionShown] = useState(readMapQuestion)
+  const toggleQuestion = () => { writeMapQuestion(!questionShown); setQuestionShown(!questionShown) }
+  // Hiding the question gives the board more space, so it is fitted anew.
+  const arrangementKey = [direction, narrowScreen && 'narrow', !wrap && 'one-row', !questionShown && 'no-question']
+    .filter(Boolean).join(':')
   /** The whole board is being put on one page: every box is drawn, without a selection. */
   const [sheet, setSheet] = useState<'file' | 'paper' | null>(null)
   const [sheetError, setSheetError] = useState(false)
-  const [layout, setLayout] = useState<{ fixture: LearningMapFixture; key: string; data: LearningScopeLayout } | null>(null)
+  const [layout, setLayout] = useState<{ fixture: LearningMapFixture; key: string; data: LearningScopeLayout; box: LearningBoxSize } | null>(null)
+  const nodeSize = layout?.box ?? (narrowScreen ? NARROW_SIZE : NODE_SIZE)
   const canvasWidth = useStore(state => state.width)
   const canvasHeight = useStore(state => state.height)
   const assessmentScope = assessmentContext?.scopeGoalId
@@ -172,7 +184,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   const currentLayout = layout?.fixture === fixture ? layout : null
   const nav = useMapNavigation(fixture, reducedMotion, currentLayout?.key ?? null,
     { direction, key: arrangementKey, columnWidth: direction === 'DOWN' ? currentLayout?.data.width : undefined,
-      wrappedWidth: wrap && currentLayout?.data.wrappable ? currentLayout.data.width : undefined }, initialScopeId, active, mapContainer, mapSurface, materialScopes, acknowledgeScopeEntry)
+      wrappedWidth: wrap && currentLayout?.data.wrappable ? currentLayout.data.width : undefined, questionRow: questionShown }, initialScopeId, active, mapContainer, mapSurface, materialScopes, acknowledgeScopeEntry)
   const { enter, goUp, goToDepth, goToScope } = nav
   const [selection, setSelection] = useState<{ scope: string; id: string } | null>(null)
   const [query, setQuery] = useState('')
@@ -198,13 +210,14 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     const timeout = window.setTimeout(() => {
       if (current) setLayoutError(language === 'en' ? 'Arranging the map is taking longer than expected.' : 'Das Anordnen der Karte dauert länger als erwartet.')
     }, 15000)
+    const box = boardBoxSize(visibleIds.map(id => fixture.entries[id].title), narrowScreen)
     void layoutLearningScope(fixture, nav.scopeId, direction,
-      { wrap, singleColumn, nodeWidth: nodeSize.width, nodeHeight: nodeSize.height }).then(data => {
-      if (current) { setLayout({ fixture, key: layoutKey, data }); setLayoutError(null) }
+      { wrap, singleColumn, nodeWidth: box.width, nodeHeight: box.height }).then(data => {
+      if (current) { setLayout({ fixture, key: layoutKey, data, box }); setLayoutError(null) }
     }).catch(() => { if (current) setLayoutError(language === 'en' ? 'The map could not be arranged.' : 'Die Karte konnte nicht angeordnet werden.') })
       .finally(() => window.clearTimeout(timeout))
     return () => { current = false; window.clearTimeout(timeout) }
-  }, [active, fixture, nav.scopeId, direction, wrap, singleColumn, nodeSize, layoutKey, layoutAttempt, language])
+  }, [active, fixture, nav.scopeId, visibleIds, direction, wrap, singleColumn, narrowScreen, layoutKey, layoutAttempt, language])
 
   const highlight = useCallback((id: string) => {
     if (!visible.has(id)) return
@@ -389,11 +402,11 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     const assessmentPeer = entry.kind === 'assessment' && inspected?.kind === 'assessment'
     // ReactFlow preserves measured handles across data updates when the fixed ELK dimensions stay set.
     return { id, type: 'learningUnit', position: activeLayout.positions[id],
-      ...nodeSize, measured: nodeSize, draggable: false, selectable: false,
+      width: nodeSize.width, height: nodeSize.height, measured: nodeSize, draggable: false, selectable: false,
       data: { entry, childCount: entry.children?.length ?? 0, contentLabel: learnerProgress ? undefined : entryContentLabel(fixture, id, language),
-        ports: activeLayout.ports[id], active: selectedId === id,
+        ports: activeLayout.ports[id], titleLines: nodeSize.titleLines, active: selectedId === id,
         progress: learnerProgress?.[id], activeLearningGoal: activeGoalId === id, focusRegion: getFocusRegion?.(id),
-        unitEntry: id === scope.orientationGoalId, language,
+        unitEntry: id === scope.orientationGoalId, language, hasComic: !!comicPageForGoal(id, language),
         related: selectedId !== id && related.has(id), muted: !!selectedId && !related.has(id) && !goalAction && !assessmentPeer,
         goalAction,
         onSelect: selectOrOpen, onOpen: open, opensGoal: !!onGoalOpen } }
@@ -478,7 +491,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   }, [active, goUp, locationBarContainer, onEscape, searchOpen, selectedId])
 
   const { belowTop } = nav
-  useMapWheel(mapSurface, active && !nav.isTransitioning, reducedMotion, belowTop && !narrowScreen ? UP_BUTTON_MARGIN : 12)
+  useMapWheel(mapSurface, active && !nav.isTransitioning, reducedMotion, nav.upButtonOverBoard && !narrowScreen ? UP_BUTTON_MARGIN : 12)
 
   useEffect(() => {
     if (!sheet || !activeLayout || !mapContainer.current) return
@@ -563,6 +576,9 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
         {headingMode === 'standard' && <div className="lum-map-summary"><h1>{scopeTitle}</h1>
           <span>{visibleIds.length} Bereiche · {activeLayout?.edges.length ?? '…'} Verbindungen</span>
         </div>}
+        {nav.scopeId === fixture.rootId && rootNote && <p className="lum-question" data-testid="learning-map-root-note">{rootNote}</p>}
+        {questionShown && scope.question && <p className={`lum-question${belowTop ? ' lum-question--below-top' : ''}`} data-testid="learning-map-question">
+          <strong>{label('Die große Frage:', 'The big question:')}</strong> <MathText text={scope.question} /></p>}
         <div ref={mapSurface} tabIndex={-1} className={`lum-flow lum-flow--${nav.phase}`}
           // A Shift double-click leads out of the level; its clicks neither select nor open the box below them.
           onClickCapture={event => { if (event.shiftKey) event.stopPropagation() }} onDoubleClickCapture={event => {
@@ -582,7 +598,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
             proOptions={{ hideAttribution: true }} preventScrolling>
             <Background variant={BackgroundVariant.Dots} gap={24} size={0.65} color="var(--lum-dots)" />
           </ReactFlow>
-          {outside && railAnchor && <OutsideConnectionRails key={selectedId} connections={outside} anchor={narrowScreen ? null : railAnchor}
+          {outside && railAnchor && <OutsideConnectionRails key={selectedId} connections={outside} anchor={narrowScreen ? null : { x: railAnchor.x, y: railAnchor.y + nodeSize.height / 2 }}
             learnerProgress={learnerProgress} activeGoalId={activeGoalId} getFocusRegion={getFocusRegion} language={language} onJump={jumpTo} />}
         </div>
         {layoutError && <div className="lum-layout-error" role="alert" data-testid="learner-map-layout-error"><p>{layoutError}</p>
@@ -610,6 +626,9 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
                 : label('Diese Karte braucht keinen Umbruch', 'This map needs no wrapping')
                 : wrap ? label('Umbruch ausschalten: alles in einer Zeile', 'Turn wrapping off: everything in one row')
                   : label('Umbruch einschalten: in mehreren Zeilen', 'Turn wrapping on: several rows')}><WrapText size={16} /></button>}
+            {scope.question && <button type="button" data-testid="learning-map-question-switch" aria-pressed={questionShown} onClick={toggleQuestion}
+              aria-label={label('Große Frage zeigen', 'Show the big question')}
+              title={questionShown ? label('Große Frage ausblenden', 'Hide the big question') : label('Große Frage zeigen', 'Show the big question')}><CircleHelp size={16} /></button>}
             <span className="lum-control-divider" />
             <button type="button" data-testid="learning-map-save" disabled={!activeLayout || !!sheet} onClick={() => setSheet('file')}
               aria-label={label('Ganze Karte als PDF speichern', 'Save the whole map as a PDF')} title={label('Ganze Karte als PDF speichern', 'Save the whole map as a PDF')}><FileDown size={16} /></button>
@@ -627,7 +646,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
                   <LegendArrow />{label('erklärte Reihenfolge', 'declared order')}</span>}
               {dashedRelations && <span title={label('Lernziele am Ende des Pfeils brauchen Lernziele an seinem Anfang. Zwischen zwei Einheiten ist dafür noch keine Reihenfolge erklärt.',
                 'Goals at the end of the arrow need goals at its start. Between two units, no order has been declared for this yet.')}>
-                <i className="lum-legend-line lum-legend-line--derived" />{label('Bedarf der Lernziele', 'need of the goals')}</span>}
+                <LegendArrow dashed />{label('Bedarf der Lernziele', 'need of the goals')}</span>}
               {backwardCount > 0 && <span className="lum-legend-backward" title={label('Früheres braucht Späteres: Ein Ziel braucht ein Ziel aus einer Einheit, die nach seiner eigenen Einheit kommt.', 'Earlier needs later: a goal needs a goal from a unit that comes after its own unit.')}>
                 <i className="lum-legend-line lum-legend-line--backward" />{backwardCount} {label(backwardCount === 1 ? 'Rückgriff' : 'Rückgriffe', backwardCount === 1 ? 'backward dependency' : 'backward dependencies')}</span>}
             </span>}

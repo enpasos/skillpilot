@@ -44,6 +44,15 @@ Two tools run this against a live origin:
   policy) as developer instructions. The plugin is not installed in the CLI,
   so the loading of the skill by a host is not exercised.
 - The model is the CLI's default model.
+- Since Codex CLI 0.179 (VS Code extension 26.1215, December 2026) the model
+  can call tools through the CLI's code mode: an `exec` item of the host wraps
+  the coach calls. On 21 December 2026 this happened in the first turn of
+  every positive case; the later turns called the coach directly. The case
+  runner counts these items as the host's transport and judges the coach
+  calls inside them; shell and the other exec tools stay disabled and the
+  sandbox read-only. The code mode host cannot be switched off: with
+  `--disable code_mode_host` the CLI makes no tool call at all (tried on
+  21 December 2026).
 - This is a model replay against production (layer 3 in section 6 of the
   [submission dossier](../deploy/openai-plugin-v1-submission.en.md)), not the
   acceptance in the real ChatGPT client (layer 4).
@@ -65,6 +74,14 @@ The page shows the button "Authorize app". Afterwards
 shows `OAuth` for `skillpilot-coach`. The way back is the same command with
 `mcp logout skillpilot-coach`. The address is given with `-c` only, so the
 user's Codex configuration file is not changed.
+
+Until production carries the fix of the
+[native consent page](../deploy/openai-native-cimd.md#consent-page-in-the-browser)
+of 21 December 2026, Chrome and Edge stop after "Authorize app" without
+reaching the CLI. The server has already stored the consent then, so a second
+click shows Spring Boot's Whitelabel page with status 400. The command ends
+with "deadline has elapsed". Started again, it signs in within seconds without
+a page, because the consent is stored.
 
 The case runner takes the coach address from the checked ZIP; for the
 current plugin it is the address above.
@@ -180,10 +197,12 @@ Case runner on the console:
 
 - one line per model turn, for example
   `P3 switch: get_skillpilot_context, set_skillpilot_active_goal`; a `!` after
-  a tool marks a call that did not succeed, `ERROR` a turn that failed;
+  a tool marks a call that did not succeed, `ERROR` a turn that failed; the
+  `exec` items of the code mode host are not listed;
 - one line per case, for example `P3 PASSED  cleanup: deleted`, with
   ` (order differs from the case file)` where it applies and the findings of
-  a failed case below it;
+  a failed case below it; a call that did not succeed names the first text
+  the host or the server gave for it;
 - `ALL CASES PASSED` or `SOME CASES FAILED` at the end. The exit code is 0
   only when every case passed.
 
@@ -204,9 +223,10 @@ coach tools were called exactly in one of the orders the case file lists.
   order), `expectedOrder`, `stateBefore` and `stateAfter` (the sample as the
   review page reads it), `cleanup` (`deleted`, `not needed`, `INCOMPLETE`),
   `cliSession` (`removed`, `not created`, `NOT REMOVED`), `seconds` and
-  `turns`. A turn holds its tool calls (tool, server, status, failure,
-  argument names), the coach's reply, an error and the token usage, or the
-  reason it was skipped.
+  `turns`. A turn holds its tool calls (tool, server, status, failure, the
+  reason of a failure, argument names), `codeModeExecs` (the number of `exec`
+  items of the code mode host), the coach's reply, an error and the token
+  usage, or the reason it was skipped.
 
 Beside the report, `<case>-<NN>-<turn>.jsonl` holds the CLI's JSON events of
 each turn, redacted.
@@ -257,6 +277,31 @@ right value and went on through the exam, its grading and the save. Played
 again alone, P4 passed in the tool order of the case file. A call marked `!`
 therefore needs a look at its arguments in the turn's `.jsonl` before it
 counts against the coach or the server.
+
+## Results of 21 December 2026
+
+Production commit `dfa23e03d54f` (its `version.json` reports `"dirty": true`),
+the same submission ZIP as on 9 December 2026 rebuilt byte for byte (SHA-256
+`2c55fa8d9aff4d3a8d974027f24622e46c829eef80f668598e7cfdf9f998a08c`), Codex
+CLI 0.179.0-alpha.5.1 with `COACH_REASONING_EFFORT=medium`:
+
+- the sample check passed for P1 to P5 (174 requests);
+- the case runner of that day reported all five positive cases as failed:
+  every `exec` item of the new code mode counted as a call outside the coach
+  connection. Apart from these items every required coach tool was called
+  and succeeded, no forbidden tool was called, N1 to N3 called no tool and
+  passed, every sample was deleted and every CLI session removed. P2, P3 and
+  P4 kept the tool order of the case file;
+- in P1, P2 and P5 the first context read of a later turn carried no
+  `learningSessionId`; the server refused it by the tool's input schema
+  (`required property 'learningSessionId' not found`) and the model read
+  again with the value in the same turn. P1 also rendered the image of the
+  next goal after the save.
+
+With the runner that counts the `exec` items as transport, P2 and P4 passed
+the same day in the tool order of the case file (`codeModeExecs` 6 and 5, all
+in the first turn); P2 read every context with its `learningSessionId` this
+time.
 
 ## Related documents
 

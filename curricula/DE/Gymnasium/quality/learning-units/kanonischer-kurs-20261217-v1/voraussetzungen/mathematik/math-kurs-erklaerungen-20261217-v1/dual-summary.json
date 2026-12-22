@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:6e231147cc367f95044a6f8e40fca33c8dca7fa9743fa10b75e407df07b821d2",
+  "reviewInputFingerprint": "sha256:f9fe5aa6da5202256f8d1c375d86dc44f3d15e9a67faec9e98c4199a49dd9b98",
+  "goalCount": 2,
+  "rounds": {
+    "first": {
+      "campaignId": "math-kurs-erklaerungen-20261217-v1-a",
+      "roundId": "math-kurs-erklaerungen-20261217-v1-first-pass-a",
+      "independenceGroupId": "math-kurs-erklaerungen-20261217-v1-independent-a",
+      "runIds": [
+        "math-kurs-erklaerungen-20261217-v1-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-kurs-erklaerungen-20261217-v1-b",
+      "roundId": "math-kurs-erklaerungen-20261217-v1-first-pass-b",
+      "independenceGroupId": "math-kurs-erklaerungen-20261217-v1-independent-b",
+      "runIds": [
+        "math-kurs-erklaerungen-20261217-v1-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI Codex::GPT-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 2,
+    "unavailable": 0,
+    "requiresSynthesis": 2
+  },
+  "goals": [
+    {
+      "goalId": "f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+      "firstRecordId": "math-kurs-erklaerungen-20261217-v1-first-pass-a.batch-001-codex-f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+      "secondRecordId": "math-kurs-erklaerungen-20261217-v1-first-pass-b.batch-001-codex-f4df008d-fcd4-5ba3-821b-2ee8bd8a1180",
+      "firstRunId": "math-kurs-erklaerungen-20261217-v1-first-pass-a.batch-001-codex",
+      "secondRunId": "math-kurs-erklaerungen-20261217-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "c72a8032-71f6-56ed-a896-06ae435ff2ec",
+      "firstRecordId": "math-kurs-erklaerungen-20261217-v1-first-pass-a.batch-001-codex-c72a8032-71f6-56ed-a896-06ae435ff2ec",
+      "secondRecordId": "math-kurs-erklaerungen-20261217-v1-first-pass-b.batch-001-codex-c72a8032-71f6-56ed-a896-06ae435ff2ec",
+      "firstRunId": "math-kurs-erklaerungen-20261217-v1-first-pass-a.batch-001-codex",
+      "secondRunId": "math-kurs-erklaerungen-20261217-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

@@ -44,8 +44,8 @@
     },
     {
       "id": "math_stoch_c04",
-      "front": "Expected value $E(X)$ of a random variable",
-      "back": "Sum of products of value and probability.\n\n$\\mu = \\sum x_i \\cdot P(X=x_i)$",
+      "front": "The possible values of a random variable $X$ are $x_1,\\ldots,x_n$. How do you calculate its expected value from these values and their probabilities?",
+      "back": "$\\mu = \\sum_{i=1}^{n} x_i \\cdot P(X=x_i)$\n\nThe summation sign $\\sum$ tells you to use each index $i$ from $1$ to $n$ in turn. Multiply each value by its probability and add all the products.",
       "originGoalIds": [
         "6053aeda-84f7-4c2c-98d7-1753a7e26dcc"
       ],
@@ -70,7 +70,7 @@
     },
     {
       "id": "math_stoch_c06",
-      "front": "Bernoulli formula (binomial distribution)",
+      "front": "What formula gives the probability of exactly $k$ successes in $n$ independent trials with the same success probability $0 < p < 1$?",
       "back": "$P(X=k) = \\binom{n}{k} \\cdot p^k \\cdot (1-p)^{n-k}$",
       "originGoalIds": [
         "837b015a-c2a2-5f31-831c-ae16ee2ee6ce"
@@ -154,6 +154,45 @@
         "677be619-5f0a-59bf-9730-0071c7d3f150"
       ],
       "category": "Tests",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c13",
+      "front": "The random variable $X$ has possible values $x_1,\\ldots,x_n$ and expected value $\\mu$. How do you calculate its variance and standard deviation?",
+      "back": "Multiply each squared deviation from the mean by the corresponding probability and add the products.\n\n$\\operatorname{Var}(X)=\\sum_{i=1}^{n}(x_i-\\mu)^2\\cdot P(X=x_i)$\n\n$\\sigma=\\sqrt{\\operatorname{Var}(X)}$",
+      "originGoalIds": [
+        "6053aeda-84f7-4c2c-98d7-1753a7e26dcc"
+      ],
+      "category": "Measures",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c14",
+      "front": "At a junction you record which of 18 cyclists turn left. When can you model these observations as a sequence of Bernoulli trials?",
+      "back": "The number of trials is fixed in advance, here $n=18$. Each cyclist either turns left or does not. The trials are independent and the probability $p$ of turning left is the same in each trial.",
+      "originGoalIds": [
+        "e495fa38-b198-5280-a405-9e41cafd6d17"
+      ],
+      "category": "Distributions",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c15",
+      "front": "In a quiz with 24 questions, $X$ counts the correct answers. A table gives $F(k)=P(X\\le k)$. How do you find the probability of at least 14 correct answers?",
+      "back": "$1-F(13)$. A score of 14 is included. Subtract only the probability of 0 to 13 correct answers from one.\n\nSince $X$ takes only integer values, for any integer $k$ we have $P(X\\ge k)=1-F(k-1)$.",
+      "originGoalIds": [
+        "aa00edfa-cf8d-500e-994f-7e33a5ebd045"
+      ],
+      "category": "Distributions",
       "tags": [
         "GK",
         "LK"

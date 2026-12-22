@@ -1886,12 +1886,14 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(previousMastery);
         assertThat(receipt.at("/continuation/consentRequired").asBoolean()).isTrue();
         JsonNode afterRecall = receipt.required("context");
-        // In the Hessian LK unit the explicit placement of average force precedes conservation.
-        // The signed momentum goal needed for both was the only choice after the opening.
+        // In this unit, signed momentum now opens impulse independently of conservation.
+        // The card checks signed momentum alone. Impulse remains a next choice.
+        String impulseId = "e790de73-f8e5-4027-bc05-9f12a0e8c9cb";
+        assertThat(previousMastery).containsEntry(MOMENTUM_ID, 1.0).doesNotContainKey(impulseId);
         assertThat(afterRecall.path("options").findValuesAsText("label")).containsExactly(
-                "Mittlere resultierende Kraft aus der Impulsänderung bestimmen", "Impulserhaltung");
+                "Mittlere resultierende Kraft aus der Impulsänderung bestimmen", "Impulserhaltung", "Kraftstoß");
         assertThat(afterRecall.path("options").findValuesAsText("id")).containsExactly(
-                "ecbaa101-cb10-5da3-9368-ae40ff587d74", "839ecc8f-3a60-418b-bc92-64bfeef33824");
+                "ecbaa101-cb10-5da3-9368-ae40ff587d74", "839ecc8f-3a60-418b-bc92-64bfeef33824", impulseId);
         assertThat(afterRecall.path("options").findValuesAsText("id"))
                 .isEqualTo(afterPractice.path("options").findValuesAsText("id"));
         assertThat(afterRecall.at("/cardStep/boxCards").asInt()).isZero();
@@ -2001,7 +2003,20 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         String session = sample.startLearning();
         JsonNode before = readReviewStartContext(token, session);
         assertThat(before.hasNonNull("activeGoal")).isFalse();
+        // The live E.1 offer includes rational expressions once. Unlike the historical
+        // replay, it has no notation preparation (9278bc5e) because its last Hessian
+        // LK consumer, "Begriffe präzise verwenden" (4a53a441), now requires 50b9426f.
         assertThat(before.required("frontier")).hasSize(9);
+        assertThat(before.required("frontier").findValuesAsText("goalId")).containsExactlyInAnyOrder(
+                "80c232f1-8f72-5829-9dbe-5a610ccab3be",
+                "2bb4bb91-7929-483a-b735-44275f6b5cdc",
+                "c420e0be-1e74-4050-834c-d8da7f41095a",
+                "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+                "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+                "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+                "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+                "8dd9f210-2683-5902-acab-e3be22725232",
+                "4ac925cf-3862-4810-be2a-d92efff7d735");
         Map<String, Double> mastery = learnerService.getMastery(sample.learnerId());
         assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId())).isEmpty();
 
@@ -2061,7 +2076,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
     void codexAlgebraU1ExamFeedback(boolean autoPilot) throws Exception {
         final String course = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
         final String exam = "630c42c7-64d5-56eb-9f17-3071cc31cdb9";
-        final String title = "Abschlussaufgabe 2 · Was die Elimination zeigt";
+        final String title = "Abschlussaufgabe · Was die Elimination zeigt";
         assertThat(System.getenv("CI")).isNullOrEmpty();
         Learner learner = learnerRepository.findById(PERMANENT_SKILLPILOT_ID).orElseThrow();
         learner.setSelectedCurriculum(course);

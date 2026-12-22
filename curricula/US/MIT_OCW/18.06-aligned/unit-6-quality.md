@@ -1,8 +1,12 @@
 # U6 quality card · Independence, basis, dimension and the four subspaces
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 The 13 December edition revises both closing papers, the prerequisites at first use and the German and English lessons. Both papers still require 17/20. Learners now have to justify their selected original columns and establish the solvability equivalence using their own elimination matrix. The historical trials below document the 29 November edition. [Current U6 evidence](reviews/understanding/u6-synthesis.md)
 
 > Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+
+> Rescoring, 19 December 2026. Both closing papers keep their task texts, 20 points and pass mark 17, and their worked solutions open with the grading principle of the whole course. Points moved into the steps that only the goal of each indispensable performance earns. The four-subspaces paper scores the column basis of $C(A)$ in a step of its own, `four-colbasis`, accepts rank and nullity for the dimension of $N(A)$ and solving for the weights of the rows of $R$ for $t$, and joins two pairs of small steps. The independence paper accepts the reason from dimension for four vectors of $\mathbf{R}^3$, the dimension theorem for the bases of $\mathbf{P}$, and the rank or a general proof with a free variable in the dimension questions; a column choice of $B$ without its proof earns at most 0.25. Left out with the steps that a learner without the goal can still earn, every indispensable performance of both papers now stops at 16.75 / 17. The five points per goal described below belong to the edition of 29 November. [Scoring review, 19 December 2026](reviews/assessment-omissions.md#u6-rescoring--19-december-2026)
 
 | Question | State on 29 November 2026 |
 |---|---|

@@ -1,8 +1,70 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 17. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
+**Stand vom 20. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
+
+## 20. Dezember 2026 – Wann ist die Aufgabe der Gärtnerei abgeschlossen?
+
+Wer die nötige Zahl der Versuche bestimmt und die Abschlussaufgabe löst, kann den Baustein in Q2 abschließen. Die Abituraufgabe D1 greift das später in Q4 wieder auf. Im simulierten Coach-Chat gelang der Übergang in GK und LK jeweils mit und ohne AutoPilot. Alte Pläne behalten D1, begonnene Prüfungen lassen sich fortsetzen.
+
+**Keine neue Abnahme.** Der Sprint steht bei drei von fünf Bausteinen. Als Nächstes muss der Coach die allgemeine Streuung vor ihrer Anwendung auf Binomialverteilungen anbieten.
+
+## 19. Dezember 2026 – Wo übe ich die Karten zur Fahrt?
+
+**Sieben Stapel haben einen genaueren Platz.** Ohne Landeswahl finden Lernende die Karten zur Vorhersage und zur Beschleunigung direkt in den jeweiligen Bausteinen von E1. Die Karten zur Ladung aus Strommessungen liegen in Q1, weil sie zwei Bausteine verbinden. In Mathematik liegen die Karten zu komplexen Zahlen beim zugehörigen Thema im LK.
+
+**Gespeicherte Pläne behalten ihren Umfang.** Wer sich bereits auf den ersten von zwei Prüfungsterminen vorbereitet, setzt diese Arbeit nach dem Umzug der Stapel fort. Bei einer neuen Auswahl von E1 kommen die beiden Stapel hinzu.
+
+**Kein weiterer Baustein ist abgenommen.** Stapel mit Karten aus verschiedenen Halbjahren bleiben vorerst an der Schulstufe. Vor einer Aufteilung müssen wir für jede Karte den bisherigen Lernstand und den nächsten Übungstermin erhalten.
+
+## 19. Dezember 2026 – Wann ist die Fehlerquote zu hoch?
+
+**Zwei Aufgaben korrigiert, kein weiterer Baustein abgenommen.** Lernende bestimmen, ab wie vielen defekten Sensoren sie die Herstellerangabe verwerfen. Die Musterlösung hält die vereinbarte Fehlergrenze von fünf Prozent ein. Bei der Anrufaufgabe ist klar, wann die Unabhängigkeit der Zeitintervalle vorausgesetzt wird.
+
+**Offen bleibt die Anrechnung.** Die Anrufaufgabe bescheinigt zum Beispiel noch die Planung einer Erhebung, obwohl die Daten vorgegeben sind. Die [Korrekturen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261219-statistics-v1/README.md) lassen die früheren Ergebnisse bestehen.
+
+## 19. Dezember 2026 – Welche Treffer zählen mit?
+
+**Kein weiterer Baustein ist abgenommen.** Im Sprint zählen weiter drei von fünf. Für zwei Bausteine steht die Entscheidung zum begründeten Verzicht auf Lernkarten aus.
+
+**Was können Lernende jetzt üben?** Ein Münzbeispiel im Chat zeigt, wie man am Rechner „genau zwei“ und „höchstens zwei“ unterscheidet. Zwei unabhängige KI-Prüfer übertrugen das Verfahren auf die Theaterprobe und auf neue Zahlen. Die [Bewertungsprüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md) bestätigt für alle fünf Aufgaben, dass jede Kernleistung zum Bestehen nötig ist.
+
+**Wo stockt der Weg?** AutoPilot greift der Erklärung der Streuung vor. Eine Abituraufgabe aus Q4 hält den Abschluss zur Versuchszahl in Q2 offen.
+
+## 18. Dezember 2026 – Vom Losgewinn zur Zahl der Versuche
+
+**Drei Bausteine zählen im Sprint.** Für den Vergleich von Spielen, die Binomialformel und Trefferbereiche liegen Aufgaben, Übungen, Karten und eine unabhängige Abnahme vor. Die [fachliche Prüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md) bestätigt auch Gewinnverteilung und Versuchszahl. Bei beiden ist der Verzicht auf Lernkarten begründet. Der Gesamtblick verlangt bislang mindestens eine Karte je Baustein.
+
+**Was können Lernende zeigen?** Sie erklären, warum ein Spiel mit kleinerer Verlustchance stärker schwanken kann. Sie begründen, warum für mindestens drei Keimlinge mit 90 Prozent Sicherheit 18 Samen reichen und 17 zu wenig sind.
+
+**Wo stockt der Weg?** Nach der bestandenen Aufgabe zur Versuchszahl steht der Baustein bei zwei von drei Zielen. Die Lernansicht zählt schon in Q2 eine Abituraufgabe aus Q4 mit. Im lokalen Chatversuch mit dem ganzen Ordner „Gewinne und Trefferzahlen“ verlangt AutoPilot in beiden Kursen die Standardabweichung bei Trefferzahlen, bevor ihre Bedeutung geklärt ist. Bei gemeinsamer Auswahl beider Schulstufen zeigt die Lernkarte noch eine leere Übung zur Binomialformel.
+
+## 18. Dezember 2026 – Physik ohne Land
+
+**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 503 Fachziele in 215 Bausteinen. Acht weitere Ziele sind vorgeschlagen.
+
+**Was können Lernende jetzt zeigen?** Die [33 neuen Abschlussaufgaben](merkliste.md#physik-pruefungswege) schließen die Prüfungslücken für 60 Lernziele. Am Modellauge ermitteln Lernende aus Messwerten, wo ein scharfes Bild entsteht. In der LK-Erweiterung erklären sie, wie ein Dipol dauerhaft Radiowellen aussendet.
+
+**Wo stockt der Weg?** Im GK passen zwei bisherige Abiturvorschläge in Q4. Alle acht LK-Vorschläge verlangen laut Katalog Erweiterungen. Die [Einzelprüfung](merkliste.md) zeigt auch falsch zugeordnete Voraussetzungen.
+
+## 17. Dezember 2026 – Mathematik ohne Land
+
+**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 814 Fachziele in 283 geplanten Bausteinen. Alte Lernpläne behalten ihre bisherigen Ziele.
+
+**Was können Lernende jetzt zeigen?** In der [LK-Erweiterung zur harmonischen Reihe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-harmonic-steps-20261217-v1/assessment.md) beweisen sie, warum ein Punkt mit immer kleineren Schritten jede feste Marke überschreitet. Sie geben eine Schrittzahl an, die mehr als 50 Meter garantiert, und prüfen die Begründung zu einer zweiten Bewegung.
+
+**Wo stockt der Weg?** Dem Schätzen eines Anteils aus einer Stichprobe fehlt noch das eigene Lernziel. Wer direkt in die Oberstufe einsteigt, bekommt unter Umständen beide Einführungen angeboten. Die [Merkliste](merkliste.md) beschreibt den betroffenen Einstieg.
+
+## 17. Dezember 2026 – Wann soll der Blitz die Solarzelle treffen?
+
+**Neu abgenommen nach M9** ist noch kein Baustein. Für die einzelnen Bausteine steht die unabhängige Prüfung im neuen Zuschnitt aus.
+
+**Was können Lernende zeigen?** Am Stromverlauf unterscheiden sie die schnellste Zunahme von der größten Ladung. Sie verbinden das Ergebnis mit der Bewegung der Zelle und bestimmen selbst, wie weit sie den Startort verschieben müssen.
+
+**Wo kann der Weg stocken?** Ein Strommessgerät zeigt, wie schnell sich die Ladung ändert. Die [Laboraufgabe](weg-a-aenderung-und-bestand.md) verlangt auch das Vorzeichen, die Anfangsladung und eine begründete Aussage zur Messlücke. Wer den Strom am Ende der Messung mit null gleichsetzt, unterschätzt die Anfangsladung.
+
+**Was ist belegt?** Zehn Matheaufgaben und zwei Physikaufgaben führen zur [unbekannten Anwendung](weg-a-lichtblitz.md). Im LK kommt die Differenzialgleichung der Entladung dazu. Eine unabhängige KI löste die Aufgabe mit dem Vorwissen des reinen Physikkurses. Die [Simulation im Coach-Chat](https://github.com/enpasos/skillpilot/actions/runs/49976689524/job/154047780995) gelang im gemeinsamen Grundkurs ohne Land mit und ohne AutoPilot, einschließlich Karten, Pause und Fortsetzung. Die Erprobung mit einer erwachsenen Person ist offen.
 
 ## 17. Dezember 2026 – Wo muss die Kamera starten?
 

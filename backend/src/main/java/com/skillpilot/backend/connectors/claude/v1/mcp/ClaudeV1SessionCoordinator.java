@@ -147,6 +147,7 @@ public class ClaudeV1SessionCoordinator {
     private final ObjectMapper canonicalObjectMapper;
     private final ClaudeV1CompletionContractRegistry completionContract;
     private final ClaudeV1CapabilityService capabilities;
+    private final com.skillpilot.backend.service.LearnerService learnerService;
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private CompletionTelemetry completionTelemetry = CompletionTelemetry.noop();
 
@@ -158,8 +159,10 @@ public class ClaudeV1SessionCoordinator {
             ClaudeV1Properties properties,
             ObjectMapper objectMapper,
             ClaudeV1CompletionContractRegistry completionContract,
-            ClaudeV1CapabilityService capabilities) {
+            ClaudeV1CapabilityService capabilities,
+            com.skillpilot.backend.service.LearnerService learnerService) {
         this.learners = Objects.requireNonNull(learners, "learners");
+        this.learnerService = Objects.requireNonNull(learnerService, "learnerService");
         this.sessions = Objects.requireNonNull(sessions, "sessions");
         this.idempotency = Objects.requireNonNull(idempotency, "idempotency");
         this.tokenCodec = Objects.requireNonNull(tokenCodec, "tokenCodec");
@@ -174,6 +177,17 @@ public class ClaudeV1SessionCoordinator {
     @Transactional
     public <T> Outcome<T> read(String learningSessionId, Function<ReadContext, T> operation) {
         return readInternal(learningSessionId, operation, false, null);
+    }
+
+    private String supersededOwnerGeneration(LockedSession locked) {
+        return learnerService.supersededDirectAssessmentGeneration(locked.learner(), "claude",
+                locked.tokenHash(), locked.session().expiresAt(), completionContract.availableGeneration());
+    }
+
+    private boolean mayRenewOwnerReceipt(LockedSession locked) {
+        String stamp = locked.session().completionContract();
+        return stamp != null && stamp.startsWith("confirmed:") && !completionContract.isConfirmed(stamp)
+                && completionContract.matchesEarlierConfirmation(stamp, supersededOwnerGeneration(locked));
     }
 
     /** Only the context endpoint can expose the technical receipt while the profile route is paused. */
@@ -209,6 +223,7 @@ public class ClaudeV1SessionCoordinator {
                         CompletionNavigationPolicy.ownsNavigation(learner)
                                 && !completionContract.isConfirmed(locked.session().completionContract()),
                         completionContract.isPending(locked.session().completionContract())
+                                || allowContractOffer && mayRenewOwnerReceipt(locked)
                                 ? completionContract.bindingDigest() : null)));
         if (renderedGoalId != null) {
             sessions.updateLastRenderedGoalId(locked.tokenHash(), renderedGoalId);
@@ -222,12 +237,14 @@ public class ClaudeV1SessionCoordinator {
     public Outcome<Map<String, Object>> confirmCompletionContract(String learningSessionId, String receiptCapability) {
         LockedSession locked = requireCurrentSession(learningSessionId);
         String stamp = locked.session().completionContract();
-        if (!completionContract.isPending(stamp) && !completionContract.isConfirmed(stamp)) {
+        // Repeat the exact ownership and generation checks under the same row locks as confirmation.
+        boolean renew = mayRenewOwnerReceipt(locked);
+        if (!renew && !completionContract.isPending(stamp) && !completionContract.isConfirmed(stamp)) {
             throw new CompletionContractException();
         }
         capabilities.verifyCompletionContractCapability(receiptCapability, learningSessionId,
                 completionContract.bindingDigest());
-        if (completionContract.isPending(stamp)) {
+        if (renew || completionContract.isPending(stamp)) {
             sessions.updateCompletionContract(locked.tokenHash(), completionContract.confirmedStamp());
         }
         long revision = locked.learner().getCoachStateRevision();
@@ -273,6 +290,11 @@ public class ClaudeV1SessionCoordinator {
         Optional<ClaudeV1IdempotencyRecord> existing =
                 idempotency.findLive(tokenHash, clientRequestId, now);
         if (existing.isPresent()) {
+            // Technical confirmation never advances learner revision. While the old direct
+            // attempt is still bound, even an exact match may carry the old live exam response.
+            if (!learnerService.permitsDirectAssessmentReplay(learner, completionContract.availableGeneration())) {
+                throw new CompletionContractException();
+            }
             ClaudeV1IdempotencyRecord record = existing.get();
             if (!toolName.equals(record.toolName()) || !record.requestHash().equals(requestHash)) {
                 throw new IdempotencyConflictException();

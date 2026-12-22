@@ -3,7 +3,6 @@ import { ChevronRight } from 'lucide-react'
 import { useStore } from '@xyflow/react'
 import type { LearningEntryProgress } from './types'
 import { bundleOutsideConnections, type OutsideConnection, type OutsideConnections } from './outsideConnections'
-import { NODE_HEIGHT } from './layoutLearningScope'
 import { entryMark, plainMapTitle } from './presentation'
 import { GoalMark } from '../GoalMark'
 import { focusRegionLabel, type FocusRegion } from '../goalKindMarks'
@@ -12,7 +11,7 @@ import { MathText } from '../MathText'
 type Side = 'needs' | 'neededBy'
 type RailProps = {
   connections: OutsideConnections
-  /** Board position of the selected goal; without it (phone width) the rails are two rows above the footer. */
+  /** Middle of the selected goal's left edge on the board; without it (phone width) the rails are two rows above the footer. */
   anchor: { x: number; y: number } | null
   learnerProgress?: Record<string, LearningEntryProgress>
   activeGoalId?: string | null
@@ -27,7 +26,7 @@ export function OutsideConnectionRails({ connections, anchor, ...props }: RailPr
   // At the left and right edge of the board, level with the selected box, so that its neighbours on the board stay free.
   const [, y, zoom] = useStore(state => state.transform)
   const height = useStore(state => state.height)
-  const top = anchor && height ? Math.max(8, Math.min((anchor.y + NODE_HEIGHT / 2) * zoom + y - 40, height - 120)) : null
+  const top = anchor && height ? Math.max(8, Math.min(anchor.y * zoom + y - 40, height - 120)) : null
   const style = (side: Side): CSSProperties | undefined => top === null ? undefined
     : { top, maxHeight: height - top - 8, [side === 'needs' ? 'left' : 'right']: 8 }
   return <div className={`lum-connections${anchor ? '' : ' lum-connections--rows'}`} data-testid="learning-map-connections">

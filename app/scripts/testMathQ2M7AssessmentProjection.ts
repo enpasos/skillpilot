@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import type { SkillLandscape } from '../src/landscapeTypes'
+import { checkAuthoredAssessment, checkAuthoredBlocks } from './lib/authoredAssessmentReview'
 import { collectCompositionProjectionRoleGoalIds } from '../src/utils/authoring/compositionViewAuthoring'
 import { loadGoalBookBuildInputs } from './goalBookModel'
 import { loadVerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
@@ -23,14 +25,58 @@ const pageScopes = (page: { applicability?: Array<{ jurisdiction: string; scopes
     .map((scope) => scopeKey({ jurisdiction, ...scope }))),
 )
 
-const canonical = JSON.parse(readFileSync(canonicalPath, 'utf8')) as { goals: Array<{
-  id: string
-  shortKey?: string
-  tags?: string[]
-  requires?: string[]
-  examData?: { coveredGoalIds?: string[] }
-  extendedData?: { applicabilityFromRequires?: boolean; applicabilityMappingInheritance?: string }
-}> }
+const canonical: SkillLandscape = JSON.parse(readFileSync(canonicalPath, 'utf8'))
+
+// The harmonic series has a separate closing assessment outside the Q2 set.
+checkAuthoredAssessment(root, canonical, {
+  goalId: '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3',
+  skillId: '565fcd3f-52cd-5402-a0ac-a1069ed9c598',
+  parentId: 'c01b1ce9-a667-4a46-b251-ec33ae602b15',
+  source: 'assessments/mathematik/harmonic-steps-20261217-v1/author-assessment.json',
+  review: 'quality/learning-units/math-harmonic-steps-20261217-v1/',
+  material: 'materials/mathematik/harmonic-steps.json',
+  steps: [['A1', 4], ['A2', 4], ['B', 4]],
+  passingPoints: 10,
+})
+
+// Path B uses the common course's own closing tasks. The previous Q2 series below remains intact.
+const course = JSON.parse(readFileSync(resolve(root, 'scripts/config/canonical-course-mathematik.json'), 'utf8'))
+checkAuthoredBlocks(root, canonical, course.blocks, {
+  parentId: 'c01b1ce9-a667-4a46-b251-ec33ae602b15',
+  review: 'quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/',
+  material: 'materials/mathematik/winnings-and-success-counts.json',
+  steps: [['A1', 4], ['A2', 4], ['A3', 4], ['B', 4], ['C', 4]],
+  passingPoints: 17,
+  tasks: [
+    {
+      blockId: '4c5ee925-1b2c-5301-b852-9ab30f86fc46', goalId: '4d6094ba-128d-52c8-933a-198557bd9652',
+      source: 'assessments/mathematik/harbour-raffle-20261218-v5/author-assessment.json',
+      preparations: [
+        'ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c', // observations and model
+        '2a1158e5-d4ca-51d4-860c-f43bd5a86836', // paths
+        'ee48e811-4c9c-5080-9836-8403fc9f0810', // products of fractions
+      ],
+    },
+    {
+      blockId: 'daa79c05-c226-5a30-bb36-e3cb29e738b5', goalId: 'bb6ff941-f449-560d-a15e-a5e11d0d67ee',
+      source: 'assessments/mathematik/game-spread-20261218-v9/author-assessment.json',
+    },
+    {
+      blockId: '46414402-7476-5573-aeee-0210944b58b5', goalId: '0bec15f2-3120-57c7-bc57-b92127998c35',
+      source: 'assessments/mathematik/colour-patterns-20261218-v5/author-assessment.json',
+    },
+    {
+      blockId: '5061ee84-ccf0-5b9d-a255-1717bc4f9b9e', goalId: 'da541e89-01bf-5d65-895d-c1bb86793e1f',
+      source: 'assessments/mathematik/late-packets-20261218-v7/author-assessment.json',
+      preparations: ['71d1fd4d-8471-5f25-94a0-4c531a74783c'], // disjoint events in part C
+    },
+    {
+      blockId: '3b2c7b6c-e463-5ef2-9c33-a2b8f991146f', goalId: 'eabc6f4d-f079-54f8-a278-0abda01247f8',
+      source: 'assessments/mathematik/seedling-trays-20261218-v7/author-assessment.json',
+    },
+  ],
+})
+
 const byId = new Map(canonical.goals.map((goal) => [goal.id, goal]))
 const exams = canonical.goals.filter((goal) => goal.shortKey?.startsWith('canonical_math_sek2_q2_m7_route_'))
 assert.equal(exams.length, 12)

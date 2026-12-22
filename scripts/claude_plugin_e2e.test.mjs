@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
-  BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, createEventCollector,
+  BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, contextOffer, createEventCollector,
   PLAN_BLOCK_LAST_DAY, learnerSay, parseRunArguments, planBlockDates, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
 } from './claude_plugin_e2e.mjs'
 import {
@@ -132,6 +132,15 @@ test('negative controls: each broken fact fails its own check', () => {
   expectFailure(run => { run.events.splice(4, 0, { type: 'tool', turnId: 'start', source: 'foreign', name: 'mcp__claude_ai_skillpilot__set_skillpilot_mastery', input: {}, completed: true }) }, 'tools-known')
   expectFailure(run => { run.events[2].input.file_path = '/home/someone/.claude/CLAUDE.md' }, 'host-read-inside-plugin')
   expectFailure(run => { run.events[2].input.file_path = `${PLUGIN}/../secret` }, 'host-read-inside-plugin')
+  // A stored connector result counts only at the path the host named, and only after it named it.
+  const stored = '/home/someone/.claude/projects/-w/s/tool-results/toolu_1.json'
+  const read = path => ({ type: 'tool', turnId: 'start', source: 'host', name: 'Read', input: { file_path: path }, completed: true })
+  const context = run => run.events.findIndex(event => event.source === 'skillpilot')
+  const storedRead = (run, path) => { const at = context(run); run.events[at].storedResultPath = stored; run.events.splice(at + 1, 0, read(path)) }
+  assert.ok(!failuresOf(journey, run => storedRead(run, stored)).includes('host-read-inside-plugin'))
+  expectFailure(run => storedRead(run, stored.replace('toolu_1', 'toolu_2')), 'host-read-inside-plugin')
+  expectFailure(run => run.events.splice(context(run) + 1, 0, read(stored)), 'host-read-inside-plugin')
+  expectFailure(run => { const at = context(run); run.events[at].storedResultPath = stored; run.events.splice(at, 0, read(stored)) }, 'host-read-inside-plugin')
   expectFailure(run => { run.events.splice(1, 1) }, 'skill-loaded-first-turn')
   expectFailure(run => { run.events[1].turnId = 'learn'; run.events.splice(6, 0, run.events.splice(1, 1)[0]) }, 'skill-loaded-first-turn')
   expectFailure(run => { [run.events[3], run.events[6]] = [run.events[6], run.events[3]] }, 'first-connector-tool')
@@ -284,6 +293,41 @@ test('host stream events become the checked event model', () => {
   // A second init of the same process must not replace the first host description.
   collector.push({ type: 'system', subtype: 'init', model: 'other' }, 't2')
   assert.equal(collector.host.model, 'claude-opus-5-5')
+})
+
+test('the path of a stored result comes only from the host notice at the start of a connector result', () => {
+  const path = '/home/someone/.claude/projects/-w/s/tool-results/toolu_1.json'
+  const notice = `<persisted-output>\nOutput too large (168.9KB). Full output saved to: ${path}\n\nPreview (first 2KB):\n[]`
+  const storedPath = (name, content) => {
+    const collector = createEventCollector('skillpilot-coach')
+    collector.push({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 'u', name, input: {} }] } }, 't1')
+    collector.push({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'u', content }] } }, 't1')
+    return collector.events[0].storedResultPath
+  }
+  const connector = 'mcp__plugin_skillpilot-coach_skillpilot__get_skillpilot_coach_context'
+  assert.equal(storedPath(connector, notice), path)
+  assert.equal(storedPath(connector, JSON.stringify({ note: notice })), undefined)
+  assert.equal(storedPath(connector, notice.replace(path, '/etc/passwd')), undefined)
+  assert.equal(storedPath('mcp__other__tool', notice), undefined)
+})
+
+test('a coach context keeps what it offers next, so a check can tell the backend\'s AutoPilot choice from the coach\'s', () => {
+  const collector = createEventCollector('skillpilot-coach')
+  const prefix = 'mcp__plugin_skillpilot-coach_skillpilot__'
+  const context = { stateVersion: 7, stateMachine: { requiredAction: 'setActiveGoal' }, learningPlanToday: { guidance: { state: 'autopilotChoice', instruction: 'x' } }, activeGoal: null, frontier: [{ id: 'g1', title: 'A' }, { id: 'g2', title: 'B', autopilotChoice: true }, { title: 'no id' }] }
+  collector.push({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 'u1', name: `${prefix}get_skillpilot_coach_context`, input: {} }, { type: 'tool_use', id: 'u2', name: 'mcp__other__tool', input: {} }] } }, 't1')
+  collector.push({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'u1', content: JSON.stringify(context) }, { type: 'tool_result', tool_use_id: 'u2', content: JSON.stringify(context) }] } }, 't1')
+  const [read, foreign] = collector.events
+  assert.deepEqual(read.offer, { requiredAction: 'setActiveGoal', guidance: 'autopilotChoice', activeGoalId: null, frontierGoalIds: ['g1', 'g2'], autopilotChoiceGoalId: 'g2' })
+  assert.deepEqual(read.result, { stateVersion: 7 })
+  assert.equal(foreign.offer, undefined)
+  assert.equal(contextOffer({ status: 'OK' }), undefined)
+  assert.equal(contextOffer({ frontier: [{ id: 'g1' }], activeGoal: { id: 'g0' } }).autopilotChoiceGoalId, null)
+  // A write result returns the context after the write: what it offers counts as well, marked as such.
+  assert.deepEqual(contextOffer({ status: 'SUCCESS', savedGoalId: 'g0', context }), { requiredAction: 'setActiveGoal', guidance: 'autopilotChoice', activeGoalId: null, frontierGoalIds: ['g1', 'g2'], autopilotChoiceGoalId: 'g2', returnedByWrite: true })
+  assert.equal(contextOffer({ status: 'SUCCESS', context: { stateVersion: 3 } }), undefined)
+  const cardStep = { dueCards: 2, boxCards: 3, proposeCheck: false, practiceAction: { tool: 'start_skillpilot_memory_practice', arguments: {} }, instruction: 'Card step ...' }
+  assert.deepEqual(contextOffer({ frontier: [{ id: 'g1' }], cardStep }).cardStep, { dueCards: 2, practice: true, check: false })
 })
 
 test('the recorded tool inputs are compared with the tools the connector lists', () => {
@@ -452,7 +496,7 @@ test('card counts come from the stored card state of the deck goals', () => {
 })
 
 test('a card practice is judged by the component\'s calls, the rated cards and the stored card state', () => {
-  const DECK = '73fa3e31-7e9d-54a0-988e-dd2500e31546'
+  const DECK = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96'
   const journey = scenario('first-session-journey')
   const withCards = { ...journey, cardDecks: [DECK], expect: { ...journey.expect, backend: { ...journey.expect.backend, cardsReviewedAtLeast: 1, recallPassedAtLeast: 1 } } }
   const practised = (practice = {}, [before, after] = [{ reviewed: 0, recallPassed: 0 }, { reviewed: 2, recallPassed: 1 }]) => {
@@ -704,6 +748,45 @@ test('an error of the CLI is never a message of the simulated learner', async ()
     await assert.rejects(say(fakeCli('expired', { type: 'result', subtype: 'success', is_error: true, result: 'Failed to authenticate: this login reached its time limit' })),
       /Simulated learner failed: Claude Code answered with an error instead of a learner message: Failed to authenticate/u)
     assert.deepEqual(await say(fakeCli('ok', { type: 'result', subtype: 'success', is_error: false, result: ' Hallo ', total_cost_usd: 0.01 })), { text: 'Hallo', costUsd: 0.01 })
+  } finally { rmSync(workspace, { recursive: true, force: true }) }
+})
+
+test('a walkthrough forwards the complete reply of the requested learner or fails before sending it to the coach', async () => {
+  const workspace = mkdtempSync(join(tmpdir(), 'learner-submission-'))
+  try {
+    const path = join(workspace, 'learner')
+    const say = (result, { requireComplete = true, exitCode = 0, stopReason = 'end_turn', model = 'any', tokens = 2, text = result, onRateLimit } = {}) => {
+      // Split a multibyte character between writes, as can happen with a long mathematical answer.
+      const last = { type: 'result', subtype: 'success', result, stop_reason: stopReason, modelUsage: { helper: { outputTokens: 10 }, any: { outputTokens: tokens } } }
+      const payload = requireComplete ? [
+        { type: 'system', subtype: 'init', model: 'any' },
+        { type: 'assistant', message: { model, content: [{ type: 'text', text }] } },
+        { type: 'rate_limit_event', rate_limit_info: { status: 'allowed_warning' } },
+        last,
+      ].map(raw => JSON.stringify(raw)).join('\n') : JSON.stringify(last)
+      writeFileSync(path, `#!/usr/bin/env node
+process.stdin.resume()
+process.stdin.on('end', () => {
+  const bytes = Buffer.from(${JSON.stringify(payload)})
+  const cut = bytes.indexOf('λ') + 1
+  process.stdout.write(bytes.subarray(0, cut))
+  setTimeout(() => process.stdout.end(bytes.subarray(cut)), 20)
+  process.exitCode = ${exitCode}
+})
+`, { mode: 0o755 })
+      return learnerSay({ cli: { path }, model: 'any', persona: 'persona', transcript: 'transcript', workspace, timeoutMs: 10_000, maxCharacters: 12000, requireComplete, onRateLimit })
+    }
+    const reply = 'λ = 3'.padStart(12000, 'x')
+    const warnings = []
+    assert.deepEqual(await say(reply, { onRateLimit: event => warnings.push(event) }), { text: reply, costUsd: 0, model: 'any' })
+    assert.deepEqual(warnings, [{ status: 'allowed_warning' }])
+    await assert.rejects(say('λ', { model: 'helper' }), /unexpected model/u)
+    await assert.rejects(say('λ', { tokens: 0 }), /No output recorded/u)
+    await assert.rejects(say('λ', { text: 'different' }), /differs from the assistant message/u)
+    await assert.rejects(say(reply + '\nNOTIZ: Vorzeichen'), /Simulated learner failed: .*12000/u)
+    await assert.rejects(say(reply, { stopReason: 'max_tokens' }), /Simulated learner failed: .*max_tokens/u)
+    await assert.rejects(say(reply, { exitCode: 7 }), /Simulated learner failed: .*code 7/u)
+    assert.equal((await say(reply + '!', { requireComplete: false })).text, reply)
   } finally { rmSync(workspace, { recursive: true, force: true }) }
 })
 

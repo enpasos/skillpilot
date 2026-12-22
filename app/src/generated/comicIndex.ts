@@ -5,6 +5,7 @@ export interface ComicPageLink {
   readonly title: string
   readonly path: string
   readonly pdfPath: string
+  readonly thumbPath: string
 }
 
 export interface ComicIndexEntry {
@@ -37,12 +38,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Das Zeilenbild: Wo sich Bedingungen treffen",
         "path": "/comics/linear-algebra/u1/row-picture",
-        "pdfPath": "/comics/linear-algebra/u1/u1-01-row-picture.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-01-row-picture.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-01-row-picture.de.thumb.webp"
       },
       "en": {
         "title": "The Row Picture: Where Equations Meet",
         "path": "/comics/linear-algebra/u1/row-picture/en",
-        "pdfPath": "/comics/linear-algebra/u1/u1-01-row-picture.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-01-row-picture.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-01-row-picture.en.thumb.webp"
       }
     }
   },
@@ -51,14 +54,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Matrixform A · x = b: Feste Plätze für jede Variable",
+        "title": "Matrixform $A \\cdot \\mathbf{x} = \\mathbf{b}$: Feste Plätze für jede Variable",
         "path": "/comics/linear-algebra/u1/matrix-form",
-        "pdfPath": "/comics/linear-algebra/u1/u1-02-matrix-form.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-02-matrix-form.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-02-matrix-form.de.thumb.webp"
       },
       "en": {
-        "title": "Matrix Form A · x = b: A Fixed Slot for Every Unknown",
+        "title": "Matrix Form $A \\cdot \\mathbf{x} = \\mathbf{b}$: A Fixed Slot for Every Unknown",
         "path": "/comics/linear-algebra/u1/matrix-form/en",
-        "pdfPath": "/comics/linear-algebra/u1/u1-02-matrix-form.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-02-matrix-form.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-02-matrix-form.en.thumb.webp"
       }
     }
   },
@@ -69,12 +74,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Das Spaltenbild: Zwei Ebenen, ein Gleichungssystem",
         "path": "/comics/linear-algebra/u1/column-picture",
-        "pdfPath": "/comics/linear-algebra/u1/u1-03-column-picture.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-03-column-picture.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-03-column-picture.de.thumb.webp"
       },
       "en": {
         "title": "The Column Picture: Two Planes, One System",
         "path": "/comics/linear-algebra/u1/column-picture/en",
-        "pdfPath": "/comics/linear-algebra/u1/u1-03-column-picture.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-03-column-picture.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-03-column-picture.en.thumb.webp"
       }
     }
   },
@@ -85,12 +92,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Matrix mal Vektor: Spaltenregel und Zeilenregel",
         "path": "/comics/linear-algebra/u1/matrix-vector-product",
-        "pdfPath": "/comics/linear-algebra/u1/u1-04-matrix-vector-product.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-04-matrix-vector-product.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-04-matrix-vector-product.de.thumb.webp"
       },
       "en": {
         "title": "Matrix Times Vector: Column Rule and Row Rule",
         "path": "/comics/linear-algebra/u1/matrix-vector-product/en",
-        "pdfPath": "/comics/linear-algebra/u1/u1-04-matrix-vector-product.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-04-matrix-vector-product.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-04-matrix-vector-product.en.thumb.webp"
       }
     }
   },
@@ -101,12 +110,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Elimination: Schritt für Schritt zur Dreiecksgestalt",
         "path": "/comics/linear-algebra/u1/elimination",
-        "pdfPath": "/comics/linear-algebra/u1/u1-05-elimination.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-05-elimination.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-05-elimination.de.thumb.webp"
       },
       "en": {
         "title": "Elimination: Step by Step to Triangular Form",
         "path": "/comics/linear-algebra/u1/elimination/en",
-        "pdfPath": "/comics/linear-algebra/u1/u1-05-elimination.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-05-elimination.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-05-elimination.en.thumb.webp"
       }
     }
   },
@@ -117,12 +128,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Rückwärtseinsetzen: Die Treppe von unten nach oben",
         "path": "/comics/linear-algebra/u1/back-substitution",
-        "pdfPath": "/comics/linear-algebra/u1/u1-06-back-substitution.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-06-back-substitution.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-06-back-substitution.de.thumb.webp"
       },
       "en": {
         "title": "Back Substitution: Climbing the Triangle Bottom-Up",
         "path": "/comics/linear-algebra/u1/back-substitution/en",
-        "pdfPath": "/comics/linear-algebra/u1/u1-06-back-substitution.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-06-back-substitution.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-06-back-substitution.en.thumb.webp"
       }
     }
   },
@@ -133,12 +146,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Eine, keine oder unendlich viele Lösungen?",
         "path": "/comics/linear-algebra/u1/singular-cases",
-        "pdfPath": "/comics/linear-algebra/u1/u1-07-singular-cases.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-07-singular-cases.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-07-singular-cases.de.thumb.webp"
       },
       "en": {
         "title": "One, None, or Infinitely Many Solutions?",
         "path": "/comics/linear-algebra/u1/singular-cases/en",
-        "pdfPath": "/comics/linear-algebra/u1/u1-07-singular-cases.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u1/u1-07-singular-cases.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u1/u1-07-singular-cases.en.thumb.webp"
       }
     }
   },
@@ -147,14 +162,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Eintrag für Eintrag: Wann passt A · B?",
+        "title": "Eintrag für Eintrag: Wann passt $A \\cdot B$?",
         "path": "/comics/linear-algebra/u2/product-entry",
-        "pdfPath": "/comics/linear-algebra/u2/u2-01-product-entry.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-01-product-entry.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-01-product-entry.de.thumb.webp"
       },
       "en": {
-        "title": "Entry by Entry: When Does A · B Fit?",
+        "title": "Entry by Entry: When Does $A \\cdot B$ Fit?",
         "path": "/comics/linear-algebra/u2/product-entry/en",
-        "pdfPath": "/comics/linear-algebra/u2/u2-01-product-entry.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-01-product-entry.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-01-product-entry.en.thumb.webp"
       }
     }
   },
@@ -165,12 +182,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Ganze Spalten und Zeilen: Wer gewichtet wen?",
         "path": "/comics/linear-algebra/u2/columns-and-rows",
-        "pdfPath": "/comics/linear-algebra/u2/u2-02-columns-and-rows.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-02-columns-and-rows.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-02-columns-and-rows.de.thumb.webp"
       },
       "en": {
         "title": "Whole Columns and Rows: Who Weights Whom?",
         "path": "/comics/linear-algebra/u2/columns-and-rows/en",
-        "pdfPath": "/comics/linear-algebra/u2/u2-02-columns-and-rows.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-02-columns-and-rows.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-02-columns-and-rows.en.thumb.webp"
       }
     }
   },
@@ -181,12 +200,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Spalte mal Zeile: Matrizen aus Schichten bauen",
         "path": "/comics/linear-algebra/u2/columns-times-rows",
-        "pdfPath": "/comics/linear-algebra/u2/u2-03-columns-times-rows.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-03-columns-times-rows.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-03-columns-times-rows.de.thumb.webp"
       },
       "en": {
         "title": "Columns Times Rows: Building a Product in Layers",
         "path": "/comics/linear-algebra/u2/columns-times-rows/en",
-        "pdfPath": "/comics/linear-algebra/u2/u2-03-columns-times-rows.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-03-columns-times-rows.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-03-columns-times-rows.en.thumb.webp"
       }
     }
   },
@@ -197,12 +218,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Blockmultiplikation: Große Matrizen schlau teilen",
         "path": "/comics/linear-algebra/u2/block-multiplication",
-        "pdfPath": "/comics/linear-algebra/u2/u2-04-block-multiplication.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-04-block-multiplication.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-04-block-multiplication.de.thumb.webp"
       },
       "en": {
         "title": "Block Multiplication: Smart Cuts for Big Matrices",
         "path": "/comics/linear-algebra/u2/block-multiplication/en",
-        "pdfPath": "/comics/linear-algebra/u2/u2-04-block-multiplication.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-04-block-multiplication.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-04-block-multiplication.en.thumb.webp"
       }
     }
   },
@@ -213,12 +236,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Rechengesetze: Klammern frei, Reihenfolge fest!",
         "path": "/comics/linear-algebra/u2/order-rules",
-        "pdfPath": "/comics/linear-algebra/u2/u2-05-order-rules.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-05-order-rules.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-05-order-rules.de.thumb.webp"
       },
       "en": {
         "title": "Matrix Laws: Parentheses Move, Order Stays!",
         "path": "/comics/linear-algebra/u2/order-rules/en",
-        "pdfPath": "/comics/linear-algebra/u2/u2-05-order-rules.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-05-order-rules.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-05-order-rules.en.thumb.webp"
       }
     }
   },
@@ -229,12 +254,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Invertierbar oder nicht? Pivots und die Null-Falle",
         "path": "/comics/linear-algebra/u2/invertibility",
-        "pdfPath": "/comics/linear-algebra/u2/u2-06-invertibility.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-06-invertibility.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-06-invertibility.de.thumb.webp"
       },
       "en": {
         "title": "Invertible or Not? Pivots and the Zero Trap",
         "path": "/comics/linear-algebra/u2/invertibility/en",
-        "pdfPath": "/comics/linear-algebra/u2/u2-06-invertibility.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-06-invertibility.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-06-invertibility.en.thumb.webp"
       }
     }
   },
@@ -243,14 +270,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Gauß-Jordan: Von [A | I] direkt zu [I | A⁻¹]",
+        "title": "Gauß-Jordan: Von $[A \\mid I]$ direkt zu $[I \\mid A^{-1}]$",
         "path": "/comics/linear-algebra/u2/gauss-jordan",
-        "pdfPath": "/comics/linear-algebra/u2/u2-07-gauss-jordan.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-07-gauss-jordan.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-07-gauss-jordan.de.thumb.webp"
       },
       "en": {
-        "title": "Gauss–Jordan: Turning [A | I] into [I | A⁻¹]",
+        "title": "Gauss–Jordan: Turning $[A \\mid I]$ into $[I \\mid A^{-1}]$",
         "path": "/comics/linear-algebra/u2/gauss-jordan/en",
-        "pdfPath": "/comics/linear-algebra/u2/u2-07-gauss-jordan.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u2/u2-07-gauss-jordan.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u2/u2-07-gauss-jordan.en.thumb.webp"
       }
     }
   },
@@ -261,12 +290,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Eliminationsmatrizen: Zeilenschritte als Matrixprodukt",
         "path": "/comics/linear-algebra/u3/elimination-matrices",
-        "pdfPath": "/comics/linear-algebra/u3/u3-01-elimination-matrices.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-01-elimination-matrices.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-01-elimination-matrices.de.thumb.webp"
       },
       "en": {
         "title": "Elimination Matrices: Row Steps as a Matrix Product",
         "path": "/comics/linear-algebra/u3/elimination-matrices/en",
-        "pdfPath": "/comics/linear-algebra/u3/u3-01-elimination-matrices.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-01-elimination-matrices.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-01-elimination-matrices.en.thumb.webp"
       }
     }
   },
@@ -275,14 +306,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Produkt invertieren: Warum (A · B)⁻¹ = B⁻¹ · A⁻¹ die Plätze tauscht",
+        "title": "Produkt invertieren: Warum $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$ die Plätze tauscht",
         "path": "/comics/linear-algebra/u3/product-inverse",
-        "pdfPath": "/comics/linear-algebra/u3/u3-02-product-inverse.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-02-product-inverse.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-02-product-inverse.de.thumb.webp"
       },
       "en": {
-        "title": "Inverting a Product: Why (A · B)⁻¹ = B⁻¹ · A⁻¹ Reverses Order",
+        "title": "Inverting a Product: Why $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$ Reverses Order",
         "path": "/comics/linear-algebra/u3/product-inverse/en",
-        "pdfPath": "/comics/linear-algebra/u3/u3-02-product-inverse.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-02-product-inverse.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-02-product-inverse.en.thumb.webp"
       }
     }
   },
@@ -291,14 +324,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "A = L · U und L · D · U: Multiplikatoren sauber in L speichern",
+        "title": "$A = L \\cdot U$ und $L \\cdot D \\cdot U$: Multiplikatoren sauber in $L$ speichern",
         "path": "/comics/linear-algebra/u3/lu-factorization",
-        "pdfPath": "/comics/linear-algebra/u3/u3-03-lu-factorization.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-03-lu-factorization.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-03-lu-factorization.de.thumb.webp"
       },
       "en": {
-        "title": "A = L · U and L · D · U: Why L Stores Every Multiplier Cleanly",
+        "title": "$A = L \\cdot U$ and $L \\cdot D \\cdot U$: Why $L$ Stores Every Multiplier Cleanly",
         "path": "/comics/linear-algebra/u3/lu-factorization/en",
-        "pdfPath": "/comics/linear-algebra/u3/u3-03-lu-factorization.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-03-lu-factorization.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-03-lu-factorization.en.thumb.webp"
       }
     }
   },
@@ -307,14 +342,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Rechenaufwand: Einmal n³/3 für A – danach nur n² pro rechter Seite!",
+        "title": "Rechenaufwand: Einmal $n^3/3$ für $A$ – danach nur $n^2$ pro rechter Seite!",
         "path": "/comics/linear-algebra/u3/elimination-cost",
-        "pdfPath": "/comics/linear-algebra/u3/u3-04-elimination-cost.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-04-elimination-cost.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-04-elimination-cost.de.thumb.webp"
       },
       "en": {
-        "title": "Cost of Elimination: Pay n³/3 Once, Then Only n² per Right-Hand Side!",
+        "title": "Cost of Elimination: Pay $n^3/3$ Once, Then Only $n^2$ per Right-Hand Side!",
         "path": "/comics/linear-algebra/u3/elimination-cost/en",
-        "pdfPath": "/comics/linear-algebra/u3/u3-04-elimination-cost.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-04-elimination-cost.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-04-elimination-cost.en.thumb.webp"
       }
     }
   },
@@ -323,14 +360,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Transponierte: Zeilen werden Spalten – und (S · T)ᵀ = Tᵀ · Sᵀ dreht um!",
+        "title": "Transponierte: Zeilen werden Spalten – und $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$ dreht um!",
         "path": "/comics/linear-algebra/u3/transposes",
-        "pdfPath": "/comics/linear-algebra/u3/u3-05-transposes.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-05-transposes.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-05-transposes.de.thumb.webp"
       },
       "en": {
-        "title": "Transposes: Rows Become Columns—and (S · T)ᵀ = Tᵀ · Sᵀ Reverses!",
+        "title": "Transposes: Rows Become Columns—and $(S \\cdot T)^{\\mathrm T} = T^{\\mathrm T} \\cdot S^{\\mathrm T}$ Reverses!",
         "path": "/comics/linear-algebra/u3/transposes/en",
-        "pdfPath": "/comics/linear-algebra/u3/u3-05-transposes.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-05-transposes.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-05-transposes.en.thumb.webp"
       }
     }
   },
@@ -339,14 +378,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Permutationsmatrizen: Zeilen ordnen mit P – kostenlos umkehren mit Pᵀ!",
+        "title": "Permutationsmatrizen: Zeilen ordnen mit $P$ – kostenlos umkehren mit $P^{\\mathrm T}$!",
         "path": "/comics/linear-algebra/u3/permutations",
-        "pdfPath": "/comics/linear-algebra/u3/u3-06-permutations.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-06-permutations.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-06-permutations.de.thumb.webp"
       },
       "en": {
-        "title": "Permutation Matrices: Reorder Rows with P—Undo for Free with Pᵀ!",
+        "title": "Permutation Matrices: Reorder Rows with $P$—Undo for Free with $P^{\\mathrm T}$!",
         "path": "/comics/linear-algebra/u3/permutations/en",
-        "pdfPath": "/comics/linear-algebra/u3/u3-06-permutations.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-06-permutations.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-06-permutations.en.thumb.webp"
       }
     }
   },
@@ -355,14 +396,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "P · A = L · U: Wenn eine Null auf dem Pivotplatz den Weg versperrt",
+        "title": "$P \\cdot A = L \\cdot U$: Wenn eine Null auf dem Pivotplatz den Weg versperrt",
         "path": "/comics/linear-algebra/u3/pa-lu",
-        "pdfPath": "/comics/linear-algebra/u3/u3-07-pa-lu.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-07-pa-lu.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-07-pa-lu.de.thumb.webp"
       },
       "en": {
-        "title": "P · A = L · U: When a Zero in the Pivot Slot Blocks the Way",
+        "title": "$P \\cdot A = L \\cdot U$: When a Zero in the Pivot Slot Blocks the Way",
         "path": "/comics/linear-algebra/u3/pa-lu/en",
-        "pdfPath": "/comics/linear-algebra/u3/u3-07-pa-lu.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-07-pa-lu.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-07-pa-lu.en.thumb.webp"
       }
     }
   },
@@ -371,14 +414,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Symmetrische Matrizen: Warum Rᵀ · R für JEDE Matrix R symmetrisch ist!",
+        "title": "Symmetrische Matrizen: Warum $R^{\\mathrm T} \\cdot R$ für JEDE Matrix $R$ symmetrisch ist!",
         "path": "/comics/linear-algebra/u3/symmetric-matrices",
-        "pdfPath": "/comics/linear-algebra/u3/u3-08-symmetric-matrices.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-08-symmetric-matrices.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-08-symmetric-matrices.de.thumb.webp"
       },
       "en": {
-        "title": "Symmetric Matrices: Why Rᵀ · R Is Symmetric for EVERY Matrix R!",
+        "title": "Symmetric Matrices: Why $R^{\\mathrm T} \\cdot R$ Is Symmetric for EVERY Matrix $R$!",
         "path": "/comics/linear-algebra/u3/symmetric-matrices/en",
-        "pdfPath": "/comics/linear-algebra/u3/u3-08-symmetric-matrices.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u3/u3-08-symmetric-matrices.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u3/u3-08-symmetric-matrices.en.thumb.webp"
       }
     }
   },
@@ -389,12 +434,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Vektorräume & Unterräume: Bleibt jede Kombination im Raum?",
         "path": "/comics/linear-algebra/u4/vector-spaces",
-        "pdfPath": "/comics/linear-algebra/u4/u4-01-vector-spaces.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-01-vector-spaces.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-01-vector-spaces.de.thumb.webp"
       },
       "en": {
         "title": "Vector Spaces & Subspaces: Does Every Combination Stay Inside?",
         "path": "/comics/linear-algebra/u4/vector-spaces/en",
-        "pdfPath": "/comics/linear-algebra/u4/u4-01-vector-spaces.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-01-vector-spaces.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-01-vector-spaces.en.thumb.webp"
       }
     }
   },
@@ -403,14 +450,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Unterräume in R² & R³: Durchschnitt klappt immer – Vereinigung fast nie!",
+        "title": "Unterräume in $\\mathbf{R}^2$ & $\\mathbf{R}^3$: Durchschnitt klappt immer – Vereinigung fast nie!",
         "path": "/comics/linear-algebra/u4/subspaces-r2-r3",
-        "pdfPath": "/comics/linear-algebra/u4/u4-02-subspaces-r2-r3.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-02-subspaces-r2-r3.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-02-subspaces-r2-r3.de.thumb.webp"
       },
       "en": {
-        "title": "Subspaces of R² & R³: Intersections Always Work—Unions Almost Never!",
+        "title": "Subspaces of $\\mathbf{R}^2$ & $\\mathbf{R}^3$: Intersections Always Work—Unions Almost Never!",
         "path": "/comics/linear-algebra/u4/subspaces-r2-r3/en",
-        "pdfPath": "/comics/linear-algebra/u4/u4-02-subspaces-r2-r3.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-02-subspaces-r2-r3.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-02-subspaces-r2-r3.en.thumb.webp"
       }
     }
   },
@@ -419,14 +468,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Der Spaltenraum C(A): Welchen Raum spannen die Spalten auf?",
+        "title": "Der Spaltenraum $C(A)$: Welchen Raum spannen die Spalten auf?",
         "path": "/comics/linear-algebra/u4/column-space",
-        "pdfPath": "/comics/linear-algebra/u4/u4-03-column-space.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-03-column-space.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-03-column-space.de.thumb.webp"
       },
       "en": {
-        "title": "The Column Space C(A): What Space Do the Columns Span?",
+        "title": "The Column Space $C(A)$: What Space Do the Columns Span?",
         "path": "/comics/linear-algebra/u4/column-space/en",
-        "pdfPath": "/comics/linear-algebra/u4/u4-03-column-space.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-03-column-space.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-03-column-space.en.thumb.webp"
       }
     }
   },
@@ -435,14 +486,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Wann ist A · x = b lösbar? Genau dann, wenn b in C(A) liegt!",
+        "title": "Wann ist $A \\cdot \\mathbf{x} = \\mathbf{b}$ lösbar? Genau dann, wenn $\\mathbf{b}$ in $C(A)$ liegt!",
         "path": "/comics/linear-algebra/u4/solvability-column-space",
-        "pdfPath": "/comics/linear-algebra/u4/u4-04-solvability-column-space.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-04-solvability-column-space.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-04-solvability-column-space.de.thumb.webp"
       },
       "en": {
-        "title": "When Is A · x = b Solvable? Exactly When b Lies in C(A)!",
+        "title": "When Is $A \\cdot \\mathbf{x} = \\mathbf{b}$ Solvable? Exactly When $\\mathbf{b}$ Lies in $C(A)$!",
         "path": "/comics/linear-algebra/u4/solvability-column-space/en",
-        "pdfPath": "/comics/linear-algebra/u4/u4-04-solvability-column-space.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-04-solvability-column-space.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-04-solvability-column-space.en.thumb.webp"
       }
     }
   },
@@ -451,14 +504,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Der Nullraum N(A): Alle Lösungen von A · x = 0 bilden einen Unterraum!",
+        "title": "Der Nullraum $N(A)$: Alle Lösungen von $A \\cdot \\mathbf{x} = \\mathbf{0}$ bilden einen Unterraum!",
         "path": "/comics/linear-algebra/u4/nullspace",
-        "pdfPath": "/comics/linear-algebra/u4/u4-05-nullspace.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-05-nullspace.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-05-nullspace.de.thumb.webp"
       },
       "en": {
-        "title": "The Nullspace N(A): Why All Solutions of A · x = 0 Form a Subspace!",
+        "title": "The Nullspace $N(A)$: Why All Solutions of $A \\cdot \\mathbf{x} = \\mathbf{0}$ Form a Subspace!",
         "path": "/comics/linear-algebra/u4/nullspace/en",
-        "pdfPath": "/comics/linear-algebra/u4/u4-05-nullspace.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u4/u4-05-nullspace.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u4/u4-05-nullspace.en.thumb.webp"
       }
     }
   },
@@ -469,12 +524,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Pivots & Rang: Wenn die Treppe eine Spalte überspringt!",
         "path": "/comics/linear-algebra/u5/pivots-rank",
-        "pdfPath": "/comics/linear-algebra/u5/u5-01-pivots-rank.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-01-pivots-rank.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-01-pivots-rank.de.thumb.webp"
       },
       "en": {
         "title": "Pivots & Rank: When the Staircase Jumps Over a Column!",
         "path": "/comics/linear-algebra/u5/pivots-rank/en",
-        "pdfPath": "/comics/linear-algebra/u5/u5-01-pivots-rank.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-01-pivots-rank.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-01-pivots-rank.en.thumb.webp"
       }
     }
   },
@@ -483,14 +540,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Basislösungen von A · x = 0: Ein 1-0-Schalter pro freier Variable!",
+        "title": "Basislösungen von $A \\cdot \\mathbf{x} = \\mathbf{0}$: Ein 1-0-Schalter pro freier Variable!",
         "path": "/comics/linear-algebra/u5/special-solutions",
-        "pdfPath": "/comics/linear-algebra/u5/u5-02-special-solutions.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-02-special-solutions.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-02-special-solutions.de.thumb.webp"
       },
       "en": {
-        "title": "Special Solutions of A · x = 0: One 1-0 Switch per Free Variable!",
+        "title": "Special Solutions of $A \\cdot \\mathbf{x} = \\mathbf{0}$: One 1-0 Switch per Free Variable!",
         "path": "/comics/linear-algebra/u5/special-solutions/en",
-        "pdfPath": "/comics/linear-algebra/u5/u5-02-special-solutions.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-02-special-solutions.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-02-special-solutions.en.thumb.webp"
       }
     }
   },
@@ -499,14 +558,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Reduzierte Form R: Basislösungen mit −F auf einen Blick ablesen!",
+        "title": "Reduzierte Form $R$: Basislösungen mit $-F$ auf einen Blick ablesen!",
         "path": "/comics/linear-algebra/u5/reduced-form",
-        "pdfPath": "/comics/linear-algebra/u5/u5-03-reduced-form.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-03-reduced-form.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-03-reduced-form.de.thumb.webp"
       },
       "en": {
-        "title": "Reduced Form R: Reading Special Solutions at a Glance via −F!",
+        "title": "Reduced Form $R$: Reading Special Solutions at a Glance via $-F$!",
         "path": "/comics/linear-algebra/u5/reduced-form/en",
-        "pdfPath": "/comics/linear-algebra/u5/u5-03-reduced-form.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-03-reduced-form.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-03-reduced-form.en.thumb.webp"
       }
     }
   },
@@ -515,14 +576,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Allgemeine Lösung x = xₚ + xₙ: Der verschobene Nullraum!",
+        "title": "Allgemeine Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$: Der verschobene Nullraum!",
         "path": "/comics/linear-algebra/u5/complete-solution",
-        "pdfPath": "/comics/linear-algebra/u5/u5-04-complete-solution.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-04-complete-solution.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-04-complete-solution.de.thumb.webp"
       },
       "en": {
-        "title": "Complete Solution x = xₚ + xₙ: Shifting the Nullspace!",
+        "title": "Complete Solution $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$: Shifting the Nullspace!",
         "path": "/comics/linear-algebra/u5/complete-solution/en",
-        "pdfPath": "/comics/linear-algebra/u5/u5-04-complete-solution.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-04-complete-solution.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-04-complete-solution.en.thumb.webp"
       }
     }
   },
@@ -533,12 +596,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Die vier Rangfälle: 0, 1 oder unendlich viele Lösungen auf einen Blick!",
         "path": "/comics/linear-algebra/u5/rank-cases",
-        "pdfPath": "/comics/linear-algebra/u5/u5-05-rank-cases.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-05-rank-cases.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-05-rank-cases.de.thumb.webp"
       },
       "en": {
         "title": "The Four Rank Cases: 0, 1, or Infinitely Many Solutions at a Glance!",
         "path": "/comics/linear-algebra/u5/rank-cases/en",
-        "pdfPath": "/comics/linear-algebra/u5/u5-05-rank-cases.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u5/u5-05-rank-cases.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u5/u5-05-rank-cases.en.thumb.webp"
       }
     }
   },
@@ -549,12 +614,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Lineare Unabhängigkeit: Trifft nur die Nullkombination die Null?",
         "path": "/comics/linear-algebra/u6/independence",
-        "pdfPath": "/comics/linear-algebra/u6/u6-01-independence.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-01-independence.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-01-independence.de.thumb.webp"
       },
       "en": {
         "title": "Linear Independence: Does Only the Zero Combination Hit Zero?",
         "path": "/comics/linear-algebra/u6/independence/en",
-        "pdfPath": "/comics/linear-algebra/u6/u6-01-independence.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-01-independence.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-01-independence.en.thumb.webp"
       }
     }
   },
@@ -565,12 +632,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Was macht eine Basis aus? Nicht zu viel – und nicht zu wenig!",
         "path": "/comics/linear-algebra/u6/basis",
-        "pdfPath": "/comics/linear-algebra/u6/u6-02-basis.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-02-basis.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-02-basis.de.thumb.webp"
       },
       "en": {
         "title": "What Makes a Basis? Neither Too Many — Nor Too Few!",
         "path": "/comics/linear-algebra/u6/basis/en",
-        "pdfPath": "/comics/linear-algebra/u6/u6-02-basis.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-02-basis.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-02-basis.en.thumb.webp"
       }
     }
   },
@@ -581,12 +650,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Dimension eines Raums: Wie viele Basisvektoren – nicht wie viele Einträge!",
         "path": "/comics/linear-algebra/u6/dimension",
-        "pdfPath": "/comics/linear-algebra/u6/u6-03-dimension.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-03-dimension.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-03-dimension.de.thumb.webp"
       },
       "en": {
         "title": "Dimension of a Space: Count Basis Vectors — Not Vector Entries!",
         "path": "/comics/linear-algebra/u6/dimension/en",
-        "pdfPath": "/comics/linear-algebra/u6/u6-03-dimension.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-03-dimension.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-03-dimension.en.thumb.webp"
       }
     }
   },
@@ -595,14 +666,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Basis des Spaltenraums C(A): Indizes aus U – Vektoren aus Original-A!",
+        "title": "Basis des Spaltenraums $C(A)$: Indizes aus $U$ – Vektoren aus Original-$A$!",
         "path": "/comics/linear-algebra/u6/column-space-basis",
-        "pdfPath": "/comics/linear-algebra/u6/u6-04-column-space-basis.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-04-column-space-basis.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-04-column-space-basis.de.thumb.webp"
       },
       "en": {
-        "title": "Basis for Column Space C(A): Indices from U — Vectors from Original A!",
+        "title": "Basis for Column Space $C(A)$: Indices from $U$ — Vectors from Original $A$!",
         "path": "/comics/linear-algebra/u6/column-space-basis/en",
-        "pdfPath": "/comics/linear-algebra/u6/u6-04-column-space-basis.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-04-column-space-basis.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-04-column-space-basis.en.thumb.webp"
       }
     }
   },
@@ -611,14 +684,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Basis des Nullraums N(A): Warum Spaltenzahl minus Rang zählt!",
+        "title": "Basis des Nullraums $N(A)$: Warum Spaltenzahl minus Rang zählt!",
         "path": "/comics/linear-algebra/u6/nullspace-basis",
-        "pdfPath": "/comics/linear-algebra/u6/u6-05-nullspace-basis.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-05-nullspace-basis.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-05-nullspace-basis.de.thumb.webp"
       },
       "en": {
-        "title": "Basis for Nullspace N(A): Why Columns Minus Rank Is What Counts!",
+        "title": "Basis for Nullspace $N(A)$: Why Columns Minus Rank Is What Counts!",
         "path": "/comics/linear-algebra/u6/nullspace-basis/en",
-        "pdfPath": "/comics/linear-algebra/u6/u6-05-nullspace-basis.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-05-nullspace-basis.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-05-nullspace-basis.en.thumb.webp"
       }
     }
   },
@@ -627,14 +702,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Die vier Unterräume einer m×n-Matrix: Zwei in Rⁿ und zwei in Rᵐ!",
+        "title": "Die vier Unterräume einer $m \\times n$-Matrix: Zwei in $\\mathbf{R}^n$ und zwei in $\\mathbf{R}^m$!",
         "path": "/comics/linear-algebra/u6/four-subspaces",
-        "pdfPath": "/comics/linear-algebra/u6/u6-06-four-subspaces.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-06-four-subspaces.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-06-four-subspaces.de.thumb.webp"
       },
       "en": {
-        "title": "The Four Subspaces of an m×n Matrix: Two in Rⁿ and Two in Rᵐ!",
+        "title": "The Four Subspaces of an $m \\times n$ Matrix: Two in $\\mathbf{R}^n$ and Two in $\\mathbf{R}^m$!",
         "path": "/comics/linear-algebra/u6/four-subspaces/en",
-        "pdfPath": "/comics/linear-algebra/u6/u6-06-four-subspaces.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-06-four-subspaces.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-06-four-subspaces.en.thumb.webp"
       }
     }
   },
@@ -643,14 +720,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Basis des Zeilenraums C(Aᵀ): Warum die Nichtnullzeilen von R direkt passen!",
+        "title": "Basis des Zeilenraums $C(A^{\\mathrm T})$: Warum die Nichtnullzeilen von $R$ direkt passen!",
         "path": "/comics/linear-algebra/u6/row-space",
-        "pdfPath": "/comics/linear-algebra/u6/u6-07-row-space.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-07-row-space.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-07-row-space.de.thumb.webp"
       },
       "en": {
-        "title": "Basis for Row Space C(Aᵀ): Why the Nonzero Rows of R Work Directly!",
+        "title": "Basis for Row Space $C(A^{\\mathrm T})$: Why the Nonzero Rows of $R$ Work Directly!",
         "path": "/comics/linear-algebra/u6/row-space/en",
-        "pdfPath": "/comics/linear-algebra/u6/u6-07-row-space.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-07-row-space.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-07-row-space.en.thumb.webp"
       }
     }
   },
@@ -659,14 +738,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Der linke Nullraum N(Aᵀ): Was die Nullzeilen in [A | I] → [R | E] verraten!",
+        "title": "Der linke Nullraum $N(A^{\\mathrm T})$: Was die Nullzeilen in $[A \\mid I] \\to [R \\mid E]$ verraten!",
         "path": "/comics/linear-algebra/u6/left-nullspace",
-        "pdfPath": "/comics/linear-algebra/u6/u6-08-left-nullspace.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-08-left-nullspace.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-08-left-nullspace.de.thumb.webp"
       },
       "en": {
-        "title": "The Left Nullspace N(Aᵀ): What Zero Rows Reveal in [A | I] → [R | E]!",
+        "title": "The Left Nullspace $N(A^{\\mathrm T})$: What Zero Rows Reveal in $[A \\mid I] \\to [R \\mid E]$!",
         "path": "/comics/linear-algebra/u6/left-nullspace/en",
-        "pdfPath": "/comics/linear-algebra/u6/u6-08-left-nullspace.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6/u6-08-left-nullspace.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6/u6-08-left-nullspace.en.thumb.webp"
       }
     }
   },
@@ -675,14 +756,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Matrizen als Vektoren: Warum dim M = m · n ist – und Unterräume eigene Basen brauchen!",
+        "title": "Matrizen als Vektoren: Warum $\\dim \\mathbf{M} = m \\cdot n$ ist – und Unterräume eigene Basen brauchen!",
         "path": "/comics/linear-algebra/u6b/matrix-spaces",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-01-matrix-spaces.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-01-matrix-spaces.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-01-matrix-spaces.de.thumb.webp"
       },
       "en": {
-        "title": "Matrices as Vectors: Why dim M = m · n — and Why Subspaces Need Their Own Bases!",
+        "title": "Matrices as Vectors: Why $\\dim \\mathbf{M} = m \\cdot n$ — and Why Subspaces Need Their Own Bases!",
         "path": "/comics/linear-algebra/u6b/matrix-spaces/en",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-01-matrix-spaces.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-01-matrix-spaces.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-01-matrix-spaces.en.thumb.webp"
       }
     }
   },
@@ -693,12 +776,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Schnitt & Summe zweier Unterräume: Warum man gemeinsame Richtungen nur einmal zählt!",
         "path": "/comics/linear-algebra/u6b/intersection-sum",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-02-intersection-sum.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-02-intersection-sum.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-02-intersection-sum.de.thumb.webp"
       },
       "en": {
         "title": "Intersection & Sum of Subspaces: Why Shared Directions Count Only Once!",
         "path": "/comics/linear-algebra/u6b/intersection-sum/en",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-02-intersection-sum.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-02-intersection-sum.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-02-intersection-sum.en.thumb.webp"
       }
     }
   },
@@ -709,12 +794,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Matrizen vom Rang eins: Eine Spalte mal eine Zeile verrät alle vier Unterräume!",
         "path": "/comics/linear-algebra/u6b/rank-one",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-03-rank-one.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-03-rank-one.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-03-rank-one.de.thumb.webp"
       },
       "en": {
         "title": "Rank-One Matrices: One Column Times One Row Reveals All Four Subspaces!",
         "path": "/comics/linear-algebra/u6b/rank-one/en",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-03-rank-one.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-03-rank-one.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-03-rank-one.en.thumb.webp"
       }
     }
   },
@@ -725,12 +812,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Inzidenzmatrix eines Graphen: Warum konstante Potentiale unsichtbar sind – bis man erdet!",
         "path": "/comics/linear-algebra/u6b/incidence-matrix",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-04-incidence-matrix.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-04-incidence-matrix.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-04-incidence-matrix.de.thumb.webp"
       },
       "en": {
         "title": "Incidence Matrix of a Graph: Why Constant Potentials Stay Invisible — Until You Ground a Node!",
         "path": "/comics/linear-algebra/u6b/incidence-matrix/en",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-04-incidence-matrix.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-04-incidence-matrix.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-04-incidence-matrix.en.thumb.webp"
       }
     }
   },
@@ -739,14 +828,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Kirchhoffsche Knotenregel Aᵀ · y = 0: Warum unabhängige Kreise den linken Nullraum aufspannen!",
+        "title": "Kirchhoffsche Knotenregel $A^{\\mathrm T} \\cdot \\mathbf{y} = \\mathbf{0}$: Warum unabhängige Kreise den linken Nullraum aufspannen!",
         "path": "/comics/linear-algebra/u6b/kirchhoff-loops",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-05-kirchhoff-loops.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-05-kirchhoff-loops.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-05-kirchhoff-loops.de.thumb.webp"
       },
       "en": {
-        "title": "Kirchhoff's Current Law Aᵀ · y = 0: Why Independent Loops Span the Left Nullspace!",
+        "title": "Kirchhoff's Current Law $A^{\\mathrm T} \\cdot \\mathbf{y} = \\mathbf{0}$: Why Independent Loops Span the Left Nullspace!",
         "path": "/comics/linear-algebra/u6b/kirchhoff-loops/en",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-05-kirchhoff-loops.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-05-kirchhoff-loops.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-05-kirchhoff-loops.en.thumb.webp"
       }
     }
   },
@@ -755,14 +846,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Spannbäume & eulersche Formel: Wie n − 1 kreisfreie Kanten alle unabhängigen Kreise zählen!",
+        "title": "Spannbäume & eulersche Formel: Wie $n - 1$ kreisfreie Kanten alle unabhängigen Kreise zählen!",
         "path": "/comics/linear-algebra/u6b/trees-euler",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-06-trees-euler.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-06-trees-euler.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-06-trees-euler.de.thumb.webp"
       },
       "en": {
-        "title": "Spanning Trees & Euler's Formula: How n − 1 Loop-Free Edges Count Every Independent Loop!",
+        "title": "Spanning Trees & Euler's Formula: How $n - 1$ Loop-Free Edges Count Every Independent Loop!",
         "path": "/comics/linear-algebra/u6b/trees-euler/en",
-        "pdfPath": "/comics/linear-algebra/u6b/u6b-06-trees-euler.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-06-trees-euler.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u6b/u6b-06-trees-euler.en.thumb.webp"
       }
     }
   },
@@ -771,14 +864,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Orthogonale Vektoren: Warum xᵀy = 0 genau den Satz des Pythagoras einschaltet!",
+        "title": "Orthogonale Vektoren: Warum $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$ genau den Satz des Pythagoras einschaltet!",
         "path": "/comics/linear-algebra/u7/orthogonal-vectors",
-        "pdfPath": "/comics/linear-algebra/u7/u7-01-orthogonal-vectors.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-01-orthogonal-vectors.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-01-orthogonal-vectors.de.thumb.webp"
       },
       "en": {
-        "title": "Orthogonal Vectors: Why xᵀy = 0 Unlocks the Law of Pythagoras!",
+        "title": "Orthogonal Vectors: Why $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$ Unlocks the Law of Pythagoras!",
         "path": "/comics/linear-algebra/u7/orthogonal-vectors/en",
-        "pdfPath": "/comics/linear-algebra/u7/u7-01-orthogonal-vectors.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-01-orthogonal-vectors.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-01-orthogonal-vectors.en.thumb.webp"
       }
     }
   },
@@ -787,14 +882,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Orthogonale Unterräume: Warum Boden und Wand im R³ KEINE orthogonalen Unterräume sind!",
+        "title": "Orthogonale Unterräume: Warum Boden und Wand im $\\mathbf{R}^3$ KEINE orthogonalen Unterräume sind!",
         "path": "/comics/linear-algebra/u7/orthogonal-subspaces",
-        "pdfPath": "/comics/linear-algebra/u7/u7-02-orthogonal-subspaces.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-02-orthogonal-subspaces.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-02-orthogonal-subspaces.de.thumb.webp"
       },
       "en": {
-        "title": "Orthogonal Subspaces: Why the Floor and a Wall in R³ Are NOT Orthogonal Subspaces!",
+        "title": "Orthogonal Subspaces: Why the Floor and a Wall in $\\mathbf{R}^3$ Are NOT Orthogonal Subspaces!",
         "path": "/comics/linear-algebra/u7/orthogonal-subspaces/en",
-        "pdfPath": "/comics/linear-algebra/u7/u7-02-orthogonal-subspaces.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-02-orthogonal-subspaces.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-02-orthogonal-subspaces.en.thumb.webp"
       }
     }
   },
@@ -803,14 +900,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Zwei rechte Winkel im Vier-Räume-Bild: Warum A · x = 0 sofort Orthogonalität beweist!",
+        "title": "Zwei rechte Winkel im Vier-Räume-Bild: Warum $A \\cdot \\mathbf{x} = \\mathbf{0}$ sofort Orthogonalität beweist!",
         "path": "/comics/linear-algebra/u7/four-subspaces-orthogonal",
-        "pdfPath": "/comics/linear-algebra/u7/u7-03-four-subspaces-orthogonal.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-03-four-subspaces-orthogonal.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-03-four-subspaces-orthogonal.de.thumb.webp"
       },
       "en": {
-        "title": "Two Right Angles in the Four Subspaces: Why A · x = 0 Proves Orthogonality on Sight!",
+        "title": "Two Right Angles in the Four Subspaces: Why $A \\cdot \\mathbf{x} = \\mathbf{0}$ Proves Orthogonality on Sight!",
         "path": "/comics/linear-algebra/u7/four-subspaces-orthogonal/en",
-        "pdfPath": "/comics/linear-algebra/u7/u7-03-four-subspaces-orthogonal.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-03-four-subspaces-orthogonal.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-03-four-subspaces-orthogonal.en.thumb.webp"
       }
     }
   },
@@ -819,14 +918,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Das orthogonale Komplement V⊥: Nicht nur orthogonal – sondern ALLE orthogonalen Vektoren!",
+        "title": "Das orthogonale Komplement $\\mathbf{V}^\\perp$: Nicht nur orthogonal – sondern ALLE orthogonalen Vektoren!",
         "path": "/comics/linear-algebra/u7/orthogonal-complements",
-        "pdfPath": "/comics/linear-algebra/u7/u7-04-orthogonal-complements.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-04-orthogonal-complements.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-04-orthogonal-complements.de.thumb.webp"
       },
       "en": {
-        "title": "The Orthogonal Complement V⊥: Not Just Orthogonal — EVERY Orthogonal Vector!",
+        "title": "The Orthogonal Complement $\\mathbf{V}^\\perp$: Not Just Orthogonal — EVERY Orthogonal Vector!",
         "path": "/comics/linear-algebra/u7/orthogonal-complements/en",
-        "pdfPath": "/comics/linear-algebra/u7/u7-04-orthogonal-complements.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-04-orthogonal-complements.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-04-orthogonal-complements.en.thumb.webp"
       }
     }
   },
@@ -835,14 +936,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Wann ist AᵀA invertierbar? Der Längentrick beweist N(AᵀA) = N(A)!",
+        "title": "Wann ist $A^{\\mathrm T}A$ invertierbar? Der Längentrick beweist $N(A^{\\mathrm T}A) = N(A)$!",
         "path": "/comics/linear-algebra/u7/ata",
-        "pdfPath": "/comics/linear-algebra/u7/u7-05-ata.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-05-ata.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-05-ata.de.thumb.webp"
       },
       "en": {
-        "title": "When Is AᵀA Invertible? The Length Trick Proves N(AᵀA) = N(A)!",
+        "title": "When Is $A^{\\mathrm T}A$ Invertible? The Length Trick Proves $N(A^{\\mathrm T}A) = N(A)$!",
         "path": "/comics/linear-algebra/u7/ata/en",
-        "pdfPath": "/comics/linear-algebra/u7/u7-05-ata.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-05-ata.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-05-ata.en.thumb.webp"
       }
     }
   },
@@ -851,14 +954,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Projektion auf eine Gerade: Warum im Nenner aᵀa steht – und warum P² = P gilt!",
+        "title": "Projektion auf eine Gerade: Warum im Nenner $\\mathbf{a}^{\\mathrm T}\\mathbf{a}$ steht – und warum $P^2 = P$ gilt!",
         "path": "/comics/linear-algebra/u7/projection-line",
-        "pdfPath": "/comics/linear-algebra/u7/u7-06-projection-line.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-06-projection-line.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-06-projection-line.de.thumb.webp"
       },
       "en": {
-        "title": "Projecting onto a Line: Why the Denominator Is aᵀa — and Why P² = P!",
+        "title": "Projecting onto a Line: Why the Denominator Is $\\mathbf{a}^{\\mathrm T}\\mathbf{a}$ — and Why $P^2 = P$!",
         "path": "/comics/linear-algebra/u7/projection-line/en",
-        "pdfPath": "/comics/linear-algebra/u7/u7-06-projection-line.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-06-projection-line.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-06-projection-line.en.thumb.webp"
       }
     }
   },
@@ -867,14 +972,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Normalgleichungen AᵀA · x̂ = Aᵀb: Der Fehler steht senkrecht im linken Nullraum!",
+        "title": "Normalgleichungen $A^{\\mathrm T}A \\cdot \\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$: Der Fehler steht senkrecht im linken Nullraum!",
         "path": "/comics/linear-algebra/u7/projection-subspace",
-        "pdfPath": "/comics/linear-algebra/u7/u7-07-projection-subspace.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-07-projection-subspace.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-07-projection-subspace.de.thumb.webp"
       },
       "en": {
-        "title": "Normal Equations AᵀA · x̂ = Aᵀb: The Error Stands Orthogonal in the Left Nullspace!",
+        "title": "Normal Equations $A^{\\mathrm T}A \\cdot \\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$: The Error Stands Orthogonal in the Left Nullspace!",
         "path": "/comics/linear-algebra/u7/projection-subspace/en",
-        "pdfPath": "/comics/linear-algebra/u7/u7-07-projection-subspace.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-07-projection-subspace.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-07-projection-subspace.en.thumb.webp"
       }
     }
   },
@@ -883,14 +990,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Projektionsmatrix P = A(AᵀA)⁻¹Aᵀ: Warum sich hier NICHTS zu I wegkürzt!",
+        "title": "Projektionsmatrix $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$: Warum sich hier NICHTS zu $I$ wegkürzt!",
         "path": "/comics/linear-algebra/u7/projection-matrix",
-        "pdfPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.de.thumb.webp"
       },
       "en": {
-        "title": "Projection Matrix P = A(AᵀA)⁻¹Aᵀ: Why You Can NEVER Cancel It Down to I!",
+        "title": "Projection Matrix $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$: Why You Can NEVER Cancel It Down to $I$!",
         "path": "/comics/linear-algebra/u7/projection-matrix/en",
-        "pdfPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.en.thumb.webp"
       }
     }
   },
@@ -899,14 +1008,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Kleinste Quadrate: Warum x̂ = (2, 1) besser ist als zwei exakt erfüllte Gleichungen!",
+        "title": "Kleinste Quadrate: Warum $\\hat{\\mathbf{x}} = (2, 1)$ besser ist als zwei exakt erfüllte Gleichungen!",
         "path": "/comics/linear-algebra/u8/least-squares",
-        "pdfPath": "/comics/linear-algebra/u8/u8-01-least-squares.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-01-least-squares.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-01-least-squares.de.thumb.webp"
       },
       "en": {
-        "title": "Least Squares: Why x̂ = (2, 1) Beats Solving Two Equations Exactly!",
+        "title": "Least Squares: Why $\\hat{\\mathbf{x}} = (2, 1)$ Beats Solving Two Equations Exactly!",
         "path": "/comics/linear-algebra/u8/least-squares/en",
-        "pdfPath": "/comics/linear-algebra/u8/u8-01-least-squares.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-01-least-squares.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-01-least-squares.en.thumb.webp"
       }
     }
   },
@@ -915,14 +1026,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Ausgleichsgerade b = C + Dt: Zwei Bilder für ein Problem – und warum sich die Fehler zu 0 aufheben!",
+        "title": "Ausgleichsgerade $b = C + Dt$: Zwei Bilder für ein Problem – und warum sich die Fehler zu 0 aufheben!",
         "path": "/comics/linear-algebra/u8/fit-line",
-        "pdfPath": "/comics/linear-algebra/u8/u8-02-fit-line.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-02-fit-line.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-02-fit-line.de.thumb.webp"
       },
       "en": {
-        "title": "Fitting a Line b = C + Dt: Two Pictures of One Problem — and Why the Errors Sum to Zero!",
+        "title": "Fitting a Line $b = C + Dt$: Two Pictures of One Problem — and Why the Errors Sum to Zero!",
         "path": "/comics/linear-algebra/u8/fit-line/en",
-        "pdfPath": "/comics/linear-algebra/u8/u8-02-fit-line.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-02-fit-line.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-02-fit-line.en.thumb.webp"
       }
     }
   },
@@ -931,14 +1044,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Orthonormale Spalten Q: Wann gilt QᵀQ = I – und wann ist Qᵀ wirklich Q⁻¹?",
+        "title": "Orthonormale Spalten $Q$: Wann gilt $Q^{\\mathrm T}Q = I$ – und wann ist $Q^{\\mathrm T}$ wirklich $Q^{-1}$?",
         "path": "/comics/linear-algebra/u8/orthonormal-columns",
-        "pdfPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.de.thumb.webp"
       },
       "en": {
-        "title": "Orthonormal Columns Q: When Does QᵀQ = I Hold — and When Is Qᵀ Truly Q⁻¹?",
+        "title": "Orthonormal Columns $Q$: When Does $Q^{\\mathrm T}Q = I$ Hold — and When Is $Q^{\\mathrm T}$ Truly $Q^{-1}$?",
         "path": "/comics/linear-algebra/u8/orthonormal-columns/en",
-        "pdfPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.en.thumb.webp"
       }
     }
   },
@@ -947,14 +1062,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Projektion ohne Gleichungslösen: Wie QᵀQ = I die Ebenensuche in einzelne Skalarprodukte zerlegt!",
+        "title": "Projektion ohne Gleichungslösen: Wie $Q^{\\mathrm T}Q = I$ die Ebenensuche in einzelne Skalarprodukte zerlegt!",
         "path": "/comics/linear-algebra/u8/orthonormal-projection",
-        "pdfPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.de.thumb.webp"
       },
       "en": {
-        "title": "Projecting Without Solving Equations: How QᵀQ = I Decouples a Plane into Dot Products!",
+        "title": "Projecting Without Solving Equations: How $Q^{\\mathrm T}Q = I$ Decouples a Plane into Dot Products!",
         "path": "/comics/linear-algebra/u8/orthonormal-projection/en",
-        "pdfPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.en.thumb.webp"
       }
     }
   },
@@ -965,12 +1082,14 @@ export const COMICS: readonly ComicIndexEntry[] = [
       "de": {
         "title": "Gram-Schmidt-Verfahren: Projektionen auf schon fertige Richtungen abziehen – bis zur Orthonormalbasis!",
         "path": "/comics/linear-algebra/u8/gram-schmidt",
-        "pdfPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.de.thumb.webp"
       },
       "en": {
         "title": "The Gram–Schmidt Process: Subtract Projections onto Already-Orthogonal Directions!",
         "path": "/comics/linear-algebra/u8/gram-schmidt/en",
-        "pdfPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.en.thumb.webp"
       }
     }
   },
@@ -979,14 +1098,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Gram-Schmidt als Matrixprodukt A = Q · R: Warum R ein Dreieck ist und AᵀA überflüssig macht!",
+        "title": "Gram-Schmidt als Matrixprodukt $A = Q \\cdot R$: Warum $R$ ein Dreieck ist und $A^{\\mathrm T}A$ überflüssig macht!",
         "path": "/comics/linear-algebra/u8/qr-factorization",
-        "pdfPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.de.thumb.webp"
       },
       "en": {
-        "title": "Gram–Schmidt as A = Q · R: Why R Is Upper Triangular and Skips AᵀA!",
+        "title": "Gram–Schmidt as $A = Q \\cdot R$: Why $R$ Is Upper Triangular and Skips $A^{\\mathrm T}A$!",
         "path": "/comics/linear-algebra/u8/qr-factorization/en",
-        "pdfPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.en.thumb.webp"
       }
     }
   },
@@ -995,14 +1116,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Drei Regeln legen det A fest: Warum ist det(2A) = 2ⁿ · det A und meist det(A + B) ≠ det A + det B?",
+        "title": "Drei Regeln legen $\\det A$ fest: Warum ist $\\det(2A) = 2^n \\cdot \\det A$ und meist $\\det(A + B) \\neq \\det A + \\det B$?",
         "path": "/comics/linear-algebra/u9/properties",
-        "pdfPath": "/comics/linear-algebra/u9/u9-01-properties.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-01-properties.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-01-properties.de.thumb.webp"
       },
       "en": {
-        "title": "Three Rules Define det A: Why Is det(2A) = 2ⁿ · det A and Usually det(A + B) ≠ det A + det B?",
+        "title": "Three Rules Define $\\det A$: Why Is $\\det(2A) = 2^n \\cdot \\det A$ and Usually $\\det(A + B) \\neq \\det A + \\det B$?",
         "path": "/comics/linear-algebra/u9/properties/en",
-        "pdfPath": "/comics/linear-algebra/u9/u9-01-properties.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-01-properties.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-01-properties.en.thumb.webp"
       }
     }
   },
@@ -1011,14 +1134,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Determinante per Elimination: Warum lässt Rᵢ − ℓRⱼ den Wert von det A völlig unverändert?",
+        "title": "Determinante per Elimination: Warum lässt $R_i - \\ell R_j$ den Wert von $\\det A$ völlig unverändert?",
         "path": "/comics/linear-algebra/u9/elimination",
-        "pdfPath": "/comics/linear-algebra/u9/u9-02-elimination.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-02-elimination.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-02-elimination.de.thumb.webp"
       },
       "en": {
-        "title": "Determinants by Elimination: Why Does Rᵢ − ℓRⱼ Leave det A Completely Unchanged?",
+        "title": "Determinants by Elimination: Why Does $R_i - \\ell R_j$ Leave $\\det A$ Completely Unchanged?",
         "path": "/comics/linear-algebra/u9/elimination/en",
-        "pdfPath": "/comics/linear-algebra/u9/u9-02-elimination.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-02-elimination.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-02-elimination.en.thumb.webp"
       }
     }
   },
@@ -1027,14 +1152,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Produkt- & Transpositionsregel: Warum gilt det(AB) = (det A)(det B) und det Aᵀ = det A?",
+        "title": "Produkt- & Transpositionsregel: Warum gilt $\\det(AB) = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$?",
         "path": "/comics/linear-algebra/u9/product-transpose",
-        "pdfPath": "/comics/linear-algebra/u9/u9-03-product-transpose.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-03-product-transpose.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-03-product-transpose.de.thumb.webp"
       },
       "en": {
-        "title": "Product & Transpose Rules: Why Do det(AB) = (det A)(det B) and det Aᵀ = det A Always Hold?",
+        "title": "Product & Transpose Rules: Why Do $\\det(AB) = (\\det A)(\\det B)$ and $\\det A^{\\mathrm T} = \\det A$ Always Hold?",
         "path": "/comics/linear-algebra/u9/product-transpose/en",
-        "pdfPath": "/comics/linear-algebra/u9/u9-03-product-transpose.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-03-product-transpose.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-03-product-transpose.en.thumb.webp"
       }
     }
   },
@@ -1043,14 +1170,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Die Leibniz-Formel: Wie viele Nullen 24 Terme auf 2 schrumpfen – und warum Sarrus ab 4×4 scheitert!",
+        "title": "Die Leibniz-Formel: Wie viele Nullen 24 Terme auf 2 schrumpfen – und warum Sarrus ab $4 \\times 4$ scheitert!",
         "path": "/comics/linear-algebra/u9/big-formula",
-        "pdfPath": "/comics/linear-algebra/u9/u9-04-big-formula.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-04-big-formula.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-04-big-formula.de.thumb.webp"
       },
       "en": {
-        "title": "The Big Formula (Leibniz): How Zeros Shrink 24 Terms to 2 — and Why 3×3 Diagonals Fail at 4×4!",
+        "title": "The Big Formula (Leibniz): How Zeros Shrink 24 Terms to 2 — and Why $3 \\times 3$ Diagonals Fail at $4 \\times 4$!",
         "path": "/comics/linear-algebra/u9/big-formula/en",
-        "pdfPath": "/comics/linear-algebra/u9/u9-04-big-formula.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-04-big-formula.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-04-big-formula.en.thumb.webp"
       }
     }
   },
@@ -1059,14 +1188,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Kofaktorentwicklung: Schachbrett-Vorzeichen (−1)ⁱ⁺ʲ, Nullen-Wahl – und warum jede Zeile & Spalte −28 gibt!",
+        "title": "Kofaktorentwicklung: Schachbrett-Vorzeichen $(-1)^{i+j}$, Nullen-Wahl – und warum jede Zeile & Spalte $-28$ gibt!",
         "path": "/comics/linear-algebra/u9/cofactors",
-        "pdfPath": "/comics/linear-algebra/u9/u9-05-cofactors.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-05-cofactors.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-05-cofactors.de.thumb.webp"
       },
       "en": {
-        "title": "Cofactor Expansion: Checkerboard Sign (−1)ⁱ⁺ʲ, Picking Zeros — and Why Every Row & Column Gives −28!",
+        "title": "Cofactor Expansion: Checkerboard Sign $(-1)^{i+j}$, Picking Zeros — and Why Every Row & Column Gives $-28$!",
         "path": "/comics/linear-algebra/u9/cofactors/en",
-        "pdfPath": "/comics/linear-algebra/u9/u9-05-cofactors.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-05-cofactors.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-05-cofactors.en.thumb.webp"
       }
     }
   },
@@ -1075,14 +1206,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Inverse aus Kofaktoren A⁻¹ = Cᵀ / det A: Warum MUSS C transponiert werden – und warum stehen außen lauter Nullen?",
+        "title": "Inverse aus Kofaktoren $A^{-1} = C^{\\mathrm T}/\\det A$: Warum MUSS $C$ transponiert werden – und warum stehen außen lauter Nullen?",
         "path": "/comics/linear-algebra/u9/inverse-formula",
-        "pdfPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.de.thumb.webp"
       },
       "en": {
-        "title": "Cofactor Inverse A⁻¹ = Cᵀ / det A: Why MUST We Transpose C — and Why Do Off-Diagonals Vanish?",
+        "title": "Cofactor Inverse $A^{-1} = C^{\\mathrm T}/\\det A$: Why MUST We Transpose $C$ — and Why Do Off-Diagonals Vanish?",
         "path": "/comics/linear-algebra/u9/inverse-formula/en",
-        "pdfPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.en.thumb.webp"
       }
     }
   },
@@ -1091,14 +1224,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Cramersche Regel xⱼ = det Bⱼ / det A: Wie Spaltenersatz eine Unbekannte isoliert – und warum Elimination schneller rechnet!",
+        "title": "Cramersche Regel $x_j = \\det B_j/\\det A$: Wie Spaltenersatz eine Unbekannte isoliert – und warum Elimination schneller rechnet!",
         "path": "/comics/linear-algebra/u9/cramer",
-        "pdfPath": "/comics/linear-algebra/u9/u9-07-cramer.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-07-cramer.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-07-cramer.de.thumb.webp"
       },
       "en": {
-        "title": "Cramer's Rule xⱼ = det Bⱼ / det A: How Column Replacement Isolates One Unknown — and Why Elimination Wins at Scale!",
+        "title": "Cramer's Rule $x_j = \\det B_j/\\det A$: How Column Replacement Isolates One Unknown — and Why Elimination Wins at Scale!",
         "path": "/comics/linear-algebra/u9/cramer/en",
-        "pdfPath": "/comics/linear-algebra/u9/u9-07-cramer.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-07-cramer.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-07-cramer.en.thumb.webp"
       }
     }
   },
@@ -1107,14 +1242,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Fläche & Spatvolumen = |det A|: Warum Scherungen Winkel und Wurzeln komplett überflüssig machen!",
+        "title": "Fläche & Spatvolumen $= |\\det A|$: Warum Scherungen Winkel und Wurzeln komplett überflüssig machen!",
         "path": "/comics/linear-algebra/u9/volume",
-        "pdfPath": "/comics/linear-algebra/u9/u9-08-volume.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-08-volume.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-08-volume.de.thumb.webp"
       },
       "en": {
-        "title": "Area & Box Volume = |det A|: Why Shearing Makes Angles and Square Roots Unnecessary!",
+        "title": "Area & Box Volume $= |\\det A|$: Why Shearing Makes Angles and Square Roots Unnecessary!",
         "path": "/comics/linear-algebra/u9/volume/en",
-        "pdfPath": "/comics/linear-algebra/u9/u9-08-volume.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u9/u9-08-volume.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u9/u9-08-volume.en.thumb.webp"
       }
     }
   },
@@ -1123,14 +1260,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Eigenvektoren erkennen: Welche Richtungen bleiben unter A auf ihrer Geraden – ganz ohne Formel?",
+        "title": "Eigenvektoren erkennen: Welche Richtungen bleiben unter $A$ auf ihrer Geraden – ganz ohne Formel?",
         "path": "/comics/linear-algebra/u10/eigenvectors",
-        "pdfPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.de.thumb.webp"
       },
       "en": {
-        "title": "Recognizing Eigenvectors: Which Directions Stay on Their Own Line Under A — Without Any Formula?",
+        "title": "Recognizing Eigenvectors: Which Directions Stay on Their Own Line Under $A$ — Without Any Formula?",
         "path": "/comics/linear-algebra/u10/eigenvectors/en",
-        "pdfPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.en.thumb.webp"
       }
     }
   },
@@ -1139,14 +1278,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Charakteristische Gleichung det(A − λI) = 0: Warum berechnen wir erst λ und danach x?",
+        "title": "Charakteristische Gleichung $\\det(A - \\lambda I) = 0$: Warum berechnen wir erst $\\lambda$ und danach $\\mathbf{x}$?",
         "path": "/comics/linear-algebra/u10/characteristic-equation",
-        "pdfPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.de.thumb.webp"
       },
       "en": {
-        "title": "Characteristic Equation det(A − λI) = 0: Why Do We Solve for λ First and x Second?",
+        "title": "Characteristic Equation $\\det(A - \\lambda I) = 0$: Why Do We Solve for $\\lambda$ First and $\\mathbf{x}$ Second?",
         "path": "/comics/linear-algebra/u10/characteristic-equation/en",
-        "pdfPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.en.thumb.webp"
       }
     }
   },
@@ -1155,14 +1296,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Spur und Determinante: Warum verraten Diagonalsumme und det A Summe und Produkt aller Eigenwerte?",
+        "title": "Spur und Determinante: Warum verraten Diagonalsumme und $\\det A$ Summe und Produkt aller Eigenwerte?",
         "path": "/comics/linear-algebra/u10/trace-determinant",
-        "pdfPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.de.thumb.webp"
       },
       "en": {
-        "title": "Trace and Determinant: Why Do the Diagonal Sum and det A Reveal the Sum and Product of All Eigenvalues?",
+        "title": "Trace and Determinant: Why Do the Diagonal Sum and $\\det A$ Reveal the Sum and Product of All Eigenvalues?",
         "path": "/comics/linear-algebra/u10/trace-determinant/en",
-        "pdfPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.en.thumb.webp"
       }
     }
   },
@@ -1171,14 +1314,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Verschiebung A + cI vs. Summe A + B: Wann addieren sich Eigenwerte – und warum meistens nicht?",
+        "title": "Verschiebung $A + cI$ vs. Summe $A + B$: Wann addieren sich Eigenwerte – und warum meistens nicht?",
         "path": "/comics/linear-algebra/u10/shift",
-        "pdfPath": "/comics/linear-algebra/u10/u10-04-shift.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-04-shift.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-04-shift.de.thumb.webp"
       },
       "en": {
-        "title": "Shifting A + cI vs. Adding A + B: When Do Eigenvalues Add — and Why Usually Not?",
+        "title": "Shifting $A + cI$ vs. Adding $A + B$: When Do Eigenvalues Add — and Why Usually Not?",
         "path": "/comics/linear-algebra/u10/shift/en",
-        "pdfPath": "/comics/linear-algebra/u10/u10-04-shift.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-04-shift.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-04-shift.en.thumb.webp"
       }
     }
   },
@@ -1187,14 +1332,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Fehlende reelle Eigenvektoren: Drehung ohne reelle Wurzel vs. mehrfaches λ mit zu kleinem Eigenraum!",
+        "title": "Fehlende reelle Eigenvektoren: Drehung ohne reelle Wurzel vs. mehrfaches $\\lambda$ mit zu kleinem Eigenraum!",
         "path": "/comics/linear-algebra/u10/missing-eigenvectors",
-        "pdfPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.de.thumb.webp"
       },
       "en": {
-        "title": "Missing Real Eigenvectors: Rotation With No Real Root vs. Repeated λ With Too Small an Eigenspace!",
+        "title": "Missing Real Eigenvectors: Rotation With No Real Root vs. Repeated $\\lambda$ With Too Small an Eigenspace!",
         "path": "/comics/linear-algebra/u10/missing-eigenvectors/en",
-        "pdfPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.en.thumb.webp"
       }
     }
   },
@@ -1203,14 +1350,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Diagonalisierung A = SΛS⁻¹: Warum muss AS = SΛ heißen – und hat das etwas mit A⁻¹ zu tun?",
+        "title": "Diagonalisierung $A = S\\Lambda S^{-1}$: Warum muss $AS = S\\Lambda$ heißen – und hat das etwas mit $A^{-1}$ zu tun?",
         "path": "/comics/linear-algebra/u10/diagonalization",
-        "pdfPath": "/comics/linear-algebra/u10/u10-06-diagonalization.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-06-diagonalization.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-06-diagonalization.de.thumb.webp"
       },
       "en": {
-        "title": "Diagonalization A = SΛS⁻¹: Why Must It Be AS = SΛ — and Does It Depend on A⁻¹?",
+        "title": "Diagonalization $A = S\\Lambda S^{-1}$: Why Must It Be $AS = S\\Lambda$ — and Does It Depend on $A^{-1}$?",
         "path": "/comics/linear-algebra/u10/diagonalization/en",
-        "pdfPath": "/comics/linear-algebra/u10/u10-06-diagonalization.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-06-diagonalization.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-06-diagonalization.en.thumb.webp"
       }
     }
   },
@@ -1219,14 +1368,16 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Matrixpotenzen Aᵏ = SΛᵏS⁻¹: Wie heben sich innere Faktoren auf – und wann gilt Aᵏ → 0?",
+        "title": "Matrixpotenzen $A^k = S\\Lambda^kS^{-1}$: Wie heben sich innere Faktoren auf – und wann gilt $A^k \\to 0$?",
         "path": "/comics/linear-algebra/u10/powers",
-        "pdfPath": "/comics/linear-algebra/u10/u10-07-powers.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-07-powers.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-07-powers.de.thumb.webp"
       },
       "en": {
-        "title": "Matrix Powers Aᵏ = SΛᵏS⁻¹: How Inner Factors Cancel — and When Does Aᵏ → 0?",
+        "title": "Matrix Powers $A^k = S\\Lambda^kS^{-1}$: How Inner Factors Cancel — and When Does $A^k \\to 0$?",
         "path": "/comics/linear-algebra/u10/powers/en",
-        "pdfPath": "/comics/linear-algebra/u10/u10-07-powers.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-07-powers.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-07-powers.en.thumb.webp"
       }
     }
   },
@@ -1235,14 +1386,124 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Differenzengleichungen uₖ₊₁ = A·uₖ: Wie entkoppeln Eigenvektoren eine Rekursion in reine Potenzen?",
+        "title": "Differenzengleichungen $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$: Wie entkoppeln Eigenvektoren eine Rekursion in reine Potenzen?",
         "path": "/comics/linear-algebra/u10/difference-equations",
-        "pdfPath": "/comics/linear-algebra/u10/u10-08-difference-equations.de.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-08-difference-equations.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-08-difference-equations.de.thumb.webp"
       },
       "en": {
-        "title": "Difference Equations uₖ₊₁ = A·uₖ: How Do Eigenvectors Uncouple a Recursion Into Pure Powers?",
+        "title": "Difference Equations $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$: How Do Eigenvectors Uncouple a Recursion Into Pure Powers?",
         "path": "/comics/linear-algebra/u10/difference-equations/en",
-        "pdfPath": "/comics/linear-algebra/u10/u10-08-difference-equations.en.oer.pdf"
+        "pdfPath": "/comics/linear-algebra/u10/u10-08-difference-equations.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u10/u10-08-difference-equations.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Exponentialfunktion $e^{\\lambda t}$ & ihre Ableitung: Warum entscheidet hier $\\lambda < 0$ statt $|\\lambda| < 1$ über das Abklingen?",
+        "path": "/comics/linear-algebra/u11/exponential",
+        "pdfPath": "/comics/linear-algebra/u11/u11-01-exponential.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-01-exponential.de.thumb.webp"
+      },
+      "en": {
+        "title": "The Exponential $\\exp(\\lambda t)$ & Its Rate of Change: Why Does $\\lambda < 0$ Decide Decay Here Instead of $|\\lambda| < 1$?",
+        "path": "/comics/linear-algebra/u11/exponential/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-01-exponential.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-01-exponential.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Systeme $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$ lösen: Wie entkoppeln Eigenvektoren die Zeit – und warum reicht $\\operatorname{Spur}(A) < 0$ nicht für Stabilität?",
+        "path": "/comics/linear-algebra/u11/solve-system",
+        "pdfPath": "/comics/linear-algebra/u11/u11-02-solve-system.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-02-solve-system.de.thumb.webp"
+      },
+      "en": {
+        "title": "Solving Systems $d\\mathbf{u}/dt = A \\cdot \\mathbf{u}$: How Do Eigenvectors Uncouple Time — and Why Isn't $\\operatorname{trace}(A) < 0$ Enough for Decay?",
+        "path": "/comics/linear-algebra/u11/solve-system/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-02-solve-system.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-02-solve-system.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Matrixexponential $e^{At} = S \\cdot \\exp(\\Lambda t) \\cdot S^{-1}$: Warum nie eintragsweise – und wieso ist $e^{At}$ immer invertierbar?",
+        "path": "/comics/linear-algebra/u11/matrix-exponential",
+        "pdfPath": "/comics/linear-algebra/u11/u11-03-matrix-exponential.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-03-matrix-exponential.de.thumb.webp"
+      },
+      "en": {
+        "title": "Matrix Exponential $e^{At} = S \\cdot \\exp(\\Lambda t) \\cdot S^{-1}$: Why Never Entrywise — and Why Is $e^{At}$ Always Invertible?",
+        "path": "/comics/linear-algebra/u11/matrix-exponential/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-03-matrix-exponential.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-03-matrix-exponential.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleichungen 2. Ordnung $y'' + by' + ky = 0$: Wie macht $\\mathbf{u} = (y', y)$ daraus ein $2 \\times 2$-System erster Ordnung?",
+        "path": "/comics/linear-algebra/u11/second-order",
+        "pdfPath": "/comics/linear-algebra/u11/u11-04-second-order.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-04-second-order.de.thumb.webp"
+      },
+      "en": {
+        "title": "Second-Order Equations $y'' + by' + ky = 0$: How Does $\\mathbf{u} = (y', y)$ Turn Them Into a $2 \\times 2$ First-Order System?",
+        "path": "/comics/linear-algebra/u11/second-order/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-04-second-order.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-04-second-order.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum ist $A - I$ für eine Markov-Matrix $A$ singulär und wann ist $(1,\\dots,1)$ ein rechter Eigenvektor von $A$?",
+        "path": "/comics/linear-algebra/u11/markov-matrices",
+        "pdfPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Is $A - I$ Singular for a Markov Matrix $A$ and When Is $(1,\\dots,1)$ a Right Eigenvector of $A$?",
+        "path": "/comics/linear-algebra/u11/markov-matrices/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Stationäre Verteilung von $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$: Wie gleichen sich Flüsse aus – und wann konvergiert eine Markov-Kette?",
+        "path": "/comics/linear-algebra/u11/markov-steady-state",
+        "pdfPath": "/comics/linear-algebra/u11/u11-06-markov-steady-state.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-06-markov-steady-state.de.thumb.webp"
+      },
+      "en": {
+        "title": "Steady State of $\\mathbf{u}_{k+1} = A \\cdot \\mathbf{u}_k$: How Do Flows Balance — and When Does a Markov Chain Converge?",
+        "path": "/comics/linear-algebra/u11/markov-steady-state/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-06-markov-steady-state.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u11/u11-06-markov-steady-state.en.thumb.webp"
       }
     }
   }
@@ -1397,6 +1658,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u10",
       "en": "/comics/linear-algebra/u10/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/linear-algebra/u11",
+      "en": "/comics/linear-algebra/u11/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",

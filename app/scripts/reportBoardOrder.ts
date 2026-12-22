@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * Report, not a gate: the order of a board (Graph Definition §11.5, rule E2) applied to the learner
- * map of the Gymnasium views of Mathematics and Physics. The boards that do not draw the rule yet (a
- * stage, a Hessian calendar identity, a section a learning material binds, a board with a cycle) keep
- * their present arrows; this report says what the rule would change on each of them and where a board
- * breaks it:
+ * map of the Gymnasium views of Mathematics and Physics. Since 19 December 2026 every board draws the rule,
+ * a stage and a Hessian calendar identity included. The boards that do not (a section a learning material
+ * binds, a board with a cycle) keep their present arrows; this report says what the rule would change on
+ * each of them and where a board breaks it:
  *
  *   implied   drawn arrows that follow from a longer path of the board order (the rule would drop them)
  *   closing   steps of the closing rule that have no arrow today: a closing goal (an own goal of the board

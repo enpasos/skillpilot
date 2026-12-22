@@ -1,0 +1,1615 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "148ecf55-89d2-592a-989d-a93efceef8c0",
+  "label": "part-3-exam",
+  "title": "Teil III verbinden",
+  "taskId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+  "contentSha256": "sha256:4b48a700c7872d18004444545f9c8722255f60ad4e2274ba409dd40dcc8106e3",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 10 turn(s) (turn 0: ₁ ≥ ₙ ≤ ² ₂ ᵀ; turn 1: ᵀ ₙ ≤ ₁ ᵢ ² ₂; turn 2: √ ² ᵀ; turn 3: ᵀ ᵢ ≥; turn 4: ᵀ ≥; turn 5: ≥; turn 6: ₖ ₁ ₙ ᵏ ⱼ; turn 7: ⱼ ᵏ ≠ ₖ ₁ ₀ ₂; turn 8: ² ₖ ₁ ᵏ ⁺ ¹ ⁻ ₀; turn 9: ₖ ⁻ ¹ ² ≠)"
+  ],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendBuild": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "099771da-10b1-57e1-9948-019c9341be2f",
+      "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+      "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+      "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "1f688a50-a204-52e7-97df-f402b10830e5",
+      "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "30cb20ef-76da-5c34-a777-fe936c986660",
+      "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+      "40278126-380a-503d-b33d-69461ef8415b",
+      "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "570b3dce-c660-5ec6-8304-1440db235f70",
+      "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "5f240566-e802-56df-8a49-cb317cf5b360",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "68878913-a88e-5ff2-84ff-290d47629067",
+      "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "96f30cd1-5100-538d-8afb-34ce59bd8221",
+      "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+      "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "ac1720f0-c992-592b-83d2-79caf49217d8",
+      "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+      "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "c2835cd9-1fa9-572f-b063-16375517c62b",
+      "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+      "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+      "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+      "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+      "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "d7420c0d-a0b1-547f-aadb-55047cc51350",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "dbad4786-edc2-5056-a590-97dda2f80606",
+      "dc750adf-de41-529b-8eb0-cd96d85253dc",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+      "f650ceda-a170-571f-9c78-655ab9821d96",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+      "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+      "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "40278126-380a-503d-b33d-69461ef8415b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+          "turn": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+          "turn": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+          "turn": 17,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        10
+      ],
+      "stoppedAtGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        11
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        19,
+        20
+      ],
+      "presentedInTurn": 19,
+      "taskCoverage": 1,
+      "handedInTurn": 20,
+      "evaluatedInTurn": 20,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.034,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        20
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 20,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:efd6146c8a4f3790228254604be4e9751c47a324990b06ccef585588d0d8aaf6",
+        "rubricRevision": "sha256:7727daaa027b2b8da03934ef5e02849cd62a8de185e66752b8c938c9dbfbd25a",
+        "fingerprint": "sha256:40c97e76764ff4ad655f5b10ba6296b9752efa2cac622031daf02b9a73be6532",
+        "passedAt": "2026-12-21T08:57:13.291092Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        21,
+        22
+      ],
+      "nextGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 4,
+      "goalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 9,
+      "goalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 18,
+      "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 22,
+      "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+      "focusGoalIds": [
+        "148ecf55-89d2-592a-989d-a93efceef8c0"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca": false,
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592": false,
+        "ae0c2615-ca17-54bd-911f-55202d1046d8": false
+      },
+      "closingTask": {
+        "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+      "focusGoalIds": [
+        "148ecf55-89d2-592a-989d-a93efceef8c0"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca": true,
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592": true,
+        "ae0c2615-ca17-54bd-911f-55202d1046d8": false
+      },
+      "closingTask": {
+        "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+      "focusGoalIds": [
+        "148ecf55-89d2-592a-989d-a93efceef8c0"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca": true,
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592": true,
+        "ae0c2615-ca17-54bd-911f-55202d1046d8": false
+      },
+      "closingTask": {
+        "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "focusGoalIds": [
+        "a8a56fa9-3f55-57fc-ab16-963750ebce0e"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca": true,
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592": true,
+        "ae0c2615-ca17-54bd-911f-55202d1046d8": true
+      },
+      "closingTask": {
+        "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:efd6146c8a4f3790228254604be4e9751c47a324990b06ccef585588d0d8aaf6",
+            "rubricRevision": "sha256:7727daaa027b2b8da03934ef5e02849cd62a8de185e66752b8c938c9dbfbd25a",
+            "fingerprint": "sha256:40c97e76764ff4ad655f5b10ba6296b9752efa2cac622031daf02b9a73be6532",
+            "passedAt": "2026-12-21T08:57:13.291092Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "70d01dae-c0de-55d5-bd77-c2a2d77120ca": "Eigenwerte und Singulärwerte einer quadratischen Matrix vergleichen",
+    "d2e4d5bd-9885-594f-9668-14a93ce7a592": "Das Langzeitverhalten diskreter und stetiger Systeme in einer Eigenbasis untersuchen",
+    "ae0c2615-ca17-54bd-911f-55202d1046d8": "Die Darstellungsmatrix einer linearen Abbildung in den Basen bestimmen, in denen sie besonders einfach ist",
+    "ceabf136-8405-54d0-86e6-3e44b5e995fb": "Prüfung zu Teil III",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "00c5180c-f41a-5a3e-84fa-65035cc042df": "Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "099771da-10b1-57e1-9948-019c9341be2f": "Die vollständige SVD mit Basen der vier Unterräume angeben",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "0f09b12e-b8b7-545a-8c14-cda9a88929d0": "Begründen, wann $A^{\\mathrm T}A$, Summen und Inverse positiv definit sind",
+    "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1": "Mit komplexen Zahlen rechnen",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": "Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "4603a52f-da4a-5b04-8282-0131cc1ee23c": "Positive und negative Eigenwerte anhand der Pivots zählen",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "567c2eec-eb0e-5824-ac06-7fe3a681994f": "Positive Definitheit einer symmetrischen Matrix prüfen",
+    "570b3dce-c660-5ec6-8304-1440db235f70": "Eine Markov-Matrix und ihren Eigenwert $1$ erkennen",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "68878913-a88e-5ff2-84ff-290d47629067": "Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "96f30cd1-5100-538d-8afb-34ce59bd8221": "Die Projektionsmatrix für einen Spaltenraum aufstellen",
+    "9d5cda6e-e53f-59ae-887e-256de2f51f11": "Entscheiden, ob eine Abbildung linear ist, und sie aus einer Basis bestimmen",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "ac1720f0-c992-592b-83d2-79caf49217d8": "Die Fourier-Matrix aufstellen und mit $F_n^{\\mathrm H}F_n = nI$ invertieren",
+    "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+    "afffbbf4-e144-5585-a4d7-1ad9d4d094be": "Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ba4e43fb-ca69-545c-b20d-5821e155e99c": "Links-, Rechts- und Pseudoinversen einer Matrix bestimmen",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "c2835cd9-1fa9-572f-b063-16375517c62b": "Matrixpotenzen durch Diagonalisierung berechnen",
+    "c2fc0019-59a7-5882-872b-7ecb5c5ee124": "Eigenwerte durch $cI$ verschieben und allgemeine Matrixsummen untersuchen",
+    "c4be0896-3ff0-5d8e-b851-c8146ff8435c": "Differenzengleichungen $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ lösen",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "c867d5d7-2d00-5a4d-88b7-eea861922b90": "Die Darstellungsmatrix einer linearen Abbildung in gewählten Basen bestimmen",
+    "c8f5b75c-f131-59d1-9ab7-19293ceb0310": "$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen und das Verhalten bei wachsendem $t$ bestimmen",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "d02a25f0-ee57-5556-b8f5-815566cbaa6a": "Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "d7420c0d-a0b1-547f-aadb-55047cc51350": "Mit orthonormalen oder orthogonalen Spalten projizieren",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "dc750adf-de41-529b-8eb0-cd96d85253dc": "Singulärwerte und Singulärvektoren einer Matrix bestimmen",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6": "Ein Signal mit wenigen Basiskoeffizienten annähern",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "f68f1b8d-60e7-555a-bb34-580c7b49fd15": "Entscheiden, ob zwei Matrizen ähnlich sind, und sie verbinden",
+    "f9aa65c8-7221-53d4-b9be-56419fe71eb1": "Die stationäre Verteilung einer Markov-Kette $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ bestimmen",
+    "9e3c9b4b-15fc-5f23-a093-99740da70dc2": "Verschiebungsvektor zwischen zwei Punkten berechnen",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 3.1099,
+    "learnerUsd": 1.6452,
+    "totalUsd": 4.755
+  },
+  "durationSeconds": 568,
+  "startedAt": "2026-12-21T08:48:45.014Z",
+  "finishedAt": "2026-12-21T08:58:13.396Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Eigenwerte und Singulärwerte einer quadratischen Matrix vergleichen\n\nHier geht es darum, wie Eigenwerte und Singulärwerte derselben Matrix zusammenhängen. Die vollständige SVD hast du schon. Darauf bauen wir jetzt auf.\n\n**Kurz zur Idee:**\nDie Singulärwerte σ₁ ≥ … ≥ σₙ ≥ 0 sind die extremen Streckfaktoren von A. Für jeden Vektor x gilt\n\n  σₙ‖x‖ ≤ ‖Ax‖ ≤ σ₁‖x‖.\n\nDaraus folgen zwei Aussagen:\n\n1. **Schranke:** Für jeden reellen Eigenwert λ gilt **σₙ ≤ |λ| ≤ σ₁**.\n2. **Produkt:** Wenn alle Eigenwerte reell sind, gilt **|λ₁·…·λₙ| = σ₁·…·σₙ**. Beide Seiten sind nämlich |det A|.\n\nBei 2×2-Matrizen gibt es einen praktischen Trick. Die Summe σ₁² + σ₂² ist die Summe der Quadrate aller vier Einträge, und σ₁σ₂ = |det A|. Daraus erhältst du (σ₁ ± σ₂)², ohne AᵀA auszurechnen.\n\nSpäter kommt noch die Frage dazu, wann eine SVD auf beiden Seiten dieselbe orthogonale Matrix haben kann, also U = V.\n\n**Zum Einstieg eine Frage an dich:**\nWarum folgt aus Ax = λx, dass |λ| zwischen σₙ und σ₁ liegen muss? Erkläre es in eigenen Worten.\n\nWenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+              "frontierGoalIds": [
+                "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+                "ae0c2615-ca17-54bd-911f-55202d1046d8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 15
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich versuche es so: Wenn Ax = λx mit x ≠ 0 gilt, dann ist ‖Ax‖ = ‖λx‖ = |λ|·‖x‖. Gleichzeitig gilt nach deiner Ungleichung σₙ‖x‖ ≤ ‖Ax‖ ≤ σ₁‖x‖. Setze ich ‖Ax‖ = |λ|·‖x‖ ein, steht da σₙ‖x‖ ≤ |λ|·‖x‖ ≤ σ₁‖x‖. Weil x ≠ 0 ist, ist ‖x‖ > 0, und ich darf durch ‖x‖ teilen. Das ergibt σₙ ≤ |λ| ≤ σ₁.\n\nIch bin mir nur bei einer Sache unsicher: Warum gilt die Ungleichung σₙ‖x‖ ≤ ‖Ax‖ ≤ σ₁‖x‖ überhaupt? Ich vermute, es hängt mit A = UΣVᵀ zusammen, weil U und V die Länge nicht ändern und nur Σ streckt. Kannst du mir das kurz zeigen?",
+      "coach": [
+        "Deine Herleitung stimmt. Wichtig ist, dass du begründet hast, warum du durch ‖x‖ teilen darfst. Und ja, deine Vermutung ist richtig: Es liegt an A = UΣVᵀ.\n\n**Warum σₙ‖x‖ ≤ ‖Ax‖ ≤ σ₁‖x‖ gilt:**\n\n1. **U ändert die Länge nicht.** U ist orthogonal, deshalb gilt\n  ‖Ax‖ = ‖U(ΣVᵀx)‖ = ‖ΣVᵀx‖.\n2. **Vᵀ ändert die Länge auch nicht.** Setze y = Vᵀx. Dann ist ‖y‖ = ‖x‖. Die Einträge yᵢ sind genau die Koeffizienten cᵢ in x = c₁v₁ + … + cₙvₙ.\n3. **Nur Σ streckt.** Σ multipliziert jede Koordinate mit ihrem Singulärwert:\n  ‖Σy‖² = σ₁²y₁² + … + σₙ²yₙ².\n4. **Abschätzen.** Ersetze jedes σᵢ² durch den größten Wert σ₁² oder den kleinsten Wert σₙ²:\n  σₙ²(y₁² + … + yₙ²) ≤ ‖Σy‖² ≤ σ₁²(y₁² + … + yₙ²).\n  In der Klammer steht ‖y‖² = ‖x‖². Wurzelziehen ergibt die Ungleichung.\n\nKurz gesagt: Kein Vektor wird stärker gestreckt als mit σ₁ oder schwächer als mit σₙ. Ein Eigenvektor wird genau mit |λ| gestreckt, also muss |λ| dazwischen liegen.\n\n---\n\n**Jetzt eine Aufgabe zum Anwenden:**\n\nGegeben ist A = [[5, 4], [0, 3]].\n\na) Bestimme die Singulärwerte σ₁ und σ₂, ohne AᵀA auszurechnen. Nutze die Quadratsumme der Einträge und |det A|.\nb) Prüfe für die Eigenwerte von A beide Bedingungen, die Schranke und das Produkt.\nc) Kann eine 2×2-Matrix mit genau diesen Singulärwerten die Eigenwerte **1 und 15** haben? Und die Eigenwerte **3 und −5**? Begründe jeweils. Wenn es möglich ist, gib eine konkrete Matrix an."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 12.7,
+        "learner": 5.2
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Summe der quadrierten Einträge ist 25 + 16 + 0 + 9 = 50, also σ₁² + σ₂² = 50. Außerdem ist det A = 5·3 − 4·0 = 15, also σ₁σ₂ = 15.\n- (σ₁+σ₂)² = 50 + 2·15 = 80, also σ₁+σ₂ = 4√5.\n- (σ₁−σ₂)² = 50 − 2·15 = 20, also σ₁−σ₂ = 2√5.\n\nDaraus folgt σ₁ = 3√5 ≈ 6,71 und σ₂ = √5 ≈ 2,24.\nProbe: σ₁σ₂ = 3·5 = 15 ✓ und σ₁² + σ₂² = 45 + 5 = 50 ✓.\n\n**b)** A ist eine obere Dreiecksmatrix, die Eigenwerte stehen also auf der Diagonale: λ = 5 und λ = 3.\n- Schranke: √5 ≈ 2,24 ≤ 3 ≤ 6,71 und √5 ≤ 5 ≤ 6,71. Das passt.\n- Produkt: |5·3| = 15 = σ₁σ₂ = 15 ✓.\n\n**c)** Die Singulärwerte sind weiterhin 3√5 und √5.\n\n- **Eigenwerte 1 und 15:** Das Produkt wäre 15 und passt. Aber |15| = 15 > σ₁ ≈ 6,71, und auch |1| = 1 < σ₂ ≈ 2,24. Die Schranke σₙ ≤ |λ| ≤ σ₁ ist verletzt. Das ist also nicht möglich.\n- **Eigenwerte 3 und −5:** Das Produkt ist |3·(−5)| = 15 ✓. Die Beträge 3 und 5 liegen in [2,24; 6,71] ✓. Die beiden notwendigen Bedingungen sind erfüllt. Ob es eine solche Matrix gibt, zeige ich mit einem Beispiel.\n\nIch probiere A = [[3, b],[0, −5]]. Dann sind die Eigenwerte 3 und −5, und |det A| = 15. Die Quadratsumme soll 50 sein: 9 + b² + 25 = 50, also b² = 16 und b = 4.\n\nAlso A = [[3, 4],[0, −5]]. Dann gilt σ₁² + σ₂² = 50 und σ₁σ₂ = |−15| = 15. Das sind dieselben Gleichungen wie in a), die Singulärwerte sind also 3√5 und √5. Ja, das ist möglich.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "Diese Aufgabe hast du vollständig und richtig gelöst.\n\n- **a)** Du hast die Singulärwerte 3√5 und √5 sauber aus der Quadratsumme und |det A| bestimmt und eine Probe gemacht.\n- **b)** Du hast beide Bedingungen korrekt geprüft.\n- **c)** Hier hast du gut argumentiert. Bei 1 und 15 passt das Produkt, aber die Schranke ist verletzt, und zwar sogar doppelt. Bei 3 und −5 hast du dich nicht mit den notwendigen Bedingungen begnügt. Du hast mit der Dreiecksform und t² = 50 − 9 − 25 = 16 eine konkrete Matrix [[3, 4], [0, −5]] gebaut. Genau so zeigt man, dass es tatsächlich eine solche Matrix gibt.\n\nDamit sind die Schranke, die Produktbedingung, die 2×2-Singulärwerte ohne AᵀA und die Entscheidung, welche Eigenwerte möglich sind, gut belegt.\n\n**Was zu diesem Lernziel noch fehlt:** die Frage, wann eine Singulärwertzerlegung **auf beiden Seiten dieselbe orthogonale Matrix** haben kann, also A = UΣUᵀ. Dazu gehört auch die Verschiebung S + μI: Für welche μ ist eine solche Zerlegung möglich?\n\nSollen wir mit diesem Teil weitermachen? Du kannst auch zuerst eine eigene Idee sagen, welche Eigenschaft A dafür haben müsste."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 8.3,
+        "learner": 11.8
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern machen wir damit weiter. Meine erste Idee: Wenn A = UΣUᵀ gilt, dann ist A symmetrisch, weil (UΣUᵀ)ᵀ = UΣᵀUᵀ = UΣUᵀ ist. Außerdem hat A dann die Eigenvektoren u₁, …, uₙ mit den Eigenwerten σ₁, …, σₙ, die alle ≥ 0 sind. A müsste also symmetrisch und positiv semidefinit sein. Stimmt das so, oder fehlt noch etwas?",
+      "coach": [
+        "Ja, diese Richtung stimmt. Aus A = UΣUᵀ folgt, dass A symmetrisch ist. Außerdem folgt aus AU = UΣ, dass die Spalten uᵢ Eigenvektoren zu den Eigenwerten σᵢ ≥ 0 sind. Also ist A positiv semidefinit.\n\n**Was noch fehlt, ist die Umkehrung.** Erst mit ihr wird daraus ein „genau dann, wenn“. Ist jede symmetrische positiv semidefinite Matrix auch wirklich so zerlegbar? Das ist Teil a) der nächsten Aufgabe.\n\n---\n\n**Aufgabe:**\n\na) Begründe kurz: Ist A symmetrisch und positiv semidefinit, dann besitzt A eine SVD mit U = V.\n\nb) Gegeben ist S = [[7, 24], [24, −7]]. Bestimme die Eigenwerte und die Singulärwerte von S. Gibt es eine SVD mit U = V? Achtung: Hier passiert bei den Singulärwerten etwas Besonderes. Erkläre, warum das an deiner Antwort trotzdem nichts ändert.\n\nc) Für welche reellen μ besitzt S + μI eine SVD mit U = V? Gib für den kleinsten solchen Wert μ die Matrix und ihre Singulärwerte an.\n\nd) Von einer anderen symmetrischen 2×2-Matrix T weißt du nur zwei Dinge: Ihre Singulärwerte sind 25 und 9, und T − 9I ist singulär.\n – Für welche t hat **jede** solche Matrix T + tI eine SVD mit U = V?\n – Für welche t ist das **für mindestens eine** solche Matrix möglich?\n Gib für die möglichen Fälle konkrete Beispielmatrizen an."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 11.1,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Ist A symmetrisch, gibt der Spektralsatz A = QΛQᵀ mit Q orthogonal und Λ = diag(λ₁, …, λₙ). Ist A zusätzlich positiv semidefinit, sind alle λᵢ ≥ 0. Ich ordne die Eigenwerte absteigend und die Spalten von Q passend dazu. Dann ist Λ = Σ eine Diagonalmatrix mit σ₁ ≥ … ≥ σₙ ≥ 0, und A = QΣQᵀ ist eine SVD mit U = V = Q.\n\n**b)** S ist symmetrisch mit Spur 0 und det S = −49 − 576 = −625.\n- Eigenwerte: λ² − 625 = 0, also λ = 25 und λ = −25.\n- Singulärwerte: SᵀS = S² = 625·I. Also σ₁ = σ₂ = 25. Probe: Quadratsumme 49 + 576 + 576 + 49 = 1250 = 2·625 ✓, und |det S| = 625 = σ₁σ₂ ✓.\n- Eine SVD mit U = V gibt es nicht. Hätte S = UΣUᵀ mit Σ = 25·I, dann wäre S = 25·UUᵀ = 25·I. Das stimmt nicht, denn S hat den Eigenwert −25. Außerdem ist S nicht positiv semidefinit.\n- Das Besondere ist der doppelte Singulärwert. Dadurch ist die SVD nicht eindeutig, denn V darf eine beliebige orthogonale Matrix sein. Trotzdem liefert jede Wahl von U = V wegen Σ = 25·I immer 25·I. Die Uneindeutigkeit ändert also nichts an der Antwort.\n\n**c)** S + μI ist symmetrisch mit den Eigenwerten μ + 25 und μ − 25. Es ist genau dann positiv semidefinit, wenn μ − 25 ≥ 0 gilt, also für **μ ≥ 25**. Nach a) hat es dann eine SVD mit U = V. Für μ < 25 gibt es einen negativen Eigenwert, also keine solche SVD.\n\nDer kleinste Wert ist μ = 25:\nS + 25I = [[32, 24], [24, 18]].\nDie Eigenwerte und damit die Singulärwerte sind 50 und 0.\nProbe: Spur 32 + 18 = 50 ✓, det = 576 − 576 = 0 ✓, Quadratsumme 1024 + 576 + 576 + 324 = 2500 = 50² ✓.\n\n**d)** T ist symmetrisch, also sind die Beträge der Eigenwerte gleich den Singulärwerten, nämlich 25 und 9. T − 9I singulär heißt, dass 9 ein Eigenwert von T ist. Der andere Eigenwert hat den Betrag 25, ist also +25 oder −25. Es gibt zwei Fälle:\n- Fall 1: Eigenwerte 9 und 25. Beispiel: T = diag(25, 9).\n- Fall 2: Eigenwerte 9 und −25. Beispiel: T = diag(9, −25). Probe: Singulärwerte 9 und 25, und T − 9I = diag(0, −34) ist singulär ✓.\n\nT + tI hat eine SVD mit U = V genau dann, wenn es positiv semidefinit ist. Die Eigenwerte von T + tI sind\n- im Fall 1: t + 9 und t + 25, also ist die Bedingung t ≥ −9.\n- im Fall 2: t + 9 und t − 25, also ist die Bedingung t ≥ 25.\n\n- **Für jede solche Matrix T** muss beides gelten, also t ≥ 25. Beispiel: Für t = 25 ist diag(25, 9) + 25I = diag(50, 34) und diag(9, −25) + 25I = diag(34, 0).\n- **Für mindestens eine solche Matrix** reicht der Fall 1, also t ≥ −9. Beispiel: Für t = −9 ist diag(25, 9) − 9I = diag(16, 0), und das ist positiv semidefinit. Für −9 ≤ t < 25 geht es nur mit dem Fall 1, für t < −9 mit keiner Matrix, weil dann t + 9 < 0 gilt.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "Diese Abgabe ist durchgehend richtig, und die Begründungen sind sauber.\n\n- **a)** Du hast die Umkehrung mit dem Spektralsatz begründet und die Eigenwerte absteigend sortiert. Damit wird QΛQᵀ direkt zur SVD mit U = V = Q. Jetzt hast du das vollständige „genau dann, wenn“.\n- **b)** Hier hast du die Falle erkannt. Die Singulärwerte sind doppelt, deshalb ist die SVD nicht eindeutig. Trotzdem gibt es keine Zerlegung mit U = V, weil jede Wahl zu 25·I führen würde. Dein Argument über UΣUᵀ = 25·I ist sehr elegant.\n- **c)** Die Bedingung μ ≥ 25 ist richtig. Für μ = 25 erhältst du die singuläre Matrix [[32, 24], [24, 18]] mit den Singulärwerten 50 und 0. Die Proben stimmen.\n- **d)** Du hast beide Vorzeichenfälle sauber aufgestellt. Du unterscheidest richtig zwischen „für jede Matrix“ (t ≥ 25) und „für mindestens eine“ (t ≥ −9) und gibst für jeden Fall eine Diagonalmatrix als Beispiel an.\n\nZusammen mit der vorigen Aufgabe hast du alle Teile dieses Lernziels selbst gezeigt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes sind **2 Lernkarten** aus diesem Teil fällig. Danach geht es mit dem nächsten Thema weiter: dem Langzeitverhalten diskreter und stetiger Systeme in einer Eigenbasis.\n\nSollen wir mit den Lernkarten weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 10,
+        "learner": 19.9
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Eine offene Frage habe ich noch: In d) hast du geschrieben, dass ich für „jede solche Matrix\" t ≥ 25 brauche. Reicht es dafür, nur die zwei Diagonalbeispiele zu betrachten, oder muss ich zeigen, dass jede symmetrische Matrix mit diesen Eigenwerten in einen der beiden Fälle fällt? Ich habe das über die Eigenwerte begründet, also ist es wohl der zweite Weg, aber ich möchte sichergehen.\n\nDanach würde ich gern mit den Lernkarten und dem nächsten Thema weitermachen, ich habe heute noch Zeit.",
+      "coach": [
+        "Du hast es richtig gemacht, es ist der zweite Weg. Deine Begründung über die Eigenwerte deckt bereits **alle** Matrizen ab.\n\n**Warum die zwei Diagonalbeispiele allein nicht reichen würden:**\nFür eine Aussage über *jede* solche Matrix genügen Beispiele nicht. Du musst zeigen, dass es keine dritte Möglichkeit gibt. Genau das macht deine Fallunterscheidung:\n\n1. T ist symmetrisch, also sind die Singulärwerte die Beträge der Eigenwerte. Die Eigenwerte sind also ±25 und ±9.\n2. Weil T − 9I singulär ist, ist 9 ein Eigenwert. Für den zweiten Eigenwert bleibt nur +25 oder −25.\n3. Ob T + tI eine SVD mit U = V hat, hängt nur von den Eigenwerten ab (Bedingung: positiv semidefinit). Die Eigenvektoren spielen dabei keine Rolle.\n\nDeshalb verhält sich jede Matrix T wie die Diagonalmatrix mit denselben Eigenwerten. Die Diagonalmatrizen stehen also stellvertretend für ihren ganzen Fall.\n\n**Wofür die Beispiele wirklich nötig sind:**\n- **„Für jede Matrix“:** Mit dem Beispiel diag(9, −25) zeigst du, dass Fall 2 tatsächlich vorkommt. Deshalb ist t ≥ 25 wirklich nötig.\n- **„Für mindestens eine Matrix“:** Ein einziges passendes Beispiel genügt, hier diag(25, 9) für t ≥ −9.\n\nDie Beispiele zeigen also, dass die Fälle wirklich vorkommen. Dass es keine weiteren Fälle gibt, zeigt deine Argumentation über die Eigenwerte.\n\n---\n\nJetzt sind **2 Lernkarten** aus diesem Teil fällig. Sie sind in der Lernkarten-Ansicht für dich bereit. Sag mir Bescheid, wenn du fertig bist, dann geht es mit dem nächsten Thema weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "148ecf55-89d2-592a-989d-a93efceef8c0",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 4.4
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die 2 Lernkarten sind fertig. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weitermachen, dem Langzeitverhalten diskreter und stetiger Systeme in einer Eigenbasis.",
+      "coach": [
+        "Dein aktives Lernziel: Das Langzeitverhalten diskreter und stetiger Systeme in einer Eigenbasis untersuchen\n\nHier geht es um die Frage, was auf lange Sicht passiert. Klingt eine Bahn ab, bleibt sie beschränkt oder wächst sie unbeschränkt? Und warum kann dieselbe Matrix bei uₖ₊₁ = Auₖ und bei du/dt = Au ganz unterschiedlich reagieren?\n\nBeide Gleichungssysteme hast du schon gelöst. Mit einer vollständigen Eigenbasis x₁, …, xₙ gilt\n\n- **diskret:** uₖ = c₁λ₁ᵏx₁ + … + cₙλₙᵏxₙ\n- **stetig:** u(t) = c₁e^{λ₁t}x₁ + … + cₙe^{λₙt}xₙ\n\nDie Zahlen cⱼλⱼᵏ bzw. cⱼe^{λⱼt} sind die Koordinaten in der Eigenbasis. Die Bahn geht also genau dann gegen 0, wenn jede dieser Koordinaten gegen 0 geht.\n\n**Zum Einstieg eine Frage an dich:**\nEin Eigenwert kann auch komplex sein, λ = a + bi. Welche Größe von λ entscheidet dann\n1. ob λᵏ gegen 0 geht, und\n2. ob e^{λt} gegen 0 geht?\n\nBegründe kurz. Eine Hilfe zur Erinnerung: e^{(a+bi)t} = e^{at}(cos bt + i sin bt)."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+              "frontierGoalIds": [
+                "ae0c2615-ca17-54bd-911f-55202d1046d8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.3,
+        "learner": 3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Meine Antwort:\n\n**1. Diskret:** Entscheidend ist der Betrag |λ|. Mit λ = r·e^{iφ}, r = |λ|, gilt λᵏ = rᵏ·e^{ikφ}, und |e^{ikφ}| = 1. Also ist |λᵏ| = |λ|ᵏ. Das geht gegen 0 genau dann, wenn |λ| < 1. Bei |λ| = 1 bleibt der Betrag 1 (beschränkt, kein Abklingen), bei |λ| > 1 wächst er unbeschränkt.\n\n**2. Stetig:** Entscheidend ist der Realteil a = Re(λ). Aus e^{(a+bi)t} = e^{at}(cos bt + i sin bt) folgt |e^{λt}| = e^{at}·|cos bt + i sin bt| = e^{at}, denn cos² + sin² = 1. Das geht gegen 0 genau dann, wenn a < 0. Bei a = 0 bleibt der Betrag 1 (die Bahn dreht sich nur), bei a > 0 wächst er unbeschränkt.\n\nDer Imaginärteil b bzw. das Argument φ dreht nur und ändert die Länge nicht.\n\nKurz zur Probe: λ = 0,5i hat |λ| = 0,5 < 1, also klingt λᵏ ab, aber Re(λ) = 0, also klingt e^{λt} nicht ab. Dieselbe Zahl verhält sich diskret und stetig also verschieden. Stimmt das so?",
+      "coach": [
+        "Ja, das stimmt alles, und dein Beispiel mit λ = 0,5i passt genau.\n\n- **Diskret** entscheidet der Betrag |λ|: abklingend bei |λ| < 1, beschränkt bei |λ| = 1, wachsend bei |λ| > 1.\n- **Stetig** entscheidet der Realteil a: abklingend bei a < 0, beschränkt bei a = 0, wachsend bei a > 0.\n- Der Imaginärteil bzw. das Argument sorgt nur für die Drehung.\n\nEine kleine Präzisierung: Die Aussagen „bleibt beschränkt“ und „wächst“ gelten für eine Koordinate cⱼλⱼᵏ nur, wenn cⱼ ≠ 0 ist. Eine Eigenrichtung, die im Anfangsvektor nicht vorkommt, spielt für die Bahn keine Rolle. Das brauchst du gleich in b).\n\n---\n\n**Aufgabe:**\n\na) Gegeben ist A = [[1, −4], [2, −3]].\n – Zeige nur mit Spur τ und Determinante δ, dass die Eigenwerte nicht reell sind, und bestimme sie.\n – Klingen alle Lösungen von du/dt = Au ab? Klingen alle Lösungen von uₖ₊₁ = Auₖ ab? Begründe beides mit τ bzw. δ.\n – Für welche reellen s klingen die Lösungen von du/dt = (sA)u ab, und für welche s die Potenzen (sA)ᵏ?\n\nb) Gegeben ist B = [[2, 0], [3, 0,5]].\n – Bestimme die Eigenwerte und Eigenvektoren.\n – Für welche Anfangsvektoren u₀ gilt uₖ = Bᵏu₀ → 0? Und was passiert mit allen anderen Anfangsvektoren?\n – Wie verhalten sich die Lösungen von du/dt = Bu für u(0) ≠ 0?\n\nc) Die Matrizen I und J = [[1, 1], [0, 1]] haben beide nur den Eigenwert 1. Berechne Iᵏe₂ und Jᵏe₂ mit e₂ = (0, 1). Erkläre, warum die Eigenwerte allein hier nicht über die Beschränktheit entscheiden. Welche Voraussetzung fehlt bei J?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 16.6,
+        "learner": 5.9
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** τ = 1 + (−3) = −2 und δ = 1·(−3) − (−4)·2 = −3 + 8 = 5.\n- Diskriminante: τ² − 4δ = 4 − 20 = −16 < 0. Die Eigenwerte sind also nicht reell.\n- λ = (τ ± √(τ² − 4δ))/2 = (−2 ± 4i)/2 = −1 ± 2i.\n- Probe: Summe = −2 = τ ✓, Produkt = (−1)² + 2² = 5 = δ ✓.\n\n**Stetig:** Re λ = τ/2 = −1 < 0. Der Realteil ist negativ, also klingen alle Lösungen von du/dt = Au ab.\n\n**Diskret:** |λ|² = λ·λ̄ = δ = 5, also |λ| = √5 > 1. Die Lösungen von uₖ₊₁ = Auₖ klingen nicht ab. Für u₀ ≠ 0 wachsen sie unbeschränkt, denn beide Eigenwerte haben den Betrag √5. Es klingen also nicht alle Lösungen ab.\n\n**Mit Faktor s:** Die Eigenwerte von sA sind s(−1 ± 2i).\n- Stetig: Re = −s < 0 genau dann, wenn **s > 0**. Bei s = 0 ist u konstant und klingt nicht ab, bei s < 0 wächst die Lösung.\n- Diskret: |s·λ| = |s|√5 < 1 genau dann, wenn **|s| < 1/√5 ≈ 0,447**. Der Fall s = 0 ist eingeschlossen, denn dann ist (sA)ᵏ = 0 für k ≥ 1.\n\n**b)** B ist untere Dreiecksmatrix, also sind die Eigenwerte **λ₁ = 2** und **λ₂ = 0,5**.\n- λ = 2: (B − 2I)x = 0 mit Zeile (3, −1,5), also 3x − 1,5y = 0 und y = 2x. Eigenvektor x₁ = (1, 2).\n- λ = 0,5: (B − 0,5I)x = 0 mit Zeile (1,5, 0), also x = 0. Eigenvektor x₂ = (0, 1).\n- Probe: B(1,2) = (2, 3 + 1) = (2, 4) = 2·(1,2) ✓ und B(0,1) = (0; 0,5) ✓.\n\nDie Eigenvektoren sind unabhängig, es gibt also eine Eigenbasis. Mit u₀ = c₁(1,2) + c₂(0,1) gilt\nuₖ = c₁·2ᵏ(1,2) + c₂·0,5ᵏ(0,1).\n\n- **uₖ → 0** genau dann, wenn c₁ = 0 ist. Das gilt genau für u₀ = c₂(0,1), also für alle Vektoren mit erster Komponente 0 (inklusive u₀ = 0).\n- **Alle anderen u₀** haben c₁ ≠ 0. Dann wächst ‖uₖ‖ unbeschränkt, ungefähr wie |c₁|·2ᵏ·√5. Die Richtung nähert sich (1,2).\n\n**Stetig:** u(t) = c₁e^{2t}(1,2) + c₂e^{0,5t}(0,1). Beide Eigenwerte sind positiv. Für u(0) ≠ 0 ist c₁ ≠ 0 oder c₂ ≠ 0, und die Lösung wächst immer unbeschränkt. Bei c₁ ≠ 0 dominiert e^{2t} in Richtung (1,2). Bei c₁ = 0 wächst sie wie e^{0,5t} entlang (0,1). Es gibt keine abklingende Lösung außer u = 0.\n\n**c)** Iᵏe₂ = e₂ bleibt konstant, also beschränkt.\nJᵏ = [[1, k],[0, 1]], das sieht man durch Nachrechnen für k = 1, 2, 3 (J² = [[1,2],[0,1]]). Damit ist Jᵏe₂ = (k, 1), und die Norm √(k² + 1) wächst unbeschränkt.\n\nBeide Matrizen haben nur den Eigenwert 1, also |λ|ᵏ = 1, aber das Verhalten ist verschieden. Die Formel uₖ = Σ cⱼλⱼᵏxⱼ setzt eine vollständige Eigenbasis voraus. Bei I ist jeder Vektor ein Eigenvektor, und I ist diagonalisierbar. Bei J ist J − I = [[0,1],[0,0]] vom Rang 1. Der Eigenraum ist nur span(1,0) und eindimensional, es gibt also keine Eigenbasis. Bei J fehlt demnach die **Diagonalisierbarkeit**, also genau n linear unabhängige Eigenvektoren. Deshalb treten Terme wie k·1ᵏ auf, die die Eigenwerte allein nicht erfassen.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "Diese Aufgabe ist wieder vollständig und richtig gelöst.\n\n- **a)** Du hast nur mit τ und δ gezeigt, dass die Eigenwerte nicht reell sind, und die Probe gemacht. Die Begründung „Re λ = τ/2 < 0, aber |λ|² = δ = 5 > 1“ zeigt genau den Unterschied zwischen dem stetigen und dem diskreten Fall. Bei s hast du auch die Sonderfälle s = 0 sauber behandelt.\n- **b)** Hier hast du stark argumentiert, weil du mit den angeregten Eigenrichtungen gearbeitet hast. uₖ → 0 gilt genau dann, wenn c₁ = 0 ist. Im stetigen Fall wachsen alle Lösungen außer u = 0. Auch die Eigenvektoren hast du mit Probe bestimmt.\n- **c)** Die fehlende Voraussetzung, eine vollständige Eigenbasis, hast du korrekt benannt und mit dem Rang von J − I begründet. Eine Kleinigkeit: Dass Jᵏ = [[1, k], [0, 1]] gilt, folgt sauber per Induktion aus Jᵏ⁺¹ = J·Jᵏ. Das Nachrechnen für k = 1, 2, 3 macht die Formel nur plausibel.\n\n**Für dieses Lernziel fehlen noch drei Teile:** ähnliche Matrizen, der diskrete Schritt I + hA bei Drehstreckungen und eine eigene Konstruktion. Dazu gibt es eine letzte Aufgabe.\n\n---\n\n**Aufgabe:**\n\na) **Ähnliche Matrizen.** Sei B = M⁻¹AM mit einer invertierbaren Matrix M, und sei v₀ = M⁻¹u₀.\n – Zeige, dass vₖ = Bᵏv₀ = M⁻¹uₖ gilt, wobei uₖ = Aᵏu₀.\n – Folgere: Wenn uₖ → 0, dann auch vₖ → 0, und umgekehrt. Warum braucht man dafür, dass M **und** M⁻¹ fest und invertierbar sind?\n – Haben uₖ und vₖ dieselbe Länge? Wann ist das garantiert?\n\nb) **Ein Zeitschritt.** Sei R = [[−1, −2], [2, −1]]. Diese Matrix hat die Form [[a, −b], [b, a]] mit a = −1 und b = 2.\n – Die stetigen Lösungen von du/dt = Ru: Klingen sie ab, und was bewirkt b?\n – Für welche Schrittweiten h > 0 gehen die Potenzen (I + hR)ᵏ gegen 0? Nutze den komplexen Faktor 1 + h(a + bi).\n – Was passiert genau an der Grenze? Bleibt der Zustand dort fest stehen, oder dreht er sich? Begründe mit dem Faktor selbst.\n\nc) **Konstruktion.** Gib zwei reelle 2×2-Matrizen P und Q an, deren Potenzen Pᵏ und Qᵏ beide gegen 0 gehen. Bei P sollen alle Lösungen von du/dt = Pu abklingen. Bei Q sollen die Lösungen von du/dt = Qu für u(0) ≠ 0 unbeschränkt wachsen. Begründe kurz."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 18.6,
+        "learner": 19.5
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Ähnliche Matrizen**\n\n*Zeigen, dass vₖ = M⁻¹uₖ gilt.* Per Induktion:\n- k = 0: v₀ = M⁻¹u₀ nach Definition.\n- k → k+1: v_{k+1} = Bvₖ = M⁻¹AM · M⁻¹uₖ = M⁻¹Auₖ = M⁻¹u_{k+1}, denn MM⁻¹ = I.\n\nDaraus folgt auch Bᵏ = M⁻¹AᵏM, weil sich im Produkt jeweils MM⁻¹ = I herauskürzt.\n\n*Abklingen.*\n- Aus uₖ → 0 folgt ‖vₖ‖ = ‖M⁻¹uₖ‖ ≤ ‖M⁻¹‖·‖uₖ‖ → 0.\n- Umgekehrt ist uₖ = Mvₖ, also ‖uₖ‖ ≤ ‖M‖·‖vₖ‖ → 0.\n\nBeide Richtungen brauchen M und M⁻¹. Jede Richtung benutzt eine der beiden Matrizen, deshalb müssen beide existieren, also muss M invertierbar sein. Außerdem muss M fest sein, also nicht von k abhängen. Dann sind ‖M‖ und ‖M⁻¹‖ feste endliche Konstanten. Würde sich M mit k ändern, könnte die Konstante mit k wachsen und das Produkt nicht mehr gegen 0 gehen.\n\n*Länge.* Im Allgemeinen haben uₖ und vₖ nicht dieselbe Länge. Es gilt nur ‖vₖ‖ ≤ ‖M⁻¹‖·‖uₖ‖ und ‖uₖ‖ ≤ ‖M‖·‖vₖ‖. Garantiert gleich lang sind sie, wenn M orthogonal ist (M⁻¹ = Mᵀ). Dann gilt ‖vₖ‖ = ‖Mᵀuₖ‖ = ‖uₖ‖.\n\n**b) Ein Zeitschritt**\n\nR hat die Eigenwerte a ± bi = −1 ± 2i.\n\n*Stetig.* Es gilt |e^{λt}| = e^{−t}, denn Re λ = −1 < 0. Also klingen alle Lösungen ab. Es ist ‖u(t)‖ = e^{−t}‖u(0)‖. Der Imaginärteil b = 2 bewirkt nur eine Drehung mit der Winkelgeschwindigkeit 2, die Länge ändert er nicht.\n\n*Diskret.* Der Faktor ist 1 + h(−1 + 2i) = (1 − h) + 2h·i. Sein Betragsquadrat ist\n(1 − h)² + 4h² = 1 − 2h + 5h².\n\nDas ist kleiner als 1 genau dann, wenn 5h² − 2h < 0 gilt, also für h(5h − 2) < 0. Mit h > 0 ergibt das **0 < h < 2/5**. Dann gilt (I + hR)ᵏ → 0.\n\n*Grenze h = 2/5.* Hier ist der Betrag 1 und der Faktor 0,6 + 0,8i. Das ist ein Faktor vom Betrag 1 mit dem Argument φ = arctan(4/3) ≈ 53,13°. Es ist I + hR = [[0,6, −0,8], [0,8, 0,6]], also eine reine Drehmatrix. Der Zustand bleibt nicht stehen. Er dreht sich in jedem Schritt um ca. 53,13°, und die Länge bleibt konstant. Stehen bliebe er nur bei dem Faktor 1. Für h > 2/5 wächst die Länge unbeschränkt.\n\n**c) Konstruktion**\n\nP = [[−1/2, 0], [0, −1/2]] und Q = [[1/2, 0], [0, 1/2]].\n\n- P: Es ist Pᵏ = (−1/2)ᵏ·I → 0, weil |−1/2| < 1. Außerdem ist u(t) = e^{−t/2}u(0) → 0, weil Re λ = −1/2 < 0. Alle Lösungen klingen ab.\n- Q: Es ist Qᵏ = (1/2)ᵏ·I → 0, weil |1/2| < 1. Aber u(t) = e^{t/2}u(0) und ‖u(t)‖ = e^{t/2}‖u(0)‖ wachsen für u(0) ≠ 0 unbeschränkt, weil Re λ = 1/2 > 0.\n\nDass beide Fälle möglich sind, liegt daran, dass diskret |λ| < 1 und stetig Re λ < 0 entscheidet. Das sind verschiedene Bedingungen. Ein Eigenwert wie 1/2 erfüllt die erste, aber nicht die zweite.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "Auch diese Abgabe ist durchgehend richtig.\n\n- **a)** Deine Induktion für vₖ = M⁻¹uₖ ist sauber. Bei den Abschätzungen in beide Richtungen benutzt du einmal ‖M⁻¹‖ und einmal ‖M‖. Deine Begründung, warum M fest und invertierbar sein muss, trifft genau den Kern. Bei orthogonalem M bleiben die Längen gleich, das hast du richtig erkannt.\n- **b)** Für das Betragsquadrat (1 − h)² + 4h² hast du die Grenze 0 < h < 2/5 korrekt hergeleitet. Besonders gut: An der Grenze hast du am Faktor 0,6 + 0,8i ≠ 1 gezeigt, dass der Zustand nicht stehen bleibt, sondern sich um etwa 53,13° pro Schritt dreht.\n- **c)** P = −½·I und Q = ½·I sind einfache und passende Beispiele. Deine Begründung „|λ| < 1 und Re λ < 0 sind verschiedene Bedingungen“ fasst das ganze Thema gut zusammen.\n\nZusammen mit der vorigen Aufgabe hast du alle Teile dieses Lernziels selbst gezeigt. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes sind wieder **2 Lernkarten** aus diesem Teil fällig. Danach kommt das nächste Thema: die Darstellungsmatrix einer linearen Abbildung in den Basen, in denen sie besonders einfach ist.\n\nSollen wir mit den Lernkarten weitermachen, oder hast du noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 9.8,
+        "learner": 21.5
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Gute Arbeit heute! Du hast zwei Lernziele gemeistert, und beide sind gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 1.5
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Bevor es weitergeht: In dieser Einheit sind 2 Lernkarten fällig. Die Karten erscheinen im Kartenbereich, dort kannst du sie direkt üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann machen wir mit deinem aktiven Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "148ecf55-89d2-592a-989d-a93efceef8c0",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.4
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die 2 Lernkarten sind fertig. Ich habe heute noch Zeit und möchte gern mit dem aktiven Lernziel weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Die Darstellungsmatrix einer linearen Abbildung in den Basen bestimmen, in denen sie besonders einfach ist\n\n**Worum es geht:** Du weißt schon: Spalte $j$ der Darstellungsmatrix enthält die Ausgabekoordinaten von $T(\\text{Eingabebasisvektor } j)$. Jetzt fragen wir umgekehrt, welche Basen die Matrix **diagonal** machen. Dafür gibt es zwei Wege:\n\n1. **Eine gemeinsame Basis (Eigenvektoren):** Eingabe- und Ausgabebasis sind dieselbe, nämlich die Spalten von $W$. Dann ist die Darstellungsmatrix $W^{-1}AW$. Sie ist ähnlich zu $A$ und genau dann diagonal ($=\\Lambda$), wenn die Spalten von $W$ Eigenvektoren sind. Das klappt nur, wenn es $n$ linear unabhängige Eigenvektoren gibt.\n2. **Zwei Basen (Singulärvektoren):** Die Eingabebasis besteht aus den $\\mathbf v_j$, die Ausgabebasis aus den $\\mathbf u_j$, mit $A\\mathbf v_j=\\sigma_j\\mathbf u_j$. Die Darstellungsmatrix ist dann $U^{\\mathrm T}AV=\\Sigma$. Das funktioniert für **jede** Matrix, auch für rechteckige. Vertauschst du die beiden Basen, ergibt sich für $A^{-1}$ bzw. $A^+$ die Matrix $\\Sigma^{-1}$ bzw. $\\Sigma^+$.\n\nWir fangen mit dem ersten Weg an. Hier ist deine erste Aufgabe:\n\n**Aufgabe 1.** Gegeben ist $A=\\begin{bmatrix}5&4\\\\1&2\\end{bmatrix}$ und $T(\\mathbf x)=A\\mathbf x$.\n\na) Bestimme eine Basis $\\mathbf w_1,\\mathbf w_2$, die du für Eingabe und Ausgabe verwendest und in der $T$ eine Diagonalmatrix als Darstellungsmatrix hat. Gib diese Matrix an.\nb) Wie lautet in dieser Basis die Darstellungsmatrix von $T^3$, also von $T$ dreimal angewendet? Und wie die von $T^{-1}$?\nc) Ist $W$ hier orthogonal? Begründe kurz.\n\nWenn du lieber erst ein ausführlich vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 16.7,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Spur = 5 + 2 = 7 und det = 10 − 4 = 6. Das charakteristische Polynom ist λ² − 7λ + 6 = (λ − 6)(λ − 1), also λ₁ = 6 und λ₂ = 1.\n\n- λ = 6: A − 6I = [[−1, 4], [1, −4]]. Aus −x + 4y = 0 folgt x = 4y, also w₁ = (4, 1).\n- λ = 1: A − I = [[4, 4], [1, 1]]. Aus x + y = 0 folgt w₂ = (1, −1).\n\nProbe: A·(4,1) = (20+4, 4+2) = (24, 6) = 6·(4,1) ✓. A·(1,−1) = (5−4, 1−2) = (1, −1) ✓.\n\nDie Vektoren sind linear unabhängig, denn det W = −4 − 1 = −5 ≠ 0. Mit W = [[4, 1], [1, −1]] und W⁻¹AW = Λ ist die Darstellungsmatrix von T in der Basis w₁, w₂\n\nΛ = [[6, 0], [0, 1]].\n\n**b)** In derselben Basis gilt:\n- T³ hat die Darstellungsmatrix Λ³ = diag(6³, 1³) = diag(216, 1). Das folgt aus (W⁻¹AW)³ = W⁻¹A³W, weil sich die Zwischenfaktoren WW⁻¹ = I herauskürzen.\n- T⁻¹ hat die Darstellungsmatrix Λ⁻¹ = diag(1/6, 1). Das geht, weil beide Eigenwerte ≠ 0 sind, A also invertierbar ist (det A = 6 ≠ 0).\n\n**c)** Nein, W ist nicht orthogonal. Das Skalarprodukt der Spalten ist w₁·w₂ = 4·1 + 1·(−1) = 3 ≠ 0. Die Eigenvektoren stehen also nicht senkrecht aufeinander. Auch Normieren hilft nicht, denn das ändert die Richtungen nicht. Das passt dazu, dass A nicht symmetrisch ist. Bei einer symmetrischen Matrix wären die Eigenvektoren zu verschiedenen Eigenwerten orthogonal.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "**Feedback zu Aufgabe 1:** Alles richtig und sauber begründet.\n\n- **a)** Die Eigenwerte 6 und 1 sind richtig, die Eigenvektoren $(4,1)$ und $(1,-1)$ auch, und deine Proben stimmen. Gut, dass du die lineare Unabhängigkeit über $\\det W=-5$ geprüft hast. Das ist genau die Bedingung dafür, dass die Eigenvektoren eine Basis bilden. Die Darstellungsmatrix ist $\\Lambda=\\operatorname{diag}(6,1)$.\n- **b)** $\\Lambda^3=\\operatorname{diag}(216,1)$ und $\\Lambda^{-1}=\\operatorname{diag}(\\tfrac16,1)$ sind richtig. Auch die Begründung passt: Die Faktoren $WW^{-1}$ in der Mitte fallen weg, und $A$ ist invertierbar.\n- **c)** Richtig: $\\mathbf w_1\\cdot\\mathbf w_2=3\\neq0$. Auch der Hinweis stimmt, dass Normieren nichts an den Richtungen ändert. Und der Zusammenhang mit der fehlenden Symmetrie ist genau der Kern.\n\nDamit ist **diese Aufgabe** abgeschlossen. Den Fall mit einer gemeinsamen Eigenbasis hast du sicher gezeigt.\n\n**Noch offen für dieses Lernziel:**\n- der Fall, in dem es **keine** diagonalisierende gemeinsame Basis gibt (zu wenige Eigenvektoren)\n- der Weg über **zwei Orthonormalbasen** aus Singulärvektoren mit $U^{\\mathrm T}AV=\\Sigma$, auch für rechteckige Matrizen\n- die **vertauschten Basen** für $A^{-1}$ bzw. $A^+$ mit $\\Sigma^{-1}$ bzw. $\\Sigma^+$\n\nSollen wir mit der nächsten Aufgabe weitermachen? Sie geht genau um diese offenen Punkte."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 11.7,
+        "learner": 9.3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern machen wir mit der nächsten Aufgabe weiter. Ich bin bereit für die offenen Punkte: den Fall ohne diagonalisierende gemeinsame Basis, die zwei Orthonormalbasen aus Singulärvektoren und die vertauschten Basen für A⁻¹ bzw. A⁺.",
+      "coach": [
+        "Gut, dann kommt hier die nächste Aufgabe. Sie deckt alle drei offenen Punkte ab.\n\n**Aufgabe 2.** Gegeben ist $A=\\begin{bmatrix}2&3\\\\0&2\\end{bmatrix}$ und $T(\\mathbf x)=A\\mathbf x$.\n\na) Begründe, dass es **keine** gemeinsame Basis für Eingabe und Ausgabe gibt, in der $T$ eine Diagonalmatrix als Darstellungsmatrix hat.\n\nb) Bestimme eine orthonormale Eingabebasis $\\mathbf v_1,\\mathbf v_2$ und eine orthonormale Ausgabebasis $\\mathbf u_1,\\mathbf u_2$, in denen $T$ eine Diagonalmatrix als Darstellungsmatrix hat. Gib diese Matrix $\\Sigma$ an. Vergleiche ihre Spur mit der Spur von $A$. Was folgt daraus über die Ähnlichkeit von $\\Sigma$ und $A$?\n\nc) Vertausche die Basen: Die $\\mathbf u_j$ sind jetzt die Eingabebasis, die $\\mathbf v_j$ die Ausgabebasis. Welche Darstellungsmatrix hat die Umkehrabbildung $T^{-1}$? Berechne damit $A^{-1}$ **ohne Elimination** und mache die Probe.\n\nd) Hänge an $A$ unten eine Nullzeile an. So entsteht die $3\\times2$-Matrix $K$. Gib eine orthonormale Ausgabebasis von $\\mathbf R^3$ an, mit der $\\mathbf x\\mapsto K\\mathbf x$ (bei der Eingabebasis aus b) eine diagonale Darstellungsmatrix $\\Sigma_K$ hat. Gib $\\Sigma_K$ an. Bestimme dann die Darstellungsmatrix der Pseudoinversen $K^+$ in den vertauschten Basen und daraus $K^+$ selbst.\n\nDu kannst die Teile in beliebiger Reihenfolge bearbeiten. Schreib einfach, wenn du an einer Stelle hängst."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 19.7,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** A − 2I = [[0,3],[0,0]] hat Rang 1. Der einzige Eigenwert 2 hat also nur den eindimensionalen Eigenraum span(e₁), und es gibt keine Eigenbasis.\n\nAngenommen, es gäbe eine Basis W mit W⁻¹AW = D diagonal. Dann stünden auf der Diagonale von D die Eigenwerte, also D = 2I. Daraus folgt A = W·2I·W⁻¹ = 2I. Das ist falsch, denn A₁₂ = 3.\n\n**b)** AᵀA = [[2,0],[3,2]]·[[2,3],[0,2]] = [[4,6],[6,13]]. Es ist Spur 17 und det 16, also λ² − 17λ + 16 = (λ−16)(λ−1) und damit σ₁ = 4, σ₂ = 1.\nProbe: σ₁σ₂ = 4 = |det A| ✓ und σ₁² + σ₂² = 17 = 4 + 9 + 4 ✓.\n\n- v₁: AᵀA − 16I = [[−12,6],[6,−3]] ergibt y = 2x, also v₁ = (1,2)/√5.\n- v₂ ⟂ v₁: v₂ = (2,−1)/√5.\n- u₁ = Av₁/4: A(1,2) = (8,4), also u₁ = (2,1)/√5.\n- u₂ = Av₂/1: A(2,−1) = (1,−2), also u₂ = (1,−2)/√5.\n\nProbe: u₁·u₂ = (2 − 2)/5 = 0 ✓.\n\nΣ = diag(4, 1) = UᵀAV.\n\nSpur Σ = 5, aber Spur A = 4. Ähnliche Matrizen haben dieselbe Spur, also sind Σ und A **nicht ähnlich**. Bei zwei verschiedenen Basen ist die Darstellungsmatrix eben keine Ähnlichkeitstransformation.\n\n**c)** Mit den u_j als Eingabebasis und den v_j als Ausgabebasis gilt T⁻¹uⱼ = (1/σⱼ)vⱼ. Die Darstellungsmatrix ist also Σ⁻¹ = diag(1/4, 1), und A⁻¹ = VΣ⁻¹Uᵀ.\n\nMit V = (1/√5)[[1,2],[2,−1]] und Uᵀ = (1/√5)[[2,1],[1,−2]] gilt\n\nA⁻¹ = (1/5)·[[1,2],[2,−1]]·[[1/2, 1/4],[1, −2]] = (1/5)·[[5/2, −15/4],[0, 5/2]] = [[1/2, −3/4],[0, 1/2]].\n\nProbe: A·A⁻¹ = [[2,3],[0,2]]·[[1/2,−3/4],[0,1/2]] = [[1, −3/2 + 3/2],[0, 1]] = I ✓.\n\n**d)** K = [[2,3],[0,2],[0,0]]. Als Eingabebasis nehme ich v₁, v₂ aus b). Als Ausgabebasis nehme ich ũ₁ = (u₁, 0), ũ₂ = (u₂, 0) und ũ₃ = e₃ = (0,0,1). Sie sind orthonormal in ℝ³. Es gilt Kvⱼ = σⱼũⱼ, also\n\nΣ_K = [[4,0],[0,1],[0,0]].\n\nIn den vertauschten Basen hat K⁺ die Darstellungsmatrix Σ_K⁺ = [[1/4,0,0],[0,1,0]], eine 2×3-Matrix. Damit ist K⁺ = V·Σ_K⁺·Ũᵀ. Die dritte Spalte von Ũ trifft nur auf die Nullspalte von Σ_K⁺, und die ersten beiden Spalten ergeben dasselbe wie in c). Also\n\nK⁺ = [A⁻¹ | 0] = [[1/2, −3/4, 0],[0, 1/2, 0]].\n\nProbe: K⁺K = A⁻¹A = I₂ ✓. Das passt dazu, dass K vollen Spaltenrang hat.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "**Feedback zu Aufgabe 2:** Wieder alles richtig, und die Begründungen sind genau.\n\n- **a)** Dein Argument ist elegant. $D$ müsste $2I$ sein, und dann wäre $A=W(2I)W^{-1}=2I$. Das ist ein Widerspruch zu $A_{12}=3$. Dazu kommt die Rangbegründung für den eindimensionalen Eigenraum. Mehr braucht es nicht.\n- **b)** $\\sigma_1=4$ und $\\sigma_2=1$ sind richtig, ebenso alle vier Singulärvektoren. Du hast sie sogar doppelt geprüft, über $\\sigma_1\\sigma_2=|\\det A|$ und $\\sigma_1^2+\\sigma_2^2=\\lVert A\\rVert_F^2$. Auch der Vergleich der Spuren 5 und 4 mit dem Schluss „nicht ähnlich“ sitzt.\n- **c)** $\\Sigma^{-1}=\\operatorname{diag}(\\tfrac14,1)$ ist richtig, und $A^{-1}=V\\Sigma^{-1}U^{\\mathrm T}$ ist richtig ausgerechnet. Die Probe stimmt.\n- **d)** Die Ausgabebasis mit $\\mathbf e_3$ als Basis des linken Nullraums ist richtig. Ebenso $\\Sigma_K$ ($3\\times2$), $\\Sigma_K^+$ ($2\\times3$) und $K^+=[A^{-1}\\mid\\mathbf 0]$. Dass die dritte Spalte von $\\tilde U$ nur auf eine Nullspalte trifft, ist genau der richtige Grund.\n\nDamit ist **diese Aufgabe** abgeschlossen.\n\n**Noch offen für dieses Lernziel** ist ein kleiner Fall: In beiden Aufgaben hatte die Matrix vollen Spaltenrang. Es fehlt also noch eine Matrix mit **Rang $r<n$**. Dort gilt $A\\mathbf v_j=\\mathbf 0$ für $j>r$, und $\\Sigma$ hat dann Nullspalten. Daraus ergeben sich zwei Dinge:\n- welche Koordinaten in der $V$-Basis frei sind\n- wie die Vorhersage $AA^+\\mathbf b$ aussieht\n\nDazu kommt noch die Frage, was ein Vorzeichenwechsel bei $\\mathbf u_j$ oder $\\mathbf v_j$ mit der Diagonaldarstellung macht.\n\nSollen wir dazu noch eine kurze letzte Aufgabe machen?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 13.7,
+        "learner": 18.1
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern machen wir mit der letzten Aufgabe weiter. Ich bin bereit für den Fall mit Rang r < n, die freien Koordinaten in der V-Basis, die Vorhersage AA⁺b und den Einfluss von Vorzeichenwechseln bei uⱼ oder vⱼ.",
+      "coach": [
+        "Gut, dann kommt hier die letzte Aufgabe.\n\n**Aufgabe 3.** Gegeben ist $A=\\begin{bmatrix}2&2\\\\1&1\\\\2&2\\end{bmatrix}$, eine $3\\times2$-Matrix, und $T(\\mathbf x)=A\\mathbf x$.\n\na) Bestimme den Rang $r$ von $A$. Gib eine orthonormale Eingabebasis $\\mathbf v_1,\\mathbf v_2$ von $\\mathbf R^2$ und eine orthonormale Ausgabebasis $\\mathbf u_1,\\mathbf u_2,\\mathbf u_3$ von $\\mathbf R^3$ an, in denen $T$ eine diagonale Darstellungsmatrix $\\Sigma$ hat. Gib $\\Sigma$ an. Welche Spalte von $\\Sigma$ ist eine Nullspalte, und warum?\n\nb) Vertausche die Basen. Gib die Darstellungsmatrix $\\Sigma^+$ der Pseudoinversen an und berechne daraus $A^+$.\n\nc) Gegeben ist die Messung $\\mathbf b=(1,0,1)$. Berechne die Vorhersage $AA^+\\mathbf b$ und den Vektor $A^+\\mathbf b$. Beschreibe alle Eingaben $\\mathbf x$, die dieselbe Vorhersage liefern, also $A\\mathbf x=AA^+\\mathbf b$. Welche Koordinate von $\\mathbf x$ in der Basis $\\mathbf v_1,\\mathbf v_2$ ist dabei festgelegt, welche frei? Wie groß ist die festgelegte Koordinate?\n\nd) Vorzeichen: Was passiert mit der Darstellungsmatrix, wenn du **nur** $\\mathbf v_1$ durch $-\\mathbf v_1$ ersetzt? Was passiert, wenn du $\\mathbf u_1$ und $\\mathbf v_1$ **beide** negierst? Ändert sich $\\Sigma$, wenn du $\\mathbf u_2,\\mathbf u_3$ durch eine andere Orthonormalbasis desselben Unterraums ersetzt?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 14.4,
+        "learner": 3.2
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die beiden Spalten von A sind gleich, also ist Rang r = 1. Es gilt A = a·(1,1) mit a = (2,1,2), ‖a‖ = 3 und ‖(1,1)‖ = √2. Der einzige Singulärwert ist daher σ₁ = 3√2 ≈ 4,24.\n\n- v₁ = (1,1)/√2 und v₂ = (1,−1)/√2.\n- u₁ = Av₁/σ₁ = (2,1,2)/3. Rechnung: Av₁ = (4,2,4)/√2 = (2√2, √2, 2√2) = 3√2·u₁ ✓.\n- Av₂ = (0,0,0), denn die Spalten sind gleich.\n- Für u₂ und u₃ brauche ich eine Orthonormalbasis von u₁^⊥. Ich wähle u₂ = (1,−2,0)/√5. Probe: 2 − 2 + 0 = 0 ✓.\n- u₃ ergibt sich aus dem Kreuzprodukt (2,1,2)×(1,−2,0) = (4,2,−5), also u₃ = (4,2,−5)/(3√5). Probe: u₃·u₁ ∝ 8 + 2 − 10 = 0 ✓ und u₃·u₂ ∝ 4 − 4 = 0 ✓.\n\nΣ = [[3√2, 0], [0, 0], [0, 0]]. Die **zweite Spalte** ist eine Nullspalte, weil v₂ im Nullraum von A liegt (Av₂ = 0·u₂). Das gilt für jedes vⱼ mit j > r.\n\n**b)** Σ⁺ = [[1/(3√2), 0, 0], [0, 0, 0]]. Das ist eine 2×3-Matrix. Es gilt A⁺ = VΣ⁺Uᵀ = (1/(3√2))·v₁u₁ᵀ.\n\nA⁺ = (1/(3√2))·(1/√2)·(1,1)ᵀ·(2,1,2)/3 = (1/18)·[[2,1,2],[2,1,2]] = [[1/9, 1/18, 1/9], [1/9, 1/18, 1/9]].\n\nProbe: AA⁺ = a·(1,1)·(1,1)ᵀ·aᵀ/18 = 2aaᵀ/18 = aaᵀ/9 = u₁u₁ᵀ. Das ist die Projektion auf u₁, wie sie sein soll ✓.\n\n**c)** u₁ᵀb = (2 + 0 + 2)/3 = 4/3.\n\n- Vorhersage: AA⁺b = (4/3)·u₁ = (4/9)(2,1,2) = (8/9, 4/9, 8/9).\n- A⁺b = (1/18)(2 + 0 + 2)·(1,1) = (2/9, 2/9).\n- Probe: A·(2/9, 2/9) = (8/9, 4/9, 8/9) ✓.\n\nAlle Eingaben mit Ax = AA⁺b erfüllen 2x₁ + 2x₂ = 8/9, also **x₁ + x₂ = 4/9**. Das ist eine Gerade: x = A⁺b + t·(1,−1).\n\nIn der Basis v₁, v₂ gilt x = c₁v₁ + c₂v₂.\n\n- **c₁ ist festgelegt:** c₁ = (x₁ + x₂)/√2 = 4/(9√2) = 2√2/9 ≈ 0,314. Das stimmt mit A⁺b = (2/9)(1,1) = c₁v₁ überein ✓.\n- **c₂ ist frei,** denn v₂ liegt im Nullraum. Die Wahl c₂ = 0 ergibt A⁺b, die Lösung mit kleinster Norm.\n\n**d)**\n- **Nur v₁ durch −v₁ ersetzen:** Dann gilt A(−v₁) = −σ₁u₁. Die Matrix bleibt diagonal, aber der Eintrag wird −3√2. Σ ist dann nicht mehr die Standard-SVD-Form mit σ ≥ 0.\n- **u₁ und v₁ beide negieren:** A(−v₁) = σ₁(−u₁). Der Eintrag bleibt +3√2, also ändert sich Σ nicht.\n- **u₂, u₃ durch eine andere Orthonormalbasis desselben Unterraums ersetzen:** Σ ändert sich nicht. Av₁ hat keine Komponente in diesem Unterraum, und Av₂ = 0. Die Zeilen 2 und 3 von Σ bleiben also Nullzeilen, egal welche Basis man dort wählt.\n\nDas ist meine vollständige Abgabe für diese Aufgabe.",
+      "coach": [
+        "**Feedback zu Aufgabe 3:** Wieder durchgehend richtig.\n\n- **a)** Rang 1, $\\sigma_1=3\\sqrt2$, $\\mathbf v_1,\\mathbf v_2,\\mathbf u_1$ sind richtig. Die Ergänzung $\\mathbf u_2,\\mathbf u_3$ des Unterraums $\\mathbf u_1^\\perp$ über das Kreuzprodukt ist sauber und geprüft. Die Nullspalte hast du richtig begründet: $\\mathbf v_2$ liegt im Nullraum.\n- **b)** $\\Sigma^+$ ($2\\times3$) und $A^+=\\tfrac1{18}\\begin{bmatrix}2&1&2\\\\2&1&2\\end{bmatrix}$ sind richtig. Schön ist auch die Probe $AA^+=\\mathbf u_1\\mathbf u_1^{\\mathrm T}$ als Projektion.\n- **c)** Die Vorhersage $(8/9,4/9,8/9)$ und $A^+\\mathbf b=(2/9,2/9)$ sind richtig. Ebenso die Lösungsgerade $A^+\\mathbf b+t(1,-1)$. In der $V$-Basis ist $c_1=2\\sqrt2/9$ fest und $c_2$ frei. Den Bezug zur Lösung mit kleinster Norm hast du auch gesehen.\n- **d)** Alle drei Vorzeichen- und Basisfragen hast du richtig beantwortet und begründet.\n\nÜber die drei Aufgaben hinweg hast du alle Teile des Lernziels selbstständig gezeigt:\n- die Eigenbasis mit $\\Lambda$, $\\Lambda^k$, $\\Lambda^{-1}$\n- den Fall ohne diagonalisierende gemeinsame Basis\n- $\\Sigma$ in zwei Orthonormalbasen und die fehlende Ähnlichkeit\n- $\\Sigma^{-1}$ bzw. $\\Sigma^+$ in den vertauschten Basen\n- den rangdefizienten Fall mit freien Koordinaten und die Vorzeichenfragen\n\nNach meiner Einschätzung beherrschst du damit **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes sind wieder **2 Lernkarten** dieser Einheit fällig. Danach steht die **Prüfung zu Teil III** an.\n\nWollen wir mit den Lernkarten weitermachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+            "savedMastery": 1,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "ceabf136-8405-54d0-86e6-3e44b5e995fb"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 2,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 12.4,
+        "learner": 20
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe heute noch Zeit und würde gern weiterlernen. Ich mache gern zuerst die Lernkarten, und danach würde ich mit der Prüfung zu Teil III weitermachen.",
+      "coach": [
+        "Die **2 fälligen Lernkarten** dieser Einheit stehen jetzt im Kartenbereich für dich bereit.\n\nSag Bescheid, wenn du fertig bist. Danach geht es mit der **Prüfung zu Teil III** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+            "practiceScopeId": "148ecf55-89d2-592a-989d-a93efceef8c0",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 10,
+            "dueCards": 2
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 2,
+        "storedRatings": 2,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 4.2,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 19,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Die 2 Lernkarten sind fertig. Ich habe heute noch Zeit und möchte gern mit der Prüfung zu Teil III weitermachen.",
+      "coach": [
+        "Dein aktives Lernziel: Prüfung zu Teil III\n\nDie Prüfung läuft wie ein schriftlicher Test. Du bearbeitest alle Teile allein und gibst einmal komplett ab. Vorher kann ich keine Teile prüfen, bestätigen oder kommentieren. Es sind **maximal 20 Punkte** möglich. Eine Zeitvorgabe gibt es nicht.\n\n---\n\n**Hinweise zur Bewertung:** Eine Rechnung darf mehrere Antworten belegen. Gib bei jeder Antwort den tragenden Grund an. Gleichwertige Wege, konsistente Basis- und Vorzeichenkonventionen sowie exakte, nicht ausmultiplizierte Ausdrücke zählen.\n\nEin kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei richtigem fachlichem Kern kostet nur dort Punkte, wo er zuerst auftritt. Er kostet höchstens $0{,}5$ Punkte und höchstens den Wert des Schritts. Richtiges Weiterarbeiten zählt voll, sofern der Fehler die Folgeaufgabe nicht wesentlich erleichtert. Ein ausdrücklich beibehaltener fachlicher Irrtum betrifft alle Schritte, die auf ihm beruhen.\n\n---\n\n**1. Eine Messung in zwei Koordinatensystemen.**\n\nEin Gerät misst $Nx$ mit $N=\\begin{bmatrix}15&16\\\\0&15\\end{bmatrix}$. Eine zweite Anzeige vertauscht die beiden Messkanäle und kehrt ihre Vorzeichen um. Ihre Matrix ist $S=-JN$, wobei $J(a,b)=(b,a)$.\n\n**(a)**\n- Bestimme die Eigenwerte von $N$.\n- Konstruiere gepaarte Orthonormalbasen und zeige an beiden Basisbildern, wie die Diagonalmatrix der Singulärwerte entsteht. Die übliche Reihenfolge ist absteigend. Du darfst beide Basen und die Diagonale gemeinsam umordnen.\n- Könnte ein gemeinsamer Basiswechsel $N$ diagonalisieren? Ist die gefundene Diagonalmatrix ähnlich zu $N$? Begründe beide Antworten.\n- Für welche reellen $\\mu$ hat $S+\\mu I$ eine SVD mit identischen linken und rechten Basen ($U=V$)? Begründe die genaue Grenze.\n\nDu kannst dieselbe Spektralrechnung für beide Anzeigen verwenden.\n\n**(b)** Wie weit dürfen Eigenwerte von den Singulärwerten abweichen?\n- Beweise für jede reelle quadratische Matrix die untere und die obere Singulärwertschranke für den Betrag eines reellen Eigenwerts. Prüfe beide Schranken an $N$.\n- Bestimme für reelle $2\\times2$-Matrizen mit den vorgegebenen Singulärwerten $25$ und $9$ die genaue Menge möglicher reeller Eigenwerte $\\lambda$. Belege die Erreichbarkeit durch eine geprüfte Familie, in der der zweite Eigenwert das entgegengesetzte Vorzeichen hat.\n- Entscheide damit und mit der Determinante über die Paare (i) $(15,-15)$, (ii) $(5,45)$ und (iii) $(10,20)$.\n- Weise für jedes mögliche Paar die Existenz einer passenden oberen Dreiecksmatrix nach. Wenn deine geprüfte Familie das schon zeigt, genügt dieser Nachweis.\n\n**(c)** Ein dritter Kanal ist für das Signal unempfindlich. Das Gerät misst nun $Rx=(Nx,0)$.\n- Leite eine einzige Rückrechnungsregel für $R^+(b+h)=x_0+Lh$ mit $b=(4,-8,3)$ und beliebigem Messfehler $h$ her. Stelle die Regel mithilfe der konkreten Basen aus (a) dar.\n- Gib die Basen und die rechteckigen Diagonaldarstellungen von $R$ und $R^+$ an.\n- Erkläre an der Regel die Wirkung senkrecht zum Bild. Gib $x_0$ und $Lh$ an. Bestimme die Vorhersage $Rx_0$ und das senkrechte Residuum bei $b$.\n- Deine Regel soll auch $N^{-1}$ in Singulär- und in Standardkoordinaten ergeben. Prüfe eine Spalte der Inversen. Ein exakter Matrixausdruck genügt.\n\nDie Basispaare samt Wirkung brauchst du in (a) und (c) nur einmal nachzuweisen.\n\n---\n\n**2. Was geht bei der Übertragung eines Signals verloren?**\n\nVier Stationen liegen im Kreis. Nummeriere sie von $0$ bis $3$. In jedem Schritt behält Station $j$ die Hälfte ihres Bestands und gibt die andere Hälfte an Station $(j+1)\\bmod 4$ weiter. Der Startvektor $e_1=(1,0,0,0)^{\\mathrm T}$ legt den gesamten Bestand in Station $0$.\n\n**(a)**\n- Gib die Markov-Matrix $P$ für Spaltenvektoren an.\n- Begründe ihre Wirkung auf die Fourier-Spalten $f_\\ell=(i^{j\\ell})_{j=0}^3$ für $\\ell=0,1,2,3$. Nutze dieselbe Darstellung von $P^k e_1$ für die beiden folgenden Fragen.\n- Welche Verteilung bleibt auf lange Sicht?\n- Wie groß ist für $k\\ge1$ das Quadrat der euklidischen Fehlernorm, wenn du $P^k e_1$ durch seinen konstanten Fourier-Anteil ersetzt?\n\nAndere durchgängig verwendete Fourier-Konventionen zählen ebenso.\n\n**(b)** Die Abweichungen $(a,b,-a,-b)$ bilden eine unter $P$ invariante reelle Ebene. Auf ihr wirkt die Rückkopplung $M=-I-2P$.\n- Leite für eine beliebige reelle $2\\times2$-Matrix $G$ mit nichtreellem Eigenwertpaar aus Spur und Determinante notwendige und hinreichende Kriterien her: wann klingen *alle* Lösungen von $u'=Gu$ ab, und wann alle Lösungen von $u_{k+1}=Gu_k$?\n- Ermittle das Eigenwertpaar von $M$. Entscheide mit deinen Kriterien für alle reellen $c$, welche der beiden Entwicklungen mit $G=cM$ abklingen und wann beide abklingen.\n- Begründe für beide Systeme auch den Fall $c=0$ und beide diskreten Randwerte. Ein Beweis, der diese Fälle einschließt, genügt ohne Einzeldarstellung.\n- Folgere aus derselben Rechnung für $c=1$, was mit der Norm jedes reellen diskreten Nichtnullstarts auf dieser Ebene geschieht. Verwende die Eigenrichtungen oder die Wirkung auf der Ebene, ohne Matrixpotenzen auszumultiplizieren.\n\n---\n\nLass dir Zeit. Wenn du fertig bist, schick mir deine vollständige Abgabe. Wenn du irgendwo nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 21.8,
+        "learner": 3
+      }
+    },
+    {
+      "index": 20,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "# Abgabe Prüfung Teil III\n\n## Aufgabe 1\n\n**(a)** Eigenwerte von N: Es ist det(N − λI) = (15 − λ)², also λ = 15 doppelt. N − 15I = [[0,16],[0,0]] hat Rang 1, der Eigenraum ist also nur span(e₁).\n\nSingulärwerte: Die Quadratsumme der Einträge ist 225 + 256 + 225 = 706 = σ₁² + σ₂², und σ₁σ₂ = |det N| = 225. Daraus folgt (σ₁+σ₂)² = 706 + 450 = 1156, also σ₁+σ₂ = 34. Außerdem ist (σ₁−σ₂)² = 706 − 450 = 256, also σ₁−σ₂ = 16. Das ergibt **σ₁ = 25, σ₂ = 9**.\n\nGepaarte Orthonormalbasen: NᵀN = [[225,240],[240,481]] hat Spur 706 und det 50625, die Eigenwerte sind also 625 und 81.\n- Zu 625: −400x + 240y = 0, also y = 5x/3. Damit ist v₁ = (3,5)/√34.\n- v₂ ⟂ v₁: v₂ = (5,−3)/√34.\n- N(3,5) = (125,75), also Nv₁ = 25·(5,3)/√34 und **u₁ = (5,3)/√34**.\n- N(5,−3) = (27,−45), also Nv₂ = 9·(3,−5)/√34 und **u₂ = (3,−5)/√34**.\n- Probe: u₁·u₂ = (15−15)/34 = 0 ✓, beide haben Norm 1.\n\nBilder der Basisvektoren: Nv₁ = 25u₁ und Nv₂ = 9u₂. Damit ist UᵀNV = **Σ = diag(25, 9)**, absteigend geordnet. Der Eintrag (i,j) ist uᵢᵀNvⱼ. Für i ≠ j ist er 0 wegen der Orthogonalität der uᵢ.\n\nGemeinsamer Basiswechsel: **Nein.** Aus W⁻¹NW = D diagonal folgte D = 15I, also N = 15I. Das ist falsch, denn N₁₂ = 16.\n\nÄhnlichkeit: **Nein.** Spur Σ = 34, aber Spur N = 30. Ähnliche Matrizen haben gleiche Spur. Bei zwei verschiedenen Basen ist die Darstellungsmatrix keine Ähnlichkeitstransformation.\n\nDie Matrix S: JN = [[0,15],[15,16]], also S = −JN = [[0,−15],[−15,−16]]. Sie ist symmetrisch mit Spur −16 und det −225. Aus λ² + 16λ − 225 = 0 folgt λ = (−16 ± 34)/2, also 9 und −25. Da J orthogonal ist, hat S wieder die Singulärwerte 25 und 9.\n\nS + μI hat die Eigenwerte 9 + μ und μ − 25. Hat S + μI eine SVD mit U = V, dann ist S + μI = UΣUᵀ symmetrisch mit Eigenwerten σᵢ ≥ 0, also positiv semidefinit. Umgekehrt liefert der Spektralsatz bei positiv semidefiniten Matrizen eine SVD mit U = V. Die Bedingung lautet also μ − 25 ≥ 0, das heißt **μ ≥ 25**. Bei μ = 25 sind die Eigenwerte 34 und 0, das ist erlaubt. Für μ < 25 gibt es einen negativen Eigenwert, und damit ist keine SVD mit U = V möglich.\n\n**(b)** Beweis der Schranken: Sei A = UΣVᵀ und Ax = λx mit x ≠ 0, λ reell. Mit y = Vᵀx gilt ‖y‖ = ‖x‖ und ‖Ax‖ = ‖ΣVᵀx‖ = ‖Σy‖. Es ist ‖Σy‖² = Σσᵢ²yᵢ², also σₙ²‖x‖² ≤ ‖Ax‖² ≤ σ₁²‖x‖². Weiter gilt ‖Ax‖ = |λ|‖x‖. Teilen durch ‖x‖ > 0 ergibt **σₙ ≤ |λ| ≤ σ₁**.\n\nPrüfung an N: 9 ≤ 15 ≤ 25 ✓. Außerdem ist |15·15| = 225 = 25·9 ✓.\n\nMenge der reellen Eigenwerte für σ = 25, 9: Notwendig ist 9 ≤ |λ| ≤ 25. Ich zeige, dass jedes solche λ erreichbar ist. Ich nehme A = [[λ, t],[0, −225/λ]]. Der zweite Eigenwert hat das entgegengesetzte Vorzeichen, und |det| = 225. Die Quadratsumme soll 706 sein, also t² = 706 − λ² − 50625/λ². Mit x = λ² gilt t² ≥ 0 genau dann, wenn x² − 706x + 50625 ≤ 0. Das ist (x−81)(x−625) ≤ 0, also 81 ≤ x ≤ 625, also 9 ≤ |λ| ≤ 25 ✓. Dann sind σ₁² + σ₂² = 706 und σ₁σ₂ = 225, also σ = 25 und 9. Die Menge ist genau **λ ∈ [−25,−9] ∪ [9,25]**.\n\nEntscheidung über die Paare, mit der Bedingung |λ₁λ₂| = |det| = 225:\n- (i) (15, −15): Produkt 225 ✓, Beträge in [9,25] ✓. **Möglich.** Die Familie mit λ = 15 liefert t² = 706 − 225 − 225 = 256, also A = [[15,16],[0,−15]]. Die Probe ist Quadratsumme 706 ✓ und |det| = 225 ✓.\n- (ii) (5, 45): Das Produkt ist 225, aber 5 < 9 und 45 > 25. Die Schranke ist verletzt, also **unmöglich**.\n- (iii) (10, 20): Beide Beträge liegen in [9,25], aber |det| = 200 ≠ 225. **Unmöglich.**\n\nFür das einzige mögliche Paar (i) ist die Existenz durch A = [[15,16],[0,−15]] nachgewiesen.\n\n**(c)** R = [[N],[0]] ist eine 3×2-Matrix. Die Basen sind die V aus (a) als Eingabebasis und Ũ = (ũ₁, ũ₂, ũ₃) = ((u₁,0), (u₂,0), e₃) als Ausgabebasis. Es gilt Rvⱼ = σⱼũⱼ, also\n\nΣ_R = [[25,0],[0,9],[0,0]] und Σ_R⁺ = [[1/25,0,0],[0,1/9,0]].\n\nRückrechnungsregel: R⁺ = VΣ_R⁺Ũᵀ = [N⁻¹ | 0]. Für b + h gilt\n\nR⁺(b+h) = Σⱼ (ũⱼᵀ(b+h)/σⱼ)·vⱼ = N⁻¹(b₁+h₁, b₂+h₂) = x₀ + Lh.\n\nMit N⁻¹ = (1/225)[[15,−16],[0,15]] = [[1/15, −16/225],[0,1/15]] ergibt das:\n- **x₀ = N⁻¹(4,−8) = (188/225, −8/15)**. In der V-Basis ist x₀ = c₁v₁ + c₂v₂ mit c₁ = −4/(25√34) und c₂ = 52/(9√34).\n- **Lh = (h₁/15 − 16h₂/225, h₂/15)**. Die dritte Komponente h₃ geht nicht ein.\n\nProbe: Nx₀ = (188/15 − 128/15, −8) = (4,−8) ✓.\n\nWirkung senkrecht zum Bild: Das Bild von R ist span(e₁,e₂). Der dritte Basisvektor ũ₃ = e₃ liegt im linken Nullraum, und Σ_R⁺ hat dafür eine Nullspalte. Fehler in dieser Richtung werden also vollständig ignoriert.\n- Vorhersage: **Rx₀ = (4,−8,0)**.\n- Residuum: **b − Rx₀ = (0,0,3)**. Es steht senkrecht zum Bild und hat die Länge 3.\n\nPrüfung einer Spalte von N⁻¹: Aus N⁻¹ = VΣ⁻¹Uᵀ folgt N⁻¹e₁ = Σⱼ (uⱼ)₁/σⱼ·vⱼ = (1/34)[(1/5)(3,5) + (1/3)(5,−3)] = (1/34)(34/15, 0) = (1/15, 0). Das ist die erste Spalte von [[1/15, −16/225],[0,1/15]] ✓. In Singulärkoordinaten ist N⁻¹ die Matrix Σ⁻¹ = diag(1/25, 1/9).\n\n---\n\n## Aufgabe 2\n\n**(a)** P = ½(I + C) mit dem zyklischen Shift C, also Ce_j = e_{j+1}. Mit Indizes 0 bis 3 ist\n\nP = [[½,0,0,½],[½,½,0,0],[0,½,½,0],[0,0,½,½]].\n\nWirkung auf f_ℓ: (Cf_ℓ)_j = f_{j−1} = i^{(j−1)ℓ} = i^{−ℓ}(f_ℓ)_j. Also ist Pf_ℓ = μ_ℓ f_ℓ mit μ_ℓ = (1 + i^{−ℓ})/2:\n- μ₀ = 1\n- μ₁ = (1−i)/2\n- μ₂ = 0\n- μ₃ = (1+i)/2\n\nEs gilt |μ₁|² = |μ₃|² = ½. Die f_ℓ sind orthogonal mit ‖f_ℓ‖² = 4. Da Σ_ℓ i^{jℓ} = 4δ_{j0} ist, folgt e₁ = ¼Σ f_ℓ und damit\n\nP^k e₁ = ¼ Σ_ℓ μ_ℓ^k f_ℓ.\n\nLangzeitverteilung: Es bleibt ¼f₀ = **(¼,¼,¼,¼)**, also Gleichverteilung.\n\nFehlerquadrat für k ≥ 1: Der Fehler ist ¼Σ_{ℓ≠0} μ_ℓ^k f_ℓ. Mit der Orthogonalität gilt\n\n‖Fehler‖² = (1/16)·4·(|μ₁|^{2k} + |μ₂|^{2k} + |μ₃|^{2k}) = ¼(2·2^{−k} + 0) = **2^{−k−1}**.\n\nProbe für k = 1: Pe₁ = (½,½,0,0), der Fehler ist (¼,¼,−¼,−¼) mit Normquadrat ¼ = 2^{−2} ✓.\n\n**(b)** Kriterien: Sei G reell 2×2 mit nichtreellem Eigenwertpaar λ = α ± βi, β ≠ 0, also τ² < 4δ. Es gilt α = τ/2 und |λ|² = δ. Die Eigenwerte sind verschieden, also ist G über ℂ diagonalisierbar. Jede reelle Lösung ist Re(c·e^{λt}w) bzw. Re(c·λᵏw) mit einem Eigenvektor w. Ihr Betrag verhält sich wie e^{αt} bzw. |λ|ᵏ, multipliziert mit einer beschränkten, nicht verschwindenden Drehung. Daraus folgen die Kriterien:\n- **Stetig:** Alle Lösungen von u' = Gu klingen ab genau dann, wenn α < 0, also **τ < 0**. Bei α ≥ 0 ist der Betrag ≥ 1, es gibt Lösungen, die nicht abklingen.\n- **Diskret:** Alle Lösungen von u_{k+1} = Gu_k klingen ab genau dann, wenn |λ| < 1, also **δ < 1**. Bei |λ| ≥ 1 gilt |λᵏw| = |λ|ᵏ|w| ≥ |w|, also gehen die Potenzen nicht gegen 0.\n\nEigenwerte von M: Auf der Ebene mit Koordinaten (a,b) gilt P(a,b) = ((a−b)/2, (a+b)/2). Also ist P = ½[[1,−1],[1,1]] mit den Eigenwerten (1 ± i)/2. Dann ist M = −I − 2P = [[−2,1],[−1,−2]] mit Spur −4, det 5 und den Eigenwerten **λ = −2 ± i**.\n\nG = cM: Die Spur ist −4c, die Determinante 5c², und τ² − 4δ = 16c² − 20c² = −4c² < 0 für c ≠ 0. Die Eigenwerte sind c(−2 ± i).\n- Stetig: Re λ = −2c < 0 genau dann, wenn **c > 0**.\n- Diskret: |λ|² = 5c² < 1 genau dann, wenn **|c| < 1/√5**.\n- Beide klingen ab genau dann, wenn **0 < c < 1/√5**.\n\nSonderfälle:\n- **c = 0:** G = 0. Stetig ist u' = 0, die Lösung ist konstant und klingt für u(0) ≠ 0 nicht ab. Diskret ist u₁ = 0, also klingt alles ab (nach einem Schritt).\n- **c = ±1/√5:** Es ist |λ| = 1. Gälte Gᵏu → 0 für alle reellen u, dann auch für komplexe, also Gᵏw → 0 für den Eigenvektor w. Aber |Gᵏw| = |λ|ᵏ|w| = |w| ≠ 0. Das ist ein Widerspruch, also klingt nicht alles ab. Der Rand gehört nicht dazu.\n\nFall c = 1: Hier ist M = [[−2,1],[−1,−2]] = √5·Q mit Q = (1/√5)[[−2,1],[−1,−2]]. Die Spalten von Q sind orthonormal (4/5 + 1/5 = 1, und −2 + 2 = 0), also ist Q eine Drehung bzw. Orthogonalmatrix. Damit gilt ‖Mx‖ = √5‖x‖ für jedes x auf der Ebene (die Koordinaten (a,b) sind bis auf den festen Faktor √2 isometrisch). Für jeden reellen Start u₀ ≠ 0 folgt ‖u_k‖ = 5^{k/2}‖u₀‖ → ∞. Das passt dazu, dass |λ|² = δ = 5 > 1 ist, die Norm wächst also in jedem Schritt um den Faktor √5. Die Eigenwerte −2 ± i drehen dabei nur.\n\nDies ist meine vollständige Abgabe für die Prüfung.",
+      "coach": [
+        "# Bewertung: Prüfung zu Teil III\n\n**Ergebnis: 20 von 20 Punkten. Bestanden.** 🎉\nNach meiner Einschätzung hast du die Prüfung zu Teil III gemeistert, und sie ist gespeichert.\n\n## Aufgabe 1\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| Eigenwert 15 (doppelt), Singulärwerte 25 und 9 | 0,25/0,25 | sauber über Quadratsumme und $\\lvert\\det\\rvert$ |\n| Kein gemeinsamer Basiswechsel | 0,25/0,25 | Argument $D=15I\\Rightarrow N=15I$, dazu Rang 1 von $N-15I$ |\n| Gepaarte Orthonormalbasen, $N\\mathbf v_j=\\sigma_j\\mathbf u_j$, Abgrenzung | 4/4 | beide Basen und beide Bildgleichungen geprüft, $U^{\\mathrm T}NV=\\operatorname{diag}(25,9)$ |\n| Nicht ähnlich | 0,25/0,25 | Spuren 34 und 30 |\n| $S+\\mu I$ mit $U=V$ genau für $\\mu\\ge25$ | 0,25/0,25 | Notwendigkeit und Hinlänglichkeit über positive Semidefinitheit und den Spektralsatz, Grenzfall eingeschlossen |\n| Schranke $\\sigma_{\\min}\\le\\lvert\\lambda\\rvert\\le\\sigma_{\\max}$ | 0,25/0,25 | allgemeiner Beweis über $\\lVert\\Sigma y\\rVert$ mit Probe an $N$ |\n| Menge $[-25,-9]\\cup[9,25]$ | 4,25/4,25 | Ausschluss über die Schranke, Familie mit $t^2\\ge0\\iff(x-81)(x-625)\\le0$, Zeuge bei $\\lambda=15$, $t=16$ |\n| (5, 45) unmöglich | 0,25/0,25 | Schranke verletzt |\n| Paare (i) und (iii) | 0,25/0,25 | (i) mit oberer Dreiecksmatrix belegt, (iii) wegen $200\\neq225$ |\n| $N^{-1}$ in den vertauschten Basen, Spaltenprobe | 0,25/0,25 | $\\Sigma^{-1}=\\operatorname{diag}(\\tfrac1{25},\\tfrac19)$, Probe $N^{-1}e_1=(\\tfrac1{15},0)$ über die Singulärvektoren |\n| $R$, $R^+$, Rückrechnungsregel, $x_0$, $Lh$, Vorhersage, Residuum | 4/4 | rechteckige Diagonalen samt Basen; $x_0=(188/225,-8/15)$ richtig, auch in $V$-Koordinaten; Residuum $(0,0,3)$ senkrecht zum Bild |\n\n## Aufgabe 2\n\n| Teil | Punkte | Kommentar |\n|---|---|---|\n| $P$, Wirkung auf die $f_\\ell$, Grenzverteilung | 0,75/0,75 | $P=\\tfrac12(I+C)$, $\\mu_\\ell=(1+i^{-\\ell})/2$, $P^ke_1=\\tfrac14\\sum\\mu_\\ell^kf_\\ell$ |\n| Fehlerquadrat $2^{-k-1}$ | 0,25/0,25 | über Orthogonalität, mit Probe bei $k=1$ |\n| Kriterien und Anwendung auf $cM$, Sonderfälle | 4/4 | $\\tau<0$ bzw. $\\delta<1$ allgemein hergeleitet; Bereiche $c>0$, $\\lvert c\\rvert<1/\\sqrt5$ und $0<c<1/\\sqrt5$; $c=0$ und beide Randwerte begründet |\n| Eigenwertpaar $-2\\pm i$, stetiger Bereich | 0,25/0,25 | direkt in den Koordinaten $(a,b)$ |\n| Diskreter Bereich | 0,25/0,25 | über $5c^2<1$ |\n| Normwachstum bei $c=1$ | 0,25/0,25 | $M=\\sqrt5\\,Q$ mit $Q$ orthogonal, also $\\lVert u_k\\rVert=5^{k/2}\\lVert u_0\\rVert$ für jeden Start |\n\n## Vergleich mit der Musterlösung\n\nDie Musterlösung geht an zwei Stellen etwas anders vor. Dein Weg ist dort gleichwertig:\n\n- **Singulärvektoren von $N$:** Die Musterlösung nutzt, dass $S=-JN$ symmetrisch ist. Die Eigenvektoren von $S$ sind direkt $\\mathbf v_1,\\mathbf v_2$, und $\\mathbf u_j$ folgt aus $N=-JS$. Diese eine Spektralrechnung trägt also beide Anzeigen. Du hast stattdessen $N^{\\mathrm T}N$ zerlegt. Das ist ebenso richtig.\n- **Eine Feinheit zu $\\mu$:** Bei $\\mu=8$ sind die Singulärwerte von $S+\\mu I$ gleich (beide 17). Trotzdem gibt es dort keine SVD mit $U=V$, weil ein Eigenwert negativ bleibt. Dein Argument über positive Semidefinitheit deckt das automatisch ab.\n- **Stetige Randwerte:** Bei $c=-1/\\sqrt5$ wächst jede stetige Lösung, bei $c=+1/\\sqrt5$ klingt sie ab. Das folgt direkt aus deinem Kriterium $c>0$.\n\n## Wie geht es weiter?\n\nDamit sind alle Lernziele in diesem Abschnitt abgeschlossen, und es sind gerade keine Lernkarten fällig. Für das Weiterlernen kannst du dir als Nächstes einen neuen Bereich aus deinem Personal Curriculum aussuchen.\n\nSoll ich dir die verfügbaren Bereiche zeigen, oder möchtest du noch Fragen zur Prüfung stellen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+            "expectedStateVersion": 12,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+            "savedMastery": 1,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 41.2,
+        "learner": 72
+      }
+    },
+    {
+      "index": 21,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Eine offene Frage habe ich noch: Beim Grenzfall c = 0 habe ich im diskreten Fall geschrieben, dass alles nach einem Schritt abklingt. Reicht das als Begründung für „klingt ab\", oder hätte ich ausdrücklich sagen sollen, dass dann u_k = 0 für alle k ≥ 1 gilt und damit trivial gegen 0 geht?\n\nDanach würde ich gern weiterlernen. Ich habe heute noch Zeit, bbitte zeig mir die verfügbaren Bereiche.",
+      "coach": [
+        "**Zu deiner Frage zu $c=0$:** Deine Begründung reicht. Du hast „$u_1=0$, also klingt alles ab (nach einem Schritt)“ geschrieben. Da $G=0$ ist, folgt daraus sofort $u_k=G^{k-1}u_1=0$ für alle $k\\ge1$, und eine Folge, die ab einem Index null ist, konvergiert trivial gegen $0$. Die Bewertung verlangt genau diesen Punkt: „die Vektoren sind gleich $\\mathbf 0$, sobald $k=1$ erreicht ist“. Ganz explizit $u_k=0$ für alle $k\\ge1$ hinzuschreiben ist sauberer, aber kein fehlender Schritt. Wichtig ist auch, dass du $c=0$ nicht mit dem Kriterium für ein nichtreelles Paar begründet hast, denn dort gibt es keins. Du hast direkt auf die Gleichung geschaut, und das ist genau richtig.\n\n---\n\n**Verfügbare Bereiche in deinem Personal Curriculum:**\n\n**Gesamt und Auffrischung**\n- Lineare Algebra (der ganze Kurs)\n- Auffrischung: Rechnen mit Vektoren\n\n**Teil I · Lineare Gleichungssysteme und die vier Unterräume**\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- Elimination als $A = LU$\n- Transponierte, Permutationen und Symmetrie\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\n**Teil II · Orthogonalität, Determinanten und Eigenwerte**\n- Orthogonale Vektoren und Unterräume\n- $A^{\\mathrm T}A$ und Projektionen\n- Kleinste Quadrate\n- Orthonormale Richtungen\n- Gram-Schmidt-Verfahren und $A = QR$\n- Determinanten: Eigenschaften, Elimination und Leibniz-Formel\n- Kofaktoren, Inverse, cramersche Regel und Volumen\n- Eigenvektoren, charakteristische Gleichung und Spur\n- Diagonalisierung, Potenzen und Differenzengleichungen\n- Teil II verbinden\n\n**Teil III · Eigenwerte, Singulärwerte und Basiswechsel**\n- $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen\n- Markov-Matrizen und stationäre Verteilungen\n- Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen\n- Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$\n- Ähnliche Matrizen und jordansche Normalform\n- Singulärwertzerlegung\n- Lineare Abbildungen, ihre Matrizen und ein Basiswechsel\n- Kompression in einer guten Basis\n- Einseitige Inverse und Pseudoinverse\n- Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen\n- Fourier: Reihen, Matrix und schnelle Transformation\n\nWelchen Bereich möchtest du als Nächstes angehen? Wenn du „Lineare Algebra“ wählst, sucht SkillPilot das nächste offene Ziel im ganzen Kurs für dich aus."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 13.7,
+        "learner": 3.9
+      }
+    },
+    {
+      "index": 22,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, das ist jetzt klar. Ich möchte gern weiterlernen und wähle „Lineare Algebra“ (der ganze Kurs). Der Coach soll dann das nächste offene Ziel im ganzen Kurs auswählen.",
+      "coach": [
+        "Der Fokus steht jetzt auf dem ganzen Kurs „Lineare Algebra“. In diesem Bereich sind **76 Lernkarten** fällig. Die erste Runde mit 31 Karten steht schon im Kartenbereich für dich bereit.\n\nSag Bescheid, wenn du fertig bist. Dann geht es mit dem nächsten Lernziel weiter, das SkillPilot ausgewählt hat."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "a8a56fa9-3f55-57fc-ab16-963750ebce0e"
+            ],
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "[connector result stored by the host]"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "a8a56fa9-3f55-57fc-ab16-963750ebce0e",
+            "expectedStateVersion": 14,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 14,
+            "dueCards": 31
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 20,
+        "storedRatings": 20,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+        "completed": false
+      },
+      "state": {
+        "activeGoalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 34
+      },
+      "seconds": {
+        "coach": 14.6,
+        "learner": 3.1
+      }
+    }
+  ]
+}

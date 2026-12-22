@@ -1,0 +1,1418 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "684be705-e7a9-58bb-9922-03def1d1e305",
+  "label": "u3-lu",
+  "title": "Elimination als $A = LU$",
+  "taskId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+  "contentSha256": "sha256:86bbc672ad9d6b6fee534340dfd06fbfb4e1a6350dd06e87ddcd75b4aea03b5c",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "bindings": {
+    "coachModel": "claude-opus-5-5",
+    "learnerModel": "claude-sonnet-5-5",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendBuild": "45740771fa0e358a296d87641c65e9e200526618",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac68daeedf91484ea5ea74306ef087fefa843080f8538f6e163198e008bb23e6",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:2701eda0f2c3a64a7e61b5bb73007bf906588dcbb1ea9e18c0c4a4e42ff3d586",
+      "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+      "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+      "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6"
+    },
+    "host": {
+      "model": "claude-opus-5-5",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+    ],
+    "restoredOpenings": [
+      "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+          "turn": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        15,
+        16
+      ],
+      "presentedInTurn": 15,
+      "taskCoverage": 1,
+      "handedInTurn": 16,
+      "evaluatedInTurn": 16,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.043,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        16
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 16,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:72a9b7498c6654c16ed0ab018a76808ab7ff640c21d4a2ab1bc790ab9b638fd0",
+        "rubricRevision": "sha256:e08a7615dbac1a70d6d638f41a472c1cd822593cda00f4acb27c0559cc226a84",
+        "fingerprint": "sha256:89ca923227822b2caebfa7133213c5b8448bdb68d93cfc5729170c99785aea3b",
+        "passedAt": "2026-12-21T08:41:03.445003Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        17,
+        18
+      ],
+      "nextGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 5,
+      "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 10,
+      "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 14,
+      "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 18,
+      "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "focusGoalIds": [
+        "684be705-e7a9-58bb-9922-03def1d1e305"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": false,
+        "57b00a02-4d1c-5e73-85de-e8ad8a277a84": false,
+        "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": false,
+        "d9919c53-38d2-5113-82ae-51f599c240d7": false
+      },
+      "closingTask": {
+        "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "focusGoalIds": [
+        "684be705-e7a9-58bb-9922-03def1d1e305"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": true,
+        "57b00a02-4d1c-5e73-85de-e8ad8a277a84": true,
+        "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": false,
+        "d9919c53-38d2-5113-82ae-51f599c240d7": false
+      },
+      "closingTask": {
+        "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "focusGoalIds": [
+        "684be705-e7a9-58bb-9922-03def1d1e305"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": true,
+        "57b00a02-4d1c-5e73-85de-e8ad8a277a84": true,
+        "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": false,
+        "d9919c53-38d2-5113-82ae-51f599c240d7": false
+      },
+      "closingTask": {
+        "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+      "focusGoalIds": [
+        "502ed605-a898-56e5-9f81-c4e0222622d4"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": true,
+        "57b00a02-4d1c-5e73-85de-e8ad8a277a84": true,
+        "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": true,
+        "d9919c53-38d2-5113-82ae-51f599c240d7": true
+      },
+      "closingTask": {
+        "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:72a9b7498c6654c16ed0ab018a76808ab7ff640c21d4a2ab1bc790ab9b638fd0",
+            "rubricRevision": "sha256:e08a7615dbac1a70d6d638f41a472c1cd822593cda00f4acb27c0559cc226a84",
+            "fingerprint": "sha256:89ca923227822b2caebfa7133213c5b8448bdb68d93cfc5729170c99785aea3b",
+            "passedAt": "2026-12-21T08:41:03.445003Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "d9919c53-38d2-5113-82ae-51f599c240d7": "Den Rechenaufwand der Elimination abschätzen",
+    "fe8293ee-9cc5-59d9-af13-26694e631bc8": "Abschlussaufgabe · Elimination als $A = LU$",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 2.0949,
+    "learnerUsd": 0.9081,
+    "totalUsd": 3.003
+  },
+  "durationSeconds": 389,
+  "startedAt": "2026-12-21T08:35:42.651Z",
+  "finishedAt": "2026-12-21T08:42:11.407Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Eliminationsschritte als Matrizen schreiben\n\nDarum geht es: Jeden einzelnen Eliminationsschritt („subtrahiere ein Vielfaches von Zeile j von Zeile i“) kann man als Matrix schreiben. Mit dieser Matrix multipliziert man **von links**. Die ganze Elimination wird dann zu einem Produkt solcher Matrizen. Das ist der Weg zu $A = LU$.\n\n**Kernidee:** $E_{ij}$ ist die Einheitsmatrix, nur steht in Zeile $i$, Spalte $j$ der Eintrag $-\\ell_{ij}$. Das passt dazu, wie man ein Produkt zeilenweise aufbaut: Zeile $i$ von $E_{ij}A$ ist $1\\cdot(\\text{Zeile } i) - \\ell_{ij}\\cdot(\\text{Zeile } j)$. Alle anderen Zeilen bleiben unverändert.\n\nProbier es gleich selbst aus:\n\n$$\nA = \\begin{bmatrix} 2 & 1 & 1 \\\\ 4 & 3 & 3 \\\\ 0 & 2 & 5 \\end{bmatrix}\n$$\n\n1. Welchen Multiplikator $\\ell_{21}$ brauchst du, um unter dem ersten Pivot in Zeile 2 eine Null zu erzeugen? Schreib die Matrix $E_{21}$ auf.\n2. Berechne $E_{21}A$.\n\nWenn du lieber zuerst ein ausführlich vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+              "frontierGoalIds": [
+                "57b00a02-4d1c-5e73-85de-e8ad8a277a84"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 13.9
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1.** Der erste Pivot ist 2, in Zeile 2 steht 4. Also ist ℓ₂₁ = 4/2 = 2.\n\nE₂₁ = \n[ 1 0 0 ]\n[ −2 1 0 ]\n[ 0 0 1 ]\n\n**2.** E₂₁A rechne ich zeilenweise:\n\n- Zeile 1 bleibt: (2, 1, 1)\n- Zeile 2 = (4, 3, 3) − 2·(2, 1, 1) = (4−4, 3−2, 3−2) = (0, 1, 1)\n- Zeile 3 bleibt: (0, 2, 5)\n\nE₂₁A = \n[ 2 1 1 ]\n[ 0 1 1 ]\n[ 0 2 5 ]\n\nKurzer Check: Die Null steht unter dem ersten Pivot, und Zeile 3 hat sich nicht verändert. Das passt.\n\nSoll ich als Nächstes E₃₂ bestimmen, um auch unter dem zweiten Pivot eine Null zu erzeugen?",
+      "coach": [
+        "Alles richtig: $\\ell_{21}=2$, die $-2$ steht an der Stelle (2,1), und deine Kontrolle am Ende ist genau die richtige Gewohnheit.\n\nJa, mach weiter. Diesmal ein paar Teile mehr:\n\n1. Bestimme $\\ell_{32}$ und $E_{32}$, sodass unter dem zweiten Pivot eine Null entsteht. Berechne $U = E_{32}E_{21}A$.\n2. In der ersten Spalte steht unten schon eine 0, also ist $E_{31} = I$. Schreib die gesamte Elimination als **eine** Matrix $E = E_{32}E_{21}$ und berechne dieses Produkt. Achte auf die Reihenfolge der Faktoren und begründe kurz, warum $E_{21}$ rechts steht.\n3. Gib $E_{21}^{-1}$ an und erkläre in einem Satz, welche Zeilenoperation sie ausführt."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 4.7,
+        "learner": 5.4
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. ℓ₃₂ und E₃₂, dann U**\n\nNach dem ersten Schritt ist E₂₁A = \n[ 2 1 1 ]\n[ 0 1 1 ]\n[ 0 2 5 ]\n\nDer zweite Pivot ist 1 (Position (2,2)), darunter steht 2. Also ist ℓ₃₂ = 2/1 = 2.\n\nE₃₂ = \n[ 1 0 0 ]\n[ 0 1 0 ]\n[ 0 −2 1 ]\n\nZeile 3 von E₃₂E₂₁A = (0, 2, 5) − 2·(0, 1, 1) = (0, 0, 3). Die anderen Zeilen bleiben gleich.\n\nU = \n[ 2 1 1 ]\n[ 0 1 1 ]\n[ 0 0 3 ]\n\nDas ist eine obere Dreiecksmatrix, die Null steht an der richtigen Stelle.\n\n**2. E = E₃₂E₂₁**\n\nIch rechne zeilenweise. Zeile 3 von E ist (Zeile 3 von E₂₁) − 2·(Zeile 2 von E₂₁):\n\n(0, 0, 1) − 2·(−2, 1, 0) = (4, −2, 1)\n\nZeile 1 und Zeile 2 von E₂₁ bleiben unverändert. Also:\n\nE = \n[ 1 0 0 ]\n[ −2 1 0 ]\n[ 4 −2 1 ]\n\nCheck: Zeile 3 von EA = 4·(2,1,1) − 2·(4,3,3) + 1·(0,2,5) = (8−8+0, 4−6+2, 4−6+5) = (0, 0, 3). Das stimmt mit U überein.\n\nBegründung zur Reihenfolge: Man multipliziert von links. E₂₁ wird als Erstes auf A angewendet und muss deshalb direkt neben A stehen, also rechts im Produkt E₃₂E₂₁A. E₃₂ wirkt erst danach auf das Ergebnis E₂₁A. Außerdem braucht E₃₂ die neue Zeile 2 (0, 1, 1), die erst nach E₂₁ existiert.\n\n**3. Inverse von E₂₁**\n\nE₂₁⁻¹ = \n[ 1 0 0 ]\n[ 2 1 0 ]\n[ 0 0 1 ]\n\nSie addiert das 2-fache von Zeile 1 zu Zeile 2 und macht damit die Subtraktion von E₂₁ rückgängig. Check: Zeile 2 von E₂₁⁻¹E₂₁ = 2·(1,0,0) + (−2,1,0) = (0,1,0). Das passt zur Einheitsmatrix.\n\nDas ist meine vollständige Abgabe für alle drei Teile.",
+      "coach": [
+        "Stark. Alle drei Teile sind vollständig und richtig:\n\n- **Einzelschritte als Matrix:** $\\ell_{32}=2$ und $E_{32}$ mit der $-2$ an Position (3,2) stimmen. $U$ ist korrekt.\n- **Produkt und Reihenfolge:** $E = E_{32}E_{21}$ hast du sauber zeilenweise berechnet und mit $EA$ gegengeprüft. Deine Begründung trifft den Kern: $E_{21}$ wirkt zuerst und steht deshalb direkt neben $A$, und $E_{32}$ arbeitet mit der *neuen* Zeile 2. Daher kommt auch die 4 in der Ecke von $E$: Sie entsteht, weil Zeile 2 vorher schon verändert wurde.\n- **Rückgängig machen:** $E_{21}^{-1}$ hat $+2$ an derselben Stelle. Deine Erklärung und deine Probe stimmen.\n\nDamit hast du **dieses Lernziel** nach meiner Einschätzung gemeistert, und es ist gespeichert. ✅\n\nAls Nächstes steht „Ein Produkt von Matrizen invertieren“ an. Dabei geht es darum, warum sich beim Invertieren eines Produkts die Reihenfolge umkehrt. Das passt gut zu deinem $E_{21}^{-1}$. Möchtest du damit weitermachen, oder hast du zu diesem Thema noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 11.2
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ja, ich möchte gern mit „Ein Produkt von Matrizen invertieren“ weitermachen. Ich habe heute noch Zeit. Ich vermute schon, dass es mit meinem E₂₁⁻¹ zusammenhängt: Bei (E₃₂E₂₁)⁻¹ müsste dann E₂₁⁻¹ links und E₃₂⁻¹ rechts stehen. Stimmt das ungefähr?",
+      "coach": [
+        "Dein aktives Lernziel: Ein Produkt von Matrizen invertieren\n\nDeine Vermutung stimmt, und zwar nicht nur ungefähr:\n\n$$(E_{32}E_{21})^{-1} = E_{21}^{-1}E_{32}^{-1}$$\n\n**Warum die Reihenfolge sich umkehrt:** Bei $E_{32}E_{21}A$ wirkt $E_{21}$ zuerst und $E_{32}$ zuletzt. Zum Rückgängigmachen muss man den **zuletzt** ausgeführten Schritt **zuerst** aufheben. Das ist wie beim Anziehen: Socken zuerst, Schuhe danach. Beim Ausziehen kommen die Schuhe zuerst runter. Formal kann man es direkt nachrechnen:\n\n$$(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I$$\n\nDie inneren Faktoren heben sich gegenseitig auf. Das klappt nur, weil $B$ und $B^{-1}$ direkt nebeneinanderstehen.\n\nJetzt du, mit deinen Matrizen von vorhin:\n\n1. Schreib $E_{32}^{-1}$ auf und berechne $E^{-1} = (E_{32}E_{21})^{-1} = E_{21}^{-1}E_{32}^{-1}$.\n2. Prüfe dein Ergebnis, indem du zeigst, dass $E \\cdot E^{-1} = I$ ist. Zur Erinnerung: $E = \\begin{bmatrix} 1&0&0\\\\-2&1&0\\\\4&-2&1\\end{bmatrix}$.\n3. Berechne zum Vergleich auch $E_{32}^{-1}E_{21}^{-1}$, also die „falsche“ Reihenfolge. Was fällt dir im Vergleich zu Teil 1 auf?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 3.8
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. E₃₂⁻¹ und E⁻¹**\n\nE₃₂ zieht das 2-fache von Zeile 2 von Zeile 3 ab. Die Inverse addiert es wieder:\n\nE₃₂⁻¹ = \n[ 1 0 0 ]\n[ 0 1 0 ]\n[ 0 2 1 ]\n\nE⁻¹ = E₂₁⁻¹E₃₂⁻¹ rechne ich zeilenweise. Jede Zeile von E₂₁⁻¹ sagt, welche Zeilen von E₃₂⁻¹ ich kombiniere:\n\n- Zeile 1: 1·(1,0,0) = (1,0,0)\n- Zeile 2: 2·(1,0,0) + 1·(0,1,0) = (2,1,0)\n- Zeile 3: 1·(0,2,1) = (0,2,1)\n\nE⁻¹ = \n[ 1 0 0 ]\n[ 2 1 0 ]\n[ 0 2 1 ]\n\n**2. Probe E·E⁻¹ = I**\n\nZeilen von E, kombiniert mit den Zeilen von E⁻¹:\n\n- Zeile 1: (1,0,0) ergibt (1,0,0).\n- Zeile 2: −2·(1,0,0) + 1·(2,1,0) = (0,1,0).\n- Zeile 3: 4·(1,0,0) − 2·(2,1,0) + 1·(0,2,1) = (4−4+0, −2+2, 1) = (0,0,1).\n\nDas ist die Einheitsmatrix. ✓\n\n**3. Die „falsche“ Reihenfolge E₃₂⁻¹E₂₁⁻¹**\n\n- Zeile 1: (1,0,0)\n- Zeile 2: 1·(Zeile 2 von E₂₁⁻¹) = (2,1,0)\n- Zeile 3: 2·(2,1,0) + 1·(0,0,1) = (4,2,1)\n\nE₃₂⁻¹E₂₁⁻¹ = \n[ 1 0 0 ]\n[ 2 1 0 ]\n[ 4 2 1 ]\n\nDas ist nicht E⁻¹. Die Matrizen unterscheiden sich in Position (3,1): Dort steht 4 statt 0. Zur Kontrolle: Zeile 3 von (E₃₂⁻¹E₂₁⁻¹)·E = 4·(1,0,0) + 2·(−2,1,0) + (4,−2,1) = (4,0,1). Das ist nicht (0,0,1), also ist das Produkt nicht I.\n\nMir fällt auf, dass bei der richtigen Reihenfolge die Multiplikatoren 2 und 2 einfach an ihren Plätzen (2,1) und (3,2) stehen und unten links eine 0 ist. In der falschen Reihenfolge rechnen sie sich zu einer zusätzlichen 4 zusammen. Das ist die Mischung aus beiden Schritten, die in der richtigen Reihenfolge nicht auftritt.\n\nWarum steht bei E⁻¹ die 0 in der Ecke, bei E dagegen die 4? Liegt das daran, dass bei E⁻¹ die Schritte in der Reihenfolge stehen, in der man sie bei der Elimination ausführt?",
+      "coach": [
+        "Alles richtig: $E_{32}^{-1}$, $E^{-1}$, die Probe und der Vergleich. Deine Beobachtung ist auch genau der Punkt, der später zu $A = LU$ führt.\n\n**Zu deiner Frage:** Fast. Es ist eher umgekehrt: Die 0 entsteht, weil beim Rückgängigmachen die Schritte in **umgekehrter** Reihenfolge ablaufen. Lies die Produkte als Zeilenoperationen, die von rechts nach links wirken:\n\n- **$E = E_{32}E_{21}$:** Zuerst ändert $E_{21}$ Zeile 2, sie wird zu $Z_2 - 2Z_1$. Danach zieht $E_{32}$ das Doppelte dieser **schon veränderten** Zeile 2 von Zeile 3 ab: $Z_3 - 2(Z_2 - 2Z_1) = Z_3 - 2Z_2 + 4Z_1$. Die beiden Schritte vermischen sich, und so entsteht die 4.\n- **$E^{-1} = E_{21}^{-1}E_{32}^{-1}$:** Zuerst addiert $E_{32}^{-1}$ das Doppelte von Zeile 2 zu Zeile 3, solange Zeile 2 noch unverändert ist. Erst danach ändert $E_{21}^{-1}$ Zeile 2, und Zeile 3 wird nicht mehr angefasst. Es gibt also keine Vermischung, und die Multiplikatoren stehen sauber an ihren Plätzen.\n\nDas gilt allgemein: Beim Invertieren der Elimination landen die $\\ell_{ij}$ unverändert in der Matrix. Diese Matrix ist später das $L$.\n\nJetzt noch die letzte Facette dieses Lernziels, nämlich ein Produkt nach einem **unbekannten Faktor** aufzulösen:\n\nGegeben sind\n$$T = \\begin{bmatrix} 1 & 0 \\\\ 3 & 1 \\end{bmatrix}, \\qquad K = (ST)^{-1} = \\begin{bmatrix} 1/2 & 0 \\\\ -3/2 & 1 \\end{bmatrix}.$$\n$S$ selbst kennst du nicht.\n\n1. Bestimme $S^{-1}$. Begründe dabei, auf welcher Seite von $K$ du mit $T$ multiplizieren musst und warum.\n2. Prüfe dein Ergebnis auf eine Weise deiner Wahl.\n3. Berechne zum Vergleich auch das Produkt mit $T$ auf der anderen Seite und sag kurz, warum es nicht $S^{-1}$ ist."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 15.2,
+        "learner": 13.7
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. S⁻¹ bestimmen**\n\nEs gilt K = (ST)⁻¹ = T⁻¹S⁻¹. Die Reihenfolge kehrt sich um, also steht T⁻¹ links von S⁻¹. Um T⁻¹ wegzubekommen, multipliziere ich **von links** mit T:\n\nT·K = T·T⁻¹·S⁻¹ = S⁻¹\n\nHier stehen T und T⁻¹ direkt nebeneinander und heben sich auf.\n\nRechnung zeilenweise, mit K = [[1/2, 0], [−3/2, 1]]:\n\n- Zeile 1: 1·(1/2, 0) = (1/2, 0)\n- Zeile 2: 3·(1/2, 0) + 1·(−3/2, 1) = (3/2 − 3/2, 1) = (0, 1)\n\nS⁻¹ = \n[ 1/2 0 ]\n[ 0 1 ]\n\n**2. Probe**\n\nAus S⁻¹ folgt S = [[2, 0], [0, 1]]. Dann ist\nST = (Zeile 1: 2·(1,0) = (2,0); Zeile 2: 1·(3,1) = (3,1)) = [[2, 0], [3, 1]].\n\nIch prüfe, ob ST·K = I ist:\n\n- Zeile 1: 2·(1/2, 0) = (1, 0)\n- Zeile 2: 3·(1/2, 0) + 1·(−3/2, 1) = (3/2 − 3/2, 1) = (0, 1)\n\nDas ist die Einheitsmatrix ✓. Also ist K wirklich (ST)⁻¹ und S⁻¹ stimmt.\n\n**3. Die andere Seite: K·T**\n\n- Zeile 1: 1/2·(1, 0) = (1/2, 0)\n- Zeile 2: −3/2·(1, 0) + 1·(3, 1) = (3/2, 1)\n\nK·T = \n[ 1/2 0 ]\n[ 3/2 1 ]\n\nDas ist nicht S⁻¹, denn in Position (2,1) steht 3/2 statt 0. Der Grund: K·T = T⁻¹S⁻¹T. Dabei stehen T und T⁻¹ nicht nebeneinander, weil S⁻¹ dazwischen steht. Also heben sie sich nicht auf. Das wäre nur dann so, wenn S⁻¹ und T⁻¹ vertauschbar wären, und das sind sie hier nicht.\n\nDas ist meine vollständige Abgabe für alle drei Teile.",
+      "coach": [
+        "Sehr sauber gelöst:\n\n- **Auflösen nach dem unbekannten Faktor:** Du hast $K = T^{-1}S^{-1}$ richtig aufgestellt und erkannt, dass $T$ **von links** dazukommen muss, damit $T$ und $T^{-1}$ nebeneinanderstehen. Das Ergebnis $S^{-1} = \\begin{bmatrix} 1/2 & 0 \\\\ 0 & 1 \\end{bmatrix}$ stimmt.\n- **Probe:** Du hast $S$ rekonstruiert und $ST \\cdot K = I$ nachgerechnet. Das ist eine unabhängige Kontrolle und damit eine gute Wahl.\n- **Gegenprobe:** $KT = T^{-1}S^{-1}T$ hast du richtig berechnet. Deine Begründung trifft es genau: $S^{-1}$ steht dazwischen, und die beiden sind nicht vertauschbar.\n\nZusammen mit der umgekehrten Reihenfolge, der Probe $E \\cdot E^{-1} = I$ und dem Vergleich mit der falschen Reihenfolge aus der letzten Aufgabe hast du **dieses Lernziel** nach meiner Einschätzung gemeistert, und es ist gespeichert. ✅\n\nIn dieser Einheit ist jetzt **1 Lernkarte** fällig. Die würde ich als Erstes vorschlagen. Danach geht es mit „Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen“ weiter. Dort fügt sich alles zusammen, was du heute erarbeitet hast. Sollen wir so weitermachen, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+            "savedMastery": 1,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 10.3
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Klar, gute Pause! Du hast heute zwei Lernziele abgeschlossen und gespeichert: „Eliminationsschritte als Matrizen schreiben“ und „Ein Produkt von Matrizen invertieren“. Wenn du weitermachen willst, starte einfach wieder über „Lernen starten“ auf skillpilot.com. Bis zum nächsten Mal! 👋"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 1.8
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Willkommen zurück! In dieser Einheit ist gerade **1 Lernkarte** fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann machen wir mit deinem aktuellen Lernziel weiter: der Zerlegung einer Matrix in $A = LU$ und $A = LDU$."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "684be705-e7a9-58bb-9922-03def1d1e305",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 5,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.7
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Ich bin bereit, mit der Zerlegung A = LU und A = LDU weiterzumachen.",
+      "coach": [
+        "Dein aktives Lernziel: Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen\n\nDie Grundlagen hast du schon: Eliminationsschritte als Matrizen $E_{ij}$ schreiben und ein Matrizenprodukt invertieren. Jetzt setzen wir beides zusammen.\n\n**Die Idee in Kürze**\n\n- Die Elimination ohne Zeilenvertauschung liefert $E_{32}E_{31}E_{21}A = U$, wobei $U$ eine obere Dreiecksmatrix ist.\n- Wir invertieren das Produkt in umgekehrter Reihenfolge: $A = E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}U = LU$.\n- In dieser Reihenfolge landet jeder Multiplikator $\\ell_{ij}$ **unverändert** in Zeile $i$, Spalte $j$ von $L$. Auf der Diagonale von $L$ stehen Einsen.\n- Für $A = LDU$ teilst du jede Zeile von $U$ durch ihr Pivot. Die Pivots kommen in die Diagonalmatrix $D$, und das neue $U$ hat Einsen auf der Diagonale.\n\nEin kleines Beispiel: $A=\\begin{bmatrix}2&1\\\\6&8\\end{bmatrix}$. Der Multiplikator ist $\\ell_{21}=3$, denn Zeile 2 minus 3·Zeile 1 ergibt $\\begin{bmatrix}0&5\\end{bmatrix}$. Damit gilt:\n$$A=\\underbrace{\\begin{bmatrix}1&0\\\\3&1\\end{bmatrix}}_{L}\\underbrace{\\begin{bmatrix}2&1\\\\0&5\\end{bmatrix}}_{U}=\\underbrace{\\begin{bmatrix}1&0\\\\3&1\\end{bmatrix}}_{L}\\underbrace{\\begin{bmatrix}2&0\\\\0&5\\end{bmatrix}}_{D}\\underbrace{\\begin{bmatrix}1&1/2\\\\0&1\\end{bmatrix}}_{U}$$\n\n**Deine Aufgabe**\n\n$$A=\\begin{bmatrix}2&1&1\\\\4&5&2\\\\-2&5&3\\end{bmatrix}$$\n\n1. Führe die Elimination durch und gib die drei Multiplikatoren $\\ell_{21}, \\ell_{31}, \\ell_{32}$ an.\n2. Schreibe $A = LU$ auf.\n3. Spalte die Pivots ab und gib $A = LDU$ an.\n\nWenn du an einer Stelle hängst oder etwas genauer erklärt haben möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 15.4,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Elimination**\n\n- Pivot 2. ℓ₂₁ = 4/2 = 2. Zeile 2 − 2·Zeile 1 = (4−4, 5−2, 2−2) = (0, 3, 0).\n- ℓ₃₁ = −2/2 = −1. Zeile 3 − (−1)·Zeile 1 = (−2+2, 5+1, 3+1) = (0, 6, 4).\n- Zweiter Pivot 3. ℓ₃₂ = 6/3 = 2. Zeile 3 − 2·Zeile 2 = (0, 6−6, 4−0) = (0, 0, 4).\n\nAlso ℓ₂₁ = 2, ℓ₃₁ = −1, ℓ₃₂ = 2 und\n\nU = \n[ 2 1 1 ]\n[ 0 3 0 ]\n[ 0 0 4 ]\n\n**2. A = LU**\n\nDie Multiplikatoren stehen unverändert unter der Diagonale:\n\nL = \n[ 1 0 0 ]\n[ 2 1 0 ]\n[ −1 2 1 ]\n\nCheck, zeilenweise von LU:\n- Zeile 2: 2·(2,1,1) + 1·(0,3,0) = (4, 5, 2) ✓\n- Zeile 3: −1·(2,1,1) + 2·(0,3,0) + 1·(0,0,4) = (−2, −1+6, −1+4) = (−2, 5, 3) ✓\n- Zeile 1 ist (2,1,1) ✓\n\n**3. A = LDU**\n\nDie Pivots sind 2, 3, 4. Ich teile jede Zeile von U durch ihr Pivot:\n- Zeile 1: (2,1,1)/2 = (1, 1/2, 1/2)\n- Zeile 2: (0,3,0)/3 = (0, 1, 0)\n- Zeile 3: (0,0,4)/4 = (0, 0, 1)\n\nD = \n[ 2 0 0 ]\n[ 0 3 0 ]\n[ 0 0 4 ]\n\nU (neu) = \n[ 1 1/2 1/2 ]\n[ 0 1 0 ]\n[ 0 0 1 ]\n\nCheck, D·U(neu) zeilenweise:\n- Zeile 1: 2·(1, 1/2, 1/2) = (2, 1, 1) ✓\n- Zeile 2: 3·(0,1,0) = (0, 3, 0) ✓\n- Zeile 3: 4·(0,0,1) = (0, 0, 4) ✓\n\nDas ist wieder das alte U, also gilt A = L·D·U(neu).\n\nDas ist meine vollständige Abgabe für alle drei Teile.",
+      "coach": [
+        "**Feedback zu dieser Aufgabe:** Alles richtig, und sauber nachgeprüft.\n\n- Die Multiplikatoren $\\ell_{21}=2$, $\\ell_{31}=-1$ und $\\ell_{32}=2$ stimmen. Besonders gut: Bei $\\ell_{31}=-1$ hast du das Vorzeichen richtig behandelt, denn „minus $(-1)$·Zeile 1“ heißt Zeile 1 addieren.\n- $L$ hast du korrekt besetzt, mit jedem Multiplikator unverändert an seinem Platz. Die Probe $LU = A$ ist vollständig.\n- Für $LDU$ sind die Pivots $2, 3, 4$ in $D$, und das normierte $U$ hat Einsen auf der Diagonale. Auch die Rückprobe $D\\,U_{\\text{neu}} = U$ ist richtig.\n\nDamit beherrschst du den Standardfall. Zum Lernziel gehören aber noch zwei Punkte, die du bisher nicht selbst gezeigt hast: der Unterschied zwischen $L$ und dem Eliminationsprodukt $E$, und was passiert, wenn ein Pivot null wird. Dafür gibt es eine kurze Folgeaufgabe zu derselben Matrix:\n\n**Folgeaufgabe**\n\na) Sei $E = E_{32}E_{31}E_{21}$ das Produkt der Eliminationsmatrizen, also $EA = U$. Bestimme den Eintrag von $E$ in Zeile 3, Spalte 1. Erkläre kurz, warum er **nicht** einfach $-\\ell_{31}$ ist, während in $L$ der Multiplikator $\\ell_{31}$ unverändert steht.\n\nb) Erhöhe nur den letzten Eintrag von $A$ (unten rechts) um eine Zahl $s$, also von $3$ auf $3+s$.\n   - Welche Multiplikatoren und welche Einträge von $U$ ändern sich?\n   - Für welches $s$ lässt sich keine $LDU$-Zerlegung mit normiertem $U$ mehr bilden, und warum?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Read",
+          "input": {
+            "file": "skills/skillpilot-coach/references/task-closure.md"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 13.8,
+        "learner": 9
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Eintrag (3,1) von E**\n\nDie Eliminationsmatrizen sind:\n\n- E₂₁ = [[1,0,0],[−2,1,0],[0,0,1]]\n- E₃₁ = [[1,0,0],[0,1,0],[1,0,1]], denn ℓ₃₁ = −1, also steht +1 an Position (3,1)\n- E₃₂ = [[1,0,0],[0,1,0],[0,−2,1]]\n\nZuerst E₃₁E₂₁, zeilenweise:\n- Zeile 1: (1,0,0)\n- Zeile 2: (−2,1,0)\n- Zeile 3: 1·(1,0,0) + 1·(0,0,1) = (1,0,1)\n\nDann E₃₂ davor: Zeile 3 = (1,0,1) − 2·(−2,1,0) = (5,−2,1).\n\nE = \n[ 1 0 0 ]\n[ −2 1 0 ]\n[ 5 −2 1 ]\n\nDer Eintrag in Zeile 3, Spalte 1 ist also **5**.\n\nCheck mit Zeile 3 von EA: 5·(2,1,1) − 2·(4,5,2) + (−2,5,3) = (10−8−2, 5−10+5, 5−4+3) = (0,0,4). Das ist Zeile 3 von U ✓.\n\nWarum nicht −ℓ₃₁ = 1: E₃₂ arbeitet mit der schon veränderten Zeile 2, also Z₂ − 2Z₁. Damit ist Z₃ + Z₁ − 2(Z₂ − 2Z₁) = Z₃ − 2Z₂ + 5Z₁. Die 5 setzt sich zusammen aus −ℓ₃₁ + ℓ₃₂·ℓ₂₁ = 1 + 2·2. Die Schritte vermischen sich in E. In L = E⁻¹ = E₂₁⁻¹E₃₁⁻¹E₃₂⁻¹ wirken die Inversen in umgekehrter Reihenfolge, und es gibt keine Vermischung. Deshalb steht dort ℓ₃₁ = −1 unverändert.\n\n**b) Letzter Eintrag 3 + s**\n\nMultiplikatoren: ℓ₂₁, ℓ₃₁ und ℓ₃₂ ändern sich nicht. Sie hängen nur von den Einträgen der Spalten 1 und 2 ab, und dort ändert sich nichts. Die Pivots 2 und 3 und die Zeilen 1 und 2 von U bleiben gleich.\n\nNur der Eintrag u₃₃ ändert sich. Zeile 3 nach der Elimination ist (0, 0, (3+s) + 1 − 0) − 2·0 = (0, 0, 4+s). Das neue U₃₃ ist also 4 + s.\n\nKritischer Wert: s = −4. Dann ist u₃₃ = 0, das dritte Pivot ist null. Für LDU müsste ich Zeile 3 durch dieses Pivot teilen, und durch 0 kann man nicht teilen. Ein normiertes U mit Einsen auf der Diagonale entsteht so nicht. Außerdem steht dann in D unten rechts eine 0, und A ist nicht mehr invertierbar, weil nur zwei Pivots da sind. Ohne Zeilenvertauschung kann man an dieser Stelle nichts mehr retten, denn unter dem Pivot steht nichts, womit man tauschen könnte.\n\nDas ist meine vollständige Abgabe für beide Teile.",
+      "coach": [
+        "Stark, beide Teile stimmen.\n\n- **a)** $E_{31,\\text{Eintrag}} = 5$ ist richtig, und die Probe mit Zeile 3 von $EA$ hast du gleich mitgeliefert. Deine Erklärung trifft den Kern: In $E$ verbinden sich die Schritte zu $-\\ell_{31} + \\ell_{32}\\ell_{21} = 1 + 4$. In $L = E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}$ bleibt dagegen jeder Multiplikator unverändert an seinem Platz.\n- **b)** Die Multiplikatoren und die ersten beiden Zeilen von $U$ bleiben gleich, nur $u_{33}$ wird zu $4+s$. Bei $s=-4$ ist das dritte Pivot null. Dann kann man diese Zeile nicht durch ihr Pivot teilen, und $A$ ist singulär. Genau so ist es gedacht.\n\nDu hast die LU-Zerlegung, das Abspalten der Pivots zu $LDU$, den Unterschied zwischen $E$ und $L$ und den singulären Fall selbstständig gezeigt. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.** ✅\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte** fällig. Danach geht es weiter mit dem Thema „Den Rechenaufwand der Elimination abschätzen“.\n\nMöchtest du weitermachen, oder hast du vorher noch Fragen zur LU-Zerlegung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 11,
+        "learner": 16.3
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe zur LU-Zerlegung gerade keine offene Frage und möchte gern weiterlernen. Die fällige Lernkarte übe ich zuerst, danach machen wir mit „Den Rechenaufwand der Elimination abschätzen“ weiter.",
+      "coach": [
+        "Im Kartenfenster ist jetzt **1 fällige Lernkarte** zum Üben bereit.\n\nSag Bescheid, wenn du fertig bist. Dann geht es weiter mit „Den Rechenaufwand der Elimination abschätzen“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "684be705-e7a9-58bb-9922-03def1d1e305",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": "d9919c53-38d2-5113-82ae-51f599c240d7",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 4.7,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Ich bin bereit, mit „Den Rechenaufwand der Elimination abschätzen“ weiterzumachen.",
+      "coach": [
+        "Dein aktives Lernziel: Den Rechenaufwand der Elimination abschätzen\n\nDie LU-Zerlegung kennst du jetzt. Hier geht es um die Frage, **was** sie kostet und **warum** es sich lohnt, $L$ und $U$ aufzubewahren.\n\n**Wie wir zählen:** Eine Multiplikation zusammen mit einer Subtraktion, also „Zeile minus Vielfaches einer anderen Zeile“ für **einen** Eintrag, zählt als **eine Rechenoperation**.\n\nDie Grundidee: Im ersten Eliminationsschritt erzeugst du Nullen unter dem ersten Pivot. Dabei änderst du jede der $n-1$ Zeilen darunter in fast allen ihren Einträgen. Das sind grob $n \\cdot n = n^2$ Operationen. Danach bleibt eine kleinere Restmatrix übrig, und das Spiel wiederholt sich …\n\n**Deine Aufgabe** (für eine $n \\times n$-Matrix ohne Zeilenvertauschungen):\n\n1. Wie viele Operationen kostet ungefähr der zweite Schritt, der dritte und so weiter? Stelle die Summe für die ganze Elimination von $A$ auf und gib eine einfache Näherung in $n$ an.\n2. Angenommen, $A = LU$ ist schon bekannt. Wie löst du $A\\mathbf{x} = \\mathbf{b}$ für eine neue rechte Seite $\\mathbf{b}$, und warum kostet das nur etwa $n^2$ Operationen?\n3. Was passiert mit beiden Aufwänden, wenn sich $n$ verdoppelt?\n4. Konkret für $n = 1000$: Wie viele Operationen kostet ungefähr die Elimination von $A$, und wie viele jede rechte Seite? Wie viele rechte Seiten kannst du ungefähr lösen, bis du den Aufwand einer kompletten neuen Elimination erreicht hast?\n\nWenn du dir bei der Summe in Teil 1 unsicher bist, schreib einfach deinen ersten Ansatz auf. Wir bauen dann darauf auf."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 14.5,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Aufwand der Elimination**\n\nIm ersten Schritt werden n−1 Zeilen bearbeitet, jeweils etwa n Einträge. Das sind etwa (n−1)·n ≈ n² Operationen.\nIm zweiten Schritt bleibt eine (n−1)×(n−1)-Restmatrix, also etwa (n−1)² Operationen, dann (n−2)², und so weiter bis 1².\n\nSumme: n² + (n−1)² + … + 1² = n(n+1)(2n+1)/6 ≈ n³/3.\n\nCheck mit n = 2: Formel 2·3·5/6 = 5 = 4 + 1 ✓. (Genau gezählt sind es etwas weniger als diese Summe, aber die führende Näherung n³/3 stimmt.)\n\n**2. Neue rechte Seite mit A = LU**\n\nAus Ax = b wird LUx = b. Ich löse in zwei Schritten:\n- Lc = b durch Vorwärtseinsetzen. Zeile i braucht i−1 Multiplikationen mit Subtraktion, die Diagonale ist 1. Das sind 0 + 1 + … + (n−1) ≈ n²/2 Operationen.\n- Ux = c durch Rückwärtseinsetzen. Das sind ebenfalls etwa n²/2 Operationen, plus n Divisionen durch die Pivots.\n\nZusammen ca. n²/2 + n²/2 = n² Operationen. Es ist so billig, weil man nur noch Dreieckssysteme löst und keine Matrix mehr eliminiert.\n\n**3. n verdoppelt sich**\n\n- Elimination: (2n)³/3 = 8·n³/3, also etwa 8-mal so teuer.\n- Rechte Seite: (2n)² = 4·n², also etwa 4-mal so teuer.\n\n**4. n = 1000**\n\n- Elimination: ca. 1000³/3 ≈ 3,3·10⁸ Operationen.\n- Jede rechte Seite: ca. 1000² = 10⁶ Operationen.\n- Verhältnis: (n³/3)/n² = n/3 ≈ 333. Nach etwa 333 rechten Seiten hat man den Aufwand einer neuen Elimination erreicht. Alle weiteren Lösungen mit gespeichertem L und U sind also deutlich günstiger, als jedes Mal neu zu eliminieren.\n\nDas ist meine vollständige Abgabe für alle vier Teile.",
+      "coach": [
+        "Alle vier Teile sind richtig, und deine Abgabe ist sehr gründlich.\n\n- **Teil 1:** Du hast die Summe $n^2 + (n-1)^2 + \\dots + 1^2$ sauber hergeleitet und mit der exakten Formel und $n=2$ nachgeprüft. Die Näherung $\\approx n^3/3$ stimmt. Auch dein Hinweis ist richtig, dass die genaue Zählung etwas darunter liegt.\n- **Teil 2:** Du löst zuerst $L\\mathbf{c} = \\mathbf{b}$ vorwärts und dann $U\\mathbf{x} = \\mathbf{c}$ rückwärts. Jeder der beiden Schritte kostet etwa $n^2/2$, zusammen also etwa $n^2$. Genau so funktioniert es.\n- **Teil 3:** Bei doppeltem $n$ wird die Elimination etwa 8-mal so teuer, eine rechte Seite etwa 4-mal so teuer. ✓\n- **Teil 4:** Für $n=1000$ sind es etwa $3{,}3\\cdot10^8$ Operationen gegenüber $10^6$ pro rechter Seite. Das allgemeine Verhältnis $n/3$ hast du selbst gefunden, damit kommst du auf etwa 333 rechte Seiten. Das ist starke Transferarbeit.\n\n**Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.** ✅\n\nAls Nächstes ist in dieser Einheit wieder **1 Lernkarte** fällig. Danach steht die **Abschlussaufgabe · Elimination als $A = LU$** an. Sie fasst die ganze Einheit zusammen und läuft wie eine schriftliche Prüfung.\n\nMöchtest du so weitermachen, oder hast du vorher noch Fragen zum Rechenaufwand?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "fe8293ee-9cc5-59d9-af13-26694e631bc8"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.1,
+        "learner": 7.6
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Danke für die Rückmeldung! Ich habe zum Rechenaufwand keine offene Frage und möchte gern weiterlernen. Die fällige Lernkarte übe ich zuerst, danach machen wir mit der Abschlussaufgabe „Elimination als A = LU“ weiter.",
+      "coach": [
+        "Im Kartenfenster ist jetzt **1 fällige Lernkarte** zum Üben bereit.\n\nSag Bescheid, wenn du fertig bist. Danach starten wir die Abschlussaufgabe „Elimination als $A = LU$“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+            "practiceScopeId": "684be705-e7a9-58bb-9922-03def1d1e305",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Ich bin bereit für die Abschlussaufgabe „Elimination als A = LU“.",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Elimination als $A = LU$\n\nDiese Abschlussaufgabe läuft wie eine schriftliche Prüfung. Du bearbeitest alle Teile selbstständig und gibst sie dann gesammelt ab. Bis zur Abgabe prüfe ich nichts und gebe keine Hinweise. Es gibt keine Zeitvorgabe. Insgesamt sind **20 Punkte** erreichbar.\n\n---\n\nDie Teilaufgaben 1 und 3 verwenden\n$$\nA = \\begin{bmatrix} 1 & 3 & -2 \\\\ -3 & -7 & 7 \\\\ 2 & 4 & -2 \\end{bmatrix}\n$$\n\n**1.** Bestimme die Multiplikatoren $\\ell_{21}$, $\\ell_{31}$ und $\\ell_{32}$ und die Matrizen $E_{21}$, $E_{31}$ und $E_{32}$, die $A$ ohne Zeilenvertauschungen auf eine obere Dreiecksmatrix $U$ bringen, und gib $U$ an. Dabei ist $\\ell_{ij}$ das Vielfache von Zeile $j$, das von Zeile $i$ subtrahiert wird. Gib die Einträge jeder der drei Matrizen an. Dazu genügt es, die von der Einheitsmatrix abweichenden Einträge mit Position und Wert anzugeben. Prüfe $E_{21}$, indem du Zeile 2 von $E_{21}A$ als Linearkombination der Zeilen von $A$ schreibst. Schreibe das Produkt mit $A$ auf und begründe die Reihenfolge der drei Matrizen. Gib auch die Einträge der Matrix an, die $E_{32}$ rückgängig macht, und beschreibe ihre Wirkung.\n\n**2.** Schreibe $(E_{32}E_{31}E_{21})^{-1}$ als Produkt von drei Inversen und begründe deine Reihenfolge der Faktoren. Zeige für invertierbare $n \\times n$-Matrizen $B$ und $C$ durch Multiplizieren, welches der beiden Produkte $C^{-1}B^{-1}$ und $B^{-1}C^{-1}$ immer gleich $(BC)^{-1}$ ist. Angenommen, du kennst\n$$\nB = \\begin{bmatrix} 1 & 1 \\\\ 0 & 2 \\end{bmatrix}, \\qquad (BC)^{-1} = \\begin{bmatrix} 2 & 0 \\\\ -1 & 1 \\end{bmatrix}\n$$\nLeite aus den gegebenen Matrizen eine Formel für $C^{-1}$ her und berechne $C^{-1}$, ohne eine Matrix zu invertieren. Begründe die Reihenfolge in deiner Formel. Zeige dazu in Worten oder mit einer Zwischenrechnung, welche Faktoren sich aufheben, oder prüfe die Formel durch Multiplikation.\n\n**3.** Schreibe $A = LU$. Gib die Einträge von $L$ an und prüfe am Produkt eine Zeile, die sich bei der Elimination geändert hat. Schreibe $A = LDU_1$ mit der Pivotdiagonale $D$ und einer oberen Dreiecksmatrix $U_1$ mit Einsen auf der Diagonale. Begründe oder prüfe, dass das Produkt der drei Faktoren $A$ ist. Löse mit deinen Faktoren $A\\mathbf{x} = \\mathbf{b}$ für $\\mathbf{b} = (-3, 8, -2)$, ohne $A$ noch einmal zu eliminieren. Zeige, wie du die rechte Seite in den Zwischenvektor $\\mathbf{c}$ umformst und daraus $\\mathbf{x}$ bestimmst. Prüfe $A\\mathbf{x} = \\mathbf{b}$. Ändere dann nur den Eintrag $-2$ in Zeile 3, Spalte 3 von $A$ in eine Zahl $q$. Welche Einträge von $L$ und $U$ ändern sich? Für welches $q$ hat $U$ kein drittes Pivot? Erkläre in einem Satz, warum sich sonst nichts ändert.\n\n**4.** Von zwei Aufträgen soll der mit weniger verbleibender Rechenarbeit zuerst laufen. Beide Matrizen sind dicht besetzt, invertierbar und ohne Zeilentausch als $LU$ zerlegbar.\n- Für Auftrag $S$ sind die Faktoren einer $n\\times n$-Matrix gespeichert. Es kommen $k$ neue rechte Seiten hinzu.\n- Für Auftrag $G$ liegen $m$ rechte Seiten zu einer $2n\\times 2n$-Matrix vor. Die Faktoren fehlen noch.\n\n**Was spart die Speicherung?** Zähle für $S$ bei $n=5$ exakt, wie viele Divisionen und wie viele Paare aus Multiplikation und Subtraktion gegenüber einer einmaligen neuen Zerlegung entfallen. Begründe deine Zählung an den Zeilen und Einträgen je Pivot. Berechne die Multiplikatoren durch Division. Nutze keine besonderen Zahlenwerte und setze feststehende Nullen ohne Rechnung.\n\n**Welcher Auftrag zuerst?** Plane mit möglichst wenig Arbeit und behalte berechnete Faktoren. Nutze jetzt für beide Größen die führenden Terme des Kurses. Zähle ein Paar als eine Operation oder gib an, dass du durchgehend getrennt zählst. Schätze den Aufwand einer Elimination und begründe an beiden Dreieckssystemen den Aufwand pro weiterer rechter Seite. Zeige an den verbleibenden Gesamtkosten, welche Arbeit die Faktoren ersparen. Leite für beliebige positive ganze Zahlen $n$ und $m$ die Grenze für $k$ her, die über die Reihenfolge oder einen Gleichstand entscheidet. Eine beschriftete Rechnung genügt. Begründe die Entscheidung für $n=600$ und $m=50$ bei $k=1500$ und bei $k=2100$.\n\nSchreib deinen Rechenweg auf. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung, sofern die Aufgabe nicht ausdrücklich einen bestimmten Weg verlangt. Ein kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Wert richtig weiterarbeiten, erhalten ihre vollen Punkte, sofern der Fehler die weitere Arbeit nicht wesentlich vereinfacht. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum kostet die Punkte jedes Schritts, dessen Arbeit auf ihm beruht.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, sobald du fertig bist."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 19.7,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\nMultiplikatoren:\n- ℓ₂₁ = −3/1 = −3. Zeile 2 − (−3)·Zeile 1 = (−3+3, −7+9, 7−6) = (0, 2, 1).\n- ℓ₃₁ = 2/1 = 2. Zeile 3 − 2·Zeile 1 = (0, 4−6, −2+4) = (0, −2, 2).\n- Zweiter Pivot 2, ℓ₃₂ = −2/2 = −1. Zeile 3 − (−1)·Zeile 2 = (0, 0, 2+1) = (0, 0, 3).\n\nU = [[1, 3, −2], [0, 2, 1], [0, 0, 3]]\n\nEliminationsmatrizen (alle anderen Einträge wie bei I):\n- E₂₁: Position (2,1) = +3\n- E₃₁: Position (3,1) = −2\n- E₃₂: Position (3,2) = +1\n\nProbe E₂₁: Zeile 2 von E₂₁A = 3·(1, 3, −2) + 1·(−3, −7, 7) = (0, 2, 1) ✓\n\nProdukt: E₃₂E₃₁E₂₁A = U. E₂₁ wirkt zuerst und steht deshalb direkt neben A. Dann folgt E₃₁, zuletzt E₃₂. E₃₂ braucht die schon veränderte Zeile 2 und den Eintrag (3,2) nach E₃₁.\n\nDie Matrix E₃₂⁻¹ hat den Eintrag (3,2) = −1. Sie addiert das (−1)-fache von Zeile 2 zu Zeile 3, zieht also Zeile 2 von Zeile 3 ab. Damit macht sie das Addieren von Zeile 2 durch E₃₂ rückgängig.\n\n**Aufgabe 2**\n\n(E₃₂E₃₁E₂₁)⁻¹ = E₂₁⁻¹ E₃₁⁻¹ E₃₂⁻¹. Der zuletzt ausgeführte Schritt muss zuerst aufgehoben werden, deshalb kehrt sich die Reihenfolge um.\n\nNachrechnen: (BC)(C⁻¹B⁻¹) = B(CC⁻¹)B⁻¹ = BB⁻¹ = I. Also ist **C⁻¹B⁻¹** immer gleich (BC)⁻¹. Bei B⁻¹C⁻¹ stehen B und B⁻¹ nicht nebeneinander, und BC·B⁻¹C⁻¹ ist im Allgemeinen nicht I.\n\nFormel für C⁻¹: Es gilt (BC)⁻¹ = C⁻¹B⁻¹. Ich multipliziere von rechts mit B, dann stehen B⁻¹ und B nebeneinander und heben sich auf:\nC⁻¹ = (BC)⁻¹·B\n\nRechnung, zeilenweise:\n- Zeile 1: 2·(1, 1) + 0 = (2, 2)\n- Zeile 2: −1·(1, 1) + 1·(0, 2) = (−1, 1)\n\nC⁻¹ = [[2, 2], [−1, 1]]\n\nProbe: B⁻¹ = [[1, −1/2], [0, 1/2]]. Dann ist C⁻¹B⁻¹:\n- Zeile 1: 2·(1, −1/2) + 2·(0, 1/2) = (2, 0)\n- Zeile 2: −1·(1, −1/2) + 1·(0, 1/2) = (−1, 1)\n\nDas ergibt [[2, 0], [−1, 1]] = (BC)⁻¹ ✓\n\n**Aufgabe 3**\n\nL = [[1, 0, 0], [−3, 1, 0], [2, −1, 1]]. Die Multiplikatoren stehen unverändert an ihren Plätzen.\n\nProbe Zeile 3 (hat sich geändert): 2·(1, 3, −2) − 1·(0, 2, 1) + 1·(0, 0, 3) = (2, 6−2, −4−1+3) = (2, 4, −2) ✓\nProbe Zeile 2: −3·(1, 3, −2) + (0, 2, 1) = (−3, −7, 7) ✓\n\nA = LDU₁ mit D = diag(1, 2, 3) und U₁ = [[1, 3, −2], [0, 1, 1/2], [0, 0, 1]].\nProbe: D·U₁ ergibt Zeile 1 (1, 3, −2), Zeile 2 2·(0, 1, 1/2) = (0, 2, 1), Zeile 3 3·(0, 0, 1) = (0, 0, 3). Das ist U, also ist LDU₁ = LU = A.\n\nLösen von Ax = b mit b = (−3, 8, −2):\n\nVorwärts, Lc = b:\n- c₁ = −3\n- −3c₁ + c₂ = 8, also c₂ = 8 − 9 = −1\n- 2c₁ − c₂ + c₃ = −2, also c₃ = −2 + 6 − 1 = 3\n\nc = (−3, −1, 3)\n\nRückwärts, Ux = c:\n- 3x₃ = 3, also x₃ = 1\n- 2x₂ + x₃ = −1, also x₂ = −1\n- x₁ + 3x₂ − 2x₃ = −3, also x₁ = −3 + 3 + 2 = 2\n\nx = (2, −1, 1)\n\nProbe Ax:\n- Zeile 1: 2 − 3 − 2 = −3 ✓\n- Zeile 2: −6 + 7 + 7 = 8 ✓\n- Zeile 3: 4 − 4 − 2 = −2 ✓\n\nÄnderung a₃₃ = q: Zeile 3 nach der Elimination ist (0, 0, q − 2·(−2) − (−1)·1) = (0, 0, q + 5). Für q = −2 ergibt das 3, wie oben. Es ändert sich nur u₃₃ = q + 5. L bleibt ganz gleich, ebenso Zeilen 1 und 2 von U.\nDas dritte Pivot fehlt bei q + 5 = 0, also bei **q = −5**.\nBegründung: Die Multiplikatoren und die ersten beiden Zeilen von U hängen nur von Einträgen ab, die vor a₃₃ verarbeitet werden, und a₃₃ geht erst im letzten Eintrag von U ein.\n\n**Aufgabe 4**\n\n*Was spart die Speicherung (n = 5)?* In Schritt j (Pivot j) gibt es n − j Zeilen unter dem Pivot. Für jede Zeile ist eine Division nötig, um den Multiplikator zu berechnen. Außerdem gibt es pro Zeile n − j Einträge rechts vom Pivot, die ein Paar aus Multiplikation und Subtraktion brauchen. Die Nullen in der Pivotspalte werden ohne Rechnung gesetzt.\n- Divisionen: 4 + 3 + 2 + 1 = **10**\n- Paare: 4² + 3² + 2² + 1² = 16 + 9 + 4 + 1 = **30**\n\nDas fällt gegenüber einer einmaligen neuen Zerlegung weg.\n\n*Welcher Auftrag zuerst?* Ich zähle ein Paar als eine Operation und nutze nur die führenden Terme.\n- Elimination einer N×N-Matrix: ≈ N³/3.\n- Pro weiterer rechter Seite: Lc = b vorwärts kostet ≈ N²/2 (Zeile i braucht i − 1 Paare, Summe ≈ N²/2). Ux = c rückwärts kostet ebenfalls ≈ N²/2, dazu kommen N Divisionen, die nur ein niedrigerer Term sind. Zusammen sind das ≈ N².\n\nVerbleibende Kosten:\n- S: Die Faktoren liegen vor, also bleiben k·n². Ohne gespeicherte Faktoren käme n³/3 dazu. Das ist genau die ersparte Arbeit.\n- G: N = 2n, also (2n)³/3 + m(2n)² = 8n³/3 + 4mn².\n\nS zuerst, wenn k·n² < 8n³/3 + 4mn². Teilen durch n² ergibt **k < 8n/3 + 4m**. Bei k = 8n/3 + 4m gibt es Gleichstand. Bei größerem k kommt G zuerst.\n\nFür n = 600 und m = 50 ist die Grenze 8·600/3 + 4·50 = 1600 + 200 = 1800.\n- **k = 1500**: S kostet 1500·360000 = 5,4·10⁸. G kostet 5,76·10⁸ + 0,72·10⁸ = 6,48·10⁸. 1500 < 1800, also **S zuerst**.\n- **k = 2100**: S kostet 2100·360000 = 7,56·10⁸ und damit mehr als G mit 6,48·10⁸. 2100 > 1800, also **G zuerst**.\n\nDas ist meine vollständige Abgabe für alle vier Aufgaben.",
+      "coach": [
+        "# Abschlussaufgabe „Elimination als $A = LU$“: bestanden mit 20 von 20 Punkten 🎉\n\nDu hast volle Punktzahl. Nach meiner Einschätzung hast du die Abschlussaufgabe bestanden, und sie ist gespeichert. Damit ist die ganze Einheit „Elimination als $A = LU$“ abgeschlossen.\n\n**Bewertung nach Teilen**\n\n**Teil 1: Elimination als Matrizen (3,5 / 3,5)**\n- Die Multiplikatoren $-3$, $2$, $-1$ und die Probe für Zeile 2 von $E_{21}A$ stimmen (1 / 1).\n- $E_{21}$, $E_{31}$ und $E_{32}$ hast du mit Position und Wert angegeben (1 / 1).\n- Das Produkt $E_{32}E_{31}E_{21}A = U$ stimmt, und deine Begründung der Reihenfolge trifft den Kern: $E_{32}$ braucht die neue Zeile 2 (1 / 1).\n- Bei $E_{32}^{-1}$ sind sowohl der Eintrag $-1$ an Stelle (3,2) als auch die Wirkung richtig (0,5 / 0,5).\n\n**Teil 2: Inverse von Produkten (3,75 / 3,75)**\n- Die Umkehrung $E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}$ ist richtig begründet: Der letzte Schritt wird zuerst rückgängig gemacht (1,25 / 1,25).\n- Den Beweis $(BC)(C^{-1}B^{-1}) = I$ hast du durch Umklammern sauber geführt (1 / 1).\n- Die Formel $C^{-1} = (BC)^{-1}B$ ist richtig hergeleitet: Durch Multiplikation von rechts stehen $B^{-1}$ und $B$ nebeneinander (1 / 1).\n- $C^{-1} = \\begin{bmatrix}2&2\\\\-1&1\\end{bmatrix}$ stimmt, mit zusätzlicher Probe (0,5 / 0,5).\n\n**Teil 3: LU, LDU und Lösen (8,75 / 8,75)**\n- $L$ ist korrekt, die Probe der geänderten Zeilen 3 und 2 ebenfalls (0,75 + 0,5).\n- Bei $D = \\operatorname{diag}(1,2,3)$ und $U_1$ ist die Abspaltung echt durchgeführt, und mit $DU_1 = U$ folgt $LDU_1 = A$ (3,5 / 3,5).\n- Das Vorwärtseinsetzen liefert $\\mathbf{c} = (-3,-1,3)$ (1,5 / 1,5). Das Rückwärtseinsetzen liefert $\\mathbf{x} = (2,-1,1)$, mit Probe (2 / 2).\n- Für $q$: Nur $u_{33} = q+5$ ändert sich, also $q = -5$. Die Begründung, dass $a_{33}$ in keinen Multiplikator eingeht, ist richtig (0,5 / 0,5).\n\n**Teil 4: Rechenaufwand (4 / 4)**\n- Die Schätzungen $N^3/3$ und $N^2$ sind richtig, ebenso die Skalierung auf $8n^3/3$ und $4mn^2$ (0,75).\n- Die exakte Zählung für $n=5$ ergibt 10 Divisionen und 30 Paare, sauber an Zeilen und Einträgen je Pivot begründet.\n- Mit $T_S = kn^2$ und $T_G = 8n^3/3 + 4mn^2$ kommst du auf die Grenze $k < 8n/3 + 4m$, inklusive Gleichstand. Für $n = 600$ und $m = 50$ liegt die Grenze bei 1800: Bei $k = 1500$ kommt S zuerst, bei $k = 2100$ kommt G zuerst (3,25 / 3,25).\n\n**Zur Musterlösung:** Sie geht genauso vor wie du. Ergänzend weist sie auf zwei Dinge hin:\n- $E_{31}$ vertauscht mit den beiden anderen Eliminationsmatrizen. $E_{31}^{-1}$ dürfte im inversen Produkt also auch ganz links oder ganz rechts stehen, nur $E_{21}^{-1}$ muss links von $E_{32}^{-1}$ bleiben.\n- Bei getrennter Zählung von Multiplikation und Subtraktion verdoppeln sich beide Aufwände, die Grenze für $k$ bleibt aber dieselbe.\n\n---\n\nIn deinem aktuellen Lernbereich sind damit alle Ziele erledigt. Wenn du weitermachen möchtest, kann ich dir die nächsten verfügbaren Lernbereiche zeigen, und du wählst einen aus. Möchtest du das, oder hast du noch Fragen zur Abschlussaufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+            "expectedStateVersion": 10,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+            "savedMastery": 1,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": true
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 28.1,
+        "learner": 34.9
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung! Ich habe zur Bewertung eine offene Frage: In Teil 2 hast du in der Musterlösung erwähnt, dass E₃₁ mit den beiden anderen Eliminationsmatrizen vertauscht. Gilt das nur hier, weil die Einträge an Position (3,1) und (2,1) bzw. (3,2) so liegen, oder ist das bei der Elimination immer so? Danach möchte ich gern weiterlernen und mit dem nächsten Lernbereich anfangen.",
+      "coach": [
+        "**Zu deiner Frage:** Es liegt an den Positionen. Allgemein gilt es nicht immer, aber es gibt eine einfache Regel.\n\nSchreibe eine Eliminationsmatrix als $E_{ij} = I - \\ell_{ij}\\,\\mathbf{e}_i\\mathbf{e}_j^{\\mathrm T}$. Sie zieht das $\\ell_{ij}$-fache von Zeile $j$ von Zeile $i$ ab. Für zwei solche Matrizen gilt:\n$$\n(I - a\\,\\mathbf{e}_i\\mathbf{e}_j^{\\mathrm T})(I - b\\,\\mathbf{e}_k\\mathbf{e}_l^{\\mathrm T}) = I - a\\,\\mathbf{e}_i\\mathbf{e}_j^{\\mathrm T} - b\\,\\mathbf{e}_k\\mathbf{e}_l^{\\mathrm T} + ab\\,\\mathbf{e}_i(\\mathbf{e}_j^{\\mathrm T}\\mathbf{e}_k)\\mathbf{e}_l^{\\mathrm T}\n$$\nDer letzte Term heißt Mischterm. Er ist nur dann ungleich null, wenn $j = k$ gilt. **In Worten:** Zwei Schritte vertauschen nicht, wenn der eine genau die Zeile verändert, die der andere als Pivotzeile benutzt.\n\nSo sieht das bei der $3\\times 3$-Elimination aus:\n- **$E_{21}$ und $E_{31}$:** Beide benutzen Zeile 1, aber keiner verändert Zeile 1. Sie vertauschen. Das gilt immer für alle Schritte derselben Pivotspalte.\n- **$E_{31}$ und $E_{32}$:** Beide verändern Zeile 3, aber keiner verändert die Pivotzeile des anderen (Zeile 1 bzw. 2). Sie vertauschen.\n- **$E_{21}$ und $E_{32}$:** $E_{21}$ verändert Zeile 2, und $E_{32}$ benutzt Zeile 2 als Pivotzeile. Sie vertauschen **nicht**. Genau dabei entsteht der Mischterm $\\ell_{32}\\ell_{21}$ an Position (3,1). Das ist der „versteckte“ Eintrag in $E$, den du in der Folgeaufgabe zur LU-Zerlegung ausgerechnet hast: Dort war es die 5.\n\nIm $3\\times3$-Fall ist $E_{31}$ also immer vertauschbar mit den beiden anderen, weil Zeile 3 nie als Pivotzeile für $E_{21}$ dient und Zeile 1 von keinem Schritt verändert wird. Bei größeren Matrizen gibt es entsprechend mehr nicht vertauschbare Paare, nämlich immer dann, wenn ein Schritt in Spalte $j$ eine Zeile $k$ verändert, die später als Pivotzeile dient. Das ist der Grund, warum $L$ so schön aufgeräumt ist: In der Reihenfolge $E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}$ tritt nie ein Mischterm auf.\n\nJetzt schaue ich, welche Lernbereiche als Nächstes für dich verfügbar sind.",
+        "Für deinen nächsten Schritt stehen folgende Lernbereiche zur Auswahl. Ich nenne zuerst die aus **Teil I · Lineare Gleichungssysteme und die vier Unterräume**, weil sie direkt an das anknüpfen, was du gerade gemacht hast:\n\n- Auffrischung: Rechnen mit Vektoren\n- Zeilenbild, Spaltenbild und Matrixform\n- Was die Elimination zeigt\n- Vier Arten, Matrizen zu multiplizieren\n- Rechengesetze und inverse Matrizen\n- **Transponierte, Permutationen und Symmetrie**: In der Kursreihenfolge kommt dieser Bereich nach der LU-Zerlegung. Dort geht es unter anderem um Zeilenvertauschungen, also den Fall, den wir bisher ausgeklammert haben.\n- Unterräume und der Spaltenraum\n- Lösbarkeit und der Nullraum\n- Pivots, Basislösungen und $R$\n- Die allgemeine Lösung und der Rang\n- Lineare Unabhängigkeit, Basis und Dimension\n- Die vier Unterräume\n- Räume von Matrizen, Summen und Rang eins\n- Ein Graph und seine Inzidenzmatrix\n- Teil I verbinden\n\nAußerdem kannst du einen der übergeordneten Bereiche wählen: **Teil I** als Ganzes, **Lineare Algebra** (der ganze Kurs), **Teil II · Orthogonalität, Determinanten und Eigenwerte** oder **Teil III · Eigenwerte, Singulärwerte und Basiswechsel**. Auch die einzelnen Bereiche aus Teil II und III kann ich dir auflisten.\n\nWelchen Lernbereich möchtest du als Nächstes angehen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11
+          }
+        }
+      ],
+      "order": [
+        "coach",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 26.8,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 18,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Erklärung, das ist jetzt klar: Der Mischterm entsteht nur, wenn ein Schritt eine Zeile verändert, die ein anderer als Pivotzeile braucht.\n\nIch möchte gern mit „Transponierte, Permutationen und Symmetrie“ weitermachen, weil dort die Zeilenvertauschungen drankommen, die wir bisher ausgeklammert haben.",
+      "coach": [
+        "Dein aktives Lernziel: Produkte und Inverse transponieren\n\nEin kurzer Hinweis vorweg: In diesem Lernbereich kommen zuerst die **Transponierten** dran, weil Permutationsmatrizen später genau über sie beschrieben werden, nämlich mit $P^{-1} = P^{\\mathrm T}$. Die Zeilenvertauschungen folgen also, sobald dieses Werkzeug steht.\n\n**Die Idee**\n\nDie Transponierte $A^{\\mathrm T}$ macht die Zeilen von $A$ zu Spalten: $(A^{\\mathrm T})_{ij} = A_{ji}$. Aus einer $m\\times n$-Matrix wird dabei eine $n\\times m$-Matrix. Zum Beispiel:\n$$\nA = \\begin{bmatrix} 1 & 0 & 4 \\\\ -2 & 3 & 5 \\end{bmatrix}, \\qquad A^{\\mathrm T} = \\begin{bmatrix} 1 & -2 \\\\ 0 & 3 \\\\ 4 & 5 \\end{bmatrix}\n$$\n\nSpannend wird es bei Produkten. Du hast gerade bewiesen, dass $(BC)^{-1} = C^{-1}B^{-1}$ gilt, also mit umgekehrter Reihenfolge. Beim Transponieren passiert etwas Ähnliches.\n\n**Deine Aufgabe**\n\n1. Transponiere $M = \\begin{bmatrix} 2 & -1 & 0 \\\\ 5 & 3 & -4 \\end{bmatrix}$ und gib die Größe von $M$ und $M^{\\mathrm T}$ an.\n\n2. Gegeben sind $P = \\begin{bmatrix} 1 & 2 \\\\ 0 & -1 \\end{bmatrix}$ und $Q = \\begin{bmatrix} 3 & 0 \\\\ 1 & 4 \\end{bmatrix}$.\n   - Berechne $(PQ)^{\\mathrm T}$, $Q^{\\mathrm T}P^{\\mathrm T}$ und $P^{\\mathrm T}Q^{\\mathrm T}$ und vergleiche die Ergebnisse.\n   - Begründe allgemein über die Einträge, warum $(AB)^{\\mathrm T} = B^{\\mathrm T}A^{\\mathrm T}$ gilt. Betrachte dazu den Eintrag $(i,j)$ von $(AB)^{\\mathrm T}$: Welche Zeile und welche Spalte werden da multipliziert?\n\n3. Zeige, ausgehend von $AA^{-1} = I$, dass $(A^{-1})^{\\mathrm T} = (A^{\\mathrm T})^{-1}$ gilt. Prüfe die Aussage an $A = \\begin{bmatrix} 2 & 1 \\\\ 5 & 3 \\end{bmatrix}$ mit $A^{-1} = \\begin{bmatrix} 3 & -1 \\\\ -5 & 2 \\end{bmatrix}$.\n\nWenn du an einer Stelle zuerst eine Idee besprechen willst, schreib sie einfach auf."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "502ed605-a898-56e5-9f81-c4e0222622d4"
+            ],
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 12
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-opus-5-5",
+      "learnerModel": "claude-sonnet-5-5",
+      "state": {
+        "activeGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+        "masteredBlockGoals": 4,
+        "closingTaskPassed": true,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 19.4,
+        "learner": 3.2
+      }
+    }
+  ]
+}

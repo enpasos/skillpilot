@@ -19,6 +19,7 @@ def build_excerpt(full_view, membership, normalizer):
     seeds = set(membership['seedAtomicGoalIds'])
     seen = set()
     serial = 0
+    published = getattr(normalizer, 'published_excerpts', {}).get(membership['viewId'], {})
 
     def visit(node):
         nonlocal serial
@@ -27,6 +28,9 @@ def build_excerpt(full_view, membership, normalizer):
             result['children'] = [part for child in node['children'] if (part := visit(child)) is not None]
             return result if result['children'] else None
         goal_id = node.get('goalId')
+        # These upper-stage assessments never prepare a lower-stage skill.
+        if goal_id in normalizer.path_closings:
+            return None
         if goal_id not in normalizer.goals:
             raise ValueError(f'Unresolved excerpt reference: {goal_id}')
         if node['kind'] == 'goalEntry' and normalizer.goals[goal_id].get('contains'):
@@ -43,7 +47,10 @@ def build_excerpt(full_view, membership, normalizer):
             if not children:
                 return None
             serial += 1
-            result = structure(f'math-seki-membership-{goal_id}-{serial}',
+            # Keep existing plans tied to the same canonical subject if
+            # the full course now presents its units in a different order.
+            suffix = published.get('serialByCanonicalSource', {}).get(goal_id, serial)
+            result = structure(f'math-seki-membership-{goal_id}-{suffix}',
                 node.get('displayLabel', normalizer.goals[goal_id]['title']), children)
             result['canonicalSourceGoalId'] = goal_id
             result['originalCanonicalSubtree'] = deepcopy(node)
@@ -120,6 +127,18 @@ def build_excerpt(full_view, membership, normalizer):
         if not any(child.get('id') == section_id for child in year['children']):
             year['children'].insert(0, structure(section_id, normalizer.goals[family]['title'], [
                 dict(kind='goalEntry', goalId=atom, projectionRole='prerequisiteOnly') for atom in members]))
+    # Previously active supports no longer confer an extra learning place.
+    # Their original IDs still resolve saved plans. The annual plan and
+    # source membership came from the live path above.
+    for section in reversed(published.get('retainedSupports', [])):
+        parent, = (n for root in excerpt['rootNodes'] for stage in root.get('children', [])
+                   for n in stage.get('children', []) if n.get('id') == section['parentId'])
+        if set(section['goalIds']) & learning:
+            raise ValueError('A retained support has become active again: ' + section['sectionId'])
+        if any(c.get('id') == section['sectionId'] for c in parent['children']):
+            raise ValueError('A retained support already has a place: ' + section['sectionId'])
+        parent['children'].insert(0, structure(section['sectionId'], section['label'], [
+            dict(kind='goalEntry', goalId=atom, projectionRole='prerequisiteOnly') for atom in section['goalIds']]))
     seeds |= normalizer.planar_vector_targets(excerpt['viewId'])
     actual = {g for g, role in normalizer.atomic_roles(excerpt['rootNodes']).items() if role == 'target'}
     if actual != seeds:

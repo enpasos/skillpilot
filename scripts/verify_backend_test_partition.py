@@ -12,6 +12,8 @@ from xml.etree import ElementTree
 
 
 SELECTION = Path(__file__).resolve().parents[1] / "backend/backend-assessment-tests.tsv"
+SHARDS = SELECTION.with_name("backend-test-shards.tsv")
+NAMED_SHARDS = {"remainder": {"motion-a", "motion-b"}, "assessment": {"replay"}}
 LANES = {
     "assessment": {"assessment"},
     "specialized": {"specialized"},
@@ -66,8 +68,43 @@ def read_rules(path):
     return rules
 
 
-def verify(mode, reports, rules):
+def read_shards(path, rules):
+    moved = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        mode, shard, minimum, name = line.split("\t")
+        match = SELECTOR.fullmatch(name)
+        if (shard not in NAMED_SHARDS.get(mode, ()) or not match or match[2] or "$" in name
+                or name in moved or int(minimum) < 1):
+            raise ValueError(f"Invalid or duplicate shard rule: {line}")
+        # A moved class owns all its nested tests. Mixed method selections stay on default.
+        original = [rule for rule in rules if rule.class_name.split("$", 1)[0] == name]
+        if mode == "assessment":
+            if (len(original) != 1 or original[0].lane != mode or original[0].class_name != name
+                    or original[0].method or int(minimum) < original[0].minimum):
+                raise ValueError(f"Expected whole assessment class with original minimum: {line}")
+        elif original:
+            raise ValueError(f"Remainder shard conflicts with partition rules: {name}")
+        moved[name] = Rule(shard, int(minimum), name, None)
+    if {rule.lane for rule in moved.values()} != set().union(*NAMED_SHARDS.values()):
+        raise ValueError("Missing required backend test shard")
+    return moved
+
+
+def verify(mode, reports, rules, shard=None):
     selected = [rule for rule in rules if rule.lane in LANES[mode]]
+    complement = mode == "remainder" and shard in (None, "default")
+    if shard is not None:
+        if mode not in NAMED_SHARDS or (shard != "default" and shard not in NAMED_SHARDS[mode]):
+            raise ValueError(f"Invalid shard for {mode}: {shard}")
+        moved = read_shards(SHARDS, rules)
+        if complement:
+            selected.extend(moved.values())
+        elif shard == "default":
+            selected = [rule for rule in selected if rule.class_name not in moved]
+        else:
+            selected = [rule for rule in moved.values() if rule.lane == shard]
     paths = sorted(reports.glob("TEST-*.xml"))
     if not paths:
         raise ValueError(f"No current JUnit reports in {reports}")
@@ -91,7 +128,7 @@ def verify(mode, reports, rules):
             # methods. The console transcript retains the enclosing method.
             total += 1
             matching = [rule for rule in selected if rule.matches(name, display)]
-            if mode == "remainder":
+            if complement:
                 if matching:
                     raise ValueError(f"Test belongs to another partition: {name} {display}")
                 if any(case.find(tag) is not None for tag in ("failure", "error")):
@@ -100,7 +137,7 @@ def verify(mode, reports, rules):
             if len(matching) != 1 or any(case.find(tag) is not None for tag in TEST_STATUSES):
                 raise ValueError(f"Unassigned, overlapping, skipped or failed test: {name} {display}")
             counts[matching[0]] += 1
-    if mode != "remainder":
+    if not complement:
         for rule in selected:
             if counts[rule] < rule.minimum:
                 raise ValueError(f"Missing required execution: {rule} needs {rule.minimum}, got {counts[rule]}")
@@ -111,9 +148,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=LANES)
     parser.add_argument("reports", type=Path)
+    parser.add_argument("--shard")
     args = parser.parse_args()
     try:
-        count = verify(args.mode, args.reports, read_rules(SELECTION))
+        count = verify(args.mode, args.reports, read_rules(SELECTION), args.shard)
     except (OSError, ValueError, ElementTree.ParseError) as error:
         parser.exit(1, f"Backend partition verification failed: {error}\n")
     print(f"Verified {args.mode} backend partition with {count} reported cases.")

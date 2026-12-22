@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { BackLink } from '../components/BackLink'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
-import { Users, ArrowLeft } from 'lucide-react'
+import { Users } from 'lucide-react'
 import { getUsersPageCopy } from '../utils/usersViewCopy'
 
 interface UserCountPoint {
@@ -36,8 +36,6 @@ export const UsersView: React.FC = () => {
     loading: usersT.loading || pageDefaults.loading,
     error: usersT.error || pageDefaults.error,
     unknownError: pageDefaults.unknownError,
-    backToStats: (usersT as { backToStats?: string }).backToStats || pageDefaults.backToStats,
-    backToSkillPilot: usersT.back || pageDefaults.backToSkillPilot,
   }
   const rawStatsT = (usersT.stats || {}) as Partial<typeof pageDefaults.stats>
   const rawFiltersT = (usersT.filters || {}) as Partial<typeof pageDefaults.filters>
@@ -152,15 +150,12 @@ export const UsersView: React.FC = () => {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-chat-bg text-text-primary p-6 flex flex-col items-center justify-center space-y-4">
+      <div className="relative min-h-screen bg-chat-bg text-text-primary p-6 flex flex-col items-center justify-center space-y-4">
+        <div className="absolute left-6 top-[18px]">
+          <BackLink />
+        </div>
         <p className="text-lg font-semibold">{pageT.error}</p>
         <p className="text-sm text-text-secondary">{error}</p>
-        <Link
-          to="/stats"
-          className="text-sky-500 hover:underline"
-        >
-          {pageT.backToStats}
-        </Link>
       </div>
     )
   }
@@ -172,10 +167,8 @@ export const UsersView: React.FC = () => {
         <ThemeToggle />
       </div>
 
-      <div className="absolute top-6 left-6">
-        <Link to="/stats" className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-text-secondary">
-          <ArrowLeft size={24} />
-        </Link>
+      <div className="absolute left-6 top-[18px]">
+        <BackLink />
       </div>
 
       <div className="max-w-5xl mx-auto p-6 space-y-8 pt-20">
@@ -279,15 +272,6 @@ export const UsersView: React.FC = () => {
             </div>
           )}
         </section>
-
-        <div className="text-center pt-6 pb-4">
-          <Link
-            to="/"
-            className="text-text-secondary hover:text-text-primary transition-colors underline underline-offset-4 decoration-slate-300 dark:decoration-slate-600 hover:decoration-sky-500"
-          >
-            {pageT.backToSkillPilot}
-          </Link>
-        </div>
       </div>
     </div>
   )

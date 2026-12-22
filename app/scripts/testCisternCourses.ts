@@ -24,6 +24,8 @@ import { KnowledgeContextIndex } from './lib/knowledgeContext'
 import type { UnitGraph } from './lib/learningUnitContracts'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
 import { checkViewLearningUnits, repositoryUnitMaterials } from './lib/viewLearningUnits'
+import { projectOutLearningUnits } from './learningUnitLayerProjection'
+import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
 
 const gym = 'curricula/DE/Gymnasium'
 const proof = gym + '/quality/learning-units'
@@ -322,7 +324,40 @@ export function checkCisternCourses(root: string, write = false) {
   const key = graph.resolve(taskId, landscapeId)
   assert.deepEqual(new Set(graph.directAtomicRequires(key).map(k => graph.goal(k).id)), new Set(required))
   const prior = context.securedKeys(key).map(k => graph.goal(k).id)
-  assert.equal(prior.length, 76)
+  // The new prerequisite graph no longer brings in the three steps below.
+  // Verify the exact change against the complete published path A catalog.
+  const published = replayMathCoursePrerequisites(projectOutLearningUnits(math),
+    JSON.parse(read('app/scripts/config/math-course-prerequisite-replay-20261217.json')))
+  const earlier = new KnowledgeContextIndex([{ landscapeId, subject: published.subject, goals: published.goals }])
+  const pathA = earlier.securedKeys(earlier.graph.resolve(taskId, landscapeId)).map(k => earlier.graph.goal(k).id)
+  const retired = ['26f668a0-6425-5466-9cf7-6295dd189005', 'e331a425-e9c6-46eb-89cb-dedf72857974',
+    'd658e26a-e351-4bca-824e-f346deaa87c5']
+  assert.equal(prior.length, 85)
+  assert.deepEqual([...prior, ...retired].sort(), [...pathA].sort())
+  // The cistern needs the area model and the bridge from average to instantaneous change.
+  // Check the previous 76 prerequisites as well, so replacing an unrelated skill cannot pass.
+  const added = new Set([
+    '2143e9e8-b176-545b-b2fa-91bbb6c8cf5c',
+    '2231c29b-eb4e-51ae-9cb1-eb033bf16099',
+    '2331caf2-ccb2-5492-9fc6-48763b848bae',
+    '25593605-5e13-55cc-9a05-8f3d737e15e9',
+    '2ae76eae-799c-463e-9ec9-82327f8209a8',
+    '54148506-c23f-41b8-959b-068dd194cf15',
+    '87c55be5-06a9-41e2-a0d4-c60f7c8b8078',
+    'b5de0574-93ed-409c-80ee-312211420cd6',
+    'c420e0be-1e74-4050-834c-d8da7f41095a',
+    'ca623958-c204-5d1b-bdd0-3f76765674cb',
+    'd6c3fb37-ece6-5b56-9221-1eeb21845877',
+    'd98849c7-bd0b-50d4-90aa-6293a3adb211',
+    'f2e42af5-67a6-477e-82ea-e65b09cc6cb3',
+  ])
+  const removed = '858113c5-e53b-57bb-b01f-ba95c3ddcb6f'
+  assert.equal(pathA.length, 88)
+  for (const id of added) assert(prior.includes(id), id)
+  assert(!prior.includes(removed))
+  const previous = [...pathA.filter(id => !added.has(id)), removed].sort()
+  assert.equal(previous.length, 76)
+  assert.equal(sha(JSON.stringify(previous)), '6864af0ea8421b812cfbf1273134d286cd7d290c9368a75cd8da4533e56f4e68')
   const goals: Record<string, string> = {}
   for (const k of [key, ...graph.reach(key)].sort()) {
     assert.equal(graph.landscapeId(k), landscapeId)
