@@ -66,8 +66,11 @@ def fingerprint(rows):
     return hashlib.sha256(json.dumps(sorted(parts)).encode()).hexdigest()
 
 
-def measure(rows, files, read, raw, *, published_scope):
-    """Match exact exam coverage. Preparation, partial tasks and card origins never certify a block."""
+def measure(rows, files, read, raw, *, published_scope, editions=None):
+    """Match exact exam coverage. Preparation, partial tasks and card origins never certify a block.
+
+    `editions` optionally receives the digest of what a reviewer of each block with evidence sees today.
+    """
     exercises, cards = defaultdict(list), Counter()
     inventory = read(MATERIALS) if MATERIALS in files else {}
     registered = {"curricula/" + path for path in inventory.get("goalExercises", [])}
@@ -122,11 +125,15 @@ def measure(rows, files, read, raw, *, published_scope):
             count = len(exercises.keys() & available)
             origins = sum(n for group, n in cards.items() if not available.isdisjoint(group))
             state = int(bool(tasks or partial or origins or count))
+
+            def observed():
+                return observed_sha256(b, goals_by_id, exercises, decks(), origins)
+
+            if editions is not None and b.get("evidence"):
+                editions[b["id"]] = observed()
             if tasks and origins and count == len(goals):
                 state = 2
-                if published_scope and accepted(
-                        label, b, tasks, raw,
-                        observed=lambda: observed_sha256(b, goals_by_id, exercises, decks(), origins)):
+                if published_scope and accepted(label, b, tasks, raw, observed=observed):
                     state = 3
             result.append(dict(id=b["id"], subject=subject, term=b["term"], name=b["title"],
                                question=b["question"], state=state, targets=len(goals), exercises=count,

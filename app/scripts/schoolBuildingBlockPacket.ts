@@ -1,0 +1,103 @@
+// SPDX-License-Identifier: Apache-2.0
+/**
+ * Reader packets for the recorded criteria of M9: one building block of the canonical Mathematics or Physics course,
+ * for a reader who did not build it.
+ *
+ *   tsx scripts/schoolBuildingBlockPacket.ts --out <directory outside the repository> --block <unitId prefix>... [--lang de|en]
+ *
+ * `-a.md` is what the learner has: question, goals with their lessons, exercises, prior knowledge and the closing task.
+ * `-b.md` is for the grader: model solution, scoring, indispensable performances and cards. `-prior.md` holds the texts
+ * of the prior goals. The digests are those of the report, so a reading binds to exactly what the report evaluates.
+ */
+import assert from 'node:assert/strict'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
+import type { LearningGoal, ResourceLink } from '../src/landscapeTypes'
+import { readSchoolCourses } from './generateSchoolBuildingBlockStatus'
+import { linkText } from './lib/buildingBlockResources'
+import { blockCards, buildingBlockPriorKnowledge } from './lib/buildingBlockQuality'
+import { evaluateSchoolCourse, withLesson } from './lib/schoolBuildingBlocks'
+
+type Language = 'de' | 'en'
+type Goal = LearningGoal & { titleEn?: string; descriptionEn?: string; semanticKind?: string; resourceLinks?: ResourceLink[]
+  examData?: { taskContent?: string; taskContentEn?: string; solutionContent?: string; solutionContentEn?: string
+    scoring?: { maxPoints: number; passingPoints: number; steps: { id: string; points: number; description?: string; descriptionEn?: string }[] } } }
+interface Exercise { title: string; prompt: string; hint: string; solution: string; evidenceCriteria?: string[] }
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+
+/** A school goal asks for its own lesson; an earlier goal is read with its lesson where it has one. */
+export function schoolPackets(prefixes: string[], language: Language) {
+  const packets = readSchoolCourses().flatMap(({ course, catalog, input }) => {
+    const wanted = course.blocks.filter(block => prefixes.some(prefix => block.id.startsWith(prefix)))
+    if (!wanted.length) return []
+    const results = evaluateSchoolCourse({ ...course, blocks: wanted }, catalog, input).buildingBlocks
+    const text = (goal: { [key: string]: unknown } | undefined, field: string) =>
+      String((language === 'en' ? goal?.[field + 'En'] : undefined) ?? goal?.[field] ?? '').trim()
+    const known = (id: string) => withLesson(input.knowledge.graph.goal(input.knowledge.resolveAtomicGoal(id)) as unknown as Goal, input.lessons)
+    return wanted.map((block, index) => {
+      const result = results[index]
+      const task = result.taskId ? known(result.taskId) : undefined
+      const { priorGoalIds, assessmentOnlyGoalIds, priorKnowledgeSha256 } =
+        buildingBlockPriorKnowledge(input.knowledge, block.goalIds, result.taskId)
+      assert.equal(priorKnowledgeSha256, result.priorKnowledgeSha256)
+      const a = [`# Part A · What the learner has · ${text({ ...block }, 'title')}`, '',
+        `Course: ${course.subject === 'mathematik' ? 'Mathematics' : 'Physics'}, German Gymnasium, canonical course without a Land.`,
+        `Place: ${block.term}, level ${block.level} (I grades 5 to 10, E introductory phase, G basic course, L advanced course, X extension).`,
+        `Unit: ${block.id}. contentSha256 ${result.contentSha256}. priorKnowledgeSha256 ${priorKnowledgeSha256}.`, '',
+        '## Big question of the block', '', block.question, '', '## Learning goals in learning order', '',
+        'Each text is what the coach teaches from and what the learner can open at the goal.']
+      for (const [position, id] of block.goalIds.entries()) {
+        const goal = known(id)
+        a.push('', `### ${position + 1}. ${text({ ...goal }, 'title')}`, '', text({ ...goal }, 'description'))
+        for (const link of (goal.resourceLinks ?? []).filter(entry => entry.type === 'goal-visualization')) {
+          const image = linkText(link, language)
+          a.push('', `Goal image “${image.title}”: ${image.altText}`)
+        }
+        for (const exercise of input.exercises.filter(entry => entry.goalId === id).map(entry => entry[language] as Exercise)) {
+          a.push('', `#### Exercise “${exercise.title}”`, '', exercise.prompt, '', `Hint on request: ${exercise.hint}`, '',
+            `Solution to compare afterwards: ${exercise.solution}`)
+          if (exercise.evidenceCriteria?.length) a.push('', 'The coach judges by:', ...exercise.evidenceCriteria.map(line => `- ${line}`))
+        }
+      }
+      a.push('', `## Prior knowledge that the course secures (${priorGoalIds.length} goals; texts in the prior file)`, '',
+        ...priorGoalIds.map(id => `- ${text({ ...known(id) }, 'title')}`))
+      if (assessmentOnlyGoalIds.length) a.push('', '## Additional prior knowledge for the closing task only', '',
+        ...assessmentOnlyGoalIds.map(id => `- ${text({ ...known(id) }, 'title')}`))
+      a.push('', '## Closing task', '', task ? text({ ...task.examData }, 'taskContent') : 'None yet.')
+      const scoring = task?.examData?.scoring
+      const b = [`# Part B · For the grader · ${text({ ...block }, 'title')}`, '', '## Model solution', '',
+        text({ ...task?.examData }, 'solutionContent'), '', `## Scoring: ${scoring?.maxPoints} points, pass mark ${scoring?.passingPoints}`, '',
+        ...(scoring?.steps ?? []).map(step => `- \`${step.id}\` (${step.points} P): ${text({ ...step }, 'description')}`),
+        '', '## Indispensable performances', '', 'A script that omits one performance entirely and earns every other step has to stay below the pass mark.', '',
+        ...result.performances.map(performance => `- \`${performance.id}\`: ceiling ${performance.ceiling}, ${performance.holds ? 'below' : 'not below'} the pass mark`),
+        ...(task ? (input.performances?.assessments[task.id]?.performances ?? []).map(performance =>
+          `- \`${performance.id}\` ${language === 'en' ? performance.labelEn : performance.label}: steps ${performance.steps.join(', ')}; partial points ${performance.partialPoints}`) : [])]
+      const cards = blockCards(input.decks, block.goalIds).filter(entry => language === 'en' ? entry.deck.endsWith('.en.json') : !entry.deck.endsWith('.en.json'))
+      b.push('', `## Cards (${cards.length})`, '', ...cards.map((card: Record<string, unknown>) => `- ${String(card.front ?? '').trim()}\n  → ${String(card.back ?? '').trim()}`))
+      const prior = ['# Texts of the prior goals', ...[...priorGoalIds, ...assessmentOnlyGoalIds].flatMap(id =>
+        ['', `## ${text({ ...known(id) }, 'title')}`, '', text({ ...known(id) }, 'description')])]
+      return { unitId: block.id, title: block.title, contentSha256: result.contentSha256, priorKnowledgeSha256,
+        a: a.join('\n') + '\n', b: b.join('\n') + '\n', prior: prior.join('\n') + '\n' }
+    })
+  })
+  for (const prefix of prefixes) assert.equal(packets.filter(packet => packet.unitId.startsWith(prefix)).length, 1, `Expected one block for ${prefix}`)
+  return packets
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { values } = parseArgs({ options: { out: { type: 'string' }, block: { type: 'string', multiple: true }, lang: { type: 'string', default: 'de' } } })
+  assert(values.out && values.block?.length && (values.lang === 'de' || values.lang === 'en'), 'Give --out, at least one --block and --lang de or en')
+  const out = resolve(values.out)
+  assert(relative(root, out).startsWith('..'), 'Write packets outside the repository')
+  mkdirSync(out, { recursive: true })
+  for (const packet of schoolPackets(values.block, values.lang)) {
+    const stem = join(out, `${packet.unitId.slice(0, 8)}.${values.lang}`)
+    writeFileSync(`${stem}-a.md`, packet.a)
+    writeFileSync(`${stem}-b.md`, packet.b)
+    writeFileSync(`${stem}-prior.md`, packet.prior)
+    console.log(packet.unitId, packet.title, packet.contentSha256, `${packet.a.length + packet.b.length + packet.prior.length} characters`)
+  }
+}

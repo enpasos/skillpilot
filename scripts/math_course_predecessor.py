@@ -80,6 +80,47 @@ def _restore_q3_assessments(catalog, change):
         raise ValueError('Mathematics Q3 assessments do not restore the previous catalog')
 
 
+def _restore_assessment_editions(catalog, layer):
+    """Put a former edition back in its place on the calendar copy. It keeps its own text, exam and evidence."""
+    keys = {'active', 'archive', 'editions', 'previousCatalogSha256WithoutLearningUnits'}
+    if not isinstance(layer, dict) or set(layer) != keys or not layer['editions']:
+        raise ValueError('Invalid Mathematics assessment editions')
+    rows, editions = catalog['goals'], layer['editions']
+    goals = {g['id']: g for g in rows}
+    active = goals.get(layer['active'], {}).get('contains')
+    archive = goals.get(layer['archive'], {}).get('contains')
+    count = len(editions)
+    if (not _identifiers(active) or not _identifiers(archive) or archive[-count:] != [e['former'] for e in editions]
+            or [g['id'] for g in rows[-count:]] != [e['current'] for e in editions]):
+        raise ValueError('Invalid Mathematics assessment editions')
+    for edition in editions:
+        former, current = edition['former'], edition['current']
+        old, task = goals.get(former, {}), goals[current]
+        exam = task.get('examData')
+        if (current not in active or former in active or 'applicability' in old
+                or old.get('extendedData') != {'applicabilityProjection': 'excluded',
+                                               'applicabilityMappingInheritance': 'boundary'}
+                or _sha256(task) != edition['currentSha256'] or not task.get('applicability')
+                or task.get('type') != 'atomic' or task.get('nodeKind') != 'exam' or task.get('contains') != []
+                or task.get('tags') != old.get('tags') or task.get('requires') != old.get('requires')
+                or not isinstance(exam, dict) or exam.get('reviewStatus') != 'released'
+                or not isinstance(old.get('examData'), dict)
+                or exam.get('coveredGoalIds') != old['examData'].get('coveredGoalIds')):
+            raise ValueError('Invalid Mathematics assessment edition: ' + current)
+        active[active.index(current)] = former
+        restored = {}
+        for key, value in old.items():
+            if key == 'extendedData':
+                restored['applicability'] = deepcopy(task['applicability'])
+                restored['extendedData'] = deepcopy(edition['formerExtendedData'])
+            else:
+                restored[key] = value
+        rows[rows.index(old)] = restored
+    del rows[-count:], archive[-count:]
+    if _sha256(project_out_learning_units(catalog)) != layer['previousCatalogSha256WithoutLearningUnits']:
+        raise ValueError('Mathematics assessment editions do not restore the previous catalog')
+
+
 def _restore_application_preparations(catalog, change):
     """Undo just the two appended prerequisites before checking the earlier task and image pins."""
     pins = change.get('currentSha256ByGoalId') if isinstance(change, dict) else None
@@ -162,6 +203,8 @@ def _before_path_b(catalog, delta):
         raise ValueError('Unreviewed Mathematics course catalog')
     path = delta['pathB']
     previous = deepcopy(catalog)
+    for layer in reversed(delta.get('assessmentEditions', [])):
+        _restore_assessment_editions(previous, layer)
     if 'q3Assessments' in delta:
         _restore_q3_assessments(previous, delta['q3Assessments'])
     if 'applicationPreparations' in path:

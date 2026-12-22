@@ -1,6 +1,6 @@
 # Mathematik und Physik bis M9
 
-*Arbeitsplan von Claude, 22. Dezember 2026. Der Product Owner hat das Ziel vorgegeben: M9 für beide Fächer, wie im Kurs Lineare Algebra.*
+*Arbeitsplan von Claude, 22. Dezember 2026. Der Product Owner hat das Ziel vorgegeben: M9 für beide Fächer, wie im Kurs Lineare Algebra. Er gibt keine einzelnen Wege frei, sondern sieht sich Fertiges stichprobenhaft an.*
 
 Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt Aufbau und Kursgrenzen fest, [Fassung 3](kern-vertiefung-erweiterung.md) den Bau der Wege, das [QS-Konzept](../concept/curriculum-quality-and-human-trial.md#sec-qa-learning-quality-m9) die Bedingungen für M9. Dieser Plan bestimmt, in welcher Reihenfolge und auf welche Weise wir dorthin kommen.
 
@@ -25,7 +25,7 @@ Der Zuschnitt ist da: 283 Bausteine in Mathematik, 215 in Physik. Keiner hat M9.
 3. Die **unverzichtbaren Leistungen**. Wer eine davon auslässt, besteht nicht.
 4. **Karten**, wo es etwas zu merken gibt. Sonst genügt ein Satz, warum es keine braucht.
 
-**Lektionen stehen bei den Übungen in den Lernmaterialien, nicht in der Zielbeschreibung.** Eine geänderte Beschreibung verlangt für das Ziel neue M7-Prüfungen. Bei über 1.300 Zielen wäre das mehr Arbeit als der Inhalt selbst. IDs, Pläne und Lernstände bleiben unberührt.
+**Lektionen stehen bei den Übungen in den Lernmaterialien, nicht in der Zielbeschreibung.** Eine geänderte Beschreibung verlangt für das Ziel neue M7-Prüfungen. Bei über 1.300 Zielen wäre das mehr Arbeit als der Inhalt selbst. IDs, Pläne und Lernstände bleiben unberührt. Der Coach bekommt die Lektion zu dem Ziel, das er gerade unterrichtet. In der Lernkarte öffnet man sie beim Ziel unter „Erklärung mit Beispiel“.
 
 ## 3. So bleibt der Aufwand klein
 
@@ -51,20 +51,32 @@ Die letzten fünf Bausteine von Weg B brachten einen Pull Request mit 488 Dateie
 | Lektionen, Übungen, Aufgaben und Karten in Serie, Einbau in Katalog und Sichten | Codex |
 | Lesung, Abnahme und Lernende im Chat | Claude Sonnet 5.6, das nicht mitbaut |
 | Vergleich mit den veröffentlichten Abituraufgaben | einmal je Bogen gesammelt, danach je Baustein nachgeschlagen |
-| Freigabe der Wege, Erprobung mit Menschen | Product Owner |
+| Stichproben im Fertigen, Freigabe von Löschungen, Erprobung mit Menschen | Product Owner |
 
 Höchstens fünf Bausteine sind zugleich in Arbeit. Schwere Läufe übernimmt die CI.
 
 ## 5. Reihenfolge
 
 1. **Probelauf mit den fünf Bausteinen aus Weg B** (Q2, Gewinne und Trefferzahlen). Sie haben Aufgabe und Übungen. Es fehlen Lektionen, Lesung und Durchlauf. Danach kennen wir Aufwand und Tempo je Baustein.
-2. **Etappe 1.** Sie führt zum ersten vollständigen Abiturkurs und hilft allen in der Oberstufe, auch im Leistungskurs. Beginn mit Weg A und dem Rest von Weg B, beide sind freigegeben. Dann Bogen für Bogen nach Freigabe der Geschichten.
+2. **Etappe 1.** Sie führt zum ersten vollständigen Abiturkurs und hilft allen in der Oberstufe, auch im Leistungskurs. Beginn mit Weg A und dem Rest von Weg B, dann Bogen für Bogen. Jede Lieferung endet mit Links zum Ansehen.
 3. **Etappe 2** vervollständigt den Leistungskurs, **Etappe 3** die Sek I. Fehlt in Etappe 1 eine Grundlage aus der Sek I, bauen wir diesen Baustein sofort mit.
 4. **Etappe 4** zuletzt. GK und LK-Kern sind ohne Erweiterungen abschließbar.
 
 Am Ende jeder Etappe stehen eine unabhängige Lesung des Kurses für M8 und vollständige Abituraufgaben, in der Sek I der Abschluss der Klasse 10. Die Auswertung von M8 und M9 für einen ganzen Schulkurs bauen wir bis zum Ende von Etappe 1.
 
 **Nach dem Probelauf entscheiden wir neu.** Braucht ein Baustein mehr als das Doppelte des geschätzten Aufwands, ändern wir das Verfahren, bevor wir es auf 498 Bausteine anwenden. Ein Datum nennen wir erst mit gemessenem Tempo.
+
+### Nach einer Änderung an Aufgaben oder Texten
+
+Diese Werkzeuge erneuern nur, was die geänderten Ziele betrifft. Vorher müssen die geänderten Texte unabhängig gelesen sein.
+
+```bash
+(cd app && npx tsx scripts/schoolBuildingBlockPacket.ts --out <Ordner> --lang de --block <id>)   # Lesepaket eines Bausteins
+(cd app && npx tsx scripts/renewMathCourseBindings.ts --goal <id> --write)
+python3 scripts/renew_course_block_review.py                         # welche Bausteine sind neu zu lesen?
+python3 scripts/renew_sprint_evidence.py --file <Ansicht> --write
+scripts/renew_math_package_digest.sh                                 # etwa fünf Minuten
+```
 
 ## 6. Offen
 

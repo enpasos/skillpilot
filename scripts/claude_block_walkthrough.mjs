@@ -58,7 +58,7 @@ const MAX_PARALLEL = 6
 const USAGE = 'Usage: node scripts/claude_block_walkthrough.mjs check [--block ID|LABEL]'
   + ' | run --block ID|LABEL [--mode manual|autopilot|both] [--model ID] [--learner-model ID] [--claude-bin PATH] [--out-dir tmp/PATH] [--no-evidence]'
   + ' | batch [--blocks all|LABEL,...] [--modes manual,autopilot] [--parallel 1-6] [--max-load N] [--batch-dir tmp/PATH] [--detach] [--manage-backend] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
-  + ' | batch-status --batch-dir tmp/PATH'
+  + ' | batch-status --batch-dir tmp/PATH; check, run and batch take --course mathematik for a school course'
 const PRODUCT_WORDS = /skillpilot|learningsessionid|lernen starten|set_skillpilot|musterlösung:/iu
 /**
  * Every .json below curricula/ outside quality/ is a pinned runtime input of the backend (CompletionProfileCatalog): when
@@ -78,6 +78,7 @@ export function validateWalkthroughConfig(config) {
   const course = config.course
   assert.ok(isObject(course) && ['directory', 'catalog', 'evidenceDirectory'].every(key => typeof course[key] === 'string' && course[key]), 'The course needs directory, catalog and evidenceDirectory')
   assert.ok(['de', 'en'].includes(course.locale), 'course.locale must be de or en')
+  assert.ok(typeof course.learnerProfile === 'string' && course.learnerProfile, 'course.learnerProfile is missing')
   assert.match(String(config.learnerModel), /^claude-[a-z0-9-]{3,60}$/u, 'Invalid learnerModel')
   assert.ok(Number.isSafeInteger(config.learnerMessageCharacters) && config.learnerMessageCharacters >= 4000 && config.learnerMessageCharacters <= 20000, 'Invalid learnerMessageCharacters')
   assert.ok(Number.isFinite(config.maxBudgetUsdPerConversation) && config.maxBudgetUsdPerConversation > 0 && config.maxBudgetUsdPerConversation <= 30, 'Invalid maxBudgetUsdPerConversation')
@@ -101,6 +102,29 @@ export function validateWalkthroughConfig(config) {
 
 // --- The course and its blocks --------------------------------------------------------------
 
+/** The configuration for a school course (`--course mathematik`): the same rules and personas, with the course and its subject. */
+export function forCourse(config, subject) {
+  if (!subject) return config
+  const course = config.schoolCourses?.[subject]
+  assert.ok(course, `Unknown course ${subject}; known: ${Object.keys(config.schoolCourses ?? {}).join(', ')}`)
+  const named = persona => {
+    assert.ok(persona.includes('Lineare Algebra'), 'A persona does not name its course')
+    return persona.replaceAll('Lineare Algebra', course.subject)
+  }
+  return validateWalkthroughConfig({ ...config, course, persona: named(config.persona), walk: { ...config.walk, persona: named(config.walk.persona) } })
+}
+
+/** Takes `--course <subject>` out of the arguments of a command. */
+export function takeCourse(args) {
+  const at = args.indexOf('--course')
+  if (at < 0) return { subject: null, rest: args }
+  assert.ok(args[at + 1] && !args[at + 1].startsWith('--'), '--course needs a subject')
+  return { subject: args[at + 1], rest: args.filter((_, index) => index !== at && index !== at + 1) }
+}
+
+/** The label of a school block, from its English title. */
+export const schoolLabel = title => String(title).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '')
+
 /** The label of a block, from the short key of its closing task, as scripts/progress_linear_algebra.py derives it. */
 export function blockLabel(shortKey) {
   const key = String(shortKey ?? '')
@@ -115,8 +139,8 @@ export function evidenceFileName(label, autoPilot) {
 }
 
 /** The building blocks as the central M9 report computes them from the current files (app/scripts/printBuildingBlocks.ts). */
-export function readBlocks(repositoryRoot = root) {
-  const result = spawnSync('npx', ['tsx', 'scripts/printBuildingBlocks.ts'], { cwd: resolve(repositoryRoot, 'app'), encoding: 'utf8', env: childEnvironment(), maxBuffer: 64 * 1024 * 1024, timeout: 120_000 })
+export function readBlocks(repositoryRoot = root, school = false) {
+  const result = spawnSync('npx', ['tsx', 'scripts/printBuildingBlocks.ts', ...(school ? ['--school'] : [])], { cwd: resolve(repositoryRoot, 'app'), encoding: 'utf8', env: childEnvironment(), maxBuffer: 64 * 1024 * 1024, timeout: 120_000 })
   assert.equal(result.status, 0, `Cannot compute the building blocks: ${(result.stderr ?? '').trim().split('\n').at(-1)}`)
   return JSON.parse(result.stdout).courses
 }
@@ -137,8 +161,11 @@ export function courseFrom(catalog, report) {
 
 export function readCourse(config, repositoryRoot = root) {
   const catalog = readJson(resolve(repositoryRoot, config.course.directory, config.course.catalog))
-  const report = readBlocks(repositoryRoot).find(entry => entry.landscapeId === catalog.landscapeId)
+  const school = Boolean(config.course.subject)
+  const report = readBlocks(repositoryRoot, school).find(entry => entry.landscapeId === catalog.landscapeId)
   assert.ok(report, `The central report computes no building blocks for ${catalog.landscapeId}`)
+  // A school block is a section of the learner's view, not a cluster of the catalog, and the course has no root unit.
+  if (school) return { landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals: new Map(catalog.goals.map(goal => [goal.id, goal])), parents: new Map(), rootUnitId: null, blocks: report.buildingBlocks.map(block => ({ ...block, label: schoolLabel(block.titleEn) })) }
   return courseFrom(catalog, report)
 }
 
@@ -1339,7 +1366,7 @@ export async function runWalkthrough({ mode, block, course, sources, walkthrough
   let plannedSlip = null
 
   try {
-    setup = await backend.prepareLearner({ profile: suite.learnerProfiles['lineare-algebra'], autoPilot, block, course })
+    setup = await backend.prepareLearner({ profile: suite.learnerProfiles[walkthrough.course.learnerProfile], autoPilot, block, course })
     driver = new ChatDriver({ sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId: setup.id, taskIds: [block.taskId], log, usage })
     log(`learner ready: ${setup.restored.length} earlier result(s) restored (openings ${setup.openings.length}), focus on the block, AutoPilot ${autoPilot ? 'on' : 'off'}`)
     const say = async (conversation, step, text, options) => {
@@ -1608,13 +1635,14 @@ function backendCommand(command) {
   assert.equal(result.status, 0, `backend ${command} failed`)
 }
 
-async function runBatch(rest) {
+async function runBatch(rest, subject) {
   const options = batchArguments(rest)
   const directory = freshDirectory(options.batchDir ?? `${BATCHES_DIR}/${new Date().toISOString().replaceAll(':', '-')}`)
   mkdirSync(directory, { recursive: true, mode: 0o700 })
   if (options.detach) {
     // Detached: the same batch in its own process group, with its output in the batch directory.
     const args = rest.filter(arg => arg !== '--detach')
+    if (subject) args.push('--course', subject)
     if (!args.includes('--batch-dir')) args.push('--batch-dir', relative(root, directory))
     const output = openSync(join(directory, 'batch.log'), 'a', 0o600)
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'batch', ...args], { cwd: root, detached: true, stdio: ['ignore', output, output], env: childEnvironment() })
@@ -1626,7 +1654,7 @@ async function runBatch(rest) {
   }
   const log = line => console.log(`${new Date().toISOString()} ${line}`)
   const sources = checkedSources()
-  const walkthrough = validateWalkthroughConfig(readJson(resolve(root, WALKTHROUGH_CONFIG)))
+  const walkthrough = forCourse(validateWalkthroughConfig(readJson(resolve(root, WALKTHROUGH_CONFIG))), subject)
   const course = readCourse(walkthrough)
   const blocks = options.blocks === 'all' ? course.blocks : options.blocks.split(',').map(label => selectBlock(course.blocks, label))
   const model = options.model ?? sources.config.model
@@ -1744,12 +1772,13 @@ function parseRunArguments(args) {
 }
 
 export async function main(argv = process.argv.slice(2)) {
-  const [command, ...rest] = argv
+  const [command, ...given] = argv
   assert.ok(['check', 'run', 'batch', 'batch-status'].includes(command), USAGE)
-  if (command === 'batch') return runBatch(rest)
+  const { subject, rest } = takeCourse(given)
+  if (command === 'batch') return runBatch(rest, subject)
   if (command === 'batch-status') return batchStatus(rest)
   const sources = checkedSources()
-  const walkthrough = validateWalkthroughConfig(readJson(resolve(root, WALKTHROUGH_CONFIG)))
+  const walkthrough = forCourse(validateWalkthroughConfig(readJson(resolve(root, WALKTHROUGH_CONFIG))), subject)
   const course = readCourse(walkthrough)
   const options = parseRunArguments(rest)
   if (command === 'check') {

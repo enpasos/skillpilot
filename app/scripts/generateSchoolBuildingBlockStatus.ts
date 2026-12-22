@@ -16,22 +16,24 @@ import {
 } from './lib/buildingBlockQuality'
 import { buildingBlockComics } from './lib/buildingBlockResources'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
-import { evaluateSchoolCourse, type GoalExercise, type SchoolCourse } from './lib/schoolBuildingBlocks'
+import { evaluateSchoolCourse, type GoalExercise, type GoalLesson, type SchoolCourse } from './lib/schoolBuildingBlocks'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const gymnasium = 'curricula/DE/Gymnasium'
 export const schoolStatusFile = 'docs/qa-ci/status/school-building-block-quality-status.json'
-/** `directory` holds the subject's indispensable performances, its register and the recorded readings and runs. */
+/** `directory` holds the subject's register and the recorded readings and runs, `assessments` its closing tasks. */
 export const schoolCourses = [
   { subject: 'mathematik', catalog: 'DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json', materials: 'mathematik' },
   { subject: 'physik', catalog: 'DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json', materials: 'physics' },
-].map(course => ({ ...course, directory: `${gymnasium}/quality/building-blocks/${course.subject}` }))
+].map(course => ({ ...course, directory: `${gymnasium}/quality/building-blocks/${course.subject}`,
+  assessments: `${gymnasium}/assessments/${course.subject}` }))
 
 const readJson = <T>(path: string): T | null => existsSync(join(root, path)) ? JSON.parse(readFileSync(join(root, path), 'utf8')) as T : null
 const need = <T>(path: string): T => { const value = readJson<T>(path); assert(value, 'Missing ' + path); return value }
 const jsonFiles = (directory: string) => readdirSync(join(root, directory)).filter(name => name.endsWith('.json')).sort()
 
-export function evaluateSchoolCourses() {
+/** Every course with the parts its blocks are made of. The report and the reader packets start here. */
+export function readSchoolCourses() {
   const catalogs = schoolCourses.map(course => need<SkillLandscape>(`${gymnasium}/canonical/${course.catalog}`))
   // Prior knowledge can come from any subject: Physics needs Mathematics and some Chemistry.
   const knowledge = new KnowledgeContextIndex(jsonFiles(`${gymnasium}/canonical`)
@@ -40,23 +42,30 @@ export function evaluateSchoolCourses() {
     .map(name => ({ file: name, cards: need<{ cards?: Deck['cards'] }>(`${gymnasium}/memory-decks/${name}`).cards ?? [] }))
   return schoolCourses.map((source, index) => {
     const materials = `${gymnasium}/materials/${source.materials}`
-    return evaluateSchoolCourse(need<SchoolCourse>(`scripts/config/canonical-course-${source.subject}.json`), catalogs[index], {
+    const course = need<SchoolCourse>(`scripts/config/canonical-course-${source.subject}.json`)
+    const input = {
       knowledge, decks,
-      performances: readJson<IndispensablePerformances>(`${source.directory}/indispensable-performances.json`),
+      performances: readJson<IndispensablePerformances>(`${source.assessments}/indispensable-performances.json`),
       register: readJson<EvidenceRegister>(`${source.directory}/review.json`),
       exercises: jsonFiles(materials).flatMap(name => need<{ exercises?: GoalExercise[] }>(`${materials}/${name}`).exercises ?? []),
+      lessons: (existsSync(join(root, materials, 'lessons')) ? jsonFiles(`${materials}/lessons`) : [])
+        .flatMap(name => need<{ lessons: GoalLesson[] }>(`${materials}/lessons/${name}`).lessons),
       comics: buildingBlockComics(catalogs[index].landscapeId).comics,
-      readEvidence: file => existsSync(join(root, source.directory, file)) ? readFileSync(join(root, source.directory, file)) : null,
-    })
+      readEvidence: (file: string) => existsSync(join(root, source.directory, file)) ? readFileSync(join(root, source.directory, file)) : null,
+    }
+    return { course, catalog: catalogs[index], input }
   })
 }
+
+export const evaluateSchoolCourses = () => readSchoolCourses()
+  .map(({ course, catalog, input }) => evaluateSchoolCourse(course, catalog, input))
 
 /** What the report says about a course: the counts, and per block only what is still open. */
 export const schoolStatus = (courses = evaluateSchoolCourses()) => ({
   schemaVersion: 1, rulesVersion: buildingBlockRulesVersion,
   courses: courses.map(({ buildingBlocks, ...course }) => ({
     ...course,
-    missing: Object.fromEntries((['goal', 'closingTask', 'exercise'] as const)
+    missing: Object.fromEntries((['goal', 'closingTask', 'lesson', 'exercise'] as const)
       .map(part => [part, buildingBlocks.filter(block => block.missing.includes(part)).length])),
     buildingBlocks: buildingBlocks.map(block => ({
       unitId: block.unitId, title: block.title, term: block.term, level: block.level, taskId: block.taskId,
@@ -79,6 +88,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   for (const row of status.courses) {
     console.log(`${row.subject}: ${row.awardedBlocks} of ${row.blocks} building blocks on M9 · `
       + buildingBlockCriteria.map(criterion => `${criterion} ${row.metPerCriterion[criterion]}`).join(' · ')
-      + ` · without a closing task ${row.missing.closingTask} · without all exercises ${row.missing.exercise}`)
+      + ` · without a closing task ${row.missing.closingTask} · without all lessons ${row.missing.lesson} · without all exercises ${row.missing.exercise}`)
   }
 }

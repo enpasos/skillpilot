@@ -63,6 +63,21 @@ class UnitLearningMaterialSchemaTests(unittest.TestCase):
             catalog(paths)
             self.assertTrue(self.validate_second(data))
 
+    def test_a_goal_has_one_lesson_in_both_languages(self):
+        def catalog(paths):
+            self.catalog.write_text(json.dumps({"schemaVersion": 1, "materials": ["one.json"], "goalLessons": paths}))
+
+        lesson = {"goalId": "cylinder", "de": "So geht es.", "en": "This is how it works."}
+        data = {"schemaVersion": 1, "landscapeId": "geometry", "lessons": [lesson]}
+        catalog(["two.json"])
+        self.assertEqual([], self.validate_second(data))
+        for bad in (dict(data, lessons=[]), dict(data, lessons=[lesson, lesson]), dict(data, exercises=[]),
+                    dict(data, lessons=[dict(lesson, en=" ")]), dict(data, lessons=[{"goalId": "cylinder", "de": "x"}])):
+            self.assertTrue(self.validate_second(bad))
+        for paths in ("two.json", ["../outside.json"], ["two.json", "two.json"]):
+            catalog(paths)
+            self.assertTrue(self.validate_second(data))
+
     def test_only_named_optional_unit_exercises_can_be_shared(self):
         unit = json.loads(HESSE_E1_MATERIAL.read_text())
         text = {"title": "Measure", "prompt": "Find the time.", "hint": "Read the clock.", "solution": "3 s"}

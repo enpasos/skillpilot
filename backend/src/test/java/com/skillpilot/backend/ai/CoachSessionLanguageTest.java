@@ -11,9 +11,13 @@ import com.skillpilot.backend.api.StateMachineInfo;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
 import com.skillpilot.backend.completion.AssessmentMaterialRevision;
 import com.skillpilot.backend.landscape.ExamData;
+import com.skillpilot.backend.service.UnitLearningMaterialService;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /** The coach gets the authored text of the session language (Product Owner, 30 November 2026). */
 class CoachSessionLanguageTest {
@@ -167,6 +171,30 @@ class CoachSessionLanguageTest {
         // The German main field stays what the revision compares against the released evaluation.
         assertThat(AssessmentMaterialRevision.of(withEnglish).taskRevision())
                 .isEqualTo(AssessmentMaterialRevision.of(otherEnglish).taskRevision());
+    }
+
+    @Test
+    void onlyTheGoalBeingTaughtCarriesItsLessonInTheSessionLanguage(@TempDir Path repository) throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.writeValue(repository.resolve("lessons.json").toFile(), Map.of("schemaVersion", 1, "landscapeId", "math",
+                "lessons", List.of(
+                        Map.of("goalId", "factor", "de", "Suche $a$ und $b$.", "en", "Look for $a$ and $b$."),
+                        Map.of("goalId", "exam", "de", "Keine Hilfe", "en", "No help"))));
+        mapper.writeValue(repository.resolve("unit-learning-materials.json").toFile(),
+                Map.of("schemaVersion", 1, "materials", List.of(), "goalLessons", List.of("lessons.json")));
+        var teaching = new CoachStateProjection("https://skillpilot.test/",
+                UnitLearningMaterialService.fromRepository(repository, mapper));
+
+        UnifiedLearnerStateResponse english = teaching.project(state(bilingualGoal(), bilingualGoal()), "en");
+        assertThat(english.activeGoal().description())
+                .isEqualTo("The learner can factor \\(x^2-4\\).\n\nLook for \\(a\\) and \\(b\\).");
+        assertThat(english.stateMachine().activeGoal().description()).isEqualTo(english.activeGoal().description());
+        assertThat(english.frontier().getFirst().description()).isEqualTo("The learner can factor \\(x^2-4\\).");
+        assertThat(teaching.project(state(bilingualGoal(), bilingualGoal()), "de").activeGoal().description())
+                .endsWith("faktorisieren.\n\nSuche \\(a\\) und \\(b\\).");
+        // An assessment never gets a lesson, even if a file names one.
+        assertThat(teaching.project(state(bilingualExam(), bilingualGoal()), "de").activeGoal().description())
+                .doesNotContain("Keine Hilfe");
     }
 
     private static String examJson(String englishStep) {

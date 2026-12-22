@@ -731,6 +731,18 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
         shared_paths = inventory.get("goalExercises", [])
         if not isinstance(shared_paths, list):
             return [f"{catalog}: expected an array of goal exercise paths"]
+        lesson_paths = inventory.get("goalLessons", [])
+        if not isinstance(lesson_paths, list):
+            return [f"{catalog}: expected an array of goal lesson paths"]
+        lessons = jsonschema.Draft202012Validator({
+            "$defs": base["$defs"], "type": "object", "additionalProperties": False,
+            "required": ["schemaVersion", "landscapeId", "lessons"],
+            "properties": {
+                "schemaVersion": {"const": 1}, "landscapeId": {"$ref": "#/$defs/text"},
+                "lessons": {"type": "array", "minItems": 1, "items": {
+                    "type": "object", "additionalProperties": False, "required": ["goalId", "de", "en"],
+                    "properties": {key: {"$ref": "#/$defs/text"} for key in ("goalId", "de", "en")}}}},
+        })
         releases = inventory.get("sharedUnitExercises", [])
         if not isinstance(releases, list):
             return [f"{catalog}: sharedUnitExercises must be an array"]
@@ -739,6 +751,7 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
 
     errors = []
     goal_keys = set()
+    lesson_goals = set()
     # A release selects exercises from a registered unit. It never opens another file.
     shared_units = {}
     for i, release in enumerate(releases):
@@ -756,8 +769,9 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
             continue
         shared_units[source] = set(ids)
 
-    for i, entry in enumerate(paths + shared_paths):
-        is_shared = i >= len(paths)
+    for i, entry in enumerate(paths + shared_paths + lesson_paths):
+        is_lesson = i >= len(paths) + len(shared_paths)
+        is_shared = i >= len(paths) and not is_lesson
         if not isinstance(entry, str) or not entry.strip() or Path(entry).is_absolute() or PureWindowsPath(entry).drive:
             errors.append(f"{catalog}: invalid relative material path {entry!r}")
             continue
@@ -774,10 +788,18 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
         selected = validators.get(version, validators[1]) if type(version) is int else validators[1]
         if is_shared:
             selected = shared
+        elif is_lesson:
+            selected = lessons
         file_errors = list(selected.iter_errors(material))
         for error in file_errors:
             errors.append(f"{path} {error.json_path}: {error.message}")
         if file_errors:
+            continue
+        if is_lesson:
+            for row in material["lessons"]:
+                if row["goalId"] in lesson_goals:
+                    errors.append(f"{path}: duplicate goal lesson {row['goalId']}")
+                lesson_goals.add(row["goalId"])
             continue
         if is_shared or entry in shared_units:
             landscape = material["landscapeId"] if is_shared else material["unit"]["landscapeId"]
@@ -804,7 +826,8 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
         if version == 4:
             errors.extend(study_recommendation_errors(path, material.get("studyRecommendations", [])))
     if not errors:
-        print(f"Validated {len(paths)} unit material file(s) and {len(goal_keys)} shared goal exercise(s).")
+        print(f"Validated {len(paths)} unit material file(s) and {len(goal_keys)} shared goal exercise(s) and "
+              f"{len(lesson_goals)} goal lesson(s).")
     return errors
 
 
