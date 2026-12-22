@@ -116,8 +116,7 @@ IDs, tool names and state versions out of ordinary learning responses.
 ## Troubleshooting
 
 - **SkillPilot is not available:** Check that SkillPilot Coach is enabled and
-  that its included connector is connected, and that no earlier SkillPilot
-  Coach v1 is installed beside it. Verify that any published Directory
+  that its included connector is connected. Verify that any published Directory
   connection references the exact same SkillPilot MCP URL, and remove only an
   additional manually created custom connector for that same URL.
 - **The session expired:** Open
