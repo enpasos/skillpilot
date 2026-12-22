@@ -175,6 +175,7 @@ STRUCTURED_ASSESSMENT_SOURCES = (
     ("harbour-raffle", "data/assessment-sources/harbour-raffle-20261218-v5/author-assessment.json"),
     ("late-packets", "data/assessment-sources/late-packets-20261218-v7/author-assessment.json"),
     ("seedling-trays", "data/assessment-sources/seedling-trays-20261218-v7/author-assessment.json"),
+    ("harbour-raffle-v6", "data/assessment-sources/harbour-raffle-20261222-v6/author-assessment.json"),
 )
 
 USER_PROVIDED_RE = re.compile(r"user-provided", re.IGNORECASE)

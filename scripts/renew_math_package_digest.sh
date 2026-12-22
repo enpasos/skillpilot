@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Renews the content digest of the Mathematics curriculum package after a reviewed catalog edit that touches no image,
 # license or package contract: compiles the release model, writes its three digests into the active redistribution
-# ledger and the content digest into the two checks that pin it. Every decision in the ledger stays as it is.
+# ledger and the content digest into the two checks that pin it. A new task source named in
+# generate_curriculum_package_redistribution_review.py is added to the ledger's list; every decision stays as it is.
 # This proves nothing: run_curriculum_release_model_conformance.sh (required in CI) checks the ledger against a fresh
 # build and replays the program drawings, and refuses a change this script does not cover.
 # Run app/scripts/renewMathCourseBindings.ts first. The build takes about four minutes.
@@ -46,6 +47,14 @@ for path, text in texts.items():
             raise SystemExit(f"Expected {before} once in {path}")
         text = text.replace(before, after)
     texts[path] = text
+sys.path.insert(0, "scripts")
+from generate_curriculum_package_redistribution_review import STRUCTURED_ASSESSMENT_SOURCES
+
+ledger = json.loads(texts[ledger_path])
+rows = ledger["pathClassificationOverrides"]
+listed = {row["pathPrefix"] for row in rows}
+rows += [{**rows[-1], "pathPrefix": path} for _, path in STRUCTURED_ASSESSMENT_SOURCES if path not in listed]
+texts[ledger_path] = json.dumps(ledger, ensure_ascii=False, indent=2) + "\n"
 for path, text in texts.items():
     path.write_text(text, encoding="utf8")
 print("Package digest", new)

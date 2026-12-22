@@ -82,4 +82,5 @@ scripts/renew_math_package_digest.sh                                 # etwa fün
 
 - **Vergleichsmaßstab in der Sek I.** Kriterium 3 nennt nur das Abitur. Vorschlag: die Bildungsstandards für den Mittleren Schulabschluss und veröffentlichte zentrale Prüfungen der Klasse 10.
 - **Neun Ziele** des Kurses stehen noch nicht im Katalog, eines in Mathematik und acht in Physik.
+- **Lernkarte `math_seki_c13` (Binomialformel).** Die Lesung vom 22. Dezember verlangt eine Frage ohne die nie eingeführte Schreibweise $B(n;p)$: „$X$ zählt die Treffer in einer Bernoulli-Kette mit $n$ Versuchen und der Trefferwahrscheinlichkeit $p$. Wie groß ist $P(X=k)$?“ Die Kartenprüfung ist an das Mathematikpaket gebunden. Die Änderung kommt deshalb mit dem nächsten Kartenpaket und einem eigenen Nachfolgenachweis. Bis dahin gelten die Lesungen des Bausteins „Von Trefferfolgen zur Binomialformel“ nicht.
 - **23 vorhandene Abschlussaufgaben** verlangen mehr als 85 Prozent der Punkte. Sie bekommen beim Bau eine neue Ausgabe.
