@@ -421,6 +421,10 @@ jobs:
             git fetch --no-tags --depth=1 origin "${SEMANTIC_ROUTE_POLICY_BASE}"
           fi
           git rev-parse --verify "${SEMANTIC_ROUTE_POLICY_BASE}^{commit}"
+      - name: Keep protocol files out of the review folders
+        run: |
+          python3 -B ../scripts/test_check_review_evidence_inflow.py
+          python3 -B ../scripts/check_review_evidence_inflow.py "${SEMANTIC_ROUTE_POLICY_BASE}"
       - name: Validate Graph
         run: npm run validate:graph
       - name: Set up Python

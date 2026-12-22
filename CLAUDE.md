@@ -1274,7 +1274,12 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   under `contracts/drafts/`. New review evidence stays small: no evidence file
   above 5 MiB and no evidence folder above 30 MiB without the approval of the
   agent who takes the package over; full inventory tables and logs stay
-  outside the repository with their SHA-256 named (`AGENTS.md` §9).
+  outside the repository with their SHA-256 named (`AGENTS.md` §9). Since
+  22 December 2026 (Product Owner) only what a running check reads is
+  immutable evidence; for everything else Git history is enough, and a
+  deletion needs its list approved by him. CI refuses new files in the review
+  folders that no register, config or script names
+  (`scripts/check_review_evidence_inflow.py`).
 - **Scope of authorization**: no publishing, deployment, portal writes,
   credential changes or `record-published` without explicit user instruction.
   Local tests are not real-host acceptance; owner-reported observations are
