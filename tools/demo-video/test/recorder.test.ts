@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Page, Video } from "playwright";
 
-import { assertPreparedPromptContent, finalizeRecordingSession } from "../src/recorder.js";
+import { assertPreparedPromptContent, executeStep, finalizeRecordingSession } from "../src/recorder.js";
 
 test("saves a completed page video before disconnecting the browser session", async () => {
   const calls: string[] = [];
@@ -46,4 +46,32 @@ test("accepts only the exact first-party URL prompt with one 43-character sessio
     () => assertPreparedPromptContent(expected, `${expected} SkillPilot Coach v1`),
     /prepared ChatGPT message changed/u,
   );
+});
+
+test("carries the start message unchanged from the SkillPilot field into the chat", async () => {
+  const message = `Use SkillPilot Coach and continue.\nlearningSessionId: sps_${"A".repeat(43)}`;
+  const inserted: string[] = [];
+  const pageShowing = (value: string) => ({
+    locator: () => {
+      const locator = {
+        first: () => locator,
+        last: () => locator,
+        waitFor: async () => undefined,
+        scrollIntoViewIfNeeded: async () => undefined,
+        inputValue: async () => value,
+        fill: async (text: string) => { inserted.push(text); },
+      };
+      return locator;
+    },
+  }) as unknown as Parameters<typeof executeStep>[0];
+  const scenario = {} as Parameters<typeof executeStep>[2];
+  const read = { id: "read", label: "Read", action: "readPreparedPrompt", target: { css: "textarea" } } as const;
+  const fill = { id: "fill", label: "Fill", action: "fillPreparedPrompt", target: { css: "#composer" } } as const;
+
+  const state = {};
+  await assert.rejects(executeStep(pageShowing(message), fill, scenario, undefined, state), /No first-party start message/u);
+  await assert.rejects(executeStep(pageShowing("Use SkillPilot Coach."), read, scenario, undefined, state), /exactly one learning session/u);
+  await executeStep(pageShowing(message), read, scenario, undefined, state);
+  await executeStep(pageShowing(""), fill, scenario, undefined, state);
+  assert.deepEqual(inserted, [message]);
 });

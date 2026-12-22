@@ -176,12 +176,20 @@ seine älteren Einträge wurden gelöscht. Damit gilt ihre Frist für das
 Protokoll der Anwendung. Seit diesem Tag hält das Zugriffsprotokoll von nginx
 keine Anfrage mehr fest, deren Pfad die ID einer Lernperson trägt.
 
+Am 22. Dezember 2026 spielte der Fall-Runner alle acht Portalfälle auf dem
+Produktionscommit `ccbe3dfddc11` mit dem unveränderten ZIP, und alle acht
+bestanden
+([Ergebnisse](../qa-ci/openai-portal-cases-on-production.md#results-of-22-december-2026)).
+Am selben Tag wurde die [Aufnahmevorlage](openai-plugin-v1-demo-video.md) auf
+1.2.3 und auf den heutigen Start in SkillPilot gebracht.
+
 Offen sind die Frage, ob der Kundenbereich des Hosters von Hand angelegte
 Snapshots zeigt (eine Sicherung des Servers ist nicht gebucht), die Freigabe
 des Wortlauts zum Alter durch den Product Owner und die rechtlichen
-Bestätigungen im Portal. Auch das Deployment des
-Prüf-Logins, seine Einrichtung und Prüfung, Hostabnahme, Demoaufnahme,
-Portalprüfung, Einreichung und Veröffentlichung stehen aus.
+Bestätigungen im Portal. Der Prüf-Login ist ausgerollt, eingerichtet und
+eingeschaltet; die Anmeldeprobe des Product Owners mit den Zugangsdaten ist
+hier nicht festgehalten. Auch Hostabnahme, Demoaufnahme, Portalprüfung,
+Einreichung und Veröffentlichung stehen aus.
 
 Der dauerhafte Name ist **SkillPilot Coach**; der exakte MCP-Endpunkt ist
 `https://mcp-openai.skillpilot.com/mcp`. Identität und Endpunkt bleiben über
@@ -515,13 +523,14 @@ Einreichungsabnahme und der Aufnahmeplan für **ChatGPT im Webbrowser** bleiben
 separate Nachweise.
 
 Laut [OpenAI-Hilfe](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
-kann ein persönliches Pro-Konto selbst hinzugefügte MCP-Server nur mit
-Lese-/Abrufberechtigungen verbinden. Vollständige MCP-Unterstützung mit
-Schreibzugriff wird Business und Enterprise/Edu im Web angeboten, abhängig von
-den jeweiligen Berechtigungen. Ein persönlicher Pro-Custom-MCP-Webchat kann
-damit die zustandsbehafteten Reviewfälle nicht abnehmen. Benötigt wird ein
-autorisierter Web-Testchat mit vollständigem aktuellem Coach und echten
-Schreibzugriffen; die Installation und der Werkzeugscan allein genügen nicht.
+(gelesen am 22. Dezember 2026) lassen sich eigene MCP-Server nur in ChatGPT im
+Web mit Business, Enterprise oder Edu verbinden, mobil gar nicht. Ein solches
+Konto gibt es für SkillPilot nicht. Abnahme und Demoaufnahme von 1.2.3 finden
+deshalb in ChatGPT Desktop statt ([Ablauf](openai-plugin-v1-demo-video.md)).
+Web und Mobilgerät bleiben bis zur Veröffentlichung im Verzeichnis ungeprüft.
+Das ist ein offenes Risiko: OpenAIs
+[Richtlinien](https://developers.openai.com/plugins/plugin-guidelines) verlangen,
+dass Plugins auf Desktop und Mobilgerät zuverlässig funktionieren.
 
 Der ZIP-Upload ist der dokumentierte Weg zur Verzeichnisveröffentlichung und
 damit zu weiteren von OpenAI unterstützten Oberflächen. Konkrete Verfügbarkeit
@@ -529,8 +538,8 @@ und das Zusammenspiel von Skill, Startnachricht und Widgets im Web, unter iOS
 und unter Android müssen jeweils geprüft werden; der lokale Export schaltet
 diese Oberflächen nicht frei.
 
-Für 1.2.3 liegt **kein bestandener Realhost-Test** vor. Den ausgerollten Kandidaten im Desktop-Chat, im Web und
-auf einem echten Mobilgerät prüfen. Pro Host festhalten, ob und wie er vor dem
+Für 1.2.3 liegt **kein bestandener Realhost-Test** vor. Den ausgerollten Kandidaten jetzt im Desktop-Chat prüfen,
+im Web und auf einem echten Mobilgerät, sobald das Verzeichnis ihn dort anbietet. Pro Host festhalten, ob und wie er vor dem
 Speichern um Freigabe bittet. Wenn eine Abfrage erscheint, Abbruch und Freigabe
 mit dem gespeicherten Zustand vergleichen. Eine Karte im Kartenfenster bewerten
 und den geänderten Wiederholungstermin unabhängig prüfen. Die aktuelle Demo

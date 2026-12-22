@@ -52,6 +52,8 @@ export type DemoStep =
   | (StepBase & { action: "waitFor"; target: LocatorSpec; state?: "attached" | "detached" | "visible" | "hidden"; timeoutMs?: number })
   | (StepBase & { action: "wait"; durationMs: number })
   | (StepBase & { action: "assert"; target: LocatorSpec; state?: "attached" | "visible" | "hidden"; text?: string; textPattern?: string; timeoutMs?: number })
+  | (StepBase & { action: "readPreparedPrompt"; target: LocatorSpec; timeoutMs?: number })
+  | (StepBase & { action: "fillPreparedPrompt"; target: LocatorSpec })
   | (StepBase & { action: "assertPreparedPrompt"; target: LocatorSpec; timeoutMs?: number })
   | (StepBase & { action: "screenshot"; name?: string })
   | (StepBase & { action: "maskTarget"; target: LocatorSpec })

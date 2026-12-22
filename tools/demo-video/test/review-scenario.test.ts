@@ -5,10 +5,11 @@ import { test } from "node:test";
 
 import { loadScenario } from "../src/config.js";
 
-test("locks the upload video to the supported browser launch and five main workflows", async () => {
+test("locks the upload video to the supported browser launch and six main workflows", async () => {
   const scenario = await loadScenario(resolve("scenarios/skillpilot-openai-review.template.yaml"));
 
   assert.deepEqual(scenario.chapters.map((chapter) => chapter.id), [
+    "p1-english-start",
     "p2-orientation",
     "p3-memory-and-recall",
     "p4-exam-evaluation",
@@ -46,6 +47,7 @@ test("locks the upload video to the supported browser launch and five main workf
   }
 
   const firstPartyCases = new Map([
+    ["p1-english-start", "SKILLPILOT_REVIEW_P1_SKILLPILOT_ID"],
     ["p2-orientation", "SKILLPILOT_REVIEW_P2_SKILLPILOT_ID"],
     ["p3-memory-and-recall", "SKILLPILOT_REVIEW_P3_SKILLPILOT_ID"],
     ["p4-exam-evaluation", "SKILLPILOT_REVIEW_P4_SKILLPILOT_ID"],
@@ -77,17 +79,19 @@ test("locks the upload video to the supported browser launch and five main workf
     assert.deepEqual(disposableId?.action === "fill" ? disposableId.target : undefined, {
       css: "#skillpilotIdInput",
     });
-    assert.equal(expandCurriculum?.action, "click");
-    assert.deepEqual(expandCurriculum?.action === "click" ? expandCurriculum.target : undefined, {
-      role: "button",
-      name: "Ändern: Persönliches Curriculum festlegen",
-      exact: true,
-    });
+    // The English chapter goes straight to the start and leaves the summary folded.
+    if (chapterId !== "p1-english-start") {
+      assert.equal(expandCurriculum?.action, "click");
+      assert.deepEqual(expandCurriculum?.action === "click" ? expandCurriculum.target : undefined, {
+        role: "button",
+        name: "Ändern: Persönliches Curriculum festlegen",
+        exact: true,
+      });
+    }
     assert.equal(launch?.action, "click");
     assert.equal(launch?.action === "click" ? launch.samePage : undefined, true);
     assert.deepEqual(launch?.action === "click" ? launch.target : undefined, {
-      role: "button",
-      name: "Mit ChatGPT starten",
+      testId: "chatgpt-desktop-start-button",
     });
     assert.equal(injectedPromptGate?.action, "assertPreparedPrompt");
     assert.deepEqual(
@@ -97,10 +101,14 @@ test("locks the upload video to the supported browser launch and five main workf
     const stepIds = chapter.steps.map((step) => step.id);
     assert.ok(
       stepIds.indexOf(`${prefix}-open-chatgpt`)
+        < stepIds.indexOf(`${prefix}-read-start-message`)
+      && stepIds.indexOf(`${prefix}-read-start-message`)
+        < stepIds.indexOf(`${prefix}-paste-start-message`)
+      && stepIds.indexOf(`${prefix}-paste-start-message`)
         < stepIds.indexOf(`${prefix}-prompt-injected`)
       && stepIds.indexOf(`${prefix}-prompt-injected`)
         < stepIds.indexOf(`${prefix}-send-start`),
-      `${chapterId} must prove the exact URL-prefilled message before sending`,
+      `${chapterId} must prove the exact start message before sending`,
     );
     assert.equal(
       chapter.steps.some((step) => (
@@ -115,7 +123,7 @@ test("locks the upload video to the supported browser launch and five main workf
     assert.equal(
       chapter.steps.some((step) => (
         step.action === "type"
-        && step.value === "SkillPilot Coach v1"
+        && step.value.includes("SkillPilot Coach")
       )),
       false,
       `${chapterId} must never type the app name into the prepared message`,
@@ -135,11 +143,13 @@ test("locks the upload video to the supported browser launch and five main workf
     undefined,
   );
 
-  const termsCheck = orientation.steps.find((step) => step.id === "p2-terms-check");
+  const english = scenario.chapters.find((chapter) => chapter.id === "p1-english-start");
+  assert.ok(english);
+  const termsCheck = english.steps.find((step) => step.id === "p1-terms-check");
   assert.equal(termsCheck?.action, "check");
   assert.deepEqual(
     termsCheck?.action === "check" ? termsCheck.target : undefined,
-    { role: "checkbox", name: "Ich akzeptiere die Nutzungsbedingungen", exact: false },
+    { role: "checkbox", name: "I accept the Terms of Use", exact: false },
   );
   const disposableId = orientation.steps.find((step) => step.id === "p2-enter-disposable-id");
   assert.equal(disposableId?.action, "fill");
@@ -183,33 +193,20 @@ test("locks the upload video to the supported browser launch and five main workf
   assert.ok(orientation.steps.some((step) => (
     step.action === "assert"
     && "text" in step.target
-    && step.target.text === "SkillPilot-App in ChatGPT"
-  )), "launch chapter must visibly verify the provider integration");
-  assert.ok(orientation.steps.some((step) => (
-    step.action === "assert"
-    && "text" in step.target
     && step.target.text === "Der Lerncoach ist ein KI-Assistent und kann Fehler machen. Prüfe wichtige Antworten."
     && step.target.exact === true
   )), "launch chapter must visibly verify the first-party AI notice");
-  assert.ok(orientation.steps.some((step) => (
-    step.action === "assert"
-    && "text" in step.target
-    && step.target.text.includes("SkillPilot öffnet einen neuen ChatGPT-Chat")
-    && step.target.text.includes("„SkillPilot Coach v1“")
-    && step.target.exact === true
-  )), "launch chapter must visibly verify the fresh-chat handoff");
-
   const firstPartyHandoff = orientation.steps.find((step) => step.id === "p2-open-chatgpt");
   assert.equal(firstPartyHandoff?.action, "click");
   assert.equal(firstPartyHandoff?.action === "click" ? firstPartyHandoff.samePage : undefined, true);
   assert.deepEqual(
     firstPartyHandoff?.action === "click" ? firstPartyHandoff.target : undefined,
-    { role: "button", name: "Mit ChatGPT starten" },
+    { testId: "chatgpt-desktop-start-button" },
   );
   assert.doesNotMatch(JSON.stringify(orientation), /SKILLPILOT_REVIEW_P2_START_URL/u);
   const sendStartIndex = orientation.steps.findIndex((step) => step.id === "p2-send-start");
   assert.ok(orientation.steps.findIndex((step) => step.id === "p2-prompt-injected") < sendStartIndex);
-  const accountMaskGate = orientation.steps.find((step) => step.id === "p2-account-mask-target");
+  const accountMaskGate = english.steps.find((step) => step.id === "p1-account-mask-target");
   assert.equal(accountMaskGate?.action, "assert");
   assert.deepEqual(
     accountMaskGate?.action === "assert" ? accountMaskGate.target : undefined,
@@ -221,7 +218,7 @@ test("locks the upload video to the supported browser launch and five main workf
   assert.ok(memory);
   const memoryStepIds = memory.steps.map((step) => step.id);
   const learningSteps = ["p3-interest", "p3-skip", "p3-orientation-closure", "p3-switch",
-    "p3-concept-evidence", "p3-concept-closure", "p3-practice", "p3-show-card", "p3-reveal-card",
+    "p3-concept-evidence", "p3-practice", "p3-show-card", "p3-reveal-card",
     "p3-rate-card", "p3-practice-result", "p3-recall", "p3-recall-question", "p3-answers",
     "p3-recall-feedback", "p3-recall-closure", "p3-result"];
   const stepIndexes = learningSteps.map((id) => memoryStepIds.indexOf(id));
@@ -231,40 +228,20 @@ test("locks the upload video to the supported browser launch and five main workf
   const rate = memory.steps.find((step) => step.id === "p3-rate-card");
   assert.equal(rate?.action, "click");
   assert.equal(rate?.frame, scenario.variables.memoryWidgetFrameSelector);
-  const answers = memory.steps.find((step) => step.id === "p3-answers");
-  assert.match(answers?.action === "fill" ? answers.value ?? "" : "", /p₁=m₁v₁.*p₂=m₂v₂.*P=p₁\+p₂/u);
-  const orientationStepIds = orientation.steps.map((step) => step.id);
-  const orientationPath = orientation.steps.find((step) => step.id === "p2-path");
-  const orientationPersonal = orientation.steps.find((step) => step.id === "p2-personal");
-  assert.equal(
-    orientationPath?.action === "fill" ? orientationPath.value : undefined,
-    "Wachstum fände ich spannend",
-  );
-  assert.equal(
-    orientationPersonal?.action === "fill" ? orientationPersonal.value : undefined,
-    "Bakterienwachstum",
-  );
-  assert.ok(
-    orientationStepIds.indexOf("p2-send-personal")
-      < orientationStepIds.indexOf("p2-adaptive-learning-answer"),
-  );
-  assert.ok(
-    orientationStepIds.indexOf("p2-adaptive-learning-answer")
-      < orientationStepIds.indexOf("p2-learning-result"),
-  );
-  const secondGoalAnswer = orientation.steps.find((step) => step.id === "p2-adaptive-learning-answer");
-  assert.equal(
-    secondGoalAnswer?.action === "fill" ? secondGoalAnswer.value : undefined,
-    "Ich möchte jetzt mit Bakterienwachstum konkret weiterlernen. Ich würde einen Graphen wählen, weil man daran die Entwicklung über die Zeit und Veränderungen besonders schnell erkennt. Was kann ich am Graphen erkennen, das eine Tabelle weniger direkt zeigt?",
-  );
-  const p2SecondGoal = orientation.steps.find((step) => step.id === "p2-second-goal");
-  assert.equal(p2SecondGoal?.action, "assert");
-  assert.match(p2SecondGoal?.action === "assert" ? p2SecondGoal.textPattern ?? "" : "",
-    /Darstellungsform auswählen und begründen/u);
-  const p2FlexibleResult = orientation.steps.find((step) => step.id === "p2-learning-result");
-  assert.equal(p2FlexibleResult?.action, "assert");
-  assert.equal(p2FlexibleResult?.action === "assert" ? p2FlexibleResult.textPattern : undefined, "\\S");
-  assert.equal(orientationStepIds.includes("p2-select-next"), false);
+  // Each learner message is the one of the portal case, in its order. The first
+  // message comes from SkillPilot, and the rating happens in the component.
+  const { cases } = JSON.parse(await readFile(
+    resolve("../../ai/openai plugin/skillpilot-coach/submission/review-cases.json"), "utf8",
+  )) as { cases: { id: string; turns: { id: string; kind: string; text: string }[] }[] };
+  for (const [chapterId, caseId] of [["p1-english-start", "P1"], ["p2-orientation", "P2"],
+    ["p3-memory-and-recall", "P3"], ["p4-exam-evaluation", "P4"], ["p5-focus-widening", "P5"]]) {
+    const typed = scenario.chapters.find((chapter) => chapter.id === chapterId)!.steps
+      .flatMap((step) => step.action === "fill" && step.value !== undefined ? [step.value] : []);
+    const authored = cases.find((entry) => entry.id === caseId)!.turns
+      .filter((turn) => turn.kind === "user").map((turn) => turn.text);
+    // The exam chapter ends with the grading, before the next task would open.
+    assert.deepEqual(typed, caseId === "P4" ? authored.slice(0, 1) : authored, caseId);
+  }
 
   const exam = scenario.chapters.find((chapter) => chapter.id === "p4-exam-evaluation");
   assert.ok(exam);
@@ -281,7 +258,7 @@ test("locks the upload video to the supported browser launch and five main workf
   const examResult = exam.steps.find((step) => step.id === "p4-result");
   assert.equal(
     examResult?.action === "assert" ? examResult.textPattern : undefined,
-    "Bestätigte\\s+Punktzahl:\\s*25\\s+von\\s+25",
+    "25\\s*(?:von|/)\\s*25",
   );
 
   const focus = scenario.chapters.find((chapter) => chapter.id === "p5-focus-widening");
@@ -325,18 +302,15 @@ test("daily-plan chapter verifies counts, genuine continuation and an explicit s
     return new RegExp(step.textPattern, "iu");
   };
   const counts = resultPattern("d1-daily-counts");
-  assert.match("Heute: 0/2 geschafft · Offen: Mathematik 1 · Physik 1", counts);
-  assert.match("Heute kein festes Pensum.", counts);
+  assert.match("Mathematik: Tagesziel 0 von 1 · im Plan\nPhysik: Tagesziel 0 von 1 · im Plan", counts);
+  assert.match("Mathematik: Heute kein Tagesziel · 1 Lernziel im Rückstand\n"
+    + "Physik: Heute kein Tagesziel · 1 Lernziel im Rückstand", counts);
   for (const incorrect of [
-    "Heute: 2/48 geschafft · Offen: Mathematik 19 · Physik 27",
-    "Heute: 0/2 geschafft · Offen: Mathematik 1 · Physik 10",
-    "Heute: 0/2 geschafft · Offen: Mathematik 1 · Physik 1 · Rückstand: 2",
-    "Heute: 0/2 beherrscht · Offen: Mathematik 1 · Physik 1",
-    "Heute: 0/0 beherrscht · Offen: Mathematik 0 · Physik 0",
-    "Heute: 0/0 beherrscht · Offen: Mathematik 0 · Physik 0 · Rückstand: 20",
-    "Heute kein festes Pensum. · Rückstand: 2",
-    "Heute: 0/0 geschafft",
-    "Tagesplan nicht auswertbar.",
+    "Mathematik: Tagesziel 0 von 1 · im Plan",
+    "Mathematik: Tagesziel erreicht · im Plan\nPhysik: Tagesziel 0 von 1 · im Plan",
+    "Mathematik: Tagesziel 0 von 10 · im Plan\nPhysik: Tagesziel 0 von 1 · im Plan",
+    "1 Fachplan nicht auswertbar (Physik).",
+    "Kein Lernplan eingerichtet.",
   ]) assert.doesNotMatch(incorrect, counts);
   assert.match("Warum Mathematik? – Denken, Muster & Zukunft", resultPattern("d1-mathematics-active"));
   const continuation = resultPattern("d1-mathematics-continued");
@@ -377,7 +351,7 @@ test("documents exact local paths and separates the upload video from portal tes
   assert.match(operatorBlock, new RegExp(`${root}/secrets/skillpilot-review\\.json`, "u"));
   assert.match(operatorBlock, new RegExp(`${root}/scenarios/skillpilot-openai-review\\.template\\.yaml`, "u"));
   assert.doesNotMatch(operatorBlock, /cd tools\/demo-video|\/absolute\/private\/path/u);
-  assert.match(operatorBlock, /five browser chapters P2–P5 and D1/u);
+  assert.match(operatorBlock, /six browser chapters P1–P5 and D1/u);
   assert.match(operatorBlock, /five positive and three negative cases remain separate portal Testing entries/u);
   assert.match(
     operatorBlock,

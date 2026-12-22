@@ -169,12 +169,11 @@ const createMockReviewApi = (options: MockReviewApiOptions = {}) => {
       }[] };
       assert.equal(request.asOf, asOf);
       const plans = request.plans.map((plan, index) => {
-        const dueToday = plan.blocks[0]!.startDate === asOf ? 1 : 0;
         return {
           ...plan, planId: `disposable-plan-${index}`, revision: 1, stale: false,
           nextEligibleGoal: { goalId: plan.blocks[0]!.atomicGoalIds[0] },
-          metrics: { totalPlanned: 1, dueThroughToday: 1, completedDueThroughToday: 0,
-            openDueThroughToday: 1, dueToday, completedDueToday: 0, openDueToday: dueToday },
+          learningScope: { kind: "plan", goalIds: plan.blocks[0]!.atomicGoalIds,
+            achievedGoalCount: 0, targetGoalCount: 1 },
         };
       });
       const response = { asOf, followLearningPlans: true, plans,
@@ -329,8 +328,8 @@ test("persisted daily-plan drift fails closed and cleans every disposable learne
   const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
     const response = await mock.fetchImpl(input, init);
     if ((init?.method ?? "GET") === "GET" && String(input).endsWith("/learning-plans") && ++planReads === 2) {
-      const body = await response.json() as { plans: { metrics: { completedDueThroughToday: number } }[] };
-      body.plans[1]!.metrics.completedDueThroughToday = 1;
+      const body = await response.json() as { plans: { learningScope: { achievedGoalCount: number } }[] };
+      body.plans[1]!.learningScope.achievedGoalCount = 1;
       return jsonResponse(body);
     }
     return response;
