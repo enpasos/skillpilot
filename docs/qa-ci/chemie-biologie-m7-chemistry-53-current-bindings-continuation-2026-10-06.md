@@ -23,7 +23,7 @@ Alle zuvor strengen 104 Chemieziele bleiben streng abgeschlossen. Drei neue fach
 | M: aktuelle Memory-Entscheidung und erforderliche Kartenprüfung | 378/378 | 383/383 |
 | V: aktuelle maschinelle Visualisierungsfreigabe | 359/378 | 67/383 |
 
-[Aktueller zentraler Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1/final-current-central.stage-1.actual.stdout.json), [tatsächlicher Terminalbeleg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1/final-current-central.stage-1.actual.receipt.json).
+[Aktueller zentraler Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1/final-current-central.stage-1.actual.stdout.json), [tatsächlicher Terminalbeleg](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1/final-current-central.stage-1.actual.receipt.json).
 
 ## Geprüfte Chemieintegration
 
@@ -37,7 +37,7 @@ Die sieben notwendigen PNGs und ihre dokumentierten Herkunfts- und Original-/360
 
 Der native QA-Generator ergänzt bei 17 fehlenden Bildern ausschließlich ihre historischen Gründe `deferred_provider_limitation`. Die Bilder bleiben fehlend und V-offen. Daraus entsteht keine neue Freigabe. Der Evidence-Watch-Baselinewechsel ist durch die tatsächlichen fachlichen Reviews und den grünen aktiven Bericht belegt; er ist selbst keine fachliche Prüfung.
 
-[Eingefrorenes Integrationsdossier](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-routes-integration-preparation-v2/README.md), [tatsächliche guarded Anwendung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-routes-integration-preparation-v2/guarded-active-integration.actual.receipt.json), [genauer Evidence-Watch-Delta](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1/reviewed-evidence-watch.exact-baseline-delta.actual.json).
+[Eingefrorenes Integrationsdossier](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-routes-integration-preparation-v2/README.md), [tatsächliche guarded Anwendung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-routes-integration-preparation-v2/guarded-active-integration.actual.receipt.json), [genauer Evidence-Watch-Delta](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1/reviewed-evidence-watch.exact-baseline-delta.actual.json).
 
 ## Prüfungen und abhängige Layer A
 
@@ -62,7 +62,7 @@ Vier eingefrorene native Eingangs-Kopierbäume sind byteidentisch außerhalb `cu
 
 Der aktive Chemie-Memory-Bericht hat einen eigenen [aktuellen Berichtspfad](status/memory-card-review-canonical-chemistry-current378.md). Er nutzt exakt die bereits geprüften 378 Entscheidungen und 55 Primärkarten; ausschließlich das Berichtsziel der Konfiguration ist fortgesetzt. Der Vorgängerbericht und alle eingefrorenen Kandidatenberichte bleiben unverändert. Die bestehenden allgemeinen Registry- und Discovery-Regeln wählen die aktive Konfiguration.
 
-[Aktive Verifikationsbelege](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1), [unabhängige mechanische Gegenprüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-post-relocation-mechanical-audit-a-v1/three-freezes.byte-equality.actual.json).
+[Aktive Verifikationsbelege](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1), [unabhängige mechanische Gegenprüfung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-post-relocation-mechanical-audit-a-v1/three-freezes.byte-equality.actual.json).
 
 ## Offene Pakete und nächste Arbeit
 

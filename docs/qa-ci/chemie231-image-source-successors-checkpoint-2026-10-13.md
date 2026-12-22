@@ -28,7 +28,7 @@ ihre Einzelprüfungen ersetzen keinen aktuellen Fünf-Gate-Abschluss.
 ## Erhalt und Verifikation
 
 Der
-[portable Wiederaufnahmebeleg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie231-image-source-successors-inactive-checkpoint-root-20261013-v1/RESUME.image-source-successors.actual.json)
+[portable Wiederaufnahmebeleg](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie231-image-source-successors-inactive-checkpoint-root-20261013-v1/RESUME.image-source-successors.actual.json)
 bindet die vollständigen Pakete und ihre endgültigen Seals. Er dokumentiert die
 unveränderten aktiven Eingaben und den vorausgehenden grünen Commit.
 Verworfene Bilder, negative Urteile und offene Befunde bleiben nachvollziehbar.

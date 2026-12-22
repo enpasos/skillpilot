@@ -74,7 +74,7 @@ Alle bisherigen Quellen-, Kurs-, Teilungs- und Bildbefunde bleiben bestehen.
 
 ## Nachweise und GitHub
 
-Der [endliche Integrationsselektor](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-carbonyl15-equilibrium16-current422-bounded-inactive-integration-technical-20261015-v1/INPUTS.final-current358-inactive-integration.selector.json)
+Der [endliche Integrationsselektor](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-carbonyl15-equilibrium16-current422-bounded-inactive-integration-technical-20261015-v1/INPUTS.final-current358-inactive-integration.selector.json)
 bindet den tatsächlichen Zentralbericht, die exakten Ziel-ID-Differenzen,
 die fachlichen Nachweise und ihre offenen Grenzen.
 

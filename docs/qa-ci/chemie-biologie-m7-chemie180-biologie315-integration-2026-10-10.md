@@ -2,7 +2,7 @@
 
 ## Strenger Fortschritt
 
-Der [tatsächliche Abschlussnachweis mit aktuellen Ziel-IDs](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-q3-three-reviewed-active-integration-technical-v1/stable-current487-checkpoint/stable-current487-BW3-exact-strict-ID-sets-and-terminal-checks.actual.json) bindet den normalen zentralen Fünf-Gate-Bericht, die operativen Eingaben und zehn abgeschlossene Prüfungen. Ungeprüfte Kandidaten werden nicht mitgezählt.
+Der [tatsächliche Abschlussnachweis mit aktuellen Ziel-IDs](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-q3-three-reviewed-active-integration-technical-v1/stable-current487-checkpoint/stable-current487-BW3-exact-strict-ID-sets-and-terminal-checks.actual.json) bindet den normalen zentralen Fünf-Gate-Bericht, die operativen Eingaben und zehn abgeschlossene Prüfungen. Ungeprüfte Kandidaten werden nicht mitgezählt.
 
 | Fach | Streng D/P/A/M/V abgeschlossen | Offen | Maschineller Reifegrad |
 | --- | ---: | ---: | --- |
@@ -11,7 +11,7 @@ Der [tatsächliche Abschlussnachweis mit aktuellen Ziel-IDs](https://github.com/
 | Mathematik | 807/807 | 0 | M7 erhalten |
 | Physik | 478/478 | 0 | M7 erhalten |
 
-Gegenüber dem [vorigen Stand 177/378 und 315/394](chemie-biologie-m7-chemie177-biologie315-commit-checkpoint-2026-10-09.md) sind **drei neue fachliche Chemie-Abschlüsse** integriert, **Nettozuwachs +3**, bei drei zusätzlichen aktuellen curricularAtomic-Zielen. Kein zuvor strenges Ziel ist verloren gegangen. Die [ursprüngliche genaue Zuwachsmessung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-q3-three-reviewed-active-integration-technical-v1/current180-exact-strict-ID-gain-and-protected-subjects.actual.json) bleibt erhalten. Biologie: neue Abschlüsse 0, Nettozuwachs 0.
+Gegenüber dem [vorigen Stand 177/378 und 315/394](chemie-biologie-m7-chemie177-biologie315-commit-checkpoint-2026-10-09.md) sind **drei neue fachliche Chemie-Abschlüsse** integriert, **Nettozuwachs +3**, bei drei zusätzlichen aktuellen curricularAtomic-Zielen. Kein zuvor strenges Ziel ist verloren gegangen. Die [ursprüngliche genaue Zuwachsmessung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-q3-three-reviewed-active-integration-technical-v1/current180-exact-strict-ID-gain-and-protected-subjects.actual.json) bleibt erhalten. Biologie: neue Abschlüsse 0, Nettozuwachs 0.
 
 Die drei gewöhnlichen neuen Ziele betreffen tatsächlich begrenzte praktische Kompetenzen aus Baden-Württemberg: den Konzentrationsversuch, den reversiblen Wasseraustausch und die Spannungsmessung an einem galvanischen Element. Aktuelle unabhängige Beschreibungsreviews, ehrliche synthetische P-Nachweise, semantische Entscheidungen, Memory-Entscheidungen und tatsächlich geprüfte Bilder sind registriert. Die originale Quellenzeile 002 bleibt wegen weiterer offener Teilkompetenzen `partial`; die begrenzten Operatorbeiträge sind keine Freigabe des gesamten Quellenziels oder Kurses.
 

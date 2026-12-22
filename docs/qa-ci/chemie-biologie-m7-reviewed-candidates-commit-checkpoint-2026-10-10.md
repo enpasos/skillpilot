@@ -19,9 +19,9 @@ Der technische Nachfolger hat den vollständigen normalen zentralen Kandidatench
 
 Der Nachfolger enthält die exakte Übernahmeliste und die vorher/nachher gebundenen Eingaben. Seine technischen Prüfungen ergänzen die bereits versiegelten unabhängigen fachlichen Reviews. Die Quelle C11 bleibt offen; 20 ausgelassene Atlasziele und 496 ungelöste Quellenpflichten werden nicht als freigegeben behauptet. Vor aktiver Übernahme sind die betroffenen Atlas-Assertionen, das Transparenzinventar und der normal erzeugte Abschlussstatus einschließlich aller Reifegrad-Untergrenzen zu prüfen.
 
-- [Normaler zentraler Kandidatenbericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-b008-current517-source7-normal37-reviewed-inactive-j-private-completion-technical-successor-20261010-v2/checks/candidate-current398-central.attempt5.actual.report.json).
-- [Exakte alte 180 und neue 26 Abschluss-IDs](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-b008-current517-source7-normal37-reviewed-inactive-j-private-completion-technical-successor-20261010-v2/checks/strict-old180-no-loss-new26-and-protected-subjects.actual.json).
-- [Versiegelter technischer Nachfolger](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-b008-current517-source7-normal37-reviewed-inactive-j-private-completion-technical-successor-20261010-v2/FINAL.verified-inactive-technical-successor.freeze.json).
+- [Normaler zentraler Kandidatenbericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-b008-current517-source7-normal37-reviewed-inactive-j-private-completion-technical-successor-20261010-v2/checks/candidate-current398-central.attempt5.actual.report.json).
+- [Exakte alte 180 und neue 26 Abschluss-IDs](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-b008-current517-source7-normal37-reviewed-inactive-j-private-completion-technical-successor-20261010-v2/checks/strict-old180-no-loss-new26-and-protected-subjects.actual.json).
+- [Versiegelter technischer Nachfolger](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-b008-current517-source7-normal37-reviewed-inactive-j-private-completion-technical-successor-20261010-v2/FINAL.verified-inactive-technical-successor.freeze.json).
 
 ### Biologie: zwölf Ziele zu Gesundheit, Sexualität und Sucht
 
@@ -29,9 +29,9 @@ Zwei unabhängige erste Reviews sind versiegelt. Sie enthalten individuelle Besc
 
 Die normalen gezielten D-, P- und nativen Seitenchecks bestehen. Vier direkte Quellenpaare, drei Hamburger Lokalisierungen und zwei Bremer Operatorangaben benötigen noch eine gezielte Klärung. Die Bild-/Metadatenkorrektur schließt diese Quellenbefunde nicht. Das Zwölferpaket bleibt deshalb inaktiv.
 
-- [Erster unabhängiger A-Review und gezielter Nachfolger](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-health-twelve-current353-genuine-independent-a-root-20261010-v1/FINAL.current353-twelve-and-two-targeted.independent-A.freeze.json).
-- [Erster unabhängiger B-Review](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-health-twelve-current353-genuine-independent-b-fresh-20261010-v1/FIRST.seal.json).
-- [Gezielter unabhängiger B-Nachfolger](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-health-twelve-current353-genuine-independent-b-fresh-20261010-v1/successor-two-v2/TARGETED.v2.seal.json).
+- [Erster unabhängiger A-Review und gezielter Nachfolger](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-health-twelve-current353-genuine-independent-a-root-20261010-v1/FINAL.current353-twelve-and-two-targeted.independent-A.freeze.json).
+- [Erster unabhängiger B-Review](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-health-twelve-current353-genuine-independent-b-fresh-20261010-v1/FIRST.seal.json).
+- [Gezielter unabhängiger B-Nachfolger](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-health-twelve-current353-genuine-independent-b-fresh-20261010-v1/successor-two-v2/TARGETED.v2.seal.json).
 
 ### Biologie: Biotechnologie und Evolution
 

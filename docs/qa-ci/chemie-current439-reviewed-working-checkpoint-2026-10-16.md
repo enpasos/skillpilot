@@ -59,7 +59,7 @@ Menschliche Prüfung, Freigabe und Erprobung sind davon getrennt.
 
 ## Sicherung und lokale Prüfung
 
-Das [Manifest](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current439-reviewed-inactive-checkpoint-20261016-v1/MANIFEST.inactive-current439.json)
+Das [Manifest](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current439-reviewed-inactive-checkpoint-20261016-v1/MANIFEST.inactive-current439.json)
 ordnet Originalpfade ihren bytegleichen Kopien zu. Es enthält begrenzte
 Autorenpakete, unabhängige FIRSTs und Ergebnisse, tatsächliche Ausführungsbelege
 und das Kandidatendelta gegenüber dem 438er-Checkpoint. Historische Belege

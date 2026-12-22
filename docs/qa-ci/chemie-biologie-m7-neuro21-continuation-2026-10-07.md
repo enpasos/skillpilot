@@ -7,9 +7,9 @@ Freigabe, Erprobung und Veröffentlichung sind weiterhin getrennte Gates.
 
 ## Aktueller strenger Stand
 
-Der [zentrale Fünf-Gate-Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-neuro21-reviewed-active-integration-root-v1/current-neuro21-native-qa-fresh-central-five-gate.actual.report.json)
+Der [zentrale Fünf-Gate-Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-neuro21-reviewed-active-integration-root-v1/current-neuro21-native-qa-fresh-central-five-gate.actual.report.json)
 ist am 7. Oktober 2026 um 06:27:51 UTC mit **Exit 0 und null Bindungsblockern**
-abgeschlossen. Die [Terminalquittung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-neuro21-reviewed-active-integration-root-v1/current-neuro21-native-qa-fresh-central-five-gate.actual.terminal.receipt.json)
+abgeschlossen. Die [Terminalquittung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-neuro21-reviewed-active-integration-root-v1/current-neuro21-native-qa-fresh-central-five-gate.actual.terminal.receipt.json)
 belegt den tatsächlichen Abschluss. Es zählt die D/P/A/M/V-Schnittmenge an
 den aktuellen Ziel-IDs.
 

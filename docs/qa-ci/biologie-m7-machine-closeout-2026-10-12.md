@@ -101,8 +101,8 @@ terminalen Ergebnis verfolgt wird.
 - [Aktueller Curriculum-Qualitätsstatus](status/curriculum-quality-status.md)
 - [Zentrale Registry](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/deep-understanding-rollout/de-gymnasium-math-physics.config.json)
 - [Technische Integration und tatsächliche Prüfläufe](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-11/biologie-open18-current397-integration-technical-20261011-v1)
-- [Ursprüngliche unabhängige Prüfung A](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-11/biologie-open18-current397-independent-a-20261011-v1)
-- [Ursprüngliche unabhängige Prüfung B](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-11/biologie-open18-current397-independent-b-20261011-v1)
+- [Ursprüngliche unabhängige Prüfung A](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-11/biologie-open18-current397-independent-a-20261011-v1)
+- [Ursprüngliche unabhängige Prüfung B](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-11/biologie-open18-current397-independent-b-20261011-v1)
 - [Menschliche Review- und Release-Gates](curriculum-package-human-review-gates.md)
 
 M7 ist ausschließlich maschinelle Curriculum-QS. Menschliche Prüfung,

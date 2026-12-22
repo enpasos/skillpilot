@@ -17,8 +17,8 @@ Dieser Zwischenstand sichert zusätzliche Kandidaten und unabhängige maschinell
 
 Die gezielten Quellenreviews des Zwölferpakets klären sechs unbelegte Zuordnungen. Die tatsächliche Bremer Anforderung, Ekelreaktionen beim Umgang mit Naturobjekten zu reflektieren, wird als eigenes zusätzliches Ziel vorbereitet. Zwei frische, voneinander unabhängige Reviews haben seine Beschreibung, vollständigen bilingualen Fälle und Bewertungsmaßstäbe, Atomarität, Memory-Entscheidung, direkte Quellenbindung und tatsächlichen Bilder sowie HTML-/PDF-Seiten geprüft. Ihre ersten Entscheidungen wurden vor Einsicht in Autorenurteile versiegelt; die nachfolgenden normalen Nachweisprüfungen bestehen. Frühere Reviews mit offengelegten Autorenurteilen bleiben als nicht zählende Historie erhalten.
 
-- [Gültiger unabhängiger A-Abschluss](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-11/biologie-hb037-one-clean-raw-whole-genuine-independent-a-20261011-v3/neutral-HB037-independent-a.current.entry.json).
-- [Gültiger unabhängiger B-Abschluss](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-11/biologie-hb037-one-clean-raw-whole-genuine-independent-b-20261011-v2/FINAL.json).
+- [Gültiger unabhängiger A-Abschluss](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-11/biologie-hb037-one-clean-raw-whole-genuine-independent-a-20261011-v3/neutral-HB037-independent-a.current.entry.json).
+- [Gültiger unabhängiger B-Abschluss](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-11/biologie-hb037-one-clean-raw-whole-genuine-independent-b-20261011-v2/FINAL.json).
 
 Die gemeinsame Übernahme des Gesundheits- und Bremer Pakets benötigt noch die aktuelle zentrale Integrationsprüfung. Eine mögliche zusätzliche Abschlusszahl wird vor deren Erfolg nicht behauptet.
 

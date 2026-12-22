@@ -59,7 +59,7 @@ die bisherigen neun Prüfsichten und die drei neuen Einzelentscheidungen
 bleiben unverändert belegt. Die zusätzlichen Dreier-Prüfsichten werden
 gesondert erhalten und nicht als Prüfung eines ganzen Kurses ausgegeben.
 
-Der [endliche Sicherungsselektor](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-source-lab-current422-stable-checkpoint-root-20261015-v1/FINAL.finite-current422-checkpoint.json)
+Der [endliche Sicherungsselektor](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-source-lab-current422-stable-checkpoint-root-20261015-v1/FINAL.finite-current422-checkpoint.json)
 bindet die Originalpakete, den tatsächlichen Bericht, den Nettovergleich und
 die technische Dateiprüfung. Zentrale Registry und ursprünglicher
 In-flight-Ledger bleiben unverändert. Vollständige Builds werden am stabilen

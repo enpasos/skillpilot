@@ -45,7 +45,7 @@ fünf normalen A-Bindungen bestehen die jeweiligen Produktionsprüfungen.
 Die P-Entwürfe bleiben **E0/G0**, `needs_human_review` und `ai_candidate`.
 Sie belegen keine beobachtete Lernendenleistung oder Versuchsdurchführung.
 
-Der [zentrale Bericht mit Ausführungs- und Fortschrittsbeleg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-native11-six-D-two-P-holds-P4-A5-inactive-integration-technical-20261016-v1/OUTPUTS.actual-current403-inactive-integration.final-selector.json)
+Der [zentrale Bericht mit Ausführungs- und Fortschrittsbeleg](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-native11-six-D-two-P-holds-P4-A5-inactive-integration-technical-20261016-v1/OUTPUTS.actual-current403-inactive-integration.final-selector.json)
 bindet die tatsächlich verwendeten Eingaben. Historische Runden, Rückstellungen,
 Quellmaterialien und fehlgeschlagene technische Versuche bleiben erhalten.
 
@@ -112,10 +112,10 @@ Lehrbeispiel und ersetzt keine eigene Präparation, Beobachtung oder Kalibrierun
 Weder das aktive Bild noch seine historische Freigabe oder die
 zurückgehaltenen Kandidaten wurden überschrieben.
 
-Bildartefakte: [aktueller PNG-Kandidat](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-fec-microscopy-nucleus-pointer-targeted-PNG-author-successor-20261016-v1/mobile-successor/visualization/staged/curricula/DE/Gymnasium/visualizations/chemie/fec1563e-a34a-5fc1-93bb-03981f35ab13/fec1563e-a34a-5fc1-93bb-03981f35ab13.png),
-[tatsächlicher Prompt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-fec-microscopy-nucleus-pointer-targeted-PNG-author-successor-20261016-v1/prompt.actual-built-in-call-04-mobile-simplification.md)
+Bildartefakte: [aktueller PNG-Kandidat](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-fec-microscopy-nucleus-pointer-targeted-PNG-author-successor-20261016-v1/mobile-successor/visualization/staged/curricula/DE/Gymnasium/visualizations/chemie/fec1563e-a34a-5fc1-93bb-03981f35ab13/fec1563e-a34a-5fc1-93bb-03981f35ab13.png),
+[tatsächlicher Prompt](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-fec-microscopy-nucleus-pointer-targeted-PNG-author-successor-20261016-v1/prompt.actual-built-in-call-04-mobile-simplification.md)
 (Codex-Bildgenerator) und
-[unabhängiger Nachprüfungsnachweis](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-fec-mobile-three-stations-original-independent-V-P-informed-followup-20261016-v1/OUTPUTS.finite-informed-targeted-V-P.selector.json).
+[unabhängiger Nachprüfungsnachweis](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-fec-mobile-three-stations-original-independent-V-P-informed-followup-20261016-v1/OUTPUTS.finite-informed-targeted-V-P.selector.json).
 
 ## Aktive Grenzen und Fortsetzung
 

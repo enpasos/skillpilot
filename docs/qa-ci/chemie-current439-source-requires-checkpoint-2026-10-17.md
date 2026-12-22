@@ -232,7 +232,7 @@ nicht auf diesen Kandidaten umgestellt. **Aktiver Nettozuwachs: 0.**
 
 Die Sicherung umfasst **2.227 Dateien** mit rund 418 MB. 272 Aliasbindungen
 vermeiden doppelte Kopien; 53 davon verwenden bereits eingecheckte Dateien.
-Das [Manifest](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-17/chemie-current439-source-requires-working-checkpoint-20261017-v1/MANIFEST.inactive-current439-source-requires.json)
+Das [Manifest](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-17/chemie-current439-source-requires-working-checkpoint-20261017-v1/MANIFEST.inactive-current439-source-requires.json)
 und der dortige `verify_checkpoint.py` prüfen die Sicherung vollständig aus
 dem Repository heraus. Dieser Check ist bestanden. Große technische
 Diagnosecaches und amtliche Volltext-Arbeitskopien bleiben lokal.

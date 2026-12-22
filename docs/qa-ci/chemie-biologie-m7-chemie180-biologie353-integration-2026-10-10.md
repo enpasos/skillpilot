@@ -23,9 +23,9 @@ Die neue QA-Datei benötigte ausschließlich die normale JSON-Feldreihenfolge. A
 
 ## Nachweise und Prüfung
 
-- [Aktuelle strikte IDs und Nettozuwachs](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-neuro-ten-reviewed-active-adoption-technical-root-v1/current353-exact-strict-ID-gain-and-protected-subjects.actual.json).
-- [Aktiver Checkpoint samt Nachweisen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-neuro-ten-reviewed-active-adoption-technical-root-v1/FINAL.current353-integrated-ten.required-central-and-affected-checks.freeze.json).
-- [Vorher geprüfte inaktive Integration](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-neuro-ten-current343-dual-D-P-V-inactive-integration-technical-root-20261010-v1/current343-ten-reviewed-inactive.completed.entry.json).
+- [Aktuelle strikte IDs und Nettozuwachs](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-neuro-ten-reviewed-active-adoption-technical-root-v1/current353-exact-strict-ID-gain-and-protected-subjects.actual.json).
+- [Aktiver Checkpoint samt Nachweisen](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-neuro-ten-reviewed-active-adoption-technical-root-v1/FINAL.current353-integrated-ten.required-central-and-affected-checks.freeze.json).
+- [Vorher geprüfte inaktive Integration](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/biologie-neuro-ten-current343-dual-D-P-V-inactive-integration-technical-root-20261010-v1/current343-ten-reviewed-inactive.completed.entry.json).
 
 Aktiver Zentralcheck, Bilddateiprüfung (**2326 Links**), normale Quellenatlasprüfung (**394 Ziele, 24 Sichten, keine ungelösten Scope-Entscheidungen**) und Transparenzinventarprüfung sind grün. Das Inventar enthält 2326 Lernzielbilder, davon 2275 mit Container-Markern; Marker sind keine kryptographische C2PA-Validierung. Die gezielte normale Schemaprüfung und die aktuelle Prüfung der Quellen-/Routingregeln bestehen. M6 wird durch das Paket nicht abgesenkt.
 

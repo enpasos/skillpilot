@@ -62,7 +62,7 @@ Layer-A-Abschlussprüfungen einschließlich CQR-303. Chemie-M7 ist noch nicht er
 
 ## Sicherung und Prüfung
 
-Das [Manifest](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current438-reviewed-inactive-checkpoint-20261016-v1/MANIFEST.inactive-current438.json)
+Das [Manifest](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current438-reviewed-inactive-checkpoint-20261016-v1/MANIFEST.inactive-current438.json)
 ordnet die unveränderten Originaldateien ihren gesicherten Kopien zu und enthält
 Größen und SHA-256-Werte. Es umfasst die Autorenstände, unabhängige FIRSTs und
 Nachprüfungen, tatsächliche Ausführungsbelege und die 89 gegenüber L4 geänderten

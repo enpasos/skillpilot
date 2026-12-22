@@ -17,9 +17,9 @@ Basisziele erhöhen den Biologie-Nenner von 392 auf 394. Alle vorherigen 244
 strengen Biologie-Abschlüsse bleiben erhalten. Chemie und die vollständig
 geschützten Mathematik-/Physik-Stände bleiben unverändert.
 
-Der [aktuelle zentrale Fünf-Gate-Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-central-all-four-stable.stdout.actual.txt)
+Der [aktuelle zentrale Fünf-Gate-Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-central-all-four-stable.stdout.actual.txt)
 ist mit Exit 0 beendet: alle sechs erforderlichen Checks je Fach bestehen,
-ohne zentrale Blocker. Die [aktuellen Ziel-IDs und Netto-Deltas](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-strict-eighteen-new-closures.actual.json)
+ohne zentrale Blocker. Die [aktuellen Ziel-IDs und Netto-Deltas](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-strict-eighteen-new-closures.actual.json)
 trennen fachlichen Abschluss, aktuelle Nenner und Bindungswiederherstellung.
 CQR-303 bleibt für Chemie und Biologie wegen der offenen strengen Abdeckung
 unbestanden. M7 und das 100-Prozent-Ziel sind für diese beiden Fächer noch offen.
@@ -52,7 +52,7 @@ bewertet; Erstbefunde und Erstsiegel bleiben erhalten. Sieben gute vorhandene
 Bildrollen bleiben KEEP, neun erhalten neue geprüfte PNGs. Die Bilder wurden
 vollständig sowie bei 360 und 680 Pixel Breite tatsächlich geprüft.
 
-Die [aktuelle P-/V-Paarung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/biologie-upper-sixteen-reviewed-integration-root-resumed-v1/checks/current-sixteen-PV-pair.actual.json)
+Die [aktuelle P-/V-Paarung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/biologie-upper-sixteen-reviewed-integration-root-resumed-v1/checks/current-sixteen-PV-pair.actual.json)
 und die normale D-Adoption binden genau diese ganzen Ziele. Die native
 Seitenprüfung bestätigt alle sechzehn Seiten im aktuellen nationalen
 394-Ziele-Buch. Erzeugung, Bindung und fachliche Freigabe werden getrennt
@@ -107,7 +107,7 @@ lokale Test-JVM 25.0.1 und der CI-Patchstand 25.0.2 werden getrennt dokumentiert
 
 Vier neue, unveränderliche offizielle Quellkopien enthalten originale
 CRLF-Zeilenenden. Eine lokale `.gitattributes` im neuen Belegpaket verhindert
-Textkonvertierung beim Commit; die [exakten Original-/Indexbytes](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/exact-original-source-index-bytes.actual.json)
+Textkonvertierung beim Commit; die [exakten Original-/Indexbytes](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/exact-original-source-index-bytes.actual.json)
 sind geprüft. Historische Dateien werden nicht normalisiert. Der normale
 Git-Tracking-/Offline-Gate bleibt erhalten; keine Validator-, Ignore- oder
 Qualitätsgrenzen werden abgeschwächt.
@@ -152,13 +152,13 @@ Chatdaten bleiben lokal.
 
 ## Tatsächliche Prüfbelege
 
-- [Zentraler Abschluss des aktuellen Berichts](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-central-all-four-stable.terminal.actual.json)
-- [Vollständige Schemavalidierung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-full-validate-schemas.terminal.actual.json)
-- [Vollständiger Build nach Wiederherstellung normaler Arbeitskopien](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-complete-application-build-after-ordinary-output-restoration-v2.terminal.actual.json)
-- [Normaler Modelltest mit aktuellen 394 Biologie-Seiten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-goal-book-model-after-current394-publication-v2.terminal.actual.json)
-- [Gezielter Backend-Test mit 42 Scopes](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/biologie-basis2-reviewed-backend-projection-checkpoint-root-v1/targeted-backend-42-scope-junit-terminal.actual.json)
-- [Fünf integrierte authored Views und 96 echte Backend-Vergleiche](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/five-reviewed-authored-views-applied.actual.json)
-- [Unabhängige technische View-/Quellenprüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/biologie-basis2-reviewed-backend-projection-checkpoint-root-v1/technical-independent-view-review/five-views-96-scopes-and-source-bindings.independent-technical.pass.receipt.json)
-- [Unveränderte vollständige nationale 394-Ziele-Seiten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/biologie-basis2-reviewed-backend-projection-checkpoint-root-v1/whole394-national-book-frame.after-view-completion.exact.actual.json)
-- [Chemie: 15 tatsächliche Bildpaarungen und elf offene Rollen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie-b008-all-twenty-six-image-pairing-technical-resumed-v1/neutral-v26-technical-pairing-fifteen-complete-eleven-open.handoff.entry.json)
-- [Chemie Source19: ausdrücklich ungeprüfter Zwischenstand](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie-b008-nineteen-boundary-source-contributions-author-resumed-v1/unfinished-source19.checkpoint.final.freeze.json)
+- [Zentraler Abschluss des aktuellen Berichts](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-central-all-four-stable.terminal.actual.json)
+- [Vollständige Schemavalidierung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-full-validate-schemas.terminal.actual.json)
+- [Vollständiger Build nach Wiederherstellung normaler Arbeitskopien](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-complete-application-build-after-ordinary-output-restoration-v2.terminal.actual.json)
+- [Normaler Modelltest mit aktuellen 394 Biologie-Seiten](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/current-goal-book-model-after-current394-publication-v2.terminal.actual.json)
+- [Gezielter Backend-Test mit 42 Scopes](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/biologie-basis2-reviewed-backend-projection-checkpoint-root-v1/targeted-backend-42-scope-junit-terminal.actual.json)
+- [Fünf integrierte authored Views und 96 echte Backend-Vergleiche](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie177-biologie262-commit-checkpoint-root-20261008-v1/five-reviewed-authored-views-applied.actual.json)
+- [Unabhängige technische View-/Quellenprüfung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/biologie-basis2-reviewed-backend-projection-checkpoint-root-v1/technical-independent-view-review/five-views-96-scopes-and-source-bindings.independent-technical.pass.receipt.json)
+- [Unveränderte vollständige nationale 394-Ziele-Seiten](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/biologie-basis2-reviewed-backend-projection-checkpoint-root-v1/whole394-national-book-frame.after-view-completion.exact.actual.json)
+- [Chemie: 15 tatsächliche Bildpaarungen und elf offene Rollen](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie-b008-all-twenty-six-image-pairing-technical-resumed-v1/neutral-v26-technical-pairing-fifteen-complete-eleven-open.handoff.entry.json)
+- [Chemie Source19: ausdrücklich ungeprüfter Zwischenstand](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/chemie-b008-nineteen-boundary-source-contributions-author-resumed-v1/unfinished-source19.checkpoint.final.freeze.json)
