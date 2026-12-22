@@ -13,7 +13,7 @@ auf. Die älteren Berichte und eingefrorenen Nachweise bleiben unverändert.
 | Mathematik | 807 | 807 | M7, geschützt |
 | Physik | 478 | 478 | M7, geschützt |
 
-Die 19 aktiven Bindungen des [verifizierten Integrationsstands](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1/README.md)
+Die 19 aktiven Bindungen des [verifizierten Integrationsstands](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-q1-current378-active-integration-verification-v1/README.md)
 sind weiterhin bytegenau. Deshalb bleiben dessen zentraler Fünf-Gate-Bericht,
 sechs erforderliche maschinelle Checks und neun geschützte Reifegrad-Untergrenzen
 gültig. Die Kandidaten werden dort nicht registriert oder mitgezählt.
@@ -27,9 +27,9 @@ Chemie und Biologie haben weiterhin kein M7 und CQR-303 bleibt unvollständig.
 
 ### Chemie B007: zwei unabhängige Materialprüfungen abgeschlossen
 
-[Autor v2](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b007-seven-routines-four-material-corrections-author-v2/README.md),
-[gezielter unabhängiger A-Follow-up](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b007-five-case-v2-independent-a-followup-v1/independent-a-followup.review.json)
-und [frische Prüfung B](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b007-seven-routines-fourteen-cases-v2-independent-b-v1/README.md)
+[Autor v2](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b007-seven-routines-four-material-corrections-author-v2/README.md),
+[gezielter unabhängiger A-Follow-up](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b007-five-case-v2-independent-a-followup-v1/independent-a-followup.review.json)
+und [frische Prüfung B](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b007-seven-routines-fourteen-cases-v2-independent-b-v1/README.md)
 liegen versiegelt vor. Die tatsächlichen Warntext-, Wägeschalen-, lokalen
 Entsorgungs-, Kontraktions- und Seitenbefunde sind korrigiert. Die sieben
 Routinen, 14 DE/EN-Fälle und zwei engen Kartenkandidaten sind materialseitig
@@ -42,10 +42,10 @@ fakultativ, der betrachtete NI-Beleg enthält keine quantitative Gesamtpflicht.
 
 ### Chemie B008: 52 vollständige Fälle geprüft, echte Korrekturen offen
 
-[Autor v8](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b008-twenty-six-positive-materials-author-v8/README.md)
+[Autor v8](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b008-twenty-six-positive-materials-author-v8/README.md)
 enthält 52 DE/EN-Fälle für 26 Routinen, 173 Kriterien und 14 Protokolle.
-[Unabhängige Prüfung A](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b008-fifty-two-materials-v8-independent-a-v1/README.md)
-und [unabhängige Prüfung B](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b008-fifty-two-materials-v8-independent-b-v1/README.md)
+[Unabhängige Prüfung A](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b008-fifty-two-materials-v8-independent-a-v1/README.md)
+und [unabhängige Prüfung B](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b008-fifty-two-materials-v8-independent-b-v1/README.md)
 haben alle tatsächlichen Fallkörper, Kriterien und Protokolle gelesen.
 
 A erhält 48 Fälle und verlangt vier Korrekturen; B erhält 43 und verlangt neun.
@@ -64,14 +64,14 @@ null Ziel-IDs im Materialpaket und noch fehlende native Gates bleiben offen.
 
 ### Biologie Q1: sieben native Zielkandidaten, Quellenbefund dokumentiert
 
-[Autor v6](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-seven-component-native-source-preparation-author-v6/README.md)
+[Autor v6](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-seven-component-native-source-preparation-author-v6/README.md)
 weist sieben konkrete neue UUIDs und 13 ausdrücklich nur teilweise
 Quellenkomponenten aus. Seine bevorzugte Komponentenvariante bewahrt alle
 bisherigen 464 Ziele außer dem strukturellen Root-Anhang. Native Quellenprüfung
 **390/390**, Buchseiten **383→390**, beide DAGs sowie alle bisherigen 383 Seiten
 und 67 geschützten Abschlüsse wurden tatsächlich geprüft.
 
-[Unabhängige Prüfung A](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-seven-native-v6-independent-a-v1/README.md)
+[Unabhängige Prüfung A](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-seven-native-v6-independent-a-v1/README.md)
 bestätigt die sieben DE/EN-Fachtexte, Atomarität, minimale Voraussetzungen,
 16 konkrete Material-/UUID-Bindungen und sieben einzeln begründete Memory-
 Entscheidungen. Sie reproduziert die nativen Prüfungen mit echten Primärquellen.
@@ -90,7 +90,7 @@ zentrale Biologie-Nenner 383.**
 
 ### Biologie Q1: sieben Bildkandidaten mit tatsächlicher Größenprüfung
 
-Das [eingefrorene Raster-Autorpaket](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-seven-new-visuals-author-v1/README.md)
+Das [eingefrorene Raster-Autorpaket](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-seven-new-visuals-author-v1/README.md)
 enthält sieben ausgewählte PNGs nahe 16:9, elf erhaltene Generierungsversuche,
 die tatsächlich verwendeten Prompts, Herkunft, Alttexte und Hashes. Verwendet
 wurde der built-in ChatGPT/Codex-Bildgenerator. Freundliche abstrakte Comic-
@@ -111,14 +111,14 @@ nicht im aktiven Curriculum und zählen nicht als Abschluss.
 
 ### Biologie Neuro: begrenzte B-Prüfung und konkrete Restschuld
 
-[Unabhängige Prüfung B](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-neuro-he-raw-nw-two-components-v3-independent-b-v1/README.md)
+[Unabhängige Prüfung B](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-neuro-he-raw-nw-two-components-v3-independent-b-v1/README.md)
 bestätigt die getrennte HE-Rohschreibweise und zwei eng gebundene NW-Aspekte.
 Die tatsächlich reproduzierte NW-Sicht erhält im Kandidaten zwei Ziele zurück;
 **aktiv wiederhergestellt: 0**. Der ursprüngliche 383-Ziele-Atlas bleibt FAIL
 mit 375 sichtbaren Zielen und acht Auslassungen. Ein diagnostischer 375-Lauf
 ist keine gültige Abschlussprüfung.
 
-Die [Restaurierungsarbeitsliste](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-neuro-outside-fifty-two-source-restoration-worklist-v1/README.md)
+Die [Restaurierungsarbeitsliste](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-neuro-outside-fifty-two-source-restoration-worklist-v1/README.md)
 lokalisiert 52 außerhalb des Pakets liegende IDs, 187 verlorene Ziel-/View-Paare
 und 31 Originalquellen-Holds. Sie ist eine nachvollziehbare Arbeitsliste, keine
 Primärquellen- oder fachliche Freigabe. Nächster Schritt: gezielte unabhängige
@@ -132,9 +132,9 @@ Qualitätsgrenzen geführt; es wurde keine paketspezifische Validator-Ausnahme
 eingebaut. Die Dokumentationsprüfung bestand für **281 Dateien**, die
 Indexprüfung für **acht Indexe**, die betroffene Regression für **sieben Tests**
 und `git diff --check` ohne Fehler. Tatsächliche Ausgaben und eingefrorene
-Bindungen stehen im [Commit-Nachweis](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-biologie-commit-checkpoint-verification-v3/README.md).
+Bindungen stehen im [Commit-Nachweis](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-biologie-commit-checkpoint-verification-v3/README.md).
 
-Ein [unabhängiger Datei-Audit](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-biologie-commit-checkpoint-artifact-audit-v1/README.md)
+Ein [unabhängiger Datei-Audit](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-biologie-commit-checkpoint-artifact-audit-v1/README.md)
 prüft die tatsächlichen aktiven nativen Nachweise. **84 exakt gebundene Review-
 Darstellungen, 42 PDF und 42 HTML,** waren generisch ignoriert; eine allgemeine
 Regel für `quality/**/bundle/book.{pdf,html}` macht sie jetzt versionierbar.

@@ -38,7 +38,7 @@ records and the baseline observation date advance; the other 141 complete
 records remain exact. The manifest, hash modes, checker and workflow are
 unchanged, so future unacknowledged source changes still fail.
 
-The [technical receipt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemistry-evidence-watch-current381-ci-acknowledgement-technical-20261010-v1/bounded-baseline-acknowledgement.actual.receipt.json)
+The [technical receipt](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemistry-evidence-watch-current381-ci-acknowledgement-technical-20261010-v1/bounded-baseline-acknowledgement.actual.receipt.json)
 binds the complete prior baseline and generated views, exact changed paths,
 existing scientific integration, independent technical comparison and actual
 normal command output. The independent comparison verifies nine historical

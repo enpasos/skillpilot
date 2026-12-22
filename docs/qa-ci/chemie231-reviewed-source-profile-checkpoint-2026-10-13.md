@@ -25,9 +25,9 @@ Die nachstehenden Ergebnisse sind inaktive Arbeitsnachweise.
 ## Erhalt und Prüfung
 
 Das
-[Checkpoint-Inventar](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie231-reviewed-source-profile-checkpoint-root-20261013-v1/RESUME.reviewed-source-profile-checkpoint.actual.json)
+[Checkpoint-Inventar](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie231-reviewed-source-profile-checkpoint-root-20261013-v1/RESUME.reviewed-source-profile-checkpoint.actual.json)
 bindet die 19 Pakete und ihre exakten Dateien. Die
-[normale Kandidatenmessung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie-accepted-successors-current403-normal-composition-author-root-20261013-v1/checks/normal-compiler-source-and-binding-impact.actual.json)
+[normale Kandidatenmessung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie-accepted-successors-current403-normal-composition-author-root-20261013-v1/checks/normal-compiler-source-and-binding-impact.actual.json)
 trennt tatsächliche Änderungen von einem zuvor ungeeigneten lokalen
 Verzeichnisfixture. Die korrigierte Messung zeigt 16 betroffene geschützte
 Beschreibungs-Kontexte; sie rechtfertigt keine erneute Prüfung unveränderter

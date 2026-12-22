@@ -122,15 +122,15 @@ Bildfreigabe.
 
 ## Nachweise und verbleibende Arbeit
 
-- [Remote-main-Integration und bytegenaue Schutzprüfung](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-remote-main-integration-checkpoint-root-v1).
-- [Zweiter aktueller Remote-main-Fast-forward und lokale Erhaltung](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-second-origin-main-integration-root-v1).
-- [Unabhängige Prüfung der zweiten Zusammenführung](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft-second-origin-main-independent-exact-post-merge-audit-v1).
-- [Feldweise Integration mit Guards](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft-macro-five-national-checkpoint-root-integration-actual-v1).
-- [Unabhängige native Abschlussprüfungen des Routenpakets](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft-macro-five-national-checkpoint-post-integration-independent-native-checks-v1).
-- [Unabhängiger Wirtschafts-Browsertest und tatsächliche 360px-Sichtung](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-regular-book-independent-B-v1).
-- [Bytegenaue Wiederherstellung der 46 tatsächlichen Anbieterprompts](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft-46-provider-prompts-exact-provenance-restoration-20261008-v1).
-- [Unabhängig geprüfte aktuelle und historische Commit-Nachweiskette](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-independent-proposed-commit-closure-audit-v1).
-- [Gebündelte aktuelle Berichte und lokale Buch-/Buildprüfungen](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-regular-book-and-commit-checkpoint-root-v1).
+- [Remote-main-Integration und bytegenaue Schutzprüfung](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-remote-main-integration-checkpoint-root-v1).
+- [Zweiter aktueller Remote-main-Fast-forward und lokale Erhaltung](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-second-origin-main-integration-root-v1).
+- [Unabhängige Prüfung der zweiten Zusammenführung](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft-second-origin-main-independent-exact-post-merge-audit-v1).
+- [Feldweise Integration mit Guards](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft-macro-five-national-checkpoint-root-integration-actual-v1).
+- [Unabhängige native Abschlussprüfungen des Routenpakets](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft-macro-five-national-checkpoint-post-integration-independent-native-checks-v1).
+- [Unabhängiger Wirtschafts-Browsertest und tatsächliche 360px-Sichtung](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-regular-book-independent-B-v1).
+- [Bytegenaue Wiederherstellung der 46 tatsächlichen Anbieterprompts](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft-46-provider-prompts-exact-provenance-restoration-20261008-v1).
+- [Unabhängig geprüfte aktuelle und historische Commit-Nachweiskette](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-independent-proposed-commit-closure-audit-v1).
+- [Gebündelte aktuelle Berichte und lokale Buch-/Buildprüfungen](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-08/wirtschaft261-current311-regular-book-and-commit-checkpoint-root-v1).
 
 Die gebündelten maschinellen Schlussprüfungen bestehen am zusammengeführten
 Stand: zentraler Fünf-Fach-Bericht, Reifegrad-Schutzprüfung, Schema-Prüfung

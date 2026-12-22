@@ -1052,7 +1052,7 @@ Die QA-Entscheidung ist jeweils AI-geprüft und hashgebunden, ausdrücklich
 ohne übertragene menschliche Freigabe.
 
 Das neue, unabhängig vom Bildinhalt formulierte
-[`P-v2-Paket`](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/m7-q4-two-corrected-png-current-p-20260924-v1/README.md)
+[`P-v2-Paket`](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/m7-q4-two-corrected-png-current-p-20260924-v1/README.md)
 ist zentral statt des stale JPG-P-Owners registriert. Seine Transferfälle
 prüfen die Summe zweier gerader Zahlen und eine Nullstellen-Äquivalenz bzw.
 ein neues Kostenmodell und eine Kapazitätsungleichung. Beide Profile bleiben
@@ -1104,7 +1104,7 @@ Schlussfolgerung. Herkunft, alle vier Prompt-Runden, Pixelprüfung,
 SHA-256 und aktueller Kontext stehen im
 [`Bildpaket`](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-visualization-review/math-m7-3bfc-numerical-method-png-20260924-v1/README.md).
 Ein neues bildgebundenes
-[`P-v2-Profil`](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/m7-e6-bisection-current-p-20260924-v1/README.md)
+[`P-v2-Profil`](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/m7-e6-bisection-current-p-20260924-v1/README.md)
 verwendet unabhängige Transferfälle; die 14 anderen P-Records des alten
 Owners wurden zeilengetreu erhalten. Die beiden alten D-KEEP-Reviews bleiben
 wegen des unveränderten Zieltexts fachlich tragfähig; der geänderte
@@ -2137,7 +2137,7 @@ Dies bleibt als gezielter visueller Nachbesserungshinweis dokumentiert.
 
 Zwei unabhängige D-Runden hielten alle vier aktuellen zweisprachigen
 Beschreibungen. Die vier Entscheidungen sind [als KI-Synthese gebunden](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-description-review/mathematik/rollout-v1/2026-09-27/m7-four-v-resumed-png-four-keep-partial-20260927-v1/resolution-index.json).
-Die [P-v2-Neubindung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-09-27/math-four-v-resumed-png-image-bound-v1/positive-evidence.config.json)
+Die [P-v2-Neubindung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-09-27/math-four-v-resumed-png-image-bound-v1/positive-evidence.config.json)
 prüft Verständnis unabhängig von den Bildbeispielen; beim Normalfall wurde
 das bisherige Profil um strukturell andere inverse Fälle ergänzt. Die
 übrigen 21 Profile blieben als exakt geprüfte 13/1/7-Restmengen erhalten.
@@ -2238,7 +2238,7 @@ Stammfunktions-Kompetenz durch ein
 [fachlich und unabhängig geprüftes PNG](math-m7-31be-image-candidate-2026-09-27.md)
 ersetzt; der alte Bitmap bleibt als Historie erhalten. Das exakte neue
 PNG ist nach 360-px-Sichtprüfung KI-V-freigegeben, **nicht menschlich**.
-Ein neues, bildgebundenes [P-Profil](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-09-27/math-antiderivative-31be-current-p-v1/README.md)
+Ein neues, bildgebundenes [P-Profil](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-09-27/math-antiderivative-31be-current-p-v1/README.md)
 prüft zwei andere Polynomfälle samt Ableitungsprobe; die zweite Aufgabe
 verlangt ausdrücklich eine weitere Stammfunktion und begründet die additive
 Konstante. Der zentrale P-Check besteht wieder mit 797/797. Die

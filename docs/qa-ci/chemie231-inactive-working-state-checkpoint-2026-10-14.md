@@ -23,7 +23,7 @@ hinzugekommen. Das sind keine zusätzlichen aktiven oder menschlich geprüften
 Abschlüsse. Unterschiedliche Nenner gehören zu ausdrücklich versionierten
 Kandidatenständen und werden nicht als unveränderte Zielmenge ausgegeben.
 
-Der [tatsächliche 296er-Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-rest6-native2-plus-f7-475-existing292-QA-sort-successor-inactive-integration-technical-20261014-v2/MEASURE.actual296-of414-new-rest2-plus-two-existing-selection-restorations-preserved292.actual.json)
+Der [tatsächliche 296er-Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-rest6-native2-plus-f7-475-existing292-QA-sort-successor-inactive-integration-technical-20261014-v2/MEASURE.actual296-of414-new-rest2-plus-two-existing-selection-restorations-preserved292.actual.json)
 bindet die Messung. Die neun Naturstoff-Kinder und die vier ergänzenden
 Quellenpflichten bleiben getrennte vorbereitete Pakete. Insbesondere der neue
 Forschungsoperator ist ein ungeprüfter Autorenentwurf und wird nicht als
@@ -32,7 +32,7 @@ fachliches Paket begonnen.
 
 ## Vollständige Wiederaufnahme
 
-Die [Wiederaufnahmemanifestdatei](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-working-state-inactive-github-checkpoint-root-20261014-v1/RESUME.exact-precheckpoint-working-tree-and-deletion-intents.inactive.json)
+Die [Wiederaufnahmemanifestdatei](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-working-state-inactive-github-checkpoint-root-20261014-v1/RESUME.exact-precheckpoint-working-tree-and-deletion-intents.inactive.json)
 sichert 329 geänderte beziehungsweise neue Arbeitspositionen, darunter 268
 exakte Dateiinhalte oder Symlinktexte und 60 Löschabsichten. Ein regenerierbarer
 Python-Bytecodecache wird ausdrücklich nicht eingecheckt. Die ursprüngliche

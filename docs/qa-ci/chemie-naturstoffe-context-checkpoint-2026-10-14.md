@@ -33,7 +33,7 @@ einschließlich der ursprünglichen vorläufigen Messung. Dieser inaktive
 Fünf-Gate-Abschluss des Pakets ersetzt weder die offenen Quellenprüfungen
 noch eine aktive M6/M7-Integration.
 
-Der [abschließende Messbeleg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-NAT9-current419-isolated-integration-technical-20261014-v1/FINAL.actual305-of419-nine-new-seven-existing-context-rebindings.inactive-checkpoint.manifest.json)
+Der [abschließende Messbeleg](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-NAT9-current419-isolated-integration-technical-20261014-v1/FINAL.actual305-of419-nine-new-seven-existing-context-rebindings.inactive-checkpoint.manifest.json)
 bindet die aktuelle zentrale Messung und beide vollständigen Kontextprüfungen.
 
 ## Weitere gesicherte Arbeiten
@@ -56,7 +56,7 @@ bindet die aktuelle zentrale Messung und beide vollständigen Kontextprüfungen.
 
 ## Prüfung, Commit und Fortsetzung
 
-Die [lokalen Checkpoint-Belege](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie305-inactive-context-and-author-checkpoint-root-20261014-v1)
+Die [lokalen Checkpoint-Belege](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie305-inactive-context-and-author-checkpoint-root-20261014-v1)
 sichern die bestandene Schema-/Portabilitätsprüfung mit 100.743 JSON-Dateien,
 den aktiven Zentralbericht, alle zehn geschützten Reifegrad-Untergrenzen,
 Terminologie sowie Dokumentationslinks, Indexabdeckung, generierte Hinweise

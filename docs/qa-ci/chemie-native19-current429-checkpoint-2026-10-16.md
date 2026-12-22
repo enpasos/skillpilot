@@ -57,19 +57,19 @@ ein Nachweis tatsächlicher Versuchsdurchführung.
 Zwei belegte Lesbarkeitsprobleme wurden durch neue PNGs behoben. Beide Bilder
 sind fachlich und bei 360 beziehungsweise 680 Pixeln Bildbreite unabhängig
 geprüft; tatsächliche Erzeugung, unveränderte Originalausgaben und verwendete
-Prompts sind im [Bildpaket](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-two-native19-mobile-formula-clarity-PNG-author-successor-20261016-v1/PROVENANCE.two-actual-imagegen-PNGs.author-candidate.json)
+Prompts sind im [Bildpaket](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-two-native19-mobile-formula-clarity-PNG-author-successor-20261016-v1/PROVENANCE.two-actual-imagegen-PNGs.author-candidate.json)
 belegt. Zwei weitere gute vorhandene PNGs wurden mit ihren ursprünglichen
 Herkunftsbelegen wiederverwendet.
 
 ## Reproduzierbarkeit und unveränderte Historie
 
-Der [abschließende zentrale Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-reviewed-native19-and-profile-successors-inactive-integration-technical-20261016-v4/CENTRAL.actual-current429-reviewed-candidate.json)
+Der [abschließende zentrale Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-reviewed-native19-and-profile-successors-inactive-integration-technical-20261016-v4/CENTRAL.actual-current429-reviewed-candidate.json)
 bindet die tatsächlich geprüften aktuellen D/P/A/M/V-Eingaben.
-Der [Ausführungsbeleg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-reviewed-native19-and-profile-successors-inactive-integration-technical-20261016-v4/OUTPUTS.actual-current429-central-final-selector.json)
+Der [Ausführungsbeleg](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-reviewed-native19-and-profile-successors-inactive-integration-technical-20261016-v4/OUTPUTS.actual-current429-central-final-selector.json)
 enthält Befehl, Laufzeit, Exitcode und Dateidigests.
-Die [endliche Eingabekarte](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-final-normal-host-rebuild-map-technical-20261016-v1/OUTPUTS.final-current429-normal-host-rebuild-map.after-QA-history-validation.final-selector.json)
+Die [endliche Eingabekarte](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-final-normal-host-rebuild-map-technical-20261016-v1/OUTPUTS.final-current429-normal-host-rebuild-map.after-QA-history-validation.final-selector.json)
 verzeichnet die tatsächlich geprüften normalen Dateipfade und ihre
-committable Quellen. Der [Gesamtselektor](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current399-final-checkpoint-technical-20261016-v1/OUTPUTS.current399-reviewed-inactive-checkpoint.final-selector.json)
+committable Quellen. Der [Gesamtselektor](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current399-final-checkpoint-technical-20261016-v1/OUTPUTS.current399-reviewed-inactive-checkpoint.final-selector.json)
 verknüpft die Prüfungen, die genaue Fortschrittsrechnung und alle 30 offenen Ziele.
 
 Die ersten drei Integrationsläufe bleiben unverändert erhalten: Der erste

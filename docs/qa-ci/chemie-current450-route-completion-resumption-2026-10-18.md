@@ -38,7 +38,7 @@ P-Seiten. Sie erhielten weder historische Urteile noch Ergebnisse voneinander.
 Frühere Ersturteile werden nicht nachträglich umgeschrieben. Peptidbindung und Biotreibstoffe sind aus
 diesen 28 Fällen zurückgestellt, bis ihre tatsächlichen Materialbefunde
 bearbeitet sind. Die
-[Auswahl mit allen 30 konkreten Kontextdifferenzen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-post-CI-description-resumption-20261018-v1/ACTUAL.targeted-context-selection.json)
+[Auswahl mit allen 30 konkreten Kontextdifferenzen](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-post-CI-description-resumption-20261018-v1/ACTUAL.targeted-context-selection.json)
 trennt beide Mengen ausdrücklich.
 
 **21 aktuelle D-Bindungen sind regulär integriert.** Der zentrale Bericht
@@ -49,7 +49,7 @@ reparierten Ketten wieder gültig. 13 der 21 neuen D-Bindungen bleiben wegen
 anderer offener Kettenglieder vorerst blockiert. Sieben aktuelle
 Beschreibungs-/Atomaritätsfälle sowie die getrennt protokollierten
 Aufgabenbefunde sind weiterhin offen. Die
-[Messung mit genauen ID-Mengen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-post-CI-description-resumption-20261018-v1/MEASUREMENT.actual-progress-260-to328.json)
+[Messung mit genauen ID-Mengen](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-post-CI-description-resumption-20261018-v1/MEASUREMENT.actual-progress-260-to328.json)
 hält diese Unterscheidung fest.
 
 Der separate Autorenkandidat für neun priorisierte Fälle enthält
@@ -264,22 +264,22 @@ Prüfungen gezählt.
 
 ## Lokale Integrationsnachweise
 
-- [27 Orientierungseinstiege: tatsächlicher Integrationsbeleg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-reviewed-orientation-normal-integration-technical-20261018-v1/RECEIPT.actual-reviewed-orientation-normal-integration.json)
-- [17 T3-Aufgaben: 41 Ansichten und 18 wiederhergestellte Terminalpfade](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T3-reviewed-seventeen-normal-integration-technical-20261018-v1/RECEIPT.actual-T3-seventeen-assessment-integration.json)
-- [SN: korrekte Bindung der vorhandenen Quellenprüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-SN-film-source-binding-normal-integration-technical-20261018-v1/RECEIPT.actual-existing-source-fit-binding-integration.json)
-- [SN: Erklärungsklausur und optionale Zielplatzierung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-SN-reviewed-pair-normal-integration-technical-20261018-v1/RECEIPT.actual-source-matched-SN-pair-integration.json)
-- [Zwölf T1-Aufgaben: lokale Phasen, gezielte Angebote und ausgeschlossene Erweiterung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T1-reviewed-twelve-normal-integration-technical-20261018-v1/RECEIPT.actual-T1-twelve-assessment-integration.json)
-- [16 T4-Aufgaben: vollständige Ansichtsprüfung und erhaltene Elternbeziehungen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T4-reviewed-sixteen-normal-integration-technical-20261018-v1/RECEIPT.actual-T4-sixteen-assessment-integration.json)
-- [Acht T5-Aufgaben: unabhängiger Befundabschluss und vollständige Voraussetzungsketten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T5-reviewed-eight-normal-integration-technical-20261018-v1/RECEIPT.actual-T5-eight-assessment-integration.json)
-- [T4: zwei konkrete Versuchsentwürfe und begrenzte Nachprüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T4-reviewed-two-operative-normal-integration-technical-20261018-v1/RECEIPT.actual-T4-two-operative-assessment-integration.json)
-- [T2: 19 Aufgaben, aktuelle Quellenbindungen und gezielte Angebote](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T2-reviewed-nineteen-normal-integration-technical-20261018-v1/RECEIPT.actual-T2-nineteen-assessment-and-source-integration.json)
-- [169 weitere Voraussetzungseinträge: vollständige Prüfung aller aktuellen Target-Ketten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-reviewed169-existing-target-support-normal-integration-technical-20261018-v1/RECEIPT.actual169-existing-target-support-integration.json)
-- [27 P-Kontextbindungen: tatsächliche Integration und unveränderte fachliche Records](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-P27-context-transport-normal-integration-technical-20261018-v1/RECEIPT.actual-P27-context-owner-registry-integration.json)
-- [75 maschinelle Aufgabenfreigaben: aktuelle Originalprüfungen CQR-201 bis CQR-203](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-reviewed75-machine-assessment-releases-technical-20261018-v1/RECEIPT.actual-75-machine-assessment-design-releases.json)
-- [Zwei pH-Scope-Bindungen und fünf aktuelle Geltungsfelder: tatsächliche Integration](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-reviewed-pH-scopes-and-final-AP-integration-technical-20261018-v1/RECEIPT.actual-two-pH-scopes-and-five-final-AP-materializations.json)
-- [Aktuelle Quellen- und Kursprüfungen samt genau begrenztem Auditumfang](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-current737-original-source-audit-technical-20261018-v1/README.original-audit-and-bounded-Chemistry-source-course-check.md)
-- [Geprüfte pH-Warnungsentscheidung: additive Integration](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-final-native-root-cut-technical-20261018-v1/RECEIPT.actual-one-reviewed-pH-warning-acceptance.json)
-- [Geschlossener Klassifikationsvertrag: 75 reine Bezeichnerkorrekturen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-assessment-ledger-enum-and-final-cut-technical-20261018-v2/RECEIPT.actual75-decisionBasis-closed-enum-normalization.json)
+- [27 Orientierungseinstiege: tatsächlicher Integrationsbeleg](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-reviewed-orientation-normal-integration-technical-20261018-v1/RECEIPT.actual-reviewed-orientation-normal-integration.json)
+- [17 T3-Aufgaben: 41 Ansichten und 18 wiederhergestellte Terminalpfade](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T3-reviewed-seventeen-normal-integration-technical-20261018-v1/RECEIPT.actual-T3-seventeen-assessment-integration.json)
+- [SN: korrekte Bindung der vorhandenen Quellenprüfung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-SN-film-source-binding-normal-integration-technical-20261018-v1/RECEIPT.actual-existing-source-fit-binding-integration.json)
+- [SN: Erklärungsklausur und optionale Zielplatzierung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-SN-reviewed-pair-normal-integration-technical-20261018-v1/RECEIPT.actual-source-matched-SN-pair-integration.json)
+- [Zwölf T1-Aufgaben: lokale Phasen, gezielte Angebote und ausgeschlossene Erweiterung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T1-reviewed-twelve-normal-integration-technical-20261018-v1/RECEIPT.actual-T1-twelve-assessment-integration.json)
+- [16 T4-Aufgaben: vollständige Ansichtsprüfung und erhaltene Elternbeziehungen](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T4-reviewed-sixteen-normal-integration-technical-20261018-v1/RECEIPT.actual-T4-sixteen-assessment-integration.json)
+- [Acht T5-Aufgaben: unabhängiger Befundabschluss und vollständige Voraussetzungsketten](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T5-reviewed-eight-normal-integration-technical-20261018-v1/RECEIPT.actual-T5-eight-assessment-integration.json)
+- [T4: zwei konkrete Versuchsentwürfe und begrenzte Nachprüfung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T4-reviewed-two-operative-normal-integration-technical-20261018-v1/RECEIPT.actual-T4-two-operative-assessment-integration.json)
+- [T2: 19 Aufgaben, aktuelle Quellenbindungen und gezielte Angebote](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-T2-reviewed-nineteen-normal-integration-technical-20261018-v1/RECEIPT.actual-T2-nineteen-assessment-and-source-integration.json)
+- [169 weitere Voraussetzungseinträge: vollständige Prüfung aller aktuellen Target-Ketten](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-reviewed169-existing-target-support-normal-integration-technical-20261018-v1/RECEIPT.actual169-existing-target-support-integration.json)
+- [27 P-Kontextbindungen: tatsächliche Integration und unveränderte fachliche Records](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-P27-context-transport-normal-integration-technical-20261018-v1/RECEIPT.actual-P27-context-owner-registry-integration.json)
+- [75 maschinelle Aufgabenfreigaben: aktuelle Originalprüfungen CQR-201 bis CQR-203](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-reviewed75-machine-assessment-releases-technical-20261018-v1/RECEIPT.actual-75-machine-assessment-design-releases.json)
+- [Zwei pH-Scope-Bindungen und fünf aktuelle Geltungsfelder: tatsächliche Integration](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-reviewed-pH-scopes-and-final-AP-integration-technical-20261018-v1/RECEIPT.actual-two-pH-scopes-and-five-final-AP-materializations.json)
+- [Aktuelle Quellen- und Kursprüfungen samt genau begrenztem Auditumfang](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-current737-original-source-audit-technical-20261018-v1/README.original-audit-and-bounded-Chemistry-source-course-check.md)
+- [Geprüfte pH-Warnungsentscheidung: additive Integration](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-final-native-root-cut-technical-20261018-v1/RECEIPT.actual-one-reviewed-pH-warning-acceptance.json)
+- [Geschlossener Klassifikationsvertrag: 75 reine Bezeichnerkorrekturen](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-assessment-ledger-enum-and-final-cut-technical-20261018-v2/RECEIPT.actual75-decisionBasis-closed-enum-normalization.json)
 
 Die vorstehenden Routenmessungen mit null offenen Motivationswegen betreffen
 **CQR-101**. Die vollständige Zentralmessung hat zusätzlich acht fehlende
@@ -319,13 +319,13 @@ offener Ziele. Neu gefundene P-/Atomaritätsbefunde aus der noch inaktiven
 Kampagne bleiben bis zur tatsächlichen Klärung offen; eine formal aktuelle
 Bindung ersetzt ihre fachliche Bearbeitung nicht.
 
-Die [lokalen Kernprüfungen und ihre Rohlogs](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-M6-commit-checkpoint-QS-technical-20261018-v1/README.bounded-M6-checkpoint-and-open-M7.md)
+Die [lokalen Kernprüfungen und ihre Rohlogs](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-M6-commit-checkpoint-QS-technical-20261018-v1/README.bounded-M6-checkpoint-and-open-M7.md)
 sind als begrenzter M6-Checkpoint dokumentiert. Der
-[Integrationsbeleg der drei direkten Kanten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-three-reviewed-orientation-checkpoint-integration-technical-20261018-v1/RECEIPT.actual-three-orientation-SEM-P-checkpoint-integration.json)
+[Integrationsbeleg der drei direkten Kanten](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-three-reviewed-orientation-checkpoint-integration-technical-20261018-v1/RECEIPT.actual-three-orientation-SEM-P-checkpoint-integration.json)
 und der
-[unabhängige vollständige Geltungs-/Ansichtscheck](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-final737-AP-and-all41-closure-checkpoint-technical-20261018-v1/SEAL.readonly-final737-checkpoint.json)
+[unabhängige vollständige Geltungs-/Ansichtscheck](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-final737-AP-and-all41-closure-checkpoint-technical-20261018-v1/SEAL.readonly-final737-checkpoint.json)
 bleiben getrennte technische Nachweise. Sein
-[aktueller Nachlauf nach den sechs letzten Headerkorrekturen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-six-header-AP-all41-followup-technical-20261018-v1/SEAL.readonly-final737-checkpoint.json)
+[aktueller Nachlauf nach den sechs letzten Headerkorrekturen](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-six-header-AP-all41-followup-technical-20261018-v1/SEAL.readonly-final737-checkpoint.json)
 bestätigt dieselben Ergebnisse am tatsächlichen Endstand; genau sechs
 Dateipins ändern sich, alle übrigen 8249 bleiben exakt.
 
@@ -442,7 +442,7 @@ an unterschiedlichen nachgelagerten Prüfungen.
   verhindert M7 bei offenen D-Befunden. Mathematik, Physik und Biologie bleiben
   ausdrücklich geschützte vollständige M7-Baselines. Der Originaltest besteht.
 
-Die [begrenzten tatsächlichen Integrationsbelege](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-runtime-view-routing-and-label-repair-technical-20261018-v1/checks/ACTUAL.final-source-bound-CI-repair.json)
+Die [begrenzten tatsächlichen Integrationsbelege](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-runtime-view-routing-and-label-repair-technical-20261018-v1/checks/ACTUAL.final-source-bound-CI-repair.json)
 bewahren auch den zwischenzeitlich gefundenen Bayern-Quellenfehler und seine
 gezielte Korrektur. Frühere unqualifizierte Raw-Target-Aussagen sind dadurch
 berichtigt; die ursprünglichen Receipts bleiben unverändert erhalten.
@@ -461,7 +461,7 @@ unverändert. Die Watch-Aktualisierung betrifft ausschließlich diesen geprüfte
 View-Diff; sie ist kein neuer fachlicher Review oder M7-Abschluss.
 Der vollständige Originalvalidator besteht mit 352 Ansichten und null Fehlern;
 Projektionsrollen-, Memory- und Watch-Prüfung bestehen ebenfalls. Der
-[technische Einfeldbeleg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-runtime-view-routing-and-label-repair-technical-20261018-v1/checks/ACTUAL.HE-GK-group-label-CI-followup.json)
+[technische Einfeldbeleg](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-runtime-view-routing-and-label-repair-technical-20261018-v1/checks/ACTUAL.HE-GK-group-label-CI-followup.json)
 hält die unveränderten Grenzen und die tatsächlichen Prüfungen fest.
 
 Der Nachlauf für `3b985e83b` bestätigt Frontend, Backend, Ansichtsvalidierung,

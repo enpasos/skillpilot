@@ -22,8 +22,8 @@ Bildfreigaben sind gebunden. Die P-Profile bleiben maschinelle Kandidaten
 (`needs_human_review`, E1/G1); tatsächliche Lernenden- oder Laborleistungen und
 menschliche Freigaben werden nicht behauptet.
 
-- [Aktueller zentraler Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q3-three-current402-active-adoption-root-20261012-v10/active-checks/central-after-three.actual.json)
-- [Tatsächliche aktive Übernahme](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q3-three-current402-active-adoption-root-20261012-v10/APPLIED.three-current-scientific-adoption.actual.json)
+- [Aktueller zentraler Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q3-three-current402-active-adoption-root-20261012-v10/active-checks/central-after-three.actual.json)
+- [Tatsächliche aktive Übernahme](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q3-three-current402-active-adoption-root-20261012-v10/APPLIED.three-current-scientific-adoption.actual.json)
 - [Normale Beschreibungsauflösung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q3-three-current402-active-adoption-root-20261012-v10/native-D3/resolution-index.json)
 
 ## Begrenzte Quellenkorrektur und Biologie-Bild
@@ -44,7 +44,7 @@ aktuelle Bindung, kein neuer fachlicher Abschluss**. Biologie bleibt **397/397,
 M7**. Die bisherigen menschlichen und älteren Veröffentlichungsfelder bleiben
 unverändert; die neue maschinelle Bildprüfung ersetzt diese Freigaben nicht.
 
-- [Tatsächliche einzelne Biologie-Übernahme](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/biologie-0beb-stomata-underside-active-adoption-root-20261012-v1/APPLIED.one-image-current-native-adoption.actual.json)
+- [Tatsächliche einzelne Biologie-Übernahme](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/biologie-0beb-stomata-underside-active-adoption-root-20261012-v1/APPLIED.one-image-current-native-adoption.actual.json)
 
 Mathematik **807/807**, Physik **478/478** und Wirtschaftswissenschaften
 **346/346** bleiben ebenfalls streng abgeschlossen. Ihre Fachpakete wurden

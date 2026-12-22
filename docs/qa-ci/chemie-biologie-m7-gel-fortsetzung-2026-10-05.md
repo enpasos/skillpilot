@@ -4,7 +4,7 @@ Status: aktive Zielverfolgung, ausschließlich Chemie und Biologie. M7 bedeutet 
 
 ## Aktueller strenger Stand
 
-Der vollständig abgeschlossene [zentrale Lauf nach aktueller V-Integration](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/biologie-q1-gel-current-integration-v1/central-after-gel-current-v.report.json) hat Exit 0 und keine Validierungsblocker. Maßgeblich sind seine aktuellen Ziel-IDs und die Schnittmenge D/P/A/M/V.
+Der vollständig abgeschlossene [zentrale Lauf nach aktueller V-Integration](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/biologie-q1-gel-current-integration-v1/central-after-gel-current-v.report.json) hat Exit 0 und keine Validierungsblocker. Maßgeblich sind seine aktuellen Ziel-IDs und die Schnittmenge D/P/A/M/V.
 
 | Fach | Streng abgeschlossen | Anteil | Offen |
 | --- | ---: | ---: | ---: |
@@ -27,7 +27,7 @@ Biologie-Ziel `8eb86a82-122d-5cae-8f80-bb2850b29c2f`, Gelelektrophorese auswerte
 
 Der erste Integrationslauf blieb bei 37/363, weil die QA-Integration nur Legacy-Felder enthielt. Dieser tatsächliche Zwischenstand wurde erhalten. Erst die unabhängig geprüfte aktuelle V-Feldintegration und der anschließend vollständig abgeschlossene zentrale Lauf bestätigen 38/363. Die V-Metadatenkorrektur verändert keine geprüfte Buchseite oder Ziel-/Seitenbindung; historische Buchmodelle bleiben unverändert.
 
-Die [Paket-Abschlussquittung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/biologie-q1-gel-current-integration-v1/package-strict-completion.actual.receipt.json) dokumentiert den tatsächlichen Nettozuwachs. Das In-flight-Ledger enthält acht Pakete mit 38 weiterhin offenen aktuellen IDs. Die alte Sechser-Konfiguration bleibt historisch erhalten; die neue Fünfer-Konfiguration reserviert nur die restlichen Biologie-Ziele. Native Ledger-Validierung: bestanden, keine veralteten oder bereits strengen aktiven IDs.
+Die [Paket-Abschlussquittung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/biologie-q1-gel-current-integration-v1/package-strict-completion.actual.receipt.json) dokumentiert den tatsächlichen Nettozuwachs. Das In-flight-Ledger enthält acht Pakete mit 38 weiterhin offenen aktuellen IDs. Die alte Sechser-Konfiguration bleibt historisch erhalten; die neue Fünfer-Konfiguration reserviert nur die restlichen Biologie-Ziele. Native Ledger-Validierung: bestanden, keine veralteten oder bereits strengen aktiven IDs.
 
 ## Nächster Schritt
 

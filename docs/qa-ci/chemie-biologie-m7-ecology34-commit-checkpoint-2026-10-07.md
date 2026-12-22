@@ -8,7 +8,7 @@ Menschliche Prüfung, Freigaben und Erprobung bleiben gesonderte Release-Gates.
 
 ## Aktuelle IDs und strenge Schnittmenge
 
-Der tatsächlich abgeschlossene [zentrale Fünf-Gate-Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-ecology20b-twelve-reviewed-active-integration-root-v1/active-after-twelve-central.actual.json)
+Der tatsächlich abgeschlossene [zentrale Fünf-Gate-Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-ecology20b-twelve-reviewed-active-integration-root-v1/active-after-twelve-central.actual.json)
 endet mit **Exit 0 und null Bindungsblockern**. Die JSON-Datei wurde erst nach
 Prozessabschluss, erfolgreichem Parsen und ID-genauer Schutzprüfung atomar an
 den dauerhaften Nachweispfad übernommen. Ein bestandener Check ersetzt keine
@@ -28,7 +28,7 @@ V = aktuelle maschinelle Bildfreigabe. Nur die Schnittmenge zählt.
 
 ## Geprüfte Integrationen und Nettozuwachs
 
-Das geprüfte [Chemie-Viererpaket](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-four-reviewed-active-integration-checks-technical-20261007-v1/checks/current-strict-progress-and-preserved-ID-sets.actual.json)
+Das geprüfte [Chemie-Viererpaket](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-four-reviewed-active-integration-checks-technical-20261007-v1/checks/current-strict-progress-and-preserved-ID-sets.actual.json)
 erweitert seinen tatsächlichen lokalen Ausgangsstand von 169 auf 173 um
 **vier neue fachliche Abschlüsse**. Die zusätzlich wiederhergestellte
 D-Kontextbindung `d2cc…` zählt keinen neuen strengen Abschluss.
@@ -38,9 +38,9 @@ Die jüngsten Biologiepakete erweitern den tatsächlich nachgewiesenen lokalen
 
 | Paket | Vorher → nachher | Neue fachliche Abschlüsse | Zusätzlich gezählte wiederhergestellte Bindungen |
 | --- | --- | ---: | ---: |
-| [Ökologie20](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-ecology20-reviewed-active-integration-root-v1/package-strict-progress-and-terminal-checks.actual.json) | 100 → 120 | 20 | 0 |
-| [Zellzyklus/Evolution2](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-cellcycle-evolution-two-reviewed-active-integration-root-v1/package-strict-progress-and-terminal-checks.actual.json) | 120 → 122 | 2 | 0 |
-| [Weitere Ökologie12](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-ecology20b-twelve-reviewed-active-integration-root-v1/package-strict-progress-and-terminal-checks.actual.json) | 122 → 134 | 12 | 0 |
+| [Ökologie20](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-ecology20-reviewed-active-integration-root-v1/package-strict-progress-and-terminal-checks.actual.json) | 100 → 120 | 20 | 0 |
+| [Zellzyklus/Evolution2](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-cellcycle-evolution-two-reviewed-active-integration-root-v1/package-strict-progress-and-terminal-checks.actual.json) | 120 → 122 | 2 | 0 |
+| [Weitere Ökologie12](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-ecology20b-twelve-reviewed-active-integration-root-v1/package-strict-progress-and-terminal-checks.actual.json) | 122 → 134 | 12 | 0 |
 
 Beim jüngsten Zwölferpaket bleiben 462 andere ganze Ziele, 379 andere ganze
 Buchseiten und alle bisherigen 122 strengen Abschlüsse erhalten. Die echten
@@ -66,7 +66,7 @@ abgeschwächt werden. Die zugehörigen Regressionstests prüfen diese Risiken.
 Drei veraltete Informatik-Memory-Geltungsbindungen wurden exakt aus ihren
 bereits gültigen Herkunftszielen wiederhergestellt. Ganze Texte, Karten und
 Reviewnachweise bleiben unverändert. Diese notwendige
-[Schutzreparatur](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/memory-final-origin-protected-binding-restoration-technical-root-v1/technical-bindings-terminal-checks.actual.json)
+[Schutzreparatur](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/memory-final-origin-protected-binding-restoration-technical-root-v1/technical-bindings-terminal-checks.actual.json)
 erhält Informatik-M6 und zählt **null neue fachliche Abschlüsse**. Alle neun
 geschützten Reifegrad-Untergrenzen bestehen; die Qualitätsgrenzen bleiben
 unverändert.
@@ -84,7 +84,7 @@ unverändert.
 - **Flora/Fauna20:** 20 ganze aktuelle Ziele, 40 vollständige gemeinsame DE/EN-Fälle
   und zwei ausdrücklich bedingte Fischwahlfälle. Native P20/A20 sowie die
   erforderlichen unveränderten Blütenkarten, Herkunftsziele und Decksichtbarkeit
-  bestehen. Der [Autorkandidat](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-flora-fauna20-current391-author-v1/author.current-whole-text-P20-source-AM.first.freeze.json)
+  bestehen. Der [Autorkandidat](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/biologie-flora-fauna20-current391-author-v1/author.current-whole-text-P20-source-AM.first.freeze.json)
   hat noch keine Bilder oder unabhängigen D/P/V-Abschlüsse: **strenger Zuwachs 0**.
 - **Chemie B008:** regionale Quellen-/Operatorpakete bleiben begrenzte inaktive
   Kandidaten. Partial-Komponenten und Navigation schließen keine ganzen
@@ -103,7 +103,7 @@ Prüfbarkeit ohne solche Volltexte neu als Nachweise zu committen.
 ## Maschinenprüfungen und Übergabe
 
 Die terminalen Prüfergebnisse und verbleibenden Grenzen werden im
-[Abschlussprotokoll](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-ecology34-commit-checkpoint-root-v1/final-machine-checkpoint.actual.json)
+[Abschlussprotokoll](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-ecology34-commit-checkpoint-root-v1/final-machine-checkpoint.actual.json)
 festgehalten. Buch- und Inventarableitungen werden aus den aktuellen
 geprüften Eingängen erzeugt; ihre technische Neubindung behauptet keinen
 zusätzlichen fachlichen Review.

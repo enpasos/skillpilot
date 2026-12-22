@@ -27,7 +27,7 @@ You do not need Git for this. An issue is enough.
 
 ### Clone without pulling gigabytes
 
-A complete checkout of the repository takes almost 50 GB on disk, mostly review evidence and images. Application development does not need them. This partial clone leaves them out. It transfers about 1.3 GB and takes 3 GB on disk:
+A complete checkout of the repository takes more than 20 GB on disk, mostly review evidence and images. Application development does not need them. This partial clone leaves them out. It transfers about 1.3 GB and takes 3 GB on disk:
 
 ```bash
 git clone --filter=blob:none --depth 1 --no-checkout https://github.com/enpasos/skillpilot.git

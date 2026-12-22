@@ -22,8 +22,8 @@ kein Ersatz für den Nenner von 402 curricularAtomic-Zielen.
 
 Nachweise:
 
-- [Aktueller zentraler Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-manganometry-current402-active-adoption-root-20261012-v5/checks/central-current402-after-five.actual.json)
-- [Tatsächlicher normaler Prüflauf](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-manganometry-current402-active-adoption-root-20261012-v5/checks/central-current402-after-five.run.actual.json)
+- [Aktueller zentraler Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-manganometry-current402-active-adoption-root-20261012-v5/checks/central-current402-after-five.actual.json)
+- [Tatsächlicher normaler Prüflauf](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-manganometry-current402-active-adoption-root-20261012-v5/checks/central-current402-after-five.run.actual.json)
 
 ## Nettozuwachs und fachliche Arbeit
 
@@ -46,7 +46,7 @@ Beschreibungsauflösungen erzeugt. Historische Reviews, Bilder und Pakete bleibe
 unverändert erhalten. Eine Umbenennung alter Folgeprüfungen in Erstprüfungen
 wurde nicht als fachliche Arbeit verwendet.
 
-- [Übernahme der vier Naturstoff-Ziele](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q2-four-current402-normal-integration-root-20261012-v3/APPLIED.selected-four-active-adoption.actual.json)
+- [Übernahme der vier Naturstoff-Ziele](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q2-four-current402-normal-integration-root-20261012-v3/APPLIED.selected-four-active-adoption.actual.json)
 - [Normale Manganometrie-Beschreibungsauflösung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-manganometry-current402-normal-integration-root-20261012-v4/native-D1/resolution-index.json)
 - [Tatsächliche aktive Manganometrie-Übernahme](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-manganometry-current402-active-adoption-root-20261012-v5/APPLIED.one-current-scientific-adoption.actual.json)
 

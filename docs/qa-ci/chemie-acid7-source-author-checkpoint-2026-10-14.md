@@ -11,7 +11,7 @@ Maschinelle QS behauptet keine menschliche Prüfung, Freigabe oder Erprobung.
 Die [isolierte Säure/Basen-Integration](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-acid7-current419-paired-D6-retained059-P7A7M2V1-inactive-integration-technical-20261014-v4)
 erreicht im unveränderten zentralen Prüfer **312/419 (74,5 %), 107 offen**.
 Alle sechs Abschlussprüfungen bestehen, ohne Blocker im Fünf-Gate-Bericht.
-Die [tatsächliche zentrale Messung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-acid7-current419-paired-D6-retained059-P7A7M2V1-inactive-integration-technical-20261014-v4/receipts/ACTUAL.current419-acid7-final.central.stock-report.json)
+Die [tatsächliche zentrale Messung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-acid7-current419-paired-D6-retained059-P7A7M2V1-inactive-integration-technical-20261014-v4/receipts/ACTUAL.current419-acid7-final.central.stock-report.json)
 bestätigt **sieben neue fachliche Abschlüsse** gegenüber dem
 [305er-Vorgänger](chemie-naturstoffe-context-checkpoint-2026-10-14.md).
 Alle bisherigen 305 Abschlüsse bleiben erhalten. Die aktuellen Seiten- und
@@ -57,7 +57,7 @@ sowie bei 360 und 680 Pixel Breite unabhängig geprüft.
 
 ## Sicherung und Wiederaufnahme
 
-Der [technische Checkpoint](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-acid7-source-author-inactive-checkpoint-root-20261014-v1)
+Der [technische Checkpoint](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-acid7-source-author-inactive-checkpoint-root-20261014-v1)
 bindet die vollständige neue Dateimenge und die lokalen Prüfbelege.
 Zur Sicherung gehören auch tatsächlich gebundene PDF-/HTML-Eingaben, die
 unter allgemeine Ignore-Regeln fallen. Temporäre Ausführungshosts werden

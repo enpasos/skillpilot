@@ -40,8 +40,8 @@ sowie die richtigen curricularen Routen bleiben erforderlich.
 
 ## Erhaltene Kandidaten und Fortsetzung
 
-Der endliche [Sicherungsselektor](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie315-inactive-checkpoint-root-20261015-v1/FINAL.finite-current419-checkpoint.json)
-bindet die abgeschlossenen Pakete. Der [Integrationsselektor](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-acid10-current419-paired-native-inactive-integration-root-20261015-v1/NEUTRAL.final-current419-paired-three.json)
+Der endliche [Sicherungsselektor](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie315-inactive-checkpoint-root-20261015-v1/FINAL.finite-current419-checkpoint.json)
+bindet die abgeschlossenen Pakete. Der [Integrationsselektor](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-acid10-current419-paired-native-inactive-integration-root-20261015-v1/NEUTRAL.final-current419-paired-three.json)
 führt zum tatsächlichen Bericht, der Netto-Differenz, den nativen Auflösungen
 und der sparsamen Rekonstruktion. Der reale Repository-Symlinkprüfer besteht;
 es gibt keine Bindung an ignorierte temporäre Dateien.

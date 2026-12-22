@@ -110,7 +110,7 @@ Prüfungen und null zentralen Befunden. Der erste Fehlerbericht bleibt erhalten.
 Das ist ein geprüfter Integrationskandidat; die oben genannten Quellen- und
 HE-Zulassungsbefunde bleiben separate, tatsächliche M7-Hindernisse.
 
-Der [aktuelle maschinelle Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-eight-M-visibility-paired-successor-private-L4-apply-and-central-repeat-technical-20261016-v1/actual-single-central-repeat-after-M0-and-D0.raw.stdout.txt)
+Der [aktuelle maschinelle Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-eight-M-visibility-paired-successor-private-L4-apply-and-central-repeat-technical-20261016-v1/actual-single-central-repeat-after-M0-and-D0.raw.stdout.txt)
 ist Teil dieses Checkpoints. Menschliche Prüfung oder Erprobung wird damit nicht
 behauptet.
 
