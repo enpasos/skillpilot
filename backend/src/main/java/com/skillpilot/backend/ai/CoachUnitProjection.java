@@ -145,6 +145,10 @@ public final class CoachUnitProjection {
         return unit;
     }
 
+    /** Each rating raises the state version. Without the reload the next call carries the old one and is refused. */
+    static final String AFTER_PRACTICE = "Card ratings change stateVersion: when the learner returns from the cards, "
+            + "reload the context before any other tool call, then continue with its active goal or next step.";
+
     private static String cardStepInstruction(boolean practice, boolean check, boolean propose, boolean backendChooses) {
         String onRequest = check && !propose
                 ? " If the learner explicitly asks to check this unit's flashcards, call checkAction, " + CHECK_COPY
@@ -156,16 +160,15 @@ public final class CoachUnitProjection {
         if (practice && backendChooses) {
             return CARD_STEP_MOMENT + "call practiceAction first, before the next goal's content or image, copying "
                     + "its arguments unchanged and adding only the current learningSessionId. Say only that dueCards "
-                    + "flashcards of this unit are due, then let the learner practise in the card component. When the "
-                    + "learner returns, continue with the active goal or next step of the context." + (propose ? proposal : "")
+                    + "flashcards of this unit are due, then let the learner practise in the card component. "
+                    + AFTER_PRACTICE + (propose ? proposal : "")
                     + onRequest + " " + CARD_STEP_PRIORITY;
         }
         if (practice) {
             return CARD_STEP_MOMENT + "offer the flashcards as the first option, before the next goals: say only that "
                     + "dueCards flashcards of this unit are due. Call practiceAction, copying its arguments unchanged and "
                     + "adding only the current learningSessionId, only after the learner chooses the cards; otherwise "
-                    + "follow the learner's choice. When the learner returns from the cards, continue with the active "
-                    + "goal or next step of the context." + (propose ? proposal : "") + onRequest + " " + CARD_STEP_PRIORITY;
+                    + "follow the learner's choice. " + AFTER_PRACTICE + (propose ? proposal : "") + onRequest + " " + CARD_STEP_PRIORITY;
         }
         if (propose) {
             return CARD_STEP_MOMENT + "first propose the unit card check: the learner knew every card of this unit on "

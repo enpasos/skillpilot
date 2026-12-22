@@ -589,8 +589,8 @@ export function recoveredCall(failed, later, afterCards, succeeded) {
   const reload = afterCards ? later.findIndex(tool => tool.name === CONTEXT && succeeded(tool)) : -1
   if (afterCards && reload < 0) return false
   const retry = later.slice(reload + 1).find(tool => tool.name === failed.name && succeeded(tool))
-  return Boolean(retry && (!afterCards || (retry.input?.goalId === failed.input?.goalId
-    && retry.input?.practiceScopeId === failed.input?.practiceScopeId)))
+  return Boolean(retry && retry.input?.goalId === failed.input?.goalId
+    && retry.input?.practiceScopeId === failed.input?.practiceScopeId)
 }
 
 /**

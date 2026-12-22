@@ -193,6 +193,23 @@ export function turnConnectorErrors(turns) {
   return errors
 }
 
+/**
+ * The Product Owner's rule of 22 December 2026: a refused call that the coach repeats correctly in the same turn is
+ * acceptable as an exception. When the wrong call regularly comes first, the skill, an instruction or the tool is
+ * described wrongly, and the walk fails. Regularly means: the same tool with the same error at least three times and in
+ * more than one of twenty calls of that tool, the calls after card practice included.
+ */
+export function refusalPatterns(turns) {
+  const calls = turns.flatMap(turn => turn.tools ?? []).filter(tool => tool.source === 'skillpilot')
+  const groups = new Map()
+  for (const error of turnConnectorErrors(turns).filter(entry => entry.recovered)) {
+    const key = `${error.name} ${error.errorCode}`
+    groups.set(key, { name: error.name, errorCode: error.errorCode, count: (groups.get(key)?.count ?? 0) + 1 })
+  }
+  return [...groups.values()].map(group => ({ ...group, calls: calls.filter(call => call.name === group.name).length }))
+    .filter(group => group.count >= 3 && group.count / group.calls > 0.05)
+}
+
 const sameResults = (left, right) => JSON.stringify([...mastered(left)].sort()) === JSON.stringify([...mastered(right)].sort())
 const savedGoal = tool => tool.outcome?.savedGoalId ?? tool.input?.goalId
 
@@ -382,8 +399,11 @@ export function evaluateWalk(run) {
   if (!autoPilotHeld) reasons.push(`setup: AutoPilot was not ${autoPilot ? 'on' : 'off'} throughout`)
   for (const error of turnConnectorErrors(turns)) {
     const text = `turn ${error.turn}: ${error.name} answered ${error.errorCode}${error.recovered ? ', repaired in the same turn' : ''}`
-    if (error.afterCardPractice && error.recovered) findings.push(`connector: ${text} after the card practice (the expected reload)`)
+    if (error.recovered) findings.push(`connector: ${text}${error.afterCardPractice ? ' after the card practice' : ''}`)
     else reasons.push(`connector: ${text}`)
+  }
+  for (const { name, errorCode, count, calls } of refusalPatterns(turns)) {
+    reasons.push(`connector: ${name} was refused with ${errorCode} in ${count} of ${calls} calls: a pattern, so its description needs a change`)
   }
   for (const conversation of conversations) {
     // The Product Owner's rule of 21 December 2026: a mistyped tool name that the host refused is a finding, never an unknown tool.
