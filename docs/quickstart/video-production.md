@@ -1,10 +1,5 @@
 # Quickstart-Video aktualisieren
 
-> **Seit dem 22. Dezember 2026** beschreibt der geschriebene Schnellstart nur
-> noch die Installation über die Plugin-Datei (Entscheidung des Product
-> Owners). Das Video zeigt noch den Marketplace-Weg; eine Neuaufnahme ist offen.
-> Die Marketplace-Schritte unten dokumentieren die bisherigen Aufnahmen.
-
 ## Aktuelle Fassung vom 24. November 2026
 
 Die deutschen und englischen Videos zeigen den Einstieg von der SkillPilot-ID

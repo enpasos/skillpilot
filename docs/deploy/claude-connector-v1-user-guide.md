@@ -4,19 +4,24 @@ SkillPilot connects your personal learning path with Claude. Your permanent
 SkillPilot ID remains entirely inside SkillPilot. Claude receives neither an ID
 file nor its password.
 
-> **Status:** The plugin is submitted to Anthropic and not yet listed in
-> Claude's public plugin directory. Install it with the plugin file.
+> **Status:** The plugin is submitted to Anthropic and is not yet in Claude's
+> public plugin directory. Install it through the SkillPilot Marketplace.
 
 ## Install once
 
-1. On an eligible paid Claude account, download the plugin file from the
-   [SkillPilot plugin page](https://skillpilot.com/plugins#claude-plugin). In
-   Claude Web, open **Settings → Plugins** and add the file with
-   **Add → Upload plugin**. If an older SkillPilot plugin is installed, remove
-   it once you have the new file, then upload. This also applies to
-   **SkillPilot Coach v1**, the plugin's name up to version 1.1.16: Claude does
-   not update it to the new name, and it no longer reaches SkillPilot. Learning
-   progress stays.
+1. On an eligible paid Claude account, open **Settings → Plugins** in Claude Web
+   and choose **Add → Add marketplace → Add from a repository**. Paste
+   `https://github.com/enpasos/skillpilot-claude-marketplace`, leave **Sync
+   automatically** on and choose **Sync**. Then add the plugin **SkillPilot
+   Coach** under **Discover**. The [quickstart](../quickstart/story.en.md)
+   shows this route with pictures. If the Marketplace does not offer the
+   plugin, download the plugin file from the
+   [SkillPilot plugin page](https://skillpilot.com/plugins#claude-plugin) and
+   add it with **Add → Upload plugin**. Up to version 1.1.16 the plugin was
+   called **SkillPilot Coach v1**. Claude does not update that earlier plugin
+   to the new name, and it no longer reaches SkillPilot. Remove it only once
+   you have **SkillPilot Coach** at hand, offered in the Marketplace or
+   downloaded as a file. Learning progress stays.
 2. Open the plugin's **Connectors** tab and connect the included **SkillPilot**
    connector. Claude may show a dialog titled **Add custom connector** in
    which the name `skillpilot` and the address

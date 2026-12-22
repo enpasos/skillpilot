@@ -2,7 +2,7 @@
 
 Du startest auf der SkillPilot-Webseite und lernst im Chat deines Coaches. Hier siehst du den Weg zur ersten Matheaufgabe mit Claude. Dafür brauchst du ein Claude-Pro-Konto und musst mindestens 18 Jahre alt sein.
 
-[Video zum Lernstart ansehen](https://skillpilot.com/quickstart/de#video). Das Video zeigt noch die frühere Installation über einen Marketplace. Folge für die Installation Schritt 3 weiter unten.
+[Video zum Lernstart ansehen](https://skillpilot.com/quickstart/de#video)
 
 ## 1. Auf der Startseite beginnen
 
@@ -28,16 +28,23 @@ Unter **Los geht’s** wählst du **Claude-Lerncoach** und dann **Plugin einrich
 
 ![Die Anbieterauswahl im Lernstart mit Claude, ChatGPT Desktop und Gemini.](quickstart-provider.de.webp)
 
-1. **Plugin-Datei herunterladen.** Wähle auf der SkillPilot-Installationsseite **Plugin-Datei herunterladen**. Lass die `.plugin`-Datei, wie sie ist. Du musst nichts entpacken.
-2. **In Claude hochladen.** Melde dich im Browser bei Claude an und öffne **Einstellungen → Plugins**. Die Schaltfläche **Plugins in Claude öffnen** auf der Installationsseite bringt dich dorthin. Über **Hinzufügen** oben rechts wählst du **Plugin hochladen** und dann die heruntergeladene Datei.
-3. **Version prüfen.** Unter **Deine Plugins** sollte **SkillPilot Coach** jetzt aktiviert sein und dieselbe Version zeigen wie die Installationsseite.
+1. **Marketplace öffnen.** Melde dich im Browser bei Claude an und öffne **Einstellungen → Plugins**. Die Schaltfläche **Plugins in Claude öffnen** auf der SkillPilot-Installationsseite bringt dich direkt dorthin. Über **Hinzufügen** oben rechts wählst du **Marketplace hinzufügen → Aus einem Repository hinzufügen**.
+2. **Adresse einfügen.** Kopiere diese Adresse in das Repository-Feld, lass **Automatisch synchronisieren** eingeschaltet und wähle **Synchronisieren**.
+
+    `https://github.com/enpasos/skillpilot-claude-marketplace`
+
+    *Claude-Webansicht vom 13. September 2026. Im Feld „URL“ ist auch die Kurzform der Adresse möglich.*
+
+    ![Claude Web zeigt das Repository-Feld, die automatische Synchronisierung und die Schaltfläche „Synchronisieren“.](quickstart-claude-marketplace.de.webp)
+
+3. **Plugin hinzufügen.** Suche unter **Entdecken** nach **SkillPilot Coach** aus dem Marketplace **skillpilot-claude-marketplace**. Vergleiche die Version mit der Angabe im Tab **SkillPilot-Plugins**. Wähle **Hinzufügen**. Unter **Deine Plugins** sollte der Coach jetzt als aktiviert erscheinen. Das Plugin hieß früher **SkillPilot Coach v1**, und Claude aktualisiert es nicht auf den neuen Namen. Bietet der Marketplace nur **SkillPilot Coach v1** an, nutze die Plugin-Datei aus dem Tab **SkillPilot-Plugins**. Ein noch installiertes **SkillPilot Coach v1** entfernst du erst, wenn du **SkillPilot Coach** vor dir hast: im Marketplace angeboten oder als heruntergeladene Datei.
 4. **Verbinden.** Öffne im installierten Plugin **Konnektoren → skillpilot**. Falls nötig, wähle **Verbinden**, melde dich an und bestätige die Freigabe. Sobald dort **Verbunden** steht, kannst du mit dem Lernen starten.
 
 ![Unter „Konnektoren“ zeigt Claude beim Eintrag „skillpilot“ den Status „Verbunden“.](quickstart-claude-connector.de.webp)
 
 *Claude-Webansicht vom 13. September 2026.*
 
-Hast du schon eine ältere Version oder **SkillPilot Coach v1**, wie das Plugin früher hieß? Lade zuerst die aktuelle Datei herunter. Öffne dann beim alten Plugin das Menü **⋮**, wähle **Entfernen** und lade die neue Datei hoch. Dein Lernfortschritt bleibt erhalten. [SkillPilot-Installationsseite](https://skillpilot.com/plugins#claude-plugin)
+Fehlt der Marketplace, bietet er eine ältere Version oder nur **SkillPilot Coach v1** an? Lade auf der SkillPilot-Installationsseite die aktuelle `.plugin`-Datei herunter. Wähle in Claude unter **Plugins → Hinzufügen → Plugin hochladen** die Datei und verbinde anschließend wie oben den Konnektor. [SkillPilot-Installationsseite](https://skillpilot.com/plugins#claude-plugin)
 
 ## 4. Die erste Aufgabe im Chat lösen
 

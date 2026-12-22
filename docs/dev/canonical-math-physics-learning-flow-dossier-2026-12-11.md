@@ -16,7 +16,7 @@
 
 **Einmal schneiden, in 16 Ländern einbetten.** Der vollständige Weg bis zum kanonischen LK vereint alle regulären Lernziele der Länder und des GK. Jedes Land wählt die Bausteine aus und ordnet sie zeitlich. In der Sek I stehen die Bausteine auf einem gemeinsamen Weg. In der Sek II bekommt jeder Zusatz seine eigene Aufgabe und eigene Karten. Was ein Land nicht nennt, aber braucht, bleibt als Vorbereitung ohne eigene Prüfung im Lernweg. Als Voraussetzung halten wir nur fest, was der nächste Schritt wirklich braucht.
 
-**Wo lohnt es sich, jetzt in die Breite zu gehen?** Bei den [komplexen Zahlen](https://github.com/enpasos/skillpilot/blob/4acd1049875be2df501800de1be65e7f0d2dded7/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-v1/README.md) war die Reihenfolge der Rechenschritte schon verbessert. Warum braucht man überhaupt neue Zahlen? Diese Frage fehlte am Anfang. Ein Einstieg kann acht Kursansichten verbessern. Der Sprint (lokal: `http://127.0.0.1:8770/#sprint`) macht überprüfbar, ob er dort ankommt. Ob er die Lernenden bis zur selbstständigen Anwendung trägt, prüfen wir an der ganzen Einheit.
+**Wo lohnt es sich, jetzt in die Breite zu gehen?** Bei den [komplexen Zahlen](https://github.com/enpasos/skillpilot/blob/4acd1049875be2df501800de1be65e7f0d2dded7/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-v1/README.md) war die Reihenfolge der Rechenschritte schon verbessert. Warum braucht man überhaupt neue Zahlen? Diese Frage fehlte am Anfang. Ein Einstieg kann acht Kursansichten verbessern. Der [Sprint](http://127.0.0.1:8770/#sprint) macht überprüfbar, ob er dort ankommt. Ob er die Lernenden bis zur selbstständigen Anwendung trägt, prüfen wir an der ganzen Einheit.
 
 | Was der Rückblick zeigt | Wie wir darauf reagieren |
 | --- | --- |
@@ -25,7 +25,7 @@
 | Dieselbe Lücke taucht in mehreren Einheiten auf. | Die gemeinsame Ursache beheben und an einem zweiten Beispiel prüfen. |
 | Viele Einzelteile werden fertig, aber kein weiterer Lernweg lässt sich durchspielen. | Die nächste Einheit vom Einstieg bis zur selbstständigen Anwendung fertigstellen, bevor wir weitere Einzelteile produzieren. |
 
-Stand und Termine (lokal: `http://127.0.0.1:8770/`) · [Drei Lernwege zum Nachprüfen](#faelle) · [Lieferungen und Belege](stage-plan-management-summary.md)
+[Stand und Termine](http://127.0.0.1:8770/) · [Drei Lernwege zum Nachprüfen](#faelle) · [Lieferungen und Belege](stage-plan-management-summary.md)
 
 ## Was feststeht und was wir prüfen
 
@@ -218,7 +218,7 @@ Bei einem positiven Bestand $y$ mit $y'=ky$ und $y(0)=y_0>0$ führt die Trennung
 
 **Wer prüft was?** Ein unabhängiger Prüfer geht den ganzen Weg und löst die Bogenaufgabe allein mit dem Gelernten. Wir prüfen den vollständigen Ablauf im Coach-Chat mit und ohne AutoPilot. Der Product Owner organisiert die Erprobung mit einer erwachsenen Person. Bis dahin bleibt diese Erprobung ausdrücklich offen und die Arbeit geht weiter.
 
-**Was dafür genügt.** Der Rückblick im Dashboard (lokal: `http://127.0.0.1:8770/#review`) zieht Ergebnisse und Änderungen des Umfangs aus `main`. Für die Entscheidung genügt ein prüfbares Beispiel mit dem bisherigen Hindernis, der Änderung und dem noch offenen Punkt. Vorhandene Aufgaben, Kursansichten und Chatverläufe liefern die Belege. Ein besserer Zähler für Bilder oder Einstiege allein belegt weder eine vollständige Einheit noch eine Lernwirkung.
+**Was dafür genügt.** Der [Rückblick im Dashboard](http://127.0.0.1:8770/#review) zieht Ergebnisse und Änderungen des Umfangs aus `main`. Für die Entscheidung genügt ein prüfbares Beispiel mit dem bisherigen Hindernis, der Änderung und dem noch offenen Punkt. Vorhandene Aufgaben, Kursansichten und Chatverläufe liefern die Belege. Ein besserer Zähler für Bilder oder Einstiege allein belegt weder eine vollständige Einheit noch eine Lernwirkung.
 
 Die sechs Phasen beschreiben, was wir fachlich und technisch absichern. Innerhalb eines Sprints können wir mehrere davon an derselben Einheit durchlaufen. Welche Kurse schon abgedeckt sind und was bis zur Einführung noch fehlt, bleibt dabei sichtbar.
 
