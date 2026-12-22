@@ -4,21 +4,19 @@ SkillPilot connects your personal learning path with Claude. Your permanent
 SkillPilot ID remains entirely inside SkillPilot. Claude receives neither an ID
 file nor its password.
 
-> **Status:** Claude v1 is still being prepared for public release. After
-> approval, the public SkillPilot plugin is the preferred complete installation
-> for eligible paid Claude Web chat users.
+> **Status:** The plugin is submitted to Anthropic and not yet listed in
+> Claude's public plugin directory. Install it with the plugin file.
 
 ## Install once
 
-1. On an eligible paid Claude account, open **Plugins** and install or enable
-   **SkillPilot Coach**. If Claude does not offer it there yet, download the
-   plugin file from the
-   [SkillPilot plugin page](https://skillpilot.com/plugins#claude-plugin) and
-   add it with **Add → Upload plugin**. Up to version 1.1.16 the plugin was
-   called **SkillPilot Coach v1**. Claude does not update that earlier plugin
-   to the new name, and it no longer reaches SkillPilot. Remove it only once
-   you have **SkillPilot Coach** at hand, offered in Claude or downloaded as a
-   file. Learning progress stays.
+1. On an eligible paid Claude account, download the plugin file from the
+   [SkillPilot plugin page](https://skillpilot.com/plugins#claude-plugin). In
+   Claude Web, open **Settings → Plugins** and add the file with
+   **Add → Upload plugin**. If an older SkillPilot plugin is installed, remove
+   it once you have the new file, then upload. This also applies to
+   **SkillPilot Coach v1**, the plugin's name up to version 1.1.16: Claude does
+   not update it to the new name, and it no longer reaches SkillPilot. Learning
+   progress stays.
 2. Open the plugin's **Connectors** tab and connect the included **SkillPilot**
    connector. Claude may show a dialog titled **Add custom connector** in
    which the name `skillpilot` and the address

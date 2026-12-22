@@ -2,7 +2,7 @@
 
 You start on the SkillPilot website and learn in your coach’s chat. This example takes you to your first maths problem with Claude. You’ll need a Claude Pro account and must be at least 18.
 
-[Watch the walkthrough](https://skillpilot.com/quickstart/en#video)
+[Watch the walkthrough](https://skillpilot.com/quickstart/en#video). The video still shows the earlier installation through a marketplace. To install the coach, follow step 3 below.
 
 ## 1. Start on the home page
 
@@ -28,23 +28,16 @@ Under **Let’s go**, select **Claude learning coach**, then **Set up plugin**. 
 
 ![The coach selector showing Claude, ChatGPT Desktop and Gemini.](quickstart-provider.en.webp)
 
-1. **Open the marketplace menu.** Sign in to Claude in your browser and open **Settings → Plugins**. The **Open plugins in Claude** button on the SkillPilot setup page takes you there directly. From the **Add** menu at the top right, choose **Add marketplace → Add from a repository**.
-2. **Enter the address.** Copy this address into the repository field, leave **Sync automatically** on and select **Sync**.
-
-    `https://github.com/enpasos/skillpilot-claude-marketplace`
-
-    *Claude Web, September 13, 2026. The URL field also accepts the shorter repository name shown here.*
-
-    ![The Claude Web dialog shows the repository field, automatic updates and the Sync button.](quickstart-claude-marketplace.en.webp)
-
-3. **Add the plugin.** Under **Discover**, find **SkillPilot Coach** from **skillpilot-claude-marketplace**. Compare the version with the one shown in the **SkillPilot plugins** tab, then select **Add**. You should now see the coach enabled under **Your plugins**. The plugin used to be called **SkillPilot Coach v1**, and Claude does not update it to the new name. If the marketplace offers only **SkillPilot Coach v1**, use the plugin file from the **SkillPilot plugins** tab. Remove a **SkillPilot Coach v1** that is still installed only once you have **SkillPilot Coach** at hand: offered in the marketplace or downloaded as a file.
+1. **Download the plugin file.** On the SkillPilot setup page, select **Download plugin file**. Keep the `.plugin` file as it is; there is nothing to unpack.
+2. **Upload it to Claude.** Sign in to Claude in your browser and open **Settings → Plugins**. The **Open plugins in Claude** button on the setup page takes you there. From the **Add** menu at the top right, choose **Upload plugin** and select the downloaded file.
+3. **Check the version.** Under **Your plugins**, **SkillPilot Coach** should now be enabled and show the same version as the setup page.
 4. **Connect it.** In the installed plugin, open **Connectors → skillpilot**. If needed, select **Connect**, sign in and approve access. Once you see **Connected**, you’re ready to start learning.
 
 ![Under Connectors, Claude shows Connected next to skillpilot.](quickstart-claude-connector.en.webp)
 
 *Claude Web, September 13, 2026.*
 
-If the marketplace is missing, offers an older version or offers only **SkillPilot Coach v1**, download the current `.plugin` file from the SkillPilot setup page. In Claude, select the file under **Plugins → Add → Upload plugin**, then connect it as described above. [SkillPilot setup page](https://skillpilot.com/plugins#claude-plugin)
+Do you already have an older version, or **SkillPilot Coach v1** under its earlier name? Download the current file first. Then open the **⋮** menu of the old plugin, select **Remove** and upload the new file. Your learning progress stays. [SkillPilot setup page](https://skillpilot.com/plugins#claude-plugin)
 
 ## 4. Try your first problem in the chat
 

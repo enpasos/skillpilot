@@ -4,22 +4,20 @@ SkillPilot verbindet deinen persönlichen Lernpfad mit Claude. Deine dauerhafte
 SkillPilot-ID bleibt dabei vollständig in SkillPilot. Claude erhält weder eine
 ID-Datei noch ihr Passwort.
 
-> **Stand:** Claude v1 wird noch für die öffentliche Veröffentlichung
-> vorbereitet. Nach der Freigabe ist das öffentliche SkillPilot-Plugin das
-> bevorzugte vollständige Paket für berechtigte Nutzerinnen und Nutzer der
-> bezahlten Claude-Angebote im Web-Chat.
+> **Stand:** Das Plugin ist bei Anthropic eingereicht und steht noch nicht im
+> öffentlichen Plugin-Verzeichnis von Claude. Installiere es über die
+> Plugin-Datei.
 
 ## Einmal installieren
 
-1. Öffne mit einem berechtigten bezahlten Claude-Konto **Plugins** und
-   installiere oder aktiviere **SkillPilot Coach**. Bietet Claude es dort noch
-   nicht an, lade die Plugin-Datei von der
-   [SkillPilot-Plugin-Seite](https://skillpilot.com/plugins#claude-plugin) und
-   füge sie über **Hinzufügen → Plugin hochladen** hinzu. Bis Version 1.1.16
-   hieß das Plugin **SkillPilot Coach v1**. Claude aktualisiert dieses ältere
-   Plugin nicht auf den neuen Namen, und es erreicht SkillPilot nicht mehr.
-   Entferne es erst, wenn du **SkillPilot Coach** vor dir hast: in Claude
-   angeboten oder als heruntergeladene Datei. Der Lernfortschritt bleibt
+1. Lade mit einem berechtigten bezahlten Claude-Konto die Plugin-Datei von der
+   [SkillPilot-Plugin-Seite](https://skillpilot.com/plugins#claude-plugin)
+   herunter. Öffne in Claude Web **Einstellungen → Plugins** und füge die Datei
+   über **Hinzufügen → Plugin hochladen** hinzu. Ist schon ein älteres
+   SkillPilot-Plugin installiert, entferne es, sobald du die neue Datei hast,
+   und lade sie dann hoch. Das gilt auch für **SkillPilot Coach v1**, wie das
+   Plugin bis Version 1.1.16 hieß: Claude aktualisiert es nicht auf den neuen
+   Namen, und es erreicht SkillPilot nicht mehr. Der Lernfortschritt bleibt
    erhalten.
 2. Öffne im Plugin den Bereich **Konnektoren** und verbinde den enthaltenen
    Konnektor **SkillPilot**. Claude zeigt dabei unter Umständen einen Dialog

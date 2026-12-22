@@ -1,5 +1,9 @@
 # Canonical Gymnasium Implementation Plan
 
+> **Historical plan of March 2026.** Its percentages measure the move away from
+> the old source trees, not the current course. The
+> [canonical course](kanonischer-kurs-konzept.md) (German) governs today.
+
 Snapshot: `2026-03-16`
 
 Runtime cleanup note (`2026-08-29`): the temporary single-learner and bulk

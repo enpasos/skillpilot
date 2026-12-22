@@ -1,5 +1,9 @@
 # Umsetzungsplan Kanonisches Gymnasium
 
+> **Historischer Plan vom März 2026.** Die Prozentwerte messen die Ablösung der
+> alten Quellbäume, nicht den heutigen Kurs. Maßgeblich ist heute der
+> [kanonische Kurs](kanonischer-kurs-konzept.md).
+
 Snapshot: `2026-03-16`
 
 Hinweis zur Laufzeitbereinigung (`2026-08-29`): Die temporären Einzel- und Sammel-Cutover-Endpunkte
