@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: Apache-2.0
+/** M9 of a school block: where its parts come from, and that a changed part takes the evidence away. */
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import type { SkillLandscape } from '../src/landscapeTypes'
+import { evaluateSchoolCourses, schoolCourses, schoolStatus } from './generateSchoolBuildingBlockStatus'
+import type { EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
+import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
+import { evaluateSchoolCourse, type SchoolCourse } from './lib/schoolBuildingBlocks'
+
+const goal = (id: string, extra: object = {}) => ({ id, title: id, titleEn: id, description: 'Text', descriptionEn: 'Text',
+  type: 'atomic', contains: [], requires: [] as string[], ...extra })
+const exam = (id: string, coveredGoalIds: string[], extra: object = {}) => goal(id, { requires: coveredGoalIds, examData: {
+  reviewStatus: 'released', coveredGoalIds,
+  scoring: { maxPoints: 10, passingPoints: 8, steps: [{ id: 'A', points: 5 }, { id: 'B', points: 5 }] },
+}, ...extra })
+const fixture = () => ({
+  course: { schemaVersion: 1, subject: 'mathematik', blocks: [
+    { id: 'block', title: 'Block', titleEn: 'Block', question: 'Warum?', idea: 'Darum.', term: 'Q2', level: 'G', goalIds: ['a', 'b'] },
+  ] } as SchoolCourse,
+  catalog: { landscapeId: 'math', goals: [goal('before'), goal('a', { requires: ['before'] }), goal('b', { requires: ['a'] }),
+    exam('task', ['a', 'b']), exam('part', ['a'])] } as unknown as SkillLandscape,
+  decks: [{ file: 'deck.de.json', cards: [{ id: 'card', front: 'Frage', originGoalIds: ['a'] }] }],
+  exercises: [{ goalId: 'a', de: { prompt: 'Übung' } }, { goalId: 'b', de: { prompt: 'Übung' } }],
+  performances: { schemaVersion: 1 as const, landscapeId: 'math', assessments: { task: { shortKey: 'task', performances: [
+    { id: 'p1', goalIds: ['a'], label: 'A', labelEn: 'A', steps: ['A'], partialPoints: 0 },
+    { id: 'p2', goalIds: ['b'], label: 'B', labelEn: 'B', steps: ['B'], partialPoints: 0 },
+  ] } } },
+  register: null as EvidenceRegister | null,
+})
+const bytes = Buffer.from('Read.')
+const evaluate = (data: ReturnType<typeof fixture>) => evaluateSchoolCourse(data.course, data.catalog, {
+  ...data, comics: new Map(), readEvidence: () => bytes,
+  knowledge: new KnowledgeContextIndex([data.catalog as unknown as ContextLandscape]),
+}).buildingBlocks[0]
+
+// The task that covers exactly the block's goals closes it. The task for a part of them does not.
+const base = evaluate(fixture())
+assert.equal(base.taskId, 'task')
+assert.deepEqual(base.missing, [])
+assert.equal(base.criteria.closing.met, true, JSON.stringify(base.criteria.closing))
+assert.equal(base.awardedM9, false)
+
+// With all records the block reaches M9.
+const registered = () => {
+  const data = fixture()
+  const record = (criterion: EvidenceRecord['criterion'], extra: Partial<EvidenceRecord> = {}): EvidenceRecord => ({
+    unitId: 'block', criterion, file: `${criterion}.md`, sha256: 'sha256:' + createHash('sha256').update(bytes).digest('hex'),
+    contentSha256: base.contentSha256, result: 'confirmed', reader: 'an independent reader', date: '2026-12-22', ...extra })
+  data.register = { schemaVersion: 1, landscapeId: 'math', records: [
+    record('path', { priorKnowledgeSha256: base.priorKnowledgeSha256 }), record('level'),
+    record('chat', { autoPilot: false }), record('chat', { autoPilot: true }), record('acceptance')] }
+  return data
+}
+assert.equal(evaluate(registered()).awardedM9, true)
+
+// Each part of the block belongs to what was read.
+type Data = ReturnType<typeof fixture>
+const goalOf = (data: Data, id: string) => (data.catalog.goals as { id: string; description?: string }[]).find(entry => entry.id === id)!
+const changes: Record<string, (data: Data) => void> = {
+  goal: data => { goalOf(data, 'a').description += ' Neu.' },
+  task: data => { goalOf(data, 'task').description += ' Neu.' },
+  card: data => { data.decks[0].cards[0].front = 'Andere Frage' },
+  exercise: data => { data.exercises[0].de.prompt = 'Andere Übung' },
+  question: data => { data.course.blocks[0].question = 'Weshalb?' },
+}
+for (const [name, change] of Object.entries(changes)) {
+  const data = registered()
+  change(data)
+  const block = evaluate(data)
+  assert.equal(block.awardedM9, false, name)
+  assert.ok(block.criteria.acceptance.findings.some(finding => finding.code === 'contentChanged'), name)
+}
+// Earlier work is bound by the path alone. Another block's task, or a new place in the calendar, changes nothing.
+const prior = registered()
+goalOf(prior, 'before').description += ' Neu.'
+assert.deepEqual(evaluate(prior).criteria.path.findings, [{ code: 'priorKnowledgeChanged', file: 'path.md' }])
+assert.equal(evaluate(prior).criteria.acceptance.met, true)
+const unrelated = registered()
+goalOf(unrelated, 'part').description += ' Neu.'
+unrelated.course.blocks[0].term = 'Q1'
+assert.equal(evaluate(unrelated).awardedM9, true)
+
+// What is missing is named.
+const missing = (change: (data: Data) => void) => { const data = registered(); change(data); return evaluate(data) }
+assert.deepEqual(missing(data => { data.exercises.pop() }).missing, ['exercise'])
+assert.deepEqual(missing(data => { data.course.blocks[0].goalIds.push('planned') }).missing, ['goal', 'closingTask', 'exercise'])
+assert.equal(missing(data => { data.course.blocks[0].taskId = 'part' }).taskId, null, 'a named task has to cover the block')
+for (const extra of [{ examData: { ...(exam('x', ['a', 'b']) as unknown as { examData: object }).examData, reviewStatus: 'draft' } },
+  { extendedData: { applicabilityProjection: 'excluded' } }]) {
+  assert.deepEqual(missing(data => { Object.assign(goalOf(data, 'task'), extra) }).missing, ['closingTask'])
+}
+const two = missing(data => { (data.catalog.goals as object[]).push(exam('second', ['a', 'b'])) })
+assert.equal(two.taskId, null, 'two candidates need a decision')
+// A register of another subject proves nothing.
+assert.equal(missing(data => { data.register!.landscapeId = 'physics' }).awardedM9, false)
+
+// The real courses: every block once, with its own digest, and a report that agrees with itself.
+const real = evaluateSchoolCourses()
+assert.deepEqual(real.map(course => course.subject), schoolCourses.map(course => course.subject))
+for (const course of real) {
+  assert.equal(new Set(course.buildingBlocks.map(block => block.unitId)).size, course.blocks)
+  assert.equal(new Set(course.buildingBlocks.map(block => block.contentSha256)).size, course.blocks)
+}
+for (const row of schoolStatus(real).courses) {
+  assert.equal(row.buildingBlocks.filter(block => block.taskId === null).length, row.missing.closingTask)
+  assert.equal(row.buildingBlocks.filter(block => block.awardedM9).length, row.awardedBlocks)
+}
+console.log('School building blocks: parts, evidence and report agree.')

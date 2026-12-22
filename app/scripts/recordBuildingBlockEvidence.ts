@@ -7,6 +7,7 @@
  *     --file <name in reviews/building-blocks/> --result <confirmed|not confirmed> --reader <who read or ran it>
  *     --date <YYYY-MM-DD> [--auto-pilot <true|false>] [--course <landscapeId>] [--dry-run]
  *
+ * A block of the canonical Mathematics or Physics course needs `--course` with the subject's landscape ID.
  * `--auto-pilot` is required for chat runs and the whole walk and refused otherwise. The whole walk is recorded on the
  * course's own unit. The record binds the file's SHA-256 and the digests the central report computes now
  * (generateBuildingBlockQualityStatus): the block's contentSha256, for the path also its priorKnowledgeSha256, for the
@@ -22,7 +23,8 @@ import { fileURLToPath } from 'node:url'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { projectCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
 import { courses, evidenceDirectory, generateBuildingBlockQualityStatus } from './generateBuildingBlockQualityStatus'
-import type { EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
+import { evaluateSchoolCourses, schoolCourses } from './generateSchoolBuildingBlockStatus'
+import type { BuildingBlockResult, EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -138,10 +140,24 @@ function parseArgs(args: string[]) {
   return { options, dryRun, autoPilot: mode === undefined ? undefined : mode === 'true' }
 }
 
-function main() {
-  const { options, dryRun, autoPilot } = parseArgs(process.argv.slice(2))
+interface CourseTarget {
+  directory: string
+  rootUnitId: string
+  row: Omit<CurrentCourse, 'buildingBlocks'> & Pick<ReturnType<typeof generateBuildingBlockQualityStatus>['courses'][number], 'walk' | 'awardedBlocks' | 'blocks'>
+    & { metPerCriterion: Record<string, number>; buildingBlocks: BuildingBlockResult[] }
+}
+
+/** The course a record belongs to. Without `--course` it is the only course built with units of its own. */
+function courseTarget(wanted: string | undefined): CourseTarget {
+  const schools = wanted ? evaluateSchoolCourses() : []
+  const school = schools.findIndex(row => row.landscapeId === wanted)
+  if (school >= 0) {
+    // The walk of a school course belongs to a grade, GK or LK. Its record follows with the course award.
+    const row = schools[school]
+    return { directory: schoolCourses[school].directory, rootUnitId: '',
+      row: { ...row, rootUnitId: '', courseSha256: '', walk: { met: false, findings: [] } } }
+  }
   const status = generateBuildingBlockQualityStatus()
-  const wanted = options['--course']
   const rows = status.courses.filter(row => !wanted || row.landscapeId === wanted)
   if (rows.length !== 1) throw new Error(wanted ? `No course ${wanted} in the report` : 'Several courses: give --course <landscapeId>')
   const row = rows[0]
@@ -149,10 +165,19 @@ function main() {
   const catalog = JSON.parse(readFileSync(join(root, source.directory, source.catalog), 'utf8')) as SkillLandscape
   assert.equal(catalog.landscapeId, row.landscapeId)
   const roots = projectCatalogLearningUnits(catalog as never).units.filter(unit => !unit.parentUnitId)
-  const directory = join(root, source.directory, evidenceDirectory)
+  const rootUnitId = roots.length === 1 ? roots[0].id : ''
+  return { directory: `${source.directory}/${evidenceDirectory}`, rootUnitId, row: { ...row, rootUnitId } }
+}
+
+function main() {
+  const { options, dryRun, autoPilot } = parseArgs(process.argv.slice(2))
+  const wanted = options['--course']
+  const target = courseTarget(wanted)
+  const { row } = target
+  const directory = join(root, target.directory)
   const path = join(directory, options['--file'])
   const bytes = evidenceFileName.test(options['--file']) && existsSync(path) ? readFileSync(path) : null
-  const record = evidenceRecord({ ...row, rootUnitId: roots.length === 1 ? roots[0].id : '' }, {
+  const record = evidenceRecord({ ...row, rootUnitId: target.rootUnitId }, {
     unitId: options['--unit'], criterion: options['--criterion'], file: options['--file'], bytes,
     result: options['--result'], reader: options['--reader'], date: options['--date'], autoPilot,
   })
@@ -165,7 +190,7 @@ function main() {
   if (dryRun) { console.log('Dry run: the register is unchanged.'); return }
   writeFileSync(registerPath, JSON.stringify(next, null, 2) + '\n')
   // The effect as the report reads it.
-  const after = generateBuildingBlockQualityStatus().courses.find(entry => entry.landscapeId === row.landscapeId)!
+  const after = courseTarget(wanted).row
   const result = record.criterion === 'walk' ? after.walk
     : after.buildingBlocks.find(block => block.unitId === record.unitId)!.criteria[record.criterion]
   console.log(`${record.criterion} of ${record.unitId}: ${result.met ? 'met' : 'not met'}${result.findings.length ? ' · ' + JSON.stringify(result.findings) : ''}`)

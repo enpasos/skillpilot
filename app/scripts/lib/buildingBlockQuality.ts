@@ -127,7 +127,7 @@ export interface CourseBuildingBlocks {
 export interface DeckCard { id: string; originGoalIds?: string[]; [field: string]: unknown }
 export interface Deck { file: string; cards: DeckCard[] }
 
-type Goal = LearningGoal & {
+export type BlockGoal = LearningGoal & {
   titleEn?: string
   description?: string
   descriptionEn?: string
@@ -144,7 +144,7 @@ const uniqueIds = (ids: string[]) => Array.isArray(ids) && ids.length > 0
   && ids.every(id => !!id && text(id).trim() === id) && new Set(ids).size === ids.length
 
 /** Criterion 2: whoever leaves out an indispensable performance does not pass, and the pass mark leaves room for slips. */
-export function evaluateClosingTask(task: Goal | undefined, named: IndispensablePerformances['assessments'][string] | undefined)
+export function evaluateClosingTask(task: BlockGoal | undefined, named: IndispensablePerformances['assessments'][string] | undefined)
   : { result: CriterionResult; performances: PerformanceResult[] } {
   const findings: Finding[] = []
   const scoring = task?.examData?.scoring
@@ -213,6 +213,75 @@ function recorded(records: EvidenceRecord[], wanted: { contentSha256: string; pr
   return { met: findings.length === 0, findings }
 }
 
+/** What one building block consists of, wherever its course keeps it. */
+export interface BlockParts {
+  unitId: string
+  title: string
+  titleEn: string | null
+  promise: string
+  promiseEn: string
+  partId: string | null
+  understanding: BlockGoal[]
+  task: BlockGoal | undefined
+  cards: ({ deck: string } & DeckCard)[]
+  /** Exercises beside the catalog. A course without such a file leaves them out, so its digests stay as they are. */
+  exercises?: unknown[]
+}
+
+/** The cards of a block: every card that comes from one of its goals. */
+export const blockCards = (decks: Deck[], goalIds: string[]) => decks.flatMap(deck => deck.cards
+  .filter(card => (card.originGoalIds ?? []).some(id => goalIds.includes(id)))
+  .map(card => ({ deck: deck.file, ...card })))
+  .sort((a, b) => a.deck.localeCompare(b.deck) || a.id.localeCompare(b.id))
+
+/** The five criteria of one building block. */
+export function evaluateBuildingBlock(block: BlockParts, input: {
+  knowledge: KnowledgeContextIndex
+  performances: IndispensablePerformances['assessments'][string] | undefined
+  records: EvidenceRecord[]
+  comics: BlockComics
+  readEvidence: (file: string) => Buffer | null
+}): BuildingBlockResult {
+  const { task, understanding } = block
+  const goalIds = understanding.map(goal => goal.id)
+  const localGoal = (goal: BlockGoal) => ({
+    ...goalText(goal), links: blockLinks(goal.resourceLinks),
+    requires: (goal.requires ?? []).filter(id => goalIds.includes(id)),
+  })
+  const contentSha256 = digest({
+    unitId: block.unitId, title: block.title, titleEn: block.titleEn,
+    promise: block.promise, promiseEn: block.promiseEn,
+    goals: understanding.map(goal => {
+      const comic = input.comics.get(goal.id)
+      return { ...localGoal(goal), comic: { de: comicText(comic, 'de'), en: comicText(comic, 'en') } }
+    }),
+    task: task ? { ...localGoal(task), examData: task.examData ?? null } : null,
+    performances: input.performances?.performances ?? null,
+    cards: block.cards,
+    ...(block.exercises && { exercises: block.exercises }),
+  })
+  const { priorKnowledgeSha256 } = buildingBlockPriorKnowledge(input.knowledge, goalIds, task?.id)
+  const closing = evaluateClosingTask(task, input.performances)
+  const own = input.records.filter(record => record.unitId === block.unitId)
+  const of = (criterion: RecordedCriterion) => own.filter(record => record.criterion === criterion)
+  const criteria: Record<BuildingBlockCriterion, CriterionResult> = {
+    path: recorded(of('path'), { contentSha256, priorKnowledgeSha256 }, input.readEvidence, [undefined]),
+    closing: closing.result,
+    level: recorded(of('level'), { contentSha256 }, input.readEvidence, [undefined]),
+    chat: recorded(of('chat'), { contentSha256 }, input.readEvidence, [false, true]),
+    acceptance: recorded(of('acceptance'), { contentSha256 }, input.readEvidence, [undefined]),
+  }
+  const scoring = task?.examData?.scoring
+  return {
+    unitId: block.unitId, title: text(block.title), titleEn: block.titleEn,
+    promise: block.promise, promiseEn: block.promiseEn,
+    partId: block.partId, taskId: task?.id ?? null, goalIds,
+    maxPoints: scoring?.maxPoints ?? null, passingPoints: scoring?.passingPoints ?? null,
+    contentSha256, priorKnowledgeSha256, performances: closing.performances, criteria,
+    awardedM9: buildingBlockCriteria.every(criterion => criteria[criterion].met),
+  }
+}
+
 /** The building blocks in course order: the units without child units, as the map shows them. */
 function blocksInOrder(course: SkillLandscape) {
   const { units } = projectCatalogLearningUnits(course as never)
@@ -252,7 +321,7 @@ export function evaluateBuildingBlocks(course: SkillLandscape, input: {
   comics: BlockComics
   readEvidence: (file: string) => Buffer | null
 }): CourseBuildingBlocks {
-  const goals = new Map((course.goals as Goal[]).map(goal => [goal.id, goal]))
+  const goals = new Map((course.goals as BlockGoal[]).map(goal => [goal.id, goal]))
   const named = input.performances?.landscapeId === course.landscapeId && input.performances.schemaVersion === 1
     ? input.performances.assessments : {}
   const records = input.register?.landscapeId === course.landscapeId && input.register.schemaVersion === 1
@@ -264,49 +333,12 @@ export function evaluateBuildingBlocks(course: SkillLandscape, input: {
     const understanding = own.filter(goal => goal.semanticKind === 'curricularAtomic')
     const tasks = own.filter(goal => goal.nodeKind === 'exam')
     const task = tasks.length === 1 ? tasks[0] : undefined
-    const goalIds = understanding.map(goal => goal.id)
-    const cards = input.decks.flatMap(deck => deck.cards
-      .filter(card => (card.originGoalIds ?? []).some(id => goalIds.includes(id)))
-      .map(card => ({ deck: deck.file, ...card })))
-      .sort((a, b) => a.deck.localeCompare(b.deck) || a.id.localeCompare(b.id))
     const declaration = unit.declaration as { promise?: string; promiseEn?: string }
-    const entry = task ? named[task.id] : undefined
-    const localGoal = (goal: Goal) => ({
-      ...goalText(goal), links: blockLinks(goal.resourceLinks),
-      requires: (goal.requires ?? []).filter(id => goalIds.includes(id)),
-    })
-    const contentSha256 = digest({
+    return evaluateBuildingBlock({
       unitId: unit.id, title: cluster.title, titleEn: cluster.titleEn ?? null,
-      promise: declaration.promise ?? '', promiseEn: declaration.promiseEn ?? '',
-      goals: understanding.map(goal => {
-        const comic = input.comics.get(goal.id)
-        return { ...localGoal(goal), comic: { de: comicText(comic, 'de'), en: comicText(comic, 'en') } }
-      }),
-      task: task ? { ...localGoal(task), examData: task.examData ?? null } : null,
-      performances: entry?.performances ?? null,
-      cards,
-    })
-    const { priorKnowledgeSha256 } = buildingBlockPriorKnowledge(knowledge, goalIds, task?.id)
-    const closing = evaluateClosingTask(task, entry)
-    const blockRecords = records.filter(record => record.unitId === unit.id)
-    const of = (criterion: RecordedCriterion) => blockRecords.filter(record => record.criterion === criterion)
-    const read = (file: string) => input.readEvidence(file)
-    const criteria: Record<BuildingBlockCriterion, CriterionResult> = {
-      path: recorded(of('path'), { contentSha256, priorKnowledgeSha256 }, read, [undefined]),
-      closing: closing.result,
-      level: recorded(of('level'), { contentSha256 }, read, [undefined]),
-      chat: recorded(of('chat'), { contentSha256 }, read, [false, true]),
-      acceptance: recorded(of('acceptance'), { contentSha256 }, read, [undefined]),
-    }
-    const scoring = task?.examData?.scoring
-    return {
-      unitId: unit.id, title: text(cluster.title), titleEn: cluster.titleEn ?? null,
-      promise: declaration.promise ?? '', promiseEn: declaration.promiseEn ?? '',
-      partId: unit.parentUnitId ?? null, taskId: task?.id ?? null, goalIds,
-      maxPoints: scoring?.maxPoints ?? null, passingPoints: scoring?.passingPoints ?? null,
-      contentSha256, priorKnowledgeSha256, performances: closing.performances, criteria,
-      awardedM9: buildingBlockCriteria.every(criterion => criteria[criterion].met),
-    } satisfies BuildingBlockResult
+      promise: declaration.promise ?? '', promiseEn: declaration.promiseEn ?? '', partId: unit.parentUnitId ?? null,
+      understanding, task, cards: blockCards(input.decks, understanding.map(goal => goal.id)),
+    }, { knowledge, performances: task ? named[task.id] : undefined, records, comics: input.comics, readEvidence: input.readEvidence })
   })
   // The full course also presents the opening texts, folder resources and final review beyond individual blocks.
   const inBlocks = new Set(blocks.flatMap(block => [...block.goalIds, block.taskId]))

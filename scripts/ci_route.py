@@ -29,6 +29,9 @@ FOCUS_PLATFORM = {
 AWARD_STATUS = "docs/qa-ci/status/learning-unit-quality-status.json"
 # M9 of the building blocks: a separate report with its own inputs, checked in the same job.
 BLOCK_STATUS = "docs/qa-ci/status/building-block-quality-status.json"
+# The Mathematics and Physics report names no inputs. Its evidence needs the report check only, as in Linear Algebra.
+SCHOOL_BLOCK_STATUS = "docs/qa-ci/status/school-building-block-quality-status.json"
+SCHOOL_BLOCK_EVIDENCE = "curricula/DE/Gymnasium/quality/building-blocks/"
 AWARD_REPORTS = (AWARD_STATUS, BLOCK_STATUS)
 AWARD_PROOF = "curriculum-assessment-proofs"
 AWARD_MARKER = "learning-unit-award-input"
@@ -60,9 +63,11 @@ def legacy_ci(path):
 
 def jobs_for(path):
     # The focus runs on every PR, also for the empty set of supplemental jobs.
-    if path in AWARD_REPORTS:
+    if path in AWARD_REPORTS or path == SCHOOL_BLOCK_STATUS or path.startswith(SCHOOL_BLOCK_EVIDENCE):
         return {AWARD_PROOF}
-    if path in FOCUS_PLATFORM or FOCUS_VIEW.fullmatch(path) or FOCUS_CATALOG.fullmatch(path):
+    if FOCUS_CATALOG.fullmatch(path):
+        return {AWARD_PROOF}
+    if path in FOCUS_PLATFORM or FOCUS_VIEW.fullmatch(path):
         return set()
     if path.startswith("curricula/US/MIT_OCW/18.06-aligned/"):
         return set()
