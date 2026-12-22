@@ -1536,10 +1536,12 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   Claude plugin: the beta version through the SkillPilot Marketplace, which
   updates an installed plugin automatically when it changes, and the
   production route through Claude's directory, which is in preparation and
-  still lacks the MCP connector (in review at Anthropic). Quickstart and
-  Claude guide describe the beta route, with the plugin file as the fallback;
-  the app's installation page still shows the file until its switch is
-  approved for the current version.
+  still lacks the MCP connector. The portal showed that day: plugin 1.2.2
+  "Published", connector "Needs changes" with a reviewer's note to address and
+  resubmit; this supersedes the plugin status and the open appeal of 10
+  December. Quickstart and Claude guide describe the beta route, with the
+  plugin file as the fallback; the app's installation page still shows the
+  file until its switch is approved for the current version.
   Version 1.2.1
   (published in the personal Marketplace on 5 December 2026, public revision
   `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
