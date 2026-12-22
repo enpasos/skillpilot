@@ -26,12 +26,7 @@ ID-Datei noch ihr Passwort.
    mit Bildern zeigt der [Schnellstart](../quickstart/story.de.md). Bietet der
    Marketplace das Plugin nicht an, lade die Plugin-Datei von der
    [SkillPilot-Plugin-Seite](https://skillpilot.com/plugins#claude-plugin) und
-   füge sie über **Hinzufügen → Plugin hochladen** hinzu. Bis Version 1.1.16
-   hieß das Plugin **SkillPilot Coach v1**. Claude aktualisiert dieses ältere
-   Plugin nicht auf den neuen Namen, und es erreicht SkillPilot nicht mehr.
-   Entferne es erst, wenn du **SkillPilot Coach** vor dir hast: im Marketplace
-   angeboten oder als heruntergeladene Datei. Der Lernfortschritt bleibt
-   erhalten.
+   füge sie über **Hinzufügen → Plugin hochladen** hinzu.
 2. Öffne im Plugin den Bereich **Konnektoren** und verbinde den enthaltenen
    Konnektor **SkillPilot**. Claude zeigt dabei unter Umständen einen Dialog
    **Add custom connector**, in dem der Name `skillpilot` und die Adresse
@@ -126,8 +121,7 @@ Toolnamen oder Zustandsversionen nicht in normale Lernantworten mischen.
 ## Wenn etwas nicht funktioniert
 
 - **SkillPilot wird nicht gefunden:** Prüfe, ob SkillPilot Coach aktiviert
-  und der darin enthaltene Konnektor verbunden ist und ob daneben kein älteres
-  SkillPilot Coach v1 mehr installiert ist. Prüfe, ob ein veröffentlichter
+  und der darin enthaltene Konnektor verbunden ist. Prüfe, ob ein veröffentlichter
   Directory-Eintrag exakt dieselbe SkillPilot-MCP-URL verwendet, und entferne
   nur einen zusätzlich manuell angelegten benutzerdefinierten Konnektor für
   dieselbe URL.
