@@ -7,11 +7,45 @@ Das historische Video für 1.0.0 wird weder überschrieben noch wiederverwendet.
 Der Kandidat **1.2.3** läuft in der Produktion und ist seit dem 21. Dezember
 2026 in der Git-Beta. Hostabnahme und Aufnahme stehen aus. Bei der letzten
 Portalbeobachtung am 4. Dezember lag dort ein Entwurf für 1.2.1.
-Für die Aufnahme braucht es einen frischen Webchat mit Schreibberechtigung.
-Die Beispieldaten legt der Aufnahmelauf selbst an und löscht sie wieder.
-Die prüfende Person nutzt den [Prüf-Login](review-login.md), nicht diesen Weg.
 
-## Inhalt
+## Weg für 1.2.3: ChatGPT Desktop
+
+Abnahme und Aufnahme finden in der Desktop-App statt. Laut
+[OpenAI-Hilfe](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+(gelesen am 22. Dezember 2026) lassen sich eigene MCP-Server nur in ChatGPT im
+Web mit Business, Enterprise oder Edu verbinden, mobil gar nicht. Ein solches
+Konto gibt es für SkillPilot nicht. In der Desktop-App ist das vollständige
+Plugin über den Marketplace installierbar.
+
+OpenAI verlangt ein Video, das die Testfälle und die Funktionen zeigt
+([Einreichung](https://developers.openai.com/plugins/deploy/submission)). Eine
+vorgeschriebene Oberfläche war in den gelesenen Seiten nicht zu finden; der
+Hinweis im Portal ist beim Eintragen noch einmal zu lesen. Gezeigt werden die
+fünf positiven Fälle P1 bis P5:
+
+1. Unter `/review` mit dem [Prüf-Login](review-login.md) anmelden. Die Anmeldung
+   wird nicht aufgenommen.
+2. Den Fall vorbereiten, „Lernen starten“ wählen und die Startnachricht
+   kopieren.
+3. In ChatGPT Desktop einen neuen Chat mit SkillPilot Coach öffnen, die ganze
+   Nachricht einfügen und ab hier aufnehmen. Die weiteren Nachrichten stehen in
+   `review-cases.json`.
+4. Eine Rückfrage vor dem Speichern zulassen und im Bild lassen.
+5. Danach „Beispielprofil löschen“ wählen. Die sichtbare Lernsession ist damit
+   unbrauchbar.
+
+Seitenleiste, Kontoname und fremde Chats gehören nicht ins Bild. Web und
+Mobilgerät bleiben bis zur Veröffentlichung im Verzeichnis ungeprüft; die
+Abnahme in der Desktop-App belegt sie nicht. Für die Freigabe gilt der letzte
+Abschnitt dieser Seite.
+
+## Zurückgestellt: automatische Aufnahme im Browser
+
+Die folgenden Abschnitte bis zur Freigabe gelten erst, wenn ein Webchat mit
+Schreibzugriff zur Verfügung steht. Die Beispieldaten legt dieser Aufnahmelauf
+selbst an und löscht sie wieder.
+
+### Inhalt
 
 Sechs Kapitel zeigen ausschließlich ChatGPT im Webbrowser:
 
@@ -67,7 +101,7 @@ Hostabnahme. Der Sprecher darf nur tatsächlich sichtbares Verhalten erklären.
 Fehlende Widgets, falsche Ergebnisse oder ein nicht vollzogener Fachwechsel
 werden nicht durch Sprechertext kaschiert. KI-Sprache wird als solche benannt.
 
-## Einmalige Vorbereitung durch Matthias
+### Einmalige Vorbereitung
 
 1. Auf dem Aufnahme-Rechner ein **eigenes Chromium-Profil** für die Demo nutzen,
    nicht das alltägliche Browserprofil. Persönliche Daten und fremde Chats
@@ -75,8 +109,8 @@ werden nicht durch Sprechertext kaschiert. KI-Sprache wird als solche benannt.
 2. Darin bei ChatGPT anmelden und die für den Webtest eingerichtete Verbindung
    auswählen. Vor der Aufnahme am Wegwerf-Lernstand prüfen, ob die
    Coach-Anweisungen geladen sind, der Abschluss gespeichert wird und er in
-   einer frisch gestarteten Lernsitzung wieder sichtbar ist. Der persönliche
-   Pro-Tarif erlaubt bei selbst hinzugefügten MCP-Servern nur Lesezugriffe.
+   einer frisch gestarteten Lernsitzung wieder sichtbar ist. OpenAI
+   nennt dafür nur Business, Enterprise und Edu.
    OpenAI beschreibt den lokalen Marketplace als Testweg für das vollständige
    Desktop-Plugin. [Web-Berechtigungen](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
    · [Plugin-Test](https://developers.openai.com/plugins/deploy/connect-chatgpt#test-the-complete-plugin)
@@ -92,7 +126,7 @@ Danach genügt die Rückmeldung: „Browserprofil und private Datei sind bereit�
 sowie deren lokale Pfade und der nicht geheime deployed Commit. Den Schlüssel
 oder Zugangsdaten selbst bitte nicht mitteilen.
 
-## Automatischer Ablauf nach dieser Übergabe
+### Automatischer Ablauf nach dieser Übergabe
 
 - `review-preflight` prüft Werkzeuge, Profilkopie und den erreichbaren
   ChatGPT-Editor. Er sendet keine Nachricht und nutzt keine kostenpflichtige
@@ -116,7 +150,7 @@ nicht als echte ChatGPT-Aufnahme ausgegeben werden.
 
 ## Freigabe vor Veröffentlichung
 
-- Aktueller deployed Commit, aktueller Plugin-Entwurf und alle sechs Abläufe
+- Aktueller deployed Commit, aktueller Plugin-Entwurf und alle gezeigten Abläufe
   sind nachvollziehbar zugeordnet.
 - Video vollständig ansehen: lesbare Widgets, richtige Zahlen, tatsächliche
   Fortsetzung/Fachwechsel, passende Untertitel und wahrheitsgemäßer Sprechertext.

@@ -495,20 +495,22 @@ including the Git release of **1.2.2** on 29 November. These records do not
 establish host acceptance of `1.2.3`. Submission acceptance and the recording
 plan for **ChatGPT in the web browser** remain separate evidence items.
 
-According to [OpenAI Help](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt),
-personal Pro accounts can connect custom MCP servers with read/fetch
-permissions only. Business and Enterprise/Edu offer full MCP on the web,
-subject to their permissions. A personal Pro custom-MCP web chat therefore
-cannot accept the stateful review cases. Testing requires an authorized web
-chat with the complete current coach and genuine write access; installation
-and tool scanning alone are insufficient.
+According to [OpenAI Help](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+(read on 22 December 2026), custom MCP servers can be connected only in ChatGPT
+on the web with Business, Enterprise or Edu, and not on mobile. SkillPilot has
+no such account. Host acceptance and the demo recording of 1.2.3 therefore take
+place in ChatGPT Desktop ([procedure](openai-plugin-v1-demo-video.md)). Web and
+mobile stay untested until the plugin is published in the directory. This is an
+open risk: OpenAI's
+[guidelines](https://developers.openai.com/plugins/plugin-guidelines) require
+plugins to work reliably on both desktop and mobile.
 
 Uploading the ZIP archive is the documented route to directory publication and
 thus to additional OpenAI-supported surfaces. Actual availability and the
 interplay of skill, start message, and widgets on Web, iOS, and Android must
 each be verified individually; local export unlocks none of those surfaces.
-Host acceptance is open for 1.2.3. Test the deployed candidate in desktop chat, on the web and
-on a real mobile client. For each host, record what it asks before a save.
+Host acceptance is open for 1.2.3. Test the deployed candidate in desktop chat
+now, and on the web and a real mobile client once the directory offers it there. For each host, record what it asks before a save.
 Where a prompt appears, check cancellation and approval against the stored
 state. Rate a card in the component and independently verify that its schedule
 changed. Record the current demo and verify anonymous playback.

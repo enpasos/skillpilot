@@ -610,6 +610,12 @@ References:
 
 ## SkillPilot OpenAI review demo
 
+> **Not the route for 1.2.3.** Since 22 December 2026 host acceptance and the
+> recording take place in ChatGPT Desktop, by hand, because custom MCP servers on
+> the web need a Business, Enterprise or Edu account
+> ([procedure](../../docs/deploy/openai-plugin-v1-demo-video.md)). The browser
+> recorder below is kept for the day such an account is available.
+
 OpenAI's final MCP-backed submission contract requires a demo-recording URL,
 and the authenticated portal asks the recording to use Developer Mode and show
 the main use cases and tools across the product's supported platforms.
