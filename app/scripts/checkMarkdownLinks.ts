@@ -16,6 +16,11 @@ const repoAbsolutePrefixes = [
 const repoBlobPrefix = 'https://github.com/enpasos/skillpilot/blob/main/'
 const repoTreePrefix = 'https://github.com/enpasos/skillpilot/tree/main/'
 
+// Published pages are read elsewhere, where a link to this computer is dead.
+// The one exception is a guide whose links need the preview it starts locally.
+const localLinkPattern = /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?=[:/?#]|$)/iu
+const localLinkPages = new Set(['docs/dev/hessen-physik-e1-vorschau.md'])
+
 function repoUrlFor(absolutePath: string): string {
   const prefix = statSync(absolutePath).isDirectory() ? repoTreePrefix : repoBlobPrefix
   return `${prefix}${encodeURI(repoRelative(absolutePath))}`
@@ -167,6 +172,14 @@ markdownFiles.forEach((file) => {
   const text = readFileSync(file, 'utf8')
   const sourceIsPublished = isInsideDocs(file)
   extractMarkdownLinkTargets(text).forEach((target) => {
+    if (
+      sourceIsPublished
+      && localLinkPattern.test(stripMarkdownLinkTarget(target))
+      && !localLinkPages.has(repoRelative(file))
+    ) {
+      failures.push(`${repoRelative(file)}: ${target} is a link to this computer; write the address as code instead`)
+      return
+    }
     const resolved = resolveTarget(file, target)
     if (resolved === null) return
     const resolvedRel = repoRelative(resolved)
