@@ -165,7 +165,7 @@ export function readCourse(config, repositoryRoot = root) {
   const report = readBlocks(repositoryRoot, school).find(entry => entry.landscapeId === catalog.landscapeId)
   assert.ok(report, `The central report computes no building blocks for ${catalog.landscapeId}`)
   // A school block is a section of the learner's view, not a cluster of the catalog, and the course has no root unit.
-  if (school) return { landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals: new Map(catalog.goals.map(goal => [goal.id, goal])), parents: new Map(), rootUnitId: null, blocks: report.buildingBlocks.map(block => ({ ...block, label: schoolLabel(block.titleEn) })) }
+  if (school) return { landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals: new Map(catalog.goals.map(goal => [goal.id, goal])), parents: new Map(), rootUnitId: null, blocks: report.buildingBlocks.map(block => ({ ...block, label: schoolLabel(block.titleEn), focusId: `composition:${config.course.viewId}:structure:${block.unitId}` })) }
   return courseFrom(catalog, report)
 }
 
@@ -1130,7 +1130,7 @@ export class WalkthroughBackend extends BackendClient {
   async prepareLearner({ profile, autoPilot, block, course }) {
     const id = await this.freshLearner(profile, autoPilot)
     const base = `/api/ui/learners/${id}`
-    await this.json('PUT', `${base}/planned`, { goals: [block.unitId] })
+    await this.json('PUT', `${base}/planned`, { goals: [block.focusId ?? block.unitId] })
     const inside = new Set([...block.goalIds, block.taskId])
     const restored = new Set()
     let pending = seededGoalIds(course, block)
@@ -1152,7 +1152,7 @@ export class WalkthroughBackend extends BackendClient {
     await this.cockpitRead(id)
     const state = await this.observe(id, [block.taskId], true)
     assert.deepEqual([...restored].filter(goalId => !state.mastered.includes(goalId)), [], 'The backup import did not restore every earlier result')
-    assert.deepEqual(state.focusGoalIds, [block.unitId], 'The learning focus is not the block')
+    assert.deepEqual(state.focusGoalIds, [block.focusId ?? block.unitId], 'The learning focus is not the block')
     assert.equal(state.autoPilot, autoPilot, 'AutoPilot is not set as the run needs it')
     assert.ok(state.frontierGoalIds.some(goalId => inside.has(goalId)), 'The backend offers no goal of the block')
     assert.ok(![...inside].some(goalId => state.mastered.includes(goalId)), 'A goal of the block is already passed')
