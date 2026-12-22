@@ -1530,8 +1530,8 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   evening of that day run `2026-12-07T22-24-44.457Z` on the build with the
   shortened tool descriptions (approved by him on 8 December 2026). The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
-  Cockpit offers the plugin file as the one installation route until the
-  Product Owner decides on the Marketplace guide for 1.2.0.
+  Cockpit offered the plugin file as the one installation route until the
+  Product Owner approved the Marketplace guide on 22 December 2026.
   On 22 December 2026 the Product Owner distinguished two routes for the
   Claude plugin: the beta version through the SkillPilot Marketplace, which
   updates an installed plugin automatically when it changes, and the
@@ -1540,8 +1540,12 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   "Published", connector "Needs changes" with a reviewer's note to address and
   resubmit; this supersedes the plugin status and the open appeal of 10
   December. Quickstart and Claude guide describe the beta route, with the
-  plugin file as the fallback; the app's installation page still shows the
-  file until its switch is approved for the current version.
+  plugin file as the fallback. The same day he approved the Marketplace guide
+  for 1.2.2, so the app's installation page shows the Marketplace as the main
+  route from the next deployment on (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED`
+  is `true`; a later version needs its own approval). Installation texts name
+  only the current plugin and never its earlier name, because no users are
+  affected.
   Version 1.2.1
   (published in the personal Marketplace on 5 December 2026, public revision
   `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing

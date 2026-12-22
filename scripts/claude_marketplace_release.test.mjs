@@ -535,14 +535,8 @@ test("the Marketplace names its owner enpasos from 1.2.2 on, and the published e
     );
   }
   // A later version keeps the short name; as a new candidate it is not yet published.
-  const laterLane = structuredClone(pinnedMarketplaceLane);
+  const laterLane = withoutPublicationEvidence(pinnedMarketplaceLane);
   laterLane.plugin.version = "1.3.0";
-  laterLane.activation.state = "prepared_not_published";
-  laterLane.activation.evidence = laterLane.activation.evidence.map(
-    (evidence) => Object.fromEntries(Object.keys(evidence).map(
-      (key) => [key, key === "id" ? evidence.id : key === "status" ? "pending" : null],
-    )),
-  );
   validateClaudeMarketplaceManifest(marketplaceTemplate, laterLane,
     { name: pluginManifest.name, version: "1.3.0" });
   assert.throws(
@@ -1089,9 +1083,14 @@ test("published 1.2.2 reproduces the verified repository tree and awaits real-ac
     previousMarketplaceLane.source.publicationFiles);
   const { activation } = currentMarketplaceLane;
   assert.equal(activation.state, "published_pending_acceptance");
-  assert.equal(activation.firstPartyGuideDecision.status, "pending");
-  assert.equal(activation.marketplaceUiSwitchAllowed, false);
   const [repositoryEvidence, ...accountEvidence] = activation.evidence;
+  // The Product Owner's approval of the guide binds this publication and no other.
+  const guide = activation.firstPartyGuideDecision;
+  assert.equal(guide.status, "approved");
+  assert.equal(guide.candidateSha256, result.directInstallSha256);
+  assert.equal(guide.repositoryRevision, repositoryEvidence.revision);
+  assert.equal(guide.repositoryTreeSha256, result.treeSha256);
+  assert.equal(activation.marketplaceUiSwitchAllowed, true);
   assert.equal(repositoryEvidence.status, "pass");
   assert.equal(repositoryEvidence.revision, "b6733346294bbdd05eff9ab2b7c6388c259aed68");
   assert.equal(repositoryEvidence.treeSha256, result.treeSha256);

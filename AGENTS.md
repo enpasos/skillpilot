@@ -2890,11 +2890,11 @@ was submitted, deployed or published.
   its own instruction. A Marketplace installation of the earlier plugin is
   not updated: after the Marketplace update Claude Code reports it as not
   found, and the learner removes it and installs the new one. The Cockpit
-  keeps the plugin file as the one installation route until the Product
-  Owner decides on the Marketplace guide for this plugin
-  (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` is `false`, bound to
+  kept the plugin file as the one installation route until the Product
+  Owner decided on the Marketplace guide on 22 December 2026
+  (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED`, bound to
   `marketplaceUiSwitchAllowed` of the candidate's Marketplace lane), and it
-  tells a learner to remove the earlier plugin only while it shows the
+  told a learner to remove the earlier plugin only while it showed the
   current version. The publication API serves the current name from 1.2.0 on
   and nothing else.
   On 22 December 2026 the Product Owner distinguished two routes for the
@@ -2905,8 +2905,12 @@ was submitted, deployed or published.
   "Published", connector "Needs changes" with a reviewer's note to address and
   resubmit; this supersedes the plugin status and the open appeal of 10
   December. Quickstart and Claude guide describe the beta route, with the
-  plugin file as the fallback; the app's installation page still shows the
-  file until its switch is approved for the current version.
+  plugin file as the fallback. The same day he approved the Marketplace guide
+  for 1.2.2, so the app's installation page shows the Marketplace as the main
+  route from the next deployment on (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED`
+  is `true`; a later version needs its own approval). Installation texts name
+  only the current plugin and never its earlier name, because no users are
+  affected.
 - The same day he decided that `automated-coach-web-ui-e2e` is **open again in
   both dossiers**: the run of 28 November 2026 was made at the earlier
   endpoint with the plugin's earlier name, and the cutover touches what it

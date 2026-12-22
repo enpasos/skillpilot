@@ -144,11 +144,22 @@ manifest before its first submission.
 
 The
 release record marks it as `published_pending_acceptance`; only the public
-repository evidence passes. The first-party guide decision and the
-real-account checks remain pending, as do the package checks of 1.2.2 and the
+repository evidence passes. The guide decision was pending until 22 December
+2026 (next heading); the real-account checks remain pending, as do the package checks of 1.2.2 and the
 public source review of the plugin dossier. Deploying the website download
 and the submission each need the Product Owner's instruction.
 [Marketplace PR #22](https://github.com/enpasos/skillpilot-claude-marketplace/pull/22) · [PR validation](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/47579873334) · [Published revision validation](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/47587117249)
+
+### Marketplace guide on the installation page, 22 December 2026
+
+The Product Owner approved the Marketplace guide for version 1.2.2 on 22
+December 2026. The installation page of the app shows the Marketplace as the
+main route, because Claude updates the plugin through it automatically, and
+the plugin file as the alternative. The approval binds the published revision
+and archive digest named in `release/marketplace-publication.json`; it is no
+acceptance in a learner's client, so both client checks there stay pending.
+The page names only the current plugin. The change is visible on the website
+from the next deployment on.
 
 ## 1.2.1 listing icon and privacy URL
 
@@ -390,11 +401,12 @@ One gap followed from the order. The backend build generates the website
 download, so the website offered 1.2.0 from the cutover deployment on, while
 the Marketplace offered 1.1.16, which names the earlier address, until the
 publication about a quarter of an hour after the observation. The website
-guide still shows the plugin file as the one installation route
-(`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` is `false`, bound to
+guide showed the plugin file as the one installation route until then
+(`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` was `false`, bound to
 `marketplaceUiSwitchAllowed` of this candidate's lane): the Marketplace guide
 approval covered the plugin of the earlier name and does not pass to the new
-one. The Marketplace route returns in the guide with its own decision.
+one. The Marketplace route returned with its own decision, the
+[approval of 22 December 2026](#marketplace-guide-on-the-installation-page-22-december-2026).
 
 Of the 14 required gates of the plugin dossier one passes and 13 are pending.
 The automated coach test through Claude's web interface passed with 1.1.15
