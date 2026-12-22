@@ -36,7 +36,7 @@ freigegebenen Bilder.
 ## Erhalt und Prüfung
 
 Der
-[portable Wiederaufnahmebeleg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie231-bounded-remediation-inactive-checkpoint-root-20261013-v1/RESUME.bounded-inactive.actual.json)
+[portable Wiederaufnahmebeleg](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie231-bounded-remediation-inactive-checkpoint-root-20261013-v1/RESUME.bounded-inactive.actual.json)
 bindet die vollständigen neuen Pakete, ihre finalen Seals und den vor den
 unabhängigen Urteilen eingefrorenen Eingabestand. Historische Nachweise und
 negative Befunde bleiben unverändert. Die Sicherung selbst erteilt keine

@@ -28,7 +28,7 @@ learning trial or release acceptance is claimed.
 | Hessen upper-secondary Q1 fourteen-current mapping | Bytes match the reviewed Q1 integration plan. `complete` refers to the mapping inventory; it does not approve every source-group component. Separate ester naming, mechanism and prerequisite HOLDs remain open. |
 
 The complete changed-node/field register, exact path list and before/after
-baseline hashes are in the [bounded maintenance receipt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemistry-evidence-watch-checkpoint-review-v1/bounded-baseline-maintenance.actual.json).
+baseline hashes are in the [bounded maintenance receipt](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemistry-evidence-watch-checkpoint-review-v1/bounded-baseline-maintenance.actual.json).
 The prior baseline bytes are retained alongside it and in Git history. All
 source extractions, runtime legacy mappings, rollout tracker and other views
 retain their existing watched records.
@@ -43,7 +43,7 @@ retain their existing watched records.
 - [Current NI checkpoint and inactive Chemistry candidate](../qa-ci/chemie-biologie-m7-ni-quantitative-continuation-2026-10-06.md)
   documents the actual Chemistry 104/376 and Biology 67/383 ID sets. The rejected
   eight-goal Chemistry integration stays inactive.
-- [Actual checkpoint validation](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/chemie-biologie-ni-quantitative-integration-v1/stable-checkpoint-current-validation-summary.actual.json)
+- [Actual checkpoint validation](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/chemie-biologie-ni-quantitative-integration-v1/stable-checkpoint-current-validation-summary.actual.json)
   includes native schema, graph, composition, Memory, image, status/floor and
   build checks, plus the selected synthetic-learner API integration test.
   Its eighteen bound current inputs and code files remain physically exact.

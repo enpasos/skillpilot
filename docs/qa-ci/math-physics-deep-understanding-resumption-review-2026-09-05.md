@@ -341,10 +341,10 @@ Herleitung. Ganze zusammengesetzte Quellpflichten werden dadurch nicht freigegeb
 
 Nachweise:
 
-- [Strenger zentraler Delta-Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q4-eleven-final-frozen-V-source-native-root-20261012-v10/active-checks/strict-eleven-gain-and-protected-floors.actual.json)
-- [Zentraler vollständiger Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-dcbad4e4-current231-final16-source-context-native-root-20261013-v2/checks/central-current231-final16.actual.json)
-- [Exakte technische Übernahmeplanung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q4-eleven-final-frozen-V-source-native-root-20261012-v10/ROOT.future-active-adoption.plan.json)
-- [Tatsächliche Integration](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q4-eleven-final-frozen-V-source-native-root-20261012-v10/APPLIED.genuine-Q4-eleven.actual.json)
+- [Strenger zentraler Delta-Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q4-eleven-final-frozen-V-source-native-root-20261012-v10/active-checks/strict-eleven-gain-and-protected-floors.actual.json)
+- [Zentraler vollständiger Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-dcbad4e4-current231-final16-source-context-native-root-20261013-v2/checks/central-current231-final16.actual.json)
+- [Exakte technische Übernahmeplanung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q4-eleven-final-frozen-V-source-native-root-20261012-v10/ROOT.future-active-adoption.plan.json)
+- [Tatsächliche Integration](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-q4-eleven-final-frozen-V-source-native-root-20261012-v10/APPLIED.genuine-Q4-eleven.actual.json)
 
 Der versiegelte Arbeitsstand für das nächste Polymerpaket bleibt inaktiv:
 18 Kandidaten werden am korrigierten Material unabhängig geprüft; zwei
@@ -428,7 +428,7 @@ und M7 mit bestandenen erforderlichen maschinellen Prüfungen**. Mathematik,
 Physik und Biologie bleiben geschützt; menschliche Freigabe, Release und
 Erprobung bleiben eigene Gates.
 
-Die [vollständige Arbeitszuordnung vom 12. Oktober](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-current402-all182-open-claims-root-20261012-v2/checks/registration-and-exhaustive-partition.actual.json)
+Die [vollständige Arbeitszuordnung vom 12. Oktober](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-current402-all182-open-claims-root-20261012-v2/checks/registration-and-exhaustive-partition.actual.json)
 ist inzwischen im bestehenden In-flight-Ledger eingetragen und mit dessen
 normalem Validator bestätigt: **16 Pakete, 182 aktuelle offene IDs, keine
 Doppelbelegung**. Die neun bisherigen Pakete bleiben unverändert. Die sieben
@@ -573,8 +573,8 @@ dokumentiert den aktuellen Auftrag und die Paketzuständigkeiten. Der aktuelle
 Nenner beträgt am 10. Oktober 336 curricularAtomic-Ziele. Nach der qualifizierten
 Quellen-, Kontext- und Q1-Routenintegration sind aktuell **229/336 streng
 abgeschlossen (68,2 %), 107 offen; D229/P336/A336/M336/V336**.
-Der [aktuelle zentrale v22-Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-final679-source-core-stable-central-root-v22/actual-final679-curriculum-quality-status.json)
-weist Wirtschaft als **M6** aus; der [tatsächliche Zentral- und Untergrenzenlauf](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-final679-source-core-stable-central-root-v22/actual-final679-stable-central-and-ten-floors.exact-input.receipt.json)
+Der [aktuelle zentrale v22-Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-final679-source-core-stable-central-root-v22/actual-final679-curriculum-quality-status.json)
+weist Wirtschaft als **M6** aus; der [tatsächliche Zentral- und Untergrenzenlauf](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-final679-source-core-stable-central-root-v22/actual-final679-stable-central-and-ten-floors.exact-input.receipt.json)
 bestätigt alle zehn geschützten Untergrenzen. CQR-303 bleibt mit 5/6 Checks und
 128 aktuellen Befunden offen. Gegenüber dem vorherigen Stand 234 ist das
 strenge Netto -5 durch geänderte Bindungen; neue fachliche strenge Abschlüsse
@@ -602,23 +602,23 @@ Motivationsrouten und ließ den tatsächlichen Bericht auf M2 fallen. Dieser
 fehlgeschlagene Stand bleibt erhalten. Der fachfreie bestehende
 Orientierungszugang ist gezielt wiederhergestellt und unabhängig sowie im
 aktuellen Zentralbericht geprüft; die Untergrenze wurde nicht gesenkt.
-Der [gesicherte lokale M6-Checkpoint vor dem Merge](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-current678-M6-commit-ready-machine-checkpoint-root-v1/actual-current678-M6-local-commit-ready-machine-checkpoint.receipt.json)
+Der [gesicherte lokale M6-Checkpoint vor dem Merge](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-current678-M6-commit-ready-machine-checkpoint-root-v1/actual-current678-M6-local-commit-ready-machine-checkpoint.receipt.json)
 enthält 15 bestandene Layer-A-Prüfungen, den normalen vollständigen
 Lernzielbuchtest und Anwendungsbuild sowie Quellen-, Zentral- und
 Untergrenzenprüfungen. Es wurde kein eigener Commit erstellt.
 Die drei folgenden Remote-Commits sind mit erhaltenen Wirtschafts-Nachweisen
 integriert; die betroffenen Inventar-, Regression-, Quellen-, Zentral- und
-Untergrenzenprüfungen bestehen erneut. Auch der [anschließende einzelne Commit](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-origin-one-chem-report-only-followup-root-v1/actual-one-chem-report-only-fast-forward-preserves-local-M6.receipt.json)
+Untergrenzenprüfungen bestehen erneut. Auch der [anschließende einzelne Commit](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-origin-one-chem-report-only-followup-root-v1/actual-one-chem-report-only-fast-forward-preserves-local-M6.receipt.json)
 ist integriert: `HEAD = origin/main = 0662b58b`; er änderte ausschließlich zwei
 Chemie-Bildstatusberichte. Auch der anschließende aktuelle normale vollständige
-v21-Buchtest und Anwendungsbuild bestehen. Der [maschinelle M6-Checkpoint mit 211/336](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-current678-v21-D25-current-M6-commit-ready-checkpoint-root-v1/actual-current-v21-M6-local-commit-ready.machine-checkpoint.receipt.json)
+v21-Buchtest und Anwendungsbuild bestehen. Der [maschinelle M6-Checkpoint mit 211/336](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-current678-v21-D25-current-M6-commit-ready-checkpoint-root-v1/actual-current-v21-M6-local-commit-ready.machine-checkpoint.receipt.json)
 bestätigt alle 15 erforderlichen Layer-A-Prüfungen, die aktuellen 336
 Wirtschafts-Zielseiten und 339 tatsächlichen PDF-Seiten sowie die zehn
 geschützten Untergrenzen. Danach wurden ausschließlich vier beidseitig
 KEEP-geprüfte Beschreibungsindizes und 26 geprüfte Eigentümerfolgen
 integriert; Curriculum, P/A/M/V, Quellen, Karten, Bilder und Buch-/Buildinputs
 blieben unverändert. Der damalige Zentral- und Untergrenzenlauf bestätigt
-234/336 und weiterhin M6. Der [damalige Registry-Folgecheckpoint](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-current678-v21-D48-M6-registry-only-successor-checkpoint-root-v1/actual-current234-M6-registry-only-successor.machine-checkpoint.receipt.json)
+234/336 und weiterhin M6. Der [damalige Registry-Folgecheckpoint](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/wirtschaft-current678-v21-D48-M6-registry-only-successor-checkpoint-root-v1/actual-current234-M6-registry-only-successor.machine-checkpoint.receipt.json)
 bindet die frisch bestandene betroffene Registryprüfung und die tatsächlich
 unveränderten Buch-/Buildartefakte; er behauptet keine erneute Ausführung aller
 15 Prüfungen nach der reinen Indexänderung. Kein eigener Commit wurde erstellt.

@@ -63,7 +63,7 @@ ersetzen ihrerseits keine noch offene vollständige Quellen- oder Kursprüfung.
 
 ## Sicherung und GitHub
 
-Der [endliche Sicherungsselektor](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-energy18-current422-stable-checkpoint-root-20261015-v1/FINAL.finite-current422-checkpoint.json)
+Der [endliche Sicherungsselektor](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-energy18-current422-stable-checkpoint-root-20261015-v1/FINAL.finite-current422-checkpoint.json)
 bindet die Originalpakete, den tatsächlichen Zentralbericht und den
 Nettovergleich. Ergänzende portable Inventare korrigieren ausschließlich
 absolute Inventarpfade und fehlende Linkeinträge; ursprüngliche Siegel,

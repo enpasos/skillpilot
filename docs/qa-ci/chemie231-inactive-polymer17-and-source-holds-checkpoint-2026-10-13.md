@@ -8,7 +8,7 @@ Menschliche Freigabe und Erprobung bleiben getrennt.
 
 ## Polymerpaket
 
-Der [inaktive ursprüngliche Übernahmeplan](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-polymers17-original-native-current231-inactive-adoption-root-20261013-v9/INTEGRATION_PLAN.current231-original17-selected.pending-root.json)
+Der [inaktive ursprüngliche Übernahmeplan](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-polymers17-original-native-current231-inactive-adoption-root-20261013-v9/INTEGRATION_PLAN.current231-original17-selected.pending-root.json)
 verwendet 17 echte Resolutionen aus der ursprünglichen Kampagne mit 18 Zielen.
 Normale P17-/A17-/M402-Prüfungen bestanden; die ursprünglichen Seiten-, Kontext-
 und geschützten Bindungen blieben exakt. Dieser technische Stand bleibt als
@@ -26,7 +26,7 @@ begrenzten Quellen- und Kontextkorrekturen werden zuerst fertiggestellt.
 
 F947 sowie die beiden älteren Werkstoff-Grenzfälle bleiben im aktiven Bericht
 ausdrücklich offen.
-Die [frische F947-Prüfung A](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-f947-one-explicit-task-fresh-independent-a-20261013-v8/REPORT.scientific-a.md)
+Die [frische F947-Prüfung A](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-f947-one-explicit-task-fresh-independent-a-20261013-v8/REPORT.scientific-a.md)
 und die positive unabhängige Prüfung B bleiben unverändert erhalten; ihr Dissens
 wird nicht als Abschluss gezählt. Spätere unabhängige Prüfungen am kombinierten
 Quellen-/Bild-/Aufgabenstand bestätigen Quellenbefunde und eine fehlende
@@ -34,7 +34,7 @@ explizite Nukleophil-/Elektrophil-Aufgabe. Die spätere v13-Autorenkorrektur
 und die unabhängige frühe Quellen-/Aufgabenprüfung v14 bestätigen die
 begrenzte Behebung. Die finalen Seiten-/Kontextprüfungen und die gemeinsame
 Integration fehlen noch. Der gesicherte
-[Bildkandidat](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-f947-mobile-clear-PU-raster-author-20261013-v9/AUTHOR.visual-findings-and-format.md)
+[Bildkandidat](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie-f947-mobile-clear-PU-raster-author-20261013-v9/AUTHOR.visual-findings-and-format.md)
 hat inzwischen eine tatsächliche unabhängige maschinelle Sichtprüfung bestanden;
 die Bildfreigabe schließt die offenen Quellen- und Aufgabenbefunde nicht.
 
@@ -107,7 +107,7 @@ Freigabe; zukünftige Runtimepfade bleiben bis zur Integration Kandidaten.
 
 Die abgeschlossenen Autoren- und unabhängigen Prüfartefakte werden mit
 unveränderten Seals eingecheckt. Der zusätzliche
-[inaktive Fortsetzungsstand](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie231-source-first-inactive-checkpoint-root-20261013-v1/README.md)
+[inaktive Fortsetzungsstand](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-12/chemie231-source-first-inactive-checkpoint-root-20261013-v1/README.md)
 sichert die bereits begonnene gemeinsame Polymer-/Aromaten-Zusammenführung.
 Er aktiviert keine Kandidaten, ersetzt keine Gate-Stimmen und verändert
 keine aktuellen Quellenaliase oder veröffentlichten Bilder. Historische

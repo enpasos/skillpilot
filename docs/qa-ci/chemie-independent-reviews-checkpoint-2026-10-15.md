@@ -43,7 +43,7 @@ bleiben erhalten. Historische Artefakte werden nicht umgeschrieben.
 
 ## Sicherung und Fortsetzung
 
-Der [technische Checkpoint](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-independent-reviews-inactive-checkpoint-root-20261015-v1)
+Der [technische Checkpoint](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-independent-reviews-inactive-checkpoint-root-20261015-v1)
 bindet die drei abgeschlossenen Arbeitspakete, ihre endlichen Dateisiegel
 und die lokalen Prüfbelege. Das gebundene native Review-PDF gehört
 vollständig zur Sicherung. Temporäre Ausführungshosts bleiben

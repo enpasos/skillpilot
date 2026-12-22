@@ -88,7 +88,7 @@ ist ebenfalls kein zusätzlicher strenger Abschluss.
 
 ## Sicherung und GitHub
 
-Der [endliche Sicherungsselektor](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-lab2-carbonyl-keep-current422-stable-checkpoint-root-20261015-v1/FINAL.finite-current422-checkpoint.json)
+Der [endliche Sicherungsselektor](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-15/chemie-lab2-carbonyl-keep-current422-stable-checkpoint-root-20261015-v1/FINAL.finite-current422-checkpoint.json)
 bindet die abgeschlossenen Originalpakete, den tatsächlichen Bericht und
 den Nettovergleich. Die zusätzliche technische Prüfung bestätigt deren
 vollständige Dateimengen und Bytes sowie gültige JSON-/JSONL-Dateien,

@@ -5,7 +5,7 @@ dieses Zwischenstands pausiert. Währenddessen werden keine neuen Fachpakete beg
 
 ## Was dieser Zwischenstand enthält
 
-Die vollständige spätere Arbeit ist als [inaktiver, wiederaufnehmbarer Checkpoint](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-inactive-ci-checkpoint-20261018-v1)
+Die vollständige spätere Arbeit ist als [inaktiver, wiederaufnehmbarer Checkpoint](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-18/chemie-current450-inactive-ci-checkpoint-20261018-v1)
 gesichert: 662 Kandidatenknoten mit 450 curricularAtomic-Zielen, Quellen,
 Ansichten, Bilder, Karten, Register und die zugehörigen Autoren- und Reviewpakete.
 Ein bytegeprüftes Overlay und sein Wiederaufnahmeskript erhalten die zusammengehörenden Änderungen.

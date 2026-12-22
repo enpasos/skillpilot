@@ -30,7 +30,7 @@ P-/A-/M-Prüfungen sind von den eigenständigen fachlichen Urteilen getrennt.
 Die zehn vorgesehenen Bildänderungen nutzen bereits vorhandene tatsächliche
 maschinelle Sichtprüfungen; unveränderte gute Bilder bleiben erhalten.
 
-Der [neutrale Eingabeselektor](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie-poly18-aro19-final-current231-source-native-author-root-20261013-v1/NEUTRAL.final-source-native.portable-input-selector.json)
+Der [neutrale Eingabeselektor](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie-poly18-aro19-final-current231-source-native-author-root-20261013-v1/NEUTRAL.final-source-native.portable-input-selector.json)
 bindet die exakten finalen Eingaben. Der
 [vorherige Transportcheckpoint](chemie231-inactive-polymer17-and-source-holds-checkpoint-2026-10-13.md)
 erhält die ursprünglichen Quellenpayloads und Compilerberichte. Historische

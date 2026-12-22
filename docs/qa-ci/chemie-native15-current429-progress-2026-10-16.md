@@ -20,9 +20,9 @@ Davon getrennt wurden **20 unveränderte vollständige Profile** an ihre
 fachlich geprüften aktuellen Bilder gebunden. Diese technischen Bindungen
 werden nicht als weitere fachliche Abschlüsse gezählt.
 
-Der [zentrale Bericht mit Ausführungs- und Differenzbeleg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-D15-P5-two-images-reviewed-inactive-integration-technical-20261016-v1/stock-directory-discovery-physical-host-successor/OUTPUTS.actual-current429-reviewed-integration.final-selector.json)
+Der [zentrale Bericht mit Ausführungs- und Differenzbeleg](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-D15-P5-two-images-reviewed-inactive-integration-technical-20261016-v1/stock-directory-discovery-physical-host-successor/OUTPUTS.actual-current429-reviewed-integration.final-selector.json)
 enthält die tatsächlichen Eingaben, Pflichtprüfungen und gewonnenen Ziel-IDs.
-Die [additive Wiederaufbaukarte](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-D15-P5-two-images-reviewed-inactive-integration-technical-20261016-v1/REBUILD.current578-five-texts-two-mobile-images.additive-normal-alias-overlay.json)
+Die [additive Wiederaufbaukarte](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-D15-P5-two-images-reviewed-inactive-integration-technical-20261016-v1/REBUILD.current578-five-texts-two-mobile-images.additive-normal-alias-overlay.json)
 erhält die vorherige vollständige Karte und beschreibt die aktuellen Bindungen
 ohne operative Abhängigkeit von privaten Arbeitskopien.
 
@@ -45,7 +45,7 @@ getrennt fachlich und tatsächlich nativ sowie bei 360 und 680 Pixeln geprüft.
 Normale QA und ganze zugehörige Profile sind gebunden. Anschließend sahen
 zwei unabhängige Reviewer genau die beiden aktuellen PDF-Zielseiten und
 lasen beide ganzen Profile sowie alle vier vollständigen DE/EN-Originalfälle.
-Beide unterstützen diese aktuellen Kontexte. Die [normale Synthese](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-two-supported-mobile-image-pages-native-technical-20261016-v1/OUTPUTS.actual-paired-current-two-mobile-pages.resolutions.final-selector.json)
+Beide unterstützen diese aktuellen Kontexte. Die [normale Synthese](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current429-two-supported-mobile-image-pages-native-technical-20261016-v1/OUTPUTS.actual-paired-current-two-mobile-pages.resolutions.final-selector.json)
 erhält ihre getrennten ursprünglichen Urteile unverändert. Eine Illustration
 ersetzt keine eigene Präparation, Beobachtung, Kalibrierung oder Messung.
 

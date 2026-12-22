@@ -35,8 +35,8 @@ Die nach dem Einfrieren der D-Records unabhängig geprüften P-v2-Ketten verlang
 Alle P-Status bleiben **`ai_candidate` / `needs_human_review`, E1/G1**. Vorgegebene Gleichungen, Bilder oder Tabellen werden nicht als ungelenkte Leistung ausgegeben; zwei Demonstrationen sind keine starre Quote zusätzlicher Aufgaben. Es wird keine tatsächliche Lernendenbewährung behauptet.
 
 - [Zwei unabhängige Reviews, Synthese und strenger Beschreibungsindex](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-description-review/chemie/rollout-v1/2026-10-04/batch-011-ephase-fuels-energy-current-13-v1/resolution-index.json)
-- [Acht aktuelle fachlich geprüfte P-v2-Ketten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/chemie-energy8-reviewed-p-v3/positive-evidence.config.json)
-- [Exakte Übernahme-, Gleichheits- und Nachfolgergrenzen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/chemie-energy8-reviewed-p-v3/independent-integration.receipt.json)
+- [Acht aktuelle fachlich geprüfte P-v2-Ketten](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/chemie-energy8-reviewed-p-v3/positive-evidence.config.json)
+- [Exakte Übernahme-, Gleichheits- und Nachfolgergrenzen](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-05/chemie-energy8-reviewed-p-v3/independent-integration.receipt.json)
 
 ## Offene Befunde und nächster Schritt
 

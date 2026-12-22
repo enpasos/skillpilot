@@ -121,119 +121,8 @@ const grandfatheredOccurrences: GrandfatheredOccurrence[] = [
     found: 'goal graph',
     lineSha256: 'ca767350894632d07dab6ecc12fa43f335b238b77515180807d5f5aa7db37e75',
   },
-  // Exact source/licensing and author-script wording in two sealed inactive
-  // Chemistry packets from 2026-10-16. Preserve their reviewed historical bytes;
-  // current prose and any changed line still have to use the glossary terms.
-  {
-    ruleId: 'TRM-001',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-HE-transitive-course-prerequisites-targeted-author-successor-20261016-v1/author-qualitative-faraday/AUTHOR.content-scope-and-M.md',
-    line: 44,
-    column: 563,
-    found: 'Wissenslandschaft',
-    lineSha256: '7d0f13fdfad08734ba7a37bdfd1dc697e67d9a3534397a7d505c37b697054e2e',
-  },
-  {
-    ruleId: 'TRM-005',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-HE-transitive-course-prerequisites-targeted-author-successor-20261016-v1/technical-scripts/seal_HE_author_packet.py',
-    line: 25,
-    column: 3,
-    found: 'Goal graph',
-    lineSha256: '2a3cd8c06176d91cbdd1f83ba2b6db26942ddc883d247670e08d22e4c7025500',
-  },
-  {
-    ruleId: 'TRM-001',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-16/chemie-current435-course-terminal-route-and-practical-author-remediation-20261016-v1/author-practical-design/SOURCES-AND-SAFETY.author.md',
-    line: 36,
-    column: 71,
-    found: 'Wissenslandschaft',
-    lineSha256: '5cbc8114aee96fb465ee8c8f8c37a3cd3ff80e1b0d4e1fb3026d691cea1b5652',
-  },
-  // Preserve three independently verified, sealed Chemistry review/source occurrences.
-  // Exact eligibility: chemie-working-state-inactive-github-checkpoint-root-20261014-v1.
-  {
-    ruleId: "TRM-005",
-    path: "curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie-three-recycling-current406-graph-scope-independent-20261013-v1/README.md",
-    line: 5,
-    column: 73,
-    found: "goal graph",
-    lineSha256: "efaedfda522f58ce07e9819eb149f29e7829143b7796f417482421f7b42d1623",
-  },
-  {
-    ruleId: "TRM-001",
-    path: "curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-HE-ten-closure-holds-six-direct-original-operator-components-author-20261014-v1/inputs/HE.retired-runtime-whole187-goals.original.json",
-    line: 8,
-    column: 19,
-    found: "Lernlandschaft",
-    lineSha256: "6d7eb7eea6c51e09d5ddf2e2d71b146d9e9c4d2816ab80eed1362ecc605e816f",
-  },
-  {
-    ruleId: "TRM-001",
-    path: "curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-HE-ten-closure-holds-six-direct-original-operator-components-author-20261014-v1/inputs/HE.retired-runtime-whole187-goals.original.json",
-    line: 9,
-    column: 21,
-    found: "Learning landscape",
-    lineSha256: "de3b65c2a7504e4d05be2515f5030795eb5188ffbe29b6dadbe229c79d0e8031",
-  },
-  // Preserve the exact licensing wording in three sealed, inactive B008 author records.
-  // These are historical records; current authored prose still uses Skill-Landschaft.
-  {
-    ruleId: 'TRM-001',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-b008-five-assessments-sc01-sum-gate-author-successor-20261010-v1/README.md',
-    line: 38,
-    column: 24,
-    found: 'Wissenslandschaft',
-    lineSha256: '879fa08dc97bd7343131e5f9c22cad49b0e068a87750666bbec8c0b3b4fe8f47',
-  },
-  {
-    ruleId: 'TRM-001',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-b008-modelportfolio-a01-targeted-author-successor-20261010-v1/README.md',
-    line: 18,
-    column: 13,
-    found: 'Wissenslandschaft',
-    lineSha256: '0ae2b3144ab44fc64043a0c3f85bbde2afbe1beeb234f4b4c9e3c8bdbc032d24',
-  },
-  {
-    ruleId: 'TRM-001',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-10/chemie-b008-phase-local-inquiry-model-society-terminal-author-20261010-v1/README.md',
-    line: 47,
-    column: 24,
-    found: 'Wissenslandschaft',
-    lineSha256: '1ea2be380922657b51b2d7ace3fb39e3564d47ada17e6bc73da4c17fa8017e17',
-  },
   // Preserve four exact actual submitted child-image prompts and their literal dated preparation inputs.
   // Provenance reviewed in biologie-two-child-historical-generator-input-terminology-independent-b-v1.
-  {
-    ruleId: 'TRM-001',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-09/biologie-evolution-two-semantic-child-rasters-author-root-v1/049f06cc-5360-5c99-9e6c-91372a2833b0/actual-generator-prompt.en.md',
-    line: 1,
-    column: 202,
-    found: 'learning landscape',
-    lineSha256: 'c5cb3c16c38da048d61c61252215a4460a696c95993810dd80c957586f219cc7',
-  },
-  {
-    ruleId: 'TRM-001',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-09/biologie-evolution-two-semantic-child-rasters-author-root-v1/prepare-two-proposed-child-rasters.author.py',
-    line: 37,
-    column: 205,
-    found: 'learning landscape',
-    lineSha256: 'f240532f624dc124839312d76491ba1c80de045f964309a0916c2b4e06126a08',
-  },
-  {
-    ruleId: 'TRM-001',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-09/biologie-evolution-two-semantic-child-rasters-author-root-v1/85c16994-7121-5a29-a0f7-86e99d6f8eb7/actual-generator-prompt.en.md',
-    line: 1,
-    column: 202,
-    found: 'learning landscape',
-    lineSha256: '7c14846d98975d9958f1ff343a59c2511a768ff31d59f0b6bbfae385691a54ae',
-  },
-  {
-    ruleId: 'TRM-001',
-    path: 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-09/biologie-evolution-two-semantic-child-rasters-author-root-v1/prepare-two-proposed-child-rasters.author.py',
-    line: 40,
-    column: 205,
-    found: 'learning landscape',
-    lineSha256: '771411d14b4f0dde145fe2db474df475b03d22f12e726b6c7c71939fdcbc3224',
-  },
   {
     ruleId: 'TRM-001',
     path: 'app/scripts/testPublicOverviewUi.tsx',
@@ -590,7 +479,6 @@ const grandfatheredOccurrences: GrandfatheredOccurrence[] = [
     found: 'learning landscape',
     lineSha256: 'be39f7ae3323a0f29a3afa49ab76445a248b3d7c7d0d6b9734c0b9f3ad46fb0a',
   },
-
 ]
 
 /** This file lists the retired terms and would otherwise report itself. */

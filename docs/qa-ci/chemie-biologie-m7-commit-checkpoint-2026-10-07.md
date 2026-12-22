@@ -8,9 +8,9 @@ und Erprobung werden durch diesen maschinellen QS-Stand nicht behauptet.
 ## Aktueller strenger Stand
 
 Der vollständig abgeschlossene
-[zentrale Fünf-Gate-Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-current-commit-checkpoint-root-v1/current-stable-central-five-gate.actual.report.json)
+[zentrale Fünf-Gate-Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-current-commit-checkpoint-root-v1/current-stable-central-five-gate.actual.report.json)
 besteht mit **Exit 0 und null Bindungsblockern**. Die
-[tatsächliche Terminalquittung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-current-commit-checkpoint-root-v1/current-stable-central-five-gate.actual.terminal.receipt.json)
+[tatsächliche Terminalquittung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-current-commit-checkpoint-root-v1/current-stable-central-five-gate.actual.terminal.receipt.json)
 belegt den Abschluss. Bestandene Validatoren bedeuten keine vollständige
 Zielabdeckung.
 
@@ -51,10 +51,10 @@ Freigabe.
 
 Nachweise: [Dreier-Bildledger und Originalarchive](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-visualization-review/chemie-three-current-evidenced-quality-holds-2026-10-07.md),
 [c441-Bildledger](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-visualization-review/chemie-c441-current-typo-and-mobile-quality-hold-2026-10-07.md)
-und [aktuelle c441-/P23-Quittung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-current-commit-checkpoint-root-v1/c441-current-quality-hold-and-positive23-routing.actual.receipt.json).
+und [aktuelle c441-/P23-Quittung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-current-commit-checkpoint-root-v1/c441-current-quality-hold-and-positive23-routing.actual.receipt.json).
 
 23 ganze P-Records bleiben bytegleich erhalten. Das vorbereitete
-[c441-D1-Paket](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-c441-one-current-native-image-correction-preparation-v1)
+[c441-D1-Paket](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-c441-one-current-native-image-correction-preparation-v1)
 ist **inert und gestoppt**: keine neue Bildinstallation, kein D1-Buchrender,
 keine neuen D1-/P1-Freigaben. Der reine Drei-Link-Deltabeleg ist technische
 Historie und keine fachliche Bildfreigabe. Menschliche QA-Felder bleiben
@@ -72,7 +72,7 @@ unverändert.
   Vorbereitungen bleiben inert; die aktuellen finalen Bild-/Seitenbindungen
   sind noch nicht integriert.
 - **Chemie20/17:** Der
-  [unabhängige B-Erstpass für 17 Ziele](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next17-native-description-positive-independent-b-v1)
+  [unabhängige B-Erstpass für 17 Ziele](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next17-native-description-positive-independent-b-v1)
   enthält D: 15 KEEP und 2 REVISE, P: 17 begrenzte KEEP mit
   `needs_human_review`. Der unabhängige A-Pass ist noch nicht begonnen.
   Drei zurückgestellte Quellenziele und zwei direkte BY-Quellenrouten
@@ -87,7 +87,7 @@ keine menschliche Freigabe.
 ## Abschlussprüfungen und CI
 
 Die abgeschlossenen lokalen Maschinenprüfungen stehen im
-[RootCheckpoint `final-machine-checkpoint.receipt.json`](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-current-commit-checkpoint-root-v1/final-machine-checkpoint.receipt.json)
+[RootCheckpoint `final-machine-checkpoint.receipt.json`](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-biologie-current-commit-checkpoint-root-v1/final-machine-checkpoint.receipt.json)
 mit tatsächlichen Terminalquittungen. Bestanden sind der zentrale Bericht,
 33.284 Schema-Dateien, der gebündelte Bau und die Publikationsprüfung aller
 vier Lernzielbücher, Buchmodell und Quellenassertionen, aktuelle Bild-QA,

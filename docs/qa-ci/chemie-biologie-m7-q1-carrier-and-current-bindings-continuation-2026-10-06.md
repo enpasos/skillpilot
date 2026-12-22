@@ -15,7 +15,7 @@ Erprobung, externe Veröffentlichung und Deployment werden nicht behauptet.
 | Mathematik | 807 | 807 | 807 | 807 | 807 | **807/807** | M7, geschützt |
 | Physik | 478 | 478 | 478 | 478 | 478 | **478/478** | M7, geschützt |
 
-Der [tatsächliche zentrale Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-carrier-hidden-continuity-and-length-targeted-author-v3/current-central-five-gate.report.txt)
+Der [tatsächliche zentrale Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-carrier-hidden-continuity-and-length-targeted-author-v3/current-central-five-gate.report.txt)
 bestätigt sechs bestandene erforderliche Checks je Fach und null technische
 Blocker. CQR-303 bleibt für Biologie und Chemie offen: **316** beziehungsweise
 **266** aktuelle Ziele fehlen. Die 17 technischen Chemie-Bilddeferrals zählen
@@ -53,7 +53,7 @@ einzelne HTML-/PDF-Seite. Beide aktuellen P-v2-Reviews prüften das fachliche
 Profil, einschließlich der Grenzen des vereinfachten Modells. Der exakt
 geprüfte P-Record bleibt `ai_candidate`/`needs_human_review`. Die native D-Auflösung
 wird nur für dieses Ziel gezielt durch die neue ersetzt; die historische
-Sieben-Ziele-Auflösung bleibt unverändert erhalten. Die [aktuelle Integration](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-carrier-hidden-continuity-and-length-targeted-author-v3/README.md)
+Sieben-Ziele-Auflösung bleibt unverändert erhalten. Die [aktuelle Integration](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-carrier-hidden-continuity-and-length-targeted-author-v3/README.md)
 bewahrt die anderen 389 Bildentscheidungen, alle Zieltexte und die exakten
 sechs unveränderten P-Records. Geprüfte Quellen-, sechs Ländersicht- und
 acht Memory-Scope-Bindungen werden innerhalb ihrer unveränderten Reichweite
@@ -76,7 +76,7 @@ MV/SN/TH die vorhandene G8-Bindung. Gleiche offizielle PDFs und die tatsächlich
 Klassen-/Abschnittskontexte sind gezielt geprüft. Ganze Originalquellen-HOLDs
 werden nicht geschlossen und der Checker erhält keine Ausnahme.
 
-Der [Integrationsnachweis](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-five-component-duration-policy-root-integration-v1/actual-active-native-duration-and-layer-a-final-checks.json)
+Der [Integrationsnachweis](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/biologie-q1-five-component-duration-policy-root-integration-v1/actual-active-native-duration-and-layer-a-final-checks.json)
 dokumentiert den tatsächlichen aktiven Bericht sowie **Exit 0** für
 `check:m6-duration-policy-readiness`. Der unveränderte Generator aktualisiert
 ausschließlich abgeleitete Curriculum-Angebotsdaten: Biologie DE-ST erhält
@@ -97,7 +97,7 @@ native Angebotscheck besteht. Keine Runtime-Implementierung wird geändert.
 ## Nächste Pakete
 
 Chemie B007 v3 hat sieben begrenzte Quellen-KEEPs, aber eine echte geerbte
-Voraussetzung offenbart. Der [enge v4-Kandidat](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b007-one-inherited-prerequisite-targeted-author-v4/README.md)
+Voraussetzung offenbart. Der [enge v4-Kandidat](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-b007-one-inherited-prerequisite-targeted-author-v4/README.md)
 entfernt genau eine Clusterkante; die tatsächliche native Prüfung untersucht
 alle 112 geschützten Chemieziele und neun gezielt betroffene Bindungskontexte.
 Die unabhängige Delta-QS läuft. Zwei ungeschützte Verbraucher, 403 ursprüngliche

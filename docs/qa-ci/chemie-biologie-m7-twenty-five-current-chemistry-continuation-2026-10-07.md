@@ -14,10 +14,10 @@ unverändert erhalten.
 | Mathematik | 807 | 807 | 807 | 807 | 807 | **807/807** | M7, geschützt |
 | Physik | 478 | 478 | 478 | 478 | 478 | **478/478** | M7, geschützt |
 
-Der [vollständige aktuelle zentrale Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/current-central-five-gate-final.actual.report.json)
+Der [vollständige aktuelle zentrale Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/current-central-five-gate-final.actual.report.json)
 ist mit Exit 0 abgeschlossen, SHA256
 `e21c96371ac86c807277b6e58f1bc33e787c58806430cdf795ad1210c479da0d`.
-Der [abschließende Lauf mit den aktuellen Berichtspfaden](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/current-central-five-gate-current-report-routing-final.actual.terminal.receipt.json)
+Der [abschließende Lauf mit den aktuellen Berichtspfaden](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/current-central-five-gate-current-report-routing-final.actual.terminal.receipt.json)
 ist ebenfalls mit Exit 0 abgeschlossen und liefert denselben Berichtshash.
 Alle sechs erforderlichen Checks je Fach bestehen; keine Blocking-Issues.
 Alle vorherigen 127 Chemie-, 74 Biologie- und beide geschützten M7-Abschlüsse
@@ -25,13 +25,13 @@ bleiben anhand ihrer aktuellen IDs erhalten.
 
 **Paketfortschritt: +25 neue fachliche maschinelle Abschlüsse,
 0 wiederhergestellte früher gezählte Abschlüsse, Netto +25.**
-Die [ganze aktuelle Vorher-/Nachher-ID-Differenz](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/strict-before-after-net-and-scientific-versus-binding-growth.actual.json)
+Die [ganze aktuelle Vorher-/Nachher-ID-Differenz](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/strict-before-after-net-and-scientific-versus-binding-growth.actual.json)
 weist keinen verlorenen Abschluss aus. Chemie fehlen noch 226, Biologie 316
 aktuelle Ziele. CQR-303 und M7 bleiben für beide Fächer offen.
 
 ## Geprüfte Inhalte und begrenzte Integration
 
-Die [tatsächliche aktive Übernahme](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/actual-reviewed-25-active-application.receipt.json)
+Die [tatsächliche aktive Übernahme](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/actual-reviewed-25-active-application.receipt.json)
 ändert neun ganze kanonische Ziele. Alle 479 IDs und Kanten, 470 übrige ganze
 Ziele und sämtliche vorherigen 127 strengen Chemieziele bleiben exakt.
 Mathematik- und Physikdeklarationen in der Registry bleiben exakt. Bei Biologie
@@ -39,7 +39,7 @@ Mathematik- und Physikdeklarationen in der Registry bleiben exakt. Bei Biologie
 Memory-Konfiguration zu einem aktuellen Berichtsausgang; sämtliche fachlichen
 Entscheidungen und Prüfumfänge bleiben erhalten.
 
-Die [native D-Integration](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-description-native-reviewed-integration-preparation-v1/README.md)
+Die [native D-Integration](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-description-native-reviewed-integration-preparation-v1/README.md)
 verbindet drei getrennte Indizes für **19+5+1** aktuelle Ziele mit den
 tatsächlichen unabhängigen A-/B-Runden. Alle 18 nativen Produktionsschritte
 bestanden. Der frühere gemeinsame Orbital-Definitionsbefund bleibt mit seinen
@@ -89,7 +89,7 @@ nicht als ganze Länder-/Kursfreigaben aufgehoben.
 ## Gebündelte Integration und tatsächliche Fehlerbehandlung
 
 Die lokalen Endprüfungen sind im
-[aktiven Integrationsdossier](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1)
+[aktiven Integrationsdossier](https://github.com/enpasos/skillpilot/tree/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1)
 mit exakten Kommandos, stdout/stderr und tatsächlichen Exitcodes belegt.
 Vier nationale Lernzielbücher wurden am stabilen Integrationsstand gemeinsam
 gebaut. Die neuen Format-/Providerzahlen des Transparenzinventars folgen den
@@ -120,7 +120,7 @@ Die zwei aktuellen nativen Memory-Berichte bestehen mit sieben Chemie- und
 acht Biologiesichten. Die normalen Registry- und Herkunftshinweischecks
 bestehen nach der allgemeinen Korrektur. Anschließend wurden der Statusbericht
 regulär neu erzeugt und Statusprüfung sowie alle neun Reifegradgrenzen erneut
-bestanden. Der [versiegelte lokale Abschlussstand](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/reviewed25-final-machine-checkpoint.receipt.json)
+bestanden. Der [versiegelte lokale Abschlussstand](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-07/chemie-next25-reviewed-active-integration-root-v1/reviewed25-final-machine-checkpoint.receipt.json)
 führt die tatsächlichen grünen Endprüfungen und getrennten Fehlversuche auf.
 
 ## Offene Arbeit und getrennte Release-Gates

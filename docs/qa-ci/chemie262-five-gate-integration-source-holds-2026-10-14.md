@@ -37,7 +37,7 @@ Erprobungsnachweis.
   ihren vollständigen maschinellen M7-Stand.
 
 Die tatsächlichen Messungen und die erhaltenen Vorherdateien liegen im
-[Integrationsnachweis](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie262-current402-closed34-active-adoption-root-20261013-v1/receipts/ACTUAL.current402-active-progress-and-protected-floors.json).
+[Integrationsnachweis](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-13/chemie262-current402-closed34-active-adoption-root-20261013-v1/receipts/ACTUAL.current402-active-progress-and-protected-floors.json).
 
 ## Noch kein stabiler M6- oder GitHub-Abschluss dieses Pakets
 
@@ -73,8 +73,8 @@ Silikon-Teilziele haben zusätzlich eine Prüfung ihrer tatsächlichen Bilder
 einschließlich 360- und 680-Pixel-Ansichten erhalten.
 
 Der zentrale Stock-Bericht für den **inaktiven 407-Kandidaten** ist inzwischen
-abgeschlossen. Die [archivierte erste Messung von 269/407](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-central-existing262-plus-reviewed-eight-inactive-root-20261014-v1/MEASURE.prospective269-current407-plus-seven-and-protected262.actual.json)
-bleibt unverändert; die [abgeschlossene Nachfolgemessung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-central-existing262-plus-reviewed-eight-inactive-root-20261014-v1/MEASURE.actual-completed270-current407-seven-science-plus-one-existing-binding-restoration.actual.json)
+abgeschlossen. Die [archivierte erste Messung von 269/407](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-central-existing262-plus-reviewed-eight-inactive-root-20261014-v1/MEASURE.prospective269-current407-plus-seven-and-protected262.actual.json)
+bleibt unverändert; die [abgeschlossene Nachfolgemessung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-central-existing262-plus-reviewed-eight-inactive-root-20261014-v1/MEASURE.actual-completed270-current407-seven-science-plus-one-existing-binding-restoration.actual.json)
 bestätigt **270/407 (66,3 %), 137 offen**, alle sechs Checks bestanden und
 keinen Blocker. Alle 262 alten Closed-IDs bleiben erhalten. Gegenüber diesen
 262 kommen sieben neu fachlich geprüfte Zielabschlüsse sowie genau eine
@@ -89,7 +89,7 @@ aktiviert keinen Kandidaten, schließt keine Quellenlücke und beweist weder
 M6, Commitfähigkeit noch einen neuen erfolgreichen GitHub-Lauf.
 
 Für vier weitere Q3-Ziele und den gezielten PE-Herstellungsnachfolger von 2652
-ist ein [gemeinsamer normaler Native5-First-Pass-Eingang](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-Q3-four-plus2652-PE-shared-native5-first-pass-technical-20261014-v1/NEUTRAL.current407-Q3-four-plus2652-PE-shared-native5-FIRST_PASS.exact-input-selector.json)
+ist ein [gemeinsamer normaler Native5-First-Pass-Eingang](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-Q3-four-plus2652-PE-shared-native5-first-pass-technical-20261014-v1/NEUTRAL.current407-Q3-four-plus2652-PE-shared-native5-FIRST_PASS.exact-input-selector.json)
 vorbereitet und unabhängig geprüft. Beide Runden hatten identische Bundle-Manifests,
 Prompts, Kriterien und ganze V3-Inputs. Das tatsächliche HTML/PDF umfasst fünf ganze
 Zielseiten; elf bilinguale Fälle mit Material, Modellantworten und Rubriken
@@ -100,7 +100,7 @@ Fall 2 bleibt unverändert. Beide neuen First-Pass-Läufe sind versiegelt und
 stockgültig. Ihre fünf normalen Dual-Resolutionen und die exakten bisherigen
 A/M/P-Nachweise sind im inaktiven Kandidaten gebunden.
 
-Die [tatsächliche abschließende Native5-Messung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-native5-paired-resolution-and-P1-existing270-integration-technical-20261014-v1/MEASURE.actual274-current407-native5-plus-four-preserved270-and262.actual.json)
+Die [tatsächliche abschließende Native5-Messung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-native5-paired-resolution-and-P1-existing270-integration-technical-20261014-v1/MEASURE.actual274-current407-native5-plus-four-preserved270-and262.actual.json)
 bestätigt **274/407 (67,3 %), 133 offen**, sechs Checks bestanden und keinen
 Blocker. Alle bisherigen 270 Kandidatenabschlüsse und alle 262 aktiven
 Closed-IDs sind erhalten. Der echte zusätzliche Viererabschluss betrifft
@@ -111,7 +111,7 @@ globalen Voraussetzungen bleiben identisch. Frühere 269-, 270- und
 272-Zwischenmessungen bleiben erhalten. Dies erzeugt keinen Human-Nachweis,
 keine Quellenfreigabe und keine Aktivierung.
 
-Das anschließende [Naturstoffe-Siebenerpaket](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-naturstoffe-seven-paired-resolution-existing274-integration-technical-20261014-v1/SEAL.finite-native7-existing274-to-actual280-technical-integration.actual.json)
+Das anschließende [Naturstoffe-Siebenerpaket](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-naturstoffe-seven-paired-resolution-existing274-integration-technical-20261014-v1/SEAL.finite-native7-existing274-to-actual280-technical-integration.actual.json)
 erreicht im abschließenden unveränderten zentralen Check **280/407 (68,8 %),
 127 offen**, sechs Checks bestanden und keinen Blocker. Alle bisherigen
 274 Kandidatenabschlüsse und alle 262 aktiven Closed-IDs bleiben erhalten.
@@ -128,12 +128,12 @@ Quellen-/Scope-Holds und ist kein M6-, M7- oder GitHub-Abschluss.
 
 Die inzwischen tatsächlich integrierten vollständigen Haworth-Materialien zu
 682 sind separat unabhängig geprüft. Die
-[Nachfolgemessung mit 281/407](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-682-complete-material-existing280-integration-technical-root-20261014-v1/MEASURE.actual281-one-new-scientific682-plus-preserved280-and262.actual.json)
+[Nachfolgemessung mit 281/407](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-682-complete-material-existing280-integration-technical-root-20261014-v1/MEASURE.actual281-one-new-scientific682-plus-preserved280-and262.actual.json)
 bestätigt diesen einen zusätzlichen fachlichen Abschluss und erhält alle
 280 bisherigen Kandidatenabschlüsse.
 
 Das anschließende
-[geprüfte Fünferpaket erreicht 286/407 (70,3 %)](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-joint-P5-native-D6-existing281-integration-technical-20261014-v1/MEASURE.actual286-five-new-whole-scientific-closures-preserved281-280-262.actual.json),
+[geprüfte Fünferpaket erreicht 286/407 (70,3 %)](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-joint-P5-native-D6-existing281-integration-technical-20261014-v1/MEASURE.actual286-five-new-whole-scientific-closures-preserved281-280-262.actual.json),
 121 bleiben offen. Alle sechs regulären Checks bestehen ohne Blocker; alle
 281 bisherigen und 262 aktiven Closed-IDs bleiben erhalten. Neu abgeschlossen
 sind die fünf Ziele 793189f8, 9fa7d857, 360fccb9, 9abd8069 und 64a5bb87.
@@ -149,7 +149,7 @@ fort; ein neuer erfolgreicher GitHub-Lauf oder M7 wird damit nicht behauptet.
 
 Die separat geprüfte P-Operator-Korrektur ist anschließend in einem weiteren
 inaktiven Nachfolger integriert. Seine
-[tatsächliche Zentralmessung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-reviewed-P2-existing286-technical-integration-20261014-v1/HANDOFF.exact-measured-P2-on286-config-and-unchanged-H-state.actual.json)
+[tatsächliche Zentralmessung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current407-reviewed-P2-existing286-technical-integration-20261014-v1/HANDOFF.exact-measured-P2-on286-config-and-unchanged-H-state.actual.json)
 erreicht **287/407 (70,5 %), 120 offen**, sechs Checks bestanden, keinen
 Blocker und erhält alle 286 bisherigen Closed-IDs. Genau 058d ist neu
 abgeschlossen: Das Ziel verlangt Erklären, die neue vollständige Aufgabenfassung
@@ -179,8 +179,8 @@ er begründet keine pauschale Freigabe seiner zusätzlichen Eigenschaften und
 Verwendungen. Eine falsche ursprüngliche Nachbarzelle auf derselben Bremer
 Seite ist zusätzlich als gezielte Quellenkorrektur erfasst.
 
-Der [ursprüngliche fachliche Dissens zu sechs Source34-Tupeln](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current402-source34-independent-b-postseal-CAS-comparison-20261014-v1/COMPARISON.author-CAS-versus-first-sealed-independent-b.actual.json)
-ist durch eine [gezielte, separat versiegelte Auflösung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-source34-six-disagreements-targeted-resolution-review-20261014-v1/SEAL.finite-six-source34-disagreements-targeted-resolution.actual.json)
+Der [ursprüngliche fachliche Dissens zu sechs Source34-Tupeln](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-current402-source34-independent-b-postseal-CAS-comparison-20261014-v1/COMPARISON.author-CAS-versus-first-sealed-independent-b.actual.json)
+ist durch eine [gezielte, separat versiegelte Auflösung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-source34-six-disagreements-targeted-resolution-review-20261014-v1/SEAL.finite-six-source34-disagreements-targeted-resolution.actual.json)
 bearbeitet: Fünf fachlich zulässige LK-Beispiele bleiben erhalten. Das doppelte
 NI-Korrosionsziel 413 kann entfallen, weil die vollständige Kompetenz über 94a62
 in NI GK/LK erhalten bleibt. Die minimale Ansichtsänderung besteht den regulären
@@ -188,7 +188,7 @@ Compiler ohne neue Fehler oder verlorene Voraussetzungen. Sie ist noch nicht
 aktiviert. Die anderen 27 Auslassungsvorschläge erhalten dadurch keine pauschale
 Freigabe. Die ursprünglichen unabhängigen Urteile bleiben unverändert.
 
-Eine anschließende [frische Quellen-/Scope-Prüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-source34-minimal18-whole-scope-fresh-independent-c-20261014-v1/FINAL-SEAL.fresh-original-source-scope-C.38bounded-33runtime-atoms-four-open-original-duties.json)
+Eine anschließende [frische Quellen-/Scope-Prüfung](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-source34-minimal18-whole-scope-fresh-independent-c-20261014-v1/FINAL-SEAL.fresh-original-source-scope-C.38bounded-33runtime-atoms-four-open-original-duties.json)
 hat die 38 vorgeschlagenen Auslassungen einzeln anhand der ganzen Ziele und
 Originalquellabschnitte beurteilt: 33 atomare Goal×View-Tupel und fünf
 Clustereinträge. Davon sind 25 Korrekturen überbreiter Gesamtbehauptungen und
@@ -207,25 +207,25 @@ Autoren-Nachfolger dazu zählen noch keine fachlichen Abschlüsse.
 
 Für 2652 sind drei originale niedersächsische Polymeroperatoren unabhängig
 zweimal als direkte **Teilbelege** geprüft und in den tatsächlich verwendeten
-Atlas-Quellenträger transportiert. Der [begrenzte Stock-Nachweis](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-NI2652-three-reviewed-partial-decisions-current407-transport-root-20261014-v1/SEAL.finite-three-reviewed-NI-partial-decisions-current407-transport.actual.json)
+Atlas-Quellenträger transportiert. Der [begrenzte Stock-Nachweis](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-NI2652-three-reviewed-partial-decisions-current407-transport-root-20261014-v1/SEAL.finite-three-reviewed-NI-partial-decisions-current407-transport.actual.json)
 bestätigt drei direkte Zeugen je GK/LK. Alte Partner, Entscheidungen und die
 Manganometriekorrekturen bleiben erhalten. Das belegt keine vollständige
 Operatorunion oder neue M6-Freigabe.
 
 Sechs hessische Teilbeziehungen auf fünf unveränderte ganze Ziele haben ebenfalls
-[zwei aktuelle unabhängige Quellenprüfungen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-HE-ten-closure-holds-six-direct-source-independent-a-20261014-v1/SEAL.finite-independent-HE-A-paired-six-PARTIAL-CAS-after-stock-PASS.actual.json)
+[zwei aktuelle unabhängige Quellenprüfungen](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-HE-ten-closure-holds-six-direct-source-independent-a-20261014-v1/SEAL.finite-independent-HE-A-paired-six-PARTIAL-CAS-after-stock-PASS.actual.json)
 und einen gültigen Stock-Quellenjoin. Alle 202 Originalzellen, 266 alten Kanten
 und 197 unberührten Entscheidungen bleiben exakt erhalten. Die zehn ganzen
 HE-Quellen-/Scope-Holds sind damit noch nicht geschlossen; fakultative Themen
 und Erlassbedingungen bleiben ausdrücklich erhalten.
 
-Die aktuelle [Memory-Prüfung zu 311](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-M311-current407-native7-memory-carry-acquisition-bounded-20261014-v1/SCIENTIFIC.current-M311-global-carry-and-four-BB-BE-acquisition-HOLD.actual.json)
+Die aktuelle [Memory-Prüfung zu 311](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-M311-current407-native7-memory-carry-acquisition-bounded-20261014-v1/SCIENTIFIC.current-M311-global-carry-and-four-BB-BE-acquisition-HOLD.actual.json)
 trennt einen gültigen globalen Karten-/Erwerbspfad von einer echten Lücke in
 vier BB/BE-Kursansichten: Zwei benötigte Ursprungsziele sind dort nicht erreichbar.
 Der normale Memory-Check besteht, prüft diese Gegenrichtung aber nicht. Der
 konkrete Erwerbsbefund bleibt daher ein offener M7-Integrationsblocker.
 
-Das anschließende [vollständig gepaarte Quellen-Fünferpaket](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-source6-current412-five-paired-native-whole-gates-existing287-integration-technical-20261014-v1/MEASURE.actual292-of412-source6-five-new-core-closures-preserved287.actual.json)
+Das anschließende [vollständig gepaarte Quellen-Fünferpaket](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-14/chemie-source6-current412-five-paired-native-whole-gates-existing287-integration-technical-20261014-v1/MEASURE.actual292-of412-source6-five-new-core-closures-preserved287.actual.json)
 erreicht tatsächlich **292/412 (70,9 %), 120 offen**. Alle sechs regulären
 zentralen Checks bestehen ohne Blocker. Die fünf fachlich erforderlichen neuen
 Ergänzungsziele sind jetzt jeweils mit zwei aktuellen Beschreibungsreviews,

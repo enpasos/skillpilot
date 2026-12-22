@@ -14,7 +14,7 @@ maschinelle Curriculum-QS.
 | Mathematik | 807 | 807 | 807 | 807 | 807 | **807/807** | M7, geschützt |
 | Physik | 478 | 478 | 478 | 478 | 478 | **478/478** | M7, geschützt |
 
-Der [tatsächliche vollständige zentrale Bericht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-current-fifteen-reviewed-active-integration-v1/current-central-five-gate.actual.report.json)
+Der [tatsächliche vollständige zentrale Bericht](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-current-fifteen-reviewed-active-integration-v1/current-central-five-gate.actual.report.json)
 ist mit Exit 0 abgeschlossen: alle sechs erforderlichen Checks je Fach
 bestanden, keine technischen Blocking-Issues. Alle bisherigen 112 Chemie-
 und 74 Biologieabschlüsse sowie beide M7-Untergrenzen bleiben erhalten.
@@ -27,9 +27,9 @@ technischen Chemie-Bilddeferrals zählen weiterhin nicht als abgeschlossen.
 
 ## Geprüfte Inhalte und genaue Integration
 
-Der [versiegelte Integrationsplan](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-current-fifteen-reviewed-integration-plan-author-v1/README.md)
+Der [versiegelte Integrationsplan](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-current-fifteen-reviewed-integration-plan-author-v1/README.md)
 bestand zuvor den einmaligen isolierten Chemiecheck. Die
-[tatsächliche aktive Übernahme](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-current-fifteen-reviewed-active-integration-v1/actual-active-application.receipt.json)
+[tatsächliche aktive Übernahme](https://github.com/enpasos/skillpilot/blob/ccbe3dfddc1149694b0fac5520955dad87f92543/curricula/DE/Gymnasium/quality/goal-evidence/2026-10-06/chemie-current-fifteen-reviewed-active-integration-v1/actual-active-application.receipt.json)
 kopiert exakt 19 geprüfte Dateien. Neun alte aktive JPG-Kopien wurden erst
 nach Prüfung ihrer bytegleichen historischen Archive entfernt; alle früheren
 Prompts und Generatorversuche bleiben erhalten.
