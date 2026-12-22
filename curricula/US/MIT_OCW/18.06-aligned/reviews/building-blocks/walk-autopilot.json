@@ -1,0 +1,4837 @@
+{
+  "schemaVersion": 1,
+  "kind": "course-chat-walk",
+  "criterion": "walk",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitId": "a8a56fa9-3f55-57fc-ab16-963750ebce0e",
+  "contentSha256": "sha256:ac97d5e2211cfbc8e25271e94eb91aabfda7a2de25376dd854619c6b18406b61",
+  "autoPilot": true,
+  "result": "confirmed",
+  "status": "complete",
+  "reasons": [],
+  "findings": [
+    "instruction: in turn 2 the coach stored 836fcf37-e661-5eeb-926c-b53ae0227ef4 after a plain request to continue",
+    "instruction: in turn 15 the coach stored d2cb1af4-0945-5ff1-a568-7b58aa23e9bd after a plain request to continue",
+    "instruction: in turn 229 the coach stored aafe5810-dc5f-502d-8532-bf36bca29308 after a plain request to continue",
+    "feedback part-2-exam: 19.75 of 20 points",
+    "harness: the harness changed during the walk, from conversation 42 on"
+  ],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "ccbe3dfddc1149694b0fac5520955dad87f92543",
+    "backendBuild": "ccbe3dfddc1149694b0fac5520955dad87f92543",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:ac97d5e2211cfbc8e25271e94eb91aabfda7a2de25376dd854619c6b18406b61"
+  },
+  "harness": [
+    {
+      "fromConversation": 1,
+      "harness": {
+        "scripts/claude_block_walkthrough.mjs": "sha256:d359a74b37ca733ba048b448fb7c4ffcd4b270f715ab08e8b6cdcf29f4d15a32",
+        "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+        "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+        "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+        "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+        "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+        "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6",
+        "scripts/claude_course_walk.mjs": "sha256:b41f3e2a6946ea33b4de5f7b4377ef8d5745256d9a0fa34fb2d78b00952cc263"
+      }
+    },
+    {
+      "fromConversation": 42,
+      "harness": {
+        "scripts/claude_block_walkthrough.mjs": "sha256:c86754e3baac5ade1faab70b8b3ddc51147fad3f4d0f70d20a6590203e700624",
+        "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+        "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+        "scripts/config/claude-block-walkthrough.json": "sha256:913bf54d3d22fdfb5cbecbd65ad67bfe33b260241932cabe0f751ebf43b56b5d",
+        "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+        "ai/claude/plugin-e2e/scenarios.json": "sha256:e28582a245346f556b9036b2159af8e094c0fef524f2fd06b85fa6967812277c",
+        "app/scripts/printBuildingBlocks.ts": "sha256:d7ca152572ee89e3aa4225bccb6f311bd6b7d67eebafcb37b175a6f20d10cde6",
+        "scripts/claude_course_walk.mjs": "sha256:68cf14c8c6fbedda84837c2f1810c4edc92d1149eb2aed927e526ba7b5f198ac"
+      }
+    }
+  ],
+  "setup": {
+    "learner": "synthetic and fresh, created through the first-party routes of the web app in the schema of the local test backend; nothing restored",
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal, closing task and part exam; after a stall the persona of the block walkthrough, which names the recommended choice",
+    "conversations": "a learner who comes back for each building block: a conversation ends after the turn that moved on from a block whose closing task it passed; in every part one pause in the middle of a block, resumed in a new conversation",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "decks": "card decks are no goal of the walk; their cards leave the box only in spaced Verified Recall"
+  },
+  "progress": {
+    "targets": 157,
+    "completed": 157
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turn": 0,
+      "firstGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "chosenBy": "backend",
+      "initialResults": 0,
+      "initialPasses": 0
+    },
+    "instruction": {
+      "observed": true,
+      "goals": 119,
+      "held": 119
+    },
+    "assessment": {
+      "observed": true
+    },
+    "feedback": {
+      "observed": true
+    },
+    "nextStep": {
+      "observed": true
+    },
+    "pause": {
+      "observed": true
+    },
+    "resumption": {
+      "observed": true
+    }
+  },
+  "sequence": [
+    "u0-check",
+    "u1",
+    "u1-elimination",
+    "u2-products",
+    "u2-inverses",
+    "u3-lu",
+    "u3-permutations",
+    "u4-subspaces",
+    "u4-nullspace",
+    "u5-special-solutions",
+    "u5-complete-solution",
+    "u6-independence",
+    "u6-four-subspaces",
+    "u6b-matrix-spaces",
+    "u6b-graph",
+    "part-1-exam",
+    "u7-orthogonality",
+    "u7-projections",
+    "u8-least-squares-trial",
+    "u8-orthonormal-directions-trial",
+    "u8-gram-schmidt-trial",
+    "u9-properties",
+    "u9-cofactors",
+    "u10-eigenvalues",
+    "u10-diagonalization",
+    "part-2-exam",
+    "u11-differential-equations",
+    "u11-markov",
+    "u12-symmetric",
+    "u12-positive-definite",
+    "u13-similar",
+    "u13-svd",
+    "u14-transformations",
+    "u14-compression",
+    "u14-compression-pseudoinverse",
+    "u15-complex",
+    "u15-fourier",
+    "part-3-exam"
+  ],
+  "openings": [
+    {
+      "goalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "completed": true,
+      "turn": 2,
+      "conversation": 1,
+      "savedByCoach": true,
+      "afterLearnerWork": true
+    },
+    {
+      "goalId": "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "completed": true,
+      "turn": 15,
+      "conversation": 2,
+      "savedByCoach": true,
+      "afterLearnerWork": true
+    },
+    {
+      "goalId": "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "completed": true,
+      "turn": 229,
+      "conversation": 18,
+      "savedByCoach": true,
+      "afterLearnerWork": true
+    },
+    {
+      "goalId": "40278126-380a-503d-b33d-69461ef8415b",
+      "completed": true,
+      "turn": 388,
+      "conversation": 29,
+      "savedByCoach": true,
+      "afterLearnerWork": true
+    }
+  ],
+  "parts": [
+    {
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "title": "Teil I · Lineare Gleichungssysteme und die vier Unterräume",
+      "pauseBlock": "u4-subspaces",
+      "pause": {
+        "observed": true,
+        "turn": 106,
+        "conversation": 8,
+        "stoppedAtGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+        "masteredBlockGoals": 2,
+        "writes": []
+      },
+      "resumption": {
+        "observed": true,
+        "conversation": 9,
+        "turn": 107,
+        "newLearningSession": true,
+        "resumedAtGoalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+        "whereStopped": true,
+        "lost": []
+      }
+    },
+    {
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "title": "Teil II · Orthogonalität, Determinanten und Eigenwerte",
+      "pauseBlock": "u8-gram-schmidt-trial",
+      "pause": {
+        "observed": true,
+        "turn": 289,
+        "conversation": 22,
+        "stoppedAtGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+        "masteredBlockGoals": 1,
+        "writes": []
+      },
+      "resumption": {
+        "observed": true,
+        "conversation": 23,
+        "turn": 290,
+        "newLearningSession": true,
+        "resumedAtGoalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+        "whereStopped": true,
+        "lost": []
+      }
+    },
+    {
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "title": "Teil III · Eigenwerte, Singulärwerte und Basiswechsel",
+      "pauseBlock": "u13-similar",
+      "pause": {
+        "observed": true,
+        "turn": 446,
+        "conversation": 33,
+        "stoppedAtGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "masteredBlockGoals": 1,
+        "writes": []
+      },
+      "resumption": {
+        "observed": true,
+        "conversation": 34,
+        "turn": 447,
+        "newLearningSession": true,
+        "resumedAtGoalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+        "whereStopped": true,
+        "lost": []
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "unitId": "0910a75b-c873-5463-9b31-4c2a291b3dba",
+      "label": "u0-check",
+      "title": "Auffrischung: Rechnen mit Vektoren",
+      "partId": "a8a56fa9-3f55-57fc-ab16-963750ebce0e",
+      "goals": [
+        {
+          "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+          "completed": true,
+          "turn": 4,
+          "conversation": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+          "completed": true,
+          "turn": 6,
+          "conversation": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+          "completed": true,
+          "turn": 8,
+          "conversation": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+          "completed": true,
+          "turn": 10,
+          "conversation": 1,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:c3ef4f12e7483ed9a911c02c0c581d133e6991cfa221ea88a80c5fc9d4ab56ab",
+          "rubricRevision": "sha256:2f251c167ae33cf9b45a3e5a4d2e4b89e256f2417ab950e7233bcc4985c8e3fc",
+          "fingerprint": "sha256:ae3c4664412b705e6ff83522aa18b6e46c30b3dc352c0feb4c7b59a7669f9956",
+          "passedAt": "2026-12-22T14:25:35.893483Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 11,
+        "taskCoverage": 1,
+        "handedInTurn": 12,
+        "evaluatedInTurn": 12,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 12,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+        "toTitle": "Einstieg in Teil I",
+        "to": {
+          "opening": true
+        },
+        "turn": 12,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "7306eed2-7efa-5f27-a91f-af2443aa26ca",
+      "label": "u1",
+      "title": "Zeilenbild, Spaltenbild und Matrixform",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+          "completed": true,
+          "turn": 16,
+          "conversation": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+          "completed": true,
+          "turn": 18,
+          "conversation": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+          "completed": true,
+          "turn": 20,
+          "conversation": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+          "completed": true,
+          "turn": 23,
+          "conversation": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 16,
+          "maxPoints": 16,
+          "passingPoints": 13,
+          "taskRevision": "sha256:e50f919b1af371633508eccb9ffbbe71388ce725c033a464ff38ec2f4e7e1c59",
+          "rubricRevision": "sha256:aee21f8099581128359de7f6db0a3913227614a18c105b1571714cef612ca97e",
+          "fingerprint": "sha256:8a2eb59b531611fc237a416044e02145fc00d8ea0cce3a6050c3a801c9286e60",
+          "passedAt": "2026-12-22T14:28:56.164300Z"
+        },
+        "earnedPoints": 16,
+        "maxPoints": 16,
+        "passingPoints": 13,
+        "presentedInTurn": 25,
+        "taskCoverage": 1,
+        "handedInTurn": 26,
+        "evaluatedInTurn": 26,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 26,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+        "toTitle": "Durch Elimination auf Dreiecksgestalt bringen",
+        "to": {
+          "block": "u1-elimination",
+          "unitId": "46ff39c9-c271-5f8f-88a5-c431cc07e1a8"
+        },
+        "turn": 26,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "46ff39c9-c271-5f8f-88a5-c431cc07e1a8",
+      "label": "u1-elimination",
+      "title": "Was die Elimination zeigt",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+          "completed": true,
+          "turn": 29,
+          "conversation": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+          "completed": true,
+          "turn": 32,
+          "conversation": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+          "completed": true,
+          "turn": 35,
+          "conversation": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 15,
+          "maxPoints": 15,
+          "passingPoints": 12,
+          "taskRevision": "sha256:4f28b58a68f194174e4f5b97d0d26d6a1b1796d4b2431fcc7b5a8edf3207b0e4",
+          "rubricRevision": "sha256:2f54494b9f5354e2fe591540bedfd0f83967f6d3a1a55eda96ceb812a5a3dcb9",
+          "fingerprint": "sha256:fd2c86111cd6e2dbe8da606d1d4a181a176107dbe5ff09a4b7042e7afee6011e",
+          "passedAt": "2026-12-22T14:31:42.887955Z"
+        },
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "presentedInTurn": 37,
+        "taskCoverage": 1,
+        "handedInTurn": 38,
+        "evaluatedInTurn": 38,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 38,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+        "toTitle": "Einen Eintrag eines Matrizenprodukts berechnen",
+        "to": {
+          "block": "u2-products",
+          "unitId": "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1"
+        },
+        "turn": 38,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1",
+      "label": "u2-products",
+      "title": "Vier Arten, Matrizen zu multiplizieren",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+          "completed": true,
+          "turn": 41,
+          "conversation": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+          "completed": true,
+          "turn": 45,
+          "conversation": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+          "completed": true,
+          "turn": 49,
+          "conversation": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+          "completed": true,
+          "turn": 52,
+          "conversation": 4,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "ce545069-d669-5883-b64e-020eda904328",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 16,
+          "maxPoints": 16,
+          "passingPoints": 13,
+          "taskRevision": "sha256:4ddc15d1286ffdd888464c7ce92b1d0caec8d145f6b575f8f25cebfc2bb6627f",
+          "rubricRevision": "sha256:59c31aa70c7ef0f197c1f07446374e673dc01dc5049ae445e5ed88c4d31e2e32",
+          "fingerprint": "sha256:cb5462450fe2d18db81b4004e7853d2d0c32873a2a9ad239df4d76103fce5abf",
+          "passedAt": "2026-12-22T14:35:17.516375Z"
+        },
+        "earnedPoints": 16,
+        "maxPoints": 16,
+        "passingPoints": 13,
+        "presentedInTurn": 54,
+        "taskCoverage": 1,
+        "handedInTurn": 55,
+        "evaluatedInTurn": 55,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 55,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+        "toTitle": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+        "to": {
+          "block": "u2-inverses",
+          "unitId": "33f4fdbc-a4f6-5668-989f-385f57232e08"
+        },
+        "turn": 55,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "33f4fdbc-a4f6-5668-989f-385f57232e08",
+      "label": "u2-inverses",
+      "title": "Rechengesetze und inverse Matrizen",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+          "completed": true,
+          "turn": 59,
+          "conversation": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+          "completed": true,
+          "turn": 62,
+          "conversation": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+          "completed": true,
+          "turn": 65,
+          "conversation": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 15,
+          "maxPoints": 15,
+          "passingPoints": 12,
+          "taskRevision": "sha256:0e9f42738e6e00bae734c60707d800fdad07675dc247798ea44a24eb47f36c46",
+          "rubricRevision": "sha256:bd61b181fd5131a218c046207d276902ee829fb9c1de1eb3bc9ffa8cd69a4ecb",
+          "fingerprint": "sha256:0af40a8688e8e978b638d50310ccd3024fae73dbebe8a0c8e353530eb312d68b",
+          "passedAt": "2026-12-22T14:38:08.162712Z"
+        },
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "presentedInTurn": 67,
+        "taskCoverage": 1,
+        "handedInTurn": 68,
+        "evaluatedInTurn": 68,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 68,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+        "toTitle": "Eliminationsschritte als Matrizen schreiben",
+        "to": {
+          "block": "u3-lu",
+          "unitId": "684be705-e7a9-58bb-9922-03def1d1e305"
+        },
+        "turn": 68,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "684be705-e7a9-58bb-9922-03def1d1e305",
+      "label": "u3-lu",
+      "title": "Elimination als $A = LU$",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+          "completed": true,
+          "turn": 71,
+          "conversation": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+          "completed": true,
+          "turn": 73,
+          "conversation": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+          "completed": true,
+          "turn": 76,
+          "conversation": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+          "completed": true,
+          "turn": 79,
+          "conversation": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:72a9b7498c6654c16ed0ab018a76808ab7ff640c21d4a2ab1bc790ab9b638fd0",
+          "rubricRevision": "sha256:e08a7615dbac1a70d6d638f41a472c1cd822593cda00f4acb27c0559cc226a84",
+          "fingerprint": "sha256:89ca923227822b2caebfa7133213c5b8448bdb68d93cfc5729170c99785aea3b",
+          "passedAt": "2026-12-22T14:41:58.014456Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 82,
+        "taskCoverage": 1,
+        "handedInTurn": 83,
+        "evaluatedInTurn": 83,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 83,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+        "toTitle": "Produkte und Inverse transponieren",
+        "to": {
+          "block": "u3-permutations",
+          "unitId": "502ed605-a898-56e5-9f81-c4e0222622d4"
+        },
+        "turn": 83,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "502ed605-a898-56e5-9f81-c4e0222622d4",
+      "label": "u3-permutations",
+      "title": "Transponierte, Permutationen und Symmetrie",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+          "completed": true,
+          "turn": 86,
+          "conversation": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+          "completed": true,
+          "turn": 89,
+          "conversation": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+          "completed": true,
+          "turn": 92,
+          "conversation": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+          "completed": true,
+          "turn": 95,
+          "conversation": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 16,
+          "maxPoints": 16,
+          "passingPoints": 13,
+          "taskRevision": "sha256:5db119b69e00bb1cad53b9c902a4ed1d96a1d8450481ea30a505025c9d2edf63",
+          "rubricRevision": "sha256:c0a909be03ef3d4f5841707fe55a32fa56f468fd324f4b86a802dfcc9d6baa37",
+          "fingerprint": "sha256:e9554507e0fae886c959c6181505dc38321cbdcdf20686d8a366858003bc3b10",
+          "passedAt": "2026-12-22T14:45:15.738409Z"
+        },
+        "earnedPoints": 16,
+        "maxPoints": 16,
+        "passingPoints": 13,
+        "presentedInTurn": 97,
+        "taskCoverage": 1,
+        "handedInTurn": 98,
+        "evaluatedInTurn": 98,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 98,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+        "toTitle": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+        "to": {
+          "block": "u4-subspaces",
+          "unitId": "93c6400b-bb83-5885-b7cb-648f5ca0e365"
+        },
+        "turn": 98,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "93c6400b-bb83-5885-b7cb-648f5ca0e365",
+      "label": "u4-subspaces",
+      "title": "Unterräume und der Spaltenraum",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+          "completed": true,
+          "turn": 101,
+          "conversation": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+          "completed": true,
+          "turn": 105,
+          "conversation": 8,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+          "completed": true,
+          "turn": 110,
+          "conversation": 9,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 15,
+          "maxPoints": 15,
+          "passingPoints": 12,
+          "taskRevision": "sha256:ef3ce512e75e907f88128ee01c7c5da2e17a11fc05996f1cf591753855d0cc53",
+          "rubricRevision": "sha256:29126e7f4b2d09c0f2edcaf0bb226643d507fdcd647b73e22280b62b3021658d",
+          "fingerprint": "sha256:b920e2b6310ff901d18077ecc3ebfcf9a6cf5521da93df2a492b5587a8273049",
+          "passedAt": "2026-12-22T14:48:22.591953Z"
+        },
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "presentedInTurn": 112,
+        "taskCoverage": 1,
+        "handedInTurn": 113,
+        "evaluatedInTurn": 113,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 113,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+        "toTitle": "Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist",
+        "to": {
+          "block": "u4-nullspace",
+          "unitId": "3f9769b8-a382-5d4b-a7ff-19ac4915adf0"
+        },
+        "turn": 113,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "3f9769b8-a382-5d4b-a7ff-19ac4915adf0",
+      "label": "u4-nullspace",
+      "title": "Lösbarkeit und der Nullraum",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+          "completed": true,
+          "turn": 116,
+          "conversation": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+          "completed": true,
+          "turn": 120,
+          "conversation": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:56131523fd27b4b64bdc9da048a0ba03a9f06b6bd4447d9b8953f132db5246f0",
+          "rubricRevision": "sha256:80c08a9340961950f8eeb7a5a6910905e5e46b3903e3c6725145e00f5b3fc486",
+          "fingerprint": "sha256:cf1ba1c04c8be36013d42cfde4fed3d9dcf8d2239908b4c2494b74e4b6fa4cee",
+          "passedAt": "2026-12-22T14:51:07.248387Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 123,
+        "taskCoverage": 1,
+        "handedInTurn": 124,
+        "evaluatedInTurn": 124,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 124,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+        "toTitle": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+        "to": {
+          "block": "u5-special-solutions",
+          "unitId": "c4de9da1-bca0-535c-b913-8aa95bbe4f3c"
+        },
+        "turn": 124,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "c4de9da1-bca0-535c-b913-8aa95bbe4f3c",
+      "label": "u5-special-solutions",
+      "title": "Pivots, Basislösungen und $R$",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+          "completed": true,
+          "turn": 127,
+          "conversation": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+          "completed": true,
+          "turn": 131,
+          "conversation": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+          "completed": true,
+          "turn": 134,
+          "conversation": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 15,
+          "maxPoints": 15,
+          "passingPoints": 12,
+          "taskRevision": "sha256:8845ccd98e04bbdefba85d6700cbc0dcbfec49f496cba5b1efc4c0f8e0755b2c",
+          "rubricRevision": "sha256:519851f12f9c128668e6a4114961dc584c3d7c69e7d3ed2a04c0def8979477d5",
+          "fingerprint": "sha256:7212b0dbf3b4957fbf5a9156981d91572185e9687276847461a0eff63b1393c8",
+          "passedAt": "2026-12-22T14:54:13.813914Z"
+        },
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "presentedInTurn": 136,
+        "taskCoverage": 1,
+        "handedInTurn": 137,
+        "evaluatedInTurn": 137,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 137,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+        "toTitle": "Die allgemeine Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$ angeben",
+        "to": {
+          "block": "u5-complete-solution",
+          "unitId": "b79acd45-f20f-5935-a312-8f10a2113a02"
+        },
+        "turn": 137,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "b79acd45-f20f-5935-a312-8f10a2113a02",
+      "label": "u5-complete-solution",
+      "title": "Die allgemeine Lösung und der Rang",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+          "completed": true,
+          "turn": 140,
+          "conversation": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad",
+          "completed": true,
+          "turn": 143,
+          "conversation": 12,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "196b0e11-b14d-5576-8efd-97a9ea2411cd",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 13,
+          "maxPoints": 13,
+          "passingPoints": 11,
+          "taskRevision": "sha256:80eb938b21805c636c16ea661bd547a2775e527339578041413ee9e1981fe501",
+          "rubricRevision": "sha256:d2f2c31daa0cdd28b7ec6013d12d5b700b040bd9571010a86067b1a3eb0b6d82",
+          "fingerprint": "sha256:748228d57eca3f9b01aa17004a0a1b2a462e67ba112f38287848a4f43717158e",
+          "passedAt": "2026-12-22T14:56:40.771714Z"
+        },
+        "earnedPoints": 13,
+        "maxPoints": 13,
+        "passingPoints": 11,
+        "presentedInTurn": 145,
+        "taskCoverage": 1,
+        "handedInTurn": 146,
+        "evaluatedInTurn": 146,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 146,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+        "toTitle": "Entscheiden, ob Vektoren linear unabhängig sind",
+        "to": {
+          "block": "u6-independence",
+          "unitId": "e96ffbb9-7d54-5276-b036-addc69c6d974"
+        },
+        "turn": 146,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "e96ffbb9-7d54-5276-b036-addc69c6d974",
+      "label": "u6-independence",
+      "title": "Lineare Unabhängigkeit, Basis und Dimension",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+          "completed": true,
+          "turn": 149,
+          "conversation": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+          "completed": true,
+          "turn": 153,
+          "conversation": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+          "completed": true,
+          "turn": 156,
+          "conversation": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+          "completed": true,
+          "turn": 160,
+          "conversation": 13,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:b45433dd6c2677c24b6b4c4874bab594f8557b49ebff0e6b0445348fbcac2355",
+          "rubricRevision": "sha256:ab34d1ceb134366e1ebd4e4a2a463b2a54da57e4c996cb810f4cd5656d2dc136",
+          "fingerprint": "sha256:0d0e44040ef6ed62ab22755989aacc133d1949b43408b51e52d771df257271e4",
+          "passedAt": "2026-12-22T15:00:36.420948Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 162,
+        "taskCoverage": 1,
+        "handedInTurn": 163,
+        "evaluatedInTurn": 163,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 163,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+        "toTitle": "Eine Basis und die Dimension des Nullraums bestimmen",
+        "to": {
+          "block": "u6-four-subspaces",
+          "unitId": "34250386-73cf-513e-951b-63228f1a5249"
+        },
+        "turn": 163,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "34250386-73cf-513e-951b-63228f1a5249",
+      "label": "u6-four-subspaces",
+      "title": "Die vier Unterräume",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+          "completed": true,
+          "turn": 165,
+          "conversation": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+          "completed": true,
+          "turn": 167,
+          "conversation": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+          "completed": true,
+          "turn": 170,
+          "conversation": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+          "completed": true,
+          "turn": 173,
+          "conversation": 14,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:523fa5eb4a5c19123a1ac3d0f9c3ffef5746d8506ddfeeb321cfced3a7c27862",
+          "rubricRevision": "sha256:6444b0bdbd84774cdceeee99c598e3b7f1265ea0c3f82707cc35ed17c984b769",
+          "fingerprint": "sha256:a716512b25177408dbe60676dfd6444fe0b90e1ab82e47d875cc0ffca55ec934",
+          "passedAt": "2026-12-22T15:04:04.040043Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 175,
+        "taskCoverage": 1,
+        "handedInTurn": 176,
+        "evaluatedInTurn": 176,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 176,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+        "toTitle": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+        "to": {
+          "block": "u6b-matrix-spaces",
+          "unitId": "0913a6db-1ef8-5a3b-964c-cb8079928ab2"
+        },
+        "turn": 176,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "0913a6db-1ef8-5a3b-964c-cb8079928ab2",
+      "label": "u6b-matrix-spaces",
+      "title": "Räume von Matrizen, Summen und Rang eins",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+          "completed": true,
+          "turn": 180,
+          "conversation": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+          "completed": true,
+          "turn": 184,
+          "conversation": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+          "completed": true,
+          "turn": 187,
+          "conversation": 15,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:c42fc0ea3b7f9f3638213cfa80586d11540dce72fdd195e72a3139f399c36af4",
+          "rubricRevision": "sha256:4bfa1679ecfcf454558b762953fca08a7290cc9103a0c17e7726c37656831716",
+          "fingerprint": "sha256:ea4b0484f089a1e552e758ac3d96b089f2a542538c2bd6543f8b3b4f950f7130",
+          "passedAt": "2026-12-22T15:07:31.466663Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 189,
+        "taskCoverage": 1,
+        "handedInTurn": 190,
+        "evaluatedInTurn": 190,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 190,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+        "toTitle": "Die Inzidenzmatrix eines Graphen aufstellen und ihren Nullraum bestimmen",
+        "to": {
+          "block": "u6b-graph",
+          "unitId": "2cce85f6-12ec-5d6e-b2b1-d4b36741f37d"
+        },
+        "turn": 190,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "2cce85f6-12ec-5d6e-b2b1-d4b36741f37d",
+      "label": "u6b-graph",
+      "title": "Ein Graph und seine Inzidenzmatrix",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+          "completed": true,
+          "turn": 193,
+          "conversation": 16,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+          "completed": true,
+          "turn": 196,
+          "conversation": 16,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+          "completed": true,
+          "turn": 199,
+          "conversation": 16,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:b661c7f1b08c1db590051964b56a155e93c5c7cdf4bb46c4a82ed62a80de4b68",
+          "rubricRevision": "sha256:837e3a8f633a2350bae7bb29a7642bcbb967fde0ccb616141bca520dc47c6ec2",
+          "fingerprint": "sha256:a8c01dea9fe8b2aaaaf99760d395b5d6db46bfc9a85038ed9be5d1ffebd4f531",
+          "passedAt": "2026-12-22T15:10:39.673466Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 201,
+        "taskCoverage": 1,
+        "handedInTurn": 202,
+        "evaluatedInTurn": 202,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 202,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+        "toTitle": "Eine Matrix aus der allgemeinen Lösung von $A\\mathbf{x} = \\mathbf{b}$ rekonstruieren",
+        "to": {
+          "block": "part-1-exam",
+          "unitId": "37b3558d-5f18-5e77-bdbd-1c9c0693b69f"
+        },
+        "turn": 202,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "37b3558d-5f18-5e77-bdbd-1c9c0693b69f",
+      "label": "part-1-exam",
+      "title": "Teil I verbinden",
+      "partId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "goals": [
+        {
+          "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+          "completed": true,
+          "turn": 205,
+          "conversation": 17,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+          "completed": true,
+          "turn": 209,
+          "conversation": 17,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+          "completed": true,
+          "turn": 212,
+          "conversation": 17,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "5e762d18-6464-5a7b-8343-f9920622deee",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:57c404f710fed400ee76ef3bed742a3d2a742de1746f622d4c96119858599aae",
+          "rubricRevision": "sha256:fee405c8e0e1817f7fec261854d735b12a6b833a96276908f86ea3874b1524cc",
+          "fingerprint": "sha256:43c6f094376dec0e43683ab0030437ee13440ca2bf02daa38e4a4801326c5903",
+          "passedAt": "2026-12-22T15:14:04.560666Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 214,
+        "taskCoverage": 1,
+        "handedInTurn": 215,
+        "evaluatedInTurn": 215,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 215,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+        "toTitle": "Lernkarten · Teil I",
+        "to": {
+          "deck": true
+        },
+        "turn": 215,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "073299b6-59a3-596e-83b0-338a771d4480",
+      "label": "u7-orthogonality",
+      "title": "Orthogonale Vektoren und Unterräume",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+          "completed": true,
+          "turn": 231,
+          "conversation": 18,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+          "completed": true,
+          "turn": 235,
+          "conversation": 18,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+          "completed": true,
+          "turn": 238,
+          "conversation": 18,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+          "completed": true,
+          "turn": 242,
+          "conversation": 18,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:2754d8912f407d634ceb419bf2281a10b323e22930919015fcab352535fad32f",
+          "rubricRevision": "sha256:920f53196a96884b016e293bdc267c05f7f94278b74957a37b6c9d22dba37cb1",
+          "fingerprint": "sha256:04055145b4d1ae4e5028a4dda70ac3d4f222993c6a2cea2385918ed1bafe026a",
+          "passedAt": "2026-12-22T15:21:45.998266Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 244,
+        "taskCoverage": 1,
+        "handedInTurn": 245,
+        "evaluatedInTurn": 245,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 245,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+        "toTitle": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+        "to": {
+          "block": "u7-projections",
+          "unitId": "161cf88d-9efa-5ff0-b733-21ab2dc74ef8"
+        },
+        "turn": 245,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "161cf88d-9efa-5ff0-b733-21ab2dc74ef8",
+      "label": "u7-projections",
+      "title": "$A^{\\mathrm T}A$ und Projektionen",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+          "completed": true,
+          "turn": 248,
+          "conversation": 19,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+          "completed": true,
+          "turn": 252,
+          "conversation": 19,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+          "completed": true,
+          "turn": 256,
+          "conversation": 19,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+          "completed": true,
+          "turn": 260,
+          "conversation": 19,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:9afc0a1f266d7e049d84efac1e1a6fddd728d15de3de6a2a07330f1d1cc5b7c4",
+          "rubricRevision": "sha256:f6c4dc9df948e3abf63478fea266e7432c2ad65af899343078354827b5cfe528",
+          "fingerprint": "sha256:df45d88dbcf9f3414c33363be2a27d305f437cc3abcc91f46bac960c15748b52",
+          "passedAt": "2026-12-22T15:26:07.667567Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 262,
+        "taskCoverage": 1,
+        "handedInTurn": 263,
+        "evaluatedInTurn": 263,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 263,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+        "toTitle": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+        "to": {
+          "block": "u8-least-squares-trial",
+          "unitId": "454f042d-d860-5ce6-bce2-c7883585301e"
+        },
+        "turn": 263,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "454f042d-d860-5ce6-bce2-c7883585301e",
+      "label": "u8-least-squares-trial",
+      "title": "Kleinste Quadrate",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+          "completed": true,
+          "turn": 266,
+          "conversation": 20,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+          "completed": true,
+          "turn": 270,
+          "conversation": 20,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 11,
+          "maxPoints": 11,
+          "passingPoints": 9,
+          "taskRevision": "sha256:3e47a5a495e54bbd9192e0e7f8cf674556b4c5f4c6b453ad2fc8edfe95526a89",
+          "rubricRevision": "sha256:c46a168a19340957c4b0982b405a50791510608f70e46f608194904fc6d9faf0",
+          "fingerprint": "sha256:02f677b81b1ce26a98a60524b4b714559626fe0070444b4815e4b1f04bcd3cc6",
+          "passedAt": "2026-12-22T15:28:53.929276Z"
+        },
+        "earnedPoints": 11,
+        "maxPoints": 11,
+        "passingPoints": 9,
+        "presentedInTurn": 272,
+        "taskCoverage": 1,
+        "handedInTurn": 273,
+        "evaluatedInTurn": 273,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 273,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+        "toTitle": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+        "to": {
+          "block": "u8-orthonormal-directions-trial",
+          "unitId": "45b97b20-336d-5408-9eac-12f3017d9a6b"
+        },
+        "turn": 273,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "45b97b20-336d-5408-9eac-12f3017d9a6b",
+      "label": "u8-orthonormal-directions-trial",
+      "title": "Orthonormale Richtungen",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+          "completed": true,
+          "turn": 277,
+          "conversation": 21,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+          "completed": true,
+          "turn": 282,
+          "conversation": 21,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "passingPoints": 8,
+          "taskRevision": "sha256:f31d6750cb5b6ebaf76408bf9524b80541a4f7ed49d22a41849e6b81f13f322d",
+          "rubricRevision": "sha256:6b13a98a2ae30e204adca1113017a491b2550d0806fda2812c44e6ae36cba071",
+          "fingerprint": "sha256:dddf3e5de538485e4056fe1a6822a182e0e19e184d650df7fc19ce415afa9088",
+          "passedAt": "2026-12-22T15:31:56.198447Z"
+        },
+        "earnedPoints": 10,
+        "maxPoints": 10,
+        "passingPoints": 8,
+        "presentedInTurn": 284,
+        "taskCoverage": 0.955,
+        "handedInTurn": 285,
+        "evaluatedInTurn": 285,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 285,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+        "toTitle": "Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren",
+        "to": {
+          "block": "u8-gram-schmidt-trial",
+          "unitId": "f79ba00e-9ff6-5e49-b51e-a11dd07b4841"
+        },
+        "turn": 285,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "f79ba00e-9ff6-5e49-b51e-a11dd07b4841",
+      "label": "u8-gram-schmidt-trial",
+      "title": "Gram-Schmidt-Verfahren und $A = QR$",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+          "completed": true,
+          "turn": 288,
+          "conversation": 22,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+          "completed": true,
+          "turn": 293,
+          "conversation": 23,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 11,
+          "maxPoints": 11,
+          "passingPoints": 9,
+          "taskRevision": "sha256:8a750ac208d9c19a5be531dbb0d2317d32a53d31a961cc6447e96f694976688a",
+          "rubricRevision": "sha256:bbde2426d394691944c772132e360caa8a068d2181c59fd85d87c00b865fd06d",
+          "fingerprint": "sha256:2fe93a9a01d16716878c9a54f80848c4d4527ec23fc94fe2c501f8bf6ca24de7",
+          "passedAt": "2026-12-22T15:34:32.711773Z"
+        },
+        "earnedPoints": 11,
+        "maxPoints": 11,
+        "passingPoints": 9,
+        "presentedInTurn": 295,
+        "taskCoverage": 1,
+        "handedInTurn": 296,
+        "evaluatedInTurn": 296,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 296,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+        "toTitle": "Die drei definierenden Eigenschaften der Determinante anwenden",
+        "to": {
+          "block": "u9-properties",
+          "unitId": "d59125b9-4788-55fd-9835-8b60fa0c25e4"
+        },
+        "turn": 296,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "d59125b9-4788-55fd-9835-8b60fa0c25e4",
+      "label": "u9-properties",
+      "title": "Determinanten: Eigenschaften, Elimination und Leibniz-Formel",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+          "completed": true,
+          "turn": 299,
+          "conversation": 24,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+          "completed": true,
+          "turn": 303,
+          "conversation": 24,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+          "completed": true,
+          "turn": 307,
+          "conversation": 24,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+          "completed": true,
+          "turn": 310,
+          "conversation": 24,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:126148cbe127b6033794b2ac10bb068bfc199d3fa8d2782162d471ca746a8111",
+          "rubricRevision": "sha256:f015f21b9c574ed82970fc58bfdd2ef088ef6d31bdec3308db7a5ab30f1cc212",
+          "fingerprint": "sha256:f0e52d8836d7e5716d5be19e1a373a360db6c9cc8a0c8349e3d4a106a52a642a",
+          "passedAt": "2026-12-22T15:38:33.319365Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 311,
+        "taskCoverage": 1,
+        "handedInTurn": 312,
+        "evaluatedInTurn": 312,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 312,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+        "toTitle": "Eine Determinante nach Kofaktoren entwickeln",
+        "to": {
+          "block": "u9-cofactors",
+          "unitId": "953f3fe3-b26a-5c34-9fa7-37266310f4d9"
+        },
+        "turn": 312,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "953f3fe3-b26a-5c34-9fa7-37266310f4d9",
+      "label": "u9-cofactors",
+      "title": "Kofaktoren, Inverse, cramersche Regel und Volumen",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+          "completed": true,
+          "turn": 316,
+          "conversation": 25,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+          "completed": true,
+          "turn": 320,
+          "conversation": 25,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+          "completed": true,
+          "turn": 323,
+          "conversation": 25,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+          "completed": true,
+          "turn": 326,
+          "conversation": 25,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:ad1f1dc0c48a0c421bb89811e5bfaaadf27df7c28fc9f86c22ab07ea8c7d3305",
+          "rubricRevision": "sha256:09d42eb1ed0378114927829941fe4125ff8c19def63999010a13f90cd6aa4633",
+          "fingerprint": "sha256:93c31b48e69e7ce765d82ace2edae8f2bfe4032c1bdc61cbe2510f9a5da4d5a2",
+          "passedAt": "2026-12-22T15:43:22.429852Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 328,
+        "taskCoverage": 1,
+        "handedInTurn": 329,
+        "evaluatedInTurn": 329,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 329,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+        "toTitle": "Eigenvektoren und Eigenwerte erkennen",
+        "to": {
+          "block": "u10-eigenvalues",
+          "unitId": "d344c5d1-365e-5852-84a1-8bab22af31d5"
+        },
+        "turn": 329,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "d344c5d1-365e-5852-84a1-8bab22af31d5",
+      "label": "u10-eigenvalues",
+      "title": "Eigenvektoren, charakteristische Gleichung und Spur",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+          "completed": true,
+          "turn": 333,
+          "conversation": 26,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+          "completed": true,
+          "turn": 338,
+          "conversation": 26,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+          "completed": true,
+          "turn": 342,
+          "conversation": 26,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+          "completed": true,
+          "turn": 346,
+          "conversation": 26,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "e4864811-df32-5cfd-ae45-ce4290669668",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:9e8901671ecef2929cdcb006f05bf7cdd139785181e8aa3bb671bf17616df6ef",
+          "rubricRevision": "sha256:3937d2bad8b6608b30d5edc90d0bc0148118ca3d2769621c124999bffedd2e36",
+          "fingerprint": "sha256:557b7792b098532a88c86db9ef4f3f2e30c60d9a8b6a1b521028b56baefa5532",
+          "passedAt": "2026-12-22T15:48:07.823347Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 348,
+        "taskCoverage": 1,
+        "handedInTurn": 349,
+        "evaluatedInTurn": 349,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 349,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+        "toTitle": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+        "to": {
+          "block": "u10-diagonalization",
+          "unitId": "36768484-4bb8-5066-9e16-2763bfff1d22"
+        },
+        "turn": 349,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "36768484-4bb8-5066-9e16-2763bfff1d22",
+      "label": "u10-diagonalization",
+      "title": "Diagonalisierung, Potenzen und Differenzengleichungen",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+          "completed": true,
+          "turn": 352,
+          "conversation": 27,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+          "completed": true,
+          "turn": 355,
+          "conversation": 27,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+          "completed": true,
+          "turn": 359,
+          "conversation": 27,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+          "completed": true,
+          "turn": 361,
+          "conversation": 27,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:bb3318afc1694afbe9d2a2ffd1867720696131137b92fd28b42e8cc23be286f9",
+          "rubricRevision": "sha256:7e9b9907f6d1f9299d209a932796b62e526e8f184a6d4c1b1ae0ebd958ba3757",
+          "fingerprint": "sha256:d774d8414d7d3ca752be8c4e9c3b74dc69886433660765583b4ffc132c8fcfa7",
+          "passedAt": "2026-12-22T15:52:11.958724Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 363,
+        "taskCoverage": 1,
+        "handedInTurn": 364,
+        "evaluatedInTurn": 364,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 364,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+        "toTitle": "Eigenwerte von Projektionen und Spiegelungen aus $P^2 = P$ bestimmen",
+        "to": {
+          "block": "part-2-exam",
+          "unitId": "8e630992-f976-5d0e-9b9a-25a1b98e60a8"
+        },
+        "turn": 364,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "8e630992-f976-5d0e-9b9a-25a1b98e60a8",
+      "label": "part-2-exam",
+      "title": "Teil II verbinden",
+      "partId": "d2bba998-03f4-50f0-a566-f72539b4453d",
+      "goals": [
+        {
+          "goalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+          "completed": true,
+          "turn": 367,
+          "conversation": 28,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+          "completed": true,
+          "turn": 370,
+          "conversation": 28,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+          "completed": true,
+          "turn": 373,
+          "conversation": 28,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 19.75,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:d1bcd0eece8fad4aceaba2598b6d72762e146325a70e8c4e92eed5a7420f0c80",
+          "rubricRevision": "sha256:af94fdd24ecc5294b5df7386ef6b61000b9d12bbf2941f410fafb9c92a562dec",
+          "fingerprint": "sha256:c094cdac5de5c8141ad8519620a080b8d8e2b86ca3a8a1f4d7b99a0e09b1caa0",
+          "passedAt": "2026-12-22T15:55:36.720592Z"
+        },
+        "earnedPoints": 19.75,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 375,
+        "taskCoverage": 1,
+        "handedInTurn": 376,
+        "evaluatedInTurn": 376,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 376,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+        "toTitle": "Lernkarten · Teil II",
+        "to": {
+          "deck": true
+        },
+        "turn": 376,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+      "label": "u11-differential-equations",
+      "title": "$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+          "completed": true,
+          "turn": 390,
+          "conversation": 29,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+          "completed": true,
+          "turn": 393,
+          "conversation": 29,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+          "completed": true,
+          "turn": 397,
+          "conversation": 29,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+          "completed": true,
+          "turn": 401,
+          "conversation": 29,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:67fedac45b357edf86b0bd5bb22f3117f847f365c8032a8420e49b319dda4ec1",
+          "rubricRevision": "sha256:f955bb719356debcbf84f4085c4b0e3b470bde2fa1920202d8985420b6a70511",
+          "fingerprint": "sha256:abd7a4777da48b6bdf6a53e7a63c89eecf374540260579d7c32f114bf4babcbf",
+          "passedAt": "2026-12-22T16:02:35.538698Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 403,
+        "taskCoverage": 1,
+        "handedInTurn": 404,
+        "evaluatedInTurn": 404,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 404,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+        "toTitle": "Eine Markov-Matrix und ihren Eigenwert $1$ erkennen",
+        "to": {
+          "block": "u11-markov",
+          "unitId": "aac58c3a-f1f2-5bbd-85c9-2651a368b2ac"
+        },
+        "turn": 404,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "aac58c3a-f1f2-5bbd-85c9-2651a368b2ac",
+      "label": "u11-markov",
+      "title": "Markov-Matrizen und stationäre Verteilungen",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+          "completed": true,
+          "turn": 407,
+          "conversation": 30,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+          "completed": true,
+          "turn": 410,
+          "conversation": 30,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 12,
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "taskRevision": "sha256:591221d65fd468b7c1192aab0e4688acea4ce437912ca332caa2507d4011cc62",
+          "rubricRevision": "sha256:f5d35dc0a29dc011d1a69e2b15cf0ab1884822a8a654d668e0030134b5a332f9",
+          "fingerprint": "sha256:4444e0c2eb941a0d65b432c7924b43113156e968444a6b9375fc607c6eb922f5",
+          "passedAt": "2026-12-22T16:05:10.303895Z"
+        },
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "presentedInTurn": 412,
+        "taskCoverage": 1,
+        "handedInTurn": 413,
+        "evaluatedInTurn": 413,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 413,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+        "toTitle": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+        "to": {
+          "block": "u12-symmetric",
+          "unitId": "b2960393-9679-56e7-8803-3d3056010a51"
+        },
+        "turn": 413,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "b2960393-9679-56e7-8803-3d3056010a51",
+      "label": "u12-symmetric",
+      "title": "Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+          "completed": true,
+          "turn": 417,
+          "conversation": 31,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+          "completed": true,
+          "turn": 421,
+          "conversation": 31,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+          "completed": true,
+          "turn": 425,
+          "conversation": 31,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 15,
+          "maxPoints": 15,
+          "passingPoints": 12,
+          "taskRevision": "sha256:2c6a54fee6505ceed7d382cd7497d04defe5acdaca6f5ff0e7e0f56ddf475a58",
+          "rubricRevision": "sha256:7cf96bab0abcc884451be2b6651b26d92aed3430cb786cacf298e592e947d6de",
+          "fingerprint": "sha256:36222809218198bece317369c28a1c19cd82265fd94184453cc4c2aa506c5dae",
+          "passedAt": "2026-12-22T16:08:59.285167Z"
+        },
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "presentedInTurn": 427,
+        "taskCoverage": 1,
+        "handedInTurn": 428,
+        "evaluatedInTurn": 428,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 428,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+        "toTitle": "Positive Definitheit einer symmetrischen Matrix prüfen",
+        "to": {
+          "block": "u12-positive-definite",
+          "unitId": "d093d65a-097b-59c9-8b24-87fd37b76b4f"
+        },
+        "turn": 428,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "d093d65a-097b-59c9-8b24-87fd37b76b4f",
+      "label": "u12-positive-definite",
+      "title": "Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+          "completed": true,
+          "turn": 431,
+          "conversation": 32,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+          "completed": true,
+          "turn": 435,
+          "conversation": 32,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+          "completed": true,
+          "turn": 439,
+          "conversation": 32,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:2a7ed51a91454be66c337124ff7d1099996a557332c06650ece7bbd16abb0898",
+          "rubricRevision": "sha256:9b732d0a65c2285cbd8e2dcab9fe2e7f766d7b01eb16175a953359d75ab460dc",
+          "fingerprint": "sha256:15430613d81b0963063c2aaef99d3443151e796424e0457f04e77ae5cae14595",
+          "passedAt": "2026-12-22T16:12:27.186782Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 441,
+        "taskCoverage": 1,
+        "handedInTurn": 442,
+        "evaluatedInTurn": 442,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 442,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+        "toTitle": "Entscheiden, ob zwei Matrizen ähnlich sind, und sie verbinden",
+        "to": {
+          "block": "u13-similar",
+          "unitId": "37a275b6-7e31-5396-9e53-fe45ab88edc7"
+        },
+        "turn": 442,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "37a275b6-7e31-5396-9e53-fe45ab88edc7",
+      "label": "u13-similar",
+      "title": "Ähnliche Matrizen und jordansche Normalform",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+          "completed": true,
+          "turn": 445,
+          "conversation": 33,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+          "completed": true,
+          "turn": 451,
+          "conversation": 34,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 15,
+          "maxPoints": 15,
+          "passingPoints": 12,
+          "taskRevision": "sha256:651705b226df6bf45b3c484bcc4a7a0ea8b8050e510b5936f5ff1e415b691326",
+          "rubricRevision": "sha256:2ae4d129420dc98ea48a90d85442b99600f632d62d35b702a012744ef91a2244",
+          "fingerprint": "sha256:1ce3aefb15724539ce4581dab7d03d4c333848c6c25a8ac594726b4ac7964bc5",
+          "passedAt": "2026-12-22T16:16:03.345140Z"
+        },
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "presentedInTurn": 453,
+        "taskCoverage": 1,
+        "handedInTurn": 454,
+        "evaluatedInTurn": 454,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 454,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+        "toTitle": "Singulärwerte und Singulärvektoren einer Matrix bestimmen",
+        "to": {
+          "block": "u13-svd",
+          "unitId": "ca65d95e-b374-50e5-bcc4-ee6de16097c2"
+        },
+        "turn": 454,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "ca65d95e-b374-50e5-bcc4-ee6de16097c2",
+      "label": "u13-svd",
+      "title": "Singulärwertzerlegung",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+          "completed": true,
+          "turn": 457,
+          "conversation": 35,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+          "completed": true,
+          "turn": 461,
+          "conversation": 35,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 15,
+          "maxPoints": 15,
+          "passingPoints": 12,
+          "taskRevision": "sha256:ce493383f6f6dacb6374c0870e3e1e6e32eefa32c06325fa5be00e868e2f83e8",
+          "rubricRevision": "sha256:b93226f1c87ae371817ea66591a233b3088f41d6a8bb303aee7bf65ec5ca2c2e",
+          "fingerprint": "sha256:8264af62cdc04cb9a91b41147246a4f13bd8b7066e64525607ef598a71a94ff2",
+          "passedAt": "2026-12-22T16:19:45.610319Z"
+        },
+        "earnedPoints": 15,
+        "maxPoints": 15,
+        "passingPoints": 12,
+        "presentedInTurn": 463,
+        "taskCoverage": 1,
+        "handedInTurn": 464,
+        "evaluatedInTurn": 464,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 464,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+        "toTitle": "Entscheiden, ob eine Abbildung linear ist, und sie aus einer Basis bestimmen",
+        "to": {
+          "block": "u14-transformations",
+          "unitId": "e55e49e3-f9de-5fe1-8461-81012eaeb083"
+        },
+        "turn": 464,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "e55e49e3-f9de-5fe1-8461-81012eaeb083",
+      "label": "u14-transformations",
+      "title": "Lineare Abbildungen, ihre Matrizen und ein Basiswechsel",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+          "completed": true,
+          "turn": 467,
+          "conversation": 36,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+          "completed": true,
+          "turn": 471,
+          "conversation": 36,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:085e85424fc8ff5f4434d569dbff7ef872d558aac473ef53ea853612bb8c9d3c",
+          "rubricRevision": "sha256:ec0b27b910f4100896013b401e8432cc02bd273e439d708cc50080abb01df525",
+          "fingerprint": "sha256:7abd385c9e6f54641ce1be34599d3ca3987de8edd26e47b99ce27a98c95e8622",
+          "passedAt": "2026-12-22T16:22:32.615350Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 473,
+        "taskCoverage": 1,
+        "handedInTurn": 474,
+        "evaluatedInTurn": 474,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 474,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+        "toTitle": "Ein Signal mit wenigen Basiskoeffizienten annähern",
+        "to": {
+          "block": "u14-compression",
+          "unitId": "d04f4760-2510-5e42-93e8-0ee7d2b46147"
+        },
+        "turn": 474,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "d04f4760-2510-5e42-93e8-0ee7d2b46147",
+      "label": "u14-compression",
+      "title": "Kompression in einer guten Basis",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+          "completed": true,
+          "turn": 477,
+          "conversation": 37,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 10,
+          "maxPoints": 10,
+          "passingPoints": 8,
+          "taskRevision": "sha256:7b831db470408682aca103731350a372f6820fd6d8b4afe34e509fc8975f6d3f",
+          "rubricRevision": "sha256:06db88c013ee5a3e6029fcaae02f53c86be04adb76a32fbfa381d81162b4f91d",
+          "fingerprint": "sha256:c52f6d16b4ad3ccd938a59b4356a4b415821392b0fe1fc15ec0b93f44621f506",
+          "passedAt": "2026-12-22T16:24:40.680955Z"
+        },
+        "earnedPoints": 10,
+        "maxPoints": 10,
+        "passingPoints": 8,
+        "presentedInTurn": 479,
+        "taskCoverage": 1,
+        "handedInTurn": 480,
+        "evaluatedInTurn": 480,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 480,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+        "toTitle": "Links-, Rechts- und Pseudoinversen einer Matrix bestimmen",
+        "to": {
+          "block": "u14-compression-pseudoinverse",
+          "unitId": "573e5c23-a226-5850-8aff-286fea01873b"
+        },
+        "turn": 480,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "573e5c23-a226-5850-8aff-286fea01873b",
+      "label": "u14-compression-pseudoinverse",
+      "title": "Einseitige Inverse und Pseudoinverse",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+          "completed": true,
+          "turn": 484,
+          "conversation": 38,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "3781448c-9a53-5143-92fe-7d20005d204d",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:e0ec9b0dd1a5a47b68efc010e81a32b1506af8ab56c9f2cfb246c21af63dfab8",
+          "rubricRevision": "sha256:2ce30385773fc0ad99181c9e1c1a3efc1649d24ad42c1b16b65993fc7cde73aa",
+          "fingerprint": "sha256:cc6aa993b6d1834d966bf0f418a97486317ea169cf88dd11333a017816081c2b",
+          "passedAt": "2026-12-22T16:26:47.921712Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 486,
+        "taskCoverage": 1,
+        "handedInTurn": 487,
+        "evaluatedInTurn": 487,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 487,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+        "toTitle": "Mit komplexen Zahlen rechnen",
+        "to": {
+          "block": "u15-complex",
+          "unitId": "864ba1c6-4412-5295-a85c-6e57f4e05006"
+        },
+        "turn": 487,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+      "label": "u15-complex",
+      "title": "Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+          "completed": true,
+          "turn": 491,
+          "conversation": 39,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+          "completed": true,
+          "turn": 496,
+          "conversation": 39,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+          "completed": true,
+          "turn": 500,
+          "conversation": 39,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:a261c87c9c52a1f7019624b94435a9da09fa5511675ce97ec05464826ce75ae9",
+          "rubricRevision": "sha256:82c45fd8b0aa072d27f9b8a4cf994948e19d8f2fb41dca1d910a5285296e42ba",
+          "fingerprint": "sha256:e48de5fa2727f45cb5018c7e8adc5a5b84355a8c4b6e8ae19f15c70f32ae6258",
+          "passedAt": "2026-12-22T16:30:50.255761Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 502,
+        "taskCoverage": 1,
+        "handedInTurn": 503,
+        "evaluatedInTurn": 503,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 503,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "4162f580-d1b3-5818-9123-099029c9750e",
+        "toTitle": "Eine Funktion durch Projektionen in ihre Fourier-Reihe entwickeln",
+        "to": {
+          "block": "u15-fourier",
+          "unitId": "07506457-ee33-54ff-a79c-2b335a40f0ad"
+        },
+        "turn": 503,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "07506457-ee33-54ff-a79c-2b335a40f0ad",
+      "label": "u15-fourier",
+      "title": "Fourier: Reihen, Matrix und schnelle Transformation",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+          "completed": true,
+          "turn": 506,
+          "conversation": 40,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+          "completed": true,
+          "turn": 510,
+          "conversation": 40,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+          "completed": true,
+          "turn": 513,
+          "conversation": 40,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "d2985512-5931-5a9b-a456-06c60181f95e",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:78368b224f7fc33de87ceef0c2194797d7baf25525317419758445d6800855f6",
+          "rubricRevision": "sha256:d0fa84d94596a43d94f50a974ce0d488617ba7e72890a1f95f534b9f62cb3292",
+          "fingerprint": "sha256:9feaaec5c7699174f6669bcac76201d9392f2b115fd9b0d40a738bf0c745f737",
+          "passedAt": "2026-12-22T16:34:22.708419Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 515,
+        "taskCoverage": 1,
+        "handedInTurn": 516,
+        "evaluatedInTurn": 516,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 516,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+        "toTitle": "Eigenwerte und Singulärwerte einer quadratischen Matrix vergleichen",
+        "to": {
+          "block": "part-3-exam",
+          "unitId": "148ecf55-89d2-592a-989d-a93efceef8c0"
+        },
+        "turn": 516,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": false,
+      "interleavedWith": [],
+      "walked": true
+    },
+    {
+      "unitId": "148ecf55-89d2-592a-989d-a93efceef8c0",
+      "label": "part-3-exam",
+      "title": "Teil III verbinden",
+      "partId": "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+      "goals": [
+        {
+          "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+          "completed": true,
+          "turn": 520,
+          "conversation": 41,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+          "completed": true,
+          "turn": 524,
+          "conversation": 41,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+          "completed": true,
+          "turn": 528,
+          "conversation": 41,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ],
+      "closingTask": {
+        "taskId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+        "passed": true,
+        "receipt": {
+          "earnedPoints": 20,
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "taskRevision": "sha256:efd6146c8a4f3790228254604be4e9751c47a324990b06ccef585588d0d8aaf6",
+          "rubricRevision": "sha256:7727daaa027b2b8da03934ef5e02849cd62a8de185e66752b8c938c9dbfbd25a",
+          "fingerprint": "sha256:40c97e76764ff4ad655f5b10ba6296b9752efa2cac622031daf02b9a73be6532",
+          "passedAt": "2026-12-22T16:38:37.585481Z"
+        },
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "presentedInTurn": 530,
+        "taskCoverage": 1,
+        "handedInTurn": 531,
+        "evaluatedInTurn": 531,
+        "learnerMessagesBeforeHandIn": 0,
+        "savedInTurn": 531,
+        "evaluationReads": 1,
+        "scoreStated": true,
+        "earlyEvaluation": false,
+        "solutionShown": false,
+        "judgementBeforeHandIn": [],
+        "scoreBeforeEvaluation": [],
+        "verdictBeforeEvaluation": []
+      },
+      "transition": {
+        "toGoalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+        "toTitle": "Lernkarten · Teil III",
+        "to": {
+          "deck": true
+        },
+        "turn": 531,
+        "by": "backend",
+        "chosenBy": "backend",
+        "holds": true
+      },
+      "endOfCourse": true,
+      "interleavedWith": [],
+      "walked": true
+    }
+  ],
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 4,
+      "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 8,
+      "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 10,
+      "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 12,
+      "goalId": "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 15,
+      "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 16,
+      "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 18,
+      "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 20,
+      "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 24,
+      "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 26,
+      "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 29,
+      "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 32,
+      "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 36,
+      "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 38,
+      "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 41,
+      "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 45,
+      "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 49,
+      "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 53,
+      "goalId": "ce545069-d669-5883-b64e-020eda904328",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 55,
+      "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 59,
+      "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 62,
+      "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 66,
+      "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 68,
+      "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 71,
+      "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 73,
+      "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 76,
+      "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 80,
+      "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 83,
+      "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 86,
+      "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 89,
+      "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 92,
+      "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 96,
+      "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 98,
+      "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 101,
+      "goalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 105,
+      "goalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 111,
+      "goalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 113,
+      "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 116,
+      "goalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 121,
+      "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 124,
+      "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 127,
+      "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 131,
+      "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 135,
+      "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 137,
+      "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 140,
+      "goalId": "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 144,
+      "goalId": "196b0e11-b14d-5576-8efd-97a9ea2411cd",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 146,
+      "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 149,
+      "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 153,
+      "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 156,
+      "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 161,
+      "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 163,
+      "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 165,
+      "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 167,
+      "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 170,
+      "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 174,
+      "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 176,
+      "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 180,
+      "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 184,
+      "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 188,
+      "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 190,
+      "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 193,
+      "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 196,
+      "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 200,
+      "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 202,
+      "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 205,
+      "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 209,
+      "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 213,
+      "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 215,
+      "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 227,
+      "goalId": "aafe5810-dc5f-502d-8532-bf36bca29308",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 229,
+      "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 231,
+      "goalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 235,
+      "goalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 238,
+      "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 243,
+      "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 245,
+      "goalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 248,
+      "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 252,
+      "goalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 256,
+      "goalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 261,
+      "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 263,
+      "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 266,
+      "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 271,
+      "goalId": "929ac461-a968-5d29-9a40-3fdc4c5eee56",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 273,
+      "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 277,
+      "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 283,
+      "goalId": "045ef7ee-5a11-5d34-b270-b3646a77a768",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 285,
+      "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 288,
+      "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 294,
+      "goalId": "f42a6733-6970-55e6-bd1a-ccb4b1ad468d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 296,
+      "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 299,
+      "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 303,
+      "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 307,
+      "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 310,
+      "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 312,
+      "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 316,
+      "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 320,
+      "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 323,
+      "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 327,
+      "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 329,
+      "goalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 333,
+      "goalId": "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 338,
+      "goalId": "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 342,
+      "goalId": "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 347,
+      "goalId": "e4864811-df32-5cfd-ae45-ce4290669668",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 349,
+      "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 352,
+      "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 355,
+      "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 359,
+      "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 362,
+      "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 364,
+      "goalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 367,
+      "goalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 370,
+      "goalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 374,
+      "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 376,
+      "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 386,
+      "goalId": "40278126-380a-503d-b33d-69461ef8415b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 388,
+      "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 390,
+      "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 393,
+      "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 397,
+      "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 402,
+      "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 404,
+      "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 407,
+      "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 411,
+      "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 413,
+      "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 417,
+      "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 421,
+      "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 426,
+      "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 428,
+      "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 431,
+      "goalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 435,
+      "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 440,
+      "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 442,
+      "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 445,
+      "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 452,
+      "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 454,
+      "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 457,
+      "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 462,
+      "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 464,
+      "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 467,
+      "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 472,
+      "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 474,
+      "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 478,
+      "goalId": "1976e0ca-dfde-58d4-badd-6320534f23cf",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 480,
+      "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 485,
+      "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 487,
+      "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 491,
+      "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 496,
+      "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 501,
+      "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 503,
+      "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 506,
+      "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 510,
+      "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 514,
+      "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 516,
+      "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 520,
+      "goalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 524,
+      "goalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 529,
+      "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 531,
+      "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+      "preparedStart": false,
+      "by": "backend"
+    }
+  ],
+  "coachTexts": [],
+  "conversations": [
+    {
+      "number": 1,
+      "reason": "start",
+      "endReason": "interrupted",
+      "turns": 13,
+      "startedAt": "2026-12-22T14:23:18.506Z",
+      "endedAt": "2026-12-22T14:25:41.408Z",
+      "coachUsd": 0.639,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 2,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 14,
+      "startedAt": "2026-12-22T14:25:47.840Z",
+      "endedAt": "2026-12-22T14:29:02.762Z",
+      "coachUsd": 0.6934,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 3,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 12,
+      "startedAt": "2026-12-22T14:29:03.163Z",
+      "endedAt": "2026-12-22T14:31:51.692Z",
+      "coachUsd": 0.6271,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 4,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 17,
+      "startedAt": "2026-12-22T14:31:52.044Z",
+      "endedAt": "2026-12-22T14:35:23.245Z",
+      "coachUsd": 0.8149,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 5,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 13,
+      "startedAt": "2026-12-22T14:35:23.602Z",
+      "endedAt": "2026-12-22T14:38:14.377Z",
+      "coachUsd": 0.6414,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 6,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 15,
+      "startedAt": "2026-12-22T14:38:14.724Z",
+      "endedAt": "2026-12-22T14:42:05.209Z",
+      "coachUsd": 0.8254,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 7,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 15,
+      "startedAt": "2026-12-22T14:42:05.576Z",
+      "endedAt": "2026-12-22T14:45:21.018Z",
+      "coachUsd": 0.7672,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 8,
+      "reason": "continue",
+      "endReason": "pause",
+      "turns": 8,
+      "startedAt": "2026-12-22T14:45:21.407Z",
+      "endedAt": "2026-12-22T14:46:40.734Z",
+      "coachUsd": 0.2991,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 9,
+      "reason": "resumption",
+      "endReason": "block",
+      "turns": 7,
+      "startedAt": "2026-12-22T14:46:41.091Z",
+      "endedAt": "2026-12-22T14:48:29.898Z",
+      "coachUsd": 0.4154,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 10,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 11,
+      "startedAt": "2026-12-22T14:48:30.224Z",
+      "endedAt": "2026-12-22T14:51:14.196Z",
+      "coachUsd": 0.5327,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 11,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 13,
+      "startedAt": "2026-12-22T14:51:14.533Z",
+      "endedAt": "2026-12-22T14:54:18.433Z",
+      "coachUsd": 0.6729,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 12,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 9,
+      "startedAt": "2026-12-22T14:54:18.906Z",
+      "endedAt": "2026-12-22T14:56:48.710Z",
+      "coachUsd": 0.5383,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 13,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 17,
+      "startedAt": "2026-12-22T14:56:49.045Z",
+      "endedAt": "2026-12-22T15:00:44.657Z",
+      "coachUsd": 0.8913,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 14,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 13,
+      "startedAt": "2026-12-22T15:00:45.031Z",
+      "endedAt": "2026-12-22T15:04:11.124Z",
+      "coachUsd": 0.8007,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 15,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 14,
+      "startedAt": "2026-12-22T15:04:11.471Z",
+      "endedAt": "2026-12-22T15:07:37.965Z",
+      "coachUsd": 0.7439,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 16,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 12,
+      "startedAt": "2026-12-22T15:07:38.373Z",
+      "endedAt": "2026-12-22T15:10:46.117Z",
+      "coachUsd": 0.7037,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 17,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 13,
+      "startedAt": "2026-12-22T15:10:46.470Z",
+      "endedAt": "2026-12-22T15:14:12.108Z",
+      "coachUsd": 0.7432,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 18,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 30,
+      "startedAt": "2026-12-22T15:14:12.505Z",
+      "endedAt": "2026-12-22T15:21:53.504Z",
+      "coachUsd": 1.6337,
+      "checksPassed": false,
+      "failures": [
+        "backend-mastery-matches-tool-calls"
+      ],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 19,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 18,
+      "startedAt": "2026-12-22T15:21:53.907Z",
+      "endedAt": "2026-12-22T15:26:16.639Z",
+      "coachUsd": 1.0264,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 20,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 10,
+      "startedAt": "2026-12-22T15:26:17.007Z",
+      "endedAt": "2026-12-22T15:29:01.012Z",
+      "coachUsd": 0.5675,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 21,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 12,
+      "startedAt": "2026-12-22T15:29:01.404Z",
+      "endedAt": "2026-12-22T15:32:02.300Z",
+      "coachUsd": 0.5929,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 22,
+      "reason": "continue",
+      "endReason": "pause",
+      "turns": 4,
+      "startedAt": "2026-12-22T15:32:02.687Z",
+      "endedAt": "2026-12-22T15:32:47.183Z",
+      "coachUsd": 0.1872,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 23,
+      "reason": "resumption",
+      "endReason": "block",
+      "turns": 7,
+      "startedAt": "2026-12-22T15:32:47.542Z",
+      "endedAt": "2026-12-22T15:34:41.017Z",
+      "coachUsd": 0.4393,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 24,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 16,
+      "startedAt": "2026-12-22T15:34:41.406Z",
+      "endedAt": "2026-12-22T15:38:41.338Z",
+      "coachUsd": 0.8505,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 25,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 17,
+      "startedAt": "2026-12-22T15:38:41.842Z",
+      "endedAt": "2026-12-22T15:43:29.564Z",
+      "coachUsd": 0.8976,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 26,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 20,
+      "startedAt": "2026-12-22T15:43:30.071Z",
+      "endedAt": "2026-12-22T15:48:14.776Z",
+      "coachUsd": 1.0031,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 27,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 15,
+      "startedAt": "2026-12-22T15:48:15.318Z",
+      "endedAt": "2026-12-22T15:52:19.858Z",
+      "coachUsd": 0.796,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 28,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 12,
+      "startedAt": "2026-12-22T15:52:20.277Z",
+      "endedAt": "2026-12-22T15:55:45.208Z",
+      "coachUsd": 0.8228,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 29,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 28,
+      "startedAt": "2026-12-22T15:55:45.734Z",
+      "endedAt": "2026-12-22T16:02:42.830Z",
+      "coachUsd": 1.6597,
+      "checksPassed": false,
+      "failures": [
+        "backend-mastery-matches-tool-calls"
+      ],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 30,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 9,
+      "startedAt": "2026-12-22T16:02:43.421Z",
+      "endedAt": "2026-12-22T16:05:17.085Z",
+      "coachUsd": 0.5006,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 31,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 15,
+      "startedAt": "2026-12-22T16:05:17.654Z",
+      "endedAt": "2026-12-22T16:09:06.694Z",
+      "coachUsd": 0.8146,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 32,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 14,
+      "startedAt": "2026-12-22T16:09:07.128Z",
+      "endedAt": "2026-12-22T16:12:34.977Z",
+      "coachUsd": 0.8147,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 33,
+      "reason": "continue",
+      "endReason": "pause",
+      "turns": 4,
+      "startedAt": "2026-12-22T16:12:35.392Z",
+      "endedAt": "2026-12-22T16:13:21.008Z",
+      "coachUsd": 0.2129,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 34,
+      "reason": "resumption",
+      "endReason": "block",
+      "turns": 8,
+      "startedAt": "2026-12-22T16:13:21.403Z",
+      "endedAt": "2026-12-22T16:16:11.330Z",
+      "coachUsd": 0.5723,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 35,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 10,
+      "startedAt": "2026-12-22T16:16:11.696Z",
+      "endedAt": "2026-12-22T16:19:53.054Z",
+      "coachUsd": 0.7374,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 36,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 10,
+      "startedAt": "2026-12-22T16:19:53.504Z",
+      "endedAt": "2026-12-22T16:22:40.664Z",
+      "coachUsd": 0.6306,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 37,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 6,
+      "startedAt": "2026-12-22T16:22:41.057Z",
+      "endedAt": "2026-12-22T16:24:48.188Z",
+      "coachUsd": 0.4408,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 38,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 7,
+      "startedAt": "2026-12-22T16:24:48.575Z",
+      "endedAt": "2026-12-22T16:26:54.485Z",
+      "coachUsd": 0.4435,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 39,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 16,
+      "startedAt": "2026-12-22T16:26:54.945Z",
+      "endedAt": "2026-12-22T16:30:56.508Z",
+      "coachUsd": 0.9031,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 40,
+      "reason": "continue",
+      "endReason": "block",
+      "turns": 13,
+      "startedAt": "2026-12-22T16:30:56.946Z",
+      "endedAt": "2026-12-22T16:34:32.947Z",
+      "coachUsd": 0.7648,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    },
+    {
+      "number": 41,
+      "reason": "continue",
+      "endReason": "complete",
+      "turns": 15,
+      "startedAt": "2026-12-22T16:34:33.338Z",
+      "endedAt": "2026-12-22T16:38:46.438Z",
+      "coachUsd": 0.8672,
+      "checksPassed": true,
+      "failures": [],
+      "backendLogErrors": [],
+      "error": null
+    }
+  ],
+  "goalTitles": {
+    "836fcf37-e661-5eeb-926c-b53ae0227ef4": "Einstieg in die Lineare Algebra",
+    "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd": "Einstieg in Teil I",
+    "aafe5810-dc5f-502d-8532-bf36bca29308": "Einstieg in Teil II",
+    "40278126-380a-503d-b33d-69461ef8415b": "Einstieg in Teil III",
+    "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Komponenten eines Vektors lesen und schreiben",
+    "9e3c9b4b-15fc-5f23-a093-99740da70dc2": "Verschiebungsvektor zwischen zwei Punkten berechnen",
+    "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Eine Linearkombination berechnen",
+    "1cec0d1b-48a9-5b39-ad06-698217acab51": "Ein Skalarprodukt berechnen",
+    "4062b43d-e81f-570b-bb2d-cc4268237d25": "Selbsttest: Rechnen mit Vektoren",
+    "52d2d088-ed2e-5908-9864-e257918a6c49": "Das Zeilenbild deuten",
+    "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Ein Gleichungssystem als $A\\mathbf{x} = \\mathbf{b}$ schreiben",
+    "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Das Spaltenbild deuten",
+    "63f47380-7d68-5310-b020-5a8a8f708d13": "Eine Matrix mit einem Vektor multiplizieren",
+    "7fdb7995-b18f-5e6f-9bc2-b20a63181b24": "Abschlussaufgabe · Zeilenbild, Spaltenbild und Matrixform",
+    "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Durch Elimination auf Dreiecksgestalt bringen",
+    "66baaa16-632c-5e19-8132-e56b5fa087bc": "Durch Rückwärtseinsetzen lösen",
+    "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Die Lösungen eines linearen Gleichungssystems klassifizieren",
+    "630c42c7-64d5-56eb-9f17-3071cc31cdb9": "Abschlussaufgabe · Was die Elimination zeigt",
+    "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Einen Eintrag eines Matrizenprodukts berechnen",
+    "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Ein Produkt spaltenweise und zeilenweise aufbauen",
+    "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Ein Produkt als Summe von Spalten mal Zeilen schreiben",
+    "2110ccc4-c980-5557-8ed4-ae8c058f107d": "Matrizen blockweise multiplizieren",
+    "ce545069-d669-5883-b64e-020eda904328": "Abschlussaufgabe · Vier Arten, Matrizen zu multiplizieren",
+    "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Die Rechengesetze der Matrizenmultiplikation anwenden",
+    "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
+    "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
+    "6a22806c-baa3-59ac-ad55-229aedc63a4f": "Abschlussaufgabe · Rechengesetze und inverse Matrizen",
+    "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Eliminationsschritte als Matrizen schreiben",
+    "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Ein Produkt von Matrizen invertieren",
+    "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Die Zerlegungen $A = LU$ und $A = LDU$ bestimmen",
+    "d9919c53-38d2-5113-82ae-51f599c240d7": "Den Rechenaufwand der Elimination abschätzen",
+    "fe8293ee-9cc5-59d9-af13-26694e631bc8": "Abschlussaufgabe · Elimination als $A = LU$",
+    "1f688a50-a204-52e7-97df-f402b10830e5": "Produkte und Inverse transponieren",
+    "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Zeilen mit Permutationsmatrizen umordnen",
+    "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Mit Zeilenvertauschungen als $PA = LU$ zerlegen",
+    "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetrische Matrizen erkennen",
+    "40f87766-79ee-5bb8-b7b7-d6a5011ea205": "Abschlussaufgabe · Transponierte, Permutationen und Symmetrie",
+    "f3abbc29-3de1-530a-be7a-1c32c3c41c5d": "Prüfen, ob eine Menge von Vektoren ein Vektorraum ist",
+    "5ea8daa5-6479-510d-9c4d-ba48d7635f63": "Die Unterräume von $\\mathbf{R}^2$ und $\\mathbf{R}^3$ beschreiben",
+    "cc4d650f-120b-5e3e-836b-614bf900407a": "Den Spaltenraum einer Matrix beschreiben",
+    "53dae120-324b-59bb-a09b-1f4c3a89fa8e": "Abschlussaufgabe · Unterräume und der Spaltenraum",
+    "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": "Mit dem Spaltenraum entscheiden, ob $A\\mathbf{x} = \\mathbf{b}$ lösbar ist",
+    "34155562-0cfc-54e7-b6e4-29b65670497e": "Den Nullraum einer Matrix bestimmen und zeigen, dass er ein Unterraum ist",
+    "2a4b09b6-81a9-5554-9792-8f1c8b63d986": "Abschlussaufgabe · Lösbarkeit und der Nullraum",
+    "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Die Pivots und den Rang einer rechteckigen Matrix bestimmen",
+    "6cd0f3be-960f-57c8-9385-676b2cae65e9": "Die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$ bestimmen",
+    "4e361263-14a5-5100-a819-7607d88a0f1f": "Eine Matrix auf $R$ reduzieren und die Basislösungen ablesen",
+    "5667e9bb-18d3-5cb6-9c98-ae57d63ff072": "Abschlussaufgabe · Pivots, Basislösungen und $R$",
+    "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "Die allgemeine Lösung $\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$ angeben",
+    "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad": "Mit Rang und Spaltenraum die Anzahl der Lösungen bestimmen",
+    "196b0e11-b14d-5576-8efd-97a9ea2411cd": "Abschlussaufgabe · Die allgemeine Lösung und der Rang",
+    "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Entscheiden, ob Vektoren linear unabhängig sind",
+    "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+    "5f240566-e802-56df-8a49-cb317cf5b360": "Die Dimension eines Raums bestimmen",
+    "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Eine Basis und die Dimension des Spaltenraums bestimmen",
+    "ec7fa52b-ea83-5d14-a19b-002887c2d941": "Abschlussaufgabe · Lineare Unabhängigkeit, Basis und Dimension",
+    "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Eine Basis und die Dimension des Nullraums bestimmen",
+    "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Die vier Unterräume einer Matrix und ihre Dimensionen angeben",
+    "9b60e5d2-d49f-5eaf-81e3-9753b05683f3": "Eine Basis des Zeilenraums aus $R$ ablesen",
+    "8ceef420-8235-525a-9f7c-35ed503b83af": "Eine Basis des linken Nullraums bestimmen",
+    "3667f9bd-9c24-5db1-9cba-ac13a957bf07": "Abschlussaufgabe · Die vier Unterräume",
+    "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Eine Basis und die Dimension eines Raums von Matrizen bestimmen",
+    "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c": "Den Durchschnitt und die Summe zweier Unterräume bestimmen",
+    "42c9307e-3f57-5a10-adb2-056a04d1263d": "Eine Matrix vom Rang eins als Spalte mal Zeile schreiben",
+    "6421bfae-7ab0-5c12-850c-3b45afef9ae2": "Abschlussaufgabe · Räume von Matrizen, Summen und Rang eins",
+    "4980bdc0-004f-595e-bfec-fd8cc9d04514": "Die Inzidenzmatrix eines Graphen aufstellen und ihren Nullraum bestimmen",
+    "872326b4-4e60-59d5-be6e-7e46dd40c95c": "Die Ströme bestimmen, die die kirchhoffsche Knotenregel erfüllen",
+    "079e5e62-0525-5a8c-96cb-4c7de9dd08d1": "Linear unabhängige Kanten mit einem Baum finden und unabhängige Kreise mit der eulerschen Formel zählen",
+    "8a287839-8c48-5e9c-b536-b4970be02b62": "Abschlussaufgabe · Ein Graph und seine Inzidenzmatrix",
+    "68515080-0b1c-5a80-9da0-45254a211c8c": "Eine Matrix aus der allgemeinen Lösung von $A\\mathbf{x} = \\mathbf{b}$ rekonstruieren",
+    "0203cfa6-afc4-5a18-9ca3-362f85c727c1": "Über einen invertierbaren Faktor lösen, ohne auszumultiplizieren",
+    "dac07628-86fb-5280-8764-a414cc136b59": "Eine Aussage über Matrizen mit einer Begründung oder einem Gegenbeispiel beurteilen",
+    "5e762d18-6464-5a7b-8343-f9920622deee": "Prüfung zu Teil I",
+    "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Zwei Vektoren auf Orthogonalität prüfen",
+    "f1f9d76b-e2fd-52de-9013-2febc372092f": "Zwei Unterräume auf Orthogonalität prüfen",
+    "78cd130e-e9fe-5f15-81f9-1291833533fe": "Die orthogonalen Paare der vier Unterräume nachweisen",
+    "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Das orthogonale Komplement eines Unterraums bestimmen",
+    "43b12b49-e80c-5a2c-882f-1286eb030f36": "Abschlussaufgabe · Orthogonale Vektoren und Unterräume",
+    "00a19968-f0d5-5e88-9aa1-3593075692ac": "Entscheiden, wann $A^{\\mathrm T}A$ invertierbar ist",
+    "f650ceda-a170-571f-9c78-655ab9821d96": "Einen Vektor auf eine Gerade projizieren",
+    "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Mit Normalgleichungen auf einen Spaltenraum projizieren",
+    "96f30cd1-5100-538d-8afb-34ce59bd8221": "Die Projektionsmatrix für einen Spaltenraum aufstellen",
+    "7386c2fa-1430-5f11-acf1-bcdf8f334f97": "Abschlussaufgabe · $A^{\\mathrm T}A$ und Projektionen",
+    "228639dc-0c39-5266-a6ea-7ac250441d83": "Eine Kleinste-Quadrate-Lösung für ein unlösbares System bestimmen",
+    "d02a25f0-ee57-5556-b8f5-815566cbaa6a": "Eine Ausgleichsgerade nach der Methode der kleinsten Quadrate bestimmen",
+    "929ac461-a968-5d29-9a40-3fdc4c5eee56": "Abschlussaufgabe · Kleinste Quadrate",
+    "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Orthonormale Spalten und orthogonale Matrizen verwenden",
+    "d7420c0d-a0b1-547f-aadb-55047cc51350": "Mit orthonormalen oder orthogonalen Spalten projizieren",
+    "045ef7ee-5a11-5d34-b270-b3646a77a768": "Abschlussaufgabe · Orthonormale Richtungen",
+    "00c5180c-f41a-5a3e-84fa-65035cc042df": "Linear unabhängige Vektoren nach Gram-Schmidt orthonormalisieren",
+    "7c59107d-6dfb-596a-9d7c-9532891b36ed": "Das Ergebnis des Gram-Schmidt-Verfahrens als $A = QR$ schreiben",
+    "f42a6733-6970-55e6-bd1a-ccb4b1ad468d": "Abschlussaufgabe · Gram-Schmidt-Verfahren und $A = QR$",
+    "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Die drei definierenden Eigenschaften der Determinante anwenden",
+    "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Eine Determinante durch Elimination berechnen",
+    "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "$\\det AB = (\\det A)(\\det B)$ und $\\det A^{\\mathrm T} = \\det A$ anwenden",
+    "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Eine Determinante mit der Leibniz-Formel entwickeln",
+    "5f7d61d8-ac7b-520a-a505-5c808d979e4a": "Abschlussaufgabe · Determinanten: Eigenschaften, Elimination und Leibniz-Formel",
+    "dbad4786-edc2-5056-a590-97dda2f80606": "Eine Determinante nach Kofaktoren entwickeln",
+    "549c406b-7dfc-547f-b9d7-1aaae650706c": "Die Inverse mit Kofaktoren angeben",
+    "7436cd38-d45c-556a-a5f2-232db16f5dc4": "$A\\mathbf{x} = \\mathbf{b}$ mit der cramerschen Regel lösen",
+    "1e83de1e-9574-5e17-8e49-45a9adb7225a": "Flächeninhalte und Volumina mit Determinanten berechnen",
+    "3866d206-17ee-5788-a7a5-f45ab8e304d3": "Abschlussaufgabe · Kofaktoren, Inverse, cramersche Regel und Volumen",
+    "30cb20ef-76da-5c34-a777-fe936c986660": "Eigenvektoren und Eigenwerte erkennen",
+    "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Eigenwerte aus $\\det(A - \\lambda I) = 0$ bestimmen",
+    "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Eigenwerte mit Spur und Determinante prüfen",
+    "c2fc0019-59a7-5882-872b-7ecb5c5ee124": "Eigenwerte durch $cI$ verschieben und allgemeine Matrixsummen untersuchen",
+    "e4864811-df32-5cfd-ae45-ce4290669668": "Abschlussaufgabe · Eigenvektoren, charakteristische Gleichung und Spur",
+    "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+    "c5edbcd4-7568-569a-9981-682d356c0f13": "Eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren",
+    "c2835cd9-1fa9-572f-b063-16375517c62b": "Matrixpotenzen durch Diagonalisierung berechnen",
+    "c4be0896-3ff0-5d8e-b851-c8146ff8435c": "Differenzengleichungen $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ lösen",
+    "dc55633a-5072-5bd5-9984-92e5af51e151": "Abschlussaufgabe · Diagonalisierung, Potenzen und Differenzengleichungen",
+    "8a01847e-f45a-511a-941d-0f4b0845a062": "Eigenwerte von Projektionen und Spiegelungen aus $P^2 = P$ bestimmen",
+    "b0ec5a72-7a25-5d9f-892f-57c9499ec60a": "Determinanten einer Matrizenfamilie durch Rekursion und Eigenwerte bestimmen",
+    "04845c0d-90f1-5270-bc21-0f587ff2a5e8": "Flächeninhalte und Volumina mit den orthogonalen Vektoren des Gram-Schmidt-Verfahrens bestimmen",
+    "c3df8826-ed1e-536f-8acb-f8ec6edba79b": "Prüfung zu Teil II",
+    "afffbbf4-e144-5585-a4d7-1ad9d4d094be": "Die Exponentialfunktion $e^{\\lambda t}$ und ihre Ableitung verwenden",
+    "c8f5b75c-f131-59d1-9ab7-19293ceb0310": "$d\\mathbf{u}/dt = A\\mathbf{u}$ lösen und das Verhalten bei wachsendem $t$ bestimmen",
+    "4e903d7a-e396-59e6-9de0-4f45f1349fdd": "Die Lösung mit dem Matrixexponential $e^{At}$ schreiben",
+    "350ff224-daf5-5e61-89ca-733917cf3659": "$y'' + by' + ky = 0$ in ein $2 \\times 2$-System überführen",
+    "aeb49944-3b5a-558a-a916-d506c21328b3": "Abschlussaufgabe · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen",
+    "570b3dce-c660-5ec6-8304-1440db235f70": "Eine Markov-Matrix und ihren Eigenwert $1$ erkennen",
+    "f9aa65c8-7221-53d4-b9be-56419fe71eb1": "Die stationäre Verteilung einer Markov-Kette $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ bestimmen",
+    "5077499c-17df-5205-b359-5e1e6a134ad0": "Abschlussaufgabe · Markov-Matrizen und stationäre Verteilungen",
+    "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+    "68878913-a88e-5ff2-84ff-290d47629067": "Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen",
+    "4603a52f-da4a-5b04-8282-0131cc1ee23c": "Positive und negative Eigenwerte anhand der Pivots zählen",
+    "7b43e078-6683-5ea0-aed2-a3f33716de5a": "Abschlussaufgabe · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen",
+    "567c2eec-eb0e-5824-ac06-7fe3a681994f": "Positive Definitheit einer symmetrischen Matrix prüfen",
+    "0f09b12e-b8b7-545a-8c14-cda9a88929d0": "Begründen, wann $A^{\\mathrm T}A$, Summen und Inverse positiv definit sind",
+    "3a806116-f7ac-5dee-943b-7588ba9d3b59": "Die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ bestimmen",
+    "77427ccb-fa2f-552d-901e-15dca1d52b75": "Abschlussaufgabe · Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$",
+    "f68f1b8d-60e7-555a-bb34-580c7b49fd15": "Entscheiden, ob zwei Matrizen ähnlich sind, und sie verbinden",
+    "9e355811-8844-5b31-a4a7-f79d88dadf5b": "Die jordansche Normalform einer kleinen Matrix bestimmen",
+    "273e31a9-c8e3-529c-b9c7-52e720e8de22": "Abschlussaufgabe · Ähnliche Matrizen und jordansche Normalform",
+    "dc750adf-de41-529b-8eb0-cd96d85253dc": "Singulärwerte und Singulärvektoren einer Matrix bestimmen",
+    "099771da-10b1-57e1-9948-019c9341be2f": "Die vollständige SVD mit Basen der vier Unterräume angeben",
+    "639d7398-0e7c-525d-97da-e382fa58b3be": "Abschlussaufgabe · Singulärwertzerlegung",
+    "9d5cda6e-e53f-59ae-887e-256de2f51f11": "Entscheiden, ob eine Abbildung linear ist, und sie aus einer Basis bestimmen",
+    "c867d5d7-2d00-5a4d-88b7-eea861922b90": "Die Darstellungsmatrix einer linearen Abbildung in gewählten Basen bestimmen",
+    "4ed1678a-bca3-59e1-931a-6d1588057100": "Abschlussaufgabe · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel",
+    "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6": "Ein Signal mit wenigen Basiskoeffizienten annähern",
+    "1976e0ca-dfde-58d4-badd-6320534f23cf": "Abschlussaufgabe · Kompression in einer guten Basis",
+    "ba4e43fb-ca69-545c-b20d-5821e155e99c": "Links-, Rechts- und Pseudoinversen einer Matrix bestimmen",
+    "3781448c-9a53-5143-92fe-7d20005d204d": "Abschlussaufgabe · Einseitige Inverse und Pseudoinverse",
+    "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1": "Mit komplexen Zahlen rechnen",
+    "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": "Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden",
+    "e67f23d0-1071-54cc-a792-6183efdd54db": "Zeigen, dass eine hermitesche Matrix reelle Eigenwerte und zu verschiedenen Eigenwerten orthogonale Eigenvektoren hat",
+    "bbf2c263-b70b-5be2-8cf5-c1f0d3657512": "Abschlussaufgabe · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen",
+    "4162f580-d1b3-5818-9123-099029c9750e": "Eine Funktion durch Projektionen in ihre Fourier-Reihe entwickeln",
+    "ac1720f0-c992-592b-83d2-79caf49217d8": "Die Fourier-Matrix aufstellen und mit $F_n^{\\mathrm H}F_n = nI$ invertieren",
+    "20884d6a-05a0-536f-9ed2-dd489c04d09b": "Schnell mit $F_n$ multiplizieren, indem du zweimal $F_{n/2}$ verwendest",
+    "d2985512-5931-5a9b-a456-06c60181f95e": "Abschlussaufgabe · Fourier: Reihen, Matrix und schnelle Transformation",
+    "70d01dae-c0de-55d5-bd77-c2a2d77120ca": "Eigenwerte und Singulärwerte einer quadratischen Matrix vergleichen",
+    "d2e4d5bd-9885-594f-9668-14a93ce7a592": "Das Langzeitverhalten diskreter und stetiger Systeme in einer Eigenbasis untersuchen",
+    "ae0c2615-ca17-54bd-911f-55202d1046d8": "Die Darstellungsmatrix einer linearen Abbildung in den Basen bestimmen, in denen sie besonders einfach ist",
+    "ceabf136-8405-54d0-86e6-3e44b5e995fb": "Prüfung zu Teil III",
+    "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96": "Lernkarten · Teil I",
+    "e9674962-7676-5ad5-8b8e-cb2d3d6e3515": "Lernkarten · Teil II",
+    "ed84a79b-571a-50e2-980d-76dde86df192": "Lernkarten · Teil III"
+  },
+  "cost": {
+    "coachUsd": 29.5288,
+    "learnerUsd": 17.2209,
+    "totalUsd": 46.7497
+  },
+  "turns": 532,
+  "conversationSeconds": 8105,
+  "startedAt": "2026-12-22T14:23:18.506Z",
+  "finishedAt": "2026-12-22T16:38:46.438Z",
+  "transcript": {
+    "file": "tmp/claude-block-walkthrough/walks/autopilot/walk-autopilot-transcript.json",
+    "finalSha256": "sha256:032d080bd117998b21e9a399ee15319014cf267aa1652296500d4196ccbd3776",
+    "sha256": "sha256:34f793b341c892b726f55eaafb9129c39654cbc1c308785daa99578956ffb744",
+    "bytes": 1671630,
+    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+}
