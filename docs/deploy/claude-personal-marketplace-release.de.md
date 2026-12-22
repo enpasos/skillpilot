@@ -131,11 +131,21 @@ es zum ersten Mal eingereicht wird.
 
 Der
 Release-Eintrag führt sie als `published_pending_acceptance`; nur der Nachweis des öffentlichen
-Repositorys ist bestanden. Die Entscheidung zur Anleitung auf der Website und die Prüfungen in
-echten Konten stehen aus, ebenso die Paketprüfungen von 1.2.2 und die Prüfung der öffentlichen
+Repositorys ist bestanden. Die Entscheidung zur Anleitung auf der Website fiel am
+22. Dezember 2026 (nächste Überschrift); die Prüfungen in echten Konten stehen aus, ebenso die Paketprüfungen von 1.2.2 und die Prüfung der öffentlichen
 Quelle im Plugin-Dossier. Das Ausrollen des Website-Downloads und die Einreichung brauchen jeweils
 eine Anweisung des Product Owners.
 [Marketplace PR #22](https://github.com/enpasos/skillpilot-claude-marketplace/pull/22) · [PR-Validierung](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/47579873334) · [Validierung der veröffentlichten Revision](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/47587117249)
+
+### Marketplace-Anleitung auf der Installationsseite, 22. Dezember 2026
+
+Der Product Owner hat die Marketplace-Anleitung für Version 1.2.2 am 22. Dezember 2026
+freigegeben. Die Installationsseite der App zeigt den Marketplace als Hauptweg, weil Claude das
+Plugin darüber automatisch aktualisiert, und die Plugin-Datei als Alternative. Die Freigabe bindet
+die veröffentlichte Revision und den Archiv-Digest aus `release/marketplace-publication.json`; sie
+ist keine Abnahme im Client einer lernenden Person, deshalb bleiben beide Client-Prüfungen dort
+offen. Die Seite nennt nur das aktuelle Plugin. Auf der Website ist die Änderung ab dem nächsten
+Deployment zu sehen.
 
 ## 1.2.1 Listing-Icon und Datenschutz-URL
 
@@ -350,11 +360,12 @@ und nennen das Plugin ihrer Zeit.
 Aus der Reihenfolge folgte eine Lücke. Der Backend-Build erzeugt den Download der Website,
 deshalb bot die Website ab dem Rollout der Umschaltung 1.2.0 an, während der Marketplace bis zur
 Veröffentlichung etwa eine Viertelstunde nach der Beobachtung 1.1.16 anbot, das die frühere
-Adresse nennt. Die Anleitung der Website zeigt weiterhin die Plugin-Datei als einzigen
-Installationsweg (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` ist `false`, gebunden an
+Adresse nennt. Die Anleitung der Website zeigte bis dahin die Plugin-Datei als einzigen
+Installationsweg (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` war `false`, gebunden an
 `marketplaceUiSwitchAllowed` im Marketplace-Eintrag dieses Kandidaten): Die Freigabe der
 Marketplace-Anleitung galt dem Plugin des früheren Namens und geht nicht auf den neuen über. Der
-Marketplace-Weg kehrt in der Anleitung mit einer eigenen Entscheidung zurück.
+Marketplace-Weg kam mit einer eigenen Entscheidung zurück, der
+[Freigabe vom 22. Dezember 2026](#marketplace-anleitung-auf-der-installationsseite-22-dezember-2026).
 
 Von den 14 erforderlichen Gates des Plugin-Dossiers ist eines erfüllt, 13 sind offen. Der
 automatisierte Coach-Test über die Weboberfläche von Claude hat mit 1.1.15 bestanden und galt für

@@ -582,7 +582,7 @@ if (candidateMarketplaceLane.activation?.state === 'prepared_not_published') {
     'a plugin that is not published in the Marketplace has no Marketplace guide')
 }
 assert.equal(CLAUDE_MARKETPLACE_INSTALLATION_ENABLED, switchLane.activation?.marketplaceUiSwitchAllowed,
-  'the renamed plugin does not inherit the Marketplace guide approval of the earlier name')
+  'the installation page follows the Marketplace guide decision of the offered plugin')
 
 const historical115MarketplaceLane = JSON.parse(readFileSync(
   resolve(dirname(marketplaceLanePath), 'history/1.1.5/marketplace-publication.json'),
@@ -680,10 +680,6 @@ for (const requiredNavigationCopy of [
   'Do not add a second manual connector',
   'cannot automatically read the version installed in your Claude account',
   'Return to SkillPilot',
-  'Entferne „SkillPilot Coach v1“ unter „Deine Plugins“',
-  'Dein Lernfortschritt bleibt erhalten',
-  'Remove SkillPilot Coach v1 under Your plugins',
-  'Your learning progress stays',
 ]) {
   assert(pluginCatalogSource.includes(requiredNavigationCopy),
     `plugin guide contains the required Claude Web navigation copy: ${requiredNavigationCopy}`)
@@ -692,8 +688,8 @@ assert.match(pluginCatalogSource, /to="\/"/u)
 assert.match(pluginCatalogSource, /Claude Pro/u)
 assert.match(pluginCatalogSource, /data-testid="claude-plugin-marketplace-guide"/u)
 assert.match(pluginCatalogSource, /data-testid="claude-plugin-direct-upload-guide"/u)
-assert.match(pluginCatalogSource, /data-testid="claude-plugin-rename-notice"/u)
-assert.doesNotMatch(pluginCatalogSource, /cardTitle: 'SkillPilot Coach v1'/u)
+assert.doesNotMatch(pluginCatalogSource, /SkillPilot Coach v1/u,
+  'the installation page names only the current plugin')
 assert.doesNotMatch(pluginCatalogSource, /mcp-claude-v1\.skillpilot\.com/u)
 assert.doesNotMatch(pluginCatalogSource, /benutzerdefinierten Konnektor hinzufügen|Add custom connector/u)
 assert.doesNotMatch(pluginCatalogSource, /Löschen, Neuinstallieren oder Datei-Upload sind keine bestätigten Updatewege|Removal, reinstallation, or file upload are not confirmed update routes/u)

@@ -10,11 +10,10 @@ export const CLAUDE_PLUGIN_ID = 'skillpilot-coach'
 // This is a compatibility floor, not the current publication. The public index
 // selects the version; incompatible major versions require a new guide contract.
 const CLAUDE_PLUGIN_MINIMUM_VERSION = [1, 2, 0] as const
-// The Marketplace guide belongs to a plugin the Marketplace offers. Its approval covered the
-// plugin of the earlier name; the Marketplace offers skillpilot-coach only after that plugin's
-// own publication with its own guide decision (release/marketplace-publication.json,
-// marketplaceUiSwitchAllowed). Until then the plugin file is the one installation route.
-export const CLAUDE_MARKETPLACE_INSTALLATION_ENABLED = false
+// The Marketplace is the main installation route and the plugin file the alternative. The
+// approval of the guide is bound to the published version
+// (release/marketplace-publication.json, marketplaceUiSwitchAllowed); a later version needs its own.
+export const CLAUDE_MARKETPLACE_INSTALLATION_ENABLED = true
 
 export interface ClaudePluginRequirements {
   minimumAge: number
