@@ -2,7 +2,8 @@
 """Keep protocol files out of the review folders.
 
 A file added to a review folder must be an input: a tracked file outside these
-folders names its full path, code names its folder or the last two parts of its path, or a changed file named there names it.
+folders names its full path, code names its folder or the last two parts of its path,
+or a changed file named there names it.
 Logs, copies, candidates and superseded states belong into tmp/ or CI artifacts;
 Git history keeps what was committed before. See AGENTS.md, section 9.
 
@@ -77,6 +78,7 @@ def main(arguments):
     if findings:
         print(f"\n{len(findings)} of {count} files added to the review folders are no input of a check.")
         print("Leave protocols, copies and candidates in tmp/ and commit only the result that a register or config names.")
+        print("If a check needs one of these files, name its full path in the register, config or script that uses it.")
         return 1
     print(f"Review folders: {count} added files, all of them inputs.")
     return 0

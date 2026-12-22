@@ -422,6 +422,8 @@ jobs:
           fi
           git rev-parse --verify "${SEMANTIC_ROUTE_POLICY_BASE}^{commit}"
       - name: Keep protocol files out of the review folders
+        # A manual run may test an old branch; it has no base to compare with.
+        if: ${{ github.event_name != 'workflow_dispatch' }}
         run: |
           python3 -B ../scripts/test_check_review_evidence_inflow.py
           python3 -B ../scripts/check_review_evidence_inflow.py "${SEMANTIC_ROUTE_POLICY_BASE}"
