@@ -2897,6 +2897,14 @@ was submitted, deployed or published.
   tells a learner to remove the earlier plugin only while it shows the
   current version. The publication API serves the current name from 1.2.0 on
   and nothing else.
+  On 22 December 2026 the Product Owner distinguished two routes for the
+  Claude plugin: the beta version through the SkillPilot Marketplace, which
+  updates an installed plugin automatically when it changes, and the
+  production route through Claude's directory, which is in preparation and
+  still lacks the MCP connector (in review at Anthropic). Quickstart and
+  Claude guide describe the beta route, with the plugin file as the fallback;
+  the app's installation page still shows the file until its switch is
+  approved for the current version.
 - The same day he decided that `automated-coach-web-ui-e2e` is **open again in
   both dossiers**: the run of 28 November 2026 was made at the earlier
   endpoint with the plugin's earlier name, and the cutover touches what it

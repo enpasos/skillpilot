@@ -4,10 +4,17 @@ SkillPilot connects your personal learning path with Claude. Your permanent
 SkillPilot ID remains entirely inside SkillPilot. Claude receives neither an ID
 file nor its password.
 
-> **Status:** The plugin is submitted to Anthropic and is not yet in Claude's
-> public plugin directory. Install it through the SkillPilot Marketplace.
+> **Two routes to the plugin:**
+>
+> - **Beta version (available today):** through the SkillPilot Marketplace. When
+>   the plugin changes, Claude gets the new version through the Marketplace
+>   automatically.
+> - **Production version (in preparation):** through Claude's public directory.
+>   Anthropic's approval of the SkillPilot connector is still missing.
+>
+> This guide describes the beta version.
 
-## Install once
+## Install the beta version once
 
 1. On an eligible paid Claude account, open **Settings → Plugins** in Claude Web
    and choose **Add → Add marketplace → Add from a repository**. Paste

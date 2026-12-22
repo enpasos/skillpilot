@@ -28,6 +28,8 @@ Unter **Los geht’s** wählst du **Claude-Lerncoach** und dann **Plugin einrich
 
 ![Die Anbieterauswahl im Lernstart mit Claude, ChatGPT Desktop und Gemini.](quickstart-provider.de.webp)
 
+Du installierst die **Beta-Version** über den SkillPilot-Marketplace. Ändert sich das Plugin, holt Claude die neue Version darüber automatisch. Die Produktivversion im öffentlichen Verzeichnis von Claude ist noch in Vorbereitung.
+
 1. **Marketplace öffnen.** Melde dich im Browser bei Claude an und öffne **Einstellungen → Plugins**. Die Schaltfläche **Plugins in Claude öffnen** auf der SkillPilot-Installationsseite bringt dich direkt dorthin. Über **Hinzufügen** oben rechts wählst du **Marketplace hinzufügen → Aus einem Repository hinzufügen**.
 2. **Adresse einfügen.** Kopiere diese Adresse in das Repository-Feld, lass **Automatisch synchronisieren** eingeschaltet und wähle **Synchronisieren**.
 

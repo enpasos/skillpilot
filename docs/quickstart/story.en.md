@@ -28,6 +28,8 @@ Under **Let’s go**, select **Claude learning coach**, then **Set up plugin**. 
 
 ![The coach selector showing Claude, ChatGPT Desktop and Gemini.](quickstart-provider.en.webp)
 
+You install the **beta version** through the SkillPilot Marketplace. When the plugin changes, Claude gets the new version there automatically. The production version in Claude’s public directory is still in preparation.
+
 1. **Open the marketplace menu.** Sign in to Claude in your browser and open **Settings → Plugins**. The **Open plugins in Claude** button on the SkillPilot setup page takes you there directly. From the **Add** menu at the top right, choose **Add marketplace → Add from a repository**.
 2. **Enter the address.** Copy this address into the repository field, leave **Sync automatically** on and select **Sync**.
 
