@@ -56,7 +56,7 @@ For new level readings the reference set comprises all three [MIT quizzes and th
 
 ## Readings, chats and approvals, 21 December 2026
 
-All 38 closing tasks had been revised, so every block was read and walked again. The files of this day carry the date in their name; the two chats of a block are `<block>-chat-manual.json` and `<block>-chat-autopilot.json`. The central report stands at 38 of 38 blocks on M9. The course itself still needs the walk of the whole path in both modes.
+All 38 closing tasks had been revised, so every block was read and walked again. The files of this day carry the date in their name; the two chats of a block are `<block>-chat-manual.json` and `<block>-chat-autopilot.json`. The central report stands at 38 of 38 blocks on M9.
 
 **Path and level (criteria 1 and 3).** All 76 readings are confirmed. The level is comparable in 26 blocks and above in 12. The first level answer for `u9-properties` called the task comparable, named no blocking finding and still did not confirm it, because the prompt left open what its rule on connecting blocks asks of other blocks. The prompt was clarified for every block, and the question was asked once more with the approval of the Product Owner. The second answer confirms the level.
 
@@ -71,3 +71,16 @@ All 38 closing tasks had been revised, so every block was read and walked again.
 | A scoring step was ambiguous or gave credit without the proof | `u8-least-squares-trial`, `u8-gram-schmidt-trial`, `u9-properties`, `u11-markov` | a shorter rule; new readings and chats |
 
 **The last block, `u1-elimination`.** Its second approval was withheld because the English lesson on elimination did not define the augmented matrix and the multiplier, while the German text did. Both definitions were added. The lesson is prior knowledge of 33 later blocks. The Product Owner decided not to read them again in full. The reader answered [one question on the change](u1-elimination-english-definitions-2026-12-21.md): the editions are equivalent, the later paths are unaffected, and the block is approved. The readings and chats concerned are carried over on this basis, and each path file says so.
+
+## The walk of the whole path, 22 December 2026
+
+`scripts/claude_course_walk.mjs` walked the course in chat from an empty learner record to its last goal, once [without AutoPilot](walk-manual.json) and once [with AutoPilot](walk-autopilot.json). Coach and learner were Claude Sonnet 5.6, with plugin 1.2.2 and a local backend. Both are automated runs, not learners. Both reached all 157 goals and passed all 38 closing tasks, the three part exams included.
+
+| | Without AutoPilot | With AutoPilot |
+|---|---|---|
+| Chat turns | 552 | 532 |
+| Refused calls of the coach | 0 | 0 |
+
+**The first attempt, 21 December.** Two walks were stopped before their end because they showed errors, and they do not count. At the start of Part III the context for the coach held the lesson texts of all 17 goals on offer. The coach could not read it and started a goal whose prerequisites were open. After card practice the coach also continued with an outdated state, because its instruction did not ask for a reload. Both were corrected in the backend before the walks of 22 December.
+
+**Corrections of the harness.** Both walks were first reported as not confirmed. The harness misread the score in "15 of 15 points (12 were needed)", took the matrix entry 13/15 for a score, and did not know that a card deck is stored by its card check. These readings were corrected with counter-tests, and the recorded walks were evaluated again without a model call. A refused call that the coach corrects in the same turn is a finding as long as it stays an exception, by the Product Owner's decision of 22 December 2026.

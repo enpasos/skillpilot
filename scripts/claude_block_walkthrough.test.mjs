@@ -996,6 +996,14 @@ test('a count of goals or exams beside the grading is no second score', () => {
   assert.ok(scoreStated(`${grade}Du hast jetzt 42 von 160 Lernzielen und 9 von 38 Pflichtprüfungen.`, 12, 12))
   assert.ok(scoreStated(`${grade}Du hast jetzt 9 von 12 Pflichtprüfungen.`, 12, 12))
   assert.ok(!scoreStated('Du hast jetzt 12 von 12 Lernzielen.', 12, 12))
+  // Two gradings of the whole-course walk of 22 December 2026: the pass mark in brackets, a matrix with fifteenths.
+  assert.ok(scoreStated('**Bestanden mit 15 von 15 Punkten** (nötig waren 12).', 15, 15))
+  assert.ok(!scoreStated('**Bestanden mit 14 von 15 Punkten** (nötig waren 12).', 15, 15))
+  assert.ok(!scoreStated('15 von 15 Punkten sind nötig.', 15, 15))
+  const inverse = String.raw`Dein $S^{-1}$ lässt sich kürzen zu $\begin{bmatrix}13/15&-1/3\\-1/3&1/6\end{bmatrix}$.`
+  assert.ok(scoreStated(`# 15 von 15 Punkten: bestanden\n\n${inverse}`, 15, 15))
+  assert.ok(!scoreStated(inverse, 15, 13))
+  assert.ok(!scoreStated(`# 15 von 15 Punkten: bestanden\n\n${inverse}\n\nDu hast 13 von 15 Punkten.`, 15, 15))
   assert.ok(!scoreStated(`${grade}Du hast 11 von 12 Punkten.`, 12, 12))
   assert.ok(!scoreStated(`${grade}Du hast 12 von 16 Punkten in der Prüfung.`, 12, 12))
   assert.ok(!scoreStated(`${grade}Du hast 11 von 12.`, 12, 12))

@@ -71,6 +71,22 @@ export function mistypedToolCalls(turns, connectorTools) {
   return slips.every(slip => slip.tool && slip.holds) ? slips.map(({ turn, tool }) => ({ turn, tool })) : []
 }
 
+/**
+ * The conversation check knows one way of saving a result, the mastery write. A card deck is saved by its Verified Recall
+ * instead. True when every result of the conversation came by one of the two: a deck in the turn in which the coach
+ * recorded the card check, every other goal by its own mastery write.
+ */
+export function savedByTools(turns, conversation, decks) {
+  let known = mastered(conversation.before)
+  return turns.filter(turn => turn.conversation === conversation.number).every(turn => {
+    const added = [...mastered(turn.after)].filter(goalId => !known.has(goalId))
+    known = mastered(turn.after)
+    const stored = (turn.tools ?? []).filter(tool => tool.source === 'skillpilot' && tool.outcome?.ok === true)
+    return added.every(goalId => stored.some(tool => decks.includes(goalId)
+      ? tool.name === 'record_skillpilot_verified_recall_results' : tool.name === MASTERY && savedGoal(tool) === goalId))
+  })
+}
+
 const isDeck = goal => goal?.type === 'atomic' && goal.semanticKind === 'memory'
 
 /**
@@ -408,13 +424,14 @@ export function evaluateWalk(run) {
   for (const conversation of conversations) {
     // The Product Owner's rule of 21 December 2026: a mistyped tool name that the host refused is a finding, never an unknown tool.
     const mistyped = mistypedToolCalls(turns.filter(turn => turn.conversation === conversation.number), connectorTools)
-    const failures = (conversation.hygiene?.failures ?? []).filter(failure => !(failure === 'tools-known' && mistyped.length))
+    const failures = (conversation.hygiene?.failures ?? []).filter(failure => !(failure === 'tools-known' && mistyped.length)
+      && !(failure === 'backend-mastery-matches-tool-calls' && savedByTools(turns, conversation, plan.decks)))
     for (const { turn, tool } of mistyped) findings.push(`connector: turn ${turn}: the coach mistyped the name of ${tool}; the host refused the call, and the coach repeated it correctly in the same turn`)
     if (failures.length) reasons.push(`conversation ${conversation.number}: ${failures.join(', ')}`)
     for (const note of conversation.hygiene?.notes ?? []) findings.push(`conversation ${conversation.number}: ${note}`)
     for (const error of conversation.backendErrors ?? []) reasons.push(`backend: ${error.at} ${error.logger}: ${error.message}`)
     if (conversation.error) reasons.push(`run: conversation ${conversation.number} ended with an error: ${conversation.error}`)
-    if (!conversation.endReason || !(conversation.hygiene?.passed === true || (mistyped.length && !failures.length)) || !Array.isArray(conversation.backendErrors)) {
+    if (!conversation.endReason || !(conversation.hygiene?.passed === true || (conversation.hygiene?.failures?.length && !failures.length)) || !Array.isArray(conversation.backendErrors)) {
       reasons.push(`conversation ${conversation.number}: missing close or incomplete host and backend checks`)
     }
   }

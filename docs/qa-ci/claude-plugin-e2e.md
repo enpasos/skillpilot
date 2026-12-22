@@ -397,6 +397,10 @@ calls. Calls after card practice count too. The first walk with AutoPilot
 showed such a pattern: 14 of 100 image calls carried the state version from
 before the card ratings, because the card instruction did not ask for a reload.
 
+A result of a card deck is stored by its Verified Recall. The walk accepts it
+in the turn in which the coach recorded that card check. Every other goal
+needs its own mastery write.
+
 In the walk a mistyped tool name is a finding too, by the Product Owner's
 decision of 21 December 2026. Every unknown call of the conversation must meet
 three conditions: its name is that of a connector tool with other separators

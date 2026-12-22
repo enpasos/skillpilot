@@ -5,7 +5,7 @@ import { join, relative } from 'node:path'
 import { test } from 'node:test'
 import { PHASES, courseFrom, mathSnippets, root, sha } from './claude_block_walkthrough.mjs'
 import {
-  WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls, refusalPatterns,
+  WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls, refusalPatterns, savedByTools,
   runWalkModes, walkEvidenceFileName, walkPlan,
 } from './claude_course_walk.mjs'
 
@@ -130,6 +130,17 @@ test('progress, the pause, leaving a block and a stall decide the next step of t
   assert.deepEqual(decide([turn(S('x1', [], []))], { stall: 10 }), { action: 'end', reason: 'stalled' })
   assert.deepEqual(decide(Array.from({ length: 40 }, () => turn(S('x1', [], [])))), { action: 'end', reason: 'sessionLength' })
   assert.deepEqual(decide([turn(S('x1', [], []))]), { action: 'learner', escalate: false })
+})
+
+test('a card deck is saved by its card check, every other goal by its own mastery write', () => {
+  const recall = { source: 'skillpilot', name: 'record_skillpilot_verified_recall_results', input: {}, outcome: { ok: true } }
+  const conversation = { number: 1, before: { mastered: ['a'] } }
+  const turn = (mastered, ...tools) => ({ index: 1, conversation: 1, after: { mastered }, tools })
+  assert.equal(savedByTools([turn(['a', 'deck'], recall), turn(['a', 'deck', 'x'], save('x'))], conversation, ['deck']), true)
+  assert.equal(savedByTools([turn(['a', 'deck'])], conversation, ['deck']), false)
+  assert.equal(savedByTools([turn(['a', 'deck'], { ...recall, outcome: { ok: false } })], conversation, ['deck']), false)
+  assert.equal(savedByTools([turn(['a', 'x'], recall)], conversation, ['deck']), false)
+  assert.equal(savedByTools([turn(['a', 'x'], save('y'))], conversation, ['deck']), false)
 })
 
 test('a refused and corrected call is accepted as an exception and fails as a pattern', () => {

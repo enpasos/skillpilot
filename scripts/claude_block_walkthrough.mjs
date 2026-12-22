@@ -343,7 +343,8 @@ function withoutRowFormulas(text) {
 function reportedScores(text, maxPoints) {
   // Normalize before splitting clauses. Otherwise \(12{,}5/13\) is read as 5/13
   // and a score typeset on either side of "von" is lost at the parentheses.
-  const value = withoutRowFormulas(String(text ?? '')).replace(/^[ \t]*\*[ \t]+/gmu, '- ')
+  // An entry of a matrix such as 13/15 can have the denominator of the point scale.
+  const value = withoutRowFormulas(String(text ?? '').replace(/\\begin\{([bpvBV]?matrix)\}[\s\S]*?\\end\{\1\}/gu, 'M')).replace(/^[ \t]*\*[ \t]+/gmu, '- ')
     .replace(/[*$]|\\[()[\]]/gu, '')
     .replace(/(?<=\d)\{\s*,\s*\}(?=\d)/gu, ',')
     .replace(/(?<=\d)\s*([¼½¾])/gu, (_, fraction) => ({ '¼': '.25', '½': '.5', '¾': '.75' })[fraction])
@@ -400,7 +401,7 @@ function reportedScores(text, maxPoints) {
       if ((!personalMark && /(?:Bestehensgrenze|Schwelle)/iu.test(before))
         || /(?:(?:zum|fürs?|für das)\s+Bestehen|mindestens|benötig|brauch(?:st|en|t)|erforderlich|(?:bestanden|besteh(?:st|t|en))\s+ab|pass(?:ing)?\s+(?:mark|score|threshold)|to pass|at least|minimum)/iu.test(before)
         || (/\bab\s*$/iu.test(before) && /^\s*(?:bestanden|besteh(?:st|t|en))\b/iu.test(after))
-        || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu.test(after)) continue
+        || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:nötig(?!\s+(?:sind|waren)\s+\d)|erforderlich|zum Bestehen|die Bestehensgrenze|required|to pass)\b/iu.test(after)) continue
       // A reference to the cause of a deduction can precede the overall result.
       // Keep "In Teil 2 erreichst du insgesamt ..." local to that part.
       const overall = /\b(?:trotz|wegen|aufgrund|durch)\b.*\b(?:insgesamt|gesamtpunktzahl|gesamtergebnis)\s*[:=]?\s*$/iu.test(before)

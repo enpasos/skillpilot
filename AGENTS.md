@@ -52,8 +52,8 @@ course as records in `reviews/building-blocks/`, each bound to the digest of
 its block (goal texts, guiding question, closing task with its scoring and
 named performances, cards; the path reading also to the stated prior
 knowledge). CI keeps only the report current and never stops a change because
-a block loses M9. Linear Algebra stands at "M8 · 38 of 38 blocks at M9" and is
-the lead course that is brought to M9 first; the dashboard
+a block loses M9. Linear Algebra, the lead course, is the first course with M9
+(22 December 2026): all 38 blocks and both walks of the whole path in chat; the dashboard
 (`?kurs=lineare-algebra`) shows per block what is there and what is missing,
 and the home page and its measure stay (18 December 2026). Read an earlier decision
 that names M8 as the target for reviewed units as M9. Confirmed sprint goals
