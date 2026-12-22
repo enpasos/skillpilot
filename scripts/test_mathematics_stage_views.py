@@ -74,11 +74,15 @@ def seki_backward_demands(n, view, configured):
 
 class MathematicsPathBReplayTest(unittest.TestCase):
     def test_q3_replay_preserves_the_original_solutions_and_scope(self):
-        from math_course_predecessor import _restore_q3_assessments, _sha256
-        change = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['q3Assessments']
+        from math_course_predecessor import _restore_assessment_editions, _restore_q3_assessments, _sha256
+        replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
+        change = replay['q3Assessments']
         self.assertEqual(change['previousCatalogSha256WithoutLearningUnits'],
-                         'b802bb8829c62209c954d48fa469a1fb05e4724e0d3754e698c405570c3bcd98')
+                         'b45e491ab1ba053983c88a1792cd6a21968e5cf4aa9ce8e842f84fa0f81c2902')
         catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        for layer in reversed(replay['assessmentEditions']):  # Later layers are undone first, as in the replay.
+            _restore_assessment_editions(catalog, layer)
+        _restore_q3_assessments(copy.deepcopy(catalog), change)
         goals = {row['id']: row for row in catalog['goals']}
         for former, current in Q3_ASSESSMENT_EDITIONS.items():
             with self.subTest(task=former):
@@ -95,6 +99,28 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Invalid Mathematics Q3 assessment'):
                     _restore_q3_assessments(copy.deepcopy(dict(catalog, goals=rows)),
                                             dict(change, currentSha256ByGoalId=pins))
+
+    def test_a_revised_edition_restores_only_its_unchanged_predecessor(self):
+        from math_course_predecessor import _restore_assessment_editions, _sha256
+        layers = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['assessmentEditions']
+        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        layer = layers[-1]
+        _restore_assessment_editions(copy.deepcopy(catalog), layer)
+        goals = {row['id']: row for row in catalog['goals']}
+        for edition in layer['editions']:
+            with self.subTest(task=edition['former']):
+                old, live = goals[edition['former']], goals[edition['current']]
+                damaged = dict(old, examData=dict(old['examData'], solutionContent='Geändert'))
+                rows = [damaged if row is old else row for row in catalog['goals']]
+                with self.assertRaisesRegex(ValueError, 'editions do not restore'):
+                    _restore_assessment_editions(copy.deepcopy(dict(catalog, goals=rows)), layer)
+                # Even with a new pin the revised edition keeps the coverage of its predecessor.
+                coverage = [*live['examData']['coveredGoalIds'], 'extra']
+                broader = dict(live, examData=dict(live['examData'], coveredGoalIds=coverage))
+                rows = [broader if row is live else row for row in catalog['goals']]
+                editions = [dict(e, currentSha256=_sha256(broader)) if e is edition else e for e in layer['editions']]
+                with self.assertRaisesRegex(ValueError, 'Invalid Mathematics assessment edition: '):
+                    _restore_assessment_editions(copy.deepcopy(dict(catalog, goals=rows)), dict(layer, editions=editions))
 
     def test_only_the_two_reviewed_applications_gain_their_preparations(self):
         from math_course_predecessor import _restore_application_preparations, _sha256
@@ -250,7 +276,12 @@ class MathematicsStageViewsTest(unittest.TestCase):
         cls.normalizer = Normalizer()
         cls.before_course = Normalizer(before_course=True)
         cls.path_b = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['pathB']
-        cls.path_b_tasks = {pin['goalId'] for pin in cls.path_b['assessments']}
+        # A revised edition takes the place of the task that path B released; the former one stays in the archive.
+        replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
+        released = {pin['goalId'] for pin in cls.path_b['assessments']}
+        editions = {e['former']: e['current'] for layer in replay['assessmentEditions'] for e in layer['editions']}
+        cls.path_b_former = released & editions.keys()
+        cls.path_b_tasks = {editions.get(task, task) for task in released}
 
     def test_land_replay_keeps_the_published_root_with_warm_live_caches(self):
         root = 'c01b1ce9-a667-4a46-b251-ec33ae602b15'
@@ -264,10 +295,11 @@ class MathematicsStageViewsTest(unittest.TestCase):
             self.assertEqual(live.depths(root)[task], 1)
             self.assertEqual(live.parents[task], [root])
         prior = live.course_replay()
-        self.assertEqual(live.goals.keys() - prior.goals.keys(), additions)
+        self.assertEqual(live.goals.keys() - prior.goals.keys(), additions | self.path_b_former)
+        self.assertTrue(self.path_b_former.isdisjoint(live.atoms(root)))
         self.assertEqual(prior.goals.keys(), published.goals.keys())
         self.assertEqual(prior.math_atoms, published.math_atoms)
-        self.assertFalse(additions.intersection(prior.parents))
+        self.assertFalse((additions | self.path_b_former).intersection(prior.parents))
         self.assertEqual(prior.atoms(root), published.atoms(root))
         self.assertEqual(prior.depths(root), published.depths(root))
         q3 = 'f24096c6-6ca0-5c15-a2f5-7bdaec789a8d'
@@ -3149,7 +3181,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertEqual(value.get('viewFormatVersion'), '1.2')
                 self.assertEqual(self.normalizer.normalize(value), value)
                 roles = self.normalizer.atomic_roles(value['rootNodes'])
-                self.assertTrue(Q3_ASSESSMENT_EDITIONS.keys().isdisjoint(roles))
+                self.assertTrue((Q3_ASSESSMENT_EDITIONS.keys() | self.path_b_former).isdisjoint(roles))
                 harmonic = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json')
                 if path.name.startswith('de-de-'):
                     for task in PREVIOUS_Q3:
