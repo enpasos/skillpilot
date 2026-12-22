@@ -163,8 +163,8 @@ npm --prefix app run --silent export:full-standalone-package -- \
   --archive-root "${PACKAGE_ARCHIVE_ROOT}" \
   --supported-skillpilot-software ">=0.1.0 <1.0.0" \
   --zip \
-  --expect-entry-count 1161 \
-  --expect-manifest-file-count 1159 \
+  --expect-entry-count 1162 \
+  --expect-manifest-file-count 1160 \
   --expect-binary-asset-count 878 \
   --expect-content-digest "${EXPECTED_CONTENT_DIGEST}" \
   > "${PACKAGE_BUILD_REPORT}"

@@ -3,7 +3,8 @@
 # Renews the content digest of the Mathematics curriculum package after a reviewed catalog edit that touches no image,
 # license or package contract: compiles the release model, writes its three digests into the active redistribution
 # ledger and the content digest into the two checks that pin it. A new task source named in
-# generate_curriculum_package_redistribution_review.py is added to the ledger's list; every decision stays as it is.
+# generate_curriculum_package_redistribution_review.py is added to the ledger's list, and task drawings without a
+# decision are bound to the profile that declares them. Every decision stays as it is.
 # This proves nothing: run_curriculum_release_model_conformance.sh (required in CI) checks the ledger against a fresh
 # build and replays the program drawings, and refuses a change this script does not cover.
 # Run app/scripts/renewMathCourseBindings.ts first. The build takes about four minutes.
@@ -48,12 +49,33 @@ for path, text in texts.items():
         text = text.replace(before, after)
     texts[path] = text
 sys.path.insert(0, "scripts")
-from generate_curriculum_package_redistribution_review import STRUCTURED_ASSESSMENT_SOURCES
+import generate_curriculum_package_redistribution_review as review
+
+review.select_runtime_v15_candidate()
 
 ledger = json.loads(texts[ledger_path])
 rows = ledger["pathClassificationOverrides"]
 listed = {row["pathPrefix"] for row in rows}
-rows += [{**rows[-1], "pathPrefix": path} for _, path in STRUCTURED_ASSESSMENT_SOURCES if path not in listed]
+rows += [{**rows[-1], "pathPrefix": path} for _, path in review.STRUCTURED_ASSESSMENT_SOURCES if path not in listed]
+
+# Task drawings name the profile that declared them (the generator decides which edition) and their task sources. A decision already taken needs a new review instead.
+declared = review.assessment_declaration_digests(json.loads(Path(review.ASSESSMENT_MATERIAL_PROFILE_PATH).read_bytes()))
+for asset in ledger["assetDecisions"]:
+    evidence = asset.get("assessmentMaterialEvidence")
+    if evidence is None:
+        continue
+    file_digest = lambda path: "sha256:" + hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    current = {**evidence, "declarationSha256": declared[asset["resourceId"]],
+               "sources": [{**row, "sha256": file_digest(row["path"])} for row in evidence["sources"]]}
+    if current == evidence:
+        continue
+    if asset["decisionStatus"] != "pending-human-review":
+        raise SystemExit(f"Review the changed evidence of {asset['resourceId']}")
+    asset["assessmentMaterialEvidence"] = current
+    asset["provenanceFingerprint"] = review.digest(
+        {key: value for key, value in asset.items() if key not in {*review.DECISION_FIELDS, "provenanceFingerprint"}})
+ledger["assetSetSha256"] = review.digest([
+    {key: asset[key] for key in ("resourceId", "assetSha256", "provenanceFingerprint")} for asset in ledger["assetDecisions"]])
 texts[ledger_path] = json.dumps(ledger, ensure_ascii=False, indent=2) + "\n"
 for path, text in texts.items():
     path.write_text(text, encoding="utf8")
