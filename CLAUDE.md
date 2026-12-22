@@ -1376,7 +1376,8 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   in use with its notice, use cases in a learner's words). See `AGENTS.md`
   §0.1.
 - **ChatGPT Coach 1.2.3 (8 December 2026; its backend runs on production
-  since that day, commit `cdad75d6851c`; not published, not submitted)**: the `get_skillpilot_context` read names the
+  since that day, commit `cdad75d6851c`; published in the Git marketplace on
+  21 December 2026, tag `v1.2.3`; not submitted)**: the `get_skillpilot_context` read names the
   AutoPilot choice in its `instruction` (the schemas of the installed 1.2.2
   take no new field) and the coach starts it in chat; an ordinary start with
   AutoPilot on has already activated the choice, so the read names one only
@@ -1417,7 +1418,7 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   approved, the project's residency global) and set no country restriction.
   A daily `cron` entry on the server removes database dumps older than 30
   days. That evening he decided nine open points: the system journal gets a
-  30-day limit (step prepared, not yet run); the age boundary of the ChatGPT
+  30-day limit (installed on 21 December 2026); the age boundary of the ChatGPT
   lane is OpenAI's own (from 13, under 18 with a parent's permission), with a
   paragraph in the next terms version; the privacy notice names the retention
   periods and the review entrance before the submission; the nginx access log
@@ -1425,10 +1426,15 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   hoster's snapshot period goes into that text; a Cockpit entry to continue
   card practice only as a fallback; host acceptance and the demo recording
   after the flashcard correction; Claude plugin 1.2.3 published only after
-  Anthropic's decision; no static `/legal` and `/imprint` pages now. Open: his
-  approval of the wording, the server steps, host acceptance with the demo
-  recording, the portal attestations. See "ChatGPT Coach 1.2.3" in
-  `AGENTS.md`.
+  Anthropic's decision; no static `/legal` and `/imprint` pages now. On
+  21 December 2026 he approved the privacy notice, which production had
+  already served since a deployment after 9 December 2026. The same day he
+  limited the journal and deleted its older entries, so the notice's period
+  for the application log holds, and switched the access log off for
+  `/api/ui/learners/` and `/api/ai/<language>/learners/`. Open: the age
+  wording, whether the hoster keeps snapshots made by hand (no backup is
+  booked), host acceptance with the demo recording, the portal attestations.
+  See "ChatGPT Coach 1.2.3" in `AGENTS.md`.
 - **ChatGPT flashcard practice stays usable while the conversation goes on
   (8 December 2026)**: the start result hands the practice over (the coach
   replies with at most one short sentence and waits; thinking aloud or silence

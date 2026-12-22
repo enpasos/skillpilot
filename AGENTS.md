@@ -1497,7 +1497,8 @@ rules.
 **ChatGPT Coach 1.2.3 (8 December 2026; prepared by Codex under Claude's
 direction, decided by Claude under the Product Owner's standing approval and
 reported to him; its backend runs on production since 8 December 2026,
-commit `cdad75d6851c`; the plugin is not published and not submitted).** The explicit `get_skillpilot_context` read asks the shared
+commit `cdad75d6851c`; the plugin is published in the Git marketplace since
+21 December 2026 and not submitted).** The explicit `get_skillpilot_context` read asks the shared
 function for the AutoPilot choice under the conditions of the Claude lane
 (Personal Curriculum complete, AutoPilot on, no goal in progress, no followed
 plan, a learner without any plan included, no completion route). The strict
@@ -1656,7 +1657,8 @@ empty app shell, unlike `/privacy`.
 That evening the Product Owner decided nine open points, following Claude's
 recommendations. (1) The system journal gets a time limit of 30 days for the
 whole machine (a journald drop-in with `MaxRetentionSec=30day` and
-`MaxFileSec=1day`); the step is prepared as commands for him and not yet run.
+`MaxFileSec=1day`); he runs the step himself (the limit was installed on
+21 December 2026, see below).
 (2) The age boundary of the ChatGPT lane is OpenAI's own: at least 13 or the
 higher minimum age of the learner's country, and under 18 with the permission
 of a parent or guardian. The ChatGPT start already asks for it; a paragraph in
@@ -1673,7 +1675,42 @@ shows the need (§7.2). (7) Host acceptance and the demo recording follow the
 correction of the flashcard component. (8) Claude plugin 1.2.3 with the
 missing listing fields is prepared and published only after Anthropic's
 decision. (9) Static pages for `/legal` and `/imprint` are not built now. The
-wording of (2) and (3) waits for his approval; nothing of it is online.
+wording of (2) and (3) waited for his approval; what became of it follows
+below.
+
+**1.2.3 in the Git marketplace, and the privacy notice (21 December 2026).**
+On the Product Owner's explicit instruction Claude published 1.2.3 in the
+public Git marketplace: pull request #4 of
+`enpasos/skillpilot-chatgpt-marketplace`, merged with a head-SHA guard at
+`cd3e1ab3825f`, with the annotated tag `v1.2.3`. The default-branch and tag
+validations passed, and an anonymous fresh clone matched the canonical export
+(package digest `f04b5474…`). Host acceptance is pending, and nothing was
+submitted to OpenAI. The same day Claude found that production had served the
+privacy notice of (3), dated 9 December 2026, since a deployment after that
+date and before his approval: Vite copies `app/public/privacy/index.html`
+over the tracked backend copy dated 6 October 2026, so that copy was never
+served. He approved the wording that day.
+
+The same day he ran the server steps himself. For (1) he installed the
+journal limit. One file still reached
+back to 27 November 2025: the volatile journal of the server's first start in
+`/run/log/journal`. journald no longer writes there, so it never cleans that
+directory, and its age-based cleanup never removes a file with an active name
+such as `system.journal`. He deleted that file. Since then the oldest entry is
+from 25 November 2026, and the notice's period for the application log holds.
+For (4), the access log of skillpilot.com held every request line, and the
+Cockpit's calls carry the learner's ID in the path. Since that evening a `map`
+keeps requests to `/api/ui/learners/` and to `/api/ai/<language>/learners/`
+out of it; the second path also carries the ID. Clicks in the Cockpit left
+the count of such lines unchanged. The lines written before leave with the log
+rotation by 1 January 2027. The error log still records the request line of a
+failed request. For (5), the hoster's panel shows that no backup of the server
+is booked; whether it lists snapshots made by hand is still to be learned. The
+build has reported `"dirty": true`: it changed tracked files, and the server
+checkout kept 32 retired per-unit deck files of the Linear Algebra course.
+Pull request #601 and the removal of those files that day make the next build
+clean. The wording of (2) still waits for his approval and the next terms
+version.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
