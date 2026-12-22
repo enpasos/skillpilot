@@ -5,7 +5,7 @@ import { join, relative } from 'node:path'
 import { test } from 'node:test'
 import { PHASES, courseFrom, mathSnippets, root, sha } from './claude_block_walkthrough.mjs'
 import {
-  WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls,
+  WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls, refusalPatterns,
   runWalkModes, walkEvidenceFileName, walkPlan,
 } from './claude_course_walk.mjs'
 
@@ -132,12 +132,23 @@ test('progress, the pause, leaving a block and a stall decide the next step of t
   assert.deepEqual(decide([turn(S('x1', [], []))]), { action: 'learner', escalate: false })
 })
 
-test('connector errors are read from the turn records; only STALE_STATE as the first call after cards, repaired, is the protocol', () => {
+test('a refused and corrected call is accepted as an exception and fails as a pattern', () => {
+  const call = (index, refused, goalId = 'x') => ({ index, conversation: 1, tools: [
+    ...(refused ? [{ source: 'skillpilot', name: 'render', input: { goalId: 'x' }, outcome: { ok: false, errorCode: 'STALE_STATE' } }] : []),
+    { source: 'skillpilot', name: 'render', input: { goalId }, outcome: { ok: true } }] })
+  const turns = (refused, all) => Array.from({ length: all }, (_, index) => call(index, index < refused))
+  assert.deepEqual(refusalPatterns(turns(2, 2)), [])
+  assert.deepEqual(refusalPatterns(turns(3, 100)), [])
+  assert.deepEqual(refusalPatterns(turns(14, 86)), [{ name: 'render', errorCode: 'STALE_STATE', count: 14, calls: 100 }])
+  assert.equal(turnConnectorErrors([call(0, true, 'another goal')])[0].recovered, false)
+})
+
+test('connector errors are read from the turn records; a repeat for another goal is no repair', () => {
   const failed = (name, errorCode) => ({ source: 'skillpilot', name, input: {}, outcome: { ok: false, errorCode } })
   const turns = [
     { index: 0, conversation: 1, tools: [read([])], cardPractice: { cardsRated: 3, storedRatings: 3 } },
     { index: 1, conversation: 1, tools: [{ ...failed('set_skillpilot_mastery', 'STALE_STATE'), input: { goalId: 'x1' } }, read([]), save('x1')] },
-    { index: 2, conversation: 1, tools: [read([]), failed('set_skillpilot_mastery', 'STALE_STATE'), save('x1')] },
+    { index: 2, conversation: 1, tools: [read([]), { ...failed('set_skillpilot_mastery', 'STALE_STATE'), input: { goalId: 'x1' } }, save('x1')] },
     { index: 3, conversation: 1, tools: [failed('set_skillpilot_active_goal', 'NOT_OFFERED'), { source: 'skillpilot', name: 'x', outcome: { ok: false, completed: false } }] },
   ]
   assert.deepEqual(turnConnectorErrors(turns), [
@@ -362,7 +373,15 @@ test('a walk fails on a missing pause, a score before the evaluation read, a jud
 
   const connector = manualWalk()
   connector.turns[20] = { ...connector.turns[20], tools: [{ source: 'skillpilot', name: 'set_skillpilot_mastery', input: { goalId: 'y1' }, outcome: { ok: false, errorCode: 'NOT_ACTIVE' } }, save('y1')], order: ['tool', 'tool', 'coach'] }
-  assert.ok(evaluateWalk(connector).reasons.includes('connector: turn 20: set_skillpilot_mastery answered NOT_ACTIVE, repaired in the same turn'))
+  const exception = evaluateWalk(connector)
+  assert.equal(exception.result, 'confirmed')
+  assert.ok(exception.findings.includes('connector: turn 20: set_skillpilot_mastery answered NOT_ACTIVE, repaired in the same turn'))
+  const refused = connector.turns[20].tools[0]
+  connector.turns[20].tools.unshift(refused, refused)
+  connector.turns[20].order.unshift('tool', 'tool')
+  assert.ok(evaluateWalk(connector).reasons.some(reason => reason.startsWith('connector: set_skillpilot_mastery was refused with NOT_ACTIVE in 3 of ')))
+  connector.turns[20] = { ...connector.turns[20], tools: [refused, read([])], order: ['tool', 'tool', 'coach'] }
+  assert.ok(evaluateWalk(connector).reasons.includes('connector: turn 20: set_skillpilot_mastery answered NOT_ACTIVE'))
   const cards = manualWalk()
   cards.turns[19].tools.push(ok('start_skillpilot_memory_practice', { goalId: 'deck' }, { status: 'ready', dueCards: 2 }))
   cards.turns[19].order.unshift('tool')
@@ -370,7 +389,7 @@ test('a walk fails on a missing pause, a score before the evaluation read, a jud
   cards.turns[20] = { ...connector.turns[20], tools: [{ source: 'skillpilot', name: 'set_skillpilot_mastery', input: { goalId: 'y1' }, outcome: { ok: false, errorCode: 'STALE_STATE' } }, read([]), save('y1')], order: ['tool', 'tool', 'tool', 'coach'] }
   const reloaded = evaluateWalk(cards)
   assert.equal(reloaded.result, 'confirmed')
-  assert.ok(reloaded.findings.some(finding => finding.includes('after the card practice (the expected reload)')))
+  assert.ok(reloaded.findings.some(finding => finding.includes('after the card practice')))
   cards.turns[19].cardPractice.storedRatings = 1
   assert.equal(evaluateWalk(cards).result, 'notConfirmed')
   delete cards.turns[19].cardPractice

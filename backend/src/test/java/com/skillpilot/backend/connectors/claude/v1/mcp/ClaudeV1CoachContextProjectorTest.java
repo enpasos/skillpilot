@@ -1331,6 +1331,17 @@ class ClaudeV1CoachContextProjectorTest {
                 false);
     }
 
+    /** Each card rating raises the state version; without the reload the next call is refused (22 December 2026). */
+    @Test
+    void theCardStepAsksForAReloadBeforeTheNextCallAfterPractice() {
+        for (boolean backendChooses : List.of(false, true)) {
+            var facts = new com.skillpilot.backend.service.srs.SrsCardStepFacts(
+                    "unit", List.of("deck"), 2, 2, false, "deck", null, backendChooses, "offer");
+            assertTrue(com.skillpilot.backend.ai.CoachUnitProjection.projectCardStep(facts, 7).get("instruction").toString()
+                    .contains("reload the context before any other tool call"));
+        }
+    }
+
     /** A goal on offer shows what it is about; its whole lesson text comes with the active goal (21 December 2026). */
     @Test
     void aGoalOnOfferCarriesItsLeadSentenceInsteadOfTheWholeLessonText() {

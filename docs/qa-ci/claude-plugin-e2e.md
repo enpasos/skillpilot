@@ -387,6 +387,16 @@ counts as a finding only if the coach reloads the context and successfully
 repeats the call for the same goal and scope in that turn. Otherwise the
 run fails.
 
+In the walk every refused call that the coach successfully repeats for the
+same goal and scope in the same turn is a finding, by the Product Owner's
+decision of 22 December 2026, as long as it stays an exception. When the wrong
+call regularly comes first, the skill, an instruction or the tool is described
+wrongly and must be changed. The walk therefore fails when the same tool meets
+the same error at least three times and in more than one of twenty of its
+calls. Calls after card practice count too. The first walk with AutoPilot
+showed such a pattern: 14 of 100 image calls carried the state version from
+before the card ratings, because the card instruction did not ask for a reload.
+
 In the walk a mistyped tool name is a finding too, by the Product Owner's
 decision of 21 December 2026. Every unknown call of the conversation must meet
 three conditions: its name is that of a connector tool with other separators
