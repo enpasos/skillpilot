@@ -1,5 +1,24 @@
 # AGENTS.md – Skill Graph Memory & Design Guide
 
+## Work order of 22 December 2026 · Mathematics and Physics up to M9
+
+The Product Owner ordered M9 for both school subjects, the
+level of the Linear Algebra course, and asked for an effective and efficient
+procedure. Claude leads the work and may delegate to Codex. The procedure is
+Claude's [working plan](docs/dev/m9-mathematik-physik.md): a trial run on the
+five Path B blocks, then upper secondary up to GK, the LK core, lower
+secondary and the extensions. The lessons are the largest gap. A lesson with
+a worked example stands beside the exercise in
+`curricula/DE/Gymnasium/materials/`, never in the goal description, because a
+changed description needs new M7 reviews. Bundle whole folders or half-years
+in one pull request and keep one reading, one approval and the chat record
+per block. One continuous walk per half-year, with a pause in every block,
+serves criterion 4. The state per block is computed in
+`docs/qa-ci/status/school-building-block-quality-status.json`
+(`npm --prefix app run report:building-block-quality`), the evidence lies in
+`curricula/DE/Gymnasium/quality/building-blocks/`. The Product Owner still
+approves each path before it is built, and deletions separately.
+
 ## Product decision of 17 December 2026 · M8 for the map, M9 for the learning
 
 M0 to M7 check the parts of a subject. M8 and M9 check the whole. The

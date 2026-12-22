@@ -43,6 +43,12 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(ci_route.select([ci_route.BLOCK_STATUS]), {"legacy-ci", ci_route.AWARD_PROOF, ci_route.AWARD_MARKER})
         self.assertIn("openai-mcp-app-ci", ci_route.select([award, "ai/openai app/package.json"], {award}))
 
+    def test_school_block_evidence_and_catalogs_check_the_report(self):
+        for path in (ci_route.SCHOOL_BLOCK_STATUS, ci_route.SCHOOL_BLOCK_EVIDENCE + "mathematik/review.json",
+                     "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json"):
+            with self.subTest(path=path):
+                self.assertEqual(ci_route.select([path]), {"legacy-ci", ci_route.AWARD_PROOF})
+
     def test_award_consumers_protect_the_real_backend_read_even_for_shadow_drafts(self):
         for path in ci_route.AWARD_CONSUMERS:
             with self.subTest(path=path):
