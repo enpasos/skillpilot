@@ -24,11 +24,7 @@ file nor its password.
    shows this route with pictures. If the Marketplace does not offer the
    plugin, download the plugin file from the
    [SkillPilot plugin page](https://skillpilot.com/plugins#claude-plugin) and
-   add it with **Add → Upload plugin**. Up to version 1.1.16 the plugin was
-   called **SkillPilot Coach v1**. Claude does not update that earlier plugin
-   to the new name, and it no longer reaches SkillPilot. Remove it only once
-   you have **SkillPilot Coach** at hand, offered in the Marketplace or
-   downloaded as a file. Learning progress stays.
+   add it with **Add → Upload plugin**.
 2. Open the plugin's **Connectors** tab and connect the included **SkillPilot**
    connector. Claude may show a dialog titled **Add custom connector** in
    which the name `skillpilot` and the address
