@@ -1,21 +1,17 @@
 # SkillPilot Coach: Release, Rollback und Stilllegung
 
-**Stand:** 19. November 2026
+**Stand:** 22. Dezember 2026
 
-**Status:** 1.0.0 wurde abgelehnt; sämtliche ChatGPT/OpenAI-Review-
-Entwicklungssperren sind ausdrücklich aufgehoben. Aktueller lokaler Paketstand:
-**1.1.3**, mit dem aktuellen ZIP-Verfahren vorbereitet. Öffentlich über den
-Git-Marketplace ist weiterhin **1.1.2** dokumentiert. Der neue Kandidat umfasst
-die korrigierte Fortsetzung nach Zielabschluss, Regeln gegen lösungshaltige
-Antwortvorschläge und die lokal reproduzierte Korrektur für einen fehlgeschlagenen
-UI-Handshake vor verspäteter Bildzustellung. Der aktuelle Windows-Work/Voice-
-Bericht zeigt weiterhin keine vollständige Bildfolge; ein erfolgreicher
-Renderer-Aufruf mit dem bereits ausgerollten älteren Widget ist nachgewiesen.
-Installation und Lernstart in Windows ChatGPT Desktop sind vom Product Owner
-bestätigt. Die offizielle OpenAI-Einreichung bleibt **DRAFT**, nicht eingereicht
-und nicht im OpenAI-Verzeichnis veröffentlicht. Der GUI-/Serverrollout wird
-vom Product Owner durchgeführt; die lokalen Änderungen allein deployen ihn nicht.
-Die [Review-Historie](openai-plugin-v1-review-freeze.md) bleibt nachvollziehbar.
+**Status:** Der aktuelle Paketstand ist **1.2.3**. Er ist seit dem 21. Dezember
+2026 im Git-Marketplace für die Desktop-Beta veröffentlicht, sein Backend läuft
+seit dem 8. Dezember 2026 auf der Produktion. Die Host-Abnahme von 1.2.3 steht
+aus. Die offizielle Einreichung bei OpenAI ist nicht erfolgt, und das Plugin
+steht nicht im OpenAI-Verzeichnis. Version 1.0.0 wurde abgelehnt; die
+anschließenden Entwicklungssperren sind aufgehoben. Die offenen Schritte stehen
+im [Submission-Dossier](openai-plugin-v1-submission.md), die Nachweise je
+Git-Veröffentlichung im
+[Verteilungsnachweis](openai-beta-distribution-assessment.md) und die frühere
+Geschichte in der [Review-Historie](openai-plugin-v1-review-freeze.md).
 
 **Arbeitsreihenfolge seit 12. September 2026:** zuerst den laufenden Claude-Beta-
 Betrieb stabilisieren, dann den bewährten Kandidaten gezielt im echten ChatGPT-
@@ -39,7 +35,7 @@ operativ um. Es gilt für die dauerhafte Identität `skillpilot-coach`; der inte
 | --- | --- |
 | Plugin-Identität | `skillpilot-coach` |
 | Anzeigename | `SkillPilot Coach` |
-| aktueller Paketstand | `1.1.3` lokal vorbereitet; Git-/Desktop-Beta `1.1.2` veröffentlicht; OpenAI-Portal `DRAFT` |
+| aktueller Paketstand | `1.2.3`; im Git-Marketplace für die Desktop-Beta veröffentlicht; im OpenAI-Portal nicht eingereicht |
 | Contract Major | `1` |
 | Lifecycle-Policy | `policyRevision=5` |
 | öffentlicher MCP-Endpunkt und OAuth Resource/Audience | `https://mcp-openai.skillpilot.com/mcp` |
@@ -48,7 +44,7 @@ operativ um. Es gilt für die dauerhafte Identität `skillpilot-coach`; der inte
 | aktive MCP-Apps-UIs | genau zwei: Lernzielbild und Karteikartenlernen |
 | Support-URL | `https://skillpilot.com/imprint` |
 | Historisches Reviewvideo | `https://skillpilot.com/api/public/openai/review/skillpilot-coach-v1/1.0.0/sha256-20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb.mp4` (keine Abnahme des aktuellen Kandidaten) |
-| Veröffentlichungsstatus | Git-Beta `1.1.2` veröffentlicht; aktueller Draft `1.1.3-SNAPSHOT` unveröffentlicht; frühere veröffentlichte Git-Pakete und Snapshots bleiben erhalten |
+| Veröffentlichungsstatus | Git-Beta `1.2.3` veröffentlicht; Portal-Draft `1.2.3-SNAPSHOT` nicht im OpenAI-Verzeichnis veröffentlicht; frühere veröffentlichte Git-Pakete und Snapshots bleiben erhalten |
 | Quellpaket | `ai/openai plugin/skillpilot-coach/` |
 
 Permanente SkillPilot-ID, CREATE/EXISTING, Providerhinweis sowie Curriculum,
@@ -84,7 +80,9 @@ Der Draft bindet genau zwei aktive content-addressierte MCP-Apps-Ressourcen:
 - `start_skillpilot_memory_practice` bindet ausschließlich die aktive
   Karteikartenressource; die Kartenbewertung bleibt app-only und ungebunden.
 
-Der aktuelle 1.1.3-Kandidat hat 14 Werkzeuge. Vollständige Kontextantworten
+Das aktuelle Paket 1.2.3 hat 16 Werkzeuge, darunter
+`choose_skillpilot_completion_route` und
+`confirm_skillpilot_completion_contract`. Vollständige Kontextantworten
 enthalten den fertigen Lernplanstatus als `learningPlanToday` für die dauerhaft
 gewählte Tages- oder Wochenbasis; jedes Fach wird unabhängig ausgewertet.
 `resume_skillpilot_learning_plan` und `switch_skillpilot_learning_plan_subject`
@@ -138,7 +136,7 @@ Maschinenlesbare Quellen der Wahrheit sind:
   tatsächlich im OpenAI-Portal veröffentlichte Versionen.
 
 Der Product Owner hat die Review-Sperre nach der Ablehnung ausdrücklich
-beendet. `1.1.3` besitzt einen eigenen kohärenten Draft; `1.0.0` wird nicht
+beendet. `1.2.3` besitzt einen eigenen kohärenten Draft; `1.0.0` wird nicht
 umetikettiert oder überschrieben. Eine künftige reale Veröffentlichung
 versiegelt genau die veröffentlichte Version dauerhaft. Aktuelle fachliche,
 Sicherheits- und Kompatibilitätstests ersetzen keine echte Client-Abnahme.
@@ -173,7 +171,7 @@ node scripts/openai_plugin_release.mjs prepare
 node scripts/openai_plugin_submission.mjs prepare
 node scripts/openai_plugin_submission.mjs check
 node scripts/openai_plugin_submission.mjs package --out-dir tmp/openai-submission-package
-node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/openai-submission-package/skillpilot-coach-1.1.3-submission.zip
+node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/openai-submission-package/skillpilot-coach-1.2.3-submission.zip
 ```
 
 Das ZIP und `submission-package.json` sind die konkreten Übergabeartefakte.
@@ -231,7 +229,7 @@ und tatsächlich veröffentlichte Versionen, nicht alte Live-Dateihashes.
 
 1. Release Notes, Lifecycle, Listing, Skill, Policy, Serververtrag, aktuelle
    Testfälle und zentrale Dokumentation gemeinsam für den aktuellen Kandidaten
-   `1.1.3` prüfen. Bereits veröffentlichte Git-Paketbytes bleiben unverändert;
+   `1.2.3` prüfen. Bereits veröffentlichte Git-Paketbytes bleiben unverändert;
    weitere Paketkorrekturen benötigen eine neue Version.
    Die aktuelle Veröffentlichung verwendet ausschließlich den MCP-Server;
    die frühere `.app.json`-Referenz gehört nicht in das neue Installationspaket.
@@ -339,8 +337,8 @@ Vor einer Portalaktualisierung sind mindestens folgende Nachweise erforderlich:
     First-Party-WebGUI.
 14. Das historische 1.0.0-Reviewvideo bleibt ohne Anmeldung unter
     `https://skillpilot.com/api/public/openai/review/skillpilot-coach-v1/1.0.0/sha256-20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb.mp4`
-    erreichbar und byte-identisch. Es ist keine Verhaltensabnahme des neuen
-    1.1.2-Kandidaten. Vor einer erneuten Einreichung muss eine passende aktuelle
+    erreichbar und byte-identisch. Es ist keine Verhaltensabnahme des
+    aktuellen Kandidaten. Vor einer erneuten Einreichung muss eine passende aktuelle
     Aufnahme gesondert erstellt, geprüft und unter eigener content-addressierter
     URL bereitgestellt werden; Größe, SHA-256, `video/mp4`, Byte-Range-Abruf und
     OpenAI-Origin/CORS-Preflight für `GET` und `Range` sind erneut nachzuweisen.

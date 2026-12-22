@@ -1531,7 +1531,18 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   shortened tool descriptions (approved by him on 8 December 2026). The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
-  Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
+  Product Owner decides on the Marketplace guide for 1.2.0.
+  On 22 December 2026 the Product Owner distinguished two routes for the
+  Claude plugin: the beta version through the SkillPilot Marketplace, which
+  updates an installed plugin automatically when it changes, and the
+  production route through Claude's directory, which is in preparation and
+  still lacks the MCP connector. The portal showed that day: plugin 1.2.2
+  "Published", connector "Needs changes" with a reviewer's note to address and
+  resubmit; this supersedes the plugin status and the open appeal of 10
+  December. Quickstart and Claude guide describe the beta route, with the
+  plugin file as the fallback; the app's installation page still shows the
+  file until its switch is approved for the current version.
+  Version 1.2.1
   (published in the personal Marketplace on 5 December 2026, public revision
   `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
   icon and `privacyPolicyUrl` and nothing else, because Anthropic takes the listing

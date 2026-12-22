@@ -1,21 +1,17 @@
 # SkillPilot Coach: Release, Rollback, and Retirement
 
-**As of:** 19 November 2026
+**As of:** 22 December 2026
 
-**Status:** 1.0.0 was rejected; all ChatGPT/OpenAI review development freezes
-have been explicitly lifted. Current local package state: **1.1.3**, prepared
-using the current ZIP workflow. **1.1.2** remains publicly documented via the
-Git marketplace. The new candidate includes the corrected continuation after
-goal completion, rules against solution-bearing answer suggestions, and the
-locally reproduced fix for a failed UI handshake prior to delayed image
-delivery. The current Windows Work/Voice report still does not show a complete
-image sequence; a successful renderer call using the previously rolled-out
-older widget has been verified. Installation and learning launch in Windows
-ChatGPT Desktop have been confirmed by the Product Owner. The official OpenAI
-submission remains **DRAFT**, unsubmitted, and unpublished in the OpenAI
-directory. The GUI/server rollout is carried out by the Product Owner; local
-changes alone do not deploy it. The
-[review history](openai-plugin-v1-review-freeze.md) remains traceable.
+**Status:** The current package is **1.2.3**. It has been published in the Git
+marketplace for the desktop beta since 21 December 2026, and its backend has
+run on production since 8 December 2026. Host acceptance of 1.2.3 is pending.
+The official OpenAI submission has not been made, and the plugin is not listed
+in the OpenAI directory. Version 1.0.0 was rejected; the review development
+freezes that followed have been lifted. The
+[submission dossier](openai-plugin-v1-submission.en.md) holds the open steps,
+the [distribution record](openai-beta-distribution-assessment.md) the evidence
+for each Git release, and the
+[review history](openai-plugin-v1-review-freeze.md) the earlier record.
 
 **Work order since 12 September 2026:** first stabilize ongoing Claude beta
 operations, then run focused acceptance testing on the proven candidate in the
@@ -40,7 +36,7 @@ into operational practice. It applies to the permanent identity `skillpilot-coac
 | --- | --- |
 | Plugin identity | `skillpilot-coach` |
 | Display name | `SkillPilot Coach` |
-| Current package state | `1.1.3` prepared locally; Git/Desktop beta `1.1.2` published; OpenAI portal `DRAFT` |
+| Current package state | `1.2.3`; published in the Git marketplace for the desktop beta; OpenAI portal not submitted |
 | Contract Major | `1` |
 | Lifecycle policy | `policyRevision=5` |
 | Public MCP endpoint and OAuth Resource/Audience | `https://mcp-openai.skillpilot.com/mcp` |
@@ -49,7 +45,7 @@ into operational practice. It applies to the permanent identity `skillpilot-coac
 | Active MCP Apps UIs | exactly two: learning-goal image and flashcard practice |
 | Support URL | `https://skillpilot.com/imprint` |
 | Historical review video | `https://skillpilot.com/api/public/openai/review/skillpilot-coach-v1/1.0.0/sha256-20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb.mp4` (not acceptance of the current candidate) |
-| Publication status | Git beta `1.1.2` published; current draft `1.1.3-SNAPSHOT` unpublished; previously published Git packages and snapshots remain preserved |
+| Publication status | Git beta `1.2.3` published; portal draft `1.2.3-SNAPSHOT` not published in the OpenAI directory; previously published Git packages and snapshots remain preserved |
 | Source package | `ai/openai plugin/skillpilot-coach/` |
 
 Permanent SkillPilot ID, CREATE/EXISTING, provider notice, and curriculum,
@@ -85,7 +81,9 @@ The draft binds exactly two active content-addressed MCP Apps resources:
 - `start_skillpilot_memory_practice` binds exclusively the active flashcard
   resource; card grading remains app-only and unbound.
 
-The current 1.1.3 candidate exposes 14 tools. Complete context responses
+The current 1.2.3 package exposes 16 tools, including
+`choose_skillpilot_completion_route` and
+`confirm_skillpilot_completion_contract`. Complete context responses
 include the ready-made learning-plan status as `learningPlanToday` for the
 persistently selected daily or weekly basis; each subject is evaluated
 independently. `resume_skillpilot_learning_plan` and
@@ -140,7 +138,7 @@ Machine-readable sources of truth are:
   versions actually published in the OpenAI portal.
 
 Following the rejection, the Product Owner explicitly terminated the review
-freeze. `1.1.3` has its own coherent draft; `1.0.0` is neither relabeled nor
+freeze. `1.2.3` has its own coherent draft; `1.0.0` is neither relabeled nor
 overwritten. Any future real publication permanently seals that exact published
 version. Current functional, security, and compatibility tests do not replace
 real client acceptance.
@@ -175,7 +173,7 @@ node scripts/openai_plugin_release.mjs prepare
 node scripts/openai_plugin_submission.mjs prepare
 node scripts/openai_plugin_submission.mjs check
 node scripts/openai_plugin_submission.mjs package --out-dir tmp/openai-submission-package
-node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/openai-submission-package/skillpilot-coach-1.1.3-submission.zip
+node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/openai-submission-package/skillpilot-coach-1.2.3-submission.zip
 ```
 
 The ZIP archive and `submission-package.json` are the concrete handoff
@@ -233,7 +231,7 @@ automated guard continues to protect the rejected history and actually
 published versions rather than historical live-file hashes.
 
 1. Review release notes, lifecycle, listing, skill, policy, server contract,
-   current test cases, and core documentation together for the current `1.1.3`
+   current test cases, and core documentation together for the current `1.2.3`
    candidate. Already published Git package bytes remain immutable; any further
    package fixes require a new version.
    The current release uses exclusively the MCP server; the legacy `.app.json`
@@ -344,7 +342,7 @@ Before any portal update, at least the following evidence is required:
 14. The historical 1.0.0 review video remains reachable without login and
     byte-identical at
     `https://skillpilot.com/api/public/openai/review/skillpilot-coach-v1/1.0.0/sha256-20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb.mp4`.
-    It is not behavioral acceptance for the new 1.1.2 candidate. Before any
+    It is not behavioral acceptance for the current candidate. Before any
     resubmission, a matching current recording must be created separately,
     verified, and served under its own content-addressed URL; file size,
     SHA-256, `video/mp4`, byte-range retrieval, and OpenAI origin/CORS

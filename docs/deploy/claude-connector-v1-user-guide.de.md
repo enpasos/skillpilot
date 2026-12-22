@@ -4,23 +4,29 @@ SkillPilot verbindet deinen persönlichen Lernpfad mit Claude. Deine dauerhafte
 SkillPilot-ID bleibt dabei vollständig in SkillPilot. Claude erhält weder eine
 ID-Datei noch ihr Passwort.
 
-> **Stand:** Claude v1 wird noch für die öffentliche Veröffentlichung
-> vorbereitet. Nach der Freigabe ist das öffentliche SkillPilot-Plugin das
-> bevorzugte vollständige Paket für berechtigte Nutzerinnen und Nutzer der
-> bezahlten Claude-Angebote im Web-Chat.
+> **Zwei Wege zum Plugin:**
+>
+> - **Beta-Version (heute verfügbar):** über den SkillPilot-Marketplace. Ändert
+>   sich das Plugin, holt Claude die neue Version über den Marketplace
+>   automatisch.
+> - **Produktivversion (in Vorbereitung):** über das öffentliche Verzeichnis von
+>   Claude. Dafür fehlt noch die Freigabe des SkillPilot-Konnektors durch
+>   Anthropic.
+>
+> Diese Anleitung beschreibt die Beta-Version.
 
-## Einmal installieren
+## Beta-Version einmal installieren
 
-1. Öffne mit einem berechtigten bezahlten Claude-Konto **Plugins** und
-   installiere oder aktiviere **SkillPilot Coach**. Bietet Claude es dort noch
-   nicht an, lade die Plugin-Datei von der
+1. Öffne mit einem berechtigten bezahlten Claude-Konto in Claude Web
+   **Einstellungen → Plugins** und wähle **Hinzufügen → Marketplace hinzufügen →
+   Aus einem Repository hinzufügen**. Füge
+   `https://github.com/enpasos/skillpilot-claude-marketplace` ein, lass
+   **Automatisch synchronisieren** eingeschaltet und wähle **Synchronisieren**.
+   Füge dann unter **Entdecken** das Plugin **SkillPilot Coach** hinzu. Den Weg
+   mit Bildern zeigt der [Schnellstart](../quickstart/story.de.md). Bietet der
+   Marketplace das Plugin nicht an, lade die Plugin-Datei von der
    [SkillPilot-Plugin-Seite](https://skillpilot.com/plugins#claude-plugin) und
-   füge sie über **Hinzufügen → Plugin hochladen** hinzu. Bis Version 1.1.16
-   hieß das Plugin **SkillPilot Coach v1**. Claude aktualisiert dieses ältere
-   Plugin nicht auf den neuen Namen, und es erreicht SkillPilot nicht mehr.
-   Entferne es erst, wenn du **SkillPilot Coach** vor dir hast: in Claude
-   angeboten oder als heruntergeladene Datei. Der Lernfortschritt bleibt
-   erhalten.
+   füge sie über **Hinzufügen → Plugin hochladen** hinzu.
 2. Öffne im Plugin den Bereich **Konnektoren** und verbinde den enthaltenen
    Konnektor **SkillPilot**. Claude zeigt dabei unter Umständen einen Dialog
    **Add custom connector**, in dem der Name `skillpilot` und die Adresse
@@ -115,8 +121,7 @@ Toolnamen oder Zustandsversionen nicht in normale Lernantworten mischen.
 ## Wenn etwas nicht funktioniert
 
 - **SkillPilot wird nicht gefunden:** Prüfe, ob SkillPilot Coach aktiviert
-  und der darin enthaltene Konnektor verbunden ist und ob daneben kein älteres
-  SkillPilot Coach v1 mehr installiert ist. Prüfe, ob ein veröffentlichter
+  und der darin enthaltene Konnektor verbunden ist. Prüfe, ob ein veröffentlichter
   Directory-Eintrag exakt dieselbe SkillPilot-MCP-URL verwendet, und entferne
   nur einen zusätzlich manuell angelegten benutzerdefinierten Konnektor für
   dieselbe URL.
