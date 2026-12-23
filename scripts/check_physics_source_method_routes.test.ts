@@ -340,7 +340,8 @@ test('all declared atlas views compile with the real cross-subject goal universe
 // The all-view measurement and its mutations test scope and timing contracts,
 // while the independent K4 markers establish the task's subject adequacy.
 test('reviewed arrow consumer successor retains the exact A2 cohort and rejects unreviewed changes', async () => {
-  const {buildPhysicsArrowConsumerSuccessor, w1ArrowConsumerIds, heP1ArrowConsumerIds} = await import('./physics_arrow_route_validation')
+  const {buildPhysicsArrowConsumerSuccessor, w1ArrowConsumerIds, heP1ArrowConsumerIds, courseArrowConsumerIds} =
+    await import('./physics_arrow_route_validation')
   const ledger = readJson('curricula/DE/Gymnasium/quality/release-model/physik.semantic-kinds.json')
   const result = buildPhysicsArrowConsumerSuccessor(root, landscapes, ledger)
   assert.equal(result.predecessorConsumerGoalIds.length, 24)
@@ -348,7 +349,11 @@ test('reviewed arrow consumer successor retains the exact A2 cohort and rejects 
   // Hessian pilot (1 Dec 2026); they enter together.
   const pilotPresent = heP1ArrowConsumerIds.filter(id => landscapes.some(landscape => landscape.goals.some(goal => goal.id === id)))
   assert([0, heP1ArrowConsumerIds.length].includes(pilotPresent.length))
-  assert.equal(result.consumerGoalIds.length, 28 + pilotPresent.length)
+  // The closing tasks of the course blocks enter one package at a time, each read with its block.
+  const catalogIds = new Set(landscapes.flatMap(landscape => landscape.goals.map(goal => goal.id)))
+  const coursePresent = courseArrowConsumerIds.filter(id => catalogIds.has(id))
+  assert.equal(result.consumerGoalIds.length, 28 + pilotPresent.length + coursePresent.length)
+  assert.deepEqual(result.courseAddedGoalIds ?? [], coursePresent)
   assert.deepEqual(result.addedGoalIds, w1ArrowConsumerIds)
   assert.deepEqual(result.heP1AddedGoalIds, pilotPresent)
   if (pilotPresent.length) {

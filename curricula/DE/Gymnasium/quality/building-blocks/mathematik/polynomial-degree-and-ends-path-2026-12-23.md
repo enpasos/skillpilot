@@ -1,0 +1,20 @@
+Verdict: confirmed
+Edition: sha256:2c37fba4200ec807e205088231136e0b1ecd7e584a0695f1f684ec9155e57d89
+
+Path:
+- Goal 1: polynomial as a sum of powers, degree, leading term and coefficient; example and exercise correct.
+- Goal 2: matching term and graph by zeros plus a further feature; example and exercise correct.
+- Goal 3: end behaviour by factoring out the leading term, limit notation; example and exercise correct.
+- Goal 4: end directions from parity and sign; example and exercise correct.
+- Goal 5: what a graph tells about degree and term, lower bounds by zeros and turns; example and exercise correct.
+- Goal 6: wrong assumptions from a window and from rounding; example and exercise correct.
+
+Closing task:
+- A (reverse question): goals 1 and 4; transfer: choose a parameter that removes the leading term.
+- B: goals 2 and 3; transfer: further zeros from $x^4=242$ and a size comparison for a new term.
+- C: goal 5; transfer: two terms of different degree that meet all data.
+- D (interpretation of a given approach): goals 4 and 6; transfer: agreeing samples against different ends.
+
+Must fix: none.
+
+Should improve: none.

@@ -308,6 +308,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
         cls.path_b_former = released & editions.keys()
         cls.path_b_tasks = {editions.get(task, task) for task in released}
         cls.course_tasks = {row['goalId'] for row in replay['courseTasks']['tasks']}
+        # The tasks of an advanced block belong to the advanced course only.
+        course = read(ROOT / 'scripts/config/canonical-course-mathematik.json')
+        cls.advanced_tasks = {task for block in course['blocks'] if block['level'] == 'L'
+                              for task in [block.get('taskId'), *block.get('practiceIds', [])] if task}
 
     def test_land_replay_keeps_the_published_root_with_warm_live_caches(self):
         root = 'c01b1ce9-a667-4a46-b251-ec33ae602b15'
@@ -1468,8 +1472,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
                               ['58db62d4-458f-5e2d-9ca0-968e09f4944b'])
         # Pin the current witnesses separately from the historical ones.
         # This includes both revised wave paths and the first-use semesters.
+        # In the course without a Land the new closing task on circular motion
+        # extends the path of ten witnesses by one step (23 December 2026).
         self.assertEqual(hashlib.sha256(json.dumps(sorted(live.items()), sort_keys=True).encode()).hexdigest(),
-                         'e57b9674ff45939852b6f78fe10c4b1e9ea144a8873602de2af5eb0132c259d8')
+                         'bcdd9a677cb7bc1e4a1cd22dcb4f45b93254ac6c44979103b4b177a5a8dc03d4')
 
     def test_planar_source_target_keeps_one_earlier_learning_place(self):
         policy = read(ROOT / 'app/scripts/config/math-planar-vector-placements.json')
@@ -3216,7 +3222,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 national_upper = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json',
                                                'de-de-gk.view.json', 'de-de-sekii-gk.view.json')
                 for task in self.path_b_tasks | self.course_tasks:
-                    self.assertEqual(roles.get(task), 'target' if national_upper else None, task)
+                    offered = harmonic if task in self.advanced_tasks else national_upper
+                    self.assertEqual(roles.get(task), 'target' if offered else None, task)
                 self.assertEqual(len(set(self.normalizer.path_closings)), 10)
                 for task in self.normalizer.path_closings:
                     covered = self.normalizer.goals[task]['examData']['coveredGoalIds']

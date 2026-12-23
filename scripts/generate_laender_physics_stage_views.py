@@ -15,6 +15,7 @@ import re
 from functools import cache
 from pathlib import Path
 
+from canonical_school_course import project
 import generate_hessen_physics_stage_views as graph
 from generate_physics_arrow_places import apply_arrow_places, with_arrow_places
 from generate_physics_force_places import apply_force_places, complete_force_authoring, with_clean_force_input
@@ -2269,6 +2270,14 @@ def reviewed_spectrum_layout(view, previous):
     return result
 
 
+def write_national_course():
+    """Compile the course without a Land from its configuration. The replay below starts from these views."""
+    for path in sorted(DIRECTORY.glob("*.view.json")):
+        view = json.loads(path.read_text())
+        if not view["scope"].get("jurisdiction"):
+            path.write_text(json.dumps(project(view), ensure_ascii=False, indent=2) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -2277,6 +2286,8 @@ def main():
     parser.add_argument("--jurisdiction", choices=["ALL", "DE", "BW", "BY", "BB", "BE", "HB", "HH", "HE", "MV", "NI", "NW", "RP", "SL", "SN", "ST", "SH", "TH"], default="ALL")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    if args.write and args.jurisdiction in ("ALL", "DE"):
+        write_national_course()
     projection = graph.CircuitProjection(graph.GOALS, graph.role_atoms)
     with projection.source_graph(graph.GOALS, graph.prerequisites):
         plans, report = source_plans(args, projection)

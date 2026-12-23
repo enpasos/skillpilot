@@ -1,0 +1,7 @@
+Verdict: confirmed (at or above)
+Edition: sha256:91e46c474bd9244601562c1a028007455a7d8e79503d65cfa6c547c296422549
+Real tasks compared: 2018 grundlegend, hilfsmittelfrei (part A), Analysis 1_2 b; 2023 grundlegend, part A, Analysis 2 a; 2023 grundlegend, part B (MMS), Analysis MMS_1 1a. No basic-level part on domain/range of a root function found (root signs are lost in the text extracts; 2024 part A Analysis 2_2 uses √x, but on rates of change).
+Comparison: The real parts are short (about 2 BE): state the range of a given shifted/scaled sine or composed or reflected exponential; no justification, one step. The closing task needs an independent approach over several linked steps: build the root graph from an area relation with swapped axes and units (A), work backwards from side lengths to a half-open control interval, with falling direction and reachability (B), judge a given linear reading and justify (C). Reverse question, context and judgement are all present. Demand and amount clearly exceed the real parts; B is demanding for a course start but taught.
+What real tasks demand beyond this: range of sine and exponential terms (trigonometric and exponential blocks); range after reflection (transformation block); average versus local rate on √x (derivative blocks).
+Must fix: none.
+Should improve: The closing task never asks for domain and range of a bare term. Domain goal 1 (excluded value, gap) and range with a gap (goal 2) stay unexamined. Add one short term-only item, for example on √(7−x)+1 or a term with an excluded value, to B or C.

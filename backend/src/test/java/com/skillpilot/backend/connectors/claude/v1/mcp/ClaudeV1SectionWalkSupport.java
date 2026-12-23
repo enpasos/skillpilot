@@ -105,6 +105,12 @@ abstract class ClaudeV1SectionWalkSupport {
 
     static final String TANGENT = "bf8517a9-142b-5789-826a-767f3b277998";
     static final String TANGENT_EXAM = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de";
+    // The course without a Land ends three blocks of this section with a task of their own. It follows the
+    // individual check of the same block, which the reviewed walk already contains.
+    static final Map<String, String> NATIONAL_CLOSINGS = Map.of(
+            "74cc92a7-129c-5ba0-a4cc-96d89b68b458", "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+            "092df3f3-a556-547b-a9cc-3c50e9bbedc2", "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
+            TANGENT_EXAM, "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea");
     private static final String NATIONAL_MEASUREMENT = "71774e62-0942-5c6c-b518-121a0e797c4a";
     private static final String NATIONAL_AREA = "f8e48cda-0bc0-51a9-877f-1602136eb95c";
     private static final String NATIONAL_TANGENT = "8eafd1ce-aec4-5942-bf1f-f0a8a89a31be";
@@ -185,8 +191,8 @@ abstract class ClaudeV1SectionWalkSupport {
         for (String id : placedUnder(unit)) assertThat(openingMastery.getOrDefault(id, 0.0)).as(id).isZero();
         assertThat(openingMastery.getOrDefault(TANGENT, 0.0)).isZero();
         assertThat(openingMastery.getOrDefault(ACCELERATION, 0.0)).isZero();
-        assertThat(placedUnder(speed)).containsExactlyInAnyOrderElementsOf(
-                preparation ? Set.of(ACCELERATION) : Set.of(TANGENT, TANGENT_EXAM));
+        assertThat(placedUnder(speed)).containsExactlyInAnyOrderElementsOf(preparation ? Set.of(ACCELERATION)
+                : national ? Set.of(TANGENT, TANGENT_EXAM, NATIONAL_CLOSINGS.get(TANGENT_EXAM)) : Set.of(TANGENT, TANGENT_EXAM));
         assertThat(placedUnder(speed, true)).contains(TANGENT);
         Object projection = projection();
         Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
@@ -282,8 +288,9 @@ abstract class ClaudeV1SectionWalkSupport {
         // individual exam as well. Keep the four independent attempts in the historical trace.
         JsonNode closed = assessTangent(autoPilot, speed);
         var earned = learnerService.getMastery(learnerId);
-        assertThat(placedUnder(unit)).hasSize(10).allSatisfy(id -> assertThat(earned).containsEntry(id, 1.0));
-        int total = 10 + (national ? suppliedPreparations(unit) : 0);
+        int own = national ? 10 + NATIONAL_CLOSINGS.size() : 10;
+        assertThat(placedUnder(unit)).hasSize(own).allSatisfy(id -> assertThat(earned).containsEntry(id, 1.0));
+        int total = own + (national ? suppliedPreparations(unit) : 0);
         assertThat(closed.at("/progress/totalGoals").asInt(-1)).isEqualTo(total);
         assertThat(closed.at("/progress/masteredGoals").asInt(-1)).isEqualTo(total);
         assertThat(closed.at("/cardStep/dueCards").asInt(-1)).isZero();
@@ -402,9 +409,13 @@ abstract class ClaudeV1SectionWalkSupport {
         checkCards(ready, reviewed, CART_CARDS.size());
         motionTrace.add(Map.of("step", "cards", "checked", reviewed.stream().sorted().toList()));
         newChat();
+        boolean national = individualSection != null && "DE".equals(individualSection.jurisdiction());
         if (individualSection != null) {
             var parent = context();
-            assertThat(chooseGoal(parent, autoPilot)).isEqualTo(MOTION_CLOSING);
+            // Without AutoPilot the course without a Land offers the closing task of the block before the joint task.
+            assertThat(chooseGoal(parent, autoPilot))
+                    .isEqualTo(national && !autoPilot ? NATIONAL_CLOSINGS.get(TANGENT_EXAM) : MOTION_CLOSING);
+            if (!autoPilot) assertThat(frontierIds(parent)).contains(MOTION_CLOSING);
             assertThat(frontierIds(parent)).doesNotContain(TANGENT_EXAM);
             assertThat(descend(chain(individualSection))).isTrue();
         }
@@ -416,6 +427,7 @@ abstract class ClaudeV1SectionWalkSupport {
         JsonNode retry = retryMotionAssessment(exam, TANGENT_EXAM);
         passMotionAssessment(retry, TANGENT_EXAM, 6);
         newChat();
+        if (national) passNationalClosing(TANGENT_EXAM, autoPilot, reviewed, Set.of(TANGENT_CARD));
         var earned = learnerService.getMastery(learnerId);
         assertThat(earned).containsEntry(TANGENT_EXAM, 1.0);
         assertThat(earned.getOrDefault(MOTION_CLOSING, 0.0)).isZero();
@@ -423,8 +435,8 @@ abstract class ClaudeV1SectionWalkSupport {
         assertThat(frontierIds(finished)).doesNotContain(MOTION_CLOSING);
         assertThat(finished.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
         if (individualSection == null) return finished;
-        assertThat(finished.at("/progress/totalGoals").asInt(-1)).isEqualTo(2);
-        assertThat(finished.at("/progress/masteredGoals").asInt(-1)).isEqualTo(2);
+        assertThat(finished.at("/progress/totalGoals").asInt(-1)).isEqualTo(national ? 3 : 2);
+        assertThat(finished.at("/progress/masteredGoals").asInt(-1)).isEqualTo(national ? 3 : 2);
         // Only the complete parent requires the joint task. Return to it through the chat.
         var path = chain(individualSection);
         assertThat(descend(path.subList(0, path.size() - 1))).isTrue();
@@ -658,8 +670,9 @@ abstract class ClaudeV1SectionWalkSupport {
         int supplied = national ? suppliedPreparations(walk) : 0;
         int sectionStart = 0;
         if (national) {
-            assertThat(own).contains(TANGENT, TANGENT_EXAM, MOTION_CLOSING);
+            assertThat(own).contains(TANGENT, TANGENT_EXAM, MOTION_CLOSING).containsAll(NATIONAL_CLOSINGS.values());
             own.removeAll(Set.of(TANGENT, TANGENT_EXAM, MOTION_CLOSING));
+            own.removeAll(NATIONAL_CLOSINGS.values());
         }
         assertThat(own).hasSize(expected.size()).contains(walk.opening());
         Set<String> reviewed = new LinkedHashSet<>();
@@ -667,8 +680,8 @@ abstract class ClaudeV1SectionWalkSupport {
             if (national && (step == 1 || step == 5)) {
                 if (step == 5) {
                     var first = context();
-                    assertThat(first.at("/progress/masteredGoals").asInt(-1)).isEqualTo(supplied + 4);
-                    assertThat(first.at("/progress/totalGoals").asInt(-1)).isEqualTo(supplied + 4);
+                    assertThat(first.at("/progress/masteredGoals").asInt(-1)).isEqualTo(supplied + 5);
+                    assertThat(first.at("/progress/totalGoals").asInt(-1)).isEqualTo(supplied + 5);
                     checkCards(first, Set.of(DIAGRAM_CARD, "physics_e_cov_008"), 0);
                 }
                 String chapter = step == 1 ? NATIONAL_MEASUREMENT : NATIONAL_AREA;
@@ -725,6 +738,7 @@ abstract class ClaudeV1SectionWalkSupport {
                 motionTrace.add(Map.of("step", "resume", "goal", activeId(back)));
                 if (retryAssessments) back = retryMotionAssessment(back, id);
                 passMotionAssessment(back, id, 10);
+                if (national) passNationalClosing(id, autoPilot, reviewed, cards);
             }
         }
         JsonNode ready = practiseDueCards(context(), reviewed, cards);
@@ -737,12 +751,35 @@ abstract class ClaudeV1SectionWalkSupport {
         motionTrace.add(Map.of("step", "cards", "checked", reviewed.stream().sorted().toList()));
         newChat();
         JsonNode end = context();
-        int total = national ? supplied + 2 : own.size() + completedPreparations(walk, expected.size(), autoPilot);
+        int total = national ? supplied + 3 : own.size() + completedPreparations(walk, expected.size(), autoPilot);
         assertThat(end.at("/progress/totalGoals").asInt(-1)).isEqualTo(total);
         assertThat(end.at("/progress/masteredGoals").asInt(-1)).isEqualTo(total);
         assertThat(end.at("/cardStep/dueCards").asInt(-1)).isZero();
         assertThat(end.at("/cardStep/boxCards").asInt(-1)).isZero();
         assertThat(end.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
+    }
+
+    // The reviewed trace ends with the individual checks. The closing task of the block is therefore
+    // walked here and stays out of the trace.
+    private void passNationalClosing(String check, boolean autoPilot, Set<String> reviewed, Set<String> cards)
+            throws Exception {
+        String id = NATIONAL_CLOSINGS.get(check);
+        if (id == null) return;
+        JsonNode offer = practiseDueCards(context(), reviewed, cards);
+        assertThat(chooseGoal(offer, autoPilot)).isEqualTo(id);
+        passBlockClosing(offer, id);
+    }
+
+    void passBlockClosing(JsonNode offer, String id) throws Exception {
+        JsonNode attempt = activate(offer, id);
+        assertThat(attempt.at("/activeGoal/examData/task").asText()).isNotBlank();
+        JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
+        assertThat(evaluation.at("/scoring/passingPoints").asDouble()).isEqualTo(10);
+        assertThat(evaluation.at("/scoring/maxPoints").asDouble()).isEqualTo(12);
+        write(ClaudeV1Contract.TOOL_SET_MASTERY, attempt, Map.of("goalId", id, "earnedPoints", 10,
+                "evaluationCapability", evaluation.required("evaluationCapability").asText()));
+        assertThat(learnerService.getMastery(learnerId)).containsEntry(id, 1.0);
+        newChat();
     }
 
     void passMotionAssessment(JsonNode attempt, String id, int points) throws Exception {

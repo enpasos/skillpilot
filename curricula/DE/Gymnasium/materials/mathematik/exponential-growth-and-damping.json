@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c",
+      "de": {
+        "title": "Wo ändert sich die Ladeleistung am schnellsten?",
+        "prompt": "Beim kabellosen Laden bezeichnet $x$ auf der waagerechten Achse den seitlichen Versatz zweier Spulen in Millimetern, positiv nach rechts. Wenn die Spulen genau übereinanderliegen, ist der Versatz null. Im idealisierten Modell beträgt die übertragene Leistung in Watt $E(x)=45e^{-x^2/18}$. Beschreibe den Graphen von links nach rechts. Bestimme seine Achsenschnittpunkte, Extrempunkte und Wendepunkte und begründe sein Verhalten an beiden Enden. Bei welchen beiden Versätzen nimmt die Leistung am schnellsten zu bzw. ab? Wie weit liegen diese Stellen auseinander? Bedeutet eine negative Steigung dort eine negative Leistung? Begründe.",
+        "hint": "Welche Steigung hat der Exponent? Klammere nach dem zweiten Ableiten den positiven Exponentialfaktor aus. Wo hat die erste Ableitung selbst ein Maximum oder Minimum?",
+        "solution": "Die innere Steigung ist $-x/9$. Damit gilt $E'(x)=-5xe^{-x^2/18}$ und $E''(x)=5(x^2/9-1)e^{-x^2/18}$. Die Ladeleistung ist überall positiv. Der einzige Achsenschnittpunkt $(0\\mid45)$ ist zugleich der Hochpunkt: Links davon ist die erste Ableitung positiv, rechts negativ. Einen Tiefpunkt gibt es nicht. Die zweite Ableitung ist außerhalb des Intervalls $[-3,3]$ positiv und innen negativ. Die Wendepunkte sind $(-3\\mid45e^{-1/2})$ und $(3\\mid45e^{-1/2})$, beide auf der Höhe $45e^{-1/2}\\approx27{,}29$. Die Steigung hat links ihren größten, rechts ihren kleinsten Wert. Der Abschnitt zwischen diesen Stellen ist $6\\,\\mathrm{mm}$ breit. Für große Abstände in beiden Richtungen geht der Exponent gegen minus unendlich. Die Leistung nähert sich von oben null und fällt schließlich unter jede feste positive Messschwelle. Die negative Steigung rechts bedeutet abnehmende, weiterhin positive Ladeleistung.",
+        "evidenceCriteria": [
+          "Die Achsenschnittpunkte und Extrempunkte folgen aus Positivität und Vorzeichen der ersten Ableitung.",
+          "Die zweite Ableitung und ihre Vorzeichenwechsel erklären die Wendepunkte, die stärkste Zu- und Abnahme und den Abstand dazwischen.",
+          "Der Verlauf an beiden Enden und die Bedeutung einer negativen Steigung sind am Term erklärt."
+        ]
+      },
+      "en": {
+        "title": "Where does charging power change fastest?",
+        "prompt": "In wireless charging, the horizontal axis measures the sideways offset $x$ of two coils in millimetres, positive to the right. Zero offset means the coils are aligned. In an idealised model the transferred power in watts is $E(x)=45e^{-x^2/18}$. Describe the graph from left to right. Find its axis intercepts, extrema and inflection points and justify its behaviour at both ends. At which offsets does power increase fastest and decrease fastest? How far apart are these positions? Does a negative slope there mean negative power? Explain.",
+        "hint": "What is the slope of the exponent? After differentiating twice, take out the positive exponential factor. Where does the first derivative itself have a maximum or a minimum?",
+        "solution": "The inner slope is $-x/9$. This gives $E'(x)=-5xe^{-x^2/18}$ and $E''(x)=5(x^2/9-1)e^{-x^2/18}$. The charging power is positive everywhere. The only axis intercept $(0,45)$ is also the maximum: the first derivative is positive on the left and negative on the right. There is no minimum. The second derivative is positive outside $[-3,3]$ and negative inside. The inflection points are $(-3,45e^{-1/2})$ and $(3,45e^{-1/2})$, both at height $45e^{-1/2}\\approx27.29$. The slope takes its largest value on the left and its smallest on the right. The interval between these positions is $6\\,\\mathrm{mm}$ wide. At large displacements in either direction the exponent tends to negative infinity. The power approaches zero from above and eventually falls below any fixed positive measurement threshold. The negative slope on the right means the power decreases while remaining positive.",
+        "evidenceCriteria": [
+          "Use positivity and the sign of the first derivative to establish the intercepts and extrema.",
+          "Use the second derivative and its sign changes to identify the inflection points, the fastest rise and fall, and their separation.",
+          "Use the expression to explain the behaviour at both ends and the meaning of a negative slope."
+        ]
+      }
+    }
+  ]
+}

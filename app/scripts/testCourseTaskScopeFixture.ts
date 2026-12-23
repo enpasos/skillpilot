@@ -123,8 +123,8 @@ assert.equal(viewsRead, 3)
 const lightDetection = '2b778a39-b404-55d4-a242-6e7db3c693d2'
 const photonModel = '22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'
 for (const [subjectName, counts] of [
-  ['mathematik', { GK: 6, LK: 0 }],
-  ['physik', { GK: 4, LK: 9 }],
+  ['mathematik', { GK: 3, LK: 0 }],
+  ['physik', { GK: 3, LK: 9 }],
 ] as const) {
   const catalog = read(`curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_${subjectName.toUpperCase()}.de.json`) as SkillLandscape
   const { blocks } = read(`scripts/config/canonical-course-${subjectName}.json`) as {

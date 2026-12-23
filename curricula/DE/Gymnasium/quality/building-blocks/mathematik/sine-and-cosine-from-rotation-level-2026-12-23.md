@@ -1,0 +1,7 @@
+Verdict: confirmed (at or above)
+Edition: sha256:ecdda41330ca16f17833afaa363d9f09d932074baae4cd33fbf3c4262fdf4f2a
+Real tasks compared: IQB pool, all grundlegend: 2023 part B WTR Analysis 2, 2c (values of a sine temperature model and how often each occurs) and 2d (judge a claim on the rising period, sine versus cubic); 2021 part A (no aids) Analysis 1_3, b (term after stretching and shifting a sine graph); 2022 part B WTR Analysis 1, 1g (fit a·sin(bx) from two conditions).
+Comparison: The closing task gives no method, links more steps, and asks to judge two claims (A) and to reconstruct a term from motion (B). This exceeds 2021 1_3b and matches or exceeds 2022 1g. D locates crossings and inflections, comparable to 2023 2c and the sine half of 2d. B and C link more than the real parts, but are not clearly beyond basic level here.
+What real tasks demand beyond this: stating all attained values with their multiplicities (this block; only crossings in D); stretch-factor wording (block ff177394, E1); slopes and tangents of sine graphs (4ab786bc, E2; 02d73c26, Q1 G); integrals of sine terms (9a8f56eb, Q2 G); comparing sine and polynomial models (b0caf04f, Q1 G). General trigonometric equations are in 155c3fcf (Q1 G).
+Must fix: none.
+Should improve: Let one part ask for the value range and how often one height occurs per period. Say once in goal 4 that stretching by factor k in x-direction divides b by k.

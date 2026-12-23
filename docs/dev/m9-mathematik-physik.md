@@ -78,6 +78,30 @@ Jede Lieferung endet mit Links zum Ansehen. Nach Q3 und nach der Klasse 10 folge
 
 **Nach dem Probelauf entscheiden wir neu.** Braucht ein Baustein mehr als das Doppelte des geschätzten Aufwands, ändern wir das Verfahren, bevor wir es auf 498 Bausteine anwenden. Ein Datum nennen wir erst mit gemessenem Tempo.
 
+### Ein Paket einbauen
+
+Lektionen, Übungen, Aufgaben, unverzichtbare Leistungen und die große Frage in beiden Sprachen entstehen in einem Ordner außerhalb des Repositories. Der Einbau läuft in dieser Reihenfolge und lässt sich nach einer Korrektur wiederholen.
+
+1. **Einbauen.** `python3 -B scripts/integrate_building_block_package.py --subject physik --package <Ordner> --date <Datum>` legt die Dateien ab, trägt sie in die Register ein und gibt jedem Baustein seine Abschlussaufgabe. Vorher schreibt `npm --prefix app run report:applicability` den Geltungsbereich jedes Ziels, denn die Aufgabe gilt genau dort, wo alle ihre Voraussetzungen gelten.
+2. **Voraussetzungen prüfen.** `npx tsx scripts/auditTransitiveMinimality.ts --check` läuft vor der Lesung. Eine Aufgabe nennt unter `requires` nur Ziele, die kein anderes ihrer Ziele schon voraussetzt. Unter `coveredGoalIds` stehen alle Ziele des Bausteins. Eine einzige überflüssige Voraussetzung senkt das ganze Fach auf M0.
+3. **Lesen lassen.** Geänderte Karten stehen vor der Lesung im Stapel, weil die Fassung des Bausteins sie einschließt. `schoolBuildingBlockPacket.ts` schreibt die Lesepakete. Der Auftrag nennt je Baustein die gelesene Fassung (`contentSha256`). Nach einer Korrektur bekommen dieselben Leser nur den Unterschied.
+4. **Nachweise eintragen.** `recordBuildingBlockEvidence.ts` bindet Weg, Niveau und Abnahme an die Fassung.
+5. **Abgeleitete Dateien erneuern**, siehe Tabelle. Bringt ein Paket beide Fächer mit, kommt die Mathematik zuerst, weil die Physiksichten ihre Ziele als Vorbereitung lesen.
+6. **Reifestand vergleichen.** `docs/qa-ci/status/curriculum-quality-status.json` darf gegenüber `main` in keinem Fach sinken.
+
+| Mathematik | Physik |
+| --- | --- |
+| `app/scripts/renewMathCourseBindings.ts --goal <Aufgabe> --write` | `scripts/generate_laender_physics_stage_views.py --write --jurisdiction DE` |
+| `scripts/normalize_mathematics_stage_views.py --write` | `app/scripts/registerPhysicsCourseTasks.ts --folder <Nachweisordner>` |
+| `scripts/generate_curriculum_package_v13_contracts.py` und `…_v15_contracts.py` | bei geänderten Karten das gültige Kartenprotokoll (`voraussetzungen/physik/recall-and-atomicity/M.current.config.json`) |
+| `scripts/renew_math_package_digest.sh` | `app/scripts/testMotionLearningFlow.ts --write` |
+
+Danach folgen für beide Fächer `reportGoalSourceRationaleCoverage.ts`, `reportGoalVisualizationRolloutStatus.ts` (Physik mit `--subject=physik`), die Zielzahl in `docs/legal/ai-transparency-inventory.json`, `generateSchoolBuildingBlockStatus.ts --write` und zuletzt `generateCurriculumQualityStatus.ts`.
+
+**Die Abnahme des Bausteins ist die unabhängige Prüfung seiner Aufgabe.** Eine neue Physikaufgabe braucht deshalb keinen eigenen Prüfordner mehr. Ohne bestätigte Abnahme weist `testPhysicsAssessmentProjection.ts` sie zurück. Derselbe Test verlangt in beiden Sprachen dieselben Formeln, auch dieselben Formelzeichen.
+
+**Worauf die Leser achten sollen**, haben die ersten Pakete gezeigt. Aufgabe und Bewertung müssen dasselbe verlangen. Eine sonst richtige Antwort mit der typischen Fehlvorstellung darf nicht bestehen. Jeder Rechenweg der Aufgabe kommt vorher in einer Lektion oder Übung vor. Kein Teil der Aufgabe ist ein Beispiel mit anderen Zahlen.
+
 ### Nach einer Änderung an Aufgaben oder Texten
 
 Diese Werkzeuge erneuern nur, was die geänderten Ziele betrifft. Vorher müssen die geänderten Texte unabhängig gelesen sein.

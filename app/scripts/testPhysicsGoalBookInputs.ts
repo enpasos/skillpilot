@@ -2629,16 +2629,18 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
   // Undo the course additions on this local copy before replaying Path A.
   assert(registry.goalExercises)
-  // Lessons grow with every block. They are teaching texts and touch no planning release or exercise.
+  // Lessons and the exercises beside them grow with every block. They are teaching texts and touch no planning release.
   assert(registry.goalLessons?.every(path => /^DE\/Gymnasium\/materials\/(?:mathematik|physics)\/lessons\/[a-z0-9-]+\.json$/u.test(path)))
+  const besideLessons = new Set(registry.goalLessons.map(path => path.replace('/lessons/', '/')))
+  besideLessons.delete('DE/Gymnasium/materials/mathematik/winnings-and-success-counts.json')
+  registry.goalExercises = registry.goalExercises.filter(path => !besideLessons.has(path))
   delete registry.goalLessons
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
     '132fc747820ff674c927678925137f7657ad7ff9ee19ba093984c4f32e705428')
   assert.equal(registry.goalExercises.pop(), 'DE/Gymnasium/materials/mathematik/winnings-and-success-counts.json')
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
     '96f96c63e6f948f630dbc538a02447d492613bce29cd55166cec3133700b9ebb')
-  const courseExercises = registry.goalExercises.splice(-physicsHistory.assessments.length)
-  assert.equal(courseExercises.length, 33)
+  const courseExercises = registry.goalExercises.splice(-33)
   assert(courseExercises.every(path => path.startsWith('DE/Gymnasium/materials/physics/')))
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
     'b87237f33dca2e309255735dae1183483e6108a3b6b8ce79dda53d3d615fe4b7')
@@ -4272,8 +4274,10 @@ const physicsCourse = readJson<{
   practice: Array<{ profiles: string[]; taskIds: string[] }>
 }>('scripts/config/canonical-course-physik.json')
 const courseLevels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX' }
-const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, level }) =>
-  taskId && COURSE_ASSESSMENT_IDS.has(taskId) ? [{ taskId, level }] : [])
+// A task that a new edition has replaced stays with its block as an exercise.
+const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, practiceIds, level }) =>
+  [...(taskId ? [taskId] : []), ...(practiceIds ?? [])]
+    .filter(id => COURSE_ASSESSMENT_IDS.has(id)).map(id => ({ taskId: id, level })))
 assert.equal(addedCourseTasks.length, COURSE_ASSESSMENT_IDS.size)
 assert.deepEqual(new Set(addedCourseTasks.map(row => row.taskId)), COURSE_ASSESSMENT_IDS)
 const livePhysicsProfiles = new Set<string>()
@@ -6933,6 +6937,13 @@ const additionalExclusions = addedCourseTasks.reduce((count, { taskId, level }) 
   const exposures = ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level))
   return count + scopes.length * exposures.length
 }, 0)
+// "Fortschreitende ebene Transversalwellen und Momentanbilder beschreiben" is an
+// LK goal by its tag. Its block moved to the LK, so the national GK no longer
+// exposes it to any of the stage authorities.
+const movedToAdvancedBlocks = ['158e1c19-7ccb-4c8c-931c-b685951ab161']
+for (const goalId of movedToAdvancedBlocks) {
+  assert.equal(physicsCourse.blocks.find(({ goalIds }) => goalIds.includes(goalId))?.level, 'L', goalId)
+}
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
@@ -6947,7 +6958,8 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interferen
   const tagControl = control === 'interference' || control === 'both'
   const extraExclusions = control === 'noMv' ? 3 : control === 'both' ? 16 : 0
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
-    [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions,
+    [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions
+      - lowerAuthorities.length * movedToAdvancedBlocks.length,
     [selected]: metrics[selected] + 945,
     [imported]: metrics[imported] + 53,
     [preparations]: metrics[preparations] + 26,

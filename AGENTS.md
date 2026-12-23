@@ -315,6 +315,12 @@ Rules for every agent that adds or changes comics:
   question with its answer, the way on. What machines need goes into the head
   (JSON-LD `LearningResource`, `hreflang`, licence, Open Graph) and into the
   files (XMP), not onto the page.
+- **A trail leads up.** The Product Owner asked for breadcrumbs that explain
+  themselves (23 December 2026), because nothing led up from an overview. Every
+  page below the collection shows its way above the title, for example "Idea
+  comics › Linear Algebra › (the unit's title) › Comic 1 of 7". Each name is
+  the heading of the page it leads to, never a unit code. The page itself
+  stands last without a link, and no link leads to the page it stands on.
 - **The sheet pulls.** Page 1 is the comic and the invitation with the QR code
   that resolves Pilot's closing question; page 2 holds the notes for teachers.
   All content lies inside the area A4 and US Letter share.

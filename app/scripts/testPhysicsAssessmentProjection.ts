@@ -23,7 +23,7 @@ import { buildApplicabilityCompilation } from './applicabilityCompiler'
 import { fingerprintCurrentCurriculumDocument, loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
 import { collectRenderedAtomicGoalIdsFromCompositionView, evaluateRouteProfile, createRouteProfiles } from './generateCurriculumQualityStatus'
 import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
-import { checkPhysicsAssessmentReleases } from './lib/authoredAssessmentReview'
+import { checkPhysicsAssessmentReleases, physicsBlockRecords } from './lib/authoredAssessmentReview'
 import { PHYSICS_ASSESSMENT_REPLAY_PATH, PHYSICS_COURSE_PATH } from './lib/physicsQaStageTargets'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
@@ -729,8 +729,11 @@ const coursePlans = readRepoJson(PHYSICS_COURSE_PATH) as {
   folders: Record<string, Array<{ id: string; closingTaskId?: string }>>
   practice: Array<{ profiles: string[]; taskIds: string[] }>
 }
-checkPhysicsAssessmentReleases(root, canonicalLandscape, sectionGraph, coursePlans.blocks,
-  readRepoJson(PHYSICS_ASSESSMENT_REPLAY_PATH).assessments)
+const physicsReleases = readRepoJson(PHYSICS_ASSESSMENT_REPLAY_PATH).assessments
+checkPhysicsAssessmentReleases(root, canonicalLandscape, sectionGraph, coursePlans.blocks, physicsReleases)
+const unaccepted = physicsBlockRecords(root).filter(row => row.criterion !== 'acceptance')
+assert.throws(() => checkPhysicsAssessmentReleases(root, canonicalLandscape, sectionGraph, coursePlans.blocks,
+  physicsReleases, unaccepted), /not accepted by an independent reader/)
 
 const nationalProfiles = new Set<string>()
 function checkNationalAssessmentProjection(view: CompositionView) {

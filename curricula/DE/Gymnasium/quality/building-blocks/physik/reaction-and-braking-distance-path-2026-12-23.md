@@ -1,0 +1,14 @@
+Verdict: confirmed
+Edition: sha256:07e1a19089a96045e19d0f37ed59d0c4a9b05a08cd862f1a7fbccfe4939d2251
+Path:
+- Straight-line motion with friction: net force with sign gives the acceleration, mean speed gives braking time and distance, the model ends at rest; example and exercise correct.
+- Road traffic: reaction plus braking distance, limiting speed by bracketing, linear against quadratic scaling, safety gap behind another bike, limits of two measurements; example and exercise correct.
+Closing task:
+- A: goal 1 with prior mean acceleration and Newton 2; transfer: a display that continues the line past rest.
+- B: goal 2; transfer: reverse question for the speed with a clear strip and the braking force from A.
+- C: goal 2; transfer: interpreting a claim about doubled distance and speed.
+- D: goal 2; transfer: two opposing changes of the reserve.
+Must fix: none.
+Should improve:
+- Exercise of goal 2 (noted for later): name the surface in the last question and replace the untaught proportionality symbol.
+- Add a card on the braking distance or its fourfold growth.

@@ -18,6 +18,7 @@ import { buildCurrentArrowWarningSuccessor } from '../../scripts/physics_arrow_a
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 import { projectOutLearningUnits } from './learningUnitLayerProjection'
 import { authoredBlockBindings } from './lib/authoredAssessmentReview'
+import { mathCourseTasks } from './lib/mathCourseTasks'
 import { winningsAndSuccessCounts } from './lib/mathCourseTaskSeries'
 import { renewMathCoursePins, type MathCoursePrerequisiteDelta } from './mathDurationStagePlacementPolicy'
 
@@ -69,7 +70,16 @@ const profiles = ['1.3', '1.5'].map(version =>
   })
 
 const pinPath = 'app/scripts/config/math-course-prerequisite-replay-20261217.json'
-const pins = renewMathCoursePins(projectOutLearningUnits(catalog), read(pinPath) as MathCoursePrerequisiteDelta)
+const delta = read(pinPath) as MathCoursePrerequisiteDelta
+const courseTasks = delta.courseTasks.tasks
+// A closing task that joined the course gets its row here. The replay below checks it like the earlier ones.
+for (const { goalId } of mathCourseTasks) {
+  if (courseTasks.some(row => row.goalId === goalId)) continue
+  const parent = catalog.goals.find(goal => goal.contains?.includes(goalId))
+  if (!parent) throw new Error(`The catalog holds no closing task ${goalId}`)
+  courseTasks.push({ goalId, parentId: parent.id, currentSha256: '' })
+}
+const pins = renewMathCoursePins(projectOutLearningUnits(catalog), delta)
 const { blocks } = read('scripts/config/canonical-course-mathematik.json')
 const series = authoredBlockBindings(root, catalog, blocks, winningsAndSuccessCounts)
 const receiptPath = read('scripts/config/physics-arrow-current-receipts.json').k4CurrentOffer as string

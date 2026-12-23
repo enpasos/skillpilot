@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+      "de": {
+        "title": "Ein Kreuz im Grundriss",
+        "prompt": "Die Geraden $p(t)=(2t\\mid15-t\\mid4+t)$ und $q(s)=(10+s\\mid7+s\\mid15+2s)$ sind im Grundriss als zwei sich kreuzende Striche eingezeichnet. Bestimme ihre Lage im Raum. Begründe, ob du die Lage am Grundriss allein erkennen kannst.",
+        "hint": "Vergleiche erst die Richtungen. Welche Gleichungen erfassen nur die Draufsicht?",
+        "solution": "Die Richtungen sind keine Vielfachen: Die Änderungen in der ersten und zweiten Koordinate haben bei $p$ verschiedene Vorzeichen, bei $q$ gleiche. Die Gleichungen $2t=10+s$ und $15-t=7+s$ liefern $2t-10=8-t$, also $t=6$ und $s=2$. Über derselben Kartenstelle liegen die Höhen $4+6=10$ und $15+4=19$. Damit sind die Geraden windschief. Der Grundriss zeigt die verschiedenen Höhen nicht.",
+        "evidenceCriteria": [
+          "Schließe parallele Richtungen aus und ermittle den einzigen Kandidaten für die Kreuzung.",
+          "Entscheide die Lage anhand der Höhen und erkläre die Grenze der Draufsicht."
+        ]
+      },
+      "en": {
+        "title": "A crossing in plan view",
+        "prompt": "The lines $p(t)=(2t, 15-t, 4+t)$ and $q(s)=(10+s, 7+s, 15+2s)$ cross in plan view. Determine their relationship in space. Explain whether the plan view alone settles the question.",
+        "hint": "First compare directions. Which equations concern only the view from above?",
+        "solution": "The directions are not multiples: the changes in the first two coordinates have opposite signs for $p$ and the same sign for $q$. The equations $2t=10+s$ and $15-t=7+s$ give $2t-10=8-t$, so $t=6$ and $s=2$. Above the same map position the heights are $4+6=10$ and $15+4=19$. The lines are therefore skew. The plan view does not show the difference in height.",
+        "evidenceCriteria": [
+          "Rule out parallel directions and find the only possible crossing.",
+          "Use the heights to classify the lines and explain the limitation of the plan view."
+        ]
+      }
+    },
+    {
+      "goalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+      "de": {
+        "title": "Drei Angaben zu derselben Geraden?",
+        "prompt": "Vergleiche $g(t)=(1+3t\\mid4+t\\mid9-2t)$ mit jeder der drei Geraden $h(u)=(10-6u\\mid7-2u\\mid3+4u)$, $k(v)=(10-6v\\mid7-2v\\mid4+4v)$ und $m(w)=(12-w\\mid1+w\\mid w)$. Bestimme jeweils die Lage. Gibt es genau einen Schnittpunkt, berechne ihn und prüfe ihn an beiden Geraden.",
+        "hint": "Prüfe bei parallelen Richtungen einen Stützpunkt, sonst suche zwei passende Parameter.",
+        "solution": "Die Richtungen von $h$ und $k$ sind jeweils das $-2$-Fache der Richtung von $g$. Der Stützpunkt von $h$ ist $g(3)=(10\\mid7\\mid3)$, also sind beide identisch. Beim Stützpunkt von $k$ erzwingen die ersten Koordinaten ebenfalls $t=3$, doch die Höhe ist dort um eins zu groß. Diese Geraden sind echt parallel. Für $m$ liefern $1+3t=12-w$ und $4+t=1+w$ die Werte $t=2,\\ w=5$. Die Probe ergibt $g(2)=(7\\mid6\\mid5)=m(5)$. Die Richtungen sind keine Vielfachen, also ist der Schnittpunkt eindeutig.",
+        "evidenceCriteria": [
+          "Belege bei beiden parallelen Richtungen, was die Punktprobe ergibt.",
+          "Bestimme den eindeutigen Schnittpunkt und bestätige alle Koordinaten auf beiden Geraden."
+        ]
+      },
+      "en": {
+        "title": "Three records of one line?",
+        "prompt": "Compare $g(t)=(1+3t, 4+t, 9-2t)$ with each of the lines $h(u)=(10-6u, 7-2u, 3+4u)$, $k(v)=(10-6v, 7-2v, 4+4v)$ and $m(w)=(12-w, 1+w,  w)$. Classify each pair. Where there is a unique intersection, calculate the point and check it on both lines.",
+        "hint": "For parallel directions test a base point. Otherwise look for a pair of parameters.",
+        "solution": "The directions of $h$ and $k$ are each $-2$ times the direction of $g$. The base point of $h$ is $g(3)=(10, 7, 3)$, so the two lines coincide. At the base point of $k$ the first coordinates again require $t=3$, but its height is one unit too large. These lines are distinct and parallel. For $m$ the equations $1+3t=12-w$ and $4+t=1+w$ give $t=2,\\ w=5$. The check yields $g(2)=(7, 6, 5)=m(5)$. The directions are not multiples, so the intersection is unique.",
+        "evidenceCriteria": [
+          "Use the point test to distinguish the two cases with parallel directions.",
+          "Find the unique intersection and confirm every coordinate on both lines."
+        ]
+      }
+    },
+    {
+      "goalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+      "de": {
+        "title": "Welche Marke gehört zu welcher Ebene?",
+        "prompt": "Für eine Gerade gilt $K(v)=(15+5v\\mid8-4v\\mid6+2v)$. Bestimme und prüfe ihre Spurpunkte. Wie viele verschiedene Orte würdest du markieren? Erkläre deine Anzahl. Ein gerader Stab beginnt an der Marke am Boden, seine Mitte liegt bei $(6\\mid14\\mid5)$. Wo endet er?",
+        "hint": "Kann eine Marke zu zwei Ebenen gehören? Beim Stab kennst du den Mittelwert und einen Endwert.",
+        "solution": "Für die $xy$-Ebene ergibt $6+2v=0$ den Wert $v=-3$. Es gilt $K(-3)=(0\\mid20\\mid0)$. Damit ist auch $x=0$: Derselbe Punkt gehört zur $yz$-Ebene, und $15+5v=0$ hat nur diese Lösung. Für die $xz$-Ebene liefert $8-4v=0$ den Wert $v=2$ und $K(2)=(25\\mid0\\mid10)$. Das Einsetzen prüft jeweils die Gerade und die Nullkoordinate die Ebene. Es sind zwei verschiedene Orte. Der Stab beginnt bei $(0\\mid20\\mid0)$. Doppelte Mitte minus Anfang ergibt $12-0$, $28-20$ und $10-0$, also das Ende $(12\\mid8\\mid10)$.",
+        "evidenceCriteria": [
+          "Bestimme und prüfe für jede Ebene Parameter und Ort.",
+          "Begründe die Zahl verschiedener Marken durch die gemeinsamen Koordinaten und gewinne das Ende des Stabs aus seiner Mitte."
+        ]
+      },
+      "en": {
+        "title": "Which mark belongs to which plane?",
+        "prompt": "A line is given by $K(v)=(15+5v, 8-4v, 6+2v)$. Find and verify its trace points. How many different positions would you mark? Explain your count. A straight rod starts at the mark on the floor and has its midpoint at $(6, 14, 5)$. Where does it end?",
+        "hint": "Could a single mark belong to two planes? For the rod you know the average and one endpoint value.",
+        "solution": "For the $xy$ plane, $6+2v=0$ gives $v=-3$. Substitution yields $K(-3)=(0, 20, 0)$. This also satisfies $x=0$: the same point belongs to the $yz$ plane, and $15+5v=0$ has no other solution. For the $xz$ plane, $8-4v=0$ gives $v=2$ and $K(2)=(25, 0, 10)$. Substitution checks membership of the line, and the zero coordinate checks membership of the plane. There are two distinct positions. The rod starts at $(0, 20, 0)$. Twice the midpoint minus the start gives $12-0$, $28-20$ and $10-0$, so the end is $(12, 8, 10)$.",
+        "evidenceCriteria": [
+          "Find and check the parameter and position for each plane.",
+          "Use the coordinates to explain how many distinct marks are needed and recover the end of the rod from its midpoint."
+        ]
+      }
+    },
+    {
+      "goalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+      "de": {
+        "title": "Eine fehlende Koordinate",
+        "prompt": "Die Gerade $R(t)=(18-3t\\mid b+t\\mid0)$ soll durch den Ursprung gehen. Bestimme $b$. Beschreibe und begründe ihre Lage zur Bodenebene und zu den Koordinatenachsen: Ist sie zu einer Achse parallel?",
+        "hint": "Welche Koordinaten müssen beim selben Parameter verschwinden?",
+        "solution": "Für $x=0$ braucht man $t=6$. Dann verlangt $b+6=0$ den Wert $b=-6$. Die Probe ist $R(6)=(0\\mid0\\mid0)$. Wegen $z=0$ für jeden Parameter liegt die ganze Gerade in der Bodenebene. Bei jedem Schritt ändern sich zwei Koordinaten, also ist sie zu keiner Achse parallel. Alle drei Achsen trifft sie im Ursprung.",
+        "evidenceCriteria": [
+          "Gewinne die fehlende Koordinate aus einem gemeinsamen Parameter für den Ursprung.",
+          "Begründe die Lage zur Ebene und zu den Achsen mit festen und veränderlichen Koordinaten."
+        ]
+      },
+      "en": {
+        "title": "A missing coordinate",
+        "prompt": "The line $R(t)=(18-3t,  b+t, 0)$ must pass through the origin. Determine $b$. Describe and justify its position relative to the floor plane and the coordinate axes: is it parallel to any axis?",
+        "hint": "Which coordinates must vanish for the same parameter?",
+        "solution": "For $x=0$ we need $t=6$. Then $b+6=0$ requires $b=-6$. The check gives $R(6)=(0, 0, 0)$. Since $z=0$ at every parameter value, the whole line lies in the floor plane. Two coordinates change at every step, so the line is parallel to no axis. It meets all three axes at the origin.",
+        "evidenceCriteria": [
+          "Recover the missing coordinate using one common parameter for the origin.",
+          "Use the fixed and changing coordinates to justify the relationships to the plane and the axes."
+        ]
+      }
+    },
+    {
+      "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "de": {
+        "title": "Ein Fund im Leihregister",
+        "prompt": "Ein Spieleverleih fasst seine ausleihbaren Spiele in der Matrix $S$ zusammen. Die Tabelle zeigt den Bestand.\n\n| Filiale | Kartenspiele | Brettspiele | Figurenspiele |\n| --- | ---: | ---: | ---: |\n| Markt | $47$ | $29$ | $13$ |\n| Park | $31$ | $23$ | $37$ |\n\nGib das Format an. Eine Notiz liest $s_{12}$ als Zahl der Kartenspiele im Park. Berichtige die Notiz: Beschreibe für beide gemeinten Felder Position, Zahl und Bedeutung.",
+        "hint": "Zähle nur Datenfelder und lies zuerst den Zeilenindex.",
+        "solution": "Das Format ist $2\\times3$. In Zeile eins, Spalte zwei steht $s_{12}=29$, die Zahl der Brettspiele am Markt. Die Kartenspiele im Park stehen in Zeile zwei, Spalte eins: $s_{21}=31$.",
+        "evidenceCriteria": [
+          "Gib das Format in der Reihenfolge Zeilen mal Spalten an.",
+          "Verknüpfe beide Positionen mit dem richtigen Wert, der Filiale und der Spielart."
+        ]
+      },
+      "en": {
+        "title": "A loan record",
+        "prompt": "A games library stores this table as matrix $S$.\n\n| Branch | Card games | Board games | Miniature games |\n| --- | ---: | ---: | ---: |\n| Market | $47$ | $29$ | $13$ |\n| Park | $31$ | $23$ | $37$ |\n\nState the dimensions. A note reads $s_{12}$ as the number of card games at Park. Correct the note, giving the position, count and meaning of each of the two entries involved.",
+        "hint": "Count only data cells and read the row index first.",
+        "solution": "The dimensions are $2\\times3$. Row one, column two contains $s_{12}=29$, the number of board games at Market. The card games at Park appear in row two, column one: $s_{21}=31$.",
+        "evidenceCriteria": [
+          "State dimensions as rows by columns.",
+          "Match each position to its count, branch and type of game."
+        ]
+      }
+    },
+    {
+      "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+      "de": {
+        "title": "Das Rezept verkleinern",
+        "prompt": "Für einen Ansatz Seife stehen die Massen zweier Zutaten in Gramm in den Spalten, die beiden Sorten in den Zeilen der Matrix $R$:\n\n$$\nR=\\begin{pmatrix}72&48\\\\96&56\\end{pmatrix}\n$$\n\nFür eine Probe brauchst du je Sorte drei Achtel des Ansatzes. Gib die Probenmatrix an. Erkläre an einer Zutat der zweiten Sorte, wie du deine Umrechnung rückwärts prüfen kannst.",
+        "hint": "Welcher Anteil gilt für jede einzelne Masse?",
+        "solution": "Multipliziere jede Masse mit $3/8$:\n\n$$\n\\tfrac38R=\\begin{pmatrix}27&18\\\\36&21\\end{pmatrix}\n$$\n\nFür die erste Zutat der zweiten Sorte liefert die Rückrechnung $36\\cdot8/3=96$ Gramm. Das stimmt mit dem ursprünglichen Ansatz überein.",
+        "evidenceCriteria": [
+          "Wende den gemeinsamen Faktor in jeder Zeile und Spalte an.",
+          "Belege die Rückrechnung an einer Masse der zweiten Sorte."
+        ]
+      },
+      "en": {
+        "title": "Scaling down a recipe",
+        "prompt": "For one batch of soap, the columns of $R$ give the masses of two ingredients in grams and the rows represent the two varieties:\n\n$$\nR=\\begin{pmatrix}72&48\\\\96&56\\end{pmatrix}\n$$\n\nFor each variety a sample requires three eighths of a batch. Give the sample matrix. Use an ingredient from the second variety to explain how to check your conversion in reverse.",
+        "hint": "What fraction applies to each individual mass?",
+        "solution": "Multiply every mass by $3/8$:\n\n$$\n\\tfrac38R=\\begin{pmatrix}27&18\\\\36&21\\end{pmatrix}\n$$\n\nFor the first ingredient of the second variety, the reverse calculation gives $36\\cdot8/3=96$ grams, as in the original batch.",
+        "evidenceCriteria": [
+          "Apply the common factor in every row and column.",
+          "Demonstrate the reverse check with a mass from the second variety."
+        ]
+      }
+    },
+    {
+      "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+      "de": {
+        "title": "Beim Zählen die Plätze getauscht",
+        "prompt": "Ein Chor zählt die anwesenden Stimmen. Am Montag stehen die Zahlen in $M$, am Freitag in $F$. Beide Matrizen haben die Spalten Sopran und Alt. Die Zeilen von $M$ stehen für Frühgruppe und Spätgruppe, bei $F$ ist es umgekehrt.\n\n$$\nM=\\begin{pmatrix}13&19\\\\17&21\\end{pmatrix},\\qquad F=\\begin{pmatrix}22&18\\\\15&16\\end{pmatrix}\n$$\n\nGib für jede Gruppe und Stimme die Änderung seit Montag und die Summe der beiden Anwesenheitszahlen an. Was sagt ein negativer Eintrag der Änderung hier aus?\n\nBis zum Sommerkonzert sollen die Zahlen in drei gleichen Schritten von $M$ auf\n\n$$\nZ=\\begin{pmatrix}19&16\\\\17&27\\end{pmatrix}\n$$\n\nkommen. Stelle eine Matrixgleichung für die Änderung $X$ bei einem Schritt auf und löse sie.",
+        "hint": "Bringe die Gruppen zuerst in dieselbe Reihenfolge. Wie oft kommt $X$ zu $M$ hinzu?",
+        "solution": "In der Reihenfolge Frühgruppe, Spätgruppe ist der Freitag durch die Matrix $N$ gegeben. Damit erhältst du\n\n$$\nN=\\begin{pmatrix}15&16\\\\22&18\\end{pmatrix},\\quad N-M=\\begin{pmatrix}2&-3\\\\5&-3\\end{pmatrix},\\quad N+M=\\begin{pmatrix}28&35\\\\39&39\\end{pmatrix}.\n$$\n\nEin negativer Eintrag bedeutet, dass am Freitag in dieser Gruppe und Stimme weniger Personen anwesend waren. Die Summe zählt Anwesenheiten, eine Person kann an beiden Tagen mitgezählt sein.\n\nFür das Konzert gilt $M+3X=Z$, also\n\n$$\nX=\\tfrac13(Z-M)=\\tfrac13\\begin{pmatrix}6&-3\\\\0&6\\end{pmatrix}=\\begin{pmatrix}2&-1\\\\0&2\\end{pmatrix}.\n$$",
+        "evidenceCriteria": [
+          "Ordne die Gruppen zu und berechne Änderung und Summe an allen Positionen.",
+          "Deute das Vorzeichen in der Richtung von Montag zu Freitag."
+        ]
+      },
+      "en": {
+        "title": "Counts in a different order",
+        "prompt": "A choir counts the singers present. Monday's counts are in $M$ and Friday's in $F$. Both matrices have columns for soprano and alto. In $M$ the rows are the early and late groups, in that order. In $F$ the order is reversed.\n\n$$\nM=\\begin{pmatrix}13&19\\\\17&21\\end{pmatrix},\\qquad F=\\begin{pmatrix}22&18\\\\15&16\\end{pmatrix}\n$$\n\nFor each group and voice give the change since Monday and the sum of the two attendance counts. What does a negative change mean here?\n\nBy the summer concert the counts are to go from $M$ to\n\n$$\nZ=\\begin{pmatrix}19&16\\\\17&27\\end{pmatrix}\n$$\n\nin three equal steps. Set up a matrix equation for the change $X$ in one step and solve it.",
+        "hint": "Put the groups in the same order first. How many times is $X$ added to $M$?",
+        "solution": "In early-group, late-group order the Friday counts form matrix $N$. This gives\n\n$$\nN=\\begin{pmatrix}15&16\\\\22&18\\end{pmatrix},\\quad N-M=\\begin{pmatrix}2&-3\\\\5&-3\\end{pmatrix},\\quad N+M=\\begin{pmatrix}28&35\\\\39&39\\end{pmatrix}.\n$$\n\nA negative entry means fewer singers attended on Friday in that group and voice. The sum counts attendances, so one singer may be counted on both days.\n\nFor the concert $M+3X=Z$, so\n\n$$\nX=\\tfrac13(Z-M)=\\tfrac13\\begin{pmatrix}6&-3\\\\0&6\\end{pmatrix}=\\begin{pmatrix}2&-1\\\\0&2\\end{pmatrix}.\n$$",
+        "evidenceCriteria": [
+          "Align the groups and calculate the change and total for every position.",
+          "Interpret the sign for the change from Monday to Friday."
+        ]
+      }
+    }
+  ]
+}
