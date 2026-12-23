@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Mathematik · Analysis nach der Textrunde</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Mathematik · Analysis nach der Textrunde</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>9 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Mathematik · Analysis nach der Textrunde, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:math-path-a-context-20261216-v1-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-310b08e1a6d6f1206acb514a" aria-label="Mathematik"><a href="#goal-993a14e8-60f0-5764-9340-b2447a5fa84b"><span class="toc-entry-label">Mathematik</span></a></h2>
+          <span class="toc-entry-meta"><span>9 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-993a14e8-60f0-5764-9340-b2447a5fa84b" data-goal-id="993a14e8-60f0-5764-9340-b2447a5fa84b" data-page-number="1" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-title"><a class="goal-self-link" href="#goal-993a14e8-60f0-5764-9340-b2447a5fa84b">Parameter in Funktionenscharen deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>993a14e8-60f0-5764-9340-b2447a5fa84b</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:6ecb2d24c780eaeea95c6bdb1d3577fdb30fa68e23084de8368de986a4c7bcc6" data-rendered-digest="sha256:efc199699edbf0d90dc7e2e4906adcba5d6eaff5ed77e7a465fb65616363b4f0" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/993a14e8-60f0-5764-9340-b2447a5fa84b/993a14e8-60f0-5764-9340-b2447a5fa84b.m9-20261223.jpg" alt="Drei Koordinatensysteme zeigen die Funktionsschar fₐ(x) = x² + a für a = −1, 0 und 2. Die Scheitel liegen bei S(0|−1), S(0|0) und S(0|2). Bei festem x verschiebt eine Änderung von a die Parabel senkrecht um genau diese Differenz, während ihre Öffnung gleich bleibt.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-description-heading">
+        <p class="section-heading" id="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann erklären, dass jeder feste Parameterwert eine Funktion der Schar auswählt, und qualitativ beschreiben, wie sich eine ausgewählte Grapheneigenschaft ändert, wenn der Parameterwert wechselt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-requires-heading">
+          <p class="section-heading" id="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-reverse-heading">
+          <p class="section-heading" id="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed"><span>Parameter für vorgegebene Nullstellen bestimmen</span><code>5e615e88-25b6-50d5-8f1a-c57e5f9466ed</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-bbef7cf2-90fa-59fa-a115-8b651aab9231" rel="noreferrer noopener"><span>Sinus- und Kosinusfunktionen verstehen</span> <code>bbef7cf2-90fa-59fa-a115-8b651aab9231</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-dd6c5e08-0cc6-53c0-b317-ebaba277c776" rel="noreferrer noopener"><span>Verschiebungen von Funktionsgraphen beschreiben</span> <code>dd6c5e08-0cc6-53c0-b317-ebaba277c776</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-993a14e8-60f0-5764-9340-b2447a5fa84b-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-bfa2351c-735e-56eb-a778-2413aa68db42" rel="noreferrer noopener"><span>Parameterwirkung auf Schargraphen beschreiben</span> <code>bfa2351c-735e-56eb-a778-2413aa68db42</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-e33e75e3-eae5-5a09-862f-d1a11176373f" rel="noreferrer noopener"><span>Transformationsscharen bekannter Funktionsklassen untersuchen</span> <code>e33e75e3-eae5-5a09-862f-d1a11176373f</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-ccfd4e60-5728-568f-adb7-0b932d8e5aac" rel="noreferrer noopener"><span>Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen</span> <code>ccfd4e60-5728-568f-adb7-0b932d8e5aac</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 9</span>
+      <span>Buch-Digest <code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></span>
+      <span>Ziel-Fingerprint <code>sha256:2639f3ce7e48158a202afd61f63ba7c1bff509543881eb4cc5a3665b5324738d</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek2-20261223-v9-book&amp;edition=curricular-atomic-v1&amp;goalId=993a14e8-60f0-5764-9340-b2447a5fa84b&amp;goalFingerprint=sha256%3A2639f3ce7e48158a202afd61f63ba7c1bff509543881eb4cc5a3665b5324738d&amp;pageFingerprint=sha256%3A24a31345f7fbff78313da6e27391fcf5cdb3d870ed2dab3dd65b2a1e4de71696&amp;bookDigest=sha256%3Aeee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed" data-goal-id="5e615e88-25b6-50d5-8f1a-c57e5f9466ed" data-page-number="2" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-title"><a class="goal-self-link" href="#goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed">Parameter für vorgegebene Nullstellen bestimmen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>5e615e88-25b6-50d5-8f1a-c57e5f9466ed</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:7dbcf58e970dadb24e9e94fd944428768667d203e38faeff2c9379d7a6f7676c" data-rendered-digest="sha256:5d47b64db2c430731bda6e3bd5c2e5f3fb122afb2251b477286bcb868e2a853f" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/5e615e88-25b6-50d5-8f1a-c57e5f9466ed/5e615e88-25b6-50d5-8f1a-c57e5f9466ed.jpg" alt="Gegeben ist die Schar fₐ(x) = x² + a mit der vorgegebenen Nullstelle x = 2. Aus der Bedingung fₐ(2) = 0 folgt 4 + a = 0, also a = −4, und die Probe 2² − 4 = 0 bestätigt das. Die Parabel zu x² − 4 schneidet die x-Achse bei −2 und 2 und hat ihren tiefsten Punkt bei y = −4. Die Nullstelle 2 ist rot eingekreist.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-description-heading">
+        <p class="section-heading" id="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Parameterwerte berechnen, für die eine Scharfunktion eine vorgegebene Nullstelle besitzt, und die Lösung algebraisch begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-requires-heading">
+          <p class="section-heading" id="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-993a14e8-60f0-5764-9340-b2447a5fa84b"><span>Parameter in Funktionenscharen deuten</span><code>993a14e8-60f0-5764-9340-b2447a5fa84b</code><span class="reference-page">S. 1</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-reverse-heading">
+          <p class="section-heading" id="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd"><span>Extremstellen parameterabhängig untersuchen</span><code>7feaaebd-cc8d-522b-8b3a-ea22675c65dd</code><span class="reference-page">S. 3</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-9023226b-fc17-412b-807c-2bb45cd551d5" rel="noreferrer noopener"><span>Quadratische Gleichungen lösen</span> <code>9023226b-fc17-412b-807c-2bb45cd551d5</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 9</span>
+      <span>Buch-Digest <code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></span>
+      <span>Ziel-Fingerprint <code>sha256:ef4bb023bd5dc4789c5bf7e234426ab78219218fdff51cd0d05eef2e2e6623f3</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek2-20261223-v9-book&amp;edition=curricular-atomic-v1&amp;goalId=5e615e88-25b6-50d5-8f1a-c57e5f9466ed&amp;goalFingerprint=sha256%3Aef4bb023bd5dc4789c5bf7e234426ab78219218fdff51cd0d05eef2e2e6623f3&amp;pageFingerprint=sha256%3Aa04eab7eaedf9f7df7718f9558d19cc328090ef5c4403d3092aa51f606ac7cf3&amp;bookDigest=sha256%3Aeee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd" data-goal-id="7feaaebd-cc8d-522b-8b3a-ea22675c65dd" data-page-number="3" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-title"><a class="goal-self-link" href="#goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd">Extremstellen parameterabhängig untersuchen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>7feaaebd-cc8d-522b-8b3a-ea22675c65dd</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:b6febfc994fc347e2ed2c71543b5bca797a2059c7980f92d259eda367cd63920" data-rendered-digest="sha256:041872a85ce10c0c9b9adeb3c3b4f9d5b450095ea620cc11ce3f3c37e7d76968" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/7feaaebd-cc8d-522b-8b3a-ea22675c65dd/7feaaebd-cc8d-522b-8b3a-ea22675c65dd.png" alt="Drei Comic-Tafeln zum Beispiel f_a(x)=(x−a)²: Links verschiebt sich bei wachsendem a der Tiefpunkt zweier gleich geformter Parabeln auf der x-Achse nach rechts. In der Mitte führt f&#39;_a(x)=2(x−a)=0 zur Stelle x=a. Rechts bestätigen f&#39;&#39;_a(x)=2&gt;0 und T_a=(a|0) den Tiefpunkt.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-description-heading">
+        <p class="section-heading" id="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann mit Ableitungen mögliche Extremstellen einer Funktionenschar in Abhängigkeit vom Parameter bestimmen und für die jeweiligen Parameterwerte begründen, ob dort ein Hochpunkt, ein Tiefpunkt oder keines von beiden liegt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-requires-heading">
+          <p class="section-heading" id="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-5e615e88-25b6-50d5-8f1a-c57e5f9466ed"><span>Parameter für vorgegebene Nullstellen bestimmen</span><code>5e615e88-25b6-50d5-8f1a-c57e5f9466ed</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-reverse-heading">
+          <p class="section-heading" id="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-fcf9af67-7abd-5f69-a22a-b436297d44c5"><span>Ganzrationale Funktionenscharen untersuchen</span><code>fcf9af67-7abd-5f69-a22a-b436297d44c5</code><span class="reference-page">S. 4</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-350fc8b1-ead0-4239-b28a-217cbd3bd1c3" rel="noreferrer noopener"><span>Monotonie und Extremstellen mit der ersten Ableitung untersuchen</span> <code>350fc8b1-ead0-4239-b28a-217cbd3bd1c3</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-bfa2351c-735e-56eb-a778-2413aa68db42" rel="noreferrer noopener"><span>Parameterwirkung auf Schargraphen beschreiben</span> <code>bfa2351c-735e-56eb-a778-2413aa68db42</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-13bc3588-149e-549a-be4e-e0b5b340f203" rel="noreferrer noopener"><span>Welche Kurve trägt die Markierung?</span> <code>13bc3588-149e-549a-be4e-e0b5b340f203</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-fdce0ced-46a0-594a-9b5d-d2dc18e5e473" rel="noreferrer noopener"><span>Ortskurven von Extrempunkten bestimmen (LK)</span> <code>fdce0ced-46a0-594a-9b5d-d2dc18e5e473</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-6ca8ad6b-a770-5d5e-9f91-7211c54c45b0" rel="noreferrer noopener"><span>Parameter zur Modellierung von Sachsituationen bestimmen</span> <code>6ca8ad6b-a770-5d5e-9f91-7211c54c45b0</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 9</span>
+      <span>Buch-Digest <code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></span>
+      <span>Ziel-Fingerprint <code>sha256:cfad944a2f54b5d507dfb08a27fbe05211852c57ed3e7d86e7fc852379baf054</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek2-20261223-v9-book&amp;edition=curricular-atomic-v1&amp;goalId=7feaaebd-cc8d-522b-8b3a-ea22675c65dd&amp;goalFingerprint=sha256%3Acfad944a2f54b5d507dfb08a27fbe05211852c57ed3e7d86e7fc852379baf054&amp;pageFingerprint=sha256%3A2d91eb3776b2f2b76a32126bedfe15621b7fc6e1c3745a99cdcec02810a27311&amp;bookDigest=sha256%3Aeee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5" data-goal-id="fcf9af67-7abd-5f69-a22a-b436297d44c5" data-page-number="4" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-title"><a class="goal-self-link" href="#goal-fcf9af67-7abd-5f69-a22a-b436297d44c5">Ganzrationale Funktionenscharen untersuchen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>fcf9af67-7abd-5f69-a22a-b436297d44c5</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:c9d550d5726bb0282a3e3fa22e8a75d3e8ac1cebec46e0f813408f808d1fc7e0" data-rendered-digest="sha256:4172a9d9ef281681b5305fb2d2414420d5ae4f5a43890bde663e78122080c0f7" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/fcf9af67-7abd-5f69-a22a-b436297d44c5/fcf9af67-7abd-5f69-a22a-b436297d44c5.m9-20261223.jpg" alt="Für pₐ(x) = x² + ax = x(x + a) zeigt die Checkliste die Nullstellen 0 und −a, die Symmetrieachse x = −a/2 und den Scheitel Sₐ(−a/2|−a²/4). Drei kleine Skizzen heben diese Eigenschaften für a = 2 hervor. Im großen Beispiel verläuft die nach oben geöffnete Parabel durch (−2|0) und (0|0) und hat den Tiefpunkt S(−1|−1).">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-description-heading">
+        <p class="section-heading" id="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann bei einer ganzrationalen Funktionenschar charakteristische Eigenschaften der Graphen bestimmen, etwa Symmetrie, Extremstellen oder das Verhalten im Unendlichen, und fachsprachlich erklären, welche davon vom Parameter abhängen und welche erhalten bleiben.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-requires-heading">
+          <p class="section-heading" id="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-7feaaebd-cc8d-522b-8b3a-ea22675c65dd"><span>Extremstellen parameterabhängig untersuchen</span><code>7feaaebd-cc8d-522b-8b3a-ea22675c65dd</code><span class="reference-page">S. 3</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-reverse-heading">
+          <p class="section-heading" id="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-d8c9eb57-1614-4c1d-829a-618134def352" rel="noreferrer noopener"><span>Symmetrie von Funktionsgraphen nachweisen</span> <code>d8c9eb57-1614-4c1d-829a-618134def352</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-b3604df4-15a8-41c8-a8b0-50dadd698bd3" rel="noreferrer noopener"><span>Krümmung und Wendestellen mit der zweiten Ableitung untersuchen</span> <code>b3604df4-15a8-41c8-a8b0-50dadd698bd3</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-0b47fec8-33ec-5f29-8d3e-64941a7c8ac5" rel="noreferrer noopener"><span>Verhalten ganzrationaler Funktionen im Unendlichen beschreiben</span> <code>0b47fec8-33ec-5f29-8d3e-64941a7c8ac5</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-fcf9af67-7abd-5f69-a22a-b436297d44c5-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-312f559e-09c3-5b7f-be76-4968a70277fb" rel="noreferrer noopener"><span>Wann entstehen zwei Mulden?</span> <code>312f559e-09c3-5b7f-be76-4968a70277fb</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-d144a855-9139-55c7-a801-e8b85dab5f01" rel="noreferrer noopener"><span>Integrale ganzrationaler Funktionenscharen berechnen</span> <code>d144a855-9139-55c7-a801-e8b85dab5f01</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 9</span>
+      <span>Buch-Digest <code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></span>
+      <span>Ziel-Fingerprint <code>sha256:76eb9f74b6c92f779f07e91e74d67d4366d8052a175d57c46957e1d28b1c2c55</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek2-20261223-v9-book&amp;edition=curricular-atomic-v1&amp;goalId=fcf9af67-7abd-5f69-a22a-b436297d44c5&amp;goalFingerprint=sha256%3A76eb9f74b6c92f779f07e91e74d67d4366d8052a175d57c46957e1d28b1c2c55&amp;pageFingerprint=sha256%3Aaf6420d7dc6b5f4e28e60f2470c984c20ea69f73ef1ebdeada40533688f479a8&amp;bookDigest=sha256%3Aeee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed" data-goal-id="90662398-a0fd-45bf-9ce9-2abbc20428ed" data-page-number="5" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-title"><a class="goal-self-link" href="#goal-90662398-a0fd-45bf-9ce9-2abbc20428ed">Hauptsatz geometrisch begründen und den Zusammenhang von Funktion, Ableitungsfunktion und Stammfunktion beschreiben</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>90662398-a0fd-45bf-9ce9-2abbc20428ed</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:e7c6bed22ab9de1ad8f9fa8bc829839b796a76fb25696ab07f02326bed2eca0d" data-rendered-digest="sha256:b3a9538dd5bd3ccff886a237eaf2bdc5a9bfb8cab202efd6ee3c8ffba70e6eec" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/90662398-a0fd-45bf-9ce9-2abbc20428ed/90662398-a0fd-45bf-9ce9-2abbc20428ed.jpg" alt="Drei Rahmen verbinden die Parabel F(x)=x², ihre Ableitung f(x)=2x und ein blaues Dreieck unter f von 0 bis 3. Seine Höhe ist 6, sein Flächeninhalt 9. Darunter wird A(x) mit F(x)−F(0) gleichgesetzt.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-description-heading">
+        <p class="section-heading" id="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann den Hauptsatz der Differential- und Integralrechnung an einem schmalen Flächenstreifen geometrisch begründen: Die Steigung der Integralfunktion entspricht dem Wert der Ausgangsfunktion. Sie kann damit den Zusammenhang von Funktion, Ableitungsfunktion und Stammfunktion beschreiben.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-requires-heading">
+          <p class="section-heading" id="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-reverse-heading">
+          <p class="section-heading" id="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-ced4f794-9b42-4be4-bde5-7d44f134a140"><span>Hauptsatz der Differential- und Integralrechnung mit anschaulichem Stetigkeitsbegriff begründen und anwenden (LK)</span><code>ced4f794-9b42-4be4-bde5-7d44f134a140</code><span class="reference-page">S. 6</span></a></li><li><a href="#goal-5042fd2b-bab2-50be-8144-c9ccf5618615"><span>Graphen von Integrand und Integralfunktion wechselseitig deuten</span><code>5042fd2b-bab2-50be-8144-c9ccf5618615</code><span class="reference-page">S. 7</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-0404f20e-34cc-5c9b-ae6a-62cc9cf02bae" rel="noreferrer noopener"><span>Begriff der Stammfunktion verstehen</span> <code>0404f20e-34cc-5c9b-ae6a-62cc9cf02bae</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-24f21c0c-b506-56ec-ad17-39b209af4585" rel="noreferrer noopener"><span>Integralfunktion definieren und ihre Bedeutung beschreiben</span> <code>24f21c0c-b506-56ec-ad17-39b209af4585</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-90662398-a0fd-45bf-9ce9-2abbc20428ed-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-226e5c66-b5ce-5b58-a11c-7ed64feadcc1" rel="noreferrer noopener"><span>Integrationsmethoden gezielt auswählen</span> <code>226e5c66-b5ce-5b58-a11c-7ed64feadcc1</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-89d5798e-93aa-5ab8-8f7c-9aea01ffb429" rel="noreferrer noopener"><span>Welche Änderung zeigen die Schneeprotokolle?</span> <code>89d5798e-93aa-5ab8-8f7c-9aea01ffb429</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-9d59ab5b-3359-5ff6-8ece-c34c4869a608" rel="noreferrer noopener"><span>Welche Startmenge verträgt der neue Behälter?</span> <code>9d59ab5b-3359-5ff6-8ece-c34c4869a608</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 9</span>
+      <span>Buch-Digest <code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></span>
+      <span>Ziel-Fingerprint <code>sha256:90cf7e8cbd7209eaf90bdaf6739f8be3e3f159cea753eb8c1bc249fe42f478bb</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek2-20261223-v9-book&amp;edition=curricular-atomic-v1&amp;goalId=90662398-a0fd-45bf-9ce9-2abbc20428ed&amp;goalFingerprint=sha256%3A90cf7e8cbd7209eaf90bdaf6739f8be3e3f159cea753eb8c1bc249fe42f478bb&amp;pageFingerprint=sha256%3Aa96e9c96be1c33c4ae231bc7245320c30bb73fcbfe3591755819930f66c77382&amp;bookDigest=sha256%3Aeee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-ced4f794-9b42-4be4-bde5-7d44f134a140" data-goal-id="ced4f794-9b42-4be4-bde5-7d44f134a140" data-page-number="6" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-title"><a class="goal-self-link" href="#goal-ced4f794-9b42-4be4-bde5-7d44f134a140">Hauptsatz der Differential- und Integralrechnung mit anschaulichem Stetigkeitsbegriff begründen und anwenden (LK)</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>ced4f794-9b42-4be4-bde5-7d44f134a140</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:5eafbae7f1d2b7d29d55b8f81a3eb0e6f7e3a5af996a138336202928cd57d7df" data-rendered-digest="sha256:9a6c1f33c44705adeb8f38eba3a1219613e42b58f761061a194dc404609a5263" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/ced4f794-9b42-4be4-bde5-7d44f134a140/ced4f794-9b42-4be4-bde5-7d44f134a140.m9-20261223.jpg" alt="Links markiert ein Doppelpfeil die Breite h des Streifens unter der stetigen Funktion zwischen x und x + h. Seine mittlere Höhe ΔA/h nähert sich f(x), daher gilt A′(x) = f(x). Rechts verläuft f(t) = t + 1 durch (−1|0), (0|1) und (2|3). Vom Start bei 0 bis 2 beträgt der Flächeninhalt 4, seine momentane Änderungsrate bei 2 ist 3.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-description-heading">
+        <p class="section-heading" id="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann den Hauptsatz der Differential- und Integralrechnung unter Verwendung eines anschaulichen Stetigkeitsbegriffs begründen, dabei erklären, an welcher Stelle die Stetigkeit gebraucht wird, und ihn in Integralzusammenhängen anwenden.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-requires-heading">
+          <p class="section-heading" id="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-90662398-a0fd-45bf-9ce9-2abbc20428ed"><span>Hauptsatz geometrisch begründen und den Zusammenhang von Funktion, Ableitungsfunktion und Stammfunktion beschreiben</span><code>90662398-a0fd-45bf-9ce9-2abbc20428ed</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-reverse-heading">
+          <p class="section-heading" id="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-b9bbd2a8-1379-5ffb-817f-41467d48abef" rel="noreferrer noopener"><span>Hauptsatz der Differential- und Integralrechnung nutzen</span> <code>b9bbd2a8-1379-5ffb-817f-41467d48abef</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-ced4f794-9b42-4be4-bde5-7d44f134a140-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-4c53a5b3-9fc3-55c3-87a9-dba37bd3c53d" rel="noreferrer noopener"><span>Den Hauptsatz mit Stetigkeit begründen (LK)</span> <code>4c53a5b3-9fc3-55c3-87a9-dba37bd3c53d</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-dc03f528-6f24-5f83-96f7-280e194ed8e3" rel="noreferrer noopener"><span>Zwei Aufzeichnungen aus dem Gewächshaus</span> <code>dc03f528-6f24-5f83-96f7-280e194ed8e3</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 6 von 9</span>
+      <span>Buch-Digest <code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></span>
+      <span>Ziel-Fingerprint <code>sha256:8b003bb539bbbe3f52f708f444c87a98c7e24c3d27cfb707a27119ab5621cfa8</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek2-20261223-v9-book&amp;edition=curricular-atomic-v1&amp;goalId=ced4f794-9b42-4be4-bde5-7d44f134a140&amp;goalFingerprint=sha256%3A8b003bb539bbbe3f52f708f444c87a98c7e24c3d27cfb707a27119ab5621cfa8&amp;pageFingerprint=sha256%3A8f36cf5fcf58eebf5aa06f3c965a493103f5a93d56db622dba7f8648daefae4b&amp;bookDigest=sha256%3Aeee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be&amp;page=6" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-5042fd2b-bab2-50be-8144-c9ccf5618615" data-goal-id="5042fd2b-bab2-50be-8144-c9ccf5618615" data-page-number="7" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-title"><a class="goal-self-link" href="#goal-5042fd2b-bab2-50be-8144-c9ccf5618615">Graphen von Integrand und Integralfunktion wechselseitig deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>5042fd2b-bab2-50be-8144-c9ccf5618615</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:7a4d55623d21450f187906cc33572356594678482027831c021c795dcc8bc392" data-rendered-digest="sha256:be673fb4386497f1de24ae3f8d99f4f5a822156d00b3a33f2fda502b4092cbe1" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/5042fd2b-bab2-50be-8144-c9ccf5618615/5042fd2b-bab2-50be-8144-c9ccf5618615.m9-20261223.jpg" alt="Oben fällt die rote Gerade f(x) = 2 − x und schneidet die x-Achse bei 2. Unten verläuft die blaue Integralfunktion I₀(x) = 2x − x²/2 durch (0|0) und steigt bis zum Hochpunkt (2|2), an dem ihre Tangente waagerecht ist. Rechts davon ist f negativ, I₀ fällt und erreicht bei (4|0) wieder die x-Achse.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-description-heading">
+        <p class="section-heading" id="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann vom Graphen einer Funktion auf den Verlauf einer zugehörigen Integralfunktion schließen und umgekehrt aus einer Integralfunktion den Graphen der Integrandenfunktion erschließen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-requires-heading">
+          <p class="section-heading" id="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-90662398-a0fd-45bf-9ce9-2abbc20428ed"><span>Hauptsatz geometrisch begründen und den Zusammenhang von Funktion, Ableitungsfunktion und Stammfunktion beschreiben</span><code>90662398-a0fd-45bf-9ce9-2abbc20428ed</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-reverse-heading">
+          <p class="section-heading" id="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-5042fd2b-bab2-50be-8144-c9ccf5618615-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-2a371566-b59c-5e32-98b4-c2e41e2b7280" rel="noreferrer noopener"><span>Integralfunktionen zeichnen und Integranden erschließen</span> <code>2a371566-b59c-5e32-98b4-c2e41e2b7280</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-bfa19370-32ad-5902-b780-c62381e819c5" rel="noreferrer noopener"><span>Was zählt das Fahrradparkhaus?</span> <code>bfa19370-32ad-5902-b780-c62381e819c5</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 7 von 9</span>
+      <span>Buch-Digest <code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></span>
+      <span>Ziel-Fingerprint <code>sha256:6dd489638aff3d1a5bcdabff8973e8be2311cb238077f84de2b5cb0f7c3974ef</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek2-20261223-v9-book&amp;edition=curricular-atomic-v1&amp;goalId=5042fd2b-bab2-50be-8144-c9ccf5618615&amp;goalFingerprint=sha256%3A6dd489638aff3d1a5bcdabff8973e8be2311cb238077f84de2b5cb0f7c3974ef&amp;pageFingerprint=sha256%3A585b75aa2707a3cf365d1bdd95e06ad2f6908363e28f909d97c7f4b33a30f0c2&amp;bookDigest=sha256%3Aeee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be&amp;page=7" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-dc12f281-f161-572b-a973-8405ae9b2498" data-goal-id="dc12f281-f161-572b-a973-8405ae9b2498" data-page-number="8" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-dc12f281-f161-572b-a973-8405ae9b2498-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-dc12f281-f161-572b-a973-8405ae9b2498-title"><a class="goal-self-link" href="#goal-dc12f281-f161-572b-a973-8405ae9b2498">Differentialrechnung in Sachzusammenhängen auswählen und anwenden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>dc12f281-f161-572b-a973-8405ae9b2498</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:107ce45905fc8013470e02559d55d8ee9185f620c4401cb337d80e280fdee458" data-rendered-digest="sha256:2a77186b5e6b70c1cba48dc6153a810c7d9c03f4d1218410691edd116e526718" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/dc12f281-f161-572b-a973-8405ae9b2498/dc12f281-f161-572b-a973-8405ae9b2498.png" alt="Ein Wassertank und der Graph der Füllhöhe h(t)=1+4t−t² für 0 bis 4 Stunden. Der Graph beginnt bei 1 Meter, erreicht bei t=2 Stunden den Hochpunkt (2|5) mit waagerechter Tangente und endet wieder bei 1 Meter. Die Ableitung h′(t)=4−2t liefert h′(2)=0.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-dc12f281-f161-572b-a973-8405ae9b2498-description-heading">
+        <p class="section-heading" id="goal-dc12f281-f161-572b-a973-8405ae9b2498-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in Sachzusammenhängen geeignete Methoden der Differentialrechnung auswählen, etwa für eine momentane Änderungsrate oder einen Extremwert, sie anwenden und das Ergebnis im Kontext interpretieren.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-dc12f281-f161-572b-a973-8405ae9b2498-requires-heading">
+          <p class="section-heading" id="goal-dc12f281-f161-572b-a973-8405ae9b2498-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-dc12f281-f161-572b-a973-8405ae9b2498-reverse-heading">
+          <p class="section-heading" id="goal-dc12f281-f161-572b-a973-8405ae9b2498-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35"><span>Integralrechnung in Sachzusammenhängen auswählen und anwenden</span><code>0b162cb0-8507-5ac2-b9d6-57f40f4d3f35</code><span class="reference-page">S. 9</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-dc12f281-f161-572b-a973-8405ae9b2498-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-dc12f281-f161-572b-a973-8405ae9b2498-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-1511b39a-4094-5450-a755-4a3ad3339733" rel="noreferrer noopener"><span>Einfache Extremwertprobleme lösen</span> <code>1511b39a-4094-5450-a755-4a3ad3339733</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-d0a9e407-e654-5940-958f-6f608bf3d654" rel="noreferrer noopener"><span>Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden</span> <code>d0a9e407-e654-5940-958f-6f608bf3d654</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 8 von 9</span>
+      <span>Buch-Digest <code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></span>
+      <span>Ziel-Fingerprint <code>sha256:3614decc39e1e2d4ca6fe3d108b207c496f01dacf64d4c0da46a2dffd4e9760c</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek2-20261223-v9-book&amp;edition=curricular-atomic-v1&amp;goalId=dc12f281-f161-572b-a973-8405ae9b2498&amp;goalFingerprint=sha256%3A3614decc39e1e2d4ca6fe3d108b207c496f01dacf64d4c0da46a2dffd4e9760c&amp;pageFingerprint=sha256%3A4f031cf83bfb2ffaf7c767eab9214e815b38a5aad86fb6b8465da2908c0047da&amp;bookDigest=sha256%3Aeee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be&amp;page=8" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35" data-goal-id="0b162cb0-8507-5ac2-b9d6-57f40f4d3f35" data-page-number="9" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-title"><a class="goal-self-link" href="#goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35">Integralrechnung in Sachzusammenhängen auswählen und anwenden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>0b162cb0-8507-5ac2-b9d6-57f40f4d3f35</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:532ff015057db5c336b05c7710accabc0d2a8879a218f31b2f5b69231050cce1" data-rendered-digest="sha256:279530a9b1770c673b075d889d47d1fb19e8d1f8f6ed8865892c7064134a6ec6" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/0b162cb0-8507-5ac2-b9d6-57f40f4d3f35/0b162cb0-8507-5ac2-b9d6-57f40f4d3f35.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Integralrechnung in Sachzusammenhängen auswählen und anwenden&quot;. Die lernende Person kann in Sachzusammenhängen geeignete Methoden der Integralrechnung auswählen, anwenden und die Ergebnisse im Kontext interpretieren.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-description-heading">
+        <p class="section-heading" id="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in Sachzusammenhängen anhand der gesuchten Größe eine geeignete Methode der Integralrechnung auswählen und anwenden. Sie kann erklären, wie Integrand und Grenzen zur Frage passen, und das Ergebnis im Kontext interpretieren.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-requires-heading">
+          <p class="section-heading" id="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-dc12f281-f161-572b-a973-8405ae9b2498"><span>Differentialrechnung in Sachzusammenhängen auswählen und anwenden</span><code>dc12f281-f161-572b-a973-8405ae9b2498</code><span class="reference-page">S. 8</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-reverse-heading">
+          <p class="section-heading" id="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-a9ed219d-d497-55e5-a4e0-4d45d2554f6b" rel="noreferrer noopener"><span>Einfache Integrale berechnen</span> <code>a9ed219d-d497-55e5-a4e0-4d45d2554f6b</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0b162cb0-8507-5ac2-b9d6-57f40f4d3f35-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-71fe4a39-38e8-5c6a-8eef-ff4783fe70c2" rel="noreferrer noopener"><span>Analysis-Modelle in Sachzusammenhängen validieren</span> <code>71fe4a39-38e8-5c6a-8eef-ff4783fe70c2</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 9 von 9</span>
+      <span>Buch-Digest <code>sha256:eee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be</code></span>
+      <span>Ziel-Fingerprint <code>sha256:54f0c636ef42cda65fa8f97b35b6652e9f8e24ab013b286fab459fd70cd7c530</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek2-20261223-v9-book&amp;edition=curricular-atomic-v1&amp;goalId=0b162cb0-8507-5ac2-b9d6-57f40f4d3f35&amp;goalFingerprint=sha256%3A54f0c636ef42cda65fa8f97b35b6652e9f8e24ab013b286fab459fd70cd7c530&amp;pageFingerprint=sha256%3Aa337f2693b6bcd6f5e08db44b2bfe5c8b646d49e2ff692d73482f930d480b880&amp;bookDigest=sha256%3Aeee7e1da6227c2a51f798c4c9dc27a9e5d350847465482be65604da439bc44be&amp;page=9" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

@@ -7,8 +7,8 @@
       "de": {
         "title": "Was behält das einfache Modell?",
         "prompt": "Nach einem Stoß erreicht eine gefederte Treppenstufe oben erst $13\\,\\mathrm{mm}$, nach sieben Perioden $7\\,\\mathrm{mm}$. Die sieben Perioden dauern $3{,}92\\,\\mathrm{s}$, im reibungsfreien Modell $3{,}93\\,\\mathrm{s}$. Die Zeitmessung ist auf $0{,}03\\,\\mathrm{s}$ genau. Welche Vorhersage des Modells kannst du beibehalten, welche musst du aus energetischen Gründen ändern?",
-        "hint": "Vergleiche Zeiten über denselben Abschnitt und betrachte die Feder an den Umkehrpunkten.",
-        "solution": "Der Zeitunterschied von $0{,}01\\,\\mathrm{s}$ ist nicht auflösbar. Die Periodendauer des Modells ist brauchbar. Die kleinere Federenergie am späteren Umkehrpunkt zeigt, dass das System Energie an die Umgebung abgegeben hat. Konstante Amplitude passt nicht mehr.",
+        "hint": "Vergleiche Zeiten über denselben Abschnitt und betrachte die Energie an den Umkehrpunkten.",
+        "solution": "Der Zeitunterschied von $0{,}01\\,\\mathrm{s}$ ist nicht auflösbar. Die Periodendauer des Modells ist brauchbar. Am späteren Umkehrpunkt steckt weniger Energie in der Federung. Das System hat also Energie an die Umgebung abgegeben. Konstante Amplitude passt nicht mehr.",
         "evidenceCriteria": [
           "Beurteile die Zeitdifferenz anhand der Genauigkeit.",
           "Erkläre die Amplitudenabnahme über die Energiebilanz."
@@ -17,8 +17,8 @@
       "en": {
         "title": "What does the simple model still predict?",
         "prompt": "After a jolt, a spring-mounted step reaches an upper peak of $13\\,\\mathrm{mm}$ and, seven periods later, $7\\,\\mathrm{mm}$. The seven periods take $3.92\\,\\mathrm{s}$, compared with $3.93\\,\\mathrm{s}$ in the frictionless model. The timing accuracy is $0.03\\,\\mathrm{s}$. Which prediction can you keep, and which must change on energy grounds?",
-        "hint": "Compare times over the same interval and consider the spring at the turning points.",
-        "solution": "The time difference of $0.01\\,\\mathrm{s}$ cannot be resolved. The model period is adequate. Less spring energy at the later peak shows that the system has transferred energy to its surroundings. Constant amplitude no longer fits.",
+        "hint": "Compare times over the same interval and consider the energy at the turning points.",
+        "solution": "The time difference of $0.01\\,\\mathrm{s}$ cannot be resolved. The model period is adequate. At the later peak the suspension holds less energy, so the system has transferred energy to its surroundings. Constant amplitude no longer fits.",
         "evidenceCriteria": [
           "Judge the time difference against the accuracy.",
           "Explain the amplitude decrease in terms of energy."
@@ -29,22 +29,22 @@
       "goalId": "18c1f954-487e-5121-bb18-6c64a82f573d",
       "de": {
         "title": "Wann halbiert sich die Energie?",
-        "prompt": "Eine schwach gedämpfte Gebäudefederung erreicht an zwei oberen Umkehrpunkten im Abstand $5{,}5\\,\\mathrm{s}$ die Ausschläge $22\\,\\mathrm{mm}$ und $16{,}5\\,\\mathrm{mm}$. Bestimme für das exponentielle Modell die Abklingkonstante und die Halbwertszeit der Energiehülle. Welche zusätzliche Messung würde das Modell auf die Probe stellen?",
+        "prompt": "Eine schwach gedämpfte Gebäudefederung erreicht an zwei oberen Umkehrpunkten im Abstand $5{,}5\\,\\mathrm{s}$ die Ausschläge $22\\,\\mathrm{mm}$ und $16{,}5\\,\\mathrm{mm}$. Bestimme für das exponentielle Modell die Abklingkonstante und die Zeit, in der sich die Energie an den Umkehrpunkten halbiert. Mit welcher zusätzlichen Messung ließe sich entscheiden, ob die Federung wirklich exponentiell abklingt oder je Schwingung denselben Betrag verliert?",
         "hint": "Was passiert mit der Energie am Umkehrpunkt, wenn du die Amplitude mit einem Faktor multiplizierst?",
-        "solution": "Es gilt $\\delta=\\ln(22/16{,}5)/(5{,}5\\,\\mathrm{s})\\approx0{,}0523\\,\\mathrm{s^{-1}}$. Die Energie ist proportional zum Quadrat der Amplitude, also ergibt sich $\\ln(2)/(2\\delta)\\approx6{,}63\\,\\mathrm{s}$. Nach einem weiteren gleich langen Abschnitt erwartet man $16{,}5\\cdot0{,}75\\,\\mathrm{mm}\\approx12{,}4\\,\\mathrm{mm}$. Ein oberer Ausschlag, der davon über die Messunsicherheit hinaus abweicht, spräche gegen das Modell.",
+        "solution": "Es gilt $\\delta=\\ln(22/16{,}5)/(5{,}5\\,\\mathrm{s})\\approx0{,}0523\\,\\mathrm{s^{-1}}$. Die Energie ist proportional zum Quadrat der Amplitude, also ergibt sich $\\ln(2)/(2\\delta)\\approx6{,}63\\,\\mathrm{s}$. Nach einem weiteren gleich langen Abschnitt erwartet man $16{,}5\\cdot0{,}75\\,\\mathrm{mm}\\approx12{,}4\\,\\mathrm{mm}$. Bei gleichem Verlustbetrag wären es $(16{,}5-5{,}5)\\,\\mathrm{mm}=11{,}0\\,\\mathrm{mm}$. Ein oberer Ausschlag zu dieser Zeit, der auf wenige Zehntel Millimeter genau gemessen ist, unterscheidet beide Fälle.",
         "evidenceCriteria": [
           "Bestimme die Abklingkonstante aus dem Amplitudenverhältnis und begründe den doppelten Exponenten der Energie.",
-          "Nenne einen zusätzlichen Spitzenwert, an dem sich die Vorhersage prüfen lässt."
+          "Nenne einen zusätzlichen Spitzenwert und sage für gleichen Faktor und für gleichen Verlustbetrag voraus, was dort zu messen wäre."
         ]
       },
       "en": {
         "title": "When does the energy halve?",
-        "prompt": "A weakly damped building suspension reaches upper peaks $5.5\\,\\mathrm{s}$ apart with displacements $22\\,\\mathrm{mm}$ and $16.5\\,\\mathrm{mm}$. Find the decay constant for the exponential amplitude model and the half-life of the energy envelope. What extra measurement would test the model?",
+        "prompt": "A weakly damped building suspension reaches upper peaks $5.5\\,\\mathrm{s}$ apart with displacements $22\\,\\mathrm{mm}$ and $16.5\\,\\mathrm{mm}$. Find the decay constant for the exponential amplitude model and the time in which the energy at the turning points halves. Which extra measurement would decide whether the decay really is exponential or the suspension loses the same amount in each cycle?",
         "hint": "How does multiplying the amplitude by a factor affect turning-point energy?",
-        "solution": "The data give $\\delta=\\ln(22/16.5)/(5.5\\,\\mathrm{s})\\approx0.0523\\,\\mathrm{s^{-1}}$. Energy is proportional to amplitude squared, giving $\\ln(2)/(2\\delta)\\approx6.63\\,\\mathrm{s}$. One more equal interval should leave $16.5\\cdot0.75\\,\\mathrm{mm}\\approx12.4\\,\\mathrm{mm}$. An upper peak differing from that prediction by more than the measurement uncertainty would count against the model.",
+        "solution": "The data give $\\delta=\\ln(22/16.5)/(5.5\\,\\mathrm{s})\\approx0.0523\\,\\mathrm{s^{-1}}$. Energy is proportional to amplitude squared, giving $\\ln(2)/(2\\delta)\\approx6.63\\,\\mathrm{s}$. One more equal interval should leave $16.5\\cdot0.75\\,\\mathrm{mm}\\approx12.4\\,\\mathrm{mm}$. With the same amount lost each time it would be $(16.5-5.5)\\,\\mathrm{mm}=11.0\\,\\mathrm{mm}$. An upper peak at that time, measured to within a few tenths of a millimetre, tells the two cases apart.",
         "evidenceCriteria": [
           "Use the amplitude ratio to find the decay constant and justify the doubled energy exponent.",
-          "Identify an additional peak that would test the prediction."
+          "Identify an additional peak and predict its height for a constant factor and for a constant loss."
         ]
       }
     },
@@ -145,7 +145,7 @@
       "de": {
         "title": "Der erste Durchgang",
         "prompt": "Eine harmonische Welle läuft nach links. Am Ursprung beginnt die Aufzeichnung bei größter negativer Auslenkung von $4{,}8\\,\\mathrm{mm}$ Betrag. Benachbarte Täler liegen $0{,}84\\,\\mathrm m$ auseinander, an jedem festen Ort folgen sie im Abstand $0{,}21\\,\\mathrm s$. Stelle die Wellengleichung auf. Wann erreicht das erste am Ursprung aufgezeichnete Tal den Ort $x=-0{,}28\\,\\mathrm m$?",
-        "hint": "Welcher Anfangswinkel ergibt beim Sinus ein Minimum? Verfolge dann dieselbe Phase.",
+        "hint": "Welche Anfangsphase ergibt beim Sinus ein Minimum? Verfolge dann dieselbe Phase.",
         "solution": "Es passt $s(x,t)=4{,}8\\,\\mathrm{mm}\\sin(2\\pi(t/(0{,}21\\,\\mathrm s)+x/(0{,}84\\,\\mathrm m))-\\pi/2)$. Für denselben Talgrund muss der Zuwachs des Zeitglieds das negative Ortsglied aufheben. Das ergibt $t=(0{,}28/0{,}84)\\cdot0{,}21\\,\\mathrm s=0{,}070\\,\\mathrm s$.",
         "evidenceCriteria": [
           "Berücksichtige Amplitude, beide Periodizitäten, Anfangszustand und Laufrichtung.",
@@ -155,7 +155,7 @@
       "en": {
         "title": "The first crossing",
         "prompt": "A harmonic wave travels left. The record at the origin starts at maximum negative displacement of magnitude $4.8\\,\\mathrm{mm}$. Neighbouring troughs are $0.84\\,\\mathrm m$ apart and pass any fixed point at intervals of $0.21\\,\\mathrm s$. Write the wave function. When does the trough first recorded at the origin reach $x=-0.28\\,\\mathrm m$?",
-        "hint": "Which initial angle gives a sine minimum? Then follow that same phase.",
+        "hint": "Which initial phase gives a sine minimum? Then follow that same phase.",
         "solution": "One possible function is $s(x,t)=4.8\\,\\mathrm{mm}\\sin(2\\pi(t/(0.21\\,\\mathrm s)+x/(0.84\\,\\mathrm m))-\\pi/2)$. To follow the same trough the increase in the time term must cancel the negative contribution from position. This gives $t=(0.28/0.84)\\cdot0.21\\,\\mathrm s=0.070\\,\\mathrm s$.",
         "evidenceCriteria": [
           "Represent amplitude, both periods, initial state and direction of travel.",

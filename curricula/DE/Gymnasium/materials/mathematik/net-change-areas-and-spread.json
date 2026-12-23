@@ -98,21 +98,21 @@
       "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
       "de": {
         "title": "Wann endet der Sonderfahrplan?",
-        "prompt": "Ab dem Start gilt für höchstens $18$ Minuten die modellierte Abfahrtsrate $r(t)=t+7$ in Personen pro Minute. Beim Ende des Sonderfahrplans sind seit dem Start $144$ Personen abgefahren. Bestimme die Dauer und prüfe jede rechnerische Lösung.",
+        "prompt": "Ab dem Start gilt für höchstens $18$ Minuten die modellierte Abfahrtsrate $r(t)=t+7$ in Personen pro Minute. Beim Ende des Sonderfahrplans sind seit dem Start $144$ Personen abgefahren. Bestimme die Dauer und prüfe jede rechnerische Lösung. Am nächsten Tag hat die Rate die Form $s(t)=ct+5$, und in den ersten vier Minuten fahren $52$ Personen ab. Wie groß ist $c$?",
         "hint": "Welche Größe erhältst du, wenn die Abfahrtsrate bis zur unbekannten Endzeit aufsummiert wird?",
-        "solution": "Für die Dauer $b$ gilt $\\int_0^b(t+7)\\,\\mathrm dt=b^2/2+7b=144$. Also $(b+7)^2=337$ und $b=-7\\pm\\sqrt{337}$. Der kleinere Wert ist negativ. Weil $18<\\sqrt{337}<19$, liegt der größere Wert zwischen elf und zwölf Minuten und damit im Gültigkeitsbereich.",
+        "solution": "Für die Dauer $b$ gilt $\\int_0^b(t+7)\\,\\mathrm dt=b^2/2+7b=144$. Also $(b+7)^2=337$ und $b=-7\\pm\\sqrt{337}$. Der kleinere Wert ist negativ. Weil $18<\\sqrt{337}<19$, liegt der größere Wert zwischen elf und zwölf Minuten und damit im Gültigkeitsbereich. Für den nächsten Tag gilt $\\int_0^4(ct+5)\\,\\mathrm dt=8c+20=52$, also $c=4$.",
         "evidenceCriteria": [
-          "Gewinne die Endzeit aus der Gleichung für die aufsummierte Anzahl.",
+          "Gewinne die Endzeit und den Wert von $c$ aus Gleichungen für die aufsummierte Anzahl.",
           "Prüfe beide Lösungen am Gültigkeitsbereich."
         ]
       },
       "en": {
         "title": "When does the special timetable end?",
-        "prompt": "For at most $18$ minutes from the start, the model departure rate is $r(t)=t+7$ people per minute. By the end of the special timetable $144$ people have left. Find its duration and check every algebraic solution.",
+        "prompt": "For at most $18$ minutes from the start, the model departure rate is $r(t)=t+7$ people per minute. By the end of the special timetable $144$ people have left. Find its duration and check every algebraic solution. The next day the rate has the form $s(t)=ct+5$, and $52$ people leave in the first four minutes. What is the value of $c$?",
         "hint": "What quantity do you get by accumulating the departure rate up to the unknown end time?",
-        "solution": "The duration $b$ satisfies $\\int_0^b(t+7)\\,\\mathrm dt=b^2/2+7b=144$. Hence $(b+7)^2=337$ and $b=-7\\pm\\sqrt{337}$. The smaller root is negative. Since $18<\\sqrt{337}<19$, the larger root lies between eleven and twelve minutes and is within the model period.",
+        "solution": "The duration $b$ satisfies $\\int_0^b(t+7)\\,\\mathrm dt=b^2/2+7b=144$. Hence $(b+7)^2=337$ and $b=-7\\pm\\sqrt{337}$. The smaller root is negative. Since $18<\\sqrt{337}<19$, the larger root lies between eleven and twelve minutes and is within the model period. For the next day $\\int_0^4(ct+5)\\,\\mathrm dt=8c+20=52$, so $c=4$.",
         "evidenceCriteria": [
-          "Derive the end time from the accumulated count.",
+          "Derive the end time and the value of $c$ from equations for the accumulated count.",
           "Check both solutions against the model interval."
         ]
       }
@@ -190,7 +190,7 @@
       "goalId": "f7879354-1a82-4195-8e3c-a339a820439c",
       "de": {
         "title": "Ein Versprechen für den Spieleabend",
-        "prompt": "In jeder Runde gibt es $22$ unabhängige Versuche mit Trefferchance $3/8$. Eine Ankündigung verspricht in jeder Runde die mittlere Trefferzahl, höchstens eine Standardabweichung darunter oder darüber. Berechne beide Kenngrößen, deute sie und prüfe das Versprechen.",
+        "prompt": "In jeder Runde gibt es $22$ unabhängige Versuche mit Trefferchance $3/8$. Eine Ankündigung verspricht: In jeder Runde weicht die Trefferzahl höchstens um eine Standardabweichung vom Mittelwert ab. Berechne beide Kenngrößen, deute sie und prüfe das Versprechen.",
         "hint": "Welche einzelne Trefferzahl wäre möglich, obwohl sie weit vom Mittel liegt?",
         "solution": "Es gilt $\\mu=33/4$ und $\\sigma=\\sqrt{330}/8$ Treffer. Der erste Wert ist der langfristige Durchschnitt pro Runde. Die Standardabweichung beschreibt in Treffern, wie stark die Zahlen um diesen Durchschnitt streuen. Schon null Treffer sind mit $(5/8)^{22}>0$ möglich und liegen weiter als eine Standardabweichung vom Mittel entfernt. Das Versprechen ist falsch.",
         "evidenceCriteria": [
@@ -200,7 +200,7 @@
       },
       "en": {
         "title": "A promise for games night",
-        "prompt": "Each round has $22$ independent attempts with success probability $3/8$. A notice promises that every round will finish at the mean count or within one standard deviation of it. Calculate and interpret both measures and assess the promise.",
+        "prompt": "Each round has $22$ independent attempts with success probability $3/8$. A notice promises that in every round the success count is within one standard deviation of the mean. Calculate and interpret both measures and assess the promise.",
         "hint": "Can you identify a possible count far from the mean?",
         "solution": "The values are $\\mu=33/4$ and $\\sigma=\\sqrt{330}/8$ successes. The first is the long-run average per round. The standard deviation describes the spread around that average in units of successes. Even zero successes have positive probability $(5/8)^{22}>0$ and lie more than one standard deviation from the mean. The promise fails.",
         "evidenceCriteria": [
@@ -213,22 +213,22 @@
       "goalId": "9dfd0e4a-d7ea-5ce2-906e-678f0cf978b0",
       "de": {
         "title": "Was fehlt auf der senkrechten Achse?",
-        "prompt": "Die Trefferzahl $X$ in einem kurzen Spiel kann null, eins oder zwei sein. Die Spielleitung kennt $P(X\\le0)=1/8$ und $P(X\\le1)=5/8$. Erstelle das Wahrscheinlichkeitshistogramm als Skizze oder Säulentabelle, markiere seinen Schwerpunkt und lies die Wahrscheinlichkeit für mindestens einen Treffer ab.",
+        "prompt": "Die Trefferzahl $X$ in einem kurzen Spiel kann null, eins oder zwei sein. Die Spielleitung kennt $P(X\\le0)=1/8$ und $P(X\\le1)=5/8$. Erstelle das Wahrscheinlichkeitshistogramm als Skizze oder Säulentabelle, markiere seinen Schwerpunkt, berechne die Varianz und lies die Wahrscheinlichkeit für mindestens einen Treffer ab.",
         "hint": "Was kommt beim Übergang von „höchstens null“ zu „höchstens eins“ hinzu?",
-        "solution": "Die Säulen der Breite eins über $0,1,2$ haben die Höhen $1/8,4/8,3/8$. Die mittlere ist die Differenz der gegebenen Summen, die letzte ergänzt auf eins. Der Schwerpunkt liegt auf der waagerechten Achse bei $\\mu=(0+4+6)/8=5/4$. Für mindestens einen Treffer addierst du die rechten Säulen: $P(X\\ge1)=7/8$.",
+        "solution": "Die Säulen der Breite eins über $0,1,2$ haben die Höhen $1/8,4/8,3/8$. Die mittlere ist die Differenz der gegebenen Summen, die letzte ergänzt auf eins. Der Schwerpunkt liegt auf der waagerechten Achse bei $\\mu=(0+4+6)/8=5/4$. Die Varianz ist $\\sigma^2=(5/4)^2\\cdot1/8+(1/4)^2\\cdot4/8+(3/4)^2\\cdot3/8=7/16$. Für mindestens einen Treffer addierst du die rechten Säulen: $P(X\\ge1)=7/8$.",
         "evidenceCriteria": [
           "Stelle die einzelnen Wahrscheinlichkeiten als korrekt zugeordnete Säulen dar.",
-          "Bestimme Schwerpunkt und Ereigniswahrscheinlichkeit aus diesen Höhen."
+          "Bestimme Schwerpunkt, Varianz und Ereigniswahrscheinlichkeit aus diesen Höhen."
         ]
       },
       "en": {
         "title": "What belongs on the vertical axis?",
-        "prompt": "In a short game the count $X$ can be zero, one or two. The organisers know $P(X\\le0)=1/8$ and $P(X\\le1)=5/8$. Construct its probability histogram as a sketch or bar table, mark its balance point and read off the probability of at least one success.",
+        "prompt": "In a short game the count $X$ can be zero, one or two. The organisers know $P(X\\le0)=1/8$ and $P(X\\le1)=5/8$. Construct its probability histogram as a sketch or bar table, mark its balance point, calculate the variance and read off the probability of at least one success.",
         "hint": "Which bar is added when moving from “at most zero” to “at most one”?",
-        "solution": "The unit-width bars centred on $0,1,2$ have heights $1/8,4/8,3/8$. The middle bar is the difference of the given sums, and the last bar brings the total to one. The balance point on the horizontal axis is $\\mu=(0+4+6)/8=5/4$. For at least one success, add the two bars on the right: $P(X\\ge1)=7/8$.",
+        "solution": "The unit-width bars centred on $0,1,2$ have heights $1/8,4/8,3/8$. The middle bar is the difference of the given sums, and the last bar brings the total to one. The balance point on the horizontal axis is $\\mu=(0+4+6)/8=5/4$. The variance is $\\sigma^2=(5/4)^2\\cdot1/8+(1/4)^2\\cdot4/8+(3/4)^2\\cdot3/8=7/16$. For at least one success, add the two bars on the right: $P(X\\ge1)=7/8$.",
         "evidenceCriteria": [
           "Represent each probability by its corresponding bar.",
-          "Determine the balance point and event probability from the bar heights."
+          "Determine the balance point, the variance and the event probability from the bar heights."
         ]
       }
     },
