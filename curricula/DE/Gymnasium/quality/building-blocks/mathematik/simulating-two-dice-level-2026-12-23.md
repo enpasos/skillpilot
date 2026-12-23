@@ -1,0 +1,7 @@
+Verdict: confirmed (at or above)
+Edition: sha256:da96ebaf5f02c7418e4ef7a3c156c674847377a236767c12f02a195077839187
+Real tasks compared: The pool has no simulation task. Nearest basic-level parts: 2021 A Stochastik 1.2 a (justify a two-dice probability); 2018 B Stochastik WTR 3, part 2a to 2c (compare sum probabilities, long-run frequency, find an outcome with a given probability); 2023 B Stochastik WTR 2, part 2a (relative frequency from partial counts).
+Comparison: The real parts give the experiment and mostly the event. The closing task asks the learner to reconstruct an unreadable label from output (reverse), state an executable rule, choose the more frequent setting by counting ordered pairs (B reworded, same demand), compare runs of different length, and separate possible, excluded and wrong rules, including a given claim to refute. Independence of approach and number of linked steps are at least comparable; the numbers are easy, the amount fits.
+What real tasks demand beyond this: Products and sums along several stages with complements and binomial terms (G blocks on events and paths, "Ereignisse als Mengen und Pfade", and "Von Trefferfolgen zur Binomialformel"); expected payouts (G, "Erwartungswert und Streuung beim Spielen"). Neither belongs to this introductory block. Using simulation to estimate an unknown probability is the later G block "Eine Wahrscheinlichkeit mit einer Simulation schätzen".
+Must fix: none.
+Should improve: none for level.

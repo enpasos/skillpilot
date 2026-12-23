@@ -1,5 +1,6 @@
 Verdict: confirmed (at or above)
-Edition: sha256:220de203e43e6abc1e8413ffa896dd4ea0b8fbadbfc5df426d48599f0b41da6d
+Edition: sha256:f5cb13028e2e5b2fb87b3af0aed879fe025e7ba566ef67dc10d4d0cfdfd0eaed
+Change since sha256:220de203e43e6abc1e8413ffa896dd4ea0b8fbadbfc5df426d48599f0b41da6d: the model solution (parts B, C, D) writes F for the net force towards the centre instead of F_z (German) and F_c (English); verdict unchanged.
 Real tasks compared:
 - Saxony-Anhalt Abitur, basic level (gAN; the paper prints no expectations), 2024, G 1 no. 2.2 (3 BE, p. 3): derive q/m = v/(rB) for ions on circular paths. https://www.bildung-lsa.de/files/7b813937649657c8710d2f97f06bb735/2024_Phy_gAN_Aufgaben_V_.pdf. Near.
 - IQB pool 2025, basic, NFEmg4, task 4b (2 BE, p. 2): justify that the radius is proportional to the mass. https://www.iqb.hu-berlin.de/media/exercise_files/Abituraufgaben_PHYSIK/2025gNFEmg4_Aufgabe.pdf. Near.

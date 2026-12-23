@@ -1,6 +1,8 @@
 Verdict: confirmed
 
-Edition: sha256:220de203e43e6abc1e8413ffa896dd4ea0b8fbadbfc5df426d48599f0b41da6d
+Edition: sha256:f5cb13028e2e5b2fb87b3af0aed879fe025e7ba566ef67dc10d4d0cfdfd0eaed
+
+Change since sha256:220de203e43e6abc1e8413ffa896dd4ea0b8fbadbfc5df426d48599f0b41da6d: the model solution (parts B, C, D, German and English) writes F instead of F_z or F_c for the net force towards the centre; checked, nothing else differs.
 
 Path:
 - Bahn- und Winkelgeschwindigkeit: period, speed, tangential direction, angular speed, v = ωr with units; example and clock exercise correct.
