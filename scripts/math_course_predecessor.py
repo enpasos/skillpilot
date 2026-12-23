@@ -121,6 +121,20 @@ def _restore_assessment_editions(catalog, layer):
         raise ValueError('Mathematics assessment editions do not restore the previous catalog')
 
 
+def _examines_what_it_requires(task, goals):
+    """A task names only its nearest prerequisites. It examines these and goals they build on, nothing else."""
+    requires, covered = task.get('requires'), task['examData'].get('coveredGoalIds')
+    if not _identifiers(requires) or not requires or not _identifiers(covered) or not set(requires) <= set(covered):
+        return False
+    reached, pending = set(), list(requires)
+    while pending:
+        key = pending.pop()
+        if key not in reached:
+            reached.add(key)
+            pending.extend(goals.get(key, {}).get('requires', []))
+    return set(covered) <= reached
+
+
 def _remove_course_tasks(catalog, layer):
     """Leave out the closing tasks the calendar never knew. A further task of a block only adds a row here."""
     if (not isinstance(layer, dict) or set(layer) != {'tasks', 'previousCatalogSha256WithoutLearningUnits'}
@@ -137,8 +151,7 @@ def _remove_course_tasks(catalog, layer):
         exam, parent = task.get('examData'), parents.get(row['parentId'], {})
         if (task.get('type') != 'atomic' or task.get('nodeKind') != 'exam' or task.get('contains') != []
                 or not isinstance(exam, dict) or exam.get('reviewStatus') != 'released'
-                or not _identifiers(task.get('requires')) or not task['requires']
-                or exam.get('coveredGoalIds') != task['requires'] or _sha256(task) != row['currentSha256']
+                or not _examines_what_it_requires(task, parents) or _sha256(task) != row['currentSha256']
                 or parent.get('type') != 'cluster' or parent.get('contains', [])[-1:] != [row['goalId']]):
             raise ValueError('Invalid Mathematics course task: ' + row['goalId'])
         parent['contains'].pop()

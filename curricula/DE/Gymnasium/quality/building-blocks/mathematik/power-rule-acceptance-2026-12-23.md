@@ -1,5 +1,9 @@
 Verdict: confirmed
 
+Edition: sha256:ac4bd870e9fdf11b57557012725c447d628850d64c484cef02f306bbc6735157
+
+The reader saw edition sha256:f01f92c672d389eb6a9ad0b501e43ec11e0c0c81778f24d39ef9b3653e77c044. Afterwards only redundant prerequisite arrows of the closing task were removed. The packets of both editions, German and English, are identical apart from this digest.
+
 Checked corrections: (German and English)
 - Part A now asks for the unit of the slope, matching the A1 detail.
 - New part B (negative exponent): D′(b) = −108/b³, D′(3) = −4, correct.

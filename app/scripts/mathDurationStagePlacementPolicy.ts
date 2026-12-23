@@ -206,6 +206,20 @@ function restoreAssessmentEditions(catalog: MathCatalog, layer: AssessmentEditio
   }
 }
 
+/** A task names only its nearest prerequisites. It examines these and goals they build on, nothing else. */
+function examinesWhatItRequires(requires: unknown, covered: unknown, rows: NonNullable<MathCatalog['goals']>) {
+  if (!identifiers(requires) || !requires.length || !identifiers(covered) || !requires.every(id => covered.includes(id))) return false
+  const reached = new Set<string>()
+  const pending = [...requires]
+  while (pending.length) {
+    const id = pending.pop()!
+    if (reached.has(id)) continue
+    reached.add(id)
+    pending.push(...rows.find(goal => goal.id === id)?.requires ?? [])
+  }
+  return covered.every(id => reached.has(id))
+}
+
 /** Leave out the closing tasks the calendar never knew. A further task of a block only adds a row here. */
 function removeCourseTasks(catalog: MathCatalog, layer: CourseTaskLayer) {
   const rows = catalog.goals ?? []
@@ -220,8 +234,7 @@ function removeCourseTasks(catalog: MathCatalog, layer: CourseTaskLayer) {
     const exam = task.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
     const parent = rows.find(goal => goal.id === row.parentId)
     if (task.type !== 'atomic' || task.nodeKind !== 'exam' || !Array.isArray(task.contains) || task.contains.length
-      || exam?.reviewStatus !== 'released' || !identifiers(task.requires) || !task.requires.length
-      || JSON.stringify(exam.coveredGoalIds) !== JSON.stringify(task.requires)
+      || exam?.reviewStatus !== 'released' || !examinesWhatItRequires(task.requires, exam.coveredGoalIds, rows)
       || differs(task, row, 'currentSha256') || parent?.type !== 'cluster' || !Array.isArray(parent.contains)
       || parent.contains.at(-1) !== row.goalId) {
       throw new Error('Invalid Mathematics course task: ' + row.goalId)

@@ -134,10 +134,14 @@ class MathematicsPathBReplayTest(unittest.TestCase):
         _remove_course_tasks(copy.deepcopy(catalog), layer)
         last = catalog['goals'][-1]
         draft = dict(last, examData=dict(last['examData'], reviewStatus='draft'))
-        rows = [*layer['tasks'][:-1], dict(layer['tasks'][-1], currentSha256=_sha256(draft))]
-        with self.assertRaisesRegex(ValueError, 'Invalid Mathematics course task: '):
-            _remove_course_tasks(dict(copy.deepcopy(catalog), goals=[*copy.deepcopy(catalog['goals'][:-1]), draft]),
-                                 dict(layer, tasks=rows))
+        # Even with a new pin a task examines only its prerequisites and what they build on.
+        unrelated = dict(last, examData=dict(last['examData'], coveredGoalIds=[*last['examData']['coveredGoalIds'], 'extra']))
+        unexamined = dict(last, examData=dict(last['examData'], coveredGoalIds=last['examData']['coveredGoalIds'][:-1]))
+        for name, changed in (('draft', draft), ('unrelated goal', unrelated), ('unexamined prerequisite', unexamined)):
+            rows = [*layer['tasks'][:-1], dict(layer['tasks'][-1], currentSha256=_sha256(changed))]
+            with self.subTest(name), self.assertRaisesRegex(ValueError, 'Invalid Mathematics course task: '):
+                _remove_course_tasks(dict(copy.deepcopy(catalog), goals=[*copy.deepcopy(catalog['goals'][:-1]), changed]),
+                                     dict(layer, tasks=rows))
         used = copy.deepcopy(catalog)
         used['goals'][0]['requires'] = [*used['goals'][0].get('requires', []), last['id']]
         with self.assertRaisesRegex(ValueError, 'course tasks do not restore'):
