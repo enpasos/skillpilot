@@ -71,6 +71,10 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
     private static final Set<String> MATRIX_SKILLS = Set.of(
             "304111dd-426b-520b-a275-3fa37da1b0e0", "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
             "f378917f-2ca7-4c68-bd66-3f9457095dd5");
+    /** Closing tasks of the matrix blocks that also apply in Bavaria. */
+    private static final Set<String> MATRIX_EXAMS = Set.of(
+            "f2fd0dc1-7e7c-56ad-aadc-856a61c01756", "9fa41c90-055d-5ca9-9b31-876b18e274db",
+            "5c3af33f-c7e6-5292-9967-8f38ec599663");
     private static final Set<String> PREVIOUSLY_WAIVED = Stream.concat(MATRIX_SKILLS.stream(), Stream.of(POLAR, ROOTS))
             .collect(Collectors.toUnmodifiableSet());
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
@@ -172,8 +176,13 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         assertThat(projection.waivedGoals(context, observed, ids -> Map.of(DECK, 1.0)))
                 .doesNotContain(COORDINATES, ADDITION, TRANSLATION);
         if (land.equals("DE-BY")) {
-            assertThat(own.rootGoalIds()).containsAll(MATRIX_SKILLS);
+            // Since 23 December 2026 these closing tasks examine the matrix skills, so no skill is an obligation of its own.
+            assertThat(targets).containsAll(MATRIX_EXAMS);
+            assertThat(own.coveredGoalIds()).containsAll(MATRIX_SKILLS);
+            assertThat(own.rootGoalIds()).doesNotContainAnyElementsOf(MATRIX_SKILLS);
             assertThat(waived).doesNotContainAnyElementsOf(PREVIOUSLY_WAIVED);
+            var matrixPasses = MATRIX_EXAMS.stream().collect(Collectors.toMap(id -> id, id -> 1.0));
+            assertThat(projection.waivedGoals(context, observed, ids -> matrixPasses)).containsAll(MATRIX_SKILLS);
         }
         assertThat(waived).doesNotContain(POLAR);
         // Only current exams can waive their prerequisites. The old paper is historical.
