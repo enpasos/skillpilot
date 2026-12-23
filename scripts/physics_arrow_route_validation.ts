@@ -40,6 +40,8 @@ export const courseArrowConsumerIds = [
   '1efd90d0-96a1-5e28-a426-1138048ae951', // velocity in moving frames, names b77a7e93 itself
   '7937568d-bab7-5c9a-a675-de1824e6fbad', // velocity of a horizontal throw, names b77a7e93 itself
   '006bb12a-1aee-5488-9f4d-c9d44b0dca25', // weight and drag of a falling capsule, names b77a7e93 itself
+  '639e999e-c27c-57ab-83f7-cf36f7412200', // field strength and force at a map point of a moon
+  'c4b0e421-9878-5e4b-aad6-e0ab74928a28', // velocity and force of a planet on a circular orbit
 ]
 const arrowLedgerPath = 'curricula/DE/Gymnasium/quality/release-model/physik.semantic-kinds.json'
 const arrowDigest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex')
