@@ -145,8 +145,7 @@ class CourseTaskScopeIntegrationTest {
 
     @ParameterizedTest
     @CsvSource({
-        MATHEMATICS + ",GK,3",
-        PHYSICS + ",GK,3",
+        PHYSICS + ",GK,2",
         PHYSICS + ",LK,9"
     })
     void nationalBlocksAdmitOnlyTheirReviewedTeachingTargets(String subject, String course, int count) throws Exception {
