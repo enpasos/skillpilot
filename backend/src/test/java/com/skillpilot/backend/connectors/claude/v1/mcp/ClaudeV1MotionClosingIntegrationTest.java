@@ -59,6 +59,7 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
         var goals = new LinkedHashSet<>(LESSONS);
         goals.addAll(SINGLES);
         goals.add(CLOSING);
+        goals.addAll(NATIONAL_CLOSINGS.values());
         assertThat(placedUnder(unit)).containsExactlyInAnyOrderElementsOf(goals);
         assertThat(scope.seedAtomicGoalIds()).containsAll(goals);
         var before = learnerService.getMastery(learnerId);
@@ -69,7 +70,7 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(descend(chain(unit))).isTrue();
         var cards = new LinkedHashSet<String>();
         for (String id : LESSONS) {
-            var offer = practiseDueCards(context(), cards, CARDS);
+            var offer = passBlockClosings(autoPilot, cards);
             assertThat(frontierIds(offer)).doesNotContain(CLOSING);
             var active = start(offer, autoPilot, id);
             if (id.equals(CART_OPENING)) {
@@ -107,7 +108,7 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
         checkCards(ready, CARDS, 0);
         motionTrace.add(Map.of("step", "cards", "checked", cards.stream().sorted().toList()));
         newChat();
-        var attempt = start(context(), autoPilot, CLOSING);
+        var attempt = start(passBlockClosings(autoPilot, cards), autoPilot, CLOSING);
         assertNoAnswers(attempt);
         assertThat(attempt.at("/activeGoal/examData/task").asText()).contains("eigenes unverändertes Protokoll",
                 "gleichförmige Fahrt", "Tachoanzeige", "Wo muss sie starten?", "was Pia zählt")
@@ -140,11 +141,12 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(passed.required("savedGoalId").asText()).isEqualTo(CLOSING);
         motionTrace.add(Map.of("step", "assessment", "goal", activeId(retry), "acceptedPoints", threshold));
         newChat();
+        var closed = passBlockClosings(autoPilot, cards);
         var earned = learnerService.getMastery(learnerId);
+        assertThat(NATIONAL_CLOSINGS.values()).allSatisfy(id -> assertThat(earned).containsEntry(id, 1.0));
         for (String lesson : LESSONS) assertThat(earned).containsEntry(lesson, 1.0);
         assertThat(earned).containsEntry(CLOSING, 1.0);
         for (String id : SINGLES) assertThat(earned.getOrDefault(id, 0.0)).as(id).isZero();
-        var closed = context();
         assertThat(activeId(closed)).isBlank();
         assertThat(learnable(closed)).isEmpty();
         assertThat(closed.at("/cardStep/boxCards").asInt(-1)).isZero();
@@ -154,6 +156,18 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
         motionTrace.add(Map.of("step", "continue", "outsideUnit", !goals.contains(next)));
         var trace = VIEWS.resolveSibling("quality/learning-units/applications/chat-motion-closing.json");
         assertThat(mapper.<JsonNode>valueToTree(motionTrace)).isEqualTo(mapper.readTree(trace.toFile()));
+    }
+
+    // Each block of the course without a Land ends with a task of its own. The joint task connects the blocks.
+    // The reviewed trace holds the lessons and the joint task only.
+    private JsonNode passBlockClosings(boolean autoPilot, Set<String> cards) throws Exception {
+        while (true) {
+            var offer = practiseDueCards(context(), cards, CARDS);
+            boolean open = !activeId(offer).isBlank() || !learnable(offer).isEmpty();
+            String next = open ? chooseGoal(offer, autoPilot) : null;
+            if (next == null || !NATIONAL_CLOSINGS.containsValue(next)) return offer;
+            passBlockClosing(offer, next);
+        }
     }
 
     private JsonNode start(JsonNode offer, boolean autoPilot, String expected) throws Exception {

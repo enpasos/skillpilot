@@ -231,13 +231,19 @@ test('Path B closes five mathematics blocks through their own assessed Sek II ro
   const task = goals.find(goal => goal.id === packets)!
   assert(terminals.has(packets) && task.requires?.includes(union))
   assert(!task.examData!.coveredGoalIds!.includes(union))
-  const withoutUnion = goals.map(goal => goal.id === packets
+  // Q1 examines the union in a task of its own. The mutations below leave that second route out.
+  const withoutEdge = (graph: typeof goals, taskIds: Set<string>) => graph.map(goal => taskIds.has(goal.id)
     ? { ...goal, requires: goal.requires!.filter(id => id !== union) } : goal)
+  const otherTasks = new Set(goals.filter(goal => goal.id !== packets && goal.requires?.includes(union)).map(goal => goal.id))
+  assert(goals.filter(goal => otherTasks.has(goal.id)).every(goal => goal.examData?.coveredGoalIds?.includes(union)))
+  const packetsOnly = withoutEdge(goals, otherTasks)
   const findings = (graph: typeof goals) =>
     new Set(validateHardDirectAtomicRoutes(graph, semanticKindByGoalId, profile).map(finding => finding.goalId))
-  assert.deepEqual(findings(withoutUnion), new Set([union]))
-  const cut = goals.map(goal => terminals.has(goal.id) ? { ...goal, requires: [] } : goal)
-  assert.deepEqual(findings(cut), new Set([...terminals, union]))
+  const withoutOtherTasks = findings(packetsOnly)
+  assert(!withoutOtherTasks.has(union), 'the packet task alone keeps the route')
+  assert.deepEqual(findings(withoutEdge(packetsOnly, new Set([packets]))), new Set([...withoutOtherTasks, union]))
+  const cut = packetsOnly.map(goal => terminals.has(goal.id) ? { ...goal, requires: [] } : goal)
+  assert.deepEqual(findings(cut), new Set([...withoutOtherTasks, ...terminals, union]))
 })
 
 test('the Bavarian Ph9.2 path proves only its own assessed terminal and requires every explicit placement and edge', async () => {

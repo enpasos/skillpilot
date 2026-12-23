@@ -180,8 +180,11 @@ class Course:
             if 'taskId' in block:
                 keys.append(block['taskId'])
             children = list(map(target, keys))
-            # The assessment keeps the block's name. Label its role in the view
+            # The assessment, or an earlier edition kept for practice, has the block's name. Label its role in the view
             # so the parent and the closing entry are distinguishable (CPV-203).
+            for key, child in zip(keys, children):
+                if key in block.get('practiceIds', ()) and self.goals[key]['title'] == block['title']:
+                    child['displayLabel'] = 'Übungsaufgabe · ' + block['title']
             if 'taskId' in block and self.goals[block['taskId']]['title'] == block['title']:
                 children[-1]['displayLabel'] = 'Abschlussaufgabe · ' + block['title']
             entries[bid] = section(bid, block['title'], block['titleEn'], children)

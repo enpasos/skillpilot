@@ -95,7 +95,7 @@ class SchoolTest(TestCase):
         with_note, without = self.get(seen), self.get()
         self.assertEqual({**without, "work": seen}, with_note)
 
-    def test_the_published_plan_names_blocks_of_the_basic_course_once(self):
+    def test_the_published_plan_names_blocks_of_the_core_courses_once(self):
         root = Path(__file__).resolve().parents[1]
         plan = json.loads((root / PACKAGES).read_bytes())
         known = {s: {b["id"]: b["level"] for b in json.loads((root / COURSES[c]).read_bytes())["blocks"]}
@@ -104,4 +104,4 @@ class SchoolTest(TestCase):
         self.assertEqual(len(blocks), len(set(blocks)))
         for p in plan["packages"]:
             self.assertLessEqual(len(p["blocks"]), 5)
-            self.assertLessEqual({known[p["subject"]][key] for key in p["blocks"]}, set("EG"))
+            self.assertLessEqual({known[p["subject"]][key] for key in p["blocks"]}, set("EGL"))
