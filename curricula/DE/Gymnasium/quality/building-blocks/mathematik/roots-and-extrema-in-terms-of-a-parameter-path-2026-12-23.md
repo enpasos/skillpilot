@@ -12,3 +12,5 @@ Must fix: none.
 Should improve: none.
 
 Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only change is the reworded prior goal on shifting graphs, now stated for g(x)=f(x-c)+d; it names the same x- and y-shifts as the removed line. Finding parameters from zeros and classifying extrema by sign change does not use anything that was removed.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only difference in prior knowledge is that the sine and cosine goal and its lesson now also name the period 2π; a word diff shows pure additions. Roots and extrema of polynomial families with a parameter (closing parts A to D) depend on nothing that was removed or reworded.

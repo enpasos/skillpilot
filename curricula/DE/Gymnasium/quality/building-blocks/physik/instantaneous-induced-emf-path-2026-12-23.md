@@ -11,3 +11,5 @@ Must fix: none.
 Should improve: none.
 
 Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:d9a547b15772820b3fba52905ade69460431a18850da5478dc121829e79e3778 with this one. The goal's induction law U_ind(t) = -N dΦ/dt and two prior goals (flux Φ = B·A·cos α, mean emf -N ΔΦ/Δt with Lenz's rule) were retypeset in TeX. Signs, N and the angle definition between field and area normal are unchanged, so the derivative lesson still builds on the same prior knowledge.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only difference in prior knowledge is that the sine and cosine goal line now also names the period. The induction-law path, where closing part B takes the period of a rotating coil from two opposite peaks, is only better supported by this.

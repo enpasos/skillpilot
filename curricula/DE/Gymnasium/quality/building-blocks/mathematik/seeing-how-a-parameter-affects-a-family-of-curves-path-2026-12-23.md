@@ -14,3 +14,5 @@ Should improve:
 - Optional: a wrong shift sign in D costs only half a point.
 
 Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only change is the reworded prior goal on shifting graphs, now stated for g(x)=f(x-c)+d; it names the same x- and y-shifts as the removed line. The closing task on parameter effects, including the shifted periodic g in part D, loses nothing, and no path sentence changes.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only difference in prior knowledge is that the sine and cosine goal and its lesson now also name the period 2π; a word diff shows pure additions. The family a·sin(x)+1 in goal 1 and the period change under an inner factor in goal 3 and closing part D are better supported by the explicit period.
