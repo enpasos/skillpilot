@@ -1278,6 +1278,7 @@ def report(plan, head, now=None):
     from progress_linear_algebra import linear_algebra, work_note
     from progress_learning_goals import learning_goals
     from progress_products import history_trees, walk
+    from progress_school import school, work_note as school_note
     from progress_sprint_evidence import attach_checks
     from progress_sprints import sprints, sunday_report
     from progress_unit_forecast import sprint_scenarios
@@ -1293,6 +1294,8 @@ def report(plan, head, now=None):
         goals = learning_goals(log, objects.read, git, now, BERLIN)
         overall = overview(head, datetime.fromtimestamp(now, BERLIN).date(), ROOT / PREVIEW, git, tree, objects)
         algebra = linear_algebra(head, datetime.fromtimestamp(now, BERLIN).date(), git, objects)
+        measured = datetime.fromtimestamp(now, BERLIN)
+        subjects = school(head, measured, objects, school_note(OUTPUT / "school-m9.json", measured))
         schedule_source = objects.read(f"{head}:{SPRINTS.relative_to(ROOT).as_posix()}")
         config = json.loads(schedule_source) if schedule_source else {"sprints": []}
         goals_by_block = [g for row in config["sprints"] for g in row["goals"] if "blocks" in g]
@@ -1312,11 +1315,10 @@ def report(plan, head, now=None):
             item.pop(key, None)
         item["rows"] = [{k: r[k] for k in ("kind", "label", "group", "done", "total", "open")}
                         for r in item["rows"]]
-    measured = datetime.fromtimestamp(now, BERLIN)
     if algebra and not algebra["courseM9"]:
         algebra["work"] = work_note(OUTPUT / "lineare-algebra.json", algebra["courseSha256"], measured)
     return {"measuredAt": measured.isoformat(timespec="seconds"),
-            "learningGoals": goals, "overview": overall, "linearAlgebra": algebra,
+            "learningGoals": goals, "overview": overall, "school": subjects, "linearAlgebra": algebra,
             "sunday": sunday_report(schedule, goals) if measured.weekday() == 6 else None,
             "root": root, "sprints": schedule, "refreshing": False, "stale": False}
 

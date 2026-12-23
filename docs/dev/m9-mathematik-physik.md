@@ -8,6 +8,8 @@ Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt Aufbau und Kursgrenzen f
 
 Der Zuschnitt ist da: 283 Bausteine in Mathematik, 215 in Physik. Keiner hat M9. Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
 
+Das lokale Dashboard zeigt auf der Startseite, was bis M9 fehlt, woran wir gerade arbeiten und wann ein Ziel bei gleichbleibendem Tempo erreicht wäre. Gestartet wird es mit `python3 scripts/progress_dashboard.py`. Die Reihenfolge der Pakete steht in `scripts/config/school-m9-packages.json`. Ein Datum erscheint erst, wenn mindestens fünf Bausteine an mindestens drei Tagen geprüft sind. Es reicht höchstens zehnmal so weit wie das bisher Geschaffte.
+
 | Etappe | Bausteine | Lernziele | mit eigener Abschlussaufgabe |
 | --- | ---: | ---: | ---: |
 | 1 · Sek II bis zum Grundkurs (E und GK) | 148 | 430 | 22 |

@@ -357,43 +357,45 @@ try {
 
     // One tile per block, even on a narrow screen. A refresh can change only the draft.
     const block = {id:'a',subject:'M',term:'8',name:'Prisma <img src=x>',question:'Wie groß ist es?',
-      state:1,exercises:1,targets:2,cards:3,tasks:0,partial:true}
-    response = {...measured,overview:{provisional:true,day:'2026-12-17',reset:null,delta:[0,1,-1,3],
-      blocks:[block,{...block,id:'b',subject:'P',term:'frei',name:'Tragfläche'}]}}
+      state:1,targets:2,met:['closing'],missing:['lesson']}
+    const milestone = {name:'Etappe 1',note:'Oberstufe',total:2,m9:0,read:0,complete:0,tasks:1,lessons:0,left:2,eta:null,needs:14}
+    const school = {day:'2026-12-23',blocks:[block,{...block,id:'b',subject:'P',term:'frei',name:'Tragfläche',state:0,met:[]}],
+      pace:{done:4,days:2,since:'2026-12-22',known:false},rule:{sample:5,days:3,reach:10},
+      packages:[{...milestone,name:'Erstes Paket',blocks:['a']},{...milestone,name:'Zweites Paket',blocks:['b']}],
+      stages:[milestone],total:{...milestone,name:'Beide Fächer auf M9'},work:null}
+    response = {...measured,school}
     await page.evaluate(()=>refresh())
-    assert.match(await page.locator('body').innerText(),/Vorläufiger Zuschnitt/i)
-    for (const id of ['review','products','basis']) assert.ok(await page.locator('#'+id).isHidden())
-    assert.ok(await page.locator('#sprint').isVisible())
+    for (const id of ['review','products','basis','sprint']) assert.ok(await page.locator('#'+id).isHidden())
+    const summary = page.locator('#overview')
+    assert.match(await summary.innerText(),/0 von 2\s+Bausteinen auf M9.*4 Lernziele/s)
     const tiles = page.locator('#overview button[data-block]')
     assert.equal(await tiles.count(),2)
     await tiles.first().click()
-    assert.match(await page.locator('#block-info').innerText(),/Prisma <img src=x>/)
+    const info = await page.locator('#block-info').innerText()
+    assert.match(info,/Prisma <img src=x>.*angefangen.*es fehlen Lerntexte.*offen: 1 · Lernweg gangbar/s)
+    assert.doesNotMatch(info,/2 · Abschluss/)
     assert.equal(await page.locator('#overview img').count(),0)
     await fits()
+    // No date is shown before the sample is large enough; the page says what is missing instead.
+    const pace = page.locator('#pace')
+    assert.match(await pace.innerText(),/noch nicht abschätzbar\s+ab 14 geprüften Bausteinen/)
+    assert.match(await page.locator('#pace-note').innerText(),/4 Bausteine in 2 Tagen.*noch zu wenig/s)
+    // Without a note the first open package is the current one. The note names another and never counts.
+    const active = page.locator('.packages .active')
+    assert.match(await active.innerText(),/Erstes Paket.*in Arbeit/s)
+    school.work = {asOf:'2026-12-23T06:00:00+01:00',package:1,steps:['Aufgabe <img src=x> entsteht']}
+    Object.assign(school.pace,{done:20,days:5,known:true})
+    school.stages = [{...milestone,read:1,left:1,eta:'2027-01-30',needs:null}]
+    await page.evaluate(()=>refresh())
+    assert.match(await active.innerText(),/Zweites Paket.*Aufgabe <img src=x> entsteht.*zählt erst auf main/s)
+    assert.match(await pace.innerText(),/etwa 30\. Jan\.? 2027/)
     const deadline = page.locator('#deadline')
     assert.equal(await deadline.inputValue(),'2027-06-30')
-    const pace = page.locator('#pace')
-    const original = await pace.innerText()
+    const original = await pace.textContent()
     await deadline.fill('2026-12-24')
-    assert.notEqual(await pace.innerText(),original)
-    response.overview.provisional=false
-    response.overview.blocks.push({...block,id:'c',term:'Q1',name:'Steigung',planned:2,
-      state:0,exercises:0,cards:0,partial:false})
+    assert.notEqual(await pace.textContent(),original)
     await page.evaluate(()=>refresh())
-    assert.equal(await tiles.count(),3)
-    const summary = await page.locator('#overview').innerText()
-    assert.match(summary,/Zuschnitt auf main.*6 Lernziele/s)
-    assert.match(summary,/4 Lernziele stehen im Katalog, 2 sind geplant.*Steigung/s)
-    assert.doesNotMatch(summary,/Klasse Q1/)
-    await page.locator('#overview [data-block=c]').click()
-    assert.match(await page.locator('#block-info').innerText(),/0 im Katalog, 2 geplant/)
     assert.equal(await deadline.inputValue(),'2026-12-24')
-    assert.match(await pace.locator('thead').innerText(),/Letzte 7 Tage/)
-    // After a recut the change column counts at once from the first state of the new cut.
-    Object.assign(response.overview,{reset:'2026-12-18',since:'2026-12-18'})
-    await page.evaluate(()=>refresh())
-    assert.match(await pace.locator('thead').innerText(),/Seit 18\. Dez\./)
-    assert.match(await page.locator('#pace-note').innerText(),/Neuer Zuschnitt am 18\. Dezember 2026.*seit 18\. Dezember/s)
     await fits()
 
     // The local work note never changes either the main counts or the central course award.
