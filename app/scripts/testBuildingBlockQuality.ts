@@ -122,9 +122,10 @@ const record = (criterion: EvidenceRecord['criterion'], extra: Partial<EvidenceR
     reader: 'an independent reader', date: '2026-12-19', ...extra }
 }
 block = blockOf(evaluate())
+assert.ok(block.comicsSha256, 'the block has idea comics')
 const complete: EvidenceRegister = { schemaVersion: 1, landscapeId: course.landscapeId, records: [
-  record('path', { priorKnowledgeSha256: block.priorKnowledgeSha256 }), record('level'),
-  record('chat', { autoPilot: false }), record('chat', { autoPilot: true }), record('acceptance'),
+  record('path', { priorKnowledgeSha256: block.priorKnowledgeSha256, comicsSha256: block.comicsSha256 }), record('level'),
+  record('chat', { autoPilot: false }), record('chat', { autoPilot: true }), record('acceptance', { comicsSha256: block.comicsSha256 }),
 ] }
 const readEvidence = (file: string) => files.get(file) ?? null
 let result = evaluate({ register: complete, readEvidence })
@@ -258,17 +259,35 @@ byKey(reassigned, 'u1-column-picture').requires.push(dot)
 const reassignedBlock = blockOf(evaluate({ course: reassigned, register: walked, readEvidence }))
 assert.deepEqual(reassignedBlock.criteria.path.findings, [{ code: 'priorKnowledgeChanged', file: 'path.md' }])
 assert.ok(reassignedBlock.criteria.level.met)
+// A comic counts for the path reading and the acceptance of its block. Level, chats, the walk and every other block stay.
+function checkComicEdit(edited: typeof comics) {
+  const next = evaluate({ comics: edited, register: walked, readEvidence })
+  assert.equal(next.courseSha256, baseline.courseSha256)
+  assert.equal(next.walk.met, true)
+  const index = baseline.buildingBlocks.findIndex(item => item.taskId === task.id)
+  const { comicsSha256, criteria: { path, acceptance, ...untouched }, awardedM9, ...rest } = next.buildingBlocks[index]
+  const { comicsSha256: before, criteria: { path: read, acceptance: accepted, ...unread }, awardedM9: awarded, ...same } = baseline.buildingBlocks[index]
+  assert.ok(awarded && read.met && accepted.met)
+  assert.notEqual(comicsSha256, before)
+  assert.equal(awardedM9, false)
+  assert.deepEqual([path, acceptance], ['path.md', 'acceptance.md'].map(file => ({ met: false, findings: [{ code: 'comicsChanged', file }] })))
+  assert.deepEqual([untouched, rest], [unread, same])
+  assert.deepEqual(next.buildingBlocks.toSpliced(index, 1), baseline.buildingBlocks.toSpliced(index, 1))
+}
 for (const language of ['de', 'en'] as const) {
   const revised = structuredClone(comics)
   revised.get(row.id)![language]!.panels![0] += ' Hint.'
-  checkLocalEdit({ comics: revised })
+  checkComicEdit(revised)
   const alternate = structuredClone(comics)
   alternate.get(row.id)![language]!.altText += ' Hint.'
-  checkLocalEdit({ comics: alternate })
+  checkComicEdit(alternate)
 }
+const removed = new Map(comics)
+removed.delete(row.id)
+checkComicEdit(removed)
 const metadata = structuredClone(comics)
 Object.assign(metadata.get(row.id)!.de!, { keywords: ['new tag'] })
-assert.equal(evaluate({ comics: metadata, register: walked, readEvidence }).walk.met, true, 'unused comic metadata')
+assert.deepEqual(evaluate({ comics: metadata, register: walked, readEvidence }), baseline, 'unused comic metadata')
 const generated = generateBuildingBlockQualityStatus().courses.find(entry => entry.landscapeId === course.landscapeId)!
 assert.ok(comicInputs.has('scripts/config/comic-sets.json'))
 assert.ok([...comicInputs.keys()].some(path => path.endsWith('/comics/u1/oer-handouts.json')))
@@ -283,8 +302,8 @@ const input = { unitId: fresh1.unitId, criterion: 'path', file: 'u1-path.md', by
 const readings = (file: string) => file === 'u1-path.md' ? reading : file === 'u1-level.md' ? reading : null
 let register = upsertEvidence({ schemaVersion: 1, landscapeId: course.landscapeId, records: [] }, evidenceRecord(current, input))
 assert.deepEqual(register.records[0], { unitId: fresh1.unitId, criterion: 'path', file: 'u1-path.md', sha256: sha(reading),
-  contentSha256: fresh1.contentSha256, priorKnowledgeSha256: fresh1.priorKnowledgeSha256, result: 'confirmed',
-  reader: 'an independent reader', date: '2026-12-19' })
+  contentSha256: fresh1.contentSha256, priorKnowledgeSha256: fresh1.priorKnowledgeSha256, comicsSha256: fresh1.comicsSha256,
+  result: 'confirmed', reader: 'an independent reader', date: '2026-12-19' })
 assert.equal(blockOf(evaluate({ register, readEvidence: readings })).criteria.path.met, true)
 register = upsertEvidence(register, evidenceRecord(current, { ...input, criterion: 'level', file: 'u1-level.md' }))
 register = upsertEvidence(register, evidenceRecord(current, { ...input, date: '2026-12-20' }))
@@ -292,6 +311,11 @@ assert.deepEqual(register.records.map(entry => [entry.criterion, entry.date]), [
   'the same file replaces its record, and records stay in criterion order')
 assert.equal(blockOf(evaluate({ register, readEvidence: readings })).criteria.level.met, true)
 assert.throws(() => upsertEvidence(register, evidenceRecord(current, { ...input, criterion: 'acceptance' })), /already records path/)
+// Only the path and the acceptance of a block with comics name them.
+assert.equal(evidenceRecord(current, { ...input, criterion: 'acceptance' }).comicsSha256, fresh1.comicsSha256)
+assert.ok(!('comicsSha256' in evidenceRecord(current, { ...input, criterion: 'level' })))
+const plain = current.buildingBlocks.find(entry => !entry.comicsSha256)!
+assert.ok(!('comicsSha256' in evidenceRecord(current, { ...input, unitId: plain.unitId })))
 for (const wrong of [{ criterion: 'closing' }, { file: 'U1 path.md' }, { file: 'review.json' }, { bytes: null },
   { result: 'Confirmed' }, { reader: ' ' }, { date: '2026-02-30' }, { autoPilot: true }, { unitId: courseRoot }]) {
   assert.throws(() => evidenceRecord(current, { ...input, ...wrong }), JSON.stringify(wrong))
@@ -313,7 +337,8 @@ const orthonormal = byKey(course, 'u8-orthonormal-columns')
 const omitted = fresh()
 byKey(omitted, 'u9-closing-task-properties').requires = properties.requires.filter(id => id !== orthonormal.id)
 const oldBlock = evaluate({ course: omitted }).buildingBlocks.find(entry => entry.taskId === properties.id)!
-const oldPath = record('path', { contentSha256: oldBlock.contentSha256, priorKnowledgeSha256: oldBlock.priorKnowledgeSha256 }, oldBlock.unitId)
+const oldPath = record('path', { contentSha256: oldBlock.contentSha256, priorKnowledgeSha256: oldBlock.priorKnowledgeSha256,
+  comicsSha256: oldBlock.comicsSha256! }, oldBlock.unitId)
 const updated = evaluate({ register: { ...complete, records: [oldPath] }, readEvidence })
   .buildingBlocks.find(entry => entry.taskId === properties.id)!
 assert.deepEqual(updated.criteria.path.findings, [{ code: 'priorKnowledgeChanged', file: oldPath.file }])

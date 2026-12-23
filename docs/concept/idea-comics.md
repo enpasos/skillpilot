@@ -28,6 +28,12 @@ An overview of all comics of a unit or building block belongs on the public comi
 4. Pilot's closing question with the answer behind a click,
 5. the way on: the same goal with the SkillPilot coach, and the next comic of the unit.
 
+Above the title a trail shows where the page belongs and leads up level by level (asked for by the Product Owner, 23 December 2026):
+
+> [Idea comics](https://skillpilot.com/comics) › [Linear Algebra](https://skillpilot.com/comics/linear-algebra/en) › [Systems of Linear Equations: Geometry and Elimination](https://skillpilot.com/comics/linear-algebra/u1/en) › Comic 1 of 7
+
+The overviews of a course and of a unit carry the same trail. Each name is the heading of the page it leads to, and the page itself stands last and is no link. Because the trail names the levels above, a heading names only its own page.
+
 The text of the panels is available on request for readers who cannot see the image. Review marks, pixel sizes, unit codes and curriculum paragraphs do not belong on the page.
 
 **The sheet** is a PDF of two pages that prints on A4 and on US Letter, because all content lies inside the area both formats share.
@@ -80,7 +86,7 @@ The visible page stays small. What search engines, directories and AI assistants
 | --- | --- |
 | Page head | Title, description, canonical address, one `hreflang` link per language and `x-default`, `rel="license"`, a link to the PDF, Open Graph tags with a link preview image |
 | Page head, JSON-LD | A schema.org `LearningResource`: name, description, language, licence, `teaches`, educational level, audience, position in its series, the image with its text alternative and digital source type, the PDF as `encoding`; and the breadcrumb trail |
-| Overviews, JSON-LD | A `CollectionPage` with the list of its comics |
+| Overviews, JSON-LD | A `CollectionPage` with the list of its comics and, for a course or a unit, the breadcrumb trail |
 | `comics/sitemap.xml` | Every page with its language alternates and its image; named in `robots.txt` |
 | `comics/catalog.json` | Every comic edition with page, sheet and licence, for agents that prefer one file |
 | PDF, XMP | Title, description, keywords, language, licence (`cc:license`, rights statement), attribution name and address, digital source type |
@@ -109,12 +115,11 @@ A comic is made only from SkillPilot's own teaching texts, never from a third pa
 3. Run `python3 scripts/derive_comic_web_images.py`, then `python3 scripts/deploy_comics.py`. The notes for teachers must fit on one page with a line to spare, because every build prints the sheets itself and may break a line differently.
 4. Look at the result with `python3 scripts/preview_comic_site.py`.
 5. Run `npm --prefix app run test:comic-site`.
-6. Renew the M9 evidence of the building blocks concerned. The texts of a comic are part of its block, so a new or changed comic takes [M9](curriculum-quality-and-human-trial.en.md#sec-qa-learning-quality-m9) from the block and from the walk of the whole course.
+6. Renew the M9 evidence of the building blocks concerned. A new comic, or a changed text of one, takes [M9](curriculum-quality-and-human-trial.en.md#sec-qa-learning-quality-m9) from its block until the path is read and the block is approved again. The level, the chats and the walk of the whole course keep their evidence (Product Owner, 23 December 2026).
     - A reader that took no part in making the comic reads the path again, with the texts and pictures in both languages. Every error is corrected and read once more. Then the block is approved again.
     - The comic's sentence in `content/skillpilot-comics-linalg` belongs to the reading, because the coach gets it once a learner has selected that package.
-    - Level, chats and walk carry over as long as nothing but comics has changed.
 
-    The [renewal for U12 to U14](https://github.com/enpasos/skillpilot/blob/main/curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/README.md#idea-comics-of-u12-to-u14-23-december-2026) shows each step.
+    The [renewal for U12 to U14](https://github.com/enpasos/skillpilot/blob/main/curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/README.md#idea-comics-of-u12-to-u14-23-december-2026) shows both steps.
 
 A new unit or course starts with its own manifest and a line in `scripts/config/comic-sets.json`.
 

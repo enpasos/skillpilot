@@ -95,8 +95,15 @@ class Page(HTMLParser):
         self.images: list[dict[str, str]] = []
         self.structured: list[dict] = []
         self.visible: list[str] = []
+        self.heading = ""
+        # Every link, and every entry of the trail, as the text a reader sees and the address behind it.
+        self.anchors: list[tuple[str, str]] = []
+        self.trail: list[tuple[str, str]] = []
         self.formulas = 0
         self._stack: list[str] = []
+        self._starts: dict[str, int] = {}
+        self._address = ""
+        self._in_trail = False
         self._ld = False
         self._math_depth: int | None = None
         self.feed(text)
@@ -120,6 +127,11 @@ class Page(HTMLParser):
             self.references.append(values.get("src", ""))
         elif tag == "script":
             self._ld = values.get("type") == "application/ld+json"
+        elif tag == "nav":
+            self._in_trail = values.get("class") == "trail"
+        if tag in ("h1", "li", "a"):
+            self._starts[tag] = len(self.visible)
+            self._address = values.get("href", "")
         if tag not in ("meta", "link", "img", "br"):
             self._stack.append(tag)
             if self._math_depth is None and tag == "span" and "katex" in values.get("class", "").split():
@@ -131,6 +143,16 @@ class Page(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "script":
             self._ld = False
+        if tag in self._starts:
+            text = squeeze(" ".join(self.visible[self._starts.pop(tag):]))
+            if tag == "h1":
+                self.heading = text
+            elif tag == "a":
+                self.anchors.append((text, self._address))
+            elif self._in_trail:
+                self.trail.append((text, self._address))
+        if tag == "nav":
+            self._in_trail = False
         if tag in self._stack:
             while self._stack.pop() != tag:
                 pass
@@ -153,6 +175,7 @@ class ComicSiteTest(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.sets = load_comic_sets()
         cls.site = pages.build_site(cls.sets)
+        cls.parsed: dict[str, Page] = {}
         cls.origin = cls.sets[0].origin
         cls._tmp = tempfile.TemporaryDirectory()
         cls.out = Path(cls._tmp.name)
@@ -170,8 +193,10 @@ class ComicSiteTest(unittest.TestCase):
                         yield comic_set, comic, lang
 
     def page(self, path: str) -> Page:
-        relative = path.removeprefix("/comics").strip("/")
-        return Page(self.site[f"{relative}/index.html" if relative else "index.html"])
+        if path not in self.parsed:
+            relative = path.removeprefix("/comics").strip("/")
+            self.parsed[path] = Page(self.site[f"{relative}/index.html" if relative else "index.html"])
+        return self.parsed[path]
 
     def test_every_original_is_the_reviewed_image_and_has_its_runtime_copy(self) -> None:
         for comic_set in self.sets:
@@ -341,8 +366,35 @@ class ComicSiteTest(unittest.TestCase):
             self.assertEqual(resource["encoding"]["contentUrl"], comic_set.origin + pdf_path)
             self.assertEqual(resource["encoding"]["encodingFormat"], "application/pdf")
             self.assertIn("TrainedAlgorithmicMedia", resource["image"]["digitalSourceType"])
-            crumbs = next(node for node in graph if node["@type"] == "BreadcrumbList")
-            self.assertEqual(crumbs["itemListElement"][-1]["item"], url)
+
+    def test_the_trail_leads_up_level_by_level(self) -> None:
+        for comic_set in self.sets:
+            for lang in comic_set.languages:
+                root = pages.root_page_path(lang)
+                course = pages.course_page_path(comic_set, lang)
+                unit = comic_set.unit_page_path(lang)
+                self.assertEqual(self.page(root).trail, [], "nothing stands above the whole collection")
+                # Each page with the pages above it and what the trail calls the page itself.
+                expected = [(course, [root], self.page(course).heading),
+                            (unit, [root, course], self.page(unit).heading)]
+                comics = [c for c in comic_set.comics if comic_set.has_edition(c, lang)]
+                for index, comic in enumerate(comics, start=1):
+                    here = pages.TEXTS[lang]["comicOf"].format(index=index, total=len(comics))
+                    expected.append((comic_set.comic_page_path(comic, lang), [root, course, unit], here))
+                for path, above, here in expected:
+                    page = self.page(path)
+                    self.assertEqual({self.page(address).lang for address in above}, {lang}, path)
+                    # A name in the trail is the heading of the page it leads to; the page itself is no link.
+                    self.assertEqual(
+                        page.trail, [*((self.page(address).heading, address) for address in above), (here, "")], path)
+                    data = page.structured[0]
+                    crumbs = data.get("breadcrumb") or next(
+                        node for node in data["@graph"] if node["@type"] == "BreadcrumbList")
+                    self.assertEqual(
+                        [(item["position"], shown(item["name"]), item["item"]) for item in crumbs["itemListElement"]],
+                        [(index, self.page(address).heading, self.origin + address)
+                         for index, address in enumerate([*above, path], start=1)],
+                        f"{path}: machines read the same way up")
 
     def test_formulas_are_set_on_pages_and_sheets_and_kept_as_tex_for_machines(self) -> None:
         comic_set = with_formulas(
@@ -416,17 +468,22 @@ class ComicSiteTest(unittest.TestCase):
                     self.assertIn(path, assets, f"{name}: {reference} names no file")
                 else:
                     relative = path.removeprefix("/comics").strip("/")
-                    self.assertIn(f"{relative}/index.html" if relative else "index.html", self.site,
-                                  f"{name}: {reference} names no page")
+                    target = f"{relative}/index.html" if relative else "index.html"
+                    self.assertIn(target, self.site, f"{name}: {reference} names no page")
+                    self.assertNotEqual(target, name, f"{name}: a link leads to the page it stands on")
 
     def test_overviews_list_every_comic_of_their_scope(self) -> None:
         for comic_set in self.sets:
             for lang in comic_set.languages:
                 comics = [c for c in comic_set.comics if comic_set.has_edition(c, lang)]
                 expected = [comic_set.comic_page_path(c, lang) for c in comics]
-                for path in (comic_set.unit_page_path(lang), pages.course_page_path(comic_set, lang),
-                             pages.root_page_path(lang)):
+                levels = (comic_set.unit_page_path(lang), pages.course_page_path(comic_set, lang),
+                          pages.root_page_path(lang))
+                for path in levels:
                     page = self.page(path)
+                    # The levels above and below are linked by the headings of their pages.
+                    self.assertEqual({(name, address) for name, address in page.anchors if address in levels},
+                                     {(self.page(address).heading, address) for address in levels if address != path})
                     self.assertEqual(page.lang, lang, path)
                     listed = [ref for ref in page.references if ref in expected]
                     self.assertEqual(listed, expected, f"{path}: comics in their order")

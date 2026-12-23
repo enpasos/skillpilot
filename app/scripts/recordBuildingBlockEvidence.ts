@@ -11,9 +11,10 @@
  * `--auto-pilot` is required for chat runs and the whole walk and refused otherwise. The whole walk is recorded on the
  * course's own unit. The record binds the file's SHA-256 and the digests the central report computes now
  * (generateBuildingBlockQualityStatus): the block's contentSha256, for the path also its priorKnowledgeSha256, for the
- * walk the courseSha256. It replaces a record with the same unit, criterion, mode and file; a file already bound to
- * another unit, criterion or mode is refused. Records stay sorted, so the register's JSON is stable. Afterwards
- * `npm run report:building-block-quality` writes the report.
+ * path and the acceptance also the comicsSha256 of a block with idea comics, for the walk the courseSha256. It replaces
+ * a record with the same unit, criterion, mode and file; a file already bound to another unit, criterion or mode is
+ * refused. Records stay sorted, so the register's JSON is stable. Afterwards `npm run report:building-block-quality`
+ * writes the report.
  */
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -54,7 +55,7 @@ export interface CurrentCourse {
   courseSha256: string
   /** The course's own unit, which carries the whole walk. */
   rootUnitId: string
-  buildingBlocks: { unitId: string; contentSha256: string; priorKnowledgeSha256: string }[]
+  buildingBlocks: { unitId: string; contentSha256: string; priorKnowledgeSha256: string; comicsSha256: string | null }[]
 }
 
 const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
@@ -83,6 +84,7 @@ export function evidenceRecord(course: CurrentCourse, input: EvidenceInput): Evi
   }
   let contentSha256: string
   let priorKnowledgeSha256: string | undefined
+  let comicsSha256: string | null = null
   if (criterion === 'walk') {
     if (input.unitId !== course.rootUnitId) throw new Error(`The whole walk is recorded on the course's own unit ${course.rootUnitId}`)
     contentSha256 = course.courseSha256
@@ -91,6 +93,7 @@ export function evidenceRecord(course: CurrentCourse, input: EvidenceInput): Evi
     if (!block) throw new Error(`${input.unitId} is no building block of ${course.landscapeId}`)
     contentSha256 = block.contentSha256
     if (criterion === 'path') priorKnowledgeSha256 = block.priorKnowledgeSha256
+    if (criterion === 'path' || criterion === 'acceptance') comicsSha256 = block.comicsSha256
   }
   // The field order of EvidenceRecord, so that the register reads the same however it was written.
   return {
@@ -98,6 +101,7 @@ export function evidenceRecord(course: CurrentCourse, input: EvidenceInput): Evi
     ...(input.autoPilot === undefined ? {} : { autoPilot: input.autoPilot }),
     file: input.file, sha256: sha(input.bytes), contentSha256,
     ...(priorKnowledgeSha256 ? { priorKnowledgeSha256 } : {}),
+    ...(comicsSha256 ? { comicsSha256 } : {}),
     result: input.result, reader, date: input.date,
   }
 }

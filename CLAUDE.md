@@ -102,7 +102,9 @@ proves the ability, the path has been walked through in chat, and the review
 is independent. It unlocks and disables nothing. M9 is the last level that
 can be checked without real learners, so a course with M9 is finished in
 that sense; each criterion names its evidence, and a changed block loses M9
-until its evidence is renewed, without CI stopping the change (18 December 2026). Built for Linear Algebra:
+until its evidence is renewed, without CI stopping the change (18 December 2026).
+A new or changed idea comic takes only the path reading and the approval from
+its block (Product Owner, 23 December 2026). Built for Linear Algebra:
 the central award gives M8 by these rules (`learning-unit-quality-v2`; cut,
 blocks, folders and order computed, readability and the whole as recorded
 readings bound to the map), and the public map is the Cockpit without signing
@@ -1066,8 +1068,9 @@ unit, course or language is a manifest entry, never a hand-written page or
 application code. Addresses are `/comics/<course>/<unit>/<comic>`, the first
 language of a course bare and every other one with its two-letter code
 appended, and never change once published. The page stays small (title, one
-sentence, sheet, comic, Pilot's question with its answer, the way on);
-what machines need goes into the head and into the files. Reviewed originals
+sentence, sheet, comic, Pilot's question with its answer, the way on) under a
+trail that leads up by the headings of unit, course and all comics (23 December
+2026); what machines need goes into the head and into the files. Reviewed originals
 stay unchanged; published images are derived by hand
 (`scripts/derive_comic_web_images.py`, needs Pillow) and show the frame
 signature `skillpilot.com`. A curriculum alignment is published only after a

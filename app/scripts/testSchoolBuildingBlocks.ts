@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { evaluateSchoolCourses, schoolCourses, schoolStatus } from './generateSchoolBuildingBlockStatus'
 import type { EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
+import type { BlockComics } from './lib/buildingBlockResources'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
 import { evaluateSchoolCourse, type SchoolCourse } from './lib/schoolBuildingBlocks'
 
@@ -27,11 +28,12 @@ const fixture = () => ({
     { id: 'p1', goalIds: ['a'], label: 'A', labelEn: 'A', steps: ['A'], partialPoints: 0 },
     { id: 'p2', goalIds: ['b'], label: 'B', labelEn: 'B', steps: ['B'], partialPoints: 0 },
   ] } } },
+  comics: new Map() as BlockComics,
   register: null as EvidenceRegister | null,
 })
 const bytes = Buffer.from('Read.')
 const evaluate = (data: ReturnType<typeof fixture>) => evaluateSchoolCourse(data.course, data.catalog, {
-  ...data, comics: new Map(), readEvidence: () => bytes,
+  ...data, readEvidence: () => bytes,
   knowledge: new KnowledgeContextIndex([data.catalog as unknown as ContextLandscape]),
 }).buildingBlocks[0]
 
@@ -82,6 +84,17 @@ const unrelated = registered()
 goalOf(unrelated, 'part').description += ' Neu.'
 unrelated.course.blocks[0].term = 'Q1'
 assert.equal(evaluate(unrelated).awardedM9, true)
+
+// The first comic of a block asks for its path and its acceptance again. Level and chats never used one.
+const illustrated = registered()
+illustrated.comics = new Map([['a', { goalId: 'a', de: { title: 'Comic' } }]])
+const drawn = evaluate(illustrated)
+assert.equal(base.comicsSha256, null)
+assert.equal(drawn.contentSha256, base.contentSha256)
+for (const criterion of ['path', 'acceptance'] as const) {
+  assert.deepEqual(drawn.criteria[criterion].findings, [{ code: 'comicsChanged', file: `${criterion}.md` }])
+}
+assert.ok(drawn.criteria.level.met && drawn.criteria.chat.met)
 
 // What is missing is named.
 const missing = (change: (data: Data) => void) => { const data = registered(); change(data); return evaluate(data) }
