@@ -58,6 +58,10 @@ criteria stand in the
   the others are recorded readings, comparisons, walkthroughs or approvals
   by a person or a model that took no part in building the block. CI never
   stops a change for M9: a changed block loses M9 until its evidence is renewed.
+  A new or changed idea comic takes only the path reading and the approval from
+  its block. The level, the chats and the walk of the whole course keep their
+  evidence, because the coach gets the comics only when a learner selects them
+  as a package (Product Owner, 23 December 2026).
 - **Public map.** A course appears under "Lernkarte erkunden" once it has
   M8. M9 unlocks and disables nothing. Trials with real learners remain a
   separate sign outside the ladder. The map opens in the Cockpit without
@@ -79,7 +83,7 @@ Built for Linear Algebra: the central award gives M8 by these rules
 readability and the whole as recorded readings bound to the map, in
 `reviews/course-map/`), and the Champion page shows it. School courses get no
 M8 yet. M9 per block is computed by the central building-block report
-(`building-block-quality-v1`,
+(`building-block-quality-v2`,
 `docs/qa-ci/status/building-block-quality-status.json`): criterion 2 from the
 indispensable performances the course names beside its catalog
 (`indispensable-performances.json`, outside the course JSON so that the M7
@@ -87,8 +91,9 @@ and M8 fingerprints stay), criteria 1, 3, 4 and 5 and the walk of the whole
 course as records in `reviews/building-blocks/`, each bound to the digest of
 its block (goal texts, guiding question, closing task with its scoring and
 named performances, cards; the path reading also to the stated prior
-knowledge). CI keeps only the report current and never stops a change because
-a block loses M9. Linear Algebra, the lead course, is the first course with M9
+knowledge, the path reading and the approval also to the idea comics). CI
+keeps only the report current and never stops a change because a block loses
+M9. Linear Algebra, the lead course, is the first course with M9
 (22 December 2026): all 38 blocks and both walks of the whole path in chat; the dashboard
 (`?kurs=lineare-algebra`) shows per block what is there and what is missing,
 and the home page and its measure stay (18 December 2026). Read an earlier decision
@@ -324,9 +329,11 @@ Rules for every agent that adds or changes comics:
   Every formula in a comic text is TeX between `$…$`; pages and sheets set it
   with KaTeX, fields only machines read carry the same source, and
   `scripts/check_course_formulas.py` holds every visible comic text to it.
-- **A comic is part of its block's M9 evidence.** A new or changed comic takes
-  M9 from its block and from the walk of the whole course. Renew the evidence
-  together with the comics; step 6 of "Adding comics" in the concept says how.
+- **A comic asks for a new path reading and approval.** A new or changed comic
+  takes M9 from its block until both are renewed. The level, the chats and the
+  walk of the whole course keep their evidence (Product Owner, 23 December
+  2026). Renew both together with the comics; step 6 of "Adding comics" in the
+  concept says how.
 
 `python3 scripts/deploy_comics.py` generates everything as part of each
 application build, `python3 scripts/preview_comic_site.py` shows the result

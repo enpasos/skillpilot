@@ -22,7 +22,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { ResourceLink } from '../src/landscapeTypes'
-import { buildingBlockComics, comicText, linkText } from './lib/buildingBlockResources'
+import { buildingBlockComics, comicLines, linkText } from './lib/buildingBlockResources'
 import { courses, generateBuildingBlockQualityStatus, performancesFile } from './generateBuildingBlockQualityStatus'
 import { buildingBlockPriorKnowledge, type IndispensablePerformances } from './lib/buildingBlockQuality'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
@@ -73,7 +73,7 @@ const points = (value: number) => Number.isInteger(value) ? String(value) : Stri
 export interface PacketBlock {
   order: number; label: string; unitId: string; title: string; part: string; taskId: string; taskShortKey: string
   goalIds: string[]; priorGoalIds: string[]; assessmentOnlyGoalIds?: string[]
-  contentSha256: string; priorKnowledgeSha256: string
+  contentSha256: string; priorKnowledgeSha256: string; comicsSha256: string | null
   maxPoints: number | null; passingPoints: number | null; linkedExams: string[]; partA: string; partB: string; prior: string
 }
 
@@ -140,17 +140,7 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
         const text = linkText(link, language)
         a.push('', `Goal image “${text.title}”: ${text.altText}`)
       }
-      const comic = comicText(comics.get(goalId), language)
-      if (comic) {
-        a.push('', `Idea comic “${comic.title}” (four panels, shown with its page):`)
-        if (comic.summary) a.push(`- In one sentence: ${comic.summary}`)
-        if (comic.altText) a.push(`- Alternative text: ${comic.altText}`)
-        for (const panel of comic.panels) a.push(`- ${panel}`)
-        if (comic.coreIdea) a.push(`- Core idea: ${comic.coreIdea}`)
-        if (comic.stumblingBlock) a.push(`- Stumbling block: ${comic.stumblingBlock}`)
-        if (comic.openQuestion) a.push(`- Pilot's question: ${comic.openQuestion}`)
-        if (comic.openQuestionAnswer) a.push(`- Its answer on the page: ${comic.openQuestionAnswer}`)
-      }
+      a.push(...comicLines(comics.get(goalId), language))
       const lectures = (goal.resourceLinks ?? []).filter(entry => entry.type === 'concept' && entry.resourceType === 'video')
       if (lectures.length) {
         a.push('', 'Lecture segments (links only):')
@@ -257,7 +247,7 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
       order: index + 1, label, unitId: block.unitId, title: field(cluster, 'title', language), part, taskId: task.id,
       taskShortKey: task.shortKey ?? '', goalIds: ordered, priorGoalIds: priorIds,
       ...(assessmentOnlyGoalIds.length ? { assessmentOnlyGoalIds } : {}),
-      contentSha256: block.contentSha256, priorKnowledgeSha256: block.priorKnowledgeSha256,
+      contentSha256: block.contentSha256, priorKnowledgeSha256: block.priorKnowledgeSha256, comicsSha256: block.comicsSha256,
       maxPoints: scoring.maxPoints, passingPoints: scoring.passingPoints, linkedExams,
       partA: a.join('\n').replace(/\n{3,}/gu, '\n\n') + '\n', partB: b.join('\n').replace(/\n{3,}/gu, '\n\n') + '\n',
       prior: fullPrior.join('\n') + '\n',
@@ -308,10 +298,10 @@ function main() {
   const index = { landscapeId, language: options.language, blocks: blocks.map(block => Object.fromEntries(Object.entries(block).filter(([key]) => !['partA', 'partB', 'prior'].includes(key)))) }
   writeFileSync(join(out, 'index.json'), JSON.stringify(index, null, 2) + '\n')
   for (const note of notes) console.error('note: ' + note)
-  console.log('| # | Label | Unit | contentSha256 | priorKnowledgeSha256 | Goals | Prior | Points |')
-  console.log('| --- | --- | --- | --- | --- | --- | --- | --- |')
+  console.log('| # | Label | Unit | contentSha256 | priorKnowledgeSha256 | comicsSha256 | Goals | Prior | Points |')
+  console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- |')
   for (const block of wanted) {
-    console.log(`| ${block.order} | ${block.label} | ${block.unitId} | ${block.contentSha256} | ${block.priorKnowledgeSha256}`
+    console.log(`| ${block.order} | ${block.label} | ${block.unitId} | ${block.contentSha256} | ${block.priorKnowledgeSha256} | ${block.comicsSha256 ?? 'no comic'}`
       + ` | ${block.goalIds.length} | ${block.priorGoalIds.length}${block.assessmentOnlyGoalIds ? ' + ' + block.assessmentOnlyGoalIds.length + ' for the task' : ''}`
       + ` | ${block.passingPoints}/${block.maxPoints} |`)
   }

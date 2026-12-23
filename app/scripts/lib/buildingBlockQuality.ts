@@ -7,7 +7,9 @@
  * Criteria 1, 3, 4 and 5 are recorded readings and runs. Each record is bound to the digest of its building block: its
  * goals and their learning resources, its big question, its closing task with the rubric and the named performances,
  * and its cards. The path reading also binds the prior knowledge of the goals and the task. A changed block keeps none
- * of its records. Nothing here stops a change: a changed block loses M9 until it is evidenced again.
+ * of its records. Its idea comics are bound apart, by the path reading and the acceptance alone: the level compares
+ * closing tasks, and the coach gets the comics only when a learner selects them as a package. Nothing here stops a
+ * change: a changed block loses M9 until it is evidenced again.
  */
 import { createHash } from 'node:crypto'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
@@ -17,7 +19,7 @@ import { blockLinks, comicText, type BlockComics } from './buildingBlockResource
 import { courseMapDigest } from './courseMap'
 import { KnowledgeContextIndex, type ContextLandscape } from './knowledgeContext'
 
-export const buildingBlockRulesVersion = 'building-block-quality-v1'
+export const buildingBlockRulesVersion = 'building-block-quality-v2'
 /** The five criteria of a building block, in the order of the concept. */
 export const buildingBlockCriteria = ['path', 'closing', 'level', 'chat', 'acceptance'] as const
 export type BuildingBlockCriterion = typeof buildingBlockCriteria[number]
@@ -53,10 +55,12 @@ export interface EvidenceRecord {
   /** The recorded reading or run, beside the register. */
   file: string
   sha256: string
-  /** The digest of the block (of the course for the whole walk) that was read. */
+  /** The digest of the block (of the course for the whole walk) that was read, without its comics. */
   contentSha256: string
   /** Criterion 1: the digest of the prior knowledge the reader assumed. */
   priorKnowledgeSha256?: string
+  /** Criteria 1 and 5: the digest of the block's idea comics, absent for a block without one. */
+  comicsSha256?: string
   result: string
   /** Who read or ran it. Whoever built the block does not accept it. */
   reader: string
@@ -79,6 +83,7 @@ export type Finding =
   | { code: 'changedRecord'; file: string }
   | { code: 'contentChanged'; file: string }
   | { code: 'priorKnowledgeChanged'; file: string }
+  | { code: 'comicsChanged'; file: string }
   | { code: 'notConfirmed'; file: string }
 
 export interface CriterionResult { met: boolean; findings: Finding[] }
@@ -108,6 +113,8 @@ export interface BuildingBlockResult {
   passingPoints: number | null
   contentSha256: string
   priorKnowledgeSha256: string
+  /** Null for a block without idea comics. */
+  comicsSha256: string | null
   performances: PerformanceResult[]
   criteria: Record<BuildingBlockCriterion, CriterionResult>
   awardedM9: boolean
@@ -189,7 +196,8 @@ export function evaluateClosingTask(task: BlockGoal | undefined, named: Indispen
 }
 
 /** The recorded criteria: a confirmed record of the current block, read from an unchanged file. */
-function recorded(records: EvidenceRecord[], wanted: { contentSha256: string; priorKnowledgeSha256?: string },
+function recorded(records: EvidenceRecord[],
+  wanted: { contentSha256: string; priorKnowledgeSha256?: string; comicsSha256?: string | null },
   readEvidence: (file: string) => Buffer | null, modes: (boolean | undefined)[]): CriterionResult {
   const findings: Finding[] = []
   for (const autoPilot of modes) {
@@ -203,6 +211,9 @@ function recorded(records: EvidenceRecord[], wanted: { contentSha256: string; pr
       if (record.contentSha256 !== wanted.contentSha256) own.push({ code: 'contentChanged', file: record.file })
       if (wanted.priorKnowledgeSha256 && record.priorKnowledgeSha256 !== wanted.priorKnowledgeSha256) {
         own.push({ code: 'priorKnowledgeChanged', file: record.file })
+      }
+      if (wanted.comicsSha256 !== undefined && (record.comicsSha256 ?? null) !== wanted.comicsSha256) {
+        own.push({ code: 'comicsChanged', file: record.file })
       }
       if (record.result !== 'confirmed' || !text(record.reader).trim()) own.push({ code: 'notConfirmed', file: record.file })
       problems.push(...own)
@@ -251,25 +262,26 @@ export function evaluateBuildingBlock(block: BlockParts, input: {
   const contentSha256 = digest({
     unitId: block.unitId, title: block.title, titleEn: block.titleEn,
     promise: block.promise, promiseEn: block.promiseEn,
-    goals: understanding.map(goal => {
-      const comic = input.comics.get(goal.id)
-      return { ...localGoal(goal), comic: { de: comicText(comic, 'de'), en: comicText(comic, 'en') } }
-    }),
+    // The place of the comics stays empty, so a block without one keeps the digest it had under rules version 1.
+    goals: understanding.map(goal => ({ ...localGoal(goal), comic: { de: null, en: null } })),
     task: task ? { ...localGoal(task), examData: task.examData ?? null } : null,
     performances: input.performances?.performances ?? null,
     cards: block.cards,
     ...(block.exercises && { exercises: block.exercises }),
   })
   const { priorKnowledgeSha256 } = buildingBlockPriorKnowledge(input.knowledge, goalIds, task?.id)
+  const comics = goalIds.filter(id => input.comics.has(id))
+    .map(id => ({ id, de: comicText(input.comics.get(id), 'de'), en: comicText(input.comics.get(id), 'en') }))
+  const comicsSha256 = comics.length ? digest(comics) : null
   const closing = evaluateClosingTask(task, input.performances)
   const own = input.records.filter(record => record.unitId === block.unitId)
   const of = (criterion: RecordedCriterion) => own.filter(record => record.criterion === criterion)
   const criteria: Record<BuildingBlockCriterion, CriterionResult> = {
-    path: recorded(of('path'), { contentSha256, priorKnowledgeSha256 }, input.readEvidence, [undefined]),
+    path: recorded(of('path'), { contentSha256, priorKnowledgeSha256, comicsSha256 }, input.readEvidence, [undefined]),
     closing: closing.result,
     level: recorded(of('level'), { contentSha256 }, input.readEvidence, [undefined]),
     chat: recorded(of('chat'), { contentSha256 }, input.readEvidence, [false, true]),
-    acceptance: recorded(of('acceptance'), { contentSha256 }, input.readEvidence, [undefined]),
+    acceptance: recorded(of('acceptance'), { contentSha256, comicsSha256 }, input.readEvidence, [undefined]),
   }
   const scoring = task?.examData?.scoring
   return {
@@ -277,7 +289,7 @@ export function evaluateBuildingBlock(block: BlockParts, input: {
     promise: block.promise, promiseEn: block.promiseEn,
     partId: block.partId, taskId: task?.id ?? null, goalIds,
     maxPoints: scoring?.maxPoints ?? null, passingPoints: scoring?.passingPoints ?? null,
-    contentSha256, priorKnowledgeSha256, performances: closing.performances, criteria,
+    contentSha256, priorKnowledgeSha256, comicsSha256, performances: closing.performances, criteria,
     awardedM9: buildingBlockCriteria.every(criterion => criteria[criterion].met),
   }
 }

@@ -102,7 +102,9 @@ proves the ability, the path has been walked through in chat, and the review
 is independent. It unlocks and disables nothing. M9 is the last level that
 can be checked without real learners, so a course with M9 is finished in
 that sense; each criterion names its evidence, and a changed block loses M9
-until its evidence is renewed, without CI stopping the change (18 December 2026). Built for Linear Algebra:
+until its evidence is renewed, without CI stopping the change (18 December 2026).
+A new or changed idea comic takes only the path reading and the approval from
+its block (Product Owner, 23 December 2026). Built for Linear Algebra:
 the central award gives M8 by these rules (`learning-unit-quality-v2`; cut,
 blocks, folders and order computed, readability and the whole as recorded
 readings bound to the map), and the public map is the Cockpit without signing
