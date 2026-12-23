@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Renews the content digest of the Mathematics curriculum package after a reviewed catalog edit that touches no image,
 # license or package contract: compiles the release model, writes its three digests into the active redistribution
-# ledger and the content digest into the two checks that pin it. A new task source named in
+# ledger and the content digest into the two checks that pin it. The counts of these two checks (package files, goals,
+# definitions, images and their bytes) follow the compiled model. A new task source named in
 # generate_curriculum_package_redistribution_review.py is added to the ledger's list, and task drawings without a
 # decision are bound to the profile that declares them. Every decision stays as it is.
 # This proves nothing: run_curriculum_release_model_conformance.sh (required in CI) checks the ledger against a fresh
@@ -48,6 +49,28 @@ for path, text in texts.items():
             raise SystemExit(f"Expected {before} once in {path}")
         text = text.replace(before, after)
     texts[path] = text
+conformance, java_test = pinned
+images = json.loads((out / "metadata/build-inputs.json").read_text(encoding="utf8"))["binaryResources"]
+suffixes = [Path(row["artifactPath"]).suffix.lower() for row in images]
+model = json.loads((out / "metadata/release-model-conformance.json").read_text(encoding="utf8"))["counts"]
+closure = json.loads((out / "data/runtime/dependency-closure.json").read_text(encoding="utf8"))
+# Besides the model and the images the package holds 44 contracts, licenses and reports, the ZIP also manifest and checksums.
+files = sum(path.is_file() for path in out.rglob("*")) + len(images) + 44
+for path, pattern, value in (
+        (conformance, r"--expect-entry-count (\d+)", files + 2),
+        (conformance, r"--expect-manifest-file-count (\d+)", files),
+        (conformance, r"--expect-binary-asset-count (\d+)", len(images)),
+        (java_test, r"artifactsByKey\(\)\)\.hasSize\((\d+)\)", files),
+        (java_test, r"landscapeIdByGoalId\(\)\)\.hasSize\((\d+)\)", model["goals"]),
+        (java_test, r"definitionCount\(\)\)\.isEqualTo\((\d+)\)", len(closure["definitions"])),
+        (java_test, r"isEqualTo\(([\d_]+)L\)", f"{sum(row['bytes'] for row in images):_}"),
+        (java_test, r'"image/jpeg"\)\)\s+\.count\(\)\)\s+\.isEqualTo\((\d+)\)', sum(s in {".jpg", ".jpeg"} for s in suffixes)),
+        (java_test, r'"image/png"\)\)\s+\.count\(\)\)\s+\.isEqualTo\((\d+)\)', suffixes.count(".png"))):
+    found = list(re.finditer(pattern, texts[path]))
+    if len(found) != 1:
+        raise SystemExit(f"Expected {pattern} once in {path}")
+    start, end = found[0].span(1)
+    texts[path] = texts[path][:start] + str(value) + texts[path][end:]
 sys.path.insert(0, "scripts")
 import generate_curriculum_package_redistribution_review as review
 
