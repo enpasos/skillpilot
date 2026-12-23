@@ -197,6 +197,8 @@ export function authoredBlockBindings(root: string, landscape: SkillLandscape, b
 
 type BlockRecord = { unitId: string; criterion: string; result: string; file: string }
 const blockEvidence = 'quality/building-blocks/physik/'
+/** "Pfeile für gerichtete Größen lesen und zeichnen": a task that asks for such arrows may name it beside its block's goals. */
+const arrowGoalId = 'b77a7e93-22f9-5722-a4cc-f18a149ab030'
 export const physicsBlockRecords = (root: string): BlockRecord[] =>
   JSON.parse(reader(root)(blockEvidence + 'review.json')).records
 
@@ -230,7 +232,8 @@ export function checkPhysicsAssessmentReleases(root: string, physics: SkillLands
         { ...edition, review, material: 'materials/physics/' + name + '.json' }, graph, exercises)
       continue
     }
-    const { exam } = checkEdition(reader(root), physics, graph, edition)
+    const preparations = task.requires.includes(arrowGoalId) && !block.goalIds.includes(arrowGoalId) ? [arrowGoalId] : []
+    const { exam } = checkEdition(reader(root), physics, graph, edition, preparations)
     assert(exam.reviewNote?.includes(base + blockEvidence + 'review.json'), task.id + ' / review reference')
     const accepted = records.filter(row => row.unitId === block.id && row.criterion === 'acceptance' && row.result === 'confirmed')
     assert(accepted.length, task.id + ' / its building block was not accepted by an independent reader')

@@ -37,6 +37,8 @@ export const heP1ArrowConsumerIds = [
 export const courseArrowConsumerIds = [
   '0a134e40-7270-5acd-9913-5c5ef3190105', // static and sliding friction, through 5fd45dbc
   '75dc50f0-4aac-5937-8d1f-742233b49cc7', // force on a circular path, through e918b31f
+  '1efd90d0-96a1-5e28-a426-1138048ae951', // velocity in moving frames, names b77a7e93 itself
+  '7937568d-bab7-5c9a-a675-de1824e6fbad', // velocity of a horizontal throw, names b77a7e93 itself
 ]
 const arrowLedgerPath = 'curricula/DE/Gymnasium/quality/release-model/physik.semantic-kinds.json'
 const arrowDigest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex')
