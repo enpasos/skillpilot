@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+      "de": {
+        "title": "Wie viele gemeinsame Punkte?",
+        "prompt": "Ein glatter Graph fällt streng von der Höhe $11$ auf $-2$, steigt streng auf $7$ und fällt streng auf $-5$. Skizziere zuerst einen passenden Graphen. Die waagerechte Tangente am inneren Tiefpunkt wird über den ganzen beschriebenen Bereich verlängert. Wie oft trifft sie den Graphen? Was ändert sich, wenn du die Gerade um eine Einheit nach unten verschiebst? Begründe beide Anzahlen. In welchen Höhen musst du eine waagerechte Gerade einzeichnen, damit sie den Graphen genau dreimal trifft?",
+        "hint": "Zähle verschiedene Punkte. Zwei Abschnitte können denselben Endpunkt haben.",
+        "solution": "Die Tangente liegt auf Höhe $-2$. Der erste und zweite Abschnitt haben mit ihr denselben Tiefpunkt gemeinsam. Der letzte Abschnitt fällt durch diese Höhe. Das sind zwei verschiedene Punkte. Auf Höhe $-3$ erreichen die ersten beiden Abschnitte die Gerade gar nicht. Der letzte durchläuft diese Höhe genau einmal, weil er ohne Sprung streng von $7$ auf $-5$ fällt. Genau drei Treffer gibt es für alle Höhen zwischen $-2$ und $7$, denn jeder der drei Abschnitte durchläuft eine solche Höhe einmal. Bei $-2$ und bei $7$ sind es zwei Treffer, bei allen anderen Höhen höchstens einer.",
+        "evidenceCriteria": [
+          "Zähle den gemeinsamen Endpunkt nur einmal und begründe den weiteren Treffer.",
+          "Vergleiche bei jeder Geraden alle drei Höhenbereiche."
+        ]
+      },
+      "en": {
+        "title": "Counting distinct meetings",
+        "prompt": "A smooth curve falls strictly from height $11$ to $-2$, rises strictly to $7$, then falls strictly to $-5$. Start by sketching a graph that fits. Extend the horizontal tangent at the interior minimum across the entire range described. How many times does it meet the graph? What changes if you lower the line by one unit? Justify both counts. At which heights would a horizontal line meet the graph exactly three times?",
+        "hint": "Count distinct points. Two stretches can share an endpoint.",
+        "solution": "The tangent has height $-2$. The first and second stretches share the same minimum on the line. The final stretch falls through that height, giving two distinct meetings altogether. At height $-3$ neither of the first two stretches reaches the line. The continuous final stretch falls strictly from $7$ to $-5$, so it meets the lowered line exactly once. There are exactly three meetings at every height between $-2$ and $7$, because each of the three stretches passes through such a height once. At $-2$ and at $7$ there are two, and at every other height there is at most one.",
+        "evidenceCriteria": [
+          "Count the shared endpoint once and justify the additional meeting.",
+          "Compare each line with the height ranges of all three stretches."
+        ]
+      }
+    },
+    {
+      "goalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+      "de": {
+        "title": "Wie eng ist die Einschließung?",
+        "prompt": "Für $q(x)=x^3-90$ liegen die Startgrenzen bei $4$ und $5$. Begründe die Wahl und halbiere zweimal. Nach wie vielen Halbierungen insgesamt ist die Intervallbreite erstmals höchstens $0{,}04$? Beurteile die Behauptung, die zuletzt geprüfte Mitte sei schon die genaue Nullstelle.",
+        "hint": "Schreibe nach jeder Probe die Vorzeichen an beide Enden des neuen Intervalls.",
+        "solution": "$q(4)=-26$ und $q(5)=35$. Das stetige Polynom nimmt dazwischen null an. Wegen $q(4{,}5)=1{,}125$ bleibt zuerst $[4;4{,}5]$. Wegen $q(4{,}25)=-13{,}234375$ bleibt dann $[4{,}25;4{,}5]$. Vier Halbierungen geben die Breite $1/16>0{,}04$, fünf geben $1/32<0{,}04$. Die geprüften Mitten sind keine exakten Nullstellen, denn ihre Funktionswerte sind von null verschieden.",
+        "evidenceCriteria": [
+          "Begründe Start und beide beibehaltenen Hälften mit Stetigkeit und Vorzeichen.",
+          "Belege die kleinste Schrittzahl durch beide benachbarten Breiten und unterscheide Intervall und exakten Treffer."
+        ]
+      },
+      "en": {
+        "title": "How tight is the bracket?",
+        "prompt": "For $q(x)=x^3-90$, start with endpoints $4$ and $5$. Justify the choice and bisect twice. After how many halvings in total is the width first at most $0.04$? Assess the claim that the last midpoint tested is already the exact zero.",
+        "hint": "After each test, mark the signs at both ends of your new interval.",
+        "solution": "$q(4)=-26$ and $q(5)=35$. The continuous polynomial takes the value zero in between. Since $q(4.5)=1.125$, keep $[4,4.5]$ first. Since $q(4.25)=-13.234375$, keep $[4.25,4.5]$ next. Four halvings give width $1/16>0.04$ and five give $1/32<0.04$. Neither tested midpoint is an exact zero, as both function values are nonzero.",
+        "evidenceCriteria": [
+          "Use continuity and signs to justify the start and the two retained halves.",
+          "Compare neighbouring widths to establish the minimum number of steps and distinguish a bracket from an exact hit."
+        ]
+      }
+    },
+    {
+      "goalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+      "de": {
+        "title": "Der Abstand von zwei Läufern",
+        "prompt": "Zwei Läufer bewegen sich auf getrennten Bahnen in derselben Richtung. Ihre Orte werden von derselben Startlinie aus gemessen und ändern sich ohne Sprung. Anfangs ist Liv sieben Meter hinter Noa, am Ende fünf Meter vor ihm. Muss sie irgendwann genau drei Meter vor ihm sein? Ist der Zeitpunkt eindeutig? Welche zusätzliche Aussage über ihre Bewegung würde Eindeutigkeit sichern? Könntest du denselben Schluss über eine Anzeige ziehen, die nur alle vier Sekunden aktualisiert wird?",
+        "hint": "Betrachte den Ort von Liv minus den Ort von Noa. Unterscheide den tatsächlichen Verlauf von der Anzeige.",
+        "solution": "Der Vorsprung ist eine stetige Differenz. Er wächst insgesamt von $-7$ auf $5$ Meter, daher nimmt er den Zwischenwert $3$ mindestens einmal an. Zwischendurch könnte Noa wieder aufholen und Liv erneut davonlaufen. Eindeutigkeit folgt zum Beispiel, wenn Liv während der ganzen Zeit schneller läuft und ihr Vorsprung deshalb streng steigt. Die Anzeige kann zwischen zwei Aktualisierungen von unter drei auf über drei Meter springen, ohne je genau drei Meter anzuzeigen.",
+        "evidenceCriteria": [
+          "Belege das Erreichen des von null verschiedenen Zwischenwerts.",
+          "Trenne die Voraussetzung für Eindeutigkeit von der für Existenz und erkläre, was die Anzeige überspringen kann."
+        ]
+      },
+      "en": {
+        "title": "A lead on the track",
+        "prompt": "Two runners move in the same direction in separate lanes. Their positions are measured from the same start line and change continuously. Liv begins seven metres behind Noa and ends five metres ahead. Must she ever lead by exactly three metres? Is that instant unique? What additional fact about their motion would guarantee uniqueness? Would the same reasoning apply to a display that updates only every four seconds?",
+        "hint": "Consider Liv’s position minus Noa’s. Distinguish the actual motion from the display.",
+        "solution": "The lead is a continuous difference. Overall it goes from $-7$ to $5$ metres, so it takes the intermediate value $3$ at least once. Noa could gain ground in between and Liv could pull away again. Uniqueness follows, for example, if Liv runs faster throughout, so her lead strictly increases. The display could jump from below three metres to above three metres without ever reading exactly three.",
+        "evidenceCriteria": [
+          "Justify attainment of the nonzero intermediate value.",
+          "Distinguish what guarantees uniqueness from what guarantees existence and explain what the display could skip."
+        ]
+      }
+    },
+    {
+      "goalId": "c0e34fa8-fde5-5a4e-9b84-c5d5db719b58",
+      "de": {
+        "title": "Wann kann das Schulradio aufnehmen?",
+        "prompt": "Für ein Interview müssen zuerst die Mikrofone eingerichtet und die Fragen geordnet werden. Das dauert zwölf beziehungsweise neunzehn Minuten. Die Aufnahmeleitung fragt: „Wann können wir frühestens anfangen?“ Formuliere ein Modell für eine Person und eines für zwei Personen. Was setzt du über die Arbeiten voraus? Gib die zulässigen Startzeiten und den frühestmöglichen Aufnahmebeginn in beiden Modellen an.",
+        "hint": "Müssen sich die beiden Vorbereitungszeiten addieren? Starte die Uhr, sobald die Vorbereitung beginnen darf.",
+        "solution": "Sei $t$ der Aufnahmebeginn in Minuten seit der Freigabe. Gesucht ist das kleinste zulässige $t$. Die Dauern seien fest, beide Arbeiten müssen vor der Aufnahme fertig sein. Eine Person erledigt sie nacheinander. Ohne Wechselzeit gilt $t\\ge12+19=31$. Mit zwei Personen können beide Arbeiten gleichzeitig starten, wenn sie unabhängig sind und sich keine Geräte teilen müssen. Dann gelten $t\\ge12$ und $t\\ge19$, also $t\\ge19$. Frühester Beginn ist nach $31$ beziehungsweise $19$ Minuten.",
+        "evidenceCriteria": [
+          "Benenne Zeitbezug, Ziel und die Annahmen, unter denen Arbeiten gleichzeitig oder nacheinander möglich sind.",
+          "Leite in beiden Modellen den zulässigen Bereich und seinen frühesten Zeitpunkt her."
+        ]
+      },
+      "en": {
+        "title": "When can the school radio team record?",
+        "prompt": "Before an interview, the microphones must be set up and the questions put in order. These jobs take twelve and nineteen minutes respectively. The producer asks, “How soon can we start recording?” Formulate one model for a single person and one for two people. What are you assuming about the jobs? Give the feasible recording times and the earliest start in both models.",
+        "hint": "Do the two preparation times have to add up? Start the clock when preparation can begin.",
+        "solution": "Let $t$ be the recording time in minutes from the start of preparation. Minimise the feasible value of $t$. Assume both jobs have fixed durations and must be complete before recording. One person does them in sequence. With no changeover time, $t\\ge12+19=31$. With two people the jobs can start together if they are independent and require no shared equipment. Then $t\\ge12$ and $t\\ge19$, so $t\\ge19$. The earliest starts are $31$ and $19$ minutes respectively.",
+        "evidenceCriteria": [
+          "Identify the time reference, objective and assumptions permitting simultaneous or sequential work.",
+          "Derive the feasible range and earliest time in each model."
+        ]
+      }
+    },
+    {
+      "goalId": "87372f49-c832-50f6-921f-ec9a6804d58a",
+      "de": {
+        "title": "Eine Einstellung für den Chor",
+        "prompt": "An einem Mischpult lässt sich ein Regler stufenlos von $0$ bis $9$ einstellen. Im Modell beschreibt $K(x)=60-(x-6)^2$ die Klangbewertung bei der Einstellung $x$. Finde mit einer selbst gewählten Strategie eine aussichtsreiche Einstellung. Begründe deine Wahl und sage, wie weit dein Beleg reicht.",
+        "hint": "Du kannst Werte vergleichen oder einen besonders günstigen Fall des Terms suchen.",
+        "solution": "Beispielsweise passt ein Vergleich in gleichen Schritten, weil ein einziger Regler verändert wird. Bei $x=0,3,6,9$ lauten die Werte $24,51,60,51$. Die beste getestete Einstellung ist $6$. Die Tabelle allein ergibt eine Vermutung über alle Einstellungen. Wer den Sonderfall eines verschwindenden Quadrats wählt, kann mehr zeigen: Für jede andere Einstellung wird etwas Positives von $60$ abgezogen. Dann ist das Maximum bewiesen.",
+        "evidenceCriteria": [
+          "Begründe, warum die gewählte Strategie zur Frage passt, und führe sie aus.",
+          "Unterscheide die geprüften Fälle von einer Aussage über sämtliche Einstellungen."
+        ]
+      },
+      "en": {
+        "title": "A setting for the choir",
+        "prompt": "A mixing desk has a continuously adjustable control from $0$ to $9$. The model $K(x)=60-(x-6)^2$ rates the sound at setting $x$. Choose a strategy to find a promising setting. Explain your choice and say how far your evidence goes.",
+        "hint": "You could compare values or look for a particularly favourable case in the expression.",
+        "solution": "Equal trial steps make sense because only one control changes. At $x=0,3,6,9$ the ratings are $24,51,60,51$. The best tested setting is $6$. The table alone gives a conjecture about all settings. Looking for the special case of a vanishing square goes further. At every other setting something positive is subtracted from $60$, proving the maximum.",
+        "evidenceCriteria": [
+          "Justify your choice of strategy and carry it out.",
+          "Distinguish findings about the cases tried from a claim about all settings."
+        ]
+      }
+    },
+    {
+      "goalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+      "de": {
+        "title": "Wann lohnt sich die Ernte?",
+        "prompt": "Auf einem Versuchsfeld beträgt der erwartete Erlös nach $t$ Wochen Wartezeit $72+20t$ Euro, die bis dahin anfallenden Kosten betragen $12+2t^2$ Euro. Das Modell gilt für jeden Zeitpunkt von jetzt bis in sieben Wochen. Bestimme den günstigsten Erntezeitpunkt und den dann erwarteten Gewinn. Begründe ihn mit dem Verlauf des Gewinns im gesamten Zeitraum.\n\nLöse danach ein Problem mit einer Figur. Unter der Kurve $k(x)=27-x^2$ liegt für $x\\ge0$ ein Rechteck. Eine Ecke ist $(0\\mid0)$, eine zweite liegt bei $(u\\mid0)$ und die Ecke darüber auf der Kurve. Stelle die Fläche als Funktion von $u$ auf und bestimme die größte. Was gilt, wenn $u$ mindestens $4$ sein muss?",
+        "hint": "Gewinn ist Erlös abzüglich Kosten. Beim Rechteck gibt die Kurve die Höhe an der Stelle $u$ an.",
+        "solution": "Der Gewinn beträgt $G(t)=60+20t-2t^2$. Seine Ableitung $G'(t)=20-4t$ ist nur bei $t=5$ null. Vorher ist sie positiv, danach negativ. Die relevanten Gewinne betragen $G(0)=60$, $G(5)=110$ und $G(7)=102$ Euro. Die Ernte nach fünf Wochen liefert mit $110$ Euro den größten erwarteten Gewinn.\n\nDas Rechteck ist $u$ breit und $27-u^2$ hoch. Seine Fläche ist $R(u)=27u-u^3$, zulässig ist $0<u<\\sqrt{27}$. Im zulässigen Bereich ist $R'(u)=27-3u^2$ nur bei $u=3$ null, vorher positiv und danach negativ. Die größte Fläche ist $R(3)=54$. Muss $u$ mindestens $4$ sein, bleibt der Flächenterm gleich, aber die Stelle $3$ ist nicht mehr erlaubt. Ab $4$ nimmt die Fläche nur noch ab. Am größten ist sie am Rand mit $R(4)=44$.",
+        "evidenceCriteria": [
+          "Ermittle die innere Stelle anhand der Änderungsrate des Gewinns.",
+          "Begründe die Entscheidung auf dem ganzen zulässigen Bereich und deute das Ergebnis."
+        ]
+      },
+      "en": {
+        "title": "When should the crop be harvested?",
+        "prompt": "After a wait of $t$ weeks, a trial plot is expected to earn $72+20t$ euros in sales and to have incurred costs of $12+2t^2$ euros. The model applies at every instant from now until seven weeks from now. Determine the best harvest time and the expected profit then. Justify it from the behaviour of profit over the entire period.\n\nThen solve a problem with a figure. For $x\\ge0$ a rectangle lies under the curve $k(x)=27-x^2$. One corner is $(0,0)$, a second is at $(u,0)$ and the corner above it lies on the curve. Express the area as a function of $u$ and find its greatest value. What changes if $u$ must be at least $4$?",
+        "hint": "Profit is revenue minus costs. For the rectangle, the curve gives the height at $u$.",
+        "solution": "Profit is $G(t)=60+20t-2t^2$. Its derivative $G'(t)=20-4t$ vanishes only at $t=5$. It is positive before that time and negative afterwards. The relevant profits are $G(0)=60$, $G(5)=110$ and $G(7)=102$ euros. Harvesting after five weeks gives the highest expected profit, $110$ euros.\n\nThe rectangle is $u$ wide and $27-u^2$ high. Its area is $R(u)=27u-u^3$, with $0<u<\\sqrt{27}$. In that range $R'(u)=27-3u^2$ is zero only at $u=3$, positive before it and negative after it. The greatest area is $R(3)=54$. If $u$ must be at least $4$, the area formula stays the same but $3$ is no longer allowed. From $4$ onwards the area only decreases. It is greatest at the boundary, where $R(4)=44$.",
+        "evidenceCriteria": [
+          "Use the rate of change of profit to find the interior candidate.",
+          "Justify your decision across the entire feasible range and interpret the result."
+        ]
+      }
+    },
+    {
+      "goalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+      "de": {
+        "title": "Was verrät das Suchfenster?",
+        "prompt": "Für $P(x)=18+8x-3x^2$ auf $[-2;4]$ lautet die Ausgabe „Hochpunkt im Fenster $[0;2]$ bei $(1{,}33\\mid23{,}33)$“. Beschreibe, wie du die Suche auf deinem Gerät einstellen würdest, und werte die mitgelieferte Ausgabe aus. Sind die Koordinaten exakt? Ist das auch der größte Wert im ganzen Bereich?",
+        "hint": "Prüfe neben den Funktionswerten auch die Steigung an der gedruckten Stelle.",
+        "solution": "Term eingeben, im Fenster von null bis zwei nach einem Hochpunkt suchen. Bei $1{,}33$ ist die Steigung $P'(1{,}33)=8-6\\cdot1{,}33=0{,}02$. Exakt ist sie bei $4/3$ null. Dort beträgt die Höhe $70/3$, passend zur Rundung. Weil $P'$ vor $4/3$ positiv und danach negativ ist, liegt wirklich ein Hochpunkt vor. Die Randwerte $P(-2)=-10$ und $P(4)=2$ liegen darunter. Die Meldung erfasst hier auch das globale Maximum.",
+        "evidenceCriteria": [
+          "Beschreibe Eingabe, Suchbereich und Suchfunktion und vergleiche die gerundeten Koordinaten mit der exakten Rechnung.",
+          "Prüfe die Art des Punktes und seine Bedeutung für das ganze Intervall."
+        ]
+      },
+      "en": {
+        "title": "What does the search window tell you?",
+        "prompt": "For $P(x)=18+8x-3x^2$ on $[-2,4]$, a tool reports “local maximum in window $[0,2]$ at $(1.33,23.33)$”. Describe how you would set up the search on your device and interpret the supplied output. Are the coordinates exact? Is this also the largest value in the entire domain?",
+        "hint": "Check the slope at the printed input as well as the function values.",
+        "solution": "Enter the expression and use a local maximum search between zero and two. At $1.33$ the slope is $P'(1.33)=8-6\\cdot1.33=0.02$. It vanishes exactly at $4/3$, where the height is $70/3$, consistent with rounding. The derivative is positive before $4/3$ and negative afterwards, confirming a peak. The endpoint values $P(-2)=-10$ and $P(4)=2$ are lower. Here the report does identify the global maximum.",
+        "evidenceCriteria": [
+          "Describe the input, window and search command and compare the rounded coordinates with an exact calculation.",
+          "Check the type of point and what it means on the entire interval."
+        ]
+      }
+    },
+    {
+      "goalId": "18b43bc8-ee2a-5505-99ad-3a261a62f64a",
+      "de": {
+        "title": "Was bleibt von der alten Empfehlung?",
+        "prompt": "Eine Weberei stellt einen Regler stufenlos zwischen $0$ und $10$ ein. Ihr fertiger Lösungsweg lautet: „Die Zahl verwertbarer Meter ist im Modell $80-(x-7)^2$. Bei $x=7$ ist das Quadrat null, also bekommen wir höchstens $80$ Meter.“ Mit einem neuen Garn sind nur Einstellungen bis $5$ zulässig. Außerdem gehen am Anfang stets drei Meter verloren. Übertrage den Weg. Was bleibt gültig, was musst du anpassen, und welche Empfehlung folgt?",
+        "hint": "Welche erlaubte Einstellung liegt am nächsten an der alten besten?",
+        "solution": "Das Quadrat ist weiterhin am kleinsten, wenn die Einstellung möglichst nahe bei sieben liegt. Der feste Verlust ändert die Reihenfolge der Werte nicht. Doch sieben ist nicht mehr erlaubt. Im neuen Bereich von null bis fünf wird der Abstand zu sieben bei fünf am kleinsten. Die Weberei sollte fünf einstellen und erhält $80-(5-7)^2-3=73$ verwertbare Meter.",
+        "evidenceCriteria": [
+          "Begründe, warum der feste Verlust den Vergleich nicht ändert.",
+          "Passe die Wahl an den neuen Bereich an und berechne den nutzbaren Ertrag."
+        ]
+      },
+      "en": {
+        "title": "Does the old setting still work?",
+        "prompt": "A weaving mill can vary a control continuously from $0$ to $10$. Its worked solution reads, “The model gives $80-(x-7)^2$ usable metres. At $x=7$ the square is zero, so the greatest possible length is $80$ metres.” A new yarn only permits settings up to $5$, and three metres are always lost at the start. Adapt the solution. What carries over, what needs to change and what setting do you recommend?",
+        "hint": "Which permitted setting comes closest to the old best one?",
+        "solution": "The square still gives the squared distance of the setting from seven. The fixed loss preserves the order of the values. Seven is now out of range. Between zero and five, the distance from seven is smallest at five. The mill should select five and will obtain $80-(5-7)^2-3=73$ usable metres.",
+        "evidenceCriteria": [
+          "Explain why the flat loss preserves the comparison.",
+          "Adapt the choice to the new range and calculate the usable length."
+        ]
+      }
+    }
+  ]
+}

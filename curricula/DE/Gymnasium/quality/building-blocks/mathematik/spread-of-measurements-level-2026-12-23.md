@@ -1,0 +1,7 @@
+Verdict: confirmed (at or above)
+Edition: sha256:c1f72228da36fb5335db05c63b88ff1d489baad03e74b76c2df1a0f37e6f2bbf
+Real tasks compared: The pool has no task on the empirical spread of a data set. Nearest basic-level parts: 2023 A Stochastik 1.1 a (recover a missing value from the expected value) and b (show from a partly given distribution that the standard deviation exceeds 1); 2021 B Stochastik WTR 1e (mean cost from a table).
+Comparison: The new A asks to refute a given claim by equal weighting of fills, recover both group sizes (reverse, weighted) and write joint instructions; as a task it exceeds 2023 a, though its core credits the explanation and instructions (now including the joint log line), the sizes only as detail, with a workable mutual check. B and C (unchanged in demand) require full variance and standard deviation for frequency data, a judgement on a given claim and on a wrong centre, with no formula offered; that exceeds routine calculation. D adds interpretation in context and now accepts a reasoned second criterion.
+What real tasks demand beyond this: Mean, variance and standard deviation of a random variable weighted by probabilities (G block "Erwartungswert und Streuung beim Spielen"). A lower bound for the spread from incomplete information, without computing it, (2023 b) needs distributions, so the same block fits.
+Must fix: none.
+Should improve: Put the group sizes 5 and 15 into A's core; at present a script can pass without solving any reverse question. A prescribed-spread question would also help.

@@ -1,0 +1,19 @@
+Verdict: confirmed
+Edition: sha256:9527b48000f58aa140f7fe5dc6a2a9cf4901788b6f663c651a504ca389038ca5
+
+Path:
+- Cells and pairs: cell reference, rows as tuples, how a chart pairs two ranges, offset rows; example and exercise correct.
+- Tables and histograms: half-open classes, touching rectangles, what wider classes and missing order hide; example and exercise correct.
+- Structured report: question, approach, result, interpretation, highlighted finding, limits of two readings; example and exercise correct.
+- Media: choice and design by audience and action; example and exercise correct.
+
+Closing task:
+- A: goal 1; transfer is reconstructing the used range from the plotted points.
+- B: goal 2; transfer is comparing two series by classes on one scale.
+- C: goals 3 and 2; transfer is refuting an interval claim with the original reading.
+- D: goal 4; transfer is one or several media serving a quick glance and a later audit from the same values.
+
+Must fix: none.
+
+Should improve:
+- Step B: the core allows shares on the value axis but names only the count heights 3/2 and 2/3; add 60/40 % and 40/60 %.

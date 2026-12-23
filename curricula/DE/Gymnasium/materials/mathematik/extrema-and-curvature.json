@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+      "de": {
+        "title": "Was belegen zwei Steigungen?",
+        "prompt": "Mira schreibt über einen Polynomgraphen: „Bei $x=-3$ beträgt die Steigung $80$, bei $x=3$ ebenfalls $80$. Die beiden Tangenten haben also dieselbe Richtung. Zwischen ihnen ist der Graph deshalb eine Gerade.“ Prüfe die Schlusskette. Widerlege den ersten unzulässigen Schluss durch einen passenden Term und halte fest, was von Miras Aussage gilt.",
+        "hint": "Eine Ableitung kann an zwei Stellen denselben Wert annehmen und dazwischen andere Werte haben. Welche Terme kennst du mit dieser Eigenschaft?",
+        "solution": "Gleiche Steigungen bedeuten parallele Tangentenrichtungen. Daraus folgt kein geradliniges Zwischenstück. Zum Beispiel hat $g(x)=x^5/5-x$ die Ableitung $g'(x)=x^4-1$. Es gilt $g'(-3)=g'(3)=80$, aber $g'(0)=-1$. Eine Gerade hätte überall dieselbe Steigung. Die Angaben an den beiden Stellen und der Vergleich der Tangentenrichtungen bleiben gültig.",
+        "evidenceCriteria": [
+          "Bezeichne den fehlerhaften Übergang und den gültigen Teil der Kette.",
+          "Zeige an deinem Gegenbeispiel sowohl die beiden verlangten Steigungen als auch die Abweichung im Inneren."
+        ]
+      },
+      "en": {
+        "title": "What do two slopes establish?",
+        "prompt": "Mira writes about a polynomial graph: “The slope is $80$ at $x=-3$ and also $80$ at $x=3$. The two tangents therefore have the same direction. So the graph between them is straight.” Check the chain of reasoning. Refute the first invalid inference with a suitable formula and state what remains valid.",
+        "hint": "Can a derivative have the same value at two inputs and a different value between them? Think of a familiar shape.",
+        "solution": "Equal slopes give parallel tangent directions. They do not force the intervening graph to be straight. For instance, $g(x)=x^5/5-x$ has derivative $g'(x)=x^4-1$. Here $g'(-3)=g'(3)=80$ but $g'(0)=-1$. A straight line would have the same slope everywhere. The two reported slopes and the comparison of the tangent directions remain valid.",
+        "evidenceCriteria": [
+          "Identify the invalid inference and the valid part of the argument.",
+          "Show that your example has both specified slopes and a different slope between them."
+        ]
+      }
+    },
+    {
+      "goalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+      "de": {
+        "title": "Wann gibt es einen Hochpunkt?",
+        "prompt": "Eine Kurve hat für alle reellen $x$ die Steigung $m(x)=d-x^2$. Die Zahl $d$ ist fest, ihr Wert ist unbekannt. Baue eine Schlusskette auf: Für welche Werte von $d$ hat die Kurve einen Hochpunkt, und wo liegt dessen Stelle? Begründe, warum deine Antwort alle Fälle umfasst. Benenne dein Beweismuster.",
+        "hint": "Vergleiche $d$ mit dem kleinsten Wert, den $x^2$ annehmen kann.",
+        "solution": "Fallunterscheidung: Für $d<0$ ist $m$ überall negativ. Für $d=0$ ist $m$ nur bei null gleich null, sonst negativ. In beiden Fällen gibt es keinen Hochpunkt. Für $d>0$ ist $m$ zwischen $-\\sqrt d$ und $\\sqrt d$ positiv, außerhalb negativ. Nur bei $x=\\sqrt d$ wechselt sie von plus nach minus. Genau für positive $d$ gibt es also einen Hochpunkt. Die drei Fälle erfassen jede reelle Zahl.",
+        "evidenceCriteria": [
+          "Untersuche alle Wertebereiche und begründe die Art des Übergangs an möglichen Stellen.",
+          "Nenne das Beweismuster und verbinde das Vorzeichen der Steigung mit dem Verlauf der Kurve."
+        ]
+      },
+      "en": {
+        "title": "When is there a local maximum?",
+        "prompt": "A curve has slope $m(x)=d-x^2$ for all real $x$, where $d$ is fixed but unknown. Build an argument: for which values of $d$ does the curve have a local maximum, and at which input? Explain why your answer covers every case. Name your proof strategy.",
+        "hint": "Compare $d$ with the smallest possible value of $x^2$.",
+        "solution": "Use a proof by cases. For $d<0$, the slope $m$ is negative everywhere. For $d=0$, $m$ vanishes only at zero and is otherwise negative. Neither case gives a local maximum. For $d>0$, $m$ is positive between $-\\sqrt d$ and $\\sqrt d$ and negative outside. Only at $x=\\sqrt d$ does it change from positive to negative. Thus precisely the positive values of $d$ give a local maximum. The three cases exhaust the real numbers.",
+        "evidenceCriteria": [
+          "Consider every range of the parameter and justify what happens at each candidate.",
+          "Name the proof strategy and connect the sign of the slope to the behaviour of the curve."
+        ]
+      }
+    }
+  ]
+}

@@ -1026,7 +1026,9 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert(folder.endsWith(':' + unit.id), label)
         const boards = [measure, area, tangent].map(goal => home(goal.id))
         assert.deepEqual(map.entries[folder].children, [cart.id, ...boards, closing.id], label)
-        const contents = [[measure, task, uniform, uniformExam], [area, areaExam], [tangent, tangentExam]]
+        // Since 23 December 2026 each block ends with a closing task of its own; the earlier tasks stay as practice.
+        const contents = [[measure, task, uniform, uniformExam, find('4780423d')], [area, areaExam, find('5601b8ca')],
+          [tangent, tangentExam, find('d9b27c8f')]]
         for (const [i, id] of blocks.entries()) {
           const block = projection.units.find(u => u.id === id)!
           assert.deepEqual(block.after, i ? [blocks[i - 1]] : [], label)

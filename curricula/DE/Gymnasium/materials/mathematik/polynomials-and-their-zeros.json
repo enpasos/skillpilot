@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "15ce2a7e-a5dc-44f7-8a5e-6d04dd81db12",
+      "de": {
+        "title": "Welcher Term bleibt?",
+        "prompt": "Ordne $u(x)=5x^6-x^2(5x^4-3)+1/2$ und $v(x)=x^2+1/x^2$ fachsprachlich ein. Nenne beim Polynom Grad und führenden Koeffizienten.",
+        "hint": "Multipliziere vor der Entscheidung aus.",
+        "solution": "Bei $u(x)=5x^6-5x^6+3x^2+1/2$ bleibt ein Polynom vom Grad $2$ mit führendem Koeffizienten $3$. In $v$ bleibt die Potenz $x^{-2}$ stehen. Damit ist $v$ keine ganzrationale Funktion.",
+        "evidenceCriteria": [
+          "Begründe die Einordnung beider Terme.",
+          "Lies Grad und Koeffizient erst nach dem Zusammenfassen ab."
+        ]
+      },
+      "en": {
+        "title": "Which term survives?",
+        "prompt": "Classify $u(x)=5x^6-x^2(5x^4-3)+1/2$ and $v(x)=x^2+1/x^2$. For the polynomial, give the degree and leading coefficient.",
+        "hint": "Expand before deciding.",
+        "solution": "In $u(x)=5x^6-5x^6+3x^2+1/2$ the surviving polynomial has degree $2$ and leading coefficient $3$. The power $x^{-2}$ remains in $v$, so $v$ is not a polynomial function.",
+        "evidenceCriteria": [
+          "Justify both classifications.",
+          "Read the degree and coefficient after collecting terms."
+        ]
+      }
+    },
+    {
+      "goalId": "1ce8af38-082a-477b-af48-b924c92761bf",
+      "de": {
+        "title": "Dieselben Enden",
+        "prompt": "Zwei Graphen steigen an beiden Enden unbegrenzt. Einer schneidet die waagerechte Achse bei $-3$ und $5$, der andere nirgends. Ordne $a(x)=(x+3)(x-5)$ und $b(x)=(x-5)^2+3$ zu. Begründe Nullstellen und Enden.",
+        "hint": "Welches Vorzeichen hat ein Quadrat?",
+        "solution": "$a$ hat durch seine Faktoren genau die beiden Nullstellen. $b(x)\\ge3$ hat keine. Weit links sind beide Faktoren von $a$ negativ, weit rechts positiv, ihre Beträge wachsen unbegrenzt. Auch das Quadrat in $b$ wächst beidseits unbegrenzt.",
+        "evidenceCriteria": [
+          "Begründe die beiden unterschiedlichen Nullstellenbefunde.",
+          "Erkläre das gemeinsame Endverhalten."
+        ]
+      },
+      "en": {
+        "title": "The same ends",
+        "prompt": "Both graphs rise without bound at both ends. One crosses the horizontal axis at $-3$ and $5$, the other never meets it. Match them to $a(x)=(x+3)(x-5)$ and $b(x)=(x-5)^2+3$. Justify the zeros and the ends.",
+        "hint": "What sign can a square have?",
+        "solution": "The factors of $a$ give exactly the two zeros. Since $b(x)\\ge3$, it has none. Both factors of $a$ are negative far left and positive far right, with unbounded magnitudes. The square in $b$ also grows without bound on both sides.",
+        "evidenceCriteria": [
+          "Justify the two different findings about zeros.",
+          "Explain the shared end behavior."
+        ]
+      }
+    },
+    {
+      "goalId": "0b47fec8-33ec-5f29-8d3e-64941a7c8ac5",
+      "de": {
+        "title": "Eine große Gegenkraft?",
+        "prompt": "Untersuche $s(x)=-4x^4+80x^3$ an beiden Enden. Erkläre am Verhältnis der Summanden, ob der Koeffizient $80$ daran etwas ändert. Schreibe beide Grenzaussagen.",
+        "hint": "Was ergibt der ganze Term geteilt durch seinen führenden Term?",
+        "solution": "Für $x\\ne0$ gilt $s(x)=-4x^4(1-20/x)$. Der Quotient $20/x$ nähert sich auf beiden Seiten null. Die Klammer nähert sich also $1$, während $-4x^4$ beidseits beliebig negativ wird. Somit $\\lim_{x\\to-\\infty}s(x)=\\lim_{x\\to+\\infty}s(x)=-\\infty$.",
+        "evidenceCriteria": [
+          "Begründe die Dominanz durch das Verhältnis.",
+          "Gib beide Grenzaussagen mit Richtung an."
+        ]
+      },
+      "en": {
+        "title": "Can the larger coefficient prevail?",
+        "prompt": "Investigate both ends of $s(x)=-4x^4+80x^3$. Use the ratio of the terms to explain the role of the coefficient $80$. State both limits.",
+        "hint": "What do you get if you divide the whole expression by its leading term?",
+        "solution": "For $x\\ne0$, $s(x)=-4x^4(1-20/x)$. The ratio $20/x$ approaches zero on both sides. The bracket approaches $1$ while $-4x^4$ becomes arbitrarily negative on both sides. Thus $\\lim_{x\\to-\\infty}s(x)=\\lim_{x\\to+\\infty}s(x)=-\\infty$.",
+        "evidenceCriteria": [
+          "Explain dominance using the ratio.",
+          "Give both limits with their directions."
+        ]
+      }
+    },
+    {
+      "goalId": "283ec44e-747c-55e3-9a61-4a4cc70ebfab",
+      "de": {
+        "title": "Vier Etiketten",
+        "prompt": "Im Archiv liegen $1-7x^8$, $5x^9-x$, $x^5-3x^5+8$ und $2x(x^3+1)$. Ordne jedem Etikett die Endrichtungen von links nach rechts zu. Wie entscheidest du, wenn der führende Term erst beim Umformen sichtbar wird?",
+        "hint": "Ermittle zuerst Grad und Vorzeichen des führenden Koeffizienten.",
+        "solution": "Es führen der Reihe nach $-7x^8$, $5x^9$, $-2x^5$ und $2x^4$. Bei $x^5-3x^5+8$ und $2x(x^3+1)$ fasst du zuerst zusammen oder multiplizierst aus und suchst erst dann die höchste Potenz. Damit erhältst du unten/unten, unten/oben, oben/unten und oben/oben. Rechts entscheidet das Vorzeichen des Koeffizienten. Links behält nur eine gerade Potenz ihr positives Vorzeichen.",
+        "evidenceCriteria": [
+          "Lege die vier führenden Terme frei.",
+          "Begründe die Endrichtungen aus Grad und Vorzeichen."
+        ]
+      },
+      "en": {
+        "title": "Four labels",
+        "prompt": "The archive holds $1-7x^8$, $5x^9-x$, $x^5-3x^5+8$ and $2x(x^3+1)$. Give the left and right end directions for each label. How do you decide if the leading term only becomes visible after rewriting?",
+        "hint": "Find the degree and sign of the leading coefficient first.",
+        "solution": "In order, the leading terms are $-7x^8$, $5x^9$, $-2x^5$ and $2x^4$. For $x^5-3x^5+8$ and $2x(x^3+1)$, collect terms or expand first and only then look for the highest power. The end pairs are down/down, down/up, up/down and up/up. On the right the sign of the coefficient decides. On the left only an even power retains its positive sign.",
+        "evidenceCriteria": [
+          "Uncover all four leading terms.",
+          "Justify the end directions using degree and sign."
+        ]
+      }
+    },
+    {
+      "goalId": "6a4716bd-8038-46bb-b647-0db4a254fee7",
+      "de": {
+        "title": "Was passt ins Archiv?",
+        "prompt": "Ein Protokoll meldet links unbegrenzt hohe, rechts unbegrenzt tiefe Werte, drei verschiedene Nullstellen und vier Wechsel zwischen Steigen und Fallen. Welche der Grade $3,4,5,7$ bleiben nach diesen Angaben möglich? Begründe und nenne das Vorzeichen des führenden Koeffizienten.",
+        "hint": "Prüfe jede Untergrenze getrennt.",
+        "solution": "Drei Nullstellen verlangen mindestens Grad $3$, vier Wechsel mindestens Grad $5$. Die Enden verlangen ungeraden Grad und negativen führenden Koeffizienten. $5$ und $7$ sind durch diese Bedingungen nicht ausgeschlossen.",
+        "evidenceCriteria": [
+          "Verbinde die stärkere Untergrenze mit der Parität.",
+          "Begründe das Vorzeichen und die verbleibende Unbestimmtheit."
+        ]
+      },
+      "en": {
+        "title": "Which archive labels survive?",
+        "prompt": "A record reports unbounded heights upwards on the left and downwards on the right, three distinct zeros and four changes between rising and falling. Which degrees among $3,4,5,7$ survive these checks? Justify your answer and give the sign of the leading coefficient.",
+        "hint": "Check each lower bound separately.",
+        "solution": "Three zeros require at least degree $3$, four turns at least degree $5$. The ends require odd degree and a negative leading coefficient. These conditions leave $5$ and $7$ open.",
+        "evidenceCriteria": [
+          "Combine the stronger lower bound with parity.",
+          "Explain the sign and why uncertainty remains."
+        ]
+      }
+    },
+    {
+      "goalId": "fbcb4ad3-786d-5365-94ba-b105660694a5",
+      "de": {
+        "title": "Eine gerundete Null",
+        "prompt": "Von $r(x)=0{,}004x^4-2x^2$ werden alle Koeffizienten auf zwei Nachkommastellen angezeigt. Die Anzeige lässt den ersten Summanden weg. Ein Bericht nennt Grad $2$ und zwei tiefe Enden. Finde die Fehlerquelle und korrigiere beide Aussagen anhand des Originals.",
+        "hint": "Vergleiche Runden vor und nach dem Bestimmen des Grades.",
+        "solution": "Der Koeffizient $0{,}004$ erscheint gerundet als $0{,}00$, ist aber positiv. Der exakte Grad ist $4$. Die vierte Potenz überwiegt für große Beträge, daher gehen beide Enden nach oben.",
+        "evidenceCriteria": [
+          "Lokalisiere den Informationsverlust.",
+          "Begründe die beiden Korrekturen am exakten Term."
+        ]
+      },
+      "en": {
+        "title": "A rounded zero",
+        "prompt": "All coefficients of $r(x)=0.004x^4-2x^2$ are displayed to two decimal places. The display omits the first term. A report gives degree $2$ and two downward ends. Locate the error and correct both claims from the original expression.",
+        "hint": "Compare rounding before and after finding the degree.",
+        "solution": "The coefficient $0.004$ displays as $0.00$ but is positive. The exact degree is $4$. The fourth power dominates at large magnitudes, so both ends go up.",
+        "evidenceCriteria": [
+          "Locate the loss of information.",
+          "Justify both corrections from the exact expression."
+        ]
+      }
+    },
+    {
+      "goalId": "d8c9eb57-1614-4c1d-829a-618134def352",
+      "de": {
+        "title": "Ein abgeschnittener Bogen",
+        "prompt": "Prüfe $h(x)=9-x^2$ auf beiden Mengen $-3\\le x\\le3$ und $-2\\le x\\le3$ auf Symmetrie zur $y$-Achse und zum Ursprung.",
+        "hint": "Hat jede Eingabe eine Gegenzahl im Bereich?",
+        "solution": "Der erste Bereich enthält alle Partner, $h(-x)=h(x)$. Die Höhe $h(0)=9$ schließt die Ursprungssymmetrie aus. Im zweiten Bereich fehlt zur $3$ die $-3$, also scheitern dort beide Symmetrien.",
+        "evidenceCriteria": [
+          "Prüfe die Bereiche getrennt.",
+          "Belege jede Entscheidung durch Partner oder einen fehlenden Partner."
+        ]
+      },
+      "en": {
+        "title": "A cropped arch",
+        "prompt": "Test $h(x)=9-x^2$ on each domain $-3\\le x\\le3$ and $-2\\le x\\le3$ for symmetry about the $y$-axis and about the origin.",
+        "hint": "Does every input have its opposite in the domain?",
+        "solution": "The first domain contains all partners and $h(-x)=h(x)$. The height $h(0)=9$ rules out origin symmetry. In the second domain $3$ has no partner $-3$, so both symmetries fail.",
+        "evidenceCriteria": [
+          "Check the two domains separately.",
+          "Support each decision using partners or a missing partner."
+        ]
+      }
+    },
+    {
+      "goalId": "0190e463-51a7-4860-9b35-d875530a85ba",
+      "de": {
+        "title": "Ein fehlender Koeffizient",
+        "prompt": "Für welche reellen Zahlen $b$ ist der Graph von $s(x)=x^6+b(x^3-x)+8$ auf allen reellen Zahlen zur $y$-Achse symmetrisch? Kann er zum Ursprung symmetrisch sein? Begründe auch die Notwendigkeit.",
+        "hint": "Welche Potenzen bleiben bei der Differenz der Partnerhöhen übrig?",
+        "solution": "Es gilt $s(x)-s(-x)=2b(x^3-x)$. Bei $x=2$ ist das $12b$, also ist $b=0$ nötig. Dann sind alle Potenzen gerade und die Bedingung reicht. Wegen $s(0)=8$ ist Ursprungssymmetrie für kein $b$ möglich.",
+        "evidenceCriteria": [
+          "Zeige Notwendigkeit und Hinreichen.",
+          "Schließe die zweite Symmetrie unabhängig aus."
+        ]
+      },
+      "en": {
+        "title": "A missing coefficient",
+        "prompt": "For which real values of $b$ is the graph of $s(x)=x^6+b(x^3-x)+8$ on all real numbers symmetric about the $y$-axis? Can it be symmetric about the origin? Include a necessity argument.",
+        "hint": "Which powers survive in the difference of partner heights?",
+        "solution": "We have $s(x)-s(-x)=2b(x^3-x)$. At $x=2$ this is $12b$, so $b=0$ is necessary. It suffices because only even powers then remain. Since $s(0)=8$, origin symmetry is impossible for every $b$.",
+        "evidenceCriteria": [
+          "Show necessity and sufficiency.",
+          "Rule out the second symmetry independently."
+        ]
+      }
+    },
+    {
+      "goalId": "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+      "de": {
+        "title": "Wie viel beweist eine Zeile?",
+        "prompt": "Eine Liste für $t(x)=x^2-4x$ zeigt $t(0)=0$. Formuliere „Alle Partnerhöhen sind gleich“ und seine Verneinung in Zeichen über den reellen Zahlen. Entscheide beide Aussagen mit Beleg. Was beweist die Zeile allein?",
+        "hint": "Trenne das Vorhandensein eines Paars von einer Aussage über alle Paare.",
+        "solution": "$\\forall x\\in\\mathbb R:\\ t(-x)=t(x)$ ist falsch, denn $t(2)=-4$ und $t(-2)=12$. Damit ist $\\exists x\\in\\mathbb R:\\ t(-x)\\ne t(x)$ wahr. Die Zeile belegt nur ein gleiches Paar bei null.",
+        "evidenceCriteria": [
+          "Wechsle beim Verneinen Quantor und Bedingung.",
+          "Unterscheide den Beleg für Existenz vom Gegenbeispiel."
+        ]
+      },
+      "en": {
+        "title": "How much does one row prove?",
+        "prompt": "A list for $t(x)=x^2-4x$ shows $t(0)=0$. Write “all partner heights are equal” and its negation in symbols over the real numbers. Decide both with evidence. What does the row alone establish?",
+        "hint": "Separate the existence of a pair from a claim about all pairs.",
+        "solution": "$\\forall x\\in\\mathbb R:\\ t(-x)=t(x)$ is false since $t(2)=-4$ and $t(-2)=12$. Hence $\\exists x\\in\\mathbb R:\\ t(-x)\\ne t(x)$ is true. The row alone establishes one equal pair at zero.",
+        "evidenceCriteria": [
+          "Change both quantifier and condition when negating.",
+          "Distinguish evidence of existence from a counterexample."
+        ]
+      }
+    },
+    {
+      "goalId": "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+      "de": {
+        "title": "Eine Folgerung umdrehen",
+        "prompt": "„Ist $p$ zur $y$-Achse symmetrisch, dann gilt $p(4)=p(-4)$.“ Formuliere Umkehrung und Kontraposition. Entscheide sie für Polynome auf allen reellen Zahlen.",
+        "hint": "Für einen Gegenversuch kannst du ein Polynom wählen, das an beiden Teststellen null wird.",
+        "solution": "Die Umkehrung behauptet Symmetrie aus gleichen Höhen bei $4$ und $-4$. Sie scheitert etwa an $p(x)=x(x^2-16)$ mit $p(1)=-15$ und $p(-1)=15$. Die Kontraposition lautet: Sind die Höhen bei $4$ und $-4$ verschieden, fehlt die Achsensymmetrie. Dieses Paar verletzt die Symmetriebedingung.",
+        "evidenceCriteria": [
+          "Formuliere beide Richtungen vollständig.",
+          "Belege jede Entscheidung."
+        ]
+      },
+      "en": {
+        "title": "Reversing an implication",
+        "prompt": "“If $p$ has reflection symmetry in the $y$-axis, then $p(4)=p(-4)$.” Form the converse and the contrapositive. Decide each for polynomials on all real numbers.",
+        "hint": "To test the converse you could choose a polynomial that vanishes at both test inputs.",
+        "solution": "The converse claims symmetry from equal heights at $4$ and $-4$. It fails for $p(x)=x(x^2-16)$ since $p(1)=-15$ and $p(-1)=15$. The contrapositive says that unequal heights at $4$ and $-4$ rule out reflection symmetry. That pair violates the symmetry condition.",
+        "evidenceCriteria": [
+          "State both implications in full.",
+          "Support each verdict."
+        ]
+      }
+    },
+    {
+      "goalId": "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+      "de": {
+        "title": "Gilt das für die ganze Familie?",
+        "prompt": "Untersuche bei $q(x)=cx^5+d$ auf allen reellen Zahlen die Behauptung: Ursprungssymmetrie gilt genau dann, wenn $q(2)=-q(-2)$ ist. Gilt die Äquivalenz auch für alle Polynome?",
+        "hint": "Sieh nach, welcher Summand die Gleichung stören kann.",
+        "solution": "Symmetrie liefert das Paar. Umgekehrt folgt $32c+d=32c-d$, also $d=0$ und $q(-x)=-q(x)$ für alle Eingaben. Allgemein scheitert die Rückrichtung etwa an $x^2-4$: Beide Testwerte sind null, die Höhe bei null ist $-4$.",
+        "evidenceCriteria": [
+          "Belege beide Richtungen innerhalb der Familie.",
+          "Prüfe die Reichweite mit einem begründeten Gegenbeispiel."
+        ]
+      },
+      "en": {
+        "title": "Does it hold for the whole family?",
+        "prompt": "For $q(x)=cx^5+d$ on all real numbers, investigate the claim that origin symmetry holds if and only if $q(2)=-q(-2)$. Does the equivalence extend to all polynomials?",
+        "hint": "Which term can interfere with the equation?",
+        "solution": "Symmetry gives the pair. Conversely, $32c+d=32c-d$ gives $d=0$, so $q(-x)=-q(x)$ at every input. In general the reverse implication fails, for example for $x^2-4$: both test values are zero, yet the height at zero is $-4$.",
+        "evidenceCriteria": [
+          "Prove both directions within the family.",
+          "Test the scope with a justified counterexample."
+        ]
+      }
+    },
+    {
+      "goalId": "2b497114-66ce-5f38-9b4d-dd17a2f4088f",
+      "de": {
+        "title": "Ein verlorener Fall",
+        "prompt": "Für $p(x)=x^4+kx^3$ ergibt ein Test auf gleiche Partnerhöhen $2kx^3=0$. Eine Lösung teilt durch $k$ und schließt aus dem Treffer bei null auf Achsensymmetrie. Repariere beide Schritte.",
+        "hint": "Wann darfst du durch den Koeffizienten teilen?",
+        "solution": "Bei $k=0$ sind alle Eingaben Treffer. Bei $k\\ne0$ ist allein $x=0$ ein Treffer. Der Treffer beweist keine Symmetrie, weil dazu alle Eingaben passen müssen. Genau bei $k=0$ ist der ganze Graph achsensymmetrisch.",
+        "evidenceCriteria": [
+          "Erhalte den verlorenen Parameterfall.",
+          "Korrigiere den Schluss vom Treffer auf den ganzen Graphen."
+        ]
+      },
+      "en": {
+        "title": "A missing case",
+        "prompt": "For $p(x)=x^4+kx^3$ a test for equal partner heights gives $2kx^3=0$. A proposed solution divides by $k$ and infers reflection symmetry from the match at zero. Repair both steps.",
+        "hint": "When can you divide by the coefficient?",
+        "solution": "If $k=0$, all inputs match. If $k\\ne0$, only $x=0$ matches. One match cannot prove symmetry, which requires all inputs to match. The whole graph has reflection symmetry exactly when $k=0$.",
+        "evidenceCriteria": [
+          "Recover the missing parameter case.",
+          "Correct the inference from one match to the whole graph."
+        ]
+      }
+    },
+    {
+      "goalId": "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+      "de": {
+        "title": "Die bekannte Nullstelle nutzen",
+        "prompt": "Für $p(x)=x^3-3x^2-9x+27$ ist $-3$ als Nullstelle angegeben. Finde durch Polynomdivision alle reellen Nullstellen. Prüfe sie im Ausgangsterm.",
+        "hint": "Achte beim ersten Faktor auf das Vorzeichen.",
+        "solution": "Abziehen von $x^2(x+3)$, dann $-6x(x+3)$ und zuletzt $9(x+3)$ liefert die Reste $-6x^2-9x+27$, $9x+27$, $0$. Also $p(x)=(x+3)(x-3)^2$. Bei $-3$ ergibt sich $-27-27+27+27=0$, bei $3$ ergibt sich $27-27-27+27=0$. Weitere Nullstellen lässt das Produkt nicht zu.",
+        "evidenceCriteria": [
+          "Zeige Quotient und Rest.",
+          "Begründe die vollständige Liste und prüfe beide Einträge."
+        ]
+      },
+      "en": {
+        "title": "Use the known zero",
+        "prompt": "For $p(x)=x^3-3x^2-9x+27$, the listed zero is $-3$. Use polynomial division to find every real zero. Check them in the original expression.",
+        "hint": "Watch the sign in the first factor.",
+        "solution": "Subtracting $x^2(x+3)$, then $-6x(x+3)$ and finally $9(x+3)$ leaves $-6x^2-9x+27$, $9x+27$, then $0$. Thus $p(x)=(x+3)(x-3)^2$. At $-3$ the value is $-27-27+27+27=0$, and at $3$ it is $27-27-27+27=0$. The product allows no further zeros.",
+        "evidenceCriteria": [
+          "Show the quotient and remainder.",
+          "Justify completeness and check both entries."
+        ]
+      }
+    },
+    {
+      "goalId": "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+      "de": {
+        "title": "Wo endet die Suche?",
+        "prompt": "Zerlege $u(x)=x^3+3x^2+5x+15$ über den reellen Zahlen so weit wie möglich. Erkläre die Suche nach ganzzahligen Kandidaten und begründe, warum deine Liste reeller Nullstellen vollständig ist.",
+        "hint": "Vergleiche die ersten beiden mit den letzten beiden Summanden.",
+        "solution": "Die ganzzahlige Nullstelle muss $15$ teilen, also kommen $\\pm1,\\pm3,\\pm5,\\pm15$ infrage. $u(-3)=0$. Gruppieren ergibt $(x+3)(x^2+5)$. Der quadratische Faktor ist stets positiv. Die einzige reelle Nullstelle ist $-3$.",
+        "evidenceCriteria": [
+          "Begründe die Kandidaten über die Teilbarkeit des konstanten Glieds.",
+          "Begründe am verbleibenden Faktor das Ende der Suche."
+        ]
+      },
+      "en": {
+        "title": "When can you stop searching?",
+        "prompt": "Factor $u(x)=x^3+3x^2+5x+15$ as far as possible over the reals. Explain the search for integer candidates and justify completeness of your list of real zeros.",
+        "hint": "Compare the first two terms with the last two.",
+        "solution": "An integer zero must divide $15$, giving candidates $\\pm1,\\pm3,\\pm5,\\pm15$. We have $u(-3)=0$. Grouping gives $(x+3)(x^2+5)$. The quadratic factor is always positive. The only real zero is $-3$.",
+        "evidenceCriteria": [
+          "Explain the candidates using divisibility of the constant term.",
+          "Justify stopping at the remaining factor."
+        ]
+      }
+    },
+    {
+      "goalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+      "de": {
+        "title": "Von oben oder unten?",
+        "prompt": "Beschreibe bei $q(x)=-(x-6)^4(x+2)$ jede Nullstelle, ihre Vielfachheit und den Verlauf unmittelbar links und rechts.",
+        "hint": "Behalte das Minus vor dem Produkt im Blick.",
+        "solution": "Bei $-2$ ist die Nullstelle einfach. Der vierte Potenzfaktor ist dort positiv, daher wechselt $q$ von positiv zu negativ. Bei $6$ ist die Nullstelle vierfach. $-(x+2)$ ist dort negativ, die vierte Potenz beidseits positiv. Der Graph berührt von unten.",
+        "evidenceCriteria": [
+          "Lies die Vielfachheiten aus den Faktoren.",
+          "Begründe beide Verläufe durch die Vorzeichen der gesamten Produkte."
+        ]
+      },
+      "en": {
+        "title": "From above or below?",
+        "prompt": "For $q(x)=-(x-6)^4(x+2)$, describe every zero, its multiplicity and the graph immediately on either side.",
+        "hint": "Keep the minus sign in front of the product.",
+        "solution": "The zero at $-2$ is simple. The fourth power is positive nearby, so $q$ changes from positive to negative. The zero at $6$ has multiplicity four. There $-(x+2)$ is negative and the fourth power is positive on both sides. The graph touches from below.",
+        "evidenceCriteria": [
+          "Read the multiplicities from the factors.",
+          "Explain both behaviors using signs of the complete products."
+        ]
+      }
+    },
+    {
+      "goalId": "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+      "de": {
+        "title": "Eine andere Bezugslinie",
+        "prompt": "Eine Kurve dritten Grades berührt die Gerade der Höhe $8$ bei $x=-2$ und kreuzt sie bei $x=3$. Bei null hat die Kurve die Höhe $-16$. Bestimme ihre Gleichung und erkläre die Anpassung des Verfahrens.",
+        "hint": "Welche Größe ist an den beiden Stellen null?",
+        "solution": "Die Abweichung von $8$ hat die Form $c(x+2)^2(x-3)$, denn Berührung und Kreuzung verbrauchen alle drei Grade. Bei null ist die Abweichung $-24=-12c$, also $c=2$. Die Kurvenhöhe ist $8+2(x+2)^2(x-3)$.",
+        "evidenceCriteria": [
+          "Begründe die Faktoren der Abweichung und ihre Vollständigkeit.",
+          "Bestimme den Maßstab und übersetze in die ursprüngliche Höhe zurück."
+        ]
+      },
+      "en": {
+        "title": "A different reference line",
+        "prompt": "A cubic touches the line of height $8$ at $x=-2$ and crosses it at $x=3$. At zero the curve has height $-16$. Find its equation and explain how you adapted the method.",
+        "hint": "Which quantity is zero at both contacts?",
+        "solution": "The difference from $8$ has the form $c(x+2)^2(x-3)$ because the touch and crossing use all three degrees. At zero the difference is $-24=-12c$, giving $c=2$. The curve has height $8+2(x+2)^2(x-3)$.",
+        "evidenceCriteria": [
+          "Explain the factors of the difference and why they suffice.",
+          "Find the scale and return to the original height."
+        ]
+      }
+    },
+    {
+      "goalId": "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+      "de": {
+        "title": "Ausgabe als Spur",
+        "prompt": "Zu $w(x)=x^3+4x^2-3x-18$ meldet eine Suche „Treffer nahe $2$“. Kombiniere diese Ausgabe mit einer Handrechnung zu einer vollständigen Liste. Prüfe das Produkt und erkläre die Arbeitsteilung.",
+        "hint": "Prüfe zuerst, ob der angezeigte Kandidat exakt passt.",
+        "solution": "$w(2)=8+16-6-18=0$. Der Quotient bei Division durch $x-2$ ist $x^2+6x+9$. Die ganze Zerlegung lautet $(x-2)(x+3)^2$. Das ergibt ausmultipliziert $x^3+4x^2-3x-18$. Der Treffer $2$ ist einfach, $-3$ doppelt. Die Ausgabe lieferte einen Kandidaten, die Rechnung beweist die vollständige Liste.",
+        "evidenceCriteria": [
+          "Nutze und prüfe den Werkzeughinweis.",
+          "Sichere die ganze Zerlegung und beide Vielfachheiten."
+        ]
+      },
+      "en": {
+        "title": "Using a reported hit",
+        "prompt": "For $w(x)=x^3+4x^2-3x-18$ a search reports “hit near $2$”. Combine this output with work by hand to obtain a complete list. Check the product and explain the division of labor.",
+        "hint": "First check whether the displayed candidate is exact.",
+        "solution": "$w(2)=8+16-6-18=0$. The quotient for $x-2$ is $x^2+6x+9$. Expanding $(x-2)(x+3)^2$ gives $x^3+4x^2-3x-18$. The hit $2$ is simple and $-3$ is double. The output supplied a candidate, while the calculation proves the list complete.",
+        "evidenceCriteria": [
+          "Use and check the tool's clue.",
+          "Verify the whole factorisation and both multiplicities."
+        ]
+      }
+    },
+    {
+      "goalId": "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+      "de": {
+        "title": "Zwei unzuverlässige Meldungen",
+        "prompt": "Ein Raster prüft nur ganze Eingaben von $0$ bis $4$ bei $s(x)=(3x-7)^2$. Es meldet keinen Vorzeichenwechsel. Für $t(x)=s(x)+1/500$ meldet eine zweite Anzeige beim exakten Minimum $0{,}00$ auf Hundertstel. Beurteile beide Ausgaben als Beleg für reelle Nullstellen.",
+        "hint": "Trenne das Suchverfahren von der Zahlendarstellung.",
+        "solution": "Das Raster trifft $7/3$ nicht. Dort hat $s$ eine doppelte Nullstelle ohne Vorzeichenwechsel. Bei $t$ beträgt das Minimum $1/500=0{,}002>0$. Die gerundete Null ist kein Treffer.",
+        "evidenceCriteria": [
+          "Erkläre den übersehenen Kontakt anhand der Faktoren.",
+          "Widerlege den scheinbaren Treffer mit dem exakten Minimum."
+        ]
+      },
+      "en": {
+        "title": "Two unreliable messages",
+        "prompt": "A grid tests only the integers from $0$ to $4$ for $s(x)=(3x-7)^2$. It reports no sign change. For $t(x)=s(x)+1/500$ a second display shows the exact minimum rounded to hundredths as $0.00$. Assess what each output establishes about real zeros.",
+        "hint": "Separate the search method from the number format.",
+        "solution": "The grid misses $7/3$, a double zero of $s$ with no sign change. For $t$ the minimum is $1/500=0.002>0$. The rounded zero is not a hit.",
+        "evidenceCriteria": [
+          "Explain the missed contact from the factors.",
+          "Refute the apparent hit using the exact minimum."
+        ]
+      }
+    },
+    {
+      "goalId": "0b23413e-a334-5dd3-98e5-de067208819e",
+      "de": {
+        "title": "Welche Linie trifft der Ball?",
+        "prompt": "Waagerecht nach vorn misst $x$ die Entfernung ab Abwurf, senkrecht nach oben misst $y$ die Höhe über der Abwurfhöhe, beides in Metern. Gegeben sind $y(x)=x-x^2/8$ und der steigende Hang $g(x)=x/2$. Beschreibe, was man beim Ablesen für Achsenschnitt und Landepunkt suchen müsste. Bestimme beide horizontalen Achsenschnitte der Flugparabel und den Landepunkt.",
+        "hint": "Vergleiche die Höhen an derselben Stelle.",
+        "solution": "Auf der waagerechten Achse ist die Höhe null. $x(1-x/8)=0$ gibt $(0\\mid0)$ und $(8\\mid0)$. Beim Landen liegt der Ball auf der Hanggeraden. $y-g=x(4-x)/8$ ist bis $4$ nach dem Start positiv und wird dort null. Der Landepunkt ist $(4\\mid2)$ in Metern.",
+        "evidenceCriteria": [
+          "Trenne Achse und Hang beim Ablesen und Rechnen.",
+          "Begründe die Wahl des Landepunkts."
+        ]
+      },
+      "en": {
+        "title": "Which line does the ball hit?",
+        "prompt": "Let $x$ measure horizontal distance forwards from launch and $y$ vertical height upwards relative to launch height, both in metres. The path is $y(x)=x-x^2/8$ and the rising slope is $g(x)=x/2$. Describe what to look for on a graph for an intercept and for landing. Find both horizontal intercepts and the landing point.",
+        "hint": "Compare heights at the same location.",
+        "solution": "Height is zero on the horizontal axis. Solving $x(1-x/8)=0$ gives $(0,0)$ and $(8,0)$. At landing the ball is on the hillside line. The difference $y-g=x(4-x)/8$ is positive after launch up to $4$ and zero there. The landing point is $(4,2)$ in metres.",
+        "evidenceCriteria": [
+          "Distinguish the axis from the hillside when reading and calculating.",
+          "Justify the choice of landing point."
+        ]
+      }
+    },
+    {
+      "goalId": "c8698478-4662-5b52-a3e5-7994604ff0de",
+      "de": {
+        "title": "Zwei Wege zum Treffpunkt",
+        "prompt": "$x$ misst waagerecht nach vorn ab Abwurf, Höhen zählen vom Boden am Abwurf nach oben, alles in Metern. Die Flugbahn lautet $y(x)=2+x/2-x^2/8$, der Hang $g(x)=x/2$. Bei $x=3$ liegt die Bahn über dem Hang, bei $x=5$ darunter. Skizziere zwei Lösungsstrategien, bestimme die genaue Landestelle und vergleiche die Aussagekraft.",
+        "hint": "Was leisten die beiden gegebenen Beobachtungen allein?",
+        "solution": "Tabelle oder Skizze grenzt den Kontakt zwischen $3$ und $5$ ein. Rechnerisch ist $y-g=2-x^2/8$, also sind $-4$ und $4$ Treffer der fortgesetzten Kurven. Die Stelle $-4$ liegt hinter dem Abwurf, gelandet wird bei $(4\\mid2)$. Die Rechnung gibt die exakte Lage, die Tabelle zunächst nur einen Bereich.",
+        "evidenceCriteria": [
+          "Erkläre das Eingrenzen.",
+          "Begründe exakte Lösung und Methodenvergleich."
+        ]
+      },
+      "en": {
+        "title": "Two routes to contact",
+        "prompt": "Let $x$ be horizontal displacement forwards from launch. Heights increase upwards from the ground at launch, all in metres. The path is $y(x)=2+x/2-x^2/8$ and the ground is $g(x)=x/2$. At $x=3$ the path is above the ground, at $x=5$ below it. Outline two strategies, find the exact landing point and compare what the methods establish.",
+        "hint": "What do the two given observations establish by themselves?",
+        "solution": "A table or sketch brackets contact between $3$ and $5$. Algebra gives $y-g=2-x^2/8$, so the extended curves meet at inputs $-4$ and $4$. The input $-4$ lies behind launch. Landing is at $(4,2)$. Algebra gives the exact position, the table initially only a range.",
+        "evidenceCriteria": [
+          "Explain the bracket.",
+          "Justify the exact result and compare the methods."
+        ]
+      }
+    },
+    {
+      "goalId": "1b70498a-62a0-5a84-99dd-476b8af68da6",
+      "de": {
+        "title": "Aus einem Vermessungsblatt",
+        "prompt": "Miss $x$ waagerecht nach vorn ab Abwurf, die Höhe senkrecht nach oben ab der Bodenhöhe am Abwurf, beides in Metern. Der gerade Hang erreicht bei $x=12$ die Höhe $3$. Die Flugparabel hat den Scheitel $(6\\mid5)$ und beginnt in der Höhe $2$. Bestimme beide Modelle, begründe ihre Form und prüfe den Abwurfpunkt.",
+        "hint": "Welche Darstellung setzt den höchsten Punkt unmittelbar um?",
+        "solution": "Der Hang steigt gleichmäßig, also $g(x)=3x/12=x/4$. Die Bahn steigt und fällt. Aus $y(x)=a(x-6)^2+5$ und $2=36a+5$ folgt $a=-1/12$. Bei null erhält man $-36/12+5=2$.",
+        "evidenceCriteria": [
+          "Leite die Steigung aus den Ortsdaten ab.",
+          "Leite den Öffnungsfaktor her und prüfe ihn."
+        ]
+      },
+      "en": {
+        "title": "From a survey sheet",
+        "prompt": "Measure $x$ horizontally forwards from launch and height vertically upwards from ground level at launch, both in metres. The straight hillside reaches height $3$ at $x=12$. The flight parabola has vertex $(6,5)$ and starts at height $2$. Find both models, justify their form and check the launch point.",
+        "hint": "Which form uses the highest point directly?",
+        "solution": "The hillside rises uniformly, so $g(x)=3x/12=x/4$. The path rises and falls. From $y(x)=a(x-6)^2+5$ and $2=36a+5$ we get $a=-1/12$. At zero the result is $-36/12+5=2$.",
+        "evidenceCriteria": [
+          "Derive the slope from the positions.",
+          "Derive and check the opening factor."
+        ]
+      }
+    },
+    {
+      "goalId": "dd582580-5cd3-55b3-b05e-e1c102533737",
+      "de": {
+        "title": "Zwei richtige Lösungen",
+        "prompt": "In Metern misst $x$ waagerecht nach vorn ab Abwurf, $y$ senkrecht nach oben ab dem Boden am Abwurf. Für eine Flugparabel und den Hang $g(x)=-x/8$ ist der Höhenunterschied $(x+1)(16-x)/16$. Gib beide Schnittpunkte an und formuliere die Landung für jemanden, der den Ball holen soll.",
+        "hint": "Welche Strecke wird wirklich durchflogen?",
+        "solution": "Die Schnittpunkte sind $(-1\\mid1/8)$ und $(16\\mid-2)$. Der erste liegt hinter dem Abwurf. Vom Start bis unmittelbar vor $16$ ist die Differenz positiv. Der Ball landet $16\\,\\mathrm m$ waagerecht voraus, auf dem Hang $2\\,\\mathrm m$ tiefer als der Boden am Start.",
+        "evidenceCriteria": [
+          "Gib die mathematisch gültigen Punkte an.",
+          "Erkläre Auswahl, Richtung und Höhenbezug."
+        ]
+      },
+      "en": {
+        "title": "Two valid solutions",
+        "prompt": "In metres, $x$ measures horizontally forwards from launch and $y$ vertically upwards from ground level at launch. For a flight parabola and the hillside $g(x)=-x/8$, the height difference is $(x+1)(16-x)/16$. Give both intersections and describe the landing to someone collecting the ball.",
+        "hint": "Which part of the path is actually travelled?",
+        "solution": "The intersections are $(-1,1/8)$ and $(16,-2)$. The first lies behind launch. From launch up to but not including $16$ the difference is positive. The ball lands $16\\,\\mathrm m$ horizontally ahead, on the hillside $2\\,\\mathrm m$ below ground level at launch.",
+        "evidenceCriteria": [
+          "Give the mathematically valid points.",
+          "Explain the selection, direction and height reference."
+        ]
+      }
+    },
+    {
+      "goalId": "e03eca28-9a57-5b24-877c-2e63fecee986",
+      "de": {
+        "title": "Stimmt der Fundbericht?",
+        "prompt": "Vom Abwurf aus misst $x$ waagerecht nach vorn in Metern, die Höhe zählt in Metern vom Boden am Start nach oben. Beim Hang $g(x)=x/6$ beträgt der Höhenunterschied der Flugbahn zum Hang $(18-x)(x+2)/18$. Im Bericht steht „Landung nach $18$ Sekunden auf $30$ Metern Höhe“. Prüfe Einheit, Größenordnung und Erreichbarkeit.",
+        "hint": "Lies die beiden Achsen und prüfe den Abstand zum Hang vor dem Treffer.",
+        "solution": "Die $18$ sind Meter waagerechter Abstand. Die Höhe ist $18/6=3$ Meter. Zu Beginn beträgt die Differenz $2$ Meter. Sie bleibt bis unmittelbar vor $18$ positiv und wird dort null, die Landung ist im Modell erreichbar.",
+        "evidenceCriteria": [
+          "Prüfe Einheit und Höhe unabhängig.",
+          "Belege Erreichbarkeit vom Start bis zum ersten Kontakt."
+        ]
+      },
+      "en": {
+        "title": "Does the recovery report fit?",
+        "prompt": "From launch, $x$ measures metres horizontally forwards. Height is measured upwards in metres from ground level at the start. For the hillside $g(x)=x/6$, clearance is $(18-x)(x+2)/18$. The report says “landing after $18$ seconds at a height of $30$ metres”. Check units, scale and feasibility.",
+        "hint": "Read both axes and check the clearance before contact.",
+        "solution": "The $18$ measures horizontal distance in metres. The height is $18/6=3$ metres. Initial clearance is $2$ metres. It stays positive up to $18$ and vanishes there, so the landing is feasible in the model.",
+        "evidenceCriteria": [
+          "Check the unit and height independently.",
+          "Establish feasibility from launch to first contact."
+        ]
+      }
+    },
+    {
+      "goalId": "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+      "de": {
+        "title": "Wie genau ist die Marke?",
+        "prompt": "Die Landemarke liegt laut Punktmodell $11\\,\\mathrm m$ waagerecht vor dem Abwurf. Höhen werden senkrecht ab der Bodenhöhe am Start gemessen. Auf den letzten Metern ist der Boden uneben, die Bahn der Ballmitte wurde als Parabel angesetzt. Nenne zwei konkrete Modellgrenzen und erläutere, was sie für die Marke bedeuten.",
+        "hint": "Vergleiche jeweils ein berechnetes Objekt mit seinem realen Gegenstück.",
+        "solution": "Eine Erhebung kann die Bahn vor der Marke treffen. Bei einem Ball endlicher Größe kann seine Oberfläche schon vor dem berechneten Kontakt der Mitte aufsetzen. Auch eine durch Luftwiderstand veränderte Bahn ist möglich. Die genaue Abweichung folgt ohne weitere Daten nicht.",
+        "evidenceCriteria": [
+          "Verbinde mindestens zwei Annahmen mit konkreten Folgen.",
+          "Unterscheide die berechnete Marke von einer gemessenen Landung."
+        ]
+      },
+      "en": {
+        "title": "How precise is the marker?",
+        "prompt": "A point model puts the landing marker $11\\,\\mathrm m$ horizontally ahead of launch. Height is measured vertically from ground level at the start. The final stretch is uneven, and the centre of the ball was modelled by a parabola. Identify two specific model limitations and explain what they mean for the marker.",
+        "hint": "Compare each modelled object with its real counterpart.",
+        "solution": "A bump could intercept the path before the marker. A ball of finite size can touch the ground before the calculated contact of its centre. Air resistance can also alter the path. The exact discrepancy cannot be found without more data.",
+        "evidenceCriteria": [
+          "Connect at least two assumptions to concrete consequences.",
+          "Distinguish the calculated marker from an observed landing."
+        ]
+      }
+    },
+    {
+      "goalId": "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0",
+      "de": {
+        "title": "Eine abgesenkte Fläche",
+        "prompt": "$x$ misst in Metern waagerecht nach vorn ab Abwurf, Höhen in Metern senkrecht ab dem Boden am Start. Der Ball war bis zur alten Landestelle über dem Gelände. Eine Vermessung zeigt im Landebereich eine Mulde. Dort liegt das Gelände überall unter der alten Geraden, auch an der alten Landestelle. Weiter vorn trifft die fortgesetzte Bahn wieder auf Gelände. Schlage eine datenbasierte Modellverbesserung vor und begründe die Richtung und eine Kontrolle.",
+        "hint": "Was geschieht mit der Höhendifferenz, wenn nur das Gelände sinkt?",
+        "solution": "Verwende ein aus Vermessungspunkten stückweise geradlinig verbundenes Profil. Bei unveränderter Bahn ist der Abstand größer, an der alten Landestelle positiv. Auf der zuvor freien Strecke entsteht kein früherer Kontakt. Der Ball trifft weiter vorn auf. Prüfe das Profil an zusätzlichen Punkten und die Prognose an der ersten Kontaktspur.",
+        "evidenceCriteria": [
+          "Nenne Daten und neue Geländeform.",
+          "Begründe die spätere Landung und gib eine unabhängige Kontrolle an."
+        ]
+      },
+      "en": {
+        "title": "A hollow in the ground",
+        "prompt": "Let $x$ measure metres horizontally forwards from launch and height vertically from ground level at the start. The ball cleared the terrain up to the old landing point. A survey finds a hollow in the landing area. Throughout it the ground lies below the old line, including at the old landing point. Farther on, the extended path meets ground again. Propose a data-based improvement, justify the direction of change and suggest a check.",
+        "hint": "What happens to clearance when only the ground drops?",
+        "solution": "Use a continuous profile made of line segments joining the survey points. With the path fixed, clearance increases and is positive at the old landing point. No earlier contact appears on the previously clear stretch. The ball lands farther ahead. Check the profile against additional points and the prediction against the first contact mark.",
+        "evidenceCriteria": [
+          "Name the data and the new terrain model.",
+          "Justify the later landing and give an independent check."
+        ]
+      }
+    }
+  ]
+}

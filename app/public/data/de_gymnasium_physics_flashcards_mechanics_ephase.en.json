@@ -5,8 +5,8 @@
   "cards": [
     {
       "id": "physics_e_cov_001",
-      "front": "Measurement errors: systematic vs random?",
-      "back": "Systematic errors shift measured values in one direction\n\nrandom errors scatter around the mean value",
+      "front": "A clock's readings for a known duration vary and are all too high. Which kinds of error do you see, and what shows each one?",
+      "back": "The variation shows random error. The fact that all readings are too high suggests an additional systematic error.",
       "originGoalIds": [
         "8aff7aac-321b-5172-ac55-877876bfd2cd"
       ],
@@ -20,8 +20,8 @@
     },
     {
       "id": "physics_e_cov_002",
-      "front": "Linearization: basic idea?",
-      "back": "Nonlinear data are transformed so that a straight line results:\n\n$y=mx+b$\n\n$m$ and $b$ provide model parameters",
+      "front": "Which axes would you use to test a fall from rest for constant acceleration, and what does the slope tell you?",
+      "back": "Plot squared time since release horizontally and distance fallen since release vertically. For constant acceleration the points should lie within reading uncertainty of a line through the origin. Distance fallen equals half the acceleration times squared time, so twice the slope gives gravitational acceleration.",
       "originGoalIds": [
         "264dc31c-ec92-5e39-a8b8-16f1d74366d4"
       ],
@@ -35,8 +35,8 @@
     },
     {
       "id": "physics_e_cov_003",
-      "front": "Digital measurement: key takeaway?",
-      "back": "Digital sensors quickly provide many data points\n\nmeasurement uncertainties (systematic and random) still remain",
+      "front": "A digital distance sensor reports the same position twice. Could there have been a reversal in between?",
+      "back": "Yes. A brief excursion can end before the next sample. A small excursion can also be below position resolution or lost in noise. Compare duration with the sampling interval and displacement with position uncertainty. An independent, simultaneous record may reveal what was missed.",
       "originGoalIds": [
         "691c11d0-fa6a-5d2e-a19c-086e89c3c233"
       ],
@@ -65,8 +65,8 @@
     },
     {
       "id": "physics_e_cov_005",
-      "front": "Numerical modeling (spreadsheet): Euler step?",
-      "back": "$v_{n+1}=v_n+a_n\\,\\Delta t$,\n$s_{n+1}=s_n+v_n\\,\\Delta t$\n\nwith time step $\\Delta t$,\n$a_n=a(t_n, s_n, v_n)$,\n$t_{n+1}=t_n+\\Delta t$.",
+      "front": "Which old values give the new velocity and position in an Euler step?",
+      "back": "$v_{n+1}=v_n+a_n\\Delta t$ and $s_{n+1}=s_n+v_n\\Delta t$. Acceleration comes from the force in the old row.",
       "originGoalIds": [
         "ac25ffe3-fd42-592d-a937-79cc13460313"
       ],
@@ -140,8 +140,8 @@
     },
     {
       "id": "physics_e_cov_010",
-      "front": "Free fall (without air resistance): basic formulas?",
-      "back": "$a=g$\n\n$v(t)=gt$\n\n$s(t)=\\frac12gt^2$\n\n(for $v_0=0$ and $s_0=0$)",
+      "front": "How are time, speed and distance related when you release a ball from rest?",
+      "back": "Count elapsed time $t$ and downward distance $s$ from release, with down positive. With negligible drag and constant gravitational acceleration $g$, speed $v$ grows steadily: $v=gt$. The average speed since release is half the final speed. The distance is therefore $s=gt^2/2$.",
       "originGoalIds": [
         "09029573-864f-40ca-bf8a-cee7bf6dcb73"
       ],
@@ -155,8 +155,8 @@
     },
     {
       "id": "physics_e_cov_011",
-      "front": "Idealizations in mechanics?",
-      "back": "Common idealizations:\npoint mass, frictionless, rigid body, closed system",
+      "front": "When can a point represent a ball in a contact prediction?",
+      "back": "Choose a point that represents the event. The bottom of a rigid falling sphere is the first point to meet a level floor. When tracking that point, you can leave out shape and rotation as long as they do not change the prediction at the accuracy needed. Test the result against a measurement.",
       "originGoalIds": [
         "d6dc0e02-831d-4894-a61a-852bcc74f147"
       ],
@@ -170,8 +170,8 @@
     },
     {
       "id": "physics_e_cov_012",
-      "front": "Stopping distance: core equation?",
-      "back": "Stopping distance = reaction distance + braking distance\n\n$s_A=s_R+s_B$\n\nAt constant speed before braking, $s_R=v\\cdot t_R$. For the same braking conditions we use the simple model $s_B\\propto v^2$. In this model, doubling the speed quadruples the braking distance.",
+      "front": "Which two distances make up the stopping distance from noticing an obstacle to coming to rest?",
+      "back": "Reaction distance and braking distance: $s_A=s_R+s_B$.",
       "originGoalIds": [
         "4a2bf015-052b-4af0-aed7-324259fa1a8a"
       ],
@@ -201,7 +201,7 @@
     {
       "id": "physics_e_cov_014",
       "front": "What follows in an inertial frame from $\\sum \\vec F_\\mathrm{ext}=0$?",
-      "back": "$\\vec a=0$ and therefore $\\vec v=\\text{constant}$. Force equilibrium means no acceleration, but not necessarily rest.",
+      "back": "$\\vec v=\\text{constant}$: the magnitude and direction of the velocity stay the same. Force equilibrium therefore does not necessarily mean rest.",
       "originGoalIds": [
         "32b896b9-f2f1-4d4e-96ad-e869ac3d3759"
       ],
@@ -245,8 +245,8 @@
     },
     {
       "id": "physics_e_cov_018",
-      "front": "Recognize a force pair: three features?",
-      "back": "Same magnitude,\nopposite direction,\ndifferent interaction partners",
+      "front": "How do you recognise action and reaction?",
+      "back": "They belong to the same interaction with the roles exchanged: the force of A on B and the force of B on A.\n\nBoth act at the same time on different bodies, are equally strong and point in opposite directions.",
       "originGoalIds": [
         "a0aaedcb-41f8-4891-af77-a69a76b8c10d"
       ],
@@ -261,7 +261,7 @@
     {
       "id": "physics_e_cov_019",
       "front": "Inertial frame vs non-inertial frame?",
-      "back": "In an inertial frame, Newton’s laws apply without fictitious forces\n\naccelerated reference frames are non-inertial",
+      "back": "In an inertial frame, Newton’s laws hold without fictitious forces.\n\nAn accelerated frame of reference is non-inertial.",
       "originGoalIds": [
         "00245a43-eb89-47d2-92d7-21799dbec9f3"
       ],
@@ -294,8 +294,8 @@
     },
     {
       "id": "physics_e_cov_021",
-      "front": "Mechanical work as energy transfer?",
-      "back": "Work is signed energy transfer across the boundary of a chosen system. If it is the only transfer, the work done on the system equals its change in energy.\n\nFor work done on the system, $W=\\int_C \\vec F\\cdot \\mathrm d\\vec s$.\n\nFor a constant force and straight-line displacement, $W=Fs\\cos\\alpha$; for force in the same direction as the displacement, $W=Fs$.",
+      "front": "Which component of a constant force determines its work on a body moving along a straight path?",
+      "back": "The signed component along the displacement: $W=F_\\parallel s$.",
       "originGoalIds": [
         "c1c71daa-042b-4f4c-8c31-0ac366f5149e"
       ],
@@ -309,8 +309,8 @@
     },
     {
       "id": "physics_e_cov_022",
-      "front": "Mechanical energy?",
-      "back": "$E_\\text{mech}=E_\\text{kin}+E_\\text{pot}$",
+      "front": "Which two energies add up to the mechanical energy when a body moves near Earth’s surface?",
+      "back": "The kinetic energy of the body and the gravitational potential energy of body and Earth: $E_\\mathrm{mech}=E_\\mathrm{k}+E_\\mathrm{pot}$.",
       "originGoalIds": [
         "94784e0a-7ddc-48be-91fb-dc82b78eb322"
       ],
@@ -324,7 +324,7 @@
     },
     {
       "id": "physics_e_cov_023",
-      "front": "Formula for kinetic energy?",
+      "front": "How do you calculate the kinetic energy of an object from its mass and speed?",
       "back": "$E_\\mathrm{k}=\\frac12mv^2$",
       "originGoalIds": [
         "7eeff2de-6015-49a6-a96e-a488d886dc9f"
@@ -353,8 +353,8 @@
     },
     {
       "id": "physics_e_cov_024",
-      "front": "Gravitational potential energy near Earth’s surface?",
-      "back": "For the object–Earth system with approximately constant $g$, relative to a chosen reference height $h=0$:\n\n$E_\\mathrm{pot}=mgh$\n\nIndependent of the zero level, $\\Delta E_\\mathrm{pot}=mg\\,\\Delta h$.",
+      "front": "Near Earth’s surface, how do you calculate the potential energy of Earth and an object relative to a chosen zero height?",
+      "back": "$E_\\mathrm{pot}=mgh$, with $h$ the signed height from the zero level, positive upwards.",
       "originGoalIds": [
         "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b"
       ],
@@ -383,8 +383,8 @@
     },
     {
       "id": "physics_e_cov_026",
-      "front": "When does a system’s total energy remain constant?",
-      "back": "If no energy is transferred across the system boundary (isolated system):\n\n$E_\\mathrm{tot}=\\text{constant}$\n\nAny energy transfer must be included in the energy balance.",
+      "front": "How does the total energy of a system change when no energy crosses its boundary?",
+      "back": "It stays constant.",
       "originGoalIds": [
         "91c49019-ea51-4ce5-a919-c91c45b25e83"
       ],
@@ -412,8 +412,8 @@
     },
     {
       "id": "physics_e_cov_028",
-      "front": "Total momentum: equal interval endpoints and continuous conservation?",
-      "back": "In an inertial frame, for a materially closed system with $\\vec P=\\sum_i\\vec p_i$:\n\n$\\vec J_\\mathrm{ext}=0\\ \\Rightarrow\\ \\vec P(t_2)=\\vec P(t_1)$.\n\nThis alone does not guarantee constancy within the interval. If the net external force is zero throughout the interval, $\\vec P$ remains constant throughout.",
+      "front": "Under what condition does the total momentum of the same bodies end an interval unchanged in magnitude and direction?",
+      "back": "In an inertial frame the net external impulse on those bodies over the interval must be zero.",
       "originGoalIds": [
         "839ecc8f-3a60-418b-bc92-64bfeef33824"
       ],
@@ -441,8 +441,8 @@
     },
     {
       "id": "physics_e_cov_030",
-      "front": "Impulse from the net external force?",
-      "back": "$\\vec J_\\mathrm{ext}=\\int_{t_1}^{t_2}\\sum \\vec F_\\mathrm{ext}(t)\\,\\mathrm dt=\\Delta\\vec p$\n\nFor a constant net external force, $\\vec J_\\mathrm{ext}=\\sum \\vec F_\\mathrm{ext}\\,\\Delta t$.",
+      "front": "Which area on a force–time graph gives the impulse on a body?",
+      "back": "The signed area between the net external force curve and the time axis. Area above counts positively and area below negatively. The total is the momentum change $\\Delta p$.",
       "originGoalIds": [
         "e790de73-f8e5-4027-bc05-9f12a0e8c9cb"
       ],
@@ -456,8 +456,8 @@
     },
     {
       "id": "physics_e_cov_031",
-      "front": "Inelastic collision: \nwhat remains conserved?",
-      "back": "Total momentum remains conserved\n\nkinetic energy is not conserved",
+      "front": "What happens to the combined kinetic energy of two passive carts in an inelastic collision?",
+      "back": "It decreases. Some changes into other forms, such as internal energy or sound.",
       "originGoalIds": [
         "0da13365-02c2-44f1-8a81-d524ca0ac3ae"
       ],
@@ -471,8 +471,8 @@
     },
     {
       "id": "physics_e_cov_032",
-      "front": "Crumple zone: physical benefit?",
-      "back": "For the same momentum change, a longer collision duration reduces the magnitude of the average force:\n\n$|F_\\text{avg}|=\\frac{|\\Delta p|}{\\Delta t}$",
+      "front": "For the same momentum change of the same car, how does longer contact affect the magnitude of the average force?",
+      "back": "It decreases in inverse proportion to the duration: $|\\overline F|=|\\Delta p|/\\Delta t$.",
       "originGoalIds": [
         "1232febe-868a-4dac-b4c2-e35789434601"
       ],
@@ -486,8 +486,8 @@
     },
     {
       "id": "physics_e_cov_033",
-      "front": "Elastic collision: conserved quantities?",
-      "back": "Total momentum and total kinetic energy remain conserved",
+      "front": "The external impulse on two carts is zero. Which total besides momentum is unchanged in an elastic collision?",
+      "back": "The combined kinetic energy of the two carts before and after the collision.",
       "originGoalIds": [
         "d168ae5d-f36f-4ad4-b070-d5931f8d70d1"
       ],
@@ -516,8 +516,8 @@
     },
     {
       "id": "physics_e_cov_035",
-      "front": "How are relative velocities added vectorially?",
-      "back": "$\\vec v_{A/C}=\\vec v_{A/B}+\\vec v_{B/C}$; reference frames A, B, and C must be stated unambiguously.",
+      "front": "Why can you combine the velocity of a boat relative to the water with the velocity of the water relative to the bank?",
+      "back": "In the same time a patch of water moves relative to the bank, and the boat moves relative to the patch. The two displacements together give the boat’s displacement relative to the bank. Divide all three displacements by the same duration and you see that the velocities add as well.",
       "originGoalIds": [
         "68c90ba6-c438-463c-9a53-cf61062d416a"
       ],
@@ -531,8 +531,8 @@
     },
     {
       "id": "physics_e_cov_036",
-      "front": "Horizontal projectile: trajectory equations?",
-      "back": "$x(t)=v_0t$,\n\n$y(t)=\\frac12gt^2$\n\n(for launch at $y=0$, positive downward direction, negligible air resistance and constant $g$)",
+      "front": "Two balls launch horizontally from the same height at different speeds. How do their landings compare?",
+      "back": "With negligible drag, both start their vertical fall from rest with the same constant gravitational acceleration $g$. After time $t$ the downward distance is $gt^2/2$. Equal drop heights give simultaneous landings. Each covers its horizontal launch speed times that shared flight time. The faster ball lands farther from its start.",
       "originGoalIds": [
         "89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2"
       ],
@@ -592,7 +592,7 @@
     {
       "id": "physics_e_cov_040",
       "front": "Centripetal acceleration?",
-      "back": "$a_\\mathrm{z}=\\frac{v^2}{r}= \\omega^2r$\n\n(directed toward the center)",
+      "back": "$a_\\mathrm{c}=\\frac{v^2}{r}= \\omega^2r$\n\n(directed towards the centre)",
       "originGoalIds": [
         "accb1d9e-cd48-5983-bcef-9b9bca4a9114"
       ],
@@ -636,8 +636,8 @@
     },
     {
       "id": "physics_e_cov_043",
-      "front": "How is straight-line motion with friction modelled using a force balance?",
-      "back": "For a constant-mass body in an inertial frame, choose a positive axis direction and add all force components with their signs:\n\n$\\sum F_x=m a_x$\n\nFriction acts opposite impending or existing relative motion; the sign of $a_x$ follows from the net force, not from the direction of motion.",
+      "front": "On a straight track, how do you find the signed acceleration from net force and mass?",
+      "back": "Divide the signed net force by the mass: $a=F/m$.",
       "originGoalIds": [
         "30ddb2d7-b991-55fe-9e74-37ffe1048f9f"
       ],
@@ -651,8 +651,8 @@
     },
     {
       "id": "physics_e_cov_044",
-      "front": "Terminal speed when falling with air resistance: condition?",
-      "back": "With negligible buoyancy, at terminal speed $v_\\text{T}$:\n\nweight = air-resistance force\n\n$F_G=F_\\text{air}$\n\nthus $a=0$ and $v=\\text{constant}$, not rest.",
+      "front": "What force condition defines terminal speed in vertical descent through still air when buoyancy is negligible?",
+      "back": "Upward drag equals downward weight in magnitude.",
       "originGoalIds": [
         "12260012-cf04-5409-b57d-f5b3a46d9126"
       ],
@@ -666,8 +666,8 @@
     },
     {
       "id": "physics_e_cov_045",
-      "front": "Difference quotients in numerical motion simulation?",
-      "back": "$v \\approx\\frac{\\Delta s}{\\Delta t}$\n\n$a \\approx\\frac{\\Delta v}{\\Delta t}$",
+      "front": "Which difference quotient of successive velocities gives the acceleration used in the Euler step?",
+      "back": "Velocity change divided by step duration: $a_n=(v_{n+1}-v_n)/\\Delta t$.",
       "originGoalIds": [
         "761a0879-fc15-5d0c-a2b7-2b439efecd5b"
       ],
@@ -696,8 +696,8 @@
     },
     {
       "id": "physics_e_cov_047",
-      "front": "Gravitational attraction between masses: mnemonic?",
-      "back": "Every mass attracts every other mass",
+      "front": "How do the magnitudes of the gravitational forces between two bodies of unequal mass compare?",
+      "back": "They are equal. The forces act on different bodies and point towards each other.",
       "originGoalIds": [
         "92d8f398-0c9f-523c-88d7-44165b6b4768"
       ],
@@ -711,8 +711,8 @@
     },
     {
       "id": "physics_e_cov_048",
-      "front": "Gravitational field strength $g$?",
-      "back": "$\\vec g=\\frac{\\vec F_G}{m}=-G\\frac{M}{r^2}\\hat r$\n\nmagnitude:\n\n$g=G\\frac{M}{r^2}$\n\ndirection toward the center of mass",
+      "front": "How do you find the field strength magnitude at a test mass from its mass and the gravitational force on it?",
+      "back": "Divide the force magnitude by the test mass: $g=F_G/m$.",
       "originGoalIds": [
         "156edddc-ce8d-580d-8d17-d9376d59e60e"
       ],
@@ -726,8 +726,8 @@
     },
     {
       "id": "physics_e_cov_049",
-      "front": "Law of gravitation and weight force?",
-      "back": "$F_G=G\\frac{m_1m_2}{r^2}$\n\nnear Earth’s surface\n\n$F_g=mg$",
+      "front": "Which distance enters the law of gravitation for two separate spherically symmetric bodies?",
+      "back": "The distance $r$ between their centres. The force magnitude is $F_G=Gm_1m_2/r^2$.",
       "originGoalIds": [
         "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff"
       ],
@@ -771,8 +771,8 @@
     },
     {
       "id": "physics_e_cov_052",
-      "front": "Circular orbit in a gravitational field: condition?",
-      "back": "$G\\frac{Mm}{r^2}=m\\frac{v^2}{r}$",
+      "front": "If the star’s gravity is the only force on a planet, what condition must the force magnitudes satisfy for a circular orbit?",
+      "back": "Gravity supplies exactly the required centripetal force: $GMm/r^2=mv^2/r$.",
       "originGoalIds": [
         "60211ac1-cbe1-5182-87ef-673a068c5b0a"
       ],
@@ -857,8 +857,8 @@
     },
     {
       "id": "physics_e_cov_058",
-      "front": "Internal energy $U$?",
-      "back": "Internal energy is the sum of microscopic kinetic and potential energies of a system",
+      "front": "Which microscopic contributions make up the internal energy of a body?",
+      "back": "The kinetic energy of random particle motion and the potential energy of interactions between particles.",
       "originGoalIds": [
         "88d07c80-5d7d-5c70-b385-b22769381e44"
       ],
@@ -872,8 +872,8 @@
     },
     {
       "id": "physics_e_cov_059",
-      "front": "Reversible vs irreversible?",
-      "back": "Reversible processes are ideally lossless and can be reversed\n\nreal processes are irreversible",
+      "front": "When is a thermodynamic process reversible?",
+      "back": "When it can be undone with no change left in either the system or its surroundings.",
       "originGoalIds": [
         "2088ccf0-48f4-51d4-be5f-67affd0fb099"
       ],
@@ -887,8 +887,8 @@
     },
     {
       "id": "physics_e_cov_060",
-      "front": "1st law of thermodynamics (short form)",
-      "back": "$\\Delta U=Q+W$\n\nFor a closed system: $Q$ is heat supplied and $W$ is work done on the system; both are signed.",
+      "front": "What is the energy balance for a stationary closed system when incoming heat and work done on the system count as positive and only internal energy changes?",
+      "back": "$\\Delta U=Q+W$.",
       "originGoalIds": [
         "5f17e992-fd07-56ee-80a0-567f45bbd10c"
       ],
@@ -947,8 +947,8 @@
     },
     {
       "id": "physics_e_cov_062",
-      "front": "Energy degradation instead of energy consumption?",
-      "back": "Energy is conserved, but its usability decreases due to entropy production",
+      "front": "Why do irreversible changes reduce the usefulness of energy for a particular purpose?",
+      "back": "Because they produce entropy. Total energy is conserved when the account is complete.",
       "originGoalIds": [
         "cbdc0b5f-8a48-5ade-be53-ab6aacaa3e73"
       ],
@@ -1324,7 +1324,7 @@
     },
     {
       "id": "physics_e_cov_092",
-      "front": "Individual and total momentum of two objects along a line?",
+      "front": "How do you find the total momentum of two bodies moving along a line?",
       "back": "After choosing a positive direction, at the same instant:\n\n$p_1=m_1v_1,\\quad p_2=m_2v_2,\\quad P=p_1+p_2$.\n\nVelocities and momenta carry the sign of their direction; at rest, $p=0$. Momentum unit: $\\mathrm{kg\\,m/s}$.",
       "originGoalIds": [
         "53afbda1-5776-502b-8867-471975d7b766"
@@ -1338,7 +1338,7 @@
     },
     {
       "id": "physics_e_cov_093",
-      "front": "Average net external force from two momentum values?",
+      "front": "How do you calculate the average net external force on a body from two of its momentum values?",
       "back": "For a body of fixed mass moving along a line in an inertial frame, with $t_2>t_1$:\n\n$\\overline F_{\\mathrm{net}}=\\frac{\\Delta p}{\\Delta t}=\\frac{p(t_2)-p(t_1)}{t_2-t_1}$.\n\nUnit: $\\mathrm N=\\mathrm{kg\\,m/s^2}$. The sign refers to the chosen positive direction. This is the interval average, not generally the force at a single instant.",
       "originGoalIds": [
         "ecbaa101-cb10-5da3-9368-ae40ff587d74"
@@ -1408,7 +1408,7 @@
     {
       "id": "physics_e1_ts_diagram_reading",
       "front": "What do you read from the $t$-$s$ graph of a measured motion, and what part does the reading accuracy play?",
-      "back": "Horizontal section: rest.\n\nRising graph: motion in the positive direction; falling graph: motion in the opposite direction, not slowing down.\n\nSteeper: faster, flatter: slower.\n\nIf successive positions vary only within the reading accuracy, they do not show a motion.",
+      "back": "Horizontal section: the position readings stay the same, which is consistent with rest.\n\nRising graph: motion in the positive direction; falling graph: motion in the opposite direction, not slowing down.\n\nSteeper: faster, flatter: slower.\n\nIf successive positions vary only within the reading accuracy, they do not show a motion.",
       "originGoalIds": [
         "ce431132-dfc4-42c2-aff6-bd72035190f8"
       ],
@@ -1491,8 +1491,8 @@
     },
     {
       "id": "physics_e2_collision_conservation_laws",
-      "front": "Investigating a collision with conservation laws: how do you proceed, and what do the conservation laws achieve?",
-      "back": "Take the colliding bodies as the system and choose a positive direction. If the net external impulse during the collision is zero, every collision obeys $m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'$.\n\nThe total energy of the closed system is always conserved. If the energy of motion is conserved as well, it gives a second equation; otherwise the balance states how much energy of motion was converted.\n\nThe conservation laws connect before and after without knowing the forces during the collision. They say nothing about the size and duration of these forces.",
+      "front": "Why is comparing total momentum alone insufficient to distinguish an elastic from an inelastic collision?",
+      "back": "With zero net external impulse, total momentum is unchanged in both. Comparing the combined kinetic energies distinguishes them.",
       "originGoalIds": [
         "2eecd0e2-a7ca-4568-9b12-3d47706c65fb"
       ],
@@ -1520,7 +1520,7 @@
     {
       "id": "physics_e3_throw_velocity_vector",
       "front": "Horizontal throw: how do you find the velocity at time $t$ after the throw in magnitude and direction?",
-      "back": "Components: horizontally $v_x = v_0$, which stays the same; vertically $v_y = g \\cdot t$ downwards.\n\nIn a separate construction with a legend, such as $1\\,\\mathrm{cm}$ for $2\\,\\mathrm{m/s}$, place the arrow of the vertical component at the tip of the horizontal one. The arrow from the start of the first to the tip of the second is the velocity. These arrows do not belong in the sketch of the path.\n\nMagnitude: $v = \\sqrt{v_x^2 + v_y^2}$, not $v_x + v_y$.\n\nDirection: along the path; you measure the angle to the horizontal in the construction. It grows during the flight because $v_y$ increases while $v_x$ stays the same.",
+      "back": "Components: horizontally $v_x = v_0$, which stays the same; vertically $v_y = g \\cdot t$ downwards.\n\nIn a separate construction with a legend, such as $1\\,\\mathrm{cm}$ for $2\\,\\mathrm{m/s}$, place the arrow of the vertical component at the tip of the horizontal one. The arrow from the start of the first to the tip of the second is the velocity. The construction stands apart from the sketch of the path. There you draw only the resultant, and it starts at the ball.\n\nMagnitude: $v = \\sqrt{v_x^2 + v_y^2}$, not $v_x + v_y$.\n\nDirection: along the path; you measure the angle to the horizontal in the construction. It grows during the flight because $v_y$ increases while $v_x$ stays the same.",
       "originGoalIds": [
         "0fee53f2-1c02-5b12-9b6c-aa9fa462d921"
       ],

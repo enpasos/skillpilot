@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Put an authored package of lessons, exercises and closing tasks into a school course.
+
+An author writes the files outside the repository, laid out as inside it:
+
+  curricula/DE/Gymnasium/materials/<folder>/lessons/<name>.json          one lesson per goal
+  curricula/DE/Gymnasium/materials/<folder>/<name>.json                  one exercise per goal
+  curricula/DE/Gymnasium/assessments/<subject>/<name>/author-assessment.json   one closing task per building block
+  indispensable-performances.additions.json                              the performances of these tasks
+  big-questions.json                                                     optional: the question of a building block in
+                                                                         both languages, {"<block id>": {"de", "en"}}
+
+This copies them, names them in the registers and gives each building block its closing task. A task belongs to the
+building block whose goals it covers and applies in the Länder where all its prerequisites do. Running it again after a
+correction replaces the earlier edition of the same task. It issues no receipt and renews no view:
+docs/dev/m9-mathematik-physik.md lists the steps that follow.
+
+  npm --prefix app run report:applicability
+  python3 -B scripts/integrate_building_block_package.py --subject mathematik --package <folder> --date 2026-12-23
+"""
+import argparse
+import hashlib
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from curriculum_learning_units import project_out_learning_units  # noqa: E402
+
+GYM = Path("curricula/DE/Gymnasium")
+SUBJECTS = {
+    "mathematik": ("mathematik", "DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json", "c01b1ce9-a667-4a46-b251-ec33ae602b15"),
+    "physik": ("physics", "DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json", "bf980fff-b62b-4ea4-a20d-31681a7ad785"),
+}
+# "Pfeile für gerichtete Größen lesen und zeichnen", taught in grade 8. A task that asks for such arrows may name it.
+ARROWS = "b77a7e93-22f9-5722-a4cc-f18a149ab030"
+PERIODS = {name: rank for rank, name in enumerate(("E", "Q1", "Q2", "Q3", "Q4", "Abitur"))}
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+
+
+def digest(value):
+    return hashlib.sha256(encode(value).encode("utf8")).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf8"))
+
+
+def spaced(text):
+    """A displayed formula stands between two lines of its own, so that every reader sets it."""
+    return re.sub(r"\n*\$\$\n(.*?)\n\$\$\n*", lambda m: "\n\n$$\n" + m[1] + "\n$$\n\n", text, flags=re.S).strip()
+
+
+def period(goal):
+    """The badge the graph check compares, as goalTypes.ts reads it."""
+    return goal.get("dimensionTags", {}).get("phase") or goal.get("phase")
+
+
+def register(field, entry):
+    """Add a file name to a register without touching the layout of the rest."""
+    path = ROOT / "curricula/unit-learning-materials.json"
+    raw = path.read_text(encoding="utf8")
+    rows = json.loads(raw)[field]
+    if entry in rows:
+        return
+    folder = entry.rsplit("/", 1)[0]
+    near = [row for row in rows if row.rsplit("/", 1)[0] == folder] or rows
+    line = re.compile(r'^( *)"' + re.escape(near[-1]) + r'"(,?)$', re.M)
+    if len(line.findall(raw)) != 1:
+        raise SystemExit(f"{near[-1]} is not a single line of {path.name}")
+    raw = line.sub(lambda m: f'{m[1]}"{near[-1]}",\n{m[1]}"{entry}"{m[2]}', raw)
+    if json.loads(raw)[field].count(entry) != 1:
+        raise SystemExit(f"{entry} was not registered in {field}")
+    path.write_text(raw, encoding="utf8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--subject", choices=SUBJECTS, required=True)
+    parser.add_argument("--package", type=Path, required=True, help="folder with the authored files")
+    parser.add_argument("--date", type=date.fromisoformat, required=True, help="day of the independent readings")
+    args = parser.parse_args()
+    folder, catalog_name, parent_id = SUBJECTS[args.subject]
+    source = args.package.resolve()
+
+    catalog_path = ROOT / GYM / "canonical" / catalog_name
+    course_path = ROOT / f"scripts/config/canonical-course-{args.subject}.json"
+    catalog, course = read(catalog_path), read(course_path)
+    if encode(catalog) != catalog_path.read_text(encoding="utf8"):
+        raise SystemExit("The catalog is not in the layout this script writes")
+    goals = {goal["id"]: goal for goal in catalog["goals"]}
+    blocks = {frozenset(block["goalIds"]): block for block in course["blocks"]}
+
+    # What the goals of the course compile to, which can be more than their own field says.
+    reports = [read(path) for path in (ROOT / "tmp/applicability").glob("*-*.json")]
+    applies = {row["goalId"]: set(row["compiledApplicability"].get("jurisdiction", []))
+               for report in reports for row in report["goals"]}
+    if not applies:
+        raise SystemExit("Run npm --prefix app run report:applicability first")
+
+    taught = {}
+    for kind, field, pattern in (("lessons", "goalLessons", "lessons/*.json"), ("exercises", "goalExercises", "*.json")):
+        for path in sorted((source / GYM / "materials" / folder).glob(pattern)):
+            data = read(path)
+            for row in data[kind]:
+                if row["goalId"] not in goals:
+                    raise SystemExit(f"{path.name} names an unknown goal {row['goalId']}")
+                if row["goalId"] in taught.setdefault(kind, set()):
+                    raise SystemExit(f"{path.name} has two {kind} for {row['goalId']}")
+                taught[kind].add(row["goalId"])
+                if kind == "lessons":
+                    row.update({language: spaced(row[language]) for language in ("de", "en")})
+            target = GYM / "materials" / folder / path.relative_to(source / GYM / "materials" / folder)
+            (ROOT / target).parent.mkdir(parents=True, exist_ok=True)
+            (ROOT / target).write_text(encode(data), encoding="utf8")
+            register(field, str(target.relative_to("curricula")))
+            print(f"{len(data[kind])} {kind} · {target.name}")
+
+    note = (f"Independent reading in German and English, omission scripts and comparison with real basic-level Abitur "
+            f"tasks checked on {args.date.day} {args.date:%B %Y}. See "
+            f"curricula/DE/Gymnasium/quality/building-blocks/{args.subject}/review.json.")
+    order = {id(block): index for index, block in enumerate(course["blocks"])}
+    tasks = []
+    for path in (source / GYM / "assessments" / args.subject).glob("*/author-assessment.json"):
+        task = read(path)
+        block = blocks.get(frozenset(task["examData"]["coveredGoalIds"]))
+        if block is None or not set(task["requires"]) <= {*block["goalIds"], ARROWS}:
+            raise SystemExit(f"{path.parent.name} covers no building block of the course exactly")
+        task["applicability"] = {"jurisdiction": sorted(set.intersection(*(applies[goal] for goal in task["requires"])))}
+        # GVR-002 compares the period badges. Where a goal still carries the badge of an earlier course order, the task
+        # names no period; its place comes from the course.
+        if any(PERIODS.get(period(goals[goal]), -1) > PERIODS.get(period(task), 9) for goal in task["requires"] if goal in goals):
+            task.pop("phase", None)
+            task["dimensionTags"]["phase"] = "GLOBAL"
+        # A Mathematics task that examines only goals with a badge of the lower stage takes over their badge. Otherwise the
+        # quality status counts it in the upper stage, where nothing leads from it to a selected goal.
+        stages = {period(goals[goal]) or "" for goal in task["examData"]["coveredGoalIds"] if goal in goals}
+        if args.subject == "mathematik" and stages and all(re.fullmatch(r"J\d+", stage) for stage in stages):
+            stage = max(stages, key=lambda name: int(name[1:]))
+            task.pop("phase", None)
+            task["tags"] = [tag for tag in task["tags"] if tag != "phase:SekII"]
+            task["dimensionTags"].update(
+                phase=stage, topicCode=task["dimensionTags"]["topicCode"].replace(".SEK2.", f".SEK1.{stage}."))
+        tasks.append((order[id(block)], path, task, block))
+    listed = []
+    for _, path, task, block in sorted(tasks, key=lambda row: row[0]):
+        target = ROOT / GYM / "assessments" / args.subject / path.parent.name / path.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(encode(task), encoding="utf8")
+        task["examData"].update(reviewStatus="released", reviewNote=note)
+        if task["id"] in goals:
+            goals[task["id"]].clear()
+            goals[task["id"]].update(task)
+        else:
+            catalog["goals"].append(task)
+            goals[task["id"]] = task
+            goals[parent_id]["contains"].append(task["id"])
+        former = block.get("taskId")
+        if former and former != task["id"]:
+            block.setdefault("practiceIds", []).append(former)  # the earlier task stays in the course
+        block["taskId"] = task["id"]
+        if "practiceIds" in block:
+            block["practiceIds"] = block.pop("practiceIds")
+        listed.append((task["id"], path.parent.name))
+        missing = {kind: sorted(goal[:8] for goal in block["goalIds"] if goal not in taught.get(kind, ())) for kind in taught}
+        print(f"{block['id'][:8]} {block['title']} · {task['title']} · without a new text: "
+              + (", ".join(f"{kind} {ids}" for kind, ids in missing.items() if ids) or "nothing"))
+
+    questions = source / "big-questions.json"
+    if questions.is_file():
+        asked = read(questions)
+        for index, block in enumerate(course["blocks"]):
+            if text := asked.pop(block["id"], None):
+                fields = [(key, value) for key, value in block.items() if key not in ("question", "questionEn")]
+                place = list(block).index("question")
+                fields[place:place] = [("question", text["de"]), ("questionEn", text["en"])]
+                course["blocks"][index] = dict(fields)
+        if asked:
+            raise SystemExit(f"{questions.name} names an unknown building block {next(iter(asked))}")
+
+    catalog_path.write_text(encode(catalog), encoding="utf8")
+    course_path.write_text(encode(course), encoding="utf8")
+
+    if not listed:
+        return
+    additions = source / "indispensable-performances.additions.json"
+    if additions.is_file():
+        path = ROOT / GYM / "assessments" / args.subject / "indispensable-performances.json"
+        performances, new = read(path), read(additions)["assessments"]
+        # A building block may keep the task it has; then only the performances of that task are new.
+        if not {task_id for task_id, _ in listed} <= set(new) <= {block.get("taskId") for block in course["blocks"]}:
+            raise SystemExit("The performances belong to other tasks than the closing tasks of the course")
+        performances["assessments"].update(new)
+        path.write_text(encode(performances), encoding="utf8")
+
+    if args.subject == "mathematik":
+        path = ROOT / "scripts/config/mathematics-course-tasks.json"
+        register_tasks = read(path)
+        known = {row["goalId"] for row in register_tasks["tasks"]}
+        register_tasks["tasks"] += [{"goalId": i, "source": name} for i, name in listed if i not in known]
+        path.write_text(encode(register_tasks), encoding="utf8")
+    else:
+        path = ROOT / "scripts/config/physics-course-assessment-replay-20261217.json"
+        replay = read(path)
+        pins = {row["goalId"]: row for row in replay["assessments"]}
+        for task_id, _ in listed:
+            if task_id not in pins:
+                pins[task_id] = {"goalId": task_id}
+                replay["assessments"].append(pins[task_id])
+            pins[task_id]["releasedSha256"] = digest(goals[task_id])
+        replay["currentCatalogSha256WithoutLearningUnits"] = digest(project_out_learning_units(catalog))
+        path.write_text(encode(replay), encoding="utf8")
+    inventory = ROOT / "docs/legal/ai-transparency-inventory.json"
+    before = re.search(r'"canonicalGoalCount": (\d+)', inventory.read_text(encoding="utf8"))
+    print(f"{len(listed)} closing tasks. canonicalGoalCount in {inventory.name} is {before[1]}; the legal check names the new number.")
+
+
+if __name__ == "__main__":
+    main()

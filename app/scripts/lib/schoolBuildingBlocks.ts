@@ -16,7 +16,7 @@ import type { BlockComics } from './buildingBlockResources'
 import type { KnowledgeContextIndex } from './knowledgeContext'
 
 export interface SchoolBlock {
-  id: string; title: string; titleEn: string; question: string; idea: string
+  id: string; title: string; titleEn: string; question: string; questionEn?: string; idea: string
   /** Grade or half-year; `frei` is an extension without a fixed place. */
   term: string
   /** I lower stage, E introductory phase, G basic course, L advanced course, X extension. */
@@ -75,7 +75,7 @@ export function evaluateSchoolCourse(course: SchoolCourse, catalog: SkillLandsca
     const task = closingTask(block, [...goals.values()])
     const exercises = block.goalIds.flatMap(id => input.exercises.filter(exercise => exercise.goalId === id))
     const result = evaluateBuildingBlock({
-      unitId: block.id, title: block.title, titleEn: block.titleEn, promise: block.question, promiseEn: '', partId: null,
+      unitId: block.id, title: block.title, titleEn: block.titleEn, promise: block.question, promiseEn: block.questionEn ?? '', partId: null,
       understanding, task, cards: blockCards(input.decks, block.goalIds), exercises,
     }, { knowledge: input.knowledge, performances: task && named[task.id], records, comics: input.comics, readEvidence: input.readEvidence })
     const missing: MissingPart[] = []

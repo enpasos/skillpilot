@@ -1829,8 +1829,8 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         JsonNode cards = component.path("cardBatch").path("cards");
         assertThat(cards).hasSize(1);
         assertThat(cards.get(0).path("id").asText()).isEqualTo("physics_e_cov_092");
-        assertThat(cards.get(0).path("front").asText()).contains("Einzelimpulse und Gesamtimpuls");
-        assertThat(practice.path("structuredContent").toString()).doesNotContain("Einzelimpulse und Gesamtimpuls", "reviewCapability");
+        assertThat(cards.get(0).path("front").asText()).contains("Gesamtimpuls zweier Körper");
+        assertThat(practice.path("structuredContent").toString()).doesNotContain("Gesamtimpuls zweier Körper", "reviewCapability");
         Map<String, Double> previousMastery = learnerService.getMastery(sample.learnerId());
         JsonNode card = cards.get(0);
         String reviewTool = OpenAiDeV1McpContractAdapter.REVIEW_MEMORY_PRACTICE_CARD;
