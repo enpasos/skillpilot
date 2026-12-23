@@ -324,6 +324,9 @@ Rules for every agent that adds or changes comics:
   Every formula in a comic text is TeX between `$…$`; pages and sheets set it
   with KaTeX, fields only machines read carry the same source, and
   `scripts/check_course_formulas.py` holds every visible comic text to it.
+- **A comic is part of its block's M9 evidence.** A new or changed comic takes
+  M9 from its block and from the walk of the whole course. Renew the evidence
+  together with the comics; step 6 of "Adding comics" in the concept says how.
 
 `python3 scripts/deploy_comics.py` generates everything as part of each
 application build, `python3 scripts/preview_comic_site.py` shows the result

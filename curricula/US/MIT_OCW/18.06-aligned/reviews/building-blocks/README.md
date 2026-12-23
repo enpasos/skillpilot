@@ -84,3 +84,22 @@ All 38 closing tasks had been revised, so every block was read and walked again.
 **The first attempt, 21 December.** Two walks were stopped before their end because they showed errors, and they do not count. At the start of Part III the context for the coach held the lesson texts of all 17 goals on offer. The coach could not read it and started a goal whose prerequisites were open. After card practice the coach also continued with an outdated state, because its instruction did not ask for a reload. Both were corrected in the backend before the walks of 22 December.
 
 **Corrections of the harness.** Both walks were first reported as not confirmed. The harness misread the score in "15 of 15 points (12 were needed)", took the matrix entry 13/15 for a score, and did not know that a card deck is stored by its card check. These readings were corrected with counter-tests, and the recorded walks were evaluated again without a model call. A refused call that the coach corrects in the same turn is a finding as long as it stays an exception, by the Product Owner's decision of 22 December 2026.
+
+## Idea comics of U12 to U14, 23 December 2026
+
+Fourteen learning goals of seven blocks got an idea comic (pull requests #615, #619 and #620). The texts of a comic are part of its block, so these blocks and the walk of the whole course lost their evidence. Nothing else in the course had changed: without the fourteen comics its digest is still `sha256:ac97d5e2211cfbc8e25271e94eb91aabfda7a2de25376dd854619c6b18406b61`, the one of both walks.
+
+| Criterion | What happened |
+|---|---|
+| 1 · Path | read again by Claude Sonnet 5.6, with the texts and the pictures of the comics in both languages |
+| 5 · Approval | given again by Claude Sonnet 5.6 |
+| 3 · Level | carried over, because the closing tasks and their scoring are unchanged |
+| 4 · Chats, and the walk of the whole course | carried over and not repeated |
+
+The files of this day carry the date in their name. The files of the carried-over evidence keep theirs.
+
+**What the readings found.** No comic kept a learner from walking the path, and the worked numbers were right. The first readings still named 30 errors to fix: claims without a condition they need, wrong or missing lettering, three drawings, and differences between the languages. The later calls named four more, one of them brought in by a correction. In all, 24 of the 28 pictures and the texts of 11 comics were corrected, and the reader checked every correction. The approval of `u13-similar` and of `u14-compression-pseudoinverse` was withheld at first, each for one claim without its condition.
+
+**What the coach gets.** By default no comic. All recorded chats and both walks ran that way. A learner can select the package "SkillPilot Ideen-Comics · Lineare Algebra" in the web app. For the active goal the coach then gets the title of the comic, its link and one sentence, in the Claude and Gemini lanes and never for a closing task. The approvals had been told only the default. The reader got the exact facts in [one further question](comics-u12-u14-coach-2026-12-23.md), kept the verdict on the chats of all seven blocks and confirmed both walks. The fourteen package entries were read for the first time then, and ten of them were corrected. No recorded chat shows a coach with the package selected.
+
+**The next comics** need the same steps: [Adding comics](../../../../../../docs/concept/idea-comics.md#adding-comics).

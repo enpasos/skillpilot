@@ -106,9 +106,15 @@ A comic is made only from SkillPilot's own teaching texts, never from a third pa
 
 1. Put the reviewed images of a comic (one per language) beside the manifest of its unit and record their review in `comic-qa.json`.
 2. Add the comic to `oer-handouts.json`: address name, learning goal, and per language the title, the idea, the closing question with its answer, the prior knowledge, the text alternative and the text of the panels.
-3. Run `python3 scripts/derive_comic_web_images.py`, then `python3 scripts/deploy_comics.py`.
+3. Run `python3 scripts/derive_comic_web_images.py`, then `python3 scripts/deploy_comics.py`. The notes for teachers must fit on one page with a line to spare, because every build prints the sheets itself and may break a line differently.
 4. Look at the result with `python3 scripts/preview_comic_site.py`.
 5. Run `npm --prefix app run test:comic-site`.
+6. Renew the M9 evidence of the building blocks concerned. The texts of a comic are part of its block, so a new or changed comic takes [M9](curriculum-quality-and-human-trial.en.md#sec-qa-learning-quality-m9) from the block and from the walk of the whole course.
+    - A reader that took no part in making the comic reads the path again, with the texts and pictures in both languages. Every error is corrected and read once more. Then the block is approved again.
+    - The comic's sentence in `content/skillpilot-comics-linalg` belongs to the reading, because the coach gets it once a learner has selected that package.
+    - Level, chats and walk carry over as long as nothing but comics has changed.
+
+    The [renewal for U12 to U14](https://github.com/enpasos/skillpilot/blob/main/curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/README.md#idea-comics-of-u12-to-u14-23-december-2026) shows each step.
 
 A new unit or course starts with its own manifest and a line in `scripts/config/comic-sets.json`.
 
