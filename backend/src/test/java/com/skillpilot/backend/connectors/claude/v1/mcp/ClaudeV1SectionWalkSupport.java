@@ -409,9 +409,13 @@ abstract class ClaudeV1SectionWalkSupport {
         checkCards(ready, reviewed, CART_CARDS.size());
         motionTrace.add(Map.of("step", "cards", "checked", reviewed.stream().sorted().toList()));
         newChat();
+        boolean national = individualSection != null && "DE".equals(individualSection.jurisdiction());
         if (individualSection != null) {
             var parent = context();
-            assertThat(chooseGoal(parent, autoPilot)).isEqualTo(MOTION_CLOSING);
+            // Without AutoPilot the course without a Land offers the closing task of the block before the joint task.
+            assertThat(chooseGoal(parent, autoPilot))
+                    .isEqualTo(national && !autoPilot ? NATIONAL_CLOSINGS.get(TANGENT_EXAM) : MOTION_CLOSING);
+            assertThat(frontierIds(parent)).contains(MOTION_CLOSING);
             assertThat(frontierIds(parent)).doesNotContain(TANGENT_EXAM);
             assertThat(descend(chain(individualSection))).isTrue();
         }
@@ -423,7 +427,6 @@ abstract class ClaudeV1SectionWalkSupport {
         JsonNode retry = retryMotionAssessment(exam, TANGENT_EXAM);
         passMotionAssessment(retry, TANGENT_EXAM, 6);
         newChat();
-        boolean national = individualSection != null && "DE".equals(individualSection.jurisdiction());
         if (national) passNationalClosing(TANGENT_EXAM, autoPilot, reviewed, Set.of(TANGENT_CARD));
         var earned = learnerService.getMastery(learnerId);
         assertThat(earned).containsEntry(TANGENT_EXAM, 1.0);
