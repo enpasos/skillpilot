@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+      "de": {
+        "title": "Eine Bilanz mit zwei Nullstellen",
+        "prompt": "Eine Integralfunktion hat die Gleichung $J(x)=(x-12)^2-16$. Rekonstruiere den Graphen des stetigen Integranden und gib alle möglichen Startstellen an. Begründe aus dem Verlauf des Integranden, wo die Bilanz fällt und wo sie steigt.",
+        "hint": "Welche Information liefern die Tangentensteigungen, welche liefern die Höhen der Bilanzkurve?",
+        "solution": "Der Integrand hat den Graphen der Geraden $J'(x)=2(x-12)$. Links von $12$ liegt er unter der Achse, rechts darüber. Die Bilanz fällt also bis $12$ und steigt danach. Ein Startwert muss $J(a)=0$ erfüllen. Aus $(a-12)^2=16$ folgt $a=8$ oder $a=16$. Beide sind möglich, denn $\\int_a^x J'(t)\\,\\mathrm dt=J(x)-J(a)=J(x)$ gilt für beide.",
+        "evidenceCriteria": [
+          "Rekonstruiere den Integranden aus den Steigungen und erkläre damit den Verlauf der Bilanz.",
+          "Leite beide Startstellen her und zeige, warum jede passt."
+        ]
+      },
+      "en": {
+        "title": "A balance with two zeros",
+        "prompt": "An integral function has equation $J(x)=(x-12)^2-16$. Reconstruct the graph of its continuous integrand and find every possible starting point. Use the integrand to explain where the balance rises and falls.",
+        "hint": "What do the slopes of the balance graph tell you? What do its heights tell you?",
+        "solution": "The integrand is the straight line $J'(x)=2(x-12)$. It lies below the axis to the left of $12$ and above it to the right. The balance therefore falls until $12$ and then rises. A starting point must satisfy $J(a)=0$. Solving $(a-12)^2=16$ gives $a=8$ or $a=16$. Either works because $\\int_a^x J'(t)\\,\\mathrm dt=J(x)-J(a)=J(x)$ holds in both cases.",
+        "evidenceCriteria": [
+          "Recover the integrand from the slopes and use it to explain the behaviour of the balance.",
+          "Derive both starting points and show why either one works."
+        ]
+      }
+    },
+    {
+      "goalId": "9441bb35-2a2f-4edc-9d8a-bc58c257054d",
+      "de": {
+        "title": "Eine Zählung beginnt in der Mitte",
+        "prompt": "Ein Graph besteht aus geraden Strecken durch $(24\\mid-4)$, $(27\\mid-4)$, $(31\\mid4)$ und $(34\\mid4)$. Die orientierte Flächeninhaltsfunktion startet bei $27$. Skizziere sie auch links vom Start. Gib ihre Höhen an den angegebenen Stellen und an jeder inneren Extremstelle an. Beschreibe den Verlauf zwischen ihnen.",
+        "hint": "Welchen Beitrag macht der erste Abschnitt, wenn du ihn von rechts nach links durchläufst?",
+        "solution": "Rückwärts kehrt sich das Vorzeichen um. Bei $24$ liegt die Bilanz bei $-(-4\\cdot3)=12$. Sie fällt geradlinig auf null bei $27$. Die Gerade der Randfunktion kreuzt bei $29$ die Achse. Bis dahin kommt $-2\\cdot4/2=-4$ hinzu. Dort liegt das Minimum, danach steigt die Bilanz bis $31$ durch das positive Dreieck zurück auf null. Auf dem ganzen mittleren Stück nimmt die Steigung von $-4$ auf $4$ zu. Zuletzt steigt die Bilanz geradlinig auf $12$ bei $34$.",
+        "evidenceCriteria": [
+          "Zeige die Zwischenstände auf beiden Seiten der Startstelle mit ihren Vorzeichen.",
+          "Beschreibe gerade und gekrümmte Stücke sowie die Lage des Minimums."
+        ]
+      },
+      "en": {
+        "title": "Counting starts in the middle",
+        "prompt": "A graph consists of straight segments joining $(24,-4)$, $(27,-4)$, $(31,4)$ and $(34,4)$. Its signed area function starts at $27$. Sketch it on both sides of the start. Give its heights at the listed positions and at every interior turning point. Describe its shape between them.",
+        "hint": "What contribution does the first segment make when traversed from right to left?",
+        "solution": "Traversing an interval backwards reverses the sign. At $24$ the balance is $-(-4\\cdot3)=12$. It falls in a straight line to zero at $27$. The boundary graph crosses the axis at $29$. The contribution up to that crossing is $-2\\cdot4/2=-4$. This is the minimum. The positive triangle then brings the balance back to zero at $31$. Across the middle section the slope increases from $-4$ to $4$. Finally the graph rises in a straight line to $12$ at $34$.",
+        "evidenceCriteria": [
+          "Show the signed totals on both sides of the starting point.",
+          "Describe the straight and curved sections and locate the minimum."
+        ]
+      }
+    },
+    {
+      "goalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+      "de": {
+        "title": "Zwei Straßenränder im Lageplan",
+        "prompt": "In einem maßstäblichen Plan, beide Achsen in Metern, liegen zwei alte Markierungslinien bei $y=x^2-18$ und $y=-9$. Zwischen $x=-4$ und $x=4$ soll der ganze Streifen zwischen ihnen entfernt werden. Bestimme seine Fläche mit passenden Integralen und erkläre die Wahl der Grenzen.",
+        "hint": "Wo tauschen die beiden Markierungen ihre Lage zueinander?",
+        "solution": "Aus $x^2=9$ folgen die Schnittstellen $-3$ und $3$. Dazwischen liegt die Waagerechte oben, außen die Parabel. Wegen der Spiegelung an der senkrechten Achse ist die Fläche $2\\int_0^3(9-x^2)\\,\\mathrm dx+2\\int_3^4(x^2-9)\\,\\mathrm dx$. Die Stammfunktionen sind $9x-x^3/3$ und $x^3/3-9x$. Die beiden Anteile sind $36$ und $20/3$, zusammen $128/3\\,\\mathrm{m}^2$.",
+        "evidenceCriteria": [
+          "Begründe die Teilintervalle mit Schnittstellen und Reihenfolge der Graphen.",
+          "Berechne den ganzen Flächeninhalt aus den passenden Integralen."
+        ]
+      },
+      "en": {
+        "title": "Two road edges on a plan",
+        "prompt": "On a plan with both axes in metres, two old road markings follow $y=x^2-18$ and $y=-9$. The whole strip between them is to be removed from $x=-4$ to $x=4$. Find its area using suitable integrals and explain your limits.",
+        "hint": "Where do the markings change order?",
+        "solution": "Solving $x^2=9$ gives intersections at $-3$ and $3$. The horizontal line is above between them and the parabola is above outside. By reflection in the vertical axis the area is $2\\int_0^3(9-x^2)\\,\\mathrm dx+2\\int_3^4(x^2-9)\\,\\mathrm dx$. The antiderivatives are $9x-x^3/3$ and $x^3/3-9x$. The contributions are $36$ and $20/3$, giving $128/3\\,\\mathrm{m}^2$ in total.",
+        "evidenceCriteria": [
+          "Justify the intervals by the crossings and the order of the graphs.",
+          "Calculate the entire area using the corresponding integrals."
+        ]
+      }
+    },
+    {
+      "goalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+      "de": {
+        "title": "Eine Behauptung über die Radspur",
+        "prompt": "Auf zwei Radspuren gelten stetige Durchfahrtsraten $r$ und $s$ in Fahrrädern pro Stunde. Ein Bericht nennt $\\int_6^9(r(t)-s(t))\\,\\mathrm dt>0$ und behauptet, auf der ersten Spur sei die Rate jederzeit größer. Deute den Term in Worten und beschreibe ein Flächenbild, das die Folgerung widerlegt.",
+        "hint": "Welche Schraffur dürfte zeitweise vorkommen, obwohl das Integral positiv ist?",
+        "solution": "Insgesamt passierten auf der ersten Spur mehr Fahrräder. In einem möglichen Bild liegt $r$ zuerst knapp unter $s$, kreuzt dann und liegt länger deutlich darüber. Die Zeit steht waagerecht. Das positive Stück zwischen den Graphen überwiegt das negative. Damit gilt die Ungleichung, obwohl die erste Rate anfangs kleiner ist.",
+        "evidenceCriteria": [
+          "Deute den Integralwert als Vergleich der Gesamtzahlen im genannten Zeitraum.",
+          "Widerlege den Schluss durch ein dazu passendes Flächenbild oder seine Beschreibung."
+        ]
+      },
+      "en": {
+        "title": "A claim about a cycle lane",
+        "prompt": "Two cycle lanes have continuous flow rates $r$ and $s$ in bicycles per hour. A report gives $\\int_6^9(r(t)-s(t))\\,\\mathrm dt>0$ and claims the first lane had a higher rate throughout. Interpret the expression in words and describe an area diagram disproving the inference.",
+        "hint": "Which shading could occur briefly even though the integral is positive?",
+        "solution": "More bicycles passed on the first lane overall. In one possible diagram $r$ starts just below $s$, crosses it, and stays well above it for longer. Time is horizontal. The positive patch between the graphs outweighs the negative one. The inequality holds although the first rate was lower initially.",
+        "evidenceCriteria": [
+          "Interpret the integral as a comparison of the two totals over the period.",
+          "Disprove the inference with a compatible area diagram or description."
+        ]
+      }
+    },
+    {
+      "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+      "de": {
+        "title": "Wann endet der Sonderfahrplan?",
+        "prompt": "Ab dem Start gilt für höchstens $18$ Minuten die modellierte Abfahrtsrate $r(t)=t+7$ in Personen pro Minute. Beim Ende des Sonderfahrplans sind seit dem Start $144$ Personen abgefahren. Bestimme die Dauer und prüfe jede rechnerische Lösung.",
+        "hint": "Welche Größe erhältst du, wenn die Abfahrtsrate bis zur unbekannten Endzeit aufsummiert wird?",
+        "solution": "Für die Dauer $b$ gilt $\\int_0^b(t+7)\\,\\mathrm dt=b^2/2+7b=144$. Also $(b+7)^2=337$ und $b=-7\\pm\\sqrt{337}$. Der kleinere Wert ist negativ. Weil $18<\\sqrt{337}<19$, liegt der größere Wert zwischen elf und zwölf Minuten und damit im Gültigkeitsbereich.",
+        "evidenceCriteria": [
+          "Gewinne die Endzeit aus der Gleichung für die aufsummierte Anzahl.",
+          "Prüfe beide Lösungen am Gültigkeitsbereich."
+        ]
+      },
+      "en": {
+        "title": "When does the special timetable end?",
+        "prompt": "For at most $18$ minutes from the start, the model departure rate is $r(t)=t+7$ people per minute. By the end of the special timetable $144$ people have left. Find its duration and check every algebraic solution.",
+        "hint": "What quantity do you get by accumulating the departure rate up to the unknown end time?",
+        "solution": "The duration $b$ satisfies $\\int_0^b(t+7)\\,\\mathrm dt=b^2/2+7b=144$. Hence $(b+7)^2=337$ and $b=-7\\pm\\sqrt{337}$. The smaller root is negative. Since $18<\\sqrt{337}<19$, the larger root lies between eleven and twelve minutes and is within the model period.",
+        "evidenceCriteria": [
+          "Derive the end time from the accumulated count.",
+          "Check both solutions against the model interval."
+        ]
+      }
+    },
+    {
+      "goalId": "23589682-2028-54cb-9034-b468b42688f1",
+      "de": {
+        "title": "Ein Vorzeichen im Argument",
+        "prompt": "Gesucht ist eine Stammfunktion von $h(x)=\\sin(7(9-x))+e^{-5x+8}$. Bestimme sie und prüfe die beiden Vorfaktoren durch Ableiten.",
+        "hint": "In welche Richtung ändert sich jedes Argument, wenn $x$ zunimmt?",
+        "solution": "Die inneren Steigungen sind $-7$ und $-5$. Eine Stammfunktion ist $H(x)=\\cos(7(9-x))/7-e^{-5x+8}/5$. Beim Ableiten des Kosinusterms heben sich das Minus aus der Kosinusableitung und das Minus der inneren Steigung auf. Beim Exponentialterm gilt $(-1/5)(-5)=1$. Somit ist $H'=h$.",
+        "evidenceCriteria": [
+          "Bestimme eine Stammfunktion für beide Summanden.",
+          "Belege beide Vorfaktoren einschließlich Vorzeichen durch die Ableitung."
+        ]
+      },
+      "en": {
+        "title": "A sign in the argument",
+        "prompt": "Find an antiderivative of $h(x)=\\sin(7(9-x))+e^{-5x+8}$ and verify both multipliers by differentiation.",
+        "hint": "In which direction does each argument change as $x$ increases?",
+        "solution": "The inner slopes are $-7$ and $-5$. One antiderivative is $H(x)=\\cos(7(9-x))/7-e^{-5x+8}/5$. In the cosine term the minus in its derivative cancels the minus from the inner slope. For the exponential term $(-1/5)(-5)=1$. Hence $H'=h$.",
+        "evidenceCriteria": [
+          "Find an antiderivative covering both terms.",
+          "Verify the magnitudes and signs of both multipliers by differentiation."
+        ]
+      }
+    },
+    {
+      "goalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+      "de": {
+        "title": "Ein fehlender Summand",
+        "prompt": "Im Ausdruck $F(x)=(x^2+d)e^{-x}$ ist $d$ unleserlich. Die zugehörige Ableitung soll $f(x)=(-x^2+2x+17)e^{-x}$ sein. Rekonstruiere die Zahl und weise nach, dass dein Ausdruck auf ganz $\\mathbb R$ passt.",
+        "hint": "Welcher Term entsteht beim Ableiten des Exponentialfaktors?",
+        "solution": "Die Produktregel liefert $F'(x)=(2x-x^2-d)e^{-x}$. Übereinstimmung der konstanten Glieder verlangt $-d=17$, also $d=-17$. Eingesetzt ist die Ableitung genau $(-x^2+2x+17)e^{-x}$ für jedes reelle $x$.",
+        "evidenceCriteria": [
+          "Leite die fehlende Zahl aus der Bedingung an die Ableitung her.",
+          "Prüfe die Gleichheit der Funktionsterme auf dem gesamten Bereich."
+        ]
+      },
+      "en": {
+        "title": "A missing term",
+        "prompt": "In $F(x)=(x^2+d)e^{-x}$ the value of $d$ is illegible. Its derivative is supposed to be $f(x)=(-x^2+2x+17)e^{-x}$. Recover the number and prove that the resulting expression works throughout $\\mathbb R$.",
+        "hint": "Which term comes from differentiating the exponential factor?",
+        "solution": "The product rule gives $F'(x)=(2x-x^2-d)e^{-x}$. Matching constant terms requires $-d=17$, so $d=-17$. Substitution gives precisely $(-x^2+2x+17)e^{-x}$ as the derivative for every real $x$.",
+        "evidenceCriteria": [
+          "Derive the missing number from the specified derivative.",
+          "Check the identity of the two expressions throughout the domain."
+        ]
+      }
+    },
+    {
+      "goalId": "7d41b805-0fd8-5ac3-980d-79112a27c1b4",
+      "de": {
+        "title": "Zwei Partien hintereinander",
+        "prompt": "Eine Partie hat $27$ unabhängige Versuche mit Trefferchance $1/3$. Berechne Erwartungswert, Varianz und Standardabweichung der Trefferzahl. Zwei solche Partien werden unabhängig hintereinander gespielt. Um welchen Faktor wächst die Standardabweichung der gesamten Trefferzahl? Begründe das am einzelnen Versuch.",
+        "hint": "Welche Kenngröße addiert sich bei unabhängigen Versuchen, bevor du die Wurzel ziehst?",
+        "solution": "Ein Versuch hat Mittel $1/3$ und Varianz $(1/3)(2/3)=2/9$. Die Summe hat somit $\\mu=9$, $\\sigma^2=6$ und $\\sigma=\\sqrt6$. Die doppelte Versuchszahl verdoppelt die Summe der Einzelvarianzen auf $12$. Damit ist der gesuchte Faktor $\\sqrt{12}/\\sqrt6=\\sqrt2$.",
+        "evidenceCriteria": [
+          "Leite die drei Kenngrößen aus den einzelnen Versuchen her.",
+          "Begründe den Wachstumsfaktor der Standardabweichung."
+        ]
+      },
+      "en": {
+        "title": "Two games in succession",
+        "prompt": "A game has $27$ independent trials with success probability $1/3$. Find the mean, variance and standard deviation of its success count. Two such games are played independently in succession. By what factor does the standard deviation of their combined count grow? Explain using the individual trials.",
+        "hint": "Which measure adds across independent trials before you take a square root?",
+        "solution": "One trial has mean $1/3$ and variance $(1/3)(2/3)=2/9$. Their sum has $\\mu=9$, $\\sigma^2=6$ and $\\sigma=\\sqrt6$. Doubling the number of trials doubles the sum of their variances to $12$. The factor is therefore $\\sqrt{12}/\\sqrt6=\\sqrt2$.",
+        "evidenceCriteria": [
+          "Derive the three measures from the individual trials.",
+          "Justify the growth factor for the standard deviation."
+        ]
+      }
+    },
+    {
+      "goalId": "f7879354-1a82-4195-8e3c-a339a820439c",
+      "de": {
+        "title": "Ein Versprechen für den Spieleabend",
+        "prompt": "In jeder Runde gibt es $22$ unabhängige Versuche mit Trefferchance $3/8$. Eine Ankündigung verspricht in jeder Runde die mittlere Trefferzahl, höchstens eine Standardabweichung darunter oder darüber. Berechne beide Kenngrößen, deute sie und prüfe das Versprechen.",
+        "hint": "Welche einzelne Trefferzahl wäre möglich, obwohl sie weit vom Mittel liegt?",
+        "solution": "Es gilt $\\mu=33/4$ und $\\sigma=\\sqrt{330}/8$ Treffer. Der erste Wert ist der langfristige Durchschnitt pro Runde. Die Standardabweichung beschreibt in Treffern, wie stark die Zahlen um diesen Durchschnitt streuen. Schon null Treffer sind mit $(5/8)^{22}>0$ möglich und liegen weiter als eine Standardabweichung vom Mittel entfernt. Das Versprechen ist falsch.",
+        "evidenceCriteria": [
+          "Berechne und deute Mittelwert und Standardabweichung für die Runden.",
+          "Prüfe das Versprechen an einem möglichen Ergebnis."
+        ]
+      },
+      "en": {
+        "title": "A promise for games night",
+        "prompt": "Each round has $22$ independent attempts with success probability $3/8$. A notice promises that every round will finish at the mean count or within one standard deviation of it. Calculate and interpret both measures and assess the promise.",
+        "hint": "Can you identify a possible count far from the mean?",
+        "solution": "The values are $\\mu=33/4$ and $\\sigma=\\sqrt{330}/8$ successes. The first is the long-run average per round. The standard deviation describes the spread around that average in units of successes. Even zero successes have positive probability $(5/8)^{22}>0$ and lie more than one standard deviation from the mean. The promise fails.",
+        "evidenceCriteria": [
+          "Calculate and interpret the mean and standard deviation for these rounds.",
+          "Test the promise against a possible outcome."
+        ]
+      }
+    },
+    {
+      "goalId": "9dfd0e4a-d7ea-5ce2-906e-678f0cf978b0",
+      "de": {
+        "title": "Was fehlt auf der senkrechten Achse?",
+        "prompt": "Die Trefferzahl $X$ in einem kurzen Spiel kann null, eins oder zwei sein. Die Spielleitung kennt $P(X\\le0)=1/8$ und $P(X\\le1)=5/8$. Erstelle das Wahrscheinlichkeitshistogramm als Skizze oder Säulentabelle, markiere seinen Schwerpunkt und lies die Wahrscheinlichkeit für mindestens einen Treffer ab.",
+        "hint": "Was kommt beim Übergang von „höchstens null“ zu „höchstens eins“ hinzu?",
+        "solution": "Die Säulen der Breite eins über $0,1,2$ haben die Höhen $1/8,4/8,3/8$. Die mittlere ist die Differenz der gegebenen Summen, die letzte ergänzt auf eins. Der Schwerpunkt liegt auf der waagerechten Achse bei $\\mu=(0+4+6)/8=5/4$. Für mindestens einen Treffer addierst du die rechten Säulen: $P(X\\ge1)=7/8$.",
+        "evidenceCriteria": [
+          "Stelle die einzelnen Wahrscheinlichkeiten als korrekt zugeordnete Säulen dar.",
+          "Bestimme Schwerpunkt und Ereigniswahrscheinlichkeit aus diesen Höhen."
+        ]
+      },
+      "en": {
+        "title": "What belongs on the vertical axis?",
+        "prompt": "In a short game the count $X$ can be zero, one or two. The organisers know $P(X\\le0)=1/8$ and $P(X\\le1)=5/8$. Construct its probability histogram as a sketch or bar table, mark its balance point and read off the probability of at least one success.",
+        "hint": "Which bar is added when moving from “at most zero” to “at most one”?",
+        "solution": "The unit-width bars centred on $0,1,2$ have heights $1/8,4/8,3/8$. The middle bar is the difference of the given sums, and the last bar brings the total to one. The balance point on the horizontal axis is $\\mu=(0+4+6)/8=5/4$. For at least one success, add the two bars on the right: $P(X\\ge1)=7/8$.",
+        "evidenceCriteria": [
+          "Represent each probability by its corresponding bar.",
+          "Determine the balance point and event probability from the bar heights."
+        ]
+      }
+    },
+    {
+      "goalId": "42d300e3-e982-5889-98d7-fc297f10eff1",
+      "de": {
+        "title": "Die Trefferregel wechselt",
+        "prompt": "Für $19$ unabhängige Runden zählt ein Verein zunächst jeden Gewinn als Treffer, dann stattdessen jede Niete. Die Gewinnchance beträgt immer $4/7$. Vergleiche Lage, Breite und Symmetrie der beiden Histogramme. Begründe den Vergleich an den Säulen oder an Kenngrößen.",
+        "hint": "Wo steht dieselbe Folge aus Gewinnen und Nieten im anderen Histogramm?",
+        "solution": "Die Schwerpunkte liegen bei $76/7$ und $57/7$. Beide Varianzen sind $19\\cdot(4/7)\\cdot(3/7)=228/49$, also sind die Breiten gleich. Jeder Ablauf mit $k$ Gewinnen hat $19-k$ Nieten. Die Histogramme sind Spiegelbilder an der Geraden $x=19/2$. Für sich ist keines symmetrisch, denn seine beiden äußeren Säulen haben die verschiedenen Höhen $(4/7)^{19}$ und $(3/7)^{19}$.",
+        "evidenceCriteria": [
+          "Vergleiche die Lage und die Streuung mit den beiden Parametern.",
+          "Erkläre die Spiegelung und prüfe die Symmetrie jedes einzelnen Histogramms."
+        ]
+      },
+      "en": {
+        "title": "Changing the definition of success",
+        "prompt": "Across $19$ independent rounds a club first counts wins as successes, then counts losses instead. The win probability is always $4/7$. Compare the location, width and symmetry of the two histograms. Use bars or numerical measures to justify the comparison.",
+        "hint": "Where does the same sequence of wins and losses appear in the other histogram?",
+        "solution": "The balance points are $76/7$ and $57/7$. Both variances are $19\\cdot(4/7)\\cdot(3/7)=228/49$, giving equal widths. Every sequence with $k$ wins has $19-k$ losses. The histograms are reflections of each other about $x=19/2$. Neither is itself symmetric because its end bars have different heights, $(4/7)^{19}$ and $(3/7)^{19}$.",
+        "evidenceCriteria": [
+          "Use the parameters to compare location and spread.",
+          "Explain the reflection and assess the symmetry of each individual histogram."
+        ]
+      }
+    },
+    {
+      "goalId": "66f432e9-22d3-51a9-8787-35f91db30616",
+      "de": {
+        "title": "Ein Gewinnfeld wird geschlossen",
+        "prompt": "Auf einem Spielplan gibt es acht Felder, drei davon bringen einen Treffer. Pro Runde werden genau vier Felder nacheinander zufällig ausgewählt, jedes noch verfügbare Feld mit gleicher Chance. Ein gewähltes Feld wird bis Rundenende geschlossen. In $80$ Runden waren die Häufigkeiten für null bis vier Treffer $6,32,36,6,0$. Eignet sich eine Binomialverteilung zur Vorhersage der Trefferzahl? Prüfe jede Modellbedingung und vergleiche die letzte Säule mit dem Modell.",
+        "hint": "Was bleibt nach dem ersten Treffer zur Auswahl?",
+        "solution": "Treffer oder Niete und vier Versuche stehen fest. Die erste Chance beträgt $3/8$. Nach einem Treffer beträgt die bedingte Chance nur $2/7$, nach einer Niete $3/7$. Die Chance bleibt bei bekannter Vorgeschichte nicht gleich und die Versuche sind abhängig, auch wenn jeder einzelne Platz in der Ziehfolge dieselbe unbedingte Trefferchance hat. Die letzte beobachtete Säule ist leer. Ein Binomialmodell mit $p=3/8$ gäbe ihr die Höhe $(3/8)^4>0$. Vier Treffer sind nach den Spielregeln unmöglich. Die Regeln entscheiden hier, eine leere Säule allein wäre kein Beweis.",
+        "evidenceCriteria": [
+          "Prüfe Ausgänge, Versuchszahl, Trefferchance und Unabhängigkeit an der Auswahlregel.",
+          "Vergleiche die letzte Säule und begründe das Urteil für die Vorhersage."
+        ]
+      },
+      "en": {
+        "title": "A winning square closes",
+        "prompt": "A board has eight squares, three of them winners. Exactly four squares are selected per round, one at a time with equal chance among the remaining squares. Each chosen square closes until the round ends. In $80$ rounds the frequencies for zero to four successes were $6,32,36,6,0$. Is a binomial model suitable for predicting the count? Check each condition and compare the final bar with the model.",
+        "hint": "What is left to choose from after the first success?",
+        "solution": "There are two outcomes and exactly four trials. The initial probability is $3/8$. After a success the conditional chance is only $2/7$, after a loss it is $3/7$. The chance given the history changes and trials are dependent, even though each position in the sequence has the same marginal success probability. The last observed bar is empty. A binomial model with $p=3/8$ would give it height $(3/8)^4>0$. Four successes are impossible under the rules. The rules settle the issue here. An empty bar alone would not prove it.",
+        "evidenceCriteria": [
+          "Check outcomes, trial count, probability and independence against the selection rule.",
+          "Compare the last bar and justify your decision for prediction."
+        ]
+      }
+    }
+  ]
+}
