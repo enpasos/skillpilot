@@ -62,8 +62,10 @@ with their blocks.
 level of the Linear Algebra course, and asked for an effective and efficient
 procedure. Claude leads the work and may delegate to Codex. The procedure is
 Claude's [working plan](docs/dev/m9-mathematik-physik.md): a trial run on the
-five Path B blocks, then upper secondary up to GK, the LK core, lower
-secondary and the extensions. The lessons are the largest gap. A lesson with
+five Path B blocks, then upper secondary half-year by half-year from E1 to Q3
+with Mathematics and Physics side by side (Product Owner, 23 December 2026;
+within a half-year GK before the LK core), then lower secondary and the
+extensions. The lessons are the largest gap. A lesson with
 a worked example stands beside the exercises in
 `curricula/DE/Gymnasium/materials/`, never in the goal description, because a
 changed description needs new M7 reviews. Bundle whole folders or half-years
