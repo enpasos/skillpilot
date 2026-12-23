@@ -38,6 +38,7 @@ SUBJECTS = {
 }
 # "Pfeile für gerichtete Größen lesen und zeichnen", taught in grade 8. A task that asks for such arrows may name it.
 ARROWS = "b77a7e93-22f9-5722-a4cc-f18a149ab030"
+PERIODS = {name: rank for rank, name in enumerate(("E", "Q1", "Q2", "Q3", "Q4", "Abitur"))}
 
 
 def encode(value):
@@ -55,6 +56,11 @@ def read(path):
 def spaced(text):
     """A displayed formula stands between two lines of its own, so that every reader sets it."""
     return re.sub(r"\n*\$\$\n(.*?)\n\$\$\n*", lambda m: "\n\n$$\n" + m[1] + "\n$$\n\n", text, flags=re.S).strip()
+
+
+def period(goal):
+    """The badge the graph check compares, as goalTypes.ts reads it."""
+    return goal.get("dimensionTags", {}).get("phase") or goal.get("phase")
 
 
 def register(field, entry):
@@ -128,6 +134,11 @@ def main():
         if block is None or not set(task["requires"]) <= {*block["goalIds"], ARROWS}:
             raise SystemExit(f"{path.parent.name} covers no building block of the course exactly")
         task["applicability"] = {"jurisdiction": sorted(set.intersection(*(applies[goal] for goal in task["requires"])))}
+        # GVR-002 compares the period badges. Where a goal still carries the badge of an earlier course order, the task
+        # names no period; its place comes from the course.
+        if any(PERIODS.get(period(goals[goal]), -1) > PERIODS.get(period(task), 9) for goal in task["requires"] if goal in goals):
+            task.pop("phase", None)
+            task["dimensionTags"]["phase"] = "GLOBAL"
         tasks.append((order[id(block)], path, task, block))
     listed = []
     for _, path, task, block in sorted(tasks, key=lambda row: row[0]):

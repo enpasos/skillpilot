@@ -135,7 +135,9 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
       && task.examData?.reviewStatus === 'released' && Array.isArray(task.examData.coveredGoalIds)
       && createHash('sha256').update(JSON.stringify(task, null, 2) + '\n').digest('hex') === row.releasedSha256,
     'unreleased or changed course assessment: ' + id)
-    const blocks = plan.blocks.filter(block => record(block) && block.taskId === id)
+    // A replaced task stays in its block as practice and keeps the stage of that block.
+    const blocks = plan.blocks.filter(block => record(block) && (block.taskId === id
+      || Array.isArray(block.practiceIds) && block.practiceIds.includes(id)))
     const block = blocks[0]
     const covered = new Set(task.examData.coveredGoalIds)
     ensure(blocks.length === 1 && ['I', 'E', 'G', 'L', 'X'].includes(block.level)
