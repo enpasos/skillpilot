@@ -174,8 +174,9 @@ def main():
     if additions.is_file():
         path = ROOT / GYM / "assessments" / args.subject / "indispensable-performances.json"
         performances, new = read(path), read(additions)["assessments"]
-        if set(new) != {task_id for task_id, _ in listed}:
-            raise SystemExit("The performances belong to other tasks than the ones in this package")
+        # A building block may keep the task it has; then only the performances of that task are new.
+        if not {task_id for task_id, _ in listed} <= set(new) <= {block.get("taskId") for block in course["blocks"]}:
+            raise SystemExit("The performances belong to other tasks than the closing tasks of the course")
         performances["assessments"].update(new)
         path.write_text(encode(performances), encoding="utf8")
 

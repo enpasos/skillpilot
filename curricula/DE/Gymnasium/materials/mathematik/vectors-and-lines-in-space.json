@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+      "de": {
+        "title": "Ein Pfeil auf dem Etikett",
+        "prompt": "Auf einem Etikett steht $\\begin{pmatrix}4\\\\-2\\\\6\\end{pmatrix}$. Eine Marke liegt bei $K(4\\mid-2\\mid6)$. Von $P(1\\mid7\\mid3)$ aus soll genau die Verschiebung auf dem Etikett ausgeführt werden. Erkläre die drei Rollen der Spalte: Wo beginnt der Ortsvektor von $K$, wo endet die Verschiebung von $P$ aus und welche kleinere Spalte beschreibt dieselbe Richtung?",
+        "hint": "Beachte bei jeder Lesart, was über den Anfang und die Größe des Schritts feststeht.",
+        "solution": "Der Ortsvektor $\\overrightarrow{OK}$ beginnt im Ursprung. Die Verschiebung ab $P$ führt zu $Q(5\\mid5\\mid9)$. Als Richtungsvektor reicht etwa $\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$, denn jeder Eintrag wurde halbiert. Dieser Pfeil allein führt von $P$ aus nur halb so weit.",
+        "evidenceCriteria": [
+          "Ordne Ursprung und festen Endpunkt dem Ortsvektor zu.",
+          "Bestimme den neuen Ort und begründe, warum eine kürzere Spalte dieselbe Richtung angibt."
+        ]
+      },
+      "en": {
+        "title": "An arrow on a label",
+        "prompt": "A label reads $\\begin{pmatrix}4\\\\-2\\\\6\\end{pmatrix}$. A mark is at $K(4\\mid-2\\mid6)$. From $P(1\\mid7\\mid3)$ you must apply exactly the displacement on the label. Explain the three roles of the column: where does the position vector of $K$ start, where does the move from $P$ end and which shorter column gives the same direction?",
+        "hint": "For each reading consider what is fixed about the starting point and the size of the move.",
+        "solution": "The position vector $\\overrightarrow{OK}$ starts at the origin. Moving from $P$ takes you to $Q(5\\mid5\\mid9)$. For direction alone, $\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ works because every entry has been halved. From $P$ this arrow takes you only half as far.",
+        "evidenceCriteria": [
+          "Identify the origin and the fixed endpoint of the position vector.",
+          "Find the new position and explain why a shorter column specifies the same direction."
+        ]
+      }
+    },
+    {
+      "goalId": "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+      "de": {
+        "title": "Ein Schritt zu viel",
+        "prompt": "Nach der Verschiebung $\\vec u=\\begin{pmatrix}6\\\\-2\\\\3\\end{pmatrix}$ führst du versehentlich auch $\\vec v=\\begin{pmatrix}-1\\\\4\\\\2\\end{pmatrix}$ aus. Welche einzelne Verschiebung hast du insgesamt gemacht? Welcher einzelne Befehl hätte vom Ende des ersten Schritts aus stattdessen zur Gesamtverschiebung $\\vec u-\\vec v$ geführt? Beschreibe auch beide Gesamtverschiebungen in der Draufsicht auf die ersten zwei Achsen.",
+        "hint": "Setze den zweiten Pfeil in Gedanken an die Spitze des ersten.",
+        "solution": "Insgesamt ergibt sich $\\vec u+\\vec v=\\begin{pmatrix}5\\\\2\\\\5\\end{pmatrix}$. Für die Differenz muss an die Spitze von $\\vec u$ der Gegenvektor $-\\vec v=\\begin{pmatrix}1\\\\-4\\\\-2\\end{pmatrix}$. Das ergibt $\\vec u-\\vec v=\\begin{pmatrix}7\\\\-6\\\\1\\end{pmatrix}$. In der Draufsicht bleiben $\\begin{pmatrix}5\\\\2\\end{pmatrix}$ und $\\begin{pmatrix}7\\\\-6\\end{pmatrix}$.",
+        "evidenceCriteria": [
+          "Erkläre die Summe durch die beiden aufeinanderfolgenden Schritte.",
+          "Gib den Gegenvektor, die Differenz und die zugehörigen Verschiebungen in der Ebene an."
+        ]
+      },
+      "en": {
+        "title": "One step too many",
+        "prompt": "After the displacement $\\vec u=\\begin{pmatrix}6\\\\-2\\\\3\\end{pmatrix}$ you accidentally also make the move $\\vec v=\\begin{pmatrix}-1\\\\4\\\\2\\end{pmatrix}$. What is your overall displacement? What single command at the end of the first step would have produced the overall displacement $\\vec u-\\vec v$ instead? Describe both overall moves as seen from above in the first two axes.",
+        "hint": "Imagine attaching the second arrow to the tip of the first.",
+        "solution": "Together the moves give $\\vec u+\\vec v=\\begin{pmatrix}5\\\\2\\\\5\\end{pmatrix}$. For the difference, attach the opposite vector $-\\vec v=\\begin{pmatrix}1\\\\-4\\\\-2\\end{pmatrix}$ to the tip of $\\vec u$. This gives $\\vec u-\\vec v=\\begin{pmatrix}7\\\\-6\\\\1\\end{pmatrix}$. The top view shows $\\begin{pmatrix}5\\\\2\\end{pmatrix}$ and $\\begin{pmatrix}7\\\\-6\\end{pmatrix}$.",
+        "evidenceCriteria": [
+          "Explain the sum by the two successive moves.",
+          "Give the opposite vector, the difference and the corresponding planar displacements."
+        ]
+      }
+    },
+    {
+      "goalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+      "de": {
+        "title": "Ein verkürzter Rückweg",
+        "prompt": "Ein Schritt ist durch $\\vec u=\\begin{pmatrix}9\\\\-6\\\\3\\end{pmatrix}$ gegeben. Du sollst von $P(8\\mid2\\mid5)$ ein Drittel des Schritts in Gegenrichtung gehen. Bestimme Endpunkt und Faktor. Was bewirkt derselbe Faktor in der Draufsicht? Was geschieht bei Faktor null?",
+        "hint": "Überlege, welcher Teil des Auftrags die Größe und welcher den Richtungssinn festlegt.",
+        "solution": "Der Faktor $-1/3$ ergibt $\\begin{pmatrix}-3\\\\2\\\\-1\\end{pmatrix}$. Von $P$ geht es nach $Q(5\\mid4\\mid4)$. In der Draufsicht wird aus $\\begin{pmatrix}9\\\\-6\\end{pmatrix}$ der Schritt $\\begin{pmatrix}-3\\\\2\\end{pmatrix}$, ebenfalls ein Drittel so lang in Gegenrichtung. Bei Faktor null sind alle Einträge null, du bleibst in $P$.",
+        "evidenceCriteria": [
+          "Wende einen gemeinsamen Faktor auf alle Komponenten an und berücksichtige den Startort.",
+          "Deute Richtung und relative Länge auch in der Ebene und erkläre den Stillstand."
+        ]
+      },
+      "en": {
+        "title": "A shorter move back",
+        "prompt": "One step is given by $\\vec u=\\begin{pmatrix}9\\\\-6\\\\3\\end{pmatrix}$. Starting at $P(8\\mid2\\mid5)$, move a third of that step in the opposite direction. Find the endpoint and the factor. What does the same factor do in the top view? What happens with a factor of zero?",
+        "hint": "Which part of the instruction sets the size and which sets the sense of travel?",
+        "solution": "The factor $-1/3$ gives $\\begin{pmatrix}-3\\\\2\\\\-1\\end{pmatrix}$. From $P$ you reach $Q(5\\mid4\\mid4)$. In the top view $\\begin{pmatrix}9\\\\-6\\end{pmatrix}$ becomes $\\begin{pmatrix}-3\\\\2\\end{pmatrix}$, again a third as long in the opposite direction. A zero factor makes all entries zero, so you stay at $P$.",
+        "evidenceCriteria": [
+          "Apply one common factor to all components and account for the start.",
+          "Interpret direction and relative length in the plane as well, and explain why the position stays fixed at zero factor."
+        ]
+      }
+    },
+    {
+      "goalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+      "de": {
+        "title": "Welcher Eintrag ist möglich?",
+        "prompt": "Mit Schritten $\\vec u=\\begin{pmatrix}3\\\\1\\\\-1\\end{pmatrix}$ und $\\vec v=\\begin{pmatrix}0\\\\2\\\\4\\end{pmatrix}$ soll $\\begin{pmatrix}6\\\\8\\\\h\\end{pmatrix}$ entstehen. Bestimme $h$ und beschreibe den Weg. Warum lässt sich die Höhe bei gleichen ersten beiden Einträgen nicht frei wählen?\n\nSkizziere danach einen Quader. Von seiner vorderen linken unteren Ecke $O$ führen die Kantenvektoren $\\vec a$ nach rechts, $\\vec b$ nach hinten und $\\vec c$ nach oben. Welche Punkte erreichst du von $O$ aus mit $\\vec a+\\vec c$, mit $\\vec a+\\vec b+\\vec c$ und mit $\\frac12(\\vec a+\\vec b)$?",
+        "hint": "In der ersten Zeile wirkt nur eine Schrittsorte.",
+        "solution": "Für $s\\vec u+t\\vec v$ gilt $3s=6$, also $s=2$. Dann liefert $2+2t=8$ den Wert $t=3$. Zwei Schritte der ersten und drei der zweiten Sorte ergeben $h=-2+12=10$. Für jede andere Höhe müsste sich ein Koeffizient ändern, obwohl beide schon feststehen.\n\nIm Quader führt $\\vec a+\\vec c$ zur vorderen rechten oberen Ecke. Mit $\\vec a+\\vec b+\\vec c$ erreichst du die Ecke, die $O$ räumlich gegenüberliegt, also hinten rechts oben. Mit $\\frac12(\\vec a+\\vec b)$ kommst du zur Mitte der Bodenfläche, denn $\\vec a+\\vec b$ ist ihre Diagonale.",
+        "evidenceCriteria": [
+          "Ermittle die Koeffizienten und deute sie als Schritte.",
+          "Nutze beide festgelegten Werte in der Höhenzeile und lies die Summen am Quader als aneinandergehängte Wege."
+        ]
+      },
+      "en": {
+        "title": "Which entry is possible?",
+        "prompt": "Steps $\\vec u=\\begin{pmatrix}3\\\\1\\\\-1\\end{pmatrix}$ and $\\vec v=\\begin{pmatrix}0\\\\2\\\\4\\end{pmatrix}$ are to produce $\\begin{pmatrix}6\\\\8\\\\h\\end{pmatrix}$. Find $h$ and describe the moves. Why can you not freely choose the height while keeping the first two entries?\n\nThen sketch a cuboid. From its front lower left corner $O$ the edge vectors $\\vec a$, $\\vec b$ and $\\vec c$ lead to the right, to the back and upwards. Which points do you reach from $O$ with $\\vec a+\\vec c$, with $\\vec a+\\vec b+\\vec c$ and with $\\frac12(\\vec a+\\vec b)$?",
+        "hint": "Only one kind of step contributes to the first row.",
+        "solution": "For $s\\vec u+t\\vec v$ the first row gives $3s=6$, hence $s=2$. Then $2+2t=8$ gives $t=3$. Two steps of the first kind and three of the second yield $h=-2+12=10$. Any other height would require changing a coefficient, although both are already fixed.\n\nIn the cuboid $\\vec a+\\vec c$ leads to the front upper right corner. With $\\vec a+\\vec b+\\vec c$ you reach the corner diagonally opposite $O$ in space, at the back, on the right and at the top. With $\\frac12(\\vec a+\\vec b)$ you arrive at the centre of the base, since $\\vec a+\\vec b$ is its diagonal.",
+        "evidenceCriteria": [
+          "Find the coefficients and interpret them as steps.",
+          "Use both fixed values in the height row and read the sums in the cuboid as moves placed end to end."
+        ]
+      }
+    },
+    {
+      "goalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+      "de": {
+        "title": "Der fehlende Randpunkt",
+        "prompt": "$M(4\\mid-2\\mid8)$ liegt genau in der Mitte zwischen $P(7\\mid4\\mid2)$ und einem verlorenen Randpunkt $Q$. Rekonstruiere $Q$. Prüfe mit zwei gerichteten Pfeilen und mit dem Mittelwert der Ortsvektoren.",
+        "hint": "Wie geht der Schritt vom ersten Rand zur Mitte weiter?",
+        "solution": "$\\overrightarrow{PM}=\\begin{pmatrix}-3\\\\-6\\\\6\\end{pmatrix}$. Derselbe Schritt ab $M$ führt zu $Q(1\\mid-8\\mid14)$. Damit ist $\\overrightarrow{MQ}=\\overrightarrow{PM}$. Der Mittelwert $\\frac12\\bigl(\\begin{pmatrix}7\\\\4\\\\2\\end{pmatrix}+\\begin{pmatrix}1\\\\-8\\\\14\\end{pmatrix}\\bigr)=\\begin{pmatrix}4\\\\-2\\\\8\\end{pmatrix}$ trifft die gegebene Mitte.",
+        "evidenceCriteria": [
+          "Setze den gerichteten halben Schritt am richtigen Ort an.",
+          "Bestätige die Mitte durch gleiche Schritte und den Mittelwert."
+        ]
+      },
+      "en": {
+        "title": "The missing boundary point",
+        "prompt": "$M(4\\mid-2\\mid8)$ is exactly halfway between $P(7\\mid4\\mid2)$ and a lost boundary point $Q$. Recover $Q$. Check it using two directed arrows and the mean of the position vectors.",
+        "hint": "How does the move from the first boundary to the middle continue?",
+        "solution": "$\\overrightarrow{PM}=\\begin{pmatrix}-3\\\\-6\\\\6\\end{pmatrix}$. The same step from $M$ gives $Q(1\\mid-8\\mid14)$. Thus $\\overrightarrow{MQ}=\\overrightarrow{PM}$. The mean $\\frac12\\bigl(\\begin{pmatrix}7\\\\4\\\\2\\end{pmatrix}+\\begin{pmatrix}1\\\\-8\\\\14\\end{pmatrix}\\bigr)=\\begin{pmatrix}4\\\\-2\\\\8\\end{pmatrix}$ matches the given middle.",
+        "evidenceCriteria": [
+          "Attach the directed half-step at the correct point.",
+          "Confirm the midpoint by equal steps and by averaging."
+        ]
+      }
+    },
+    {
+      "goalId": "d1352ce0-9502-5039-9af6-318fe385b6fd",
+      "de": {
+        "title": "Ein verdeckter Eintrag",
+        "prompt": "Die Pfeile $\\begin{pmatrix}4\\\\-6\\\\10\\end{pmatrix}$ und $\\begin{pmatrix}-6\\\\9\\\\h\\end{pmatrix}$ sollen entgegengesetzt zeigen. Welcher Eintrag fehlt? Prüfe, ob auch $\\begin{pmatrix}8\\\\-12\\\\19\\end{pmatrix}$ zum ersten Pfeil kollinear ist.",
+        "hint": "Welche Zahl verwandelt den ersten Eintrag in den gewünschten?",
+        "solution": "Der Faktor $-3/2$ passt auch in der zweiten Zeile und erzwingt $h=-15$. Sein Vorzeichen kehrt den Richtungssinn um. Beim dritten Pfeil verlangen die ersten beiden Zeilen den Faktor zwei. Dann müsste unten zwanzig stehen. Die Pfeile sind nicht kollinear.",
+        "evidenceCriteria": [
+          "Belege den gemeinsamen Faktor und seine geometrische Bedeutung.",
+          "Begründe das Gegenbeispiel an widersprüchlichen Zeilen."
+        ]
+      },
+      "en": {
+        "title": "A hidden entry",
+        "prompt": "The arrows $\\begin{pmatrix}4\\\\-6\\\\10\\end{pmatrix}$ and $\\begin{pmatrix}-6\\\\9\\\\h\\end{pmatrix}$ should point in opposite directions. What is the missing entry? Check whether $\\begin{pmatrix}8\\\\-12\\\\19\\end{pmatrix}$ is also collinear with the first arrow.",
+        "hint": "Which number takes the first entry to the one you need?",
+        "solution": "The factor $-3/2$ also fits the second row and forces $h=-15$. Its sign reverses the direction. For the third arrow the first two rows need a factor of two. The bottom entry would have to be twenty. The arrows are not collinear.",
+        "evidenceCriteria": [
+          "Establish the common factor and its geometric meaning.",
+          "Explain the counterexample using conflicting rows."
+        ]
+      }
+    },
+    {
+      "goalId": "54cfe5ce-693e-5d4a-ac1b-009570fbbc11",
+      "de": {
+        "title": "Die Zeile ohne Änderung",
+        "prompt": "Für welche Werte von $h$ ist $\\begin{pmatrix}h\\\\0\\\\-12\\end{pmatrix}$ kollinear mit $\\begin{pmatrix}3\\\\0\\\\-4\\end{pmatrix}$? Prüfe außerdem, ob der Nullvektor als kollinear gilt und ob er die Richtung des ersten Pfeils angeben kann.",
+        "hint": "Welche Zeile lässt jeden Faktor zu und welche legt ihn fest?",
+        "solution": "Die Höhenzeile erzwingt den Faktor drei. Die mittlere Zeile $0=3\\cdot0$ passt und oben muss $h=9$ stehen. Beide Pfeile zeigen gleich. Der Nullvektor ist das Nullfache jedes Vektors und damit kollinear, hat aber keine Richtung.",
+        "evidenceCriteria": [
+          "Prüfe alle Zeilen ohne Division durch null.",
+          "Trenne Kollinearität und Richtung beim Nullvektor."
+        ]
+      },
+      "en": {
+        "title": "The unchanged coordinate",
+        "prompt": "For which values of $h$ is $\\begin{pmatrix}h\\\\0\\\\-12\\end{pmatrix}$ collinear with $\\begin{pmatrix}3\\\\0\\\\-4\\end{pmatrix}$? Also check whether the zero vector counts as collinear and whether it can specify the direction of the first arrow.",
+        "hint": "Which row permits every factor and which fixes it?",
+        "solution": "The height row forces a factor of three. The middle row $0=3\\cdot0$ fits, so the top entry must be $h=9$. Both arrows point the same way. The zero vector is zero times any vector and is therefore collinear, but it has no direction.",
+        "evidenceCriteria": [
+          "Check every row without dividing by zero.",
+          "Distinguish collinearity from direction for the zero vector."
+        ]
+      }
+    },
+    {
+      "goalId": "effe43eb-cabe-56cb-a228-35887d7915c1",
+      "de": {
+        "title": "Eine Gerade aus Worten",
+        "prompt": "Alle Orte haben $y=7$. Ihre Höhe liegt immer vier Einheiten unter ihrer ersten Koordinate. Stelle eine Parameterform auf. Finde eine zweite mit einem anderen Stützpunkt und erkläre, weshalb beide die ganze beschriebene Gerade ergeben.",
+        "hint": "Wähle die erste Koordinate frei. Was muss mit der Höhe geschehen, wenn sie um eins wächst?",
+        "solution": "Eine Wahl ist $\\vec x=\\begin{pmatrix}0\\\\7\\\\-4\\end{pmatrix}+r\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$, eine andere $\\vec x=\\begin{pmatrix}4\\\\7\\\\0\\end{pmatrix}+s\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$, jeweils für alle reellen Parameter. Beide liefern $y=7$ und $z=x-4$. Jeder gewünschte erste Eintrag $x$ entsteht bei $r=x$ oder $s=x-4$.",
+        "evidenceCriteria": [
+          "Gewinne Stützpunkt und Richtung aus den Bedingungen.",
+          "Zeige, dass bei beiden Gleichungen jeder beschriebene Ort vorkommt."
+        ]
+      },
+      "en": {
+        "title": "A line described in words",
+        "prompt": "All positions have $y=7$. Their height is always four units below their first coordinate. Give a parametric equation. Find a second one with a different base point and explain why both give the whole line described.",
+        "hint": "Choose the first coordinate freely. What must the height do when that coordinate increases by one?",
+        "solution": "One choice is $\\vec x=\\begin{pmatrix}0\\\\7\\\\-4\\end{pmatrix}+r\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$, another is $\\vec x=\\begin{pmatrix}4\\\\7\\\\0\\end{pmatrix}+s\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$, each with all real parameter values. Both give $y=7$ and $z=x-4$. Every first entry $x$ occurs at $r=x$ or $s=x-4$.",
+        "evidenceCriteria": [
+          "Derive a base point and a direction from the conditions.",
+          "Show that both equations reach every described position."
+        ]
+      }
+    },
+    {
+      "goalId": "235ae698-369f-4dbe-b46f-87e8b65bb03d",
+      "de": {
+        "title": "Rückwärts vom zweiten Ende",
+        "prompt": "Die Strecke reicht von $P(6\\mid1\\mid8)$ bis $Q(-3\\mid7\\mid5)$. Beginne die Darstellung bei $Q$ mit Richtung $\\begin{pmatrix}3\\\\-2\\\\1\\end{pmatrix}$. Gib Gleichung und Bereich für Gerade und Strecke an. Was ändert sich, wenn du den Richtungsvektor verdreifachst?",
+        "hint": "Ermittle den Parameter an jedem Endpunkt.",
+        "solution": "$\\vec x=\\begin{pmatrix}-3\\\\7\\\\5\\end{pmatrix}+s\\begin{pmatrix}3\\\\-2\\\\1\\end{pmatrix}$ beschreibt für $s\\in\\mathbb R$ die Gerade. Bei $s=0$ entsteht $Q$, bei $s=3$ entsteht $P$. Für die Strecke gilt $0\\le s\\le3$. Mit $\\begin{pmatrix}9\\\\-6\\\\3\\end{pmatrix}$ als Richtung genügt $0\\le s\\le1$, die Gerade behält alle reellen Parameter.",
+        "evidenceCriteria": [
+          "Binde die beiden Endpunkte an die richtigen Parameterwerte.",
+          "Unterscheide die Bereiche und passe sie an den geänderten Schritt an."
+        ]
+      },
+      "en": {
+        "title": "Back from the other end",
+        "prompt": "The segment runs from $P(6\\mid1\\mid8)$ to $Q(-3\\mid7\\mid5)$. Start your representation at $Q$ with direction $\\begin{pmatrix}3\\\\-2\\\\1\\end{pmatrix}$. Give the equation and range for the line and for the segment. What changes if you triple the direction vector?",
+        "hint": "Find the parameter at each endpoint.",
+        "solution": "$\\vec x=\\begin{pmatrix}-3\\\\7\\\\5\\end{pmatrix}+s\\begin{pmatrix}3\\\\-2\\\\1\\end{pmatrix}$ gives the line for $s\\in\\mathbb R$. At $s=0$ it gives $Q$, at $s=3$ it gives $P$. The segment needs $0\\le s\\le3$. With direction $\\begin{pmatrix}9\\\\-6\\\\3\\end{pmatrix}$ the range $0\\le s\\le1$ suffices, while the line still takes all real values.",
+        "evidenceCriteria": [
+          "Match the endpoints to the correct parameter values.",
+          "Distinguish the ranges and adjust them for the new step."
+        ]
+      }
+    },
+    {
+      "goalId": "525b1da9-7fdd-4a70-9f30-ff01d7511b04",
+      "de": {
+        "title": "Die Angabe auf der Rückseite",
+        "prompt": "Eine Markierung liegt vom Anfang $A(9\\mid3\\mid4)$ aus zwei Drittel des Wegs nach $B(3\\mid12\\mid10)$. Stelle Gerade und Strecke so dar, dass ein voller Schritt von $B$ nach $A$ führt. Welchen Parameter trägt die Markierung dann? Was bedeutet bei dieser Wahl ein negativer Wert?",
+        "hint": "Überlege, welchen Teil des Wegs du von der anderen Seite her zurücklegst.",
+        "solution": "$\\vec x=\\begin{pmatrix}3\\\\12\\\\10\\end{pmatrix}+s\\begin{pmatrix}6\\\\-9\\\\-6\\end{pmatrix}$, mit $s\\in\\mathbb R$ für die Gerade und $0\\le s\\le1$ für die Strecke. Von $B$ aus bleibt bis zur Marke ein Drittel. Bei $s=1/3$ erreichst du $M(5\\mid9\\mid8)$. Negative Werte liegen von $A$ aus gesehen jenseits von $B$.",
+        "evidenceCriteria": [
+          "Leite Anfang und Schritt aus den Punkten ab und gib beide Bereiche an.",
+          "Deute den neuen Anteil und die negative Seite mit den richtigen Endpunkten."
+        ]
+      },
+      "en": {
+        "title": "The mark seen from the other end",
+        "prompt": "A mark lies two thirds of the way from $A(9\\mid3\\mid4)$ to $B(3\\mid12\\mid10)$. Represent the line and segment so that one full step goes from $B$ to $A$. What is the parameter at the mark? What does a negative value mean with this choice?",
+        "hint": "Think about how much of the journey you cover from the other end.",
+        "solution": "$\\vec x=\\begin{pmatrix}3\\\\12\\\\10\\end{pmatrix}+s\\begin{pmatrix}6\\\\-9\\\\-6\\end{pmatrix}$, with $s\\in\\mathbb R$ for the line and $0\\le s\\le1$ for the segment. From $B$ it takes a third of the full step to reach the mark. At $s=1/3$ you reach $M(5\\mid9\\mid8)$. Negative values lie beyond $B$ as seen from $A$.",
+        "evidenceCriteria": [
+          "Derive the start and the step from the points and give both ranges.",
+          "Interpret the new fraction and the negative side relative to the correct endpoints."
+        ]
+      }
+    },
+    {
+      "goalId": "7aa1abee-d6ec-528a-b110-f2260b0cda51",
+      "de": {
+        "title": "Ein verlorener Eintrag im Protokoll",
+        "prompt": "Für $\\vec x=\\begin{pmatrix}7\\\\4\\\\-3\\end{pmatrix}+r\\begin{pmatrix}-3\\\\0\\\\2\\end{pmatrix}$ wurde nur der Abschnitt $-1\\le r\\le2$ erfasst. Eine Zeile nennt $P(10\\mid h\\mid-5)$, eine andere $Q(-2\\mid4\\mid3)$. Ergänze $h$ so, dass $P$ erfasst wurde. Ist $Q$ auf der Geraden und ist es im erfassten Abschnitt?",
+        "hint": "Eine unveränderliche Koordinate muss auch beim gesuchten Punkt passen.",
+        "solution": "Für $P$ liefern erste und letzte Zeile $r=-1$. Die mittlere fordert $h=4$. Die untere Grenze gehört dazu. Für $Q$ ergibt $r=3$ alle drei Koordinaten, aber drei liegt oberhalb der Grenze zwei. Nur die ganze Gerade enthält $Q$.",
+        "evidenceCriteria": [
+          "Belege ein gemeinsames Ergebnis für alle drei Zeilen.",
+          "Prüfe für beide Punkte den vereinbarten Bereich einschließlich seiner Grenzen."
+        ]
+      },
+      "en": {
+        "title": "A missing entry in a record",
+        "prompt": "For $\\vec x=\\begin{pmatrix}7\\\\4\\\\-3\\end{pmatrix}+r\\begin{pmatrix}-3\\\\0\\\\2\\end{pmatrix}$ only the section $-1\\le r\\le2$ was recorded. One entry gives $P(10\\mid h\\mid-5)$ and another $Q(-2\\mid4\\mid3)$. Complete $h$ so that $P$ was recorded. Is $Q$ on the line and is it in the recorded section?",
+        "hint": "A coordinate that stays fixed must still match the proposed point.",
+        "solution": "For $P$ the first and last rows give $r=-1$. The middle row requires $h=4$. The lower bound is included. For $Q$, $r=3$ gives all three coordinates, but three exceeds the upper bound of two. Only the full line contains $Q$.",
+        "evidenceCriteria": [
+          "Establish agreement across all three rows.",
+          "Check the specified range for both points, including its bounds."
+        ]
+      }
+    },
+    {
+      "goalId": "ba343971-10e5-4b05-b005-405b9c1ce447",
+      "de": {
+        "title": "Dieselbe Spur im Sand",
+        "prompt": "Zwei Stifte bewegen sich gleichförmig und geradlinig auf einer ebenen Sandfläche. Die Koordinaten sind in Zentimetern, die Zeit $t$ in Sekunden seit Beginn. Stift eins ist bei $t=3$ in $P(13\\mid14)$ und bei $t=7$ in $Q(25\\mid6)$. Stift zwei beginnt bei $Q$ und fährt mit demselben Geschwindigkeitsvektor. Stelle beide Bewegungsmodelle auf. Wann passiert jeder Stift $H(31\\mid2)$?",
+        "hint": "Vergleiche die Ortsänderung mit der verstrichenen Zeit. Rechne von einer Messung aus bis zum Beginn zurück.",
+        "solution": "In vier Sekunden ist die Verschiebung $\\begin{pmatrix}12\\\\-8\\end{pmatrix}$, je Sekunde $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$. Stift eins beginnt bei $S(4\\mid20)$. Die Ortsvektoren sind $\\vec x_1(t)=\\begin{pmatrix}4\\\\20\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ und $\\vec x_2(t)=\\begin{pmatrix}25\\\\6\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ für $t\\ge0$. Beide Koordinaten von $H$ stimmen beim ersten Stift für $t=9$, beim zweiten für $t=2$. Die Spur verrät die Zeit nicht.",
+        "evidenceCriteria": [
+          "Bestimme die Änderung je Sekunde und den Anfangsort jedes Stifts.",
+          "Belege die Durchgangszeiten durch die Ortsmodelle."
+        ]
+      },
+      "en": {
+        "title": "The same trace in sand",
+        "prompt": "Two styluses move uniformly in straight lines across a flat bed of sand. Coordinates are in centimetres and $t$ is the time in seconds since the start. Stylus one is at $P(13\\mid14)$ at $t=3$ and at $Q(25\\mid6)$ at $t=7$. Stylus two starts at $Q$ with the same velocity vector. Give both motion models. When does each stylus pass $H(31\\mid2)$?",
+        "hint": "Compare the displacement with the elapsed time. Work back from a reading to the start.",
+        "solution": "The displacement in four seconds is $\\begin{pmatrix}12\\\\-8\\end{pmatrix}$, so each second contributes $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$. Stylus one starts at $S(4\\mid20)$. The position vectors are $\\vec x_1(t)=\\begin{pmatrix}4\\\\20\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ and $\\vec x_2(t)=\\begin{pmatrix}25\\\\6\\end{pmatrix}+t\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ for $t\\ge0$. Both coordinates of $H$ match at $t=9$ for the first stylus and $t=2$ for the second. The trace alone does not give the time.",
+        "evidenceCriteria": [
+          "Find the change per second and the starting point for each stylus.",
+          "Use the position models to establish the passage times."
+        ]
+      }
+    },
+    {
+      "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+      "de": {
+        "title": "Welcher Sprung ist länger?",
+        "prompt": "In einem orthonormalen System sind zwei Verschiebungen $\\vec u=\\begin{pmatrix}5\\\\-2\\\\4\\end{pmatrix}$ und $\\vec v=\\begin{pmatrix}-4\\\\4\\\\4\\end{pmatrix}$ gegeben. Welche ist länger? Begründe, warum die Summe der Einträge hier für einen Vergleich ungeeignet ist.",
+        "hint": "Vergleiche zuerst die Quadrate der Längen.",
+        "solution": "$|\\vec u|=\\sqrt{25+4+16}=\\sqrt{45}$, $|\\vec v|=\\sqrt{16+16+16}=\\sqrt{48}$. Also ist der zweite Sprung länger. Die Summen sieben und vier würden die umgekehrte Reihenfolge ergeben. Negative Achsenschritte tragen ebenso zur Länge bei wie positive.",
+        "evidenceCriteria": [
+          "Berechne die Beträge mit allen drei Komponenten.",
+          "Stütze den Vergleich und den Einwand gegen die Summen an den Daten."
+        ]
+      },
+      "en": {
+        "title": "Which jump is longer?",
+        "prompt": "In an orthonormal system two displacements are $\\vec u=\\begin{pmatrix}5\\\\-2\\\\4\\end{pmatrix}$ and $\\vec v=\\begin{pmatrix}-4\\\\4\\\\4\\end{pmatrix}$. Which is longer? Explain why adding the entries is unsuitable for this comparison.",
+        "hint": "Compare the squared lengths first.",
+        "solution": "$|\\vec u|=\\sqrt{25+4+16}=\\sqrt{45}$ and $|\\vec v|=\\sqrt{16+16+16}=\\sqrt{48}$. The second jump is longer. The sums seven and four would reverse the order. A negative axis step contributes to length just as a positive one does.",
+        "evidenceCriteria": [
+          "Use all three components to calculate the magnitudes.",
+          "Use the data to support the comparison and the objection to adding entries."
+        ]
+      }
+    },
+    {
+      "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+      "de": {
+        "title": "Wie weit nach Westen?",
+        "prompt": "Auf senkrechten Achsen mit derselben Metereinteilung wächst $x$ nach Osten, $z$ nach oben. $A(8\\mid5\\mid2)$ und $P(x\\mid7\\mid6)$ liegen genau sechs Meter auseinander. Welche ersten Koordinaten sind möglich? Welche bleibt, wenn $P$ westlich von $A$ liegt? Prüfe mit dem Verbindungsvektor.\n\nIm selben System läuft ein Seil gerade von $S(40\\mid10\\mid0)$ nach $E(100\\mid100\\mid180)$. Eine Markierung sitzt $140$ Meter von $S$ entfernt am Seil. Bestimme ihren Ort.",
+        "hint": "Was ist vom Quadrat des Abstands nach Abzug der beiden bekannten Beiträge übrig? Beim Seil hilft die Frage, welcher Anteil der ganzen Länge zurückgelegt ist.",
+        "solution": "$\\overrightarrow{AP}=\\begin{pmatrix}x-8\\\\2\\\\4\\end{pmatrix}$ und $(x-8)^2=36-4-16=16$. Also $x=4$ oder $x=12$. Westlich bedeutet $x<8$, damit bleibt $x=4$. Der Pfeil $\\begin{pmatrix}-4\\\\2\\\\4\\end{pmatrix}$ hat tatsächlich den Betrag $\\sqrt{16+4+16}=6$ Meter.\n\nDas Seil hat den Verbindungsvektor $\\begin{pmatrix}60\\\\90\\\\180\\end{pmatrix}$ und die Länge $\\sqrt{3600+8100+32400}=\\sqrt{44100}=210$ Meter. Bis zur Markierung sind es $140/210=2/3$ davon. Von $S$ aus führt $\\frac23\\begin{pmatrix}60\\\\90\\\\180\\end{pmatrix}=\\begin{pmatrix}40\\\\60\\\\120\\end{pmatrix}$ zum Ort $(80\\mid70\\mid120)$.",
+        "evidenceCriteria": [
+          "Leite beide möglichen Koordinaten aus dem Abstand ab.",
+          "Nutze die Lageangabe zur Auswahl, bestätige den Abstand und setze den Anteil des Seils von $S$ aus an."
+        ]
+      },
+      "en": {
+        "title": "How far west?",
+        "prompt": "The perpendicular axes use the same metre scale, with $x$ increasing eastwards and $z$ upwards. Points $A(8\\mid5\\mid2)$ and $P(x\\mid7\\mid6)$ are exactly six metres apart. What first coordinates are possible? Which remains if $P$ is west of $A$? Check with the connecting vector.\n\nIn the same system a cable runs straight from $S(40\\mid10\\mid0)$ to $E(100\\mid100\\mid180)$. A marker sits on the cable $140$ metres from $S$. Find its position.",
+        "hint": "How much of the squared distance remains after subtracting the two known contributions? For the cable, ask what fraction of the full length has been covered.",
+        "solution": "$\\overrightarrow{AP}=\\begin{pmatrix}x-8\\\\2\\\\4\\end{pmatrix}$ and $(x-8)^2=36-4-16=16$. Hence $x=4$ or $x=12$. West means $x<8$, leaving $x=4$. The arrow $\\begin{pmatrix}-4\\\\2\\\\4\\end{pmatrix}$ does have magnitude $\\sqrt{16+4+16}=6$ metres.\n\nThe cable has connecting vector $\\begin{pmatrix}60\\\\90\\\\180\\end{pmatrix}$ and length $\\sqrt{3600+8100+32400}=\\sqrt{44100}=210$ metres. The marker is $140/210=2/3$ of the way along. From $S$, $\\frac23\\begin{pmatrix}60\\\\90\\\\180\\end{pmatrix}=\\begin{pmatrix}40\\\\60\\\\120\\end{pmatrix}$ leads to the position $(80\\mid70\\mid120)$.",
+        "evidenceCriteria": [
+          "Derive both possible coordinates from the distance.",
+          "Use the location to select one, confirm the distance and apply the fraction of the cable from $S$."
+        ]
+      }
+    }
+  ]
+}
