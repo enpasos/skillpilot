@@ -3820,7 +3820,11 @@
         "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
         "9fa41c90-055d-5ca9-9b31-876b18e274db",
         "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
-        "5c3af33f-c7e6-5292-9967-8f38ec599663"
+        "5c3af33f-c7e6-5292-9967-8f38ec599663",
+        "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+        "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+        "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+        "fbe2acd2-0182-514c-8b02-7cad1ded4be0"
       ],
       "requires": [],
       "applicability": {
@@ -109124,6 +109128,478 @@
         "solutionContent": "**A.** Lagen vorher $x$ Kilogramm im Norden, so liegen dort danach $y=(8x+2(242-x))/11=44+6x/11$. Für $0\\le x\\le242$ nimmt diese Größe jeden Wert von $44$ bis $176$ Kilogramm an, weil sie gleichmäßig ansteigt. Der Zettel erzwingt $x=(188-44)11/6=264$, also $242-264=-22$ Kilogramm im Süden. Der von null verschiedene Faktor legt den Vorgänger eindeutig fest. Eine negative Masse ist unmöglich. Die kleinste Umbuchung ist $188-176=12$ Kilogramm. Dann wird genau die erreichbare Obergrenze getroffen.\n\n**B.** Nenne die Endmassen $u,v$ und die Anfangsmassen $x,y$. Es gilt $8x+2y=11u$ und $3x+9y=11v$. Das Neunfache der ersten Gleichung minus das Doppelte der zweiten ergibt $66x=99u-22v$. Entsprechend liefert das Achtfache der zweiten minus das Dreifache der ersten $66y=-33u+88v$. Die Rückmatrix und ihre Probe sind\n\n$$\nM^{-1}=\\frac16\\begin{pmatrix}9&-2\\\\-3&8\\end{pmatrix},\\qquad M^{-1}M=\\frac1{66}\\begin{pmatrix}72-6&18-18\\\\-24+24&-6+72\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nDer Zusatz ist falsch: Etwa der Eintrag $-2/6$ in der ersten Zeile zieht beim Rückrechnen einen Beitrag der Südmasse ab. Die negativen Einträge trennen die gemischten Massen rechnerisch. Sie können keine Übergangsanteile sein.\n\n**C.** Beide Herkunftsspalten stimmen überein. Für jede Aufteilung der Gesamtmasse $242$ ergeben sich im Norden $4\\cdot242/11=88$ und im Süden $154$ Kilogramm. Alle früheren Aufteilungen\n\n$$\n\\begin{pmatrix}x\\\\242-x\\end{pmatrix}\n$$\n\nmit $0\\le x\\le242$ passen. Die Maschine bewahrt die Summe, verliert aber den Unterschied der früheren Massen. Deshalb hat sie keine Inverse. Die zusätzliche Wägung gibt $242-x=x+22$ vor. Sie legt eindeutig $110$ Kilogramm im Norden und $132$ im Süden fest.\n\n**D.** Die Probenanteile sind $21/91=3/13$ und $35/119=5/17$. Die Waagen mischen keine Massen, daher ist die Hinmatrix diagonal. Teile jede Probenmasse durch ihren Probenanteil, um die ursprüngliche Masse zu erhalten. So ergeben sich die beiden Matrizen\n\n$$\nD=\\begin{pmatrix}3/13&0\\\\0&5/17\\end{pmatrix},\\qquad D^{-1}=\\begin{pmatrix}13/3&0\\\\0&17/5\\end{pmatrix}\n$$\n\nDie Probe ist\n\n$$\nDD^{-1}=\\begin{pmatrix}(3/13)(13/3)&0\\\\0&(5/17)(17/5)\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nEin gemeinsamer Faktor reicht nicht, da die beiden Probenanteile verschieden sind.",
         "taskContentEn": "In the model no mass is lost when compost is transferred between the north and south plots. Column vectors give kilograms in the order north, south. In a transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$, and every column sums to $1$.\n\n**A.** Which masses can the machine leave in the north if it starts with $242$ kilograms in total? Under the first procedure it distributes continuously divisible masses exactly according to\n\n$$\nM=\\frac1{11}\\begin{pmatrix}8&2\\\\3&9\\end{pmatrix}\n$$\n\nCheck the entry “$188$ kilograms in the north afterwards”: what does it imply for both earlier masses, and could it be correct? What is the smallest mass that would have to be reassigned from north to south in the final log, if necessary, to make a past distribution possible?\n\n**B.** For arbitrary totals the weighing sheet must turn the two final masses back into the initial masses under the first procedure. Find its reverse matrix and use a matrix product to verify that it undoes the transfer. The sheet says “also suitable as a stochastic transition matrix”. Judge that note.\n\n**C.** A second procedure sends the same fraction $4/11$ north from either plot. After the transfer there are exactly $88$ kilograms in the north and $154$ in the south. Which earlier splits fit this result? Which one remains if a separate weighing before the transfer establishes that the south held exactly $22$ kilograms more than the north? Explain what information the machine lost.\n\n**D.** At each plot staff weigh a fixed fraction of its mass as a separate sample. During calibration $91$ kilograms in the north yielded a sample of $21$ kilograms, and $119$ kilograms in the south yielded a sample of $35$ kilograms. Develop a reverse matrix that recovers the stock on each plot before sampling from the two sample masses. Check it by a matrix product. Would a single common reverse factor work for both scales?\n\nExplain your answers. You may submit everything as text. Each part is worth $3$ marks. The pass mark is $10$ out of $12$.",
         "solutionContentEn": "**A.** If the north held $x$ kilograms beforehand, afterwards it holds $y=(8x+2(242-x))/11=44+6x/11$. For $0\\le x\\le242$ this takes every value from $44$ to $176$ kilograms because it increases at a constant rate. The entry forces $x=(188-44)11/6=264$ and therefore $242-264=-22$ kilograms in the south. The nonzero coefficient fixes a unique predecessor. A negative mass is impossible. The smallest reassignment is $188-176=12$ kilograms, which brings the reading exactly to the reachable upper bound.\n\n**B.** Write $u,v$ for the final masses and $x,y$ for the initial masses. Then $8x+2y=11u$ and $3x+9y=11v$. Nine times the first equation minus twice the second gives $66x=99u-22v$. Similarly, eight times the second minus three times the first gives $66y=-33u+88v$. The reverse matrix and its check are\n\n$$\nM^{-1}=\\frac16\\begin{pmatrix}9&-2\\\\-3&8\\end{pmatrix},\\qquad M^{-1}M=\\frac1{66}\\begin{pmatrix}72-6&18-18\\\\-24+24&-6+72\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nThe note is wrong: for instance, the entry $-2/6$ in the first row subtracts a contribution from the southern mass. The negative entries mathematically separate the mixed masses. They cannot be transition fractions.\n\n**C.** The source columns are identical. Every split of the total mass $242$ gives $4\\cdot242/11=88$ kilograms in the north and $154$ in the south. All previous splits\n\n$$\n\\begin{pmatrix}x\\\\242-x\\end{pmatrix}\n$$\n\nwith $0\\le x\\le242$ fit. The machine retains the total but loses the previous difference between the masses and therefore has no inverse. The separate weighing requires $242-x=x+22$. It uniquely fixes $110$ kilograms in the north and $132$ in the south.\n\n**D.** The sampling fractions are $21/91=3/13$ and $35/119=5/17$. The scales do not mix the masses, so the forward matrix is diagonal. Divide each sample mass by its own sampling fraction to recover the original mass. The two matrices are\n\n$$\nD=\\begin{pmatrix}3/13&0\\\\0&5/17\\end{pmatrix},\\qquad D^{-1}=\\begin{pmatrix}13/3&0\\\\0&17/5\\end{pmatrix}\n$$\n\nThe check is\n\n$$\nDD^{-1}=\\begin{pmatrix}(3/13)(13/3)&0\\\\0&(5/17)(17/5)\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nA common factor would not work because the sampling fractions differ."
+      },
+      "phase": "Q1"
+    },
+    {
+      "id": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+      "shortKey": "assess_solo_and_duet",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du prüfst die Auswahlregeln für Lieder und rekonstruierst eine fehlende Wahrscheinlichkeit im Programm eines Gesangsabends.",
+      "descriptionEn": "You check the selection rules for songs and recover a missing probability in the programme for a singing evening.",
+      "requires": [
+        "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+        "efc3506a-5f35-4d77-9498-d70a091a470b"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K2.2",
+          "K4.1",
+          "K4.2",
+          "K5.1"
+        ],
+        "guidingIdeas": [
+          "L5"
+        ],
+        "phase": "Q1",
+        "area": "Probability",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_SOLO_AND_DUET"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/solo-and-duet-20261223-v1/author-assessment.json",
+      "title": "Solo oder Duett?",
+      "titleEn": "Solo or duet?",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+          "efc3506a-5f35-4d77-9498-d70a091a470b"
+        ],
+        "coveredStrands": [
+          "L5"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Aus den überlappenden Listen die Endsololiste mit beiden Arten von Endsolo rekonstruieren und ihr zugrunde liegendes Oder vom exklusiven Oder und vom Gegenereignis unterscheiden. Wer „mindestens eines“ exklusiv liest oder „höchstens eines“ mit „keines“ gleichsetzt, kann die Einordnung nicht belegen. Detail: Die Titel der rekonstruierten Listen vollständig übertragen. Jeder belegte Kern zählt $2{,}5$ Punkte, das erfragte Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm fachlich, gibt es für den Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen-, Schreib- und Rundungsfehler lassen den belegten Kern bestehen. Ein Folgefehler zählt nur dort, wo er entsteht.",
+              "descriptionEn": "Essential: Recover the closing-solo list including both types of ending solo, distinguishing the inclusive union from exclusive or and from the complement of the at-least-one list. Treating “at least one” as exclusive or “at most one” as none contradicts the classification. Detail: Transcribe all titles in the reconstructed lists. Award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the requested detail. Award zero for the step if the essential reasoning is absent or contradicted. Accept equivalent evidence anywhere in the answer and other correct methods for full credit. Minor arithmetic, notation and rounding slips preserve credit for demonstrated reasoning. Count a carried error only where it arose."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Das Programm in einem nach Vorgeschichte verzweigten Baum darstellen und daraus den Besetzungswechsel als Summe der beiden disjunkten Pfadprodukte herleiten. Eine bloße Endzahl belegt die Struktur nicht. Detail: Den Anteil der Wechsel ausrechnen.",
+              "descriptionEn": "Essential: Represent the programme by a tree whose branches depend on the opening, and derive the chance of a change by summing the two disjoint path products. An isolated result does not demonstrate the structure. Detail: Evaluate the probability of a change."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Die unbekannte Astwahrscheinlichkeit aus dem geänderten Gesamtanteil rekonstruieren. Den Restanteil aller Lieder ungeprüft an den Ast zu schreiben verwechselt Pfad und Ast. Detail: Den rekonstruierten Wert am Gesamtanteil prüfen.",
+              "descriptionEn": "Essential: Recover the unknown branch probability from the new overall share. Placing the residual share of all songs on the branch confuses a path with a branch. Detail: Check the recovered value against the total."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Das gezählte Ereignis aus den Pfaden deuten und für die Überschrift die fehlende Möglichkeit unter beiden Ziehregeln berücksichtigen. Wer zwei Soli ausschließt oder den zweiten Bestand in beiden Regeln gleich behandelt, verfehlt diese Deutung. Detail: Die berichtigten Wahrscheinlichkeiten ausrechnen.",
+              "descriptionEn": "Essential: Interpret the event counted by the paths and account for the missing possibility under both drawing rules. Excluding two solos or using the same second-draw stock under both rules contradicts that interpretation. Detail: Evaluate both corrected probabilities."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/solo-and-duet-20261223-v1/author-assessment.json",
+        "taskContent": "Die Redaktion betrachtet nur Anfang und Ende eines Lieds, jeweils ein Solo oder ein Duett. Sie erfasst die Ereignisse $A$ für „beginnt mit Solo“ und $B$ für „endet mit Solo“.\n\n**A.** Welche Titel gehören auf die verlorene Liste „endet mit Solo“? Im Heft stehen $C,D,F,H,J,K,L,M,N$. Erhalten sind drei Listen: Anfangssolo $A=\\{C,D,H,J\\}$, mindestens ein Solo $U=\\{C,D,F,H,J,L\\}$ und genau ein Solo $X=\\{C,F,L\\}$. Rekonstruiere die Endsololiste als Mengenausdruck und mit Titeln. Gib auch das Gegenereignis zu „mindestens ein Solo“ als Ausdruck und mit Titeln an. Prüfe an einem Titel, ob die Überschrift „höchstens ein Solo“ dafür passt.\n\n**B.** Für neue Lieder wird die Besetzung ausgelost. Mit Wahrscheinlichkeit $13/19$ beginnt ein Solo. Nach einem Anfangssolo endet das Lied mit Wahrscheinlichkeit $4/13$ im Duett. Nach einem Anfangsduett endet es mit Wahrscheinlichkeit $5/12$ im Solo. Beschreibe den vollständig beschrifteten Baum. Wie wahrscheinlich ist ein Wechsel der Besetzung? Begründe die Rechnung.\n\n**C.** Für eine zweite Fassung ändert sich nur die Verteilung der Enden hinter einem Anfangsduett. Nun haben $15/38$ aller Lieder einen Wechsel. Wie wahrscheinlich ist jetzt ein Schlusssolo nach einem Anfangsduett? Zeige, wie sich dieser Wert aus dem neuen Programm ergibt, und prüfe ihn.\n\n**D.** Für zwei Zugaben zieht man nacheinander je ein Los aus einer Schale mit $17$ Solo- und $14$ Duettlosen. Jedes verbliebene Los ist gleich wahrscheinlich. Auf dem Plan steht $2\\cdot(17/31)\\cdot(14/30)$ für „mindestens eine Solozugabe“. Welche Ziehregel und welches Ereignis beschreibt die Rechnung tatsächlich? Berichtige die Rechnung für die Überschrift unter dieser Ziehregel. Wie müsste sich die berichtigte Rechnung ändern, wenn jedes Los sofort zurückgelegt und neu gemischt würde?",
+        "solutionContent": "**A.** Die Liste für mindestens ein Solo umfasst auch die Lieder mit beiden Soli. Nach Abzug der Lieder mit genau einem Solo bleiben die Doppelsoli $U\\setminus X=\\{D,H,J\\}$. Nur am Ende ein Solo haben $X\\setminus A=\\{F,L\\}$. Zusammen ist die Endsololiste also $B=(U\\setminus X)\\cup(X\\setminus A)=\\{D,F,H,J,L\\}$. Kein Solo haben $\\overline U=\\overline{A\\cup B}=\\overline A\\cap\\overline B=\\{K,M,N\\}$. Der Titel $C$ hat ein Anfangssolo. Er passt zu „höchstens ein Solo“, gehört aber nicht zum Gegenereignis.\n\n**B.** Mit $S$ für Solo und $D$ für Duett verzweigt der Start nach $S,D$ mit $(13/19,6/19)$. In derselben Reihenfolge folgen hinter Solo $(9/13,4/13)$ und hinter Duett $(5/12,7/12)$. Ein Wechsel folgt genau einem von zwei getrennten Pfaden. Die Endanteile sind Anteile der jeweiligen Anfangsgruppe, daher ergibt sich $(13/19)(4/13)+(6/19)(5/12)=13/38$.\n\n**C.** Der unveränderte Pfad vom Solo zum Duett trägt $4/19$ bei. Für den Wechsel vom Duett zum Solo bleiben $15/38-4/19=7/38$. Dieser Anteil kommt aus der Gruppe mit Anfangsduett, also ist der gesuchte Ast $(7/38)/(6/19)=7/12$. Die Probe ergibt $4/19+(6/19)(7/12)=15/38$.\n\n**D.** Der Nenner $30$ bedeutet Ziehen ohne Zurücklegen. Der Ausdruck zählt je ein Solo und ein Duett, denn der umgekehrte Pfad hat denselben Wert: $(14/31)(17/30)=(17/31)(14/30)$. Zur Überschrift gehören auch zwei Soli. Über das Gegenereignis erhält man $1-(14/31)(13/30)=374/465$. Mit Zurücklegen gibt es wieder alle Duettlose, daher $1-(14/31)^2=765/961$.",
+        "taskContentEn": "The editors consider only the opening and closing of a song, each either a solo or a duet. They use the events $A$ for “opens with a solo” and $B$ for “closes with a solo”.\n\n**A.** Which titles belong on the missing “ends with a solo” list? The booklet contains $C,D,F,H,J,K,L,M,N$. Three lists survive: opening solo $A=\\{C,D,H,J\\}$, at least one solo $U=\\{C,D,F,H,J,L\\}$ and exactly one solo $X=\\{C,F,L\\}$. Recover the closing-solo list as a set expression and as titles. Also give the complement of “at least one solo” as an expression and as titles. Use a title to test whether “at most one solo” would be an accurate heading for that complement.\n\n**B.** The opening and closing line-ups of new songs are drawn at random. An opening solo has probability $13/19$. After an opening solo the song ends in a duet with probability $4/13$. After an opening duet it ends in a solo with probability $5/12$. Describe the fully labelled tree. How likely is a change of line-up? Justify your calculation.\n\n**C.** For a second version only the distribution of endings after an opening duet changes. Now $15/38$ of all songs have a change of line-up. How likely is a closing solo after an opening duet in this version? Derive the value from the new programme and check it.\n\n**D.** For two encores, tickets are drawn in succession from a bowl with $17$ solo and $14$ duet tickets. Each remaining ticket is equally likely. The programme lists $2\\cdot(17/31)\\cdot(14/30)$ for “at least one solo encore”. What drawing rule and event does the calculation actually describe? Correct it for the heading under that drawing rule. How would the corrected calculation change if each ticket were immediately replaced and the bowl mixed again?",
+        "solutionContentEn": "**A.** The at-least-one list also includes songs with solos at both ends. Removing songs with exactly one solo leaves the double solos $U\\setminus X=\\{D,H,J\\}$. The closing-only solos are $X\\setminus A=\\{F,L\\}$. Together these give the closing-solo list $B=(U\\setminus X)\\cup(X\\setminus A)=\\{D,F,H,J,L\\}$. The songs with no solos are $\\overline U=\\overline{A\\cup B}=\\overline A\\cap\\overline B=\\{K,M,N\\}$. Title $C$ has an opening solo. It qualifies for “at most one solo” but does not belong to the complement.\n\n**B.** Write $S$ for solo and $D$ for duet. The root branches to $S,D$ with probabilities $(13/19,6/19)$. In the same order the branches after solo have probabilities $(9/13,4/13)$ and those after duet $(5/12,7/12)$. A change occurs on exactly one of two disjoint paths. Each ending takes a share of its opening group, giving $(13/19)(4/13)+(6/19)(5/12)=13/38$.\n\n**C.** The unchanged solo-to-duet path contributes $4/19$. The share left for duet-to-solo is $15/38-4/19=7/38$. It comes from the opening-duet group, so the required branch has probability $(7/38)/(6/19)=7/12$. Substitution gives $4/19+(6/19)(7/12)=15/38$.\n\n**D.** The denominator $30$ implies sampling without replacement. The expression counts one solo and one duet because the reverse path has the same value: $(14/31)(17/30)=(17/31)(14/30)$. Two solos also qualify for the heading. Using the complement gives $1-(14/31)(13/30)=374/465$. With replacement all duet tickets are available again, so the answer becomes $1-(14/31)^2=765/961$."
+      },
+      "phase": "Q1"
+    },
+    {
+      "id": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+      "shortKey": "assess_flowering_in_shade",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du wertest eine Pflanzenzählung aus und ergänzt eine zweite Zählung so, dass zwei Merkmale unabhängig sind.",
+      "descriptionEn": "You analyse a plant survey and complete a second count so that two features are independent.",
+      "requires": [
+        "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+        "dabff49b-d40a-4c81-a584-21408b2d4219"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.4",
+          "K2.2",
+          "K3.3",
+          "K4.2"
+        ],
+        "guidingIdeas": [
+          "L5"
+        ],
+        "phase": "Q1",
+        "area": "Probability",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_FLOWERING_IN_SHADE"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/flowering-in-shade-20261223-v1/author-assessment.json",
+      "title": "Blühen im Schatten",
+      "titleEn": "Flowers in the shade",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "508292f2-671b-4fd3-acbf-53d705e44693",
+          "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+          "c2831918-26f1-421e-90fb-ce707689594e",
+          "dabff49b-d40a-4c81-a584-21408b2d4219"
+        ],
+        "coveredStrands": [
+          "L5"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Aus der Schattenquote und den überlappenden Listen die Vierfeldertafel rekonstruieren und ihr die bedingte Blühwahrscheinlichkeit in der Sonne entnehmen. Wer doppelt erfasste Pflanzen zweimal als verschiedene Pflanzen zählt, verfehlt die Rekonstruktion. Detail: Alle Randsummen eintragen. Jeder belegte Kern zählt $2{,}5$ Punkte, das erfragte Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm fachlich, gibt es für den Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen-, Schreib- und Rundungsfehler lassen den belegten Kern bestehen. Ein Folgefehler zählt nur dort, wo er entsteht.",
+              "descriptionEn": "Essential: Reconstruct the table from the shade fraction and overlapping lists and obtain the conditional flowering probability in sun. Counting shared entries as distinct plants contradicts the reconstruction. Detail: Enter all marginal totals. Award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the requested detail. Award zero for the step if the essential reasoning is absent or contradicted. Accept equivalent evidence anywhere in the answer and other correct methods for full credit. Minor arithmetic, notation and rounding slips preserve credit for demonstrated reasoning. Count a carried error only where it arose."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Den Vergleich des Schildes mit dem Anteil in der bedingten Gruppe und dem Gesamtanteil entscheiden und die Reichweite dieses Vergleichs beachten. Wer die größere Anzahl als höhere Chance oder als Nachweis einer Ursache liest, verfehlt die Aussage der Daten. Detail: Die zutreffende Aussage über die absoluten Anzahlen ausdrücklich bestätigen.",
+              "descriptionEn": "Essential: Judge the sign using the rate in the conditioned group and the overall rate, respecting what that comparison supports. Reading a larger count as a higher chance or as proof of causation misinterprets the data. Detail: Explicitly confirm the valid comparison of absolute counts."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Den Baum mit Blüte an erster Stelle aus der Zählung gewinnen und daraus die Verwechslung der beiden bedingten Anteile gegenüber dem gemeinsamen Anteil aufklären. Die Richtung der Bedingung darf nicht vertauscht bleiben. Detail: Die zugehörigen Gegenäste vollständig beschriften.",
+              "descriptionEn": "Essential: Rebuild the tree with flowering first and use it to explain the headline's reversal, distinguishing both conditional shares from the joint share. Leaving the condition reversed contradicts the interpretation. Detail: Label the complementary branches completely."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Den fehlenden Eintrag durch einen begründeten Unabhängigkeitsvergleich eindeutig bestimmen. Wer Unabhängigkeit mit Unvereinbarkeit gleichsetzt, widerspricht dem Vergleich an dieser Liste. Detail: Den Beleg für das gemeinsame Auftreten in der fertigen Liste beziffern.",
+              "descriptionEn": "Essential: Determine the unique missing count using a justified independence comparison. Equating independence with mutual exclusivity contradicts that comparison on this list. Detail: Give the count witnessing joint occurrence in the completed list."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/flowering-in-shade-20261223-v1/author-assessment.json",
+        "taskContent": "Ein Schulgarten hat jede seiner Pflanzen am selben Tag genau einmal erfasst. Eine Pflanze wird aus dieser Liste gleichwahrscheinlich ausgewählt.\n\n**A.** Wie sieht die vollständige Vierfeldertafel für diese Zählung aus? Von $312$ Pflanzen stehen drei Viertel im Schatten, die übrigen in der Sonne. Zwei Listen nennen alle Schattenpflanzen beziehungsweise alle blühenden Pflanzen. Zusammen erfassen sie $286$ verschiedene Pflanzen. Auf der Blühliste stehen $169$ Pflanzen. Gib auch die Zeilen- und Spaltensummen an. Wie groß ist die Wahrscheinlichkeit, dass eine Sonnenpflanze blüht?\n\n**B.** Ein Schild behauptet: „Im Schatten blühen mehr Pflanzen als in der Sonne. Wer eine Schattenpflanze zieht, erwischt deshalb häufiger eine blühende Pflanze als beim Ziehen aus dem ganzen Garten. Der Schatten fördert also die Blüte.“ Prüfe die Anzahl, den Vergleich und den Schluss auf eine Ursache anhand der Zählung.\n\n**C.** Eine Schlagzeile lautet: „Die Hälfte der blühenden Pflanzen steht im Schatten.“ Beschreibe für die Redaktion den vollständigen Baum, der zuerst nach Blüte trennt. Erkläre in Sätzen, welchen Anteil die Schlagzeile meint, welchen sie stattdessen nennt und wie groß der gemeinsame Anteil an der gesamten Liste ist.\n\n**D.** In einem anderen Garten stehen im Schatten $51$ blühende und $34$ nicht blühende Pflanzen. In der Sonne stehen $68$ nicht blühende Pflanzen. Der Eintrag „blühend in der Sonne“ ist unlesbar. Wie muss er lauten, damit Schatten und Blüte beim gleichwahrscheinlichen Ziehen aus dieser Liste exakt unabhängig sind? Begründe die Eindeutigkeit. Zeige an der fertigen Liste, ob unabhängig hier auch unvereinbar heißen kann.",
+        "solutionContent": "**A.** Im Schatten stehen $312\\cdot3/4=234$ Pflanzen, die Blühliste enthält weitere Einträge derselben Pflanzen. Beim Addieren der Listenlängen zählt jede Pflanze auf beiden Listen doppelt. Also blühen im Schatten $234+169-286=117$ Pflanzen. Spalten blüht, blüht nicht, gesamt: Schatten $(117,117,234)$, Sonne $(52,26,78)$, insgesamt $(169,143,312)$. Unter den Sonnenpflanzen ist die Wahrscheinlichkeit $52/78=2/3$.\n\n**B.** Die Anzahlen erfüllen $117>52$. Der Blühanteil im Schatten ist aber $117/234=1/2$, im ganzen Garten $169/312=13/24$. Eine zufällige Schattenpflanze blüht hier seltener. In der Schattenzeile stehen schlicht mehr Pflanzen. Die Zählung vergleicht Gruppen und isoliert keine Ursache.\n\n**C.** Zuerst blüht mit $169/312$ oder blüht nicht mit $143/312$. Dahinter verzweigt der Baum jeweils zu Schatten und Sonne: bei Blüte $(117/169,52/169)$, sonst $(117/143,26/143)$. Unter den blühenden Pflanzen stehen $117/169=9/13$ im Schatten. Die Hälfte ist der Anteil der Blühenden unter den Schattenpflanzen. Unter allen Pflanzen blühen $117/312=3/8$ und stehen zugleich im Schatten.\n\n**D.** Im Schatten blühen $51/(51+34)=3/5$. Bei Unabhängigkeit muss derselbe Anteil auch in der Sonne gelten: Wenn der Gesamtanteil und der Schattenanteil gleich sind, bleibt beim Abziehen der Schattenzeile derselbe Anteil in der Sonnenzeile. Zu drei blühenden gehören dort zwei nicht blühende. Also erzwingt die feste Anzahl $68$ genau $68\\cdot3/2=102$ blühende Pflanzen in der Sonne. Insgesamt blühen $153/255=3/5$. Die $51$ blühenden Schattenpflanzen belegen, dass die unabhängigen Ereignisse zusammen eintreten können.",
+        "taskContentEn": "A school garden recorded every plant exactly once on the same day. One plant is selected uniformly at random from the list.\n\n**A.** What is the complete two-way table for this survey? Of $312$ plants, three quarters are in shade and the rest in sun. Two lists record all the shaded plants and all the flowering plants respectively. Between them they cover $286$ distinct plants. The flowering list has $169$ entries. Include the row and column totals. What is the probability that a sun-grown plant is flowering?\n\n**B.** A sign claims: “More plants are flowering in shade than in sun. So if you pick a shaded plant, you are more likely to get one in bloom than if you pick from the whole garden. Shade therefore promotes flowering.” Check the count, the comparison and the causal claim against the survey.\n\n**C.** A headline reads: “Half of the flowering plants are in shade.” Describe the complete tree that splits first by flowering status. Explain in sentences which proportion the headline is about, which one its number actually gives, and what the joint share of the entire list is.\n\n**D.** In another garden the shaded group has $51$ flowering and $34$ non-flowering plants. In sun there are $68$ non-flowering plants. The entry for flowering plants in sun is unreadable. Recover it so that shade and flowering are exactly independent when choosing uniformly from this list. Justify uniqueness. Use the completed list to decide whether independent can mean mutually exclusive here.",
+        "solutionContentEn": "**A.** The shaded group contains $312\\cdot3/4=234$ plants, and some of these also occur on the flowering list. Adding the two list sizes counts every plant on both lists twice. Thus $234+169-286=117$ shaded plants are flowering. With columns flowering, not flowering and total, the shade row is $(117,117,234)$, the sun row $(52,26,78)$ and the totals row $(169,143,312)$. Among plants in sun the probability is $52/78=2/3$.\n\n**B.** The counts satisfy $117>52$. The flowering fraction in shade is $117/234=1/2$, while the fraction across the garden is $169/312=13/24$. A randomly chosen shaded plant is less likely to be flowering in this survey. The shaded group simply contains more plants. The survey compares groups and does not isolate a cause.\n\n**C.** The first split is flowering with $169/312$ or not flowering with $143/312$. Both then branch to shade and sun: $(117/169,52/169)$ after flowering and $(117/143,26/143)$ otherwise. Among flowering plants, $117/169=9/13$ are in shade. One half is the fraction flowering among shaded plants. Among all plants, $117/312=3/8$ are both flowering and in shade.\n\n**D.** In shade the flowering fraction is $51/(51+34)=3/5$. Independence requires the same fraction in sun: if the overall and shade fractions agree, subtracting the shade row leaves that fraction in the sun row too. Every three flowering plants there correspond to two non-flowering plants. The fixed count $68$ therefore forces exactly $68\\cdot3/2=102$ flowering plants in sun. The overall flowering fraction is $153/255=3/5$. The $51$ flowering plants in shade show that these independent events can occur together."
+      },
+      "phase": "Q1"
+    },
+    {
+      "id": "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
+      "shortKey": "assess_climbing_hold_sets",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du prüfst die Anzahlen für eine Kletterwand, erschließt einen unbekannten Vorrat und vergleichst die möglichen Griffsätze für eine Route.",
+      "descriptionEn": "You check counts for a climbing wall, recover the size of a stock of holds and compare the possible sets of holds for a route.",
+      "requires": [
+        "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+        "1b67aeb4-2a55-531f-94da-283b4e3df5f1"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K2.2",
+          "K3.3"
+        ],
+        "guidingIdeas": [
+          "L5"
+        ],
+        "phase": "Q1",
+        "area": "Probability",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_CLIMBING_HOLD_SETS"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/climbing-hold-sets-20261223-v1/author-assessment.json",
+      "title": "Welche Griffe zählen?",
+      "titleEn": "Which holds count?",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "122ab909-04ed-572b-a499-754f3bcc8ef0",
+          "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+          "70efdec0-110c-5564-849b-bc05cfff0f6a",
+          "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+          "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+          "1b67aeb4-2a55-531f-94da-283b4e3df5f1"
+        ],
+        "coveredStrands": [
+          "L5"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 15,
+          "passingPoints": 12.5,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Die verschiedenen Rollen erhalten und beide Anzahlen aus den zulässigen Fortsetzungen herleiten. Ein ungeordnetes Paar verliert die Richtung, das Streichen gleicher Griffe auch beim freien Klettern verliert zulässige Besetzungen. Detail: Die Differenz der Anzahlen angeben. Jeder belegte Kern zählt $2{,}5$ Punkte, das erfragte Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm fachlich, gibt es für den Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen-, Schreib- und Rundungsfehler lassen den belegten Kern bestehen. Ein Folgefehler zählt nur dort, wo er entsteht.",
+              "descriptionEn": "Essential: Preserve the distinct roles and derive both counts from the allowed continuations. An unordered pair loses direction, and ruling out repeats during practice loses allowed assignments. Detail: State the difference between the counts. Award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the requested detail. Award zero for the step if the essential reasoning is absent or contradicted. Accept equivalent evidence anywhere in the answer and other correct methods for full credit. Minor arithmetic, notation and rounding slips preserve credit for demonstrated reasoning. Count a carried error only where it arose."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die Zahl der eingeschränkten Permutationen aus der Zahl aller Anordnungen und der Auswirkung der Vorgabe begründen. Ein unbegründetes Halbieren oder ein Zählen nur der beiden markierten Griffe trägt den Kern nicht. Detail: Den Zahlenwert ausrechnen.",
+              "descriptionEn": "Essential: Justify the restricted permutation count using the full set of orderings and the effect of the rule. Halving without justification or counting only the marked holds does not establish it. Detail: Evaluate the numerical count."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Die Mehrfachzählung für die ungeordnete Pflichtauswahl über die Anordnungen der gewählten Griffe begründen und durch tatsächliches Aufzählen kontrollieren. Die ausgeschriebene Rechnung ist der Fakultätenschreibweise gleichwertig. Listen verschiedener Reihenfolge als verschiedene Sätze anzuerkennen widerspricht dieser Kontrolle. Detail: Alle Kennungen der kontrollierten Sätze fehlerfrei übertragen.",
+              "descriptionEn": "Essential: Justify the multiplicity of the constrained unordered selection from the orderings of the chosen holds and check it by actual enumeration. An expanded calculation is equivalent to factorial notation. Accepting reordered lists as different sets contradicts that check. Detail: Transcribe the identifiers of the checked sets accurately."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Die Auswahlen in beiden Richtungen als Binomialkoeffizienten ausdrücken und die Zuordnung zu den weggelassenen Paaren zum Rekonstruieren des Vorrats nutzen. Die Schreibweise als Bruch zu lesen oder bloß eine passende Zahl zu nennen, erklärt die beiden Etiketten nicht. Detail: Die Anzahl für genau einen weggelassenen Griff angeben.",
+              "descriptionEn": "Essential: Express the selections in both directions as binomial coefficients and use the correspondence with omitted pairs to recover the stock size. Reading the notation as a fraction or merely naming a possible number does not explain the two labels. Detail: Give the count when exactly one hold is left out."
+            },
+            {
+              "id": "E",
+              "points": 3,
+              "description": "Kern: Die Montagewahrscheinlichkeit als Anteil passender ungeordneter Auswahlen aus zwei Gruppen herleiten, direkt oder über das Gegenereignis. Ein einziger fester Mischanteil erfasst nicht alle erlaubten Sätze. Detail: Die Anzahl der nicht montierten Sätze angeben.",
+              "descriptionEn": "Essential: Derive the installation probability as the share of qualifying unordered selections from two groups, directly or by the complement. One fixed split between surfaces does not cover every allowed set. Detail: State the number of rejected sets."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/climbing-hold-sets-20261223-v1/author-assessment.json",
+        "taskContent": "In einer Kletterhalle trägt jeder Griff eine eigene Kennung. Für die neuen Routen hält das Team fest, was ausgewählt wird und wann die Reihenfolge zählt.\n\n**A.** Reicht ein ungeordnetes Paar, um Start und Ziel einer Route festzuhalten? Für die Übungswand gibt es $18$ mögliche Startgriffe. Dieselben Griffe sind auch als Ziel zugelassen. Beim freien Klettern darf das Ziel auch der Start sein, beim Wettkampf muss es ein anderer Griff sein. Begründe deine Antwort. Bestimme für beide Regeln die Anzahl und ihre Differenz.\n\n**B.** Neun verschiedene Griffe sollen zur Kontrolle in eine Reihe gelegt werden. Zwei verschiedene Griffe sind markiert. Der Griff mit dem Riss muss irgendwo vor dem mit dem Farbfleck liegen. Wie viele Reihen bleiben? Begründe, welchen Anteil aller Anordnungen die Vorgabe zulässt, und gib den Zahlenwert an.\n\n**C.** Für einen Versuch wählt das Team drei Griffe aus den fünf Kennungen $H,J,K,L,M$. Der Griff $H$ muss dabei sein. Eine Liste führt jede zulässige Reihenfolge der drei gewählten Griffe einzeln. Wie viele verschiedene Griffsätze stecken darin? Begründe die Zahl anhand der Liste und kontrolliere sie, indem du alle verschiedenen Sätze angibst.\n\n**D.** In einer anderen Kiste ist die Zahl der Griffe unlesbar. Lässt das Team jeweils genau zwei verschiedene Griffe in der Kiste, gibt es $253$ mögliche Sätze für die Wand. Beschrifte das Fach in der Schreibweise „n über k“ zweimal, einmal aus Sicht der Wand, einmal aus Sicht der Kiste. Erkläre, weshalb beide Beschriftungen dieselbe Zahl meinen, und erschließe daraus die Größe des Vorrats. Wie viele Wandsätze gäbe es, falls nur ein Griff in der Kiste bliebe?\n\n**E.** Zum Schluss werden aus sieben gerippten und neun glatten Griffen vier verschiedene Griffe für einen Wandsatz ausgelost. Alle Viererauswahlen sind gleich wahrscheinlich. Ein Wandsatz wird nur montiert, wenn er beide Oberflächen enthält. Wie wahrscheinlich ist eine Montage? Begründe, weshalb deine Zählung jeden zulässigen Satz genau einmal erfasst, und gib die Zahl der nicht montierten Sätze an.",
+        "solutionContent": "**A.** Anfang und Ende haben verschiedene Rollen. Vertauschen verschiedener Griffe ergibt eine andere Besetzung. Für jeden Start gibt es beim freien Klettern $18$ und beim Wettkampf $17$ Ziele. Die Produkte liefern $18\\cdot18=324$ und $18\\cdot17=306$. Die Differenz $324-306=18$ besteht aus genau einem gleichen Start-Ziel-Paar je Griff.\n\n**B.** Alle neun Griffe lassen sich auf $9!$ Arten anordnen. Vertauscht man nur die beiden markierten Griffe, entsteht zu jeder erlaubten Reihe genau eine verbotene. Derselbe Tausch führt zurück. Die Hälfte bleibt, also $9!/2=181440$.\n\n**C.** Für den Pflichtgriff gibt es drei Plätze und für die übrigen Plätze $4\\cdot3$ Besetzungen. Es gibt also $3\\cdot4\\cdot3=36$ Listen. Auch der Pflichtgriff darf in einer Liste wandern: Jeder Satz erzeugt genau $3!$ Reihenfolgen. Es bleiben $36/3!=6$ Sätze. Vollständig sind das $HJK,HJL,HJM,HKL,HKM,HLM$. Gleichwertig: Den Pflichtgriff festhalten und nur die beiden anderen zählen, also $4!/(2!\\,2!)=6$.\n\n**D.** Mit $n$ für den Vorrat lauten die Beschriftungen $\\binom{n}{n-2}$ und $\\binom n2$. Zu jedem Wandsatz gehört genau sein fehlendes Paar und umgekehrt. Also gilt $n(n-1)/2=253$. Zwei aufeinanderfolgende Faktoren von $506$ sind $23\\cdot22=506$. Mit wachsendem Vorrat kommen stets neue Paare hinzu. Nur $n=23$ passt. Bleibt ein Griff übrig, gibt es $\\binom{23}{22}=23$ Wandsätze.\n\n**E.** Alle $\\binom{16}{4}=1820$ Sätze sind gleich wahrscheinlich. Nicht montiert werden genau die rein gerippten und die rein glatten Sätze. Diese Gruppen überschneiden sich nicht. Es entfallen $\\binom74+\\binom94=35+126=161$ Sätze. Jeder andere Satz enthält beide Oberflächen und zählt einmal. Die Montagewahrscheinlichkeit beträgt $1-161/1820=237/260$.",
+        "taskContentEn": "At a climbing gym each hold has its own identifier. The team records what to choose for its new routes and when order matters.\n\n**A.** Does an unordered pair specify the start and finish of a route? There are $18$ possible starting holds on the practice wall. The same holds are eligible as finishes. During practice the finish may also be the start, while in a competition the finish must be a different hold. Explain your answer. Find the count under each rule and the difference between the counts.\n\n**B.** Nine different holds must be laid out in a row for inspection. There is just one restriction: two different holds are marked, and the cracked hold must be somewhere before the paint-stained hold. How many rows are allowed? Justify which fraction of all orderings satisfies the rule and give the numerical count.\n\n**C.** For a trial the team chooses three holds from the five identifiers $H,J,K,L,M$. Hold $H$ must be included. A list records every allowed order of the three chosen holds separately. How many different sets does it contain? Use the order list to justify your count and check it by giving all the different sets.\n\n**D.** The number of holds in another crate is unreadable. Leaving exactly two different holds in the crate gives $253$ possible sets for the wall. Write two labels for the shelf in “n choose k” notation, one from the viewpoint of the wall and one from that of the crate. Explain why the two labels count the same possibilities and use them to recover the stock size. How many wall sets would there be if only one hold remained in the crate?\n\n**E.** Finally four different holds for a wall set are drawn from seven ridged and nine smooth holds. Every four-hold set is equally likely. A set is installed only if it includes both surfaces. How likely is installation? Explain why your count includes each eligible set exactly once and state how many sets would be rejected.",
+        "solutionContentEn": "**A.** Start and finish have distinct roles. Swapping different holds changes the assignment. Each start has $18$ possible finishes during practice and $17$ in competition. The products give $18\\cdot18=324$ and $18\\cdot17=306$. The difference $324-306=18$ counts one repeated start-finish pair per hold.\n\n**B.** All nine holds can be ordered in $9!$ ways. Swapping only the two marked holds pairs each allowed row with exactly one forbidden row. Swapping again takes it back. Half the rows remain, giving $9!/2=181440$.\n\n**C.** The compulsory hold can go in any of three positions, and the other positions have $4\\cdot3$ assignments. This gives $3\\cdot4\\cdot3=36$ lists. Even the compulsory hold can move within a list, so each set gives exactly $3!$ orders. That leaves $36/3!=6$ sets. The complete list is $HJK,HJL,HJM,HKL,HKM,HLM$. Equivalently, set the compulsory hold aside and count only the other two, giving $4!/(2!\\,2!)=6$.\n\n**D.** With $n$ for the stock size, the labels are $\\binom{n}{n-2}$ and $\\binom n2$. Each wall set corresponds to exactly its omitted pair and vice versa. Hence $n(n-1)/2=253$. Two consecutive factors of $506$ are $23\\cdot22=506$. Increasing the stock always adds new pairs, so only $n=23$ fits. Leaving one hold gives $\\binom{23}{22}=23$ wall sets.\n\n**E.** All $\\binom{16}{4}=1820$ sets are equally likely. Exactly the all-ridged sets and the all-smooth sets are rejected, and these groups do not overlap. This rules out $\\binom74+\\binom94=35+126=161$ sets. Every other set contains both surfaces and occurs once. The installation probability is $1-161/1820=237/260$."
+      },
+      "phase": "Q1"
+    },
+    {
+      "id": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+      "shortKey": "assess_return_to_the_start",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du führst eine Simulation aus, prüfst eine Zufallsregel und erschließt aus der Anzahl der Treffer eine Spieleinstellung.",
+      "descriptionEn": "You run a simulation, test a randomisation rule and infer a game setting from observed returns.",
+      "requires": [
+        "e55edcb9-2184-4a24-890e-70cc91028990"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K3.1",
+          "K5.1"
+        ],
+        "guidingIdeas": [
+          "L5"
+        ],
+        "phase": "Q1",
+        "area": "Probability",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_RETURN_TO_THE_START"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/return-to-the-start-20261223-v1/author-assessment.json",
+      "title": "Zurück auf dem Startfeld",
+      "titleEn": "Back on the starting square",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "e55edcb9-2184-4a24-890e-70cc91028990"
+        ],
+        "coveredStrands": [
+          "L5"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Ein faires, wiederholbares Modell des Zugs wirklich auf die Ziffern anwenden und den Anteil der markierten Züge als Schätzung gewinnen. Eine theoretische Wahrscheinlichkeit ohne selbst ausgewertete Durchgänge belegt keine Simulation. Detail: Die Einzelentscheidungen vollständig und ohne Übertragungsfehler angeben. Jeder belegte Kern zählt $2{,}5$ Punkte, das erfragte Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm fachlich, gibt es für den Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen-, Schreib- und Rundungsfehler lassen den belegten Kern bestehen. Ein Folgefehler zählt nur dort, wo er entsteht.",
+              "descriptionEn": "Essential: Actually apply a fair, repeatable model of a turn to the digits and obtain the estimate from the proportion of marked turns. A theoretical probability without evaluated trials does not demonstrate a simulation. Detail: Report all individual decisions without transcription slips. Award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the requested detail. Award zero for the step if the essential reasoning is absent or contradicted. Accept equivalent evidence anywhere in the answer and other correct methods for full credit. Minor arithmetic, notation and rounding slips preserve credit for demonstrated reasoning. Count a carried error only where it arose."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die falsche Kopplung an tatsächlich fehlenden Zugfolgen nachweisen und ihre Wirkung auf das Rückkehrereignis erklären. Gleiche Einzelchancen allein rechtfertigen die Simulation nicht. Detail: Den resultierenden Anteil angeben.",
+              "descriptionEn": "Essential: Demonstrate the spurious dependence using missing sequences and explain its effect on returns. Equal single-step probabilities alone do not validate the simulation. Detail: Give the resulting proportion."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Die Monte-Carlo-Schätzung als zufallsabhängigen Anteil deuten: Mehr unabhängige Wiederholungen stabilisieren typischerweise die ursprüngliche Schätzung, zusätzliche Schritte verändern das Ereignis. Eine Genauigkeitsgarantie oder Gleichsetzung beider Vorschläge widerspricht diesem Urteil. Detail: Die typische Änderung der Schwankung für Kims Umfang beziffern.",
+              "descriptionEn": "Essential: Interpret the Monte Carlo estimate as a random proportion: more independent repetitions typically stabilise the original estimate, while extra steps change the event. An accuracy guarantee or treating the proposals as equivalent contradicts this judgement. Detail: Quantify the typical change in fluctuation for Kim's trial count."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Den unbekannten Modellanteil aus der beobachteten Häufigkeit erschließen und den Schluss an die zugrunde gelegte Regel und die Zufallsschwankung binden. Den Trefferanteil als exakten Anteil mit Hilfe zu lesen verfehlt die Rekonstruktion. Detail: Den Schätzwert auch als Prozentsatz angeben.",
+              "descriptionEn": "Essential: Infer the unknown model share from the observed frequency and qualify the inference by the assumed rule and sampling variability. Treating the observed return fraction as the exact share using the assist misses the reconstruction. Detail: Also express the estimate as a percentage."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/return-to-the-start-20261223-v1/author-assessment.json",
+        "taskContent": "Bei einem Brettspiel beginnt jeder Zug auf demselben Startfeld mit mindestens acht freien Feldern auf jeder Seite. Die Figur macht zwei gleich lange Schritte von je einem Feld, jeden unabhängig und gleich wahrscheinlich nach links oder rechts.\n\n**A.** Wie wahrscheinlich ist die Rückkehr zum Startfeld am Ende eines Zugs? Eine Rückkehr zählt als Treffer. Führe eine Simulation mit diesen unabhängigen, gleichverteilten Zufallsziffern aus, von links nach rechts: $9,5,2,8,1,5,7,1,6,9,3,4,7,6,2,4,9,8,6,6,4,3,8,5$. Lege vor der Auswertung eine faire Zuordnung der Ziffern zu den Richtungen fest. Beschreibe deinen Ablauf so, dass jemand ihn mit weiteren Ziffern fortsetzen kann. Gib für jeden Zug Rückkehr oder keine Rückkehr und deinen Schätzwert an.\n\n**B.** Eine zweite Simulation liest für jeden Zug nur eine frische Ziffer. Bei einer geraden Ziffer geht die Figur erst links, dann rechts, bei einer ungeraden erst rechts, dann links. Die Autorin verteidigt das Verfahren: „Bei jedem der beiden Schritte ist links genauso wahrscheinlich wie rechts.“ Beurteile, ob ihre Simulation die Rückkehrchance des Brettspiels schätzen kann. Belege dein Urteil an möglichen Zügen und gib den Anteil an, auf den ihr Verfahren kommt.\n\n**C.** Ein korrektes Programm führt $384$ Züge durch. Für eine genauere Schätzung will Jo dieselbe Zahl von Zügen mit acht Schritten statt zwei spielen. Kim will bei zwei Schritten bleiben und $1536$ Züge spielen. Beurteile beide Vorschläge für die ursprüngliche Frage. Wie ändert sich bei Kims Vorschlag die typische Schwankung, und was kannst du über die Genauigkeit eines einzelnen Ergebnisses sagen?\n\n**D.** Eine Spielvariante schaltet bei einem unbekannten Anteil der Züge eine Hilfe ein. Mit Hilfe kehrt die Figur sicher zurück. Ohne Hilfe gilt die ursprüngliche Spielregel. In $1625$ unabhängig gespielten Zügen der Variante gab es $1105$ Treffer. Schätze den Anteil der Züge mit Hilfe und gib ihn in Prozent an. Begründe, wie du die Treffer ohne Hilfe berücksichtigst. Kann der beobachtete Anteil allein belegen, dass die Hilfe verwendet wurde? Begründe.",
+        "solutionContent": "**A.** Eine mögliche Zuordnung ist $0,1,2,3,4$ nach links und $5,6,7,8,9$ nach rechts. Lies je Zug die nächsten zwei Ziffern, beginne jeden Zug neu am Startfeld und markiere bei verschiedenen Richtungen eine Rückkehr. Mit eins für Rückkehr lautet die Folge $0,1,1,1,0,0,0,0,0,0,0,0$. Der Schätzwert ist $3/12=1/4$. Jede vorab festgelegte faire Zuordnung mit dazu passender Auswertung ist gleichwertig.\n\n**B.** Die einzelnen Richtungen sind tatsächlich gleich wahrscheinlich, aber die zweite ist durch die erste festgelegt. Zwei Schritte nach links oder zwei nach rechts sind im Spiel möglich und fehlen in der Simulation. Jeder simulierte Zug kehrt zurück. Der Anteil ist $1$, unabhängig von der Anzahl der Züge.\n\n**C.** Jo schätzt die Rückkehr nach acht Schritten und damit ein anderes Ereignis. Ein Zug kann nach zwei Schritten am Start sein und nach acht anderswo. Kim wiederholt dagegen denselben Versuch unabhängig viermal so oft, denn $1536/384=4$. Die typische Schwankung des Anteils ist dann erfahrungsgemäß etwa halb so groß. Verschiedene Zufallsfolgen ergeben verschiedene Trefferzahlen. Eine einzelne Schätzung kann daher weiter vom Modellwert entfernt sein, selbst bei mehr Zügen.\n\n**D.** Ohne Hilfe kehrt die Figur mit Wahrscheinlichkeit $1/2$ zurück, denn nach jedem ersten Schritt führt genau eine der beiden gleich wahrscheinlichen Richtungen zurück. Mit $q$ für den Anteil mit Hilfe ist die Rückkehrchance $q+(1-q)/2$. Die Daten liefern $1105/1625=0{,}68$. Gleichsetzen zur Schätzung ergibt $q\\approx2\\cdot0{,}68-1=0{,}36$. Das sind rund $36\\,\\%$ unter der angenommenen Spielregel. Der Anteil schwankt zufällig, und andere Regeln können ebenfalls zu mehr Treffern führen. Eine Trefferliste allein weist die Hilfe nicht nach.",
+        "taskContentEn": "In a board game every turn begins on the same starting square with at least eight free squares on either side. The piece takes two steps of one square each, each independently and equally likely to be left or right.\n\n**A.** How likely is the piece to be back on its starting square at the end of a turn? Count each return as one hit. Run a simulation using these independent, uniformly distributed random digits from left to right: $9,5,2,8,1,5,7,1,6,9,3,4,7,6,2,4,9,8,6,6,4,3,8,5$. Before processing them, assign the digits fairly to the two directions. Describe the procedure so someone can continue it with fresh digits. Report return or no return for each turn and give your estimate.\n\n**B.** A second simulation reads just one fresh digit per turn. An even digit gives left then right, and an odd digit gives right then left. Its author argues, “At either step the chance of left is one half and so is the chance of right.” Decide whether her simulation can estimate the board game's return probability. Support your answer using possible turns and state the proportion that her procedure produces.\n\n**C.** A correct program runs $384$ turns. For a more precise estimate Jo wants the same number of turns but eight steps per turn instead of two. Kim wants to keep two steps and play $1536$ turns. Assess both proposals for the original question. How does Kim's proposal change the typical fluctuation and what can you say about the accuracy of any one result?\n\n**D.** A variant switches on an assist for an unknown proportion of turns. With the assist the piece always returns. Without it the original rule applies. Among $1625$ independently played turns of the variant there were $1105$ returns. Estimate the proportion of turns using the assist and express it as a percentage. Explain how you account for unassisted returns. Can the observed proportion alone establish that an assist was used? Explain.",
+        "solutionContentEn": "**A.** One possible mapping assigns $0,1,2,3,4$ to left and $5,6,7,8,9$ to right. Read the next two digits for each turn, reset to the starting square between turns, and record a return when the directions differ. With one denoting a return the record is $0,1,1,1,0,0,0,0,0,0,0,0$. The estimate is $3/12=1/4$. Any fair mapping specified in advance with its matching evaluation is equally valid.\n\n**B.** The directions at each individual step are indeed equally likely, but the first step determines the second. Two steps left or two steps right are possible in the game and absent from the simulation. Every simulated turn returns. The proportion is $1$ for any number of turns.\n\n**C.** Jo estimates return after eight steps, which is a different event. A turn can be at the start after two steps and elsewhere after eight. Kim independently repeats the same trial four times as often since $1536/384=4$. As a rule of thumb, typical fluctuations in the proportion are then about half as large. Different random sequences yield different counts, so even with more turns a single estimate can be further from the model value.\n\n**D.** Unassisted turns return with probability $1/2$ because after either first step exactly one of two equally likely directions leads back. Writing $q$ for the share of assisted turns gives return probability $q+(1-q)/2$. The observed proportion is $1105/1625=0.68$. Equating these for estimation gives $q\\approx2\\cdot0.68-1=0.36$. That is about $36\\,\\%$ under the assumed game rule. The observed proportion fluctuates, and other rules can also increase returns. A record of returns alone cannot establish that an assist was used."
       },
       "phase": "Q1"
     }

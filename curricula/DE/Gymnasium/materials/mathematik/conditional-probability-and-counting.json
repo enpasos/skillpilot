@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+      "de": {
+        "title": "Welche Wege bleiben im Wanderheft?",
+        "prompt": "Ein Heft enthält die Wege $K,L,M,N,O,P$. Über eine Brücke führen die Wege $A=\\{K,L,N\\}$, an einer Quelle vorbei führen $B=\\{L,M,N\\}$. Gib „Brücke oder Quelle“, „nur Brücke“, „genau eines von beidem“ und „weder Brücke noch Quelle“ jeweils als Ausdruck mit Ereignissen und als Menge von Wegnamen an. Jemand hält „höchstens eines“ für das Gegenereignis zu „mindestens eines“. Prüfe das an einem Weg.",
+        "hint": "Gehe die Wege einzeln durch. Was passiert mit einem Weg, der beide Merkmale hat?",
+        "solution": "Es gilt $A\\cup B=\\{K,L,M,N\\}$, $A\\setminus B=A\\cap\\overline B=\\{K\\}$, $(A\\setminus B)\\cup(B\\setminus A)=\\{K,M\\}$ und $\\overline{A\\cup B}=\\overline A\\cap\\overline B=\\{O,P\\}$. Weg $K$ hat genau ein Merkmal. Er erfüllt „mindestens eines“ und „höchstens eines“ zugleich. Ein Ereignis und sein Gegenereignis können das nicht.",
+        "evidenceCriteria": [
+          "Die vier Ausdrücke passen zu den aufgezählten Wegen, auch bei beiden Merkmalen.",
+          "Ein Weg mit genau einem Merkmal widerlegt die Behauptung."
+        ]
+      },
+      "en": {
+        "title": "Which walks stay in the guide?",
+        "prompt": "A guide lists the walks $K,L,M,N,O,P$. Walks $A=\\{K,L,N\\}$ cross a bridge, and walks $B=\\{L,M,N\\}$ pass a spring. For “bridge or spring”, “bridge only”, “exactly one of the two” and “neither bridge nor spring”, give both an event expression and the set of walk names. Someone says “at most one” is the complement of “at least one”. Test that claim on a walk.",
+        "hint": "Check one walk at a time. What happens to a walk that has both features?",
+        "solution": "The four sets are $A\\cup B=\\{K,L,M,N\\}$, $A\\setminus B=A\\cap\\overline B=\\{K\\}$, $(A\\setminus B)\\cup(B\\setminus A)=\\{K,M\\}$ and $\\overline{A\\cup B}=\\overline A\\cap\\overline B=\\{O,P\\}$. Walk $K$ has exactly one feature. It satisfies both “at least one” and “at most one”, which an event and its complement cannot do.",
+        "evidenceCriteria": [
+          "The four expressions match the walks listed, including walks with both features.",
+          "A walk with exactly one feature disproves the claim."
+        ]
+      }
+    },
+    {
+      "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+      "de": {
+        "title": "Die fehlende Abzweigung",
+        "prompt": "Ein Suchspiel schickt dich mit Wahrscheinlichkeit $7/15$ in den Garten, sonst auf den Hof. Im Garten findest du den Hinweis mit Wahrscheinlichkeit $3/7$. Insgesamt beträgt die Fundchance $8/15$. Beschreibe den vollständigen Baum mit Astwahrscheinlichkeiten. Wie groß ist die Fundchance auf dem Hof? Erkläre, wie die beiden Fundpfade zum Gesamtergebnis beitragen.",
+        "hint": "Welcher Teil aller Spiele endet bereits mit einem Fund im Garten?",
+        "solution": "Der Start teilt sich in Garten $7/15$ und Hof $8/15$. Im Garten folgen Fund $3/7$ und kein Fund $4/7$. Der Gartenfund ist ein Anteil eines Anteils, also $(7/15)(3/7)=3/15$. Beide Orte schließen einander aus. Die Beiträge addieren sich, daher entfallen $8/15-3/15=5/15$ auf den Hofpfad mit Fund. Hinter Hof folgen Fund $(5/15)/(8/15)=5/8$ und kein Fund $3/8$.",
+        "evidenceCriteria": [
+          "Der Baum enthält zu jedem Knoten die passenden Äste und ihre Wahrscheinlichkeiten.",
+          "Die Begründung erklärt Produkt und Summe und gewinnt den fehlenden Ast aus dem Pfadanteil."
+        ]
+      },
+      "en": {
+        "title": "The missing turn",
+        "prompt": "A trail game sends you to the garden with probability $7/15$ and to the yard otherwise. In the garden the probability of finding the clue is $3/7$. Overall the probability of finding it is $8/15$. Describe the complete tree with its branch probabilities. What is the chance of finding the clue in the yard? Explain how the two successful paths contribute to the total.",
+        "hint": "What fraction of all games end with a find in the garden?",
+        "solution": "The first split is garden $7/15$ and yard $8/15$. After garden come find $3/7$ and no find $4/7$. Finding the clue in the garden has the probability $(7/15)(3/7)=3/15$ because it takes a share of a share. The locations are mutually exclusive, so their contributions add. The successful yard path therefore accounts for $8/15-3/15=5/15$. After yard come find $(5/15)/(8/15)=5/8$ and no find $3/8$.",
+        "evidenceCriteria": [
+          "The tree gives the correct branches and probabilities at each node.",
+          "The explanation accounts for the product and sum and recovers the missing branch from its path contribution."
+        ]
+      }
+    },
+    {
+      "goalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+      "de": {
+        "title": "Schon repariert?",
+        "prompt": "In einer Werkstatt liegen Jacken und Hosen. In der Zeile Jacken stehen $26$ reparierte und $13$ unreparierte Stücke, in der Zeile Hosen $22$ reparierte und $33$ unreparierte. Ein Stück wird unter allen gleichwahrscheinlich gewählt. Du weißt, dass es noch nicht repariert ist. Wie wahrscheinlich ist eine Hose? Nenne die Spalte, rechne und deute dein Ergebnis.",
+        "hint": "Welche Stücke hättest du nach dieser Auskunft noch ziehen können?",
+        "solution": "Nur die Spalte „unrepariert“ kommt infrage. Sie enthält $13+33=46$ Stücke, darunter $33$ Hosen. Die Wahrscheinlichkeit beträgt $33/46$. Von allen unreparierten Stücken sind also knapp drei Viertel Hosen.",
+        "evidenceCriteria": [
+          "Die Auskunft legt den Spaltenumfang als Nenner fest.",
+          "Bruch und Deutung beziehen sich auf die unreparierten Stücke."
+        ]
+      },
+      "en": {
+        "title": "Already repaired?",
+        "prompt": "A workshop has jackets and trousers. The jacket row shows $26$ repaired and $13$ unrepaired garments. The trousers row shows $22$ repaired and $33$ unrepaired. A garment is chosen uniformly at random. You know it has yet to be repaired. How likely is it to be a pair of trousers? Name the column, calculate the probability and explain your result.",
+        "hint": "Which garments could you still have drawn, given that information?",
+        "solution": "Only the “unrepaired” column applies. It contains $13+33=46$ garments, including $33$ pairs of trousers. The probability is $33/46$. Just under three quarters of the unrepaired garments are trousers.",
+        "evidenceCriteria": [
+          "The information identifies the column total as the denominator.",
+          "The fraction and its interpretation refer to unrepaired garments."
+        ]
+      }
+    },
+    {
+      "goalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+      "de": {
+        "title": "Wo hängen die Nistkästen?",
+        "prompt": "Ein Verein betreut $126$ Nistkästen. Zwei Siebtel hängen im Park. Von den Parkkästen sind fünf Sechstel belegt. Insgesamt sind $81$ Kästen belegt. Stelle die Vierfeldertafel mit Rändern auf. Wie groß ist die Wahrscheinlichkeit für „außerhalb des Parks“, wenn ein belegter Kasten gleichwahrscheinlich ausgewählt wird? Beschrifte den entsprechenden Weg in einem Baum, der zuerst nach Belegung trennt.",
+        "hint": "Welcher der beiden Anteile im Text bezieht sich nur auf eine Zeile?",
+        "solution": "Im Park hängen $126\\cdot2/7=36$ Kästen, dort sind $36\\cdot5/6=30$ belegt. Spalten belegt, leer, Summe: Park $(30,6,36)$, außerhalb $(51,39,90)$, insgesamt $(81,45,126)$. Vom Start führt der Ast mit $81/126$ zu „belegt“. Von dort führt $51/81=17/27$ zu „außerhalb“. Der zweite Ast gibt die erfragte Wahrscheinlichkeit an.",
+        "evidenceCriteria": [
+          "Die Tafel nutzt die richtige Grundmenge für jeden Anteil und hat stimmige Ränder.",
+          "Beide Astbeschriftungen passen zur Reihenfolge. Die zweite beantwortet die Frage."
+        ]
+      },
+      "en": {
+        "title": "Where are the nest boxes?",
+        "prompt": "A club maintains $126$ nest boxes. Two sevenths are in the park. Five sixths of the park boxes are occupied. In all, $81$ boxes are occupied. Construct the two-way table including totals. If an occupied box is picked uniformly at random, what is the probability that it is outside the park? Label the corresponding path in a tree that splits first by occupancy.",
+        "hint": "Which fraction in the description refers to just one row?",
+        "solution": "There are $126\\cdot2/7=36$ boxes in the park and $36\\cdot5/6=30$ of them are occupied. In columns occupied, empty and total, the park row is $(30,6,36)$, the outside row $(51,39,90)$ and the totals row $(81,45,126)$. The first branch to “occupied” carries $81/126$. The branch from there to “outside” carries $51/81=17/27$. The second branch gives the requested probability.",
+        "evidenceCriteria": [
+          "The table applies each fraction to the right group and has consistent totals.",
+          "Both labels match the branching order and the second answers the question."
+        ]
+      }
+    },
+    {
+      "goalId": "c2831918-26f1-421e-90fb-ce707689594e",
+      "de": {
+        "title": "Welcher Ast gehört wohin?",
+        "prompt": "Ein Archiv zieht eine Aufnahme gleichwahrscheinlich. Der Baum beginnt mit „live“ oder „im Studio“. Von $150$ Aufnahmen sind $54$ live, davon $36$ ohne Gesang. Im Studio entstanden $24$ Aufnahmen ohne Gesang. Beschreibe den vollständigen umgekehrten Baum mit Wahrscheinlichkeiten. Formuliere für „live“ und „ohne Gesang“ die gemeinsame Wahrscheinlichkeit und beide bedingten Wahrscheinlichkeiten jeweils in einem Satz.",
+        "hint": "Sammle für den neuen ersten Ast die passenden Enden aus beiden alten Ästen.",
+        "solution": "Ohne Gesang beginnt mit $60/150$, danach folgen live $36/60$ und Studio $24/60$. Mit Gesang beginnt mit $90/150$, danach folgen live $18/90$ und Studio $72/90$. Unter allen Aufnahmen sind $36/150$ live und ohne Gesang. Unter den Liveaufnahmen sind $36/54$ ohne Gesang. Unter den Aufnahmen ohne Gesang sind $36/60$ live.",
+        "evidenceCriteria": [
+          "Die Umkehrung erhält alle vier Endmengen und beschriftet die neuen Äste passend.",
+          "Die drei Sätze nennen die jeweiligen Bezugsgruppen und Wahrscheinlichkeiten."
+        ]
+      },
+      "en": {
+        "title": "Which way does the branch go?",
+        "prompt": "An archive selects a recording uniformly at random. Its tree starts with “live” or “studio”. Of $150$ recordings, $54$ are live, and $36$ of these have no vocals. The studio produced $24$ recordings with no vocals. Describe the complete reversed tree with probabilities. For “live” and “no vocals”, give the joint probability and each of the two conditional probabilities in a sentence.",
+        "hint": "Gather the relevant tips from both old branches to form the new first branch.",
+        "solution": "No vocals starts with $60/150$, followed by live $36/60$ and studio $24/60$. Vocals starts with $90/150$, followed by live $18/90$ and studio $72/90$. Among all recordings, $36/150$ are both live and without vocals. Among live recordings, $36/54$ have no vocals. Among recordings without vocals, $36/60$ are live.",
+        "evidenceCriteria": [
+          "The reversed tree preserves all four joint counts and labels the new branches correctly.",
+          "Each sentence gives the relevant reference group and probability."
+        ]
+      }
+    },
+    {
+      "goalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+      "de": {
+        "title": "Wann hilft die Farbe beim Raten?",
+        "prompt": "Jede von $91$ Spielmarken wird gleichwahrscheinlich gezogen. Davon sind $39$ grün und insgesamt $35$ haben einen Stern. Wie viele grüne Marken müssen einen Stern haben, damit Grün und Stern unabhängig sind? Begründe und prüfe die Lösung an den übrigen Marken. Widerlege die Behauptung, bei Unabhängigkeit könne keine grüne Marke einen Stern haben.",
+        "hint": "Welchen Sternanteil müsstest du vor und nach der Auskunft „grün“ sehen?",
+        "solution": "Insgesamt beträgt der Sternanteil $35/91=5/13$. Er muss unter den grünen gleich sein, also haben $39\\cdot5/13=15$ grüne Marken einen Stern. Für die anderen gilt $(35-15)/(91-39)=20/52=5/13$. Beide Merkmale treten auf fünfzehn Marken zusammen auf, obwohl sie unabhängig sind.",
+        "evidenceCriteria": [
+          "Die gesuchte Anzahl folgt aus dem unveränderten Anteil und wird in der Restgruppe geprüft.",
+          "Das gemeinsame Auftreten widerlegt die Behauptung."
+        ]
+      },
+      "en": {
+        "title": "When does colour help you guess?",
+        "prompt": "Each of $91$ game tokens is equally likely to be drawn. Of these, $39$ are green, and $35$ of all tokens have a star. How many green tokens must have a star for green and star to be independent? Explain and check your answer against the other tokens. Refute the claim that independence rules out a green token with a star.",
+        "hint": "What star fraction would you need before and after being told “green”?",
+        "solution": "The overall star fraction is $35/91=5/13$. It must stay the same among the green tokens, so $39\\cdot5/13=15$ green tokens have a star. For the other tokens the fraction is $(35-15)/(91-39)=20/52=5/13$. The two features occur together on fifteen tokens even though they are independent.",
+        "evidenceCriteria": [
+          "The required count follows from the unchanged fraction and is checked in the remaining group.",
+          "Occurrence of both features together refutes the claim."
+        ]
+      }
+    },
+    {
+      "goalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+      "de": {
+        "title": "Zwei Signale",
+        "prompt": "Eine Vogelstimme-App spielt erst einen Anfangsruf und dann einen Schlussruf. Für beide stehen dieselben acht verschiedenen Rufe bereit. Wie viele Folgen sind möglich, wenn Wiederholung erlaubt ist? Wie viele bleiben, wenn der Schlussruf anders sein muss? Erkläre auch, ob zwei verschiedene Rufe beim Vertauschen dieselbe Folge ergeben.",
+        "hint": "Zähle die erlaubten Fortsetzungen für einen fest gewählten Anfang.",
+        "solution": "Mit Wiederholung hat jeder Anfang acht Fortsetzungen, also $8\\cdot8=64$ Folgen. Ohne Wiederholung bleiben je sieben, also $8\\cdot7=56$. Ein Tausch verschiedener Rufe ändert, was zuerst zu hören ist, und ergibt eine andere Folge.",
+        "evidenceCriteria": [
+          "Die Produkte begründen beide Anzahlen aus den verfügbaren Fortsetzungen.",
+          "Die Erklärung unterscheidet die beiden Plätze."
+        ]
+      },
+      "en": {
+        "title": "Two calls",
+        "prompt": "A birdsong app plays an opening call followed by a closing call. Both are chosen from the same eight distinct calls. How many sequences are possible if repeats are allowed? How many remain if the closing call must differ from the opening call? Explain whether swapping two different calls gives the same sequence.",
+        "hint": "Count the possible endings for one fixed opening.",
+        "solution": "With repetition each opening has eight endings, giving $8\\cdot8=64$ sequences. Without repetition each has seven, giving $8\\cdot7=56$. Swapping different calls changes which is heard first and gives a different sequence.",
+        "evidenceCriteria": [
+          "The products justify both counts from the available endings.",
+          "The explanation distinguishes the two positions."
+        ]
+      }
+    },
+    {
+      "goalId": "935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e",
+      "de": {
+        "title": "Die Zugabe steht fest",
+        "prompt": "Ein Chor singt sieben verschiedene Stücke je einmal. Ein bestimmtes Stück muss als Zugabe zuletzt kommen. Bestimme die Zahl der möglichen Folgen mit Fakultäten. Um welchen Faktor wächst die Zahl, wenn die Zugabe frei gewählt wird? Begründe.",
+        "hint": "Wie viele Stücke lassen sich vor der schon feststehenden Zugabe noch anordnen?",
+        "solution": "Die sechs übrigen Stücke lassen sich auf $6!=720$ Arten anordnen. Ohne Vorgabe sind es $7!=5040$. Für jede der sieben möglichen Zugaben gibt es gleich viele Folgen der anderen Stücke, also wächst die Anzahl um den Faktor $7!/6!=7$.",
+        "evidenceCriteria": [
+          "Die Fakultäten zählen jeweils die frei anzuordnenden Stücke.",
+          "Der Faktor folgt aus den gleich großen Gruppen von Folgen je Zugabe."
+        ]
+      },
+      "en": {
+        "title": "A fixed encore",
+        "prompt": "A choir sings seven different pieces once each. One particular piece has to be last as the encore. Use factorials to find the number of possible programmes. By what factor does the number grow if any piece can be the encore? Explain.",
+        "hint": "How many pieces are still free to be arranged before the fixed encore?",
+        "solution": "The other six pieces can be arranged in $6!=720$ ways. Without the restriction there are $7!=5040$. Each of the seven possible encores allows equally many orders of the remaining pieces, so the count grows by a factor of $7!/6!=7$.",
+        "evidenceCriteria": [
+          "Each factorial counts the pieces free to be arranged.",
+          "The factor follows from the equal number of programmes for each encore."
+        ]
+      }
+    },
+    {
+      "goalId": "70efdec0-110c-5564-849b-bc05cfff0f6a",
+      "de": {
+        "title": "Welche Tees kommen in die Packung?",
+        "prompt": "Aus den vier Teesorten Assam, Ceylon, Darjeeling und Keemun werden drei verschiedene für eine Probierpackung gewählt. Auf der Packung stehen nur die Namen. Berechne die Anzahl mit Fakultäten, begründe den Teiler und kontrolliere das Ergebnis, indem du alle Packungen aufzählst.",
+        "hint": "Wie viele verschiedene Bestelllisten könnten genau dieselbe Packung füllen?",
+        "solution": "Geordnet gibt es $4!/1!=24$ Listen. Jede Packung entsteht aus $3!=6$ Reihenfolgen ihrer drei Sorten. Deshalb gibt es $24/6=4$ Packungen. Mit den Anfangsbuchstaben lauten sie $ACD,ACK,ADK,CDK$.",
+        "evidenceCriteria": [
+          "Die Fakultäten zählen geordnete Listen und die gleich große Mehrfachzählung jeder Auswahl.",
+          "Die vollständige Liste enthält jede Packung einmal."
+        ]
+      },
+      "en": {
+        "title": "Which teas go in the sampler?",
+        "prompt": "Three different teas are chosen from Assam, Ceylon, Darjeeling and Keemun for a sampler. The packet lists just the names. Calculate the number of samplers using factorials, explain your divisor and check the count by listing all the samplers.",
+        "hint": "How many order lists could fill precisely the same packet?",
+        "solution": "There are $4!/1!=24$ ordered lists. Each packet is produced by $3!=6$ orders of its three teas. That leaves $24/6=4$ packets. Using initials, they are $ACD,ACK,ADK,CDK$.",
+        "evidenceCriteria": [
+          "The factorials count ordered lists and the common multiplicity of each selection.",
+          "The complete list contains every packet once."
+        ]
+      }
+    },
+    {
+      "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+      "de": {
+        "title": "Welche Zimmer bleiben frei?",
+        "prompt": "Eine Jugendherberge legt fest, welche zwei von vierzehn Zimmern bei einer Probe frei bleiben. Gib die Anzahl möglicher Zusammenstellungen mit zwei gleichwertigen Binomialkoeffizienten an und berechne sie im Kopf. Erkläre, warum beide dasselbe zählen. Was ändert sich an der Anzahl, wenn nur ein Zimmer frei bleibt?",
+        "hint": "Kannst du aus der Liste der freien Zimmer die belegten eindeutig bestimmen?",
+        "solution": "Es gilt $\\binom{14}{12}=\\binom{14}{2}=14\\cdot13/2=91$. Jedes Paar freier Zimmer legt die Belegung der übrigen Zimmer eindeutig fest und umgekehrt. Bei nur einem freien Zimmer bleiben $\\binom{14}{13}=\\binom{14}{1}=14$ Möglichkeiten.",
+        "evidenceCriteria": [
+          "Beide Schreibweisen und die Kopfrechnung passen zur Auswahl.",
+          "Die eindeutige Zuordnung erklärt die Gleichheit und den Fall eines freien Zimmers."
+        ]
+      },
+      "en": {
+        "title": "Which rooms stay empty?",
+        "prompt": "A youth hostel leaves two of fourteen rooms empty during a drill. Write two equivalent binomial coefficients for the number of possible sets of occupied rooms and work it out mentally. Explain why the two expressions count the same possibilities. What happens to the count if just one room stays empty?",
+        "hint": "Can you identify all occupied rooms from the list of empty ones?",
+        "solution": "The count is $\\binom{14}{12}=\\binom{14}{2}=14\\cdot13/2=91$. Each pair of empty rooms determines one set of occupied rooms and vice versa. With only one empty room there are $\\binom{14}{13}=\\binom{14}{1}=14$ possibilities.",
+        "evidenceCriteria": [
+          "Both expressions and the mental calculation match the selection.",
+          "The one-to-one pairing explains the equality and the case of one empty room."
+        ]
+      }
+    },
+    {
+      "goalId": "e8d810de-95ed-52d6-ab1f-0560398e35c0",
+      "de": {
+        "title": "Welche Bestellung meint der Zettel?",
+        "prompt": "Eine Bäckerei hat dreizehn Sorten Brötchen. Für einen Korb sollen fünf verschiedene Sorten festgelegt werden. Schreibe die Anzahl als Binomialkoeffizienten und lies beide Zahlen im Zusammenhang. Passt derselbe Ausdruck, wenn auf dem Zettel die erste Sorte für das Schaufenster besonders gekennzeichnet wird? Begründe.",
+        "hint": "Vergleiche zwei Zettel, auf denen dieselben Sorten stehen. Was kann sich an der Kennzeichnung ändern?",
+        "solution": "Der Korb erlaubt $\\binom{13}{5}$ Auswahlen: oben alle dreizehn verfügbaren Sorten, unten die fünf ausgewählten. Jede Sorte kommt nur einmal vor, die Reihenfolge spielt keine Rolle. Mit Kennzeichnung können dieselben fünf Sorten fünf verschiedene Zettel ergeben. Der Ausdruck allein reicht dann nicht.",
+        "evidenceCriteria": [
+          "Die Schreibweise und die Deutung beider Einträge passen zur Bestellung.",
+          "Die besondere Rolle macht unterscheidbare Zettel aus derselben Auswahl."
+        ]
+      },
+      "en": {
+        "title": "What does the order slip specify?",
+        "prompt": "A bakery has thirteen kinds of bread roll. Five different kinds are to be selected for a basket. Write the number of selections as a binomial coefficient and interpret both entries. Does the same expression work if the slip singles out the first kind for the window display? Explain.",
+        "hint": "Compare two slips listing the same kinds. What can change about the label?",
+        "solution": "The basket allows $\\binom{13}{5}$ selections: all thirteen available kinds on top, the five selected below. The kinds are distinct and their order does not matter. Once a label is added, the same five kinds can give five distinct slips. The expression alone no longer suffices.",
+        "evidenceCriteria": [
+          "The notation and the reading of both entries match the order.",
+          "The special role makes different slips possible for one selection."
+        ]
+      }
+    },
+    {
+      "goalId": "1b67aeb4-2a55-531f-94da-283b4e3df5f1",
+      "de": {
+        "title": "Gleichmäßig verteilt?",
+        "prompt": "Ein Lesekreis hat sieben Gedichtbände und fünf Romane, alle verschieden. Er lost vier Bücher aus. Jede Viererauswahl ist gleich wahrscheinlich. Wie wahrscheinlich ist es, dass beide Arten gleich oft vorkommen? Begründe Zähler und Nenner und deute den Bruch.",
+        "hint": "Welche Anzahlen der beiden Arten sind bei insgesamt vier Büchern möglich, wenn sie gleich sein sollen?",
+        "solution": "Zwei Gedichtbände und zwei Romane sind nötig. Jede Wahl der einen Art lässt sich mit jeder Wahl der anderen verbinden. Unter $\\binom{12}{4}=495$ gleich wahrscheinlichen Auswahlen sind $\\binom72\\binom52=21\\cdot10=210$ günstig. Der Anteil der ausgeglichenen Auswahlen ist $210/495=14/33$.",
+        "evidenceCriteria": [
+          "Der Nenner zählt alle Viererauswahlen, der Zähler genau die passenden Auswahlen aus beiden Gruppen.",
+          "Der Bruch wird als Wahrscheinlichkeit der gleichmäßigen Verteilung gedeutet."
+        ]
+      },
+      "en": {
+        "title": "An even split?",
+        "prompt": "A reading group has seven poetry books and five novels, all different. Four books are drawn, with every set of four equally likely. What is the chance of an even split between the two kinds? Justify the numerator and denominator and interpret the fraction.",
+        "hint": "How many books of each kind are needed for an even split among four?",
+        "solution": "Two poetry books and two novels are required. Every choice of one kind can be paired with every choice of the other. Among $\\binom{12}{4}=495$ equally likely selections, $\\binom72\\binom52=21\\cdot10=210$ have the required split. The proportion with an even split is $210/495=14/33$.",
+        "evidenceCriteria": [
+          "The denominator counts all sets of four, and the numerator counts exactly the selections with the specified split.",
+          "The fraction is interpreted as the probability of an even split."
+        ]
+      }
+    },
+    {
+      "goalId": "e55edcb9-2184-4a24-890e-70cc91028990",
+      "de": {
+        "title": "Wo landet der zweite Stein?",
+        "prompt": "Ein Spielbogen hat von links nach rechts vier gleich breite Streifen. Bei jedem Wurf landet ein Stein gleichwahrscheinlich in einem der Streifen, unabhängig von früheren Würfen. Zwei Würfe bilden einen Durchgang. Gesucht ist die Chance, dass der zweite Stein in einem weiter rechts gelegenen Streifen landet als der erste. Nutze der Reihe nach diese unabhängigen Zufallszahlen von eins bis vier: $2,4,3,3,4,1,1,3,2,1,3,4,4,2$. Gib je Durchgang Treffer oder Fehlschlag an, schätze die Wahrscheinlichkeit und beschreibe eine Wiederholung mit einer Tabellenkalkulation oder auf Papier. Weshalb liefert eine viel längere Liste keinen garantierten exakten Wert?",
+        "hint": "Beschrifte die Streifen von links nach rechts. Was passiert bei Gleichstand?",
+        "solution": "Bei Nummerierung von links nach rechts ergeben die aufeinanderfolgenden Paare Treffer, Fehlschlag, Fehlschlag, Treffer, Fehlschlag, Treffer, Fehlschlag. Der Schätzwert ist $3/7$. Für jeden neuen Durchgang ziehe ich zweimal unabhängig eine gleichverteilte Streifennummer und markiere den Durchgang nur, wenn die zweite größer ist. Ich teile die Trefferzahl durch die Zahl der Durchgänge. Zufällige Listen geben unterschiedliche Anteile. Mehr Durchgänge verkleinern die typische Schwankung, können sie aber nicht ausschließen.",
+        "evidenceCriteria": [
+          "Die Paarbildung, die sieben Entscheidungen und der Anteil entsprechen der Spielregel.",
+          "Das wiederholbare Verfahren erhält die Annahmen und erklärt die verbleibende Zufallsschwankung."
+        ]
+      },
+      "en": {
+        "title": "Where does the second stone land?",
+        "prompt": "A game sheet has four equal strips running from left to right. Each stone lands on a uniformly random strip, independently of previous throws. Two throws make one trial. Estimate the chance that the second stone lands in a strip to the right of the first stone’s strip. Use these independent random numbers from one to four in order: $2,4,3,3,4,1,1,3,2,1,3,4,4,2$. Report a hit or miss for each trial, estimate the probability and describe how to repeat the experiment on paper or in a spreadsheet. Why does even a much longer list fail to guarantee the exact value?",
+        "hint": "Label the strips from left to right. What happens when the two throws tie?",
+        "solution": "Numbering from left to right, the consecutive pairs give hit, miss, miss, hit, miss, hit, miss. The estimate is $3/7$. For each new trial I draw two independent, uniformly distributed strip numbers and mark the trial only if the second number is larger. I divide the number of hits by the number of trials. Random lists yield different proportions. More trials reduce the typical fluctuation but cannot rule it out.",
+        "evidenceCriteria": [
+          "The pairing, seven decisions and proportion follow the game rule.",
+          "The repeatable procedure preserves the assumptions and explains the remaining random fluctuation."
+        ]
+      }
+    }
+  ]
+}
