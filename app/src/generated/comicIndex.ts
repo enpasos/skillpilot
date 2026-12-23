@@ -1656,13 +1656,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Singulärwerte $\\sigma_i$ & Zerlegung $A = U\\Sigma V^{\\mathrm T}$: Wie schickt jede Matrix senkrechte Richtungen auf senkrechte Richtungen?",
+        "title": "Singulärwerte $\\sigma_i$ & Zerlegung $A = U\\Sigma V^{\\mathrm T}$: Welche senkrechten Richtungen bleiben unter $A$ senkrecht?",
         "path": "/comics/linear-algebra/u13/singular-values",
         "pdfPath": "/comics/linear-algebra/u13/u13-03-singular-values.de.oer.pdf",
         "thumbPath": "/comics/linear-algebra/u13/u13-03-singular-values.de.thumb.webp"
       },
       "en": {
-        "title": "Singular Values $\\sigma_i$ & Factorization $A = U\\Sigma V^{\\mathrm T}$: How Does Every Matrix Map $90^\\circ$ Directions to $90^\\circ$ Directions?",
+        "title": "Singular Values $\\sigma_i$ & Factorization $A = U\\Sigma V^{\\mathrm T}$: Which $90^\\circ$ Directions Stay at $90^\\circ$ Under $A$?",
         "path": "/comics/linear-algebra/u13/singular-values/en",
         "pdfPath": "/comics/linear-algebra/u13/u13-03-singular-values.en.oer.pdf",
         "thumbPath": "/comics/linear-algebra/u13/u13-03-singular-values.en.thumb.webp"
@@ -1684,6 +1684,78 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "path": "/comics/linear-algebra/u13/svd-four-subspaces/en",
         "pdfPath": "/comics/linear-algebra/u13/u13-04-svd-four-subspaces.en.oer.pdf",
         "thumbPath": "/comics/linear-algebra/u13/u13-04-svd-four-subspaces.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Lineare Abbildungen $T(c\\mathbf{v} + d\\mathbf{w}) = cT(\\mathbf{v}) + dT(\\mathbf{w})$: Wie legt eine Basis die Abbildung überall fest?",
+        "path": "/comics/linear-algebra/u14/linear-transformations",
+        "pdfPath": "/comics/linear-algebra/u14/u14-01-linear-transformations.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-01-linear-transformations.de.thumb.webp"
+      },
+      "en": {
+        "title": "Linear Transformations $T(c\\mathbf{v} + d\\mathbf{w}) = cT(\\mathbf{v}) + dT(\\mathbf{w})$: How Does One Basis Lock In $T$ Everywhere?",
+        "path": "/comics/linear-algebra/u14/linear-transformations/en",
+        "pdfPath": "/comics/linear-algebra/u14/u14-01-linear-transformations.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-01-linear-transformations.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Darstellungsmatrix & Basiswechsel: Wie wird jede lineare Abbildung zur Koordinatenmatrix $A$, $W^{-1}AW$ oder $Z^{-1}AW$?",
+        "path": "/comics/linear-algebra/u14/transformation-matrix",
+        "pdfPath": "/comics/linear-algebra/u14/u14-02-transformation-matrix.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-02-transformation-matrix.de.thumb.webp"
+      },
+      "en": {
+        "title": "Matrix of a Transformation & Basis Change: How Does Every Linear Map Become $A$, $W^{-1}AW$, or $Z^{-1}AW$?",
+        "path": "/comics/linear-algebra/u14/transformation-matrix/en",
+        "pdfPath": "/comics/linear-algebra/u14/u14-02-transformation-matrix.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-02-transformation-matrix.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Signalkompression $\\hat{\\mathbf{x}} = \\sum c_i\\mathbf{w}_i$: Warum zählt die Anteil-Energie $c_i^2\\lVert\\mathbf{w}_i\\rVert^2$ – und was ändert eine schiefe Basis?",
+        "path": "/comics/linear-algebra/u14/signal-compression",
+        "pdfPath": "/comics/linear-algebra/u14/u14-03-signal-compression.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-03-signal-compression.de.thumb.webp"
+      },
+      "en": {
+        "title": "Signal Compression $\\hat{\\mathbf{x}} = \\sum c_i\\mathbf{w}_i$: Why Does Piece Energy $c_i^2\\lVert\\mathbf{w}_i\\rVert^2$ Decide — and What Changes in a Tilted Basis?",
+        "path": "/comics/linear-algebra/u14/signal-compression/en",
+        "pdfPath": "/comics/linear-algebra/u14/u14-03-signal-compression.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-03-signal-compression.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Einseitige Inverse & Pseudoinverse $A^+ = V\\Sigma^+U^{\\mathrm T}$: Wie kehrt man jede Matrix zwischen Zeilen- und Spaltenraum um?",
+        "path": "/comics/linear-algebra/u14/pseudoinverse",
+        "pdfPath": "/comics/linear-algebra/u14/u14-04-pseudoinverse.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-04-pseudoinverse.de.thumb.webp"
+      },
+      "en": {
+        "title": "One-Sided Inverses & Pseudoinverse $A^+ = V\\Sigma^+U^{\\mathrm T}$: How Do You Invert Any Matrix Between Row and Column Space?",
+        "path": "/comics/linear-algebra/u14/pseudoinverse/en",
+        "pdfPath": "/comics/linear-algebra/u14/u14-04-pseudoinverse.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-04-pseudoinverse.en.thumb.webp"
       }
     }
   }
@@ -1880,6 +1952,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u13",
       "en": "/comics/linear-algebra/u13/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "e55e49e3-f9de-5fe1-8461-81012eaeb083",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 4,
+    "paths": {
+      "de": "/comics/linear-algebra/u14",
+      "en": "/comics/linear-algebra/u14/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",

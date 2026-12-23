@@ -109,3 +109,6 @@ Overall level: comparable
 
 Verdict: confirmed
 
+## Addendum · 23 December 2026
+
+After this reading, idea comics were added to both goals of the block. The closing task, its model solution, its scoring and the lessons are unchanged. The reading is carried over to contentSha256 `sha256:78cc1bce90fdfe6dc30365c029912e1f4d08e6bfb31bcc6c85d80dfecb138cc1`. The check is recorded in [u14-transformations-acceptance-2026-12-23.md](u14-transformations-acceptance-2026-12-23.md).
