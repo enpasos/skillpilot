@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "linear-algebra",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitSlug": "u12",
+  "unitId": "b2960393-9679-56e7-8803-3d3056010a51",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Lineare Algebra",
+    "en": "Linear Algebra"
+  },
+  "courseNote": {
+    "de": "angelehnt an MIT 18.06 (MIT OpenCourseWare)",
+    "en": "aligned with MIT 18.06 (MIT OpenCourseWare)"
+  },
+  "unitTitle": {
+    "de": "Symmetrische und positiv definite Matrizen",
+    "en": "Symmetric and positive definite matrices"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Lineare Algebra · Teil III · Eigenwerte, Singulärwerte und Basiswechsel · Bausteine „Symmetrische Matrizen, QΛQᵀ und Pivotvorzeichen“ und „Positiv definite Matrizen, Ellipsen und AᵀA“ (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Part III · Eigenvalues at work, the SVD and changes of basis · Building blocks “Symmetric matrices, QΛQᵀ and the signs of pivots” and “Positive definite matrices, ellipses and AᵀA” (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-22",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-22",
+  "educationalLevel": {
+    "de": "Oberstufe Vertiefung und erstes Semester MINT",
+    "en": "Upper secondary enrichment and first-year university STEM"
+  },
+  "about": {
+    "de": [
+      "Lineare Algebra",
+      "Symmetrische Matrizen, reelle Eigenwerte, orthogonale Eigenvektoren und Spektralsatz",
+      "Pivotvorzeichen, führende Hauptminoren und positive Definitheit quadratischer Formen",
+      "Gram-Matrizen, positiv definite Summen und Hauptachsen von Ellipsen"
+    ],
+    "en": [
+      "Linear algebra",
+      "Symmetric matrices, real eigenvalues, perpendicular eigenvectors, and the spectral theorem",
+      "Pivot signs, upper left determinants, and positive definiteness of quadratic forms",
+      "Gram matrices, positive definite sums, and principal axes of ellipses"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "symmetric-eigenvalues",
+      "assetSlug": "u12-01-symmetric-eigenvalues",
+      "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "3e4032bd-4d8c-4e72-bfdd-64a34df053c9",
+        "9460c3ff-e72d-4107-bc73-087d217200aa"
+      ],
+      "de": {
+        "title": "Symmetrische Matrizen $A^{\\mathrm T} = A$: Warum sind ihre Eigenwerte immer reell und ihre Eigenvektoren orthogonal wählbar?",
+        "goalTitle": "Die reellen Eigenwerte und orthogonalen Eigenvektoren einer symmetrischen Matrix nutzen",
+        "summary": "Jede reelle symmetrische $n \\times n$-Matrix $A^{\\mathrm T} = A$ hat ausschließlich reelle Eigenwerte, zueinander orthogonale Eigenräume zu verschiedenen Eigenwerten und stets eine orthonormale Eigenbasis $\\mathbf{q}_1, \\dots, \\mathbf{q}_n$!",
+        "coreIdea": "Für eine reelle symmetrische $2 \\times 2$-Matrix $A = \\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix}$ liefert quadratische Ergänzung an $\\lambda^2 - (a + c)\\lambda + (ac - b^2) = 0$ die Gleichung $\\left(\\lambda - \\frac{a + c}{2}\\right)^2 = \\left(\\frac{a - c}{2}\\right)^2 + b^2 \\geq 0$: Als Summe zweier Quadrate ist die rechte Seite nie negativ, beide Eigenwerte sind also reell (und nur für $a = c, b = 0$, also $A = aI$, gleich). Allgemein besitzt jede reelle symmetrische $n \\times n$-Matrix ausschließlich reelle Eigenwerte (diesen Satz nutzen wir hier ohne Beweis; der allgemeine Beweis folgt mit komplexen Zahlen bei den hermiteschen Matrizen) – eine Drehung ohne reelle Eigenwerte ist daher nie symmetrisch. Gilt $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ und $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ mit $\\lambda_1 \\neq \\lambda_2$, nutzt man im mittleren Schritt $A^{\\mathrm T} = A$: $\\lambda_1\\mathbf{x}^{\\mathrm T}\\mathbf{y} = (A\\mathbf{x})^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm T}\\mathbf{y}$, also $(\\lambda_1 - \\lambda_2)\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$ und damit $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$. Zudem existieren stets $n$ unabhängige Eigenvektoren (ebenfalls hier ohne Beweis): Ein Eigenwert der Vielfachheit $k$ besitzt einen $k$-dimensionalen Eigenraum senkrecht zu allen übrigen Eigenräumen, in dem man $k$ orthogonale Einheitsvektoren frei wählen kann.",
+        "stumblingBlock": "„Eine $90^\\circ$-Drehung hat gar keine reellen Eigenwerte, und bei gewöhnlichen Matrizen stehen Eigenvektoren schief zueinander – warum garantiert allein $A^{\\mathrm T} = A$ immer reelle Eigenwerte UND stets eine senkrechte Eigenbasis, selbst wenn ein Eigenwert mehrfach auftritt?!“",
+        "openQuestion": "Bestimme für $B = \\begin{bmatrix} 8 & 6 \\\\ 6 & -1 \\end{bmatrix}$ durch quadratische Ergänzung die Eigenwerte $\\lambda_1, \\lambda_2$ sowie zwei orthonormale Eigenvektoren $\\mathbf{q}_1, \\mathbf{q}_2$ – und begründe ohne Ausrechnen einer Matrix, warum eine $2 \\times 2$-Matrix mit $\\lambda_1 = 5$ zu $(1, 0)$ und $\\lambda_2 = 2$ zu $(1, 1)$ niemals symmetrisch sein kann!",
+        "openQuestionAnswer": "Aus $\\operatorname{Spur}(B) = 7$ und $\\det B = -8 - 36 = -44$ folgt $\\lambda^2 - 7\\lambda - 44 = 0$, also $\\left(\\lambda - \\frac{7}{2}\\right)^2 = \\left(\\frac{9}{2}\\right)^2 + 6^2 = \\frac{225}{4} = \\left(\\frac{15}{2}\\right)^2$ und damit $\\lambda_1 = 11$ sowie $\\lambda_2 = -4$! Zu $\\lambda_1 = 11$ liefert $B - 11I = \\begin{bmatrix} -3 & 6 \\\\ 6 & -12 \\end{bmatrix}$ den Einheitsvektor $\\mathbf{q}_1 = \\frac{1}{\\sqrt{5}}(2, 1)$, zu $\\lambda_2 = -4$ den dazu orthogonalen Einheitsvektor $\\mathbf{q}_2 = \\frac{1}{\\sqrt{5}}(-1, 2)$ ($\\mathbf{q}_1^{\\mathrm T}\\mathbf{q}_2 = 0$). Eine Matrix mit $\\lambda_1 = 5 \\neq 2 = \\lambda_2$ zu $(1, 0)$ und $(1, 1)$ kann nicht symmetrisch sein, weil $(1, 0)^{\\mathrm T}(1, 1) = 1 \\neq 0$ der Bedingung $(\\lambda_1 - \\lambda_2)\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$ widerspricht!",
+        "prerequisites": "Transponierte einer Matrix, Skalarprodukt und Orthogonalität sowie Eigenwerte aus Spur, Determinante und quadratischer Ergänzung (Comic „Spur und Determinante“).",
+        "learningPath": {
+          "before": "Comic „Spur und Determinante“",
+          "current": "Baustein „Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen“ · Reelle Eigenwerte, $(\\lambda_1 - \\lambda_2)\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$ & mehrfache Eigenwerte",
+          "next": "Comics „Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$“ und „Pivotvorzeichen & Eigenwerte zählen“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Reelle Eigenwerte und orthogonale Eigenvektoren symmetrischer Matrizen, im Baustein „Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen“) · Brücke zur Sek II (quadratische Ergänzung sowie Skalarprodukt als Orthogonalitätskriterium in Ebene und Raum, z. B. KCGO Hessen Themenfelder E.2 & Q2.2)",
+        "keywords": [
+          "symmetrische Matrix reelle Eigenwerte Beweis",
+          "orthogonale Eigenvektoren symmetrische Matrix",
+          "mehrfacher Eigenwert Eigenraum Ebene",
+          "orthonormale Eigenbasis",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu reellen Eigenwerten und orthogonalen Eigenvektoren symmetrischer Matrizen Aᵀ = A: Links beweist quadratische Ergänzung (λ − (a+c)/2)² = ((a−c)/2)² + b² ≥ 0 reelle Eigenwerte und liefert für A = [[2, 12], [12, 9]] die Werte λ₁ = 18 zu q₁ = (1/5)(3, 4) und λ₂ = −7 zu q₂ = (1/5)(−4, 3); rechts zeigt (λ₁ − λ₂)xᵀy = 0 die Orthogonalität und wählt für M = [[1, 2, −2], [2, 4, −4], [−2, −4, 4]] zum doppelten Eigenwert 0 zwei orthogonale Vektoren (2, −1, 0) und (2, 4, 5) in der Ebene senkrecht zu v₁ = (1, 2, −2).",
+        "panels": [
+          "Panel 1 – Drei Garantien für reelles $A^{\\mathrm T} = A$: Alle Eigenwerte sind reell, zu $\\lambda_1 \\neq \\lambda_2$ folgt aus $\\lambda_1\\mathbf{x}^{\\mathrm T}\\mathbf{y} = (A\\mathbf{x})^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm T}\\mathbf{y}$ sofort $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$, und es existiert stets eine orthonormale Eigenbasis $\\mathbf{q}_1, \\dots, \\mathbf{q}_n$!",
+          "Panel 2 – Aminas Denkanstoß: Warum schließt $A^{\\mathrm T} = A$ komplexe Eigenwerte wie bei Drehungen aus – und warum findet man stets (auch bei mehrfachen Eigenwerten) eine senkrechte Eigenbasis?",
+          "Panel 3 – Quadratsumme & mehrfacher Eigenwert: Links zeigt $\\left(\\lambda - \\frac{a+c}{2}\\right)^2 = \\left(\\frac{a-c}{2}\\right)^2 + b^2 \\geq 0$ reelle Wurzeln ($\\lambda_1 = \\lambda_2$ nur für $A = aI$) und liefert für $A = \\begin{bmatrix} 2 & 12 \\\\ 12 & 9 \\end{bmatrix}$ die Eigenwerte $\\lambda_1 = 18$ zu $\\mathbf{q}_1 = \\frac{1}{5}(3, 4)$ sowie $\\lambda_2 = -7$ zu $\\mathbf{q}_2 = \\frac{1}{5}(-4, 3)$ ($\\mathbf{q}_1^{\\mathrm T}\\mathbf{q}_2 = 0$). Rechts hat $M = \\begin{bmatrix} 1 & 2 & -2 \\\\ 2 & 4 & -4 \\\\ -2 & -4 & 4 \\end{bmatrix}$ (Rang 1, Spur 9) zu $\\lambda_1 = 9$ den Vektor $\\mathbf{v}_1 = (1, 2, -2)$ und zum doppelten $\\lambda = 0$ die ganze Ebene $x_1 + 2x_2 - 2x_3 = 0$ senkrecht zu $\\mathbf{v}_1$, in der wir orthogonal $\\mathbf{v}_2 = (2, -1, 0)$ und $\\mathbf{v}_3 = (2, 4, 5)$ wählen!",
+          "Panel 4 – Schnelltest für $B = \\begin{bmatrix} 8 & 6 \\\\ 6 & -1 \\end{bmatrix}$ ($\\lambda_1, \\lambda_2$ und $\\mathbf{q}_1, \\mathbf{q}_2$?) sowie Symmetrie-Test für $\\lambda_1 = 5$ zu $(1, 0)$ und $\\lambda_2 = 2$ zu $(1, 1)$!"
+        ]
+      },
+      "en": {
+        "title": "Symmetric Matrices $A^{\\mathrm T} = A$: Why Are Their Eigenvalues Always Real and Why Do They Always Have a $90^\\circ$ Eigenbasis?",
+        "goalTitle": "Use the real eigenvalues and perpendicular eigenvectors of a symmetric matrix",
+        "summary": "Every real symmetric $n \\times n$ matrix $A^{\\mathrm T} = A$ has only real eigenvalues, mutually perpendicular eigenspaces for distinct eigenvalues, and an orthonormal eigenbasis $\\mathbf{q}_1, \\dots, \\mathbf{q}_n$!",
+        "coreIdea": "For a real symmetric $2 \\times 2$ matrix $A = \\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix}$, completing the square on $\\lambda^2 - (a + c)\\lambda + (ac - b^2) = 0$ gives $\\left(\\lambda - \\frac{a + c}{2}\\right)^2 = \\left(\\frac{a - c}{2}\\right)^2 + b^2 \\geq 0$: a sum of two squares is never negative, so both eigenvalues are real (and equal only when $a = c$ and $b = 0$, i.e. $A = aI$). In general, every real symmetric $n \\times n$ matrix has only real eigenvalues (used here without proof; the general proof uses complex numbers with Hermitian matrices)—so a plane rotation without real eigenvalues is never symmetric. Whenever $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ and $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ with $\\lambda_1 \\neq \\lambda_2$, symmetry $A^{\\mathrm T} = A$ enters in the middle step: $\\lambda_1\\mathbf{x}^{\\mathrm T}\\mathbf{y} = (A\\mathbf{x})^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm T}\\mathbf{y}$, forcing $(\\lambda_1 - \\lambda_2)\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$ and $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$. Moreover, a real symmetric $n \\times n$ matrix always has $n$ independent eigenvectors (also used here without proof): an eigenvalue of multiplicity $k$ has a $k$-dimensional eigenspace perpendicular to all other eigenspaces, inside which any $k$ perpendicular unit vectors can be chosen.",
+        "stumblingBlock": "“A $90^\\circ$ rotation has no real eigenvalues, and ordinary matrices have tilted eigenvectors—why does $A^{\\mathrm T} = A$ alone force every eigenvalue to be real AND guarantee a $90^\\circ$ orthonormal eigenbasis, even when an eigenvalue repeats?!”",
+        "openQuestion": "For $B = \\begin{bmatrix} 8 & 6 \\\\ 6 & -1 \\end{bmatrix}$, complete the square to find $\\lambda_1, \\lambda_2$ and two orthonormal eigenvectors $\\mathbf{q}_1, \\mathbf{q}_2$—and without computing any matrix entries, explain why a $2 \\times 2$ matrix with $\\lambda_1 = 5$ on $(1, 0)$ and $\\lambda_2 = 2$ on $(1, 1)$ can never be symmetric!",
+        "openQuestionAnswer": "From $\\operatorname{trace}(B) = 7$ and $\\det B = -8 - 36 = -44$ we get $\\lambda^2 - 7\\lambda - 44 = 0$, or $\\left(\\lambda - \\frac{7}{2}\\right)^2 = \\left(\\frac{9}{2}\\right)^2 + 6^2 = \\frac{225}{4} = \\left(\\frac{15}{2}\\right)^2$, yielding $\\lambda_1 = 11$ and $\\lambda_2 = -4$! For $\\lambda_1 = 11$, $B - 11I = \\begin{bmatrix} -3 & 6 \\\\ 6 & -12 \\end{bmatrix}$ gives $\\mathbf{q}_1 = \\frac{1}{\\sqrt{5}}(2, 1)$, and for $\\lambda_2 = -4$ we get the perpendicular unit vector $\\mathbf{q}_2 = \\frac{1}{\\sqrt{5}}(-1, 2)$ ($\\mathbf{q}_1^{\\mathrm T}\\mathbf{q}_2 = 0$). A matrix with $\\lambda_1 = 5 \\neq 2 = \\lambda_2$ on $(1, 0)$ and $(1, 1)$ cannot be symmetric because $(1, 0)^{\\mathrm T}(1, 1) = 1 \\neq 0$ violates $(\\lambda_1 - \\lambda_2)\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$!",
+        "prerequisites": "Matrix transposes, dot products and orthogonality, plus eigenvalues via trace, determinant, and completing the square (comic “Trace and Determinant”).",
+        "learningPath": {
+          "before": "Comic “Trace and Determinant”",
+          "current": "Building block “Symmetric matrices, $Q\\Lambda Q^{\\mathrm T}$ and the signs of pivots” · Real Eigenvalues, $(\\lambda_1 - \\lambda_2)\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$ & Repeated Eigenvalues",
+          "next": "Comics “Spectral Theorem $A = Q\\Lambda Q^{\\mathrm T}$” and “Pivot Signs & Counting Eigenvalues”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Real Eigenvalues and Perpendicular Eigenvectors of Symmetric Matrices, in the building block “Symmetric matrices, $Q\\Lambda Q^{\\mathrm T}$ and the signs of pivots”) · Upper Secondary Bridge (completing the square and dot-product orthogonality in 2D and 3D)",
+        "keywords": [
+          "symmetric matrix real eigenvalues proof",
+          "perpendicular eigenvectors symmetric matrix",
+          "repeated eigenvalue eigenspace plane",
+          "orthonormal eigenbasis",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on real eigenvalues and perpendicular eigenvectors of symmetric matrices Aᵀ = A: left card completes the square (λ − (a+c)/2)² = ((a−c)/2)² + b² ≥ 0 to prove real roots and solves A = [[2, 12], [12, 9]] for λ₁ = 18 on q₁ = (1/5)(3, 4) and λ₂ = −7 on q₂ = (1/5)(−4, 3); right card proves (λ₁ − λ₂)xᵀy = 0 and picks perpendicular vectors (2, −1, 0) and (2, 4, 5) in the double-eigenvalue plane N(M) perpendicular to v₁ = (1, 2, −2) for M = [[1, 2, −2], [2, 4, −4], [−2, −4, 4]].",
+        "panels": [
+          "Panel 1 – Three guarantees for real $A^{\\mathrm T} = A$: Every eigenvalue is real, distinct $\\lambda_1 \\neq \\lambda_2$ obey $\\lambda_1\\mathbf{x}^{\\mathrm T}\\mathbf{y} = (A\\mathbf{x})^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm T}\\mathbf{y} \\Rightarrow \\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$, and an orthonormal eigenbasis $\\mathbf{q}_1, \\dots, \\mathbf{q}_n$ always exists!",
+          "Panel 2 – Amina’s question: Why does $A^{\\mathrm T} = A$ rule out complex rotation eigenvalues—and why does it always guarantee a $90^\\circ$ eigenbasis even when an eigenvalue is repeated?",
+          "Panel 3 – Sum of squares & repeated eigenvalue: Left card shows $\\left(\\lambda - \\frac{a+c}{2}\\right)^2 = \\left(\\frac{a-c}{2}\\right)^2 + b^2 \\geq 0$ ($\\lambda_1 = \\lambda_2$ only for $A = aI$) and solves $A = \\begin{bmatrix} 2 & 12 \\\\ 12 & 9 \\end{bmatrix}$ for $\\lambda_1 = 18$ on $\\mathbf{q}_1 = \\frac{1}{5}(3, 4)$ and $\\lambda_2 = -7$ on $\\mathbf{q}_2 = \\frac{1}{5}(-4, 3)$ ($\\mathbf{q}_1^{\\mathrm T}\\mathbf{q}_2 = 0$). Right card analyzes $M = \\begin{bmatrix} 1 & 2 & -2 \\\\ 2 & 4 & -4 \\\\ -2 & -4 & 4 \\end{bmatrix}$ (rank 1, trace 9): $\\lambda_1 = 9$ has $\\mathbf{v}_1 = (1, 2, -2)$ while double $\\lambda = 0$ has the plane $x_1 + 2x_2 - 2x_3 = 0$ perpendicular to $\\mathbf{v}_1$, inside which we choose perpendicular $\\mathbf{v}_2 = (2, -1, 0)$ and $\\mathbf{v}_3 = (2, 4, 5)$!",
+          "Panel 4 – Quick check on $B = \\begin{bmatrix} 8 & 6 \\\\ 6 & -1 \\end{bmatrix}$ ($\\lambda_1, \\lambda_2$ and $\\mathbf{q}_1, \\mathbf{q}_2$?) plus symmetry test for $\\lambda_1 = 5$ on $(1, 0)$ and $\\lambda_2 = 2$ on $(1, 1)$!"
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "spectral-theorem",
+      "assetSlug": "u12-02-spectral-theorem",
+      "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "9460c3ff-e72d-4107-bc73-087d217200aa",
+        "ed5d869b-af4e-4b80-b34d-a2338e16ce34",
+        "b72d87d4-763e-54aa-940d-31f195b51700"
+      ],
+      "de": {
+        "title": "Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$: Wie zerfällt jede symmetrische Matrix in senkrechte Geraden-Projektionen?",
+        "goalTitle": "Eine symmetrische Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen",
+        "summary": "Mit orthonormalen Eigenvektoren $\\mathbf{q}_1, \\dots, \\mathbf{q}_n$ in den Spalten von $Q$ gilt $Q^{-1} = Q^{\\mathrm T}$ und damit $A = Q\\Lambda Q^{\\mathrm T} = \\sum_{i=1}^n \\lambda_i\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ – eine gewichtete Summe orthogonaler Geraden-Projektoren $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$, die für $\\lambda_i \\neq 0$ sofort auch $A^{-1} = \\sum_{i=1}^n \\frac{1}{\\lambda_i}P_i$ liefert!",
+        "coreIdea": "Wählt man für eine reelle symmetrische $n \\times n$-Matrix $A$ paarweise orthogonale Eigenvektoren der Länge 1 als Spalten $\\mathbf{q}_1, \\dots, \\mathbf{q}_n$ von $Q$, so ist $Q$ orthogonal ($Q^{-1} = Q^{\\mathrm T}$), und aus $A = S\\Lambda S^{-1}$ wird der Spektralsatz (Hauptachsensatz) $A = Q\\Lambda Q^{\\mathrm T} = \\lambda_1\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\dots + \\lambda_n\\mathbf{q}_n\\mathbf{q}_n^{\\mathrm T}$ (Spalten von $Q\\Lambda$ mal Zeilen von $Q^{\\mathrm T}$). Jedes $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ (bzw. $\\mathbf{v}_i\\mathbf{v}_i^{\\mathrm T}/(\\mathbf{v}_i^{\\mathrm T}\\mathbf{v}_i)$ für unnormiertes $\\mathbf{v}_i$) ist die Projektionsmatrix auf die Gerade durch $\\mathbf{q}_i$: Diese Projektoren erfüllen $P_1 + \\dots + P_n = QQ^{\\mathrm T} = I$, $P_i^2 = P_i$ und $P_iP_j = 0$ für $i \\neq j$ (weil $\\mathbf{q}_i^{\\mathrm T}\\mathbf{q}_j = 0$ gilt). Umgekehrt ist jedes $Q\\Lambda Q^{\\mathrm T}$ wegen $(Q\\Lambda Q^{\\mathrm T})^{\\mathrm T} = Q\\Lambda Q^{\\mathrm T}$ automatisch symmetrisch, sodass man symmetrische Matrizen mit gewünschten Eigenwerten auf vorgegebenen senkrechten Geraden ganz ohne Inversion konstruiert. Ist kein Eigenwert 0, liefern dieselben Projektoren sofort die Inverse $A^{-1} = \\frac{1}{\\lambda_1}P_1 + \\dots + \\frac{1}{\\lambda_n}P_n$, weil $A \\cdot A^{-1} = P_1 + \\dots + P_n = I$ ergibt!",
+        "stumblingBlock": "„Bei $A = S\\Lambda S^{-1}$ musste ich $S$ mühsam invertieren – warum reicht bei symmetrischem $A$ bloßes Transponieren $Q^{\\mathrm T}$, und wie liefern die Rang-1-Projektoren $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ sogar $A^{-1}$ ganz ohne Matrixinversion?!“",
+        "openQuestion": "Nutze die orthogonalen Richtungen $\\mathbf{u}_1 = (1, 1)$ und $\\mathbf{u}_2 = (1, -1)$: Wie lauten ihre Geraden-Projektoren $P_1$ und $P_2$, welche symmetrische Matrix ergibt $B = 6P_1 + 2P_2$ ganz ohne Inversion – und wie lautet $B^{-1}$ direkt aus denselben $P_1$ und $P_2$?",
+        "openQuestionAnswer": "Mit $\\mathbf{q}_1 = \\frac{1}{\\sqrt{2}}(1, 1)$ und $\\mathbf{q}_2 = \\frac{1}{\\sqrt{2}}(1, -1)$ lauten die Projektoren $P_1 = \\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} = \\frac{1}{2}\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$ und $P_2 = \\mathbf{q}_2\\mathbf{q}_2^{\\mathrm T} = \\frac{1}{2}\\begin{bmatrix} 1 & -1 \\\\ -1 & 1 \\end{bmatrix}$ ($P_1 + P_2 = I$, $P_1P_2 = 0$). Daraus entsteht ohne Inversion sofort $B = 6P_1 + 2P_2 = \\begin{bmatrix} 3 & 3 \\\\ 3 & 3 \\end{bmatrix} + \\begin{bmatrix} 1 & -1 \\\\ -1 & 1 \\end{bmatrix} = \\begin{bmatrix} 4 & 2 \\\\ 2 & 4 \\end{bmatrix}$, und mit den Kehrwerten der Eigenwerte folgt direkt $B^{-1} = \\frac{1}{6}P_1 + \\frac{1}{2}P_2 = \\frac{1}{12}\\begin{bmatrix} 4 & -2 \\\\ -2 & 4 \\end{bmatrix} = \\frac{1}{6}\\begin{bmatrix} 2 & -1 \\\\ -1 & 2 \\end{bmatrix}$!",
+        "prerequisites": "Reelle Eigenwerte und orthogonale Eigenvektoren symmetrischer Matrizen, Diagonalisierung $A = S\\Lambda S^{-1}$ sowie orthogonale Matrizen $Q^{\\mathrm T}Q = I$ (Comics „Symmetrische Matrizen $A^{\\mathrm T} = A$“, „Diagonalisierung $A = S\\Lambda S^{-1}$“ und „Orthonormale Spalten $Q$“).",
+        "learningPath": {
+          "before": "Comics „Symmetrische Matrizen $A^{\\mathrm T} = A$“, „Diagonalisierung $A = S\\Lambda S^{-1}$“ und „Orthonormale Spalten $Q$“",
+          "current": "Baustein „Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen“ · Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$, Projektorsumme $\\sum \\lambda_i\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ & Konstruktion ohne Inversion",
+          "next": "Comics „Pivotvorzeichen & Eigenwerte zählen“ und „Ellipsenachsen von $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$ und Projektionszerlegung symmetrischer Matrizen, im Baustein „Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen“) · Brücke zur Sek II (orthogonale Vektoren, Einheitsvektoren sowie orthogonale Projektionen und Spiegelungen als Matrixabbildungen, z. B. KCGO Hessen Themenfeld Q2.2 und Wahlthemenfeld Q2.5)",
+        "keywords": [
+          "Spektralsatz Q Lambda Q transponiert",
+          "Hauptachsensatz symmetrische Matrix",
+          "Projektionsmatrizen Summe q q transponiert",
+          "Inverse aus Eigenwerten und Projektoren",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zum Spektralsatz A = QΛQᵀ = ∑ λᵢqᵢqᵢᵀ: Links wird A = [[4, 12], [12, 11]] mit λ₁ = 20 zu q₁ = (1/5)(3, 4) und λ₂ = −5 zu q₂ = (1/5)(−4, 3) in P₁ = (1/25)[[9, 12], [12, 16]] und P₂ = (1/25)[[16, −12], [−12, 9]] zerlegt (A = 20P₁ − 5P₂ und A⁻¹ = (1/20)P₁ − (1/5)P₂ = (1/100)[[−11, 12], [12, −4]]); rechts wird umgekehrt aus λ₁ = 9 auf (1, 2) und λ₂ = −1 auf (−2, 1) ohne Inversion M = 9P₁ − P₂ = [[1, 4], [4, 7]] gebaut.",
+        "panels": [
+          "Panel 1 – Spektralsatz mit $Q = \\begin{bmatrix} \\mathbf{q}_1 & \\dots & \\mathbf{q}_n \\end{bmatrix}$ ($Q^{-1} = Q^{\\mathrm T}$): $A = Q\\Lambda Q^{\\mathrm T} = \\lambda_1\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\dots + \\lambda_n\\mathbf{q}_n\\mathbf{q}_n^{\\mathrm T}$ mit $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$, $P_1 + \\dots + P_n = I$, $P_i^2 = P_i$, $P_iP_j = 0$ ($i \\neq j$) und $A^{-1} = \\sum \\frac{1}{\\lambda_i}P_i$ für $\\lambda_i \\neq 0$!",
+          "Panel 2 – Noahs Denkanstoß: Warum ersetzt bei symmetrischem $A$ Transponieren $Q^{\\mathrm T}$ die Matrixinversion $S^{-1}$ – und wie liefern die Projektoren $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ sowohl Wunschmatrizen als auch $A^{-1}$ ohne Inversion?",
+          "Panel 3 – Zerlegung & Konstruktion: Links zerfällt $A = \\begin{bmatrix} 4 & 12 \\\\ 12 & 11 \\end{bmatrix}$ ($\\lambda_1 = 20$ zu $\\mathbf{q}_1 = \\frac{1}{5}(3, 4)$, $\\lambda_2 = -5$ zu $\\mathbf{q}_2 = \\frac{1}{5}(-4, 3)$) mit $P_1 = \\frac{1}{25}\\begin{bmatrix} 9 & 12 \\\\ 12 & 16 \\end{bmatrix}$ und $P_2 = \\frac{1}{25}\\begin{bmatrix} 16 & -12 \\\\ -12 & 9 \\end{bmatrix}$ in $A = 20P_1 - 5P_2$ und liefert direkt $A^{-1} = \\frac{1}{20}P_1 - \\frac{1}{5}P_2 = \\frac{1}{100}\\begin{bmatrix} -11 & 12 \\\\ 12 & -4 \\end{bmatrix}$. Rechts baut $M = 9P_1 - 1P_2$ mit $P_1 = \\frac{1}{5}\\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix}$ auf $(1, 2)$ und $P_2 = I - P_1 = \\frac{1}{5}\\begin{bmatrix} 4 & -2 \\\\ -2 & 1 \\end{bmatrix}$ auf $(-2, 1)$ ganz ohne Inversion die symmetrische Matrix $M = \\begin{bmatrix} 1 & 4 \\\\ 4 & 7 \\end{bmatrix}$!",
+          "Panel 4 – Schnelltest für $\\mathbf{u}_1 = (1, 1)$ und $\\mathbf{u}_2 = (1, -1)$: Wie lauten $P_1$ und $P_2$, welche symmetrische Matrix ist $B = 6P_1 + 2P_2$ – und wie lautet $B^{-1}$ direkt aus $P_1$ und $P_2$?"
+        ]
+      },
+      "en": {
+        "title": "Spectral Theorem $A = Q\\Lambda Q^{\\mathrm T}$: How Does Every Symmetric Matrix Split Into Perpendicular Line Projections?",
+        "goalTitle": "Factor a symmetric matrix as $A = Q\\Lambda Q^{\\mathrm T}$",
+        "summary": "Putting orthonormal eigenvectors $\\mathbf{q}_1, \\dots, \\mathbf{q}_n$ into the columns of $Q$ gives $Q^{-1} = Q^{\\mathrm T}$ and $A = Q\\Lambda Q^{\\mathrm T} = \\sum_{i=1}^n \\lambda_i\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$—a weighted sum of perpendicular line projectors $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ that also yields $A^{-1} = \\sum_{i=1}^n \\frac{1}{\\lambda_i}P_i$ whenever all $\\lambda_i \\neq 0$!",
+        "coreIdea": "Choosing perpendicular unit eigenvectors $\\mathbf{q}_1, \\dots, \\mathbf{q}_n$ of a real symmetric $n \\times n$ matrix $A$ as the columns of $Q$ makes $Q$ orthogonal ($Q^{-1} = Q^{\\mathrm T}$), turning $A = S\\Lambda S^{-1}$ into the spectral theorem (principal axis theorem) $A = Q\\Lambda Q^{\\mathrm T} = \\lambda_1\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\dots + \\lambda_n\\mathbf{q}_n\\mathbf{q}_n^{\\mathrm T}$ (columns of $Q\\Lambda$ times rows of $Q^{\\mathrm T}$). Each $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ (or $\\mathbf{v}_i\\mathbf{v}_i^{\\mathrm T}/(\\mathbf{v}_i^{\\mathrm T}\\mathbf{v}_i)$ for unnormalized $\\mathbf{v}_i$) is the projection matrix onto the line through $\\mathbf{q}_i$: these projectors satisfy $P_1 + \\dots + P_n = QQ^{\\mathrm T} = I$, $P_i^2 = P_i$, and $P_iP_j = 0$ for $i \\neq j$ (since $\\mathbf{q}_i^{\\mathrm T}\\mathbf{q}_j = 0$). Conversely, every $Q\\Lambda Q^{\\mathrm T}$ is symmetric because $(Q\\Lambda Q^{\\mathrm T})^{\\mathrm T} = Q\\Lambda Q^{\\mathrm T}$, letting us build symmetric matrices with chosen eigenvalues on chosen perpendicular lines with zero matrix inversion. Whenever no eigenvalue is 0, the very same pieces give $A^{-1} = \\frac{1}{\\lambda_1}P_1 + \\dots + \\frac{1}{\\lambda_n}P_n$ because $A \\cdot A^{-1} = P_1 + \\dots + P_n = I$!",
+        "stumblingBlock": "“In $A = S\\Lambda S^{-1}$ I had to invert $S$—why does a symmetric matrix let me simply transpose $Q$, and how do the rank-1 line projectors $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ even give $A^{-1}$ without inverting any matrix?!”",
+        "openQuestion": "Using the perpendicular directions $\\mathbf{u}_1 = (1, 1)$ and $\\mathbf{u}_2 = (1, -1)$: what are their line projection matrices $P_1$ and $P_2$, which symmetric matrix is $B = 6P_1 + 2P_2$ without inverting anything—and what is $B^{-1}$ directly from those same $P_1$ and $P_2$?",
+        "openQuestionAnswer": "With $\\mathbf{q}_1 = \\frac{1}{\\sqrt{2}}(1, 1)$ and $\\mathbf{q}_2 = \\frac{1}{\\sqrt{2}}(1, -1)$, the line projectors are $P_1 = \\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} = \\frac{1}{2}\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$ and $P_2 = \\mathbf{q}_2\\mathbf{q}_2^{\\mathrm T} = \\frac{1}{2}\\begin{bmatrix} 1 & -1 \\\\ -1 & 1 \\end{bmatrix}$ ($P_1 + P_2 = I$, $P_1P_2 = 0$). Combining them with zero inversion gives $B = 6P_1 + 2P_2 = \\begin{bmatrix} 3 & 3 \\\\ 3 & 3 \\end{bmatrix} + \\begin{bmatrix} 1 & -1 \\\\ -1 & 1 \\end{bmatrix} = \\begin{bmatrix} 4 & 2 \\\\ 2 & 4 \\end{bmatrix}$, and reciprocal eigenvalues yield $B^{-1} = \\frac{1}{6}P_1 + \\frac{1}{2}P_2 = \\frac{1}{12}\\begin{bmatrix} 4 & -2 \\\\ -2 & 4 \\end{bmatrix} = \\frac{1}{6}\\begin{bmatrix} 2 & -1 \\\\ -1 & 2 \\end{bmatrix}$!",
+        "prerequisites": "Real eigenvalues and perpendicular eigenvectors of symmetric matrices, diagonalization $A = S\\Lambda S^{-1}$, and orthogonal matrices $Q^{\\mathrm T}Q = I$ (comics “Symmetric Matrices $A^{\\mathrm T} = A$”, “Diagonalization $A = S\\Lambda S^{-1}$”, and “Orthonormal Columns $Q$”).",
+        "learningPath": {
+          "before": "Comics “Symmetric Matrices $A^{\\mathrm T} = A$”, “Diagonalization $A = S\\Lambda S^{-1}$”, and “Orthonormal Columns $Q$”",
+          "current": "Building block “Symmetric matrices, $Q\\Lambda Q^{\\mathrm T}$ and the signs of pivots” · Spectral Theorem $A = Q\\Lambda Q^{\\mathrm T}$, Projection Sum $\\sum \\lambda_i\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ & Inversion-Free Construction",
+          "next": "Comics “Pivot Signs & Counting Eigenvalues” and “Axes of the Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Spectral Theorem $A = Q\\Lambda Q^{\\mathrm T}$ and Projection Decomposition of Symmetric Matrices, in the building block “Symmetric matrices, $Q\\Lambda Q^{\\mathrm T}$ and the signs of pivots”) · Upper Secondary Bridge (orthogonal unit vectors plus orthogonal projections and reflections as matrix transformations)",
+        "keywords": [
+          "spectral theorem Q Lambda Q transpose",
+          "principal axis theorem symmetric matrix",
+          "rank one projection sum q q transpose",
+          "inverse from eigenvalues and projectors",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the spectral theorem A = QΛQᵀ = ∑ λᵢqᵢqᵢᵀ: left card splits A = [[4, 12], [12, 11]] (λ₁ = 20 on q₁ = (1/5)(3, 4), λ₂ = −5 on q₂ = (1/5)(−4, 3)) into P₁ = (1/25)[[9, 12], [12, 16]] and P₂ = (1/25)[[16, −12], [−12, 9]] so A = 20P₁ − 5P₂ and A⁻¹ = (1/20)P₁ − (1/5)P₂ = (1/100)[[−11, 12], [12, −4]]; right card builds symmetric M = 9P₁ − P₂ = [[1, 4], [4, 7]] backward from λ₁ = 9 on (1, 2) and λ₂ = −1 on (−2, 1) with no inversion.",
+        "panels": [
+          "Panel 1 – Spectral theorem with $Q = \\begin{bmatrix} \\mathbf{q}_1 & \\dots & \\mathbf{q}_n \\end{bmatrix}$ ($Q^{-1} = Q^{\\mathrm T}$): $A = Q\\Lambda Q^{\\mathrm T} = \\lambda_1\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\dots + \\lambda_n\\mathbf{q}_n\\mathbf{q}_n^{\\mathrm T}$ where $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ obey $P_1 + \\dots + P_n = I$, $P_i^2 = P_i$, $P_iP_j = 0$ ($i \\neq j$), and $A^{-1} = \\sum \\frac{1}{\\lambda_i}P_i$ when all $\\lambda_i \\neq 0$!",
+          "Panel 2 – Noah’s question: Why does symmetry let $Q^{\\mathrm T}$ replace $S^{-1}$—and how do the line projectors $P_i = \\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ build custom symmetric matrices and $A^{-1}$ with zero inversion?",
+          "Panel 3 – Splitting & building backward: Left card splits $A = \\begin{bmatrix} 4 & 12 \\\\ 12 & 11 \\end{bmatrix}$ ($\\lambda_1 = 20$ on $\\mathbf{q}_1 = \\frac{1}{5}(3, 4)$, $\\lambda_2 = -5$ on $\\mathbf{q}_2 = \\frac{1}{5}(-4, 3)$) into $P_1 = \\frac{1}{25}\\begin{bmatrix} 9 & 12 \\\\ 12 & 16 \\end{bmatrix}$ and $P_2 = \\frac{1}{25}\\begin{bmatrix} 16 & -12 \\\\ -12 & 9 \\end{bmatrix}$ so $A = 20P_1 - 5P_2$ and $A^{-1} = \\frac{1}{20}P_1 - \\frac{1}{5}P_2 = \\frac{1}{100}\\begin{bmatrix} -11 & 12 \\\\ 12 & -4 \\end{bmatrix}$. Right card builds $M = 9P_1 - 1P_2 = \\begin{bmatrix} 1 & 4 \\\\ 4 & 7 \\end{bmatrix}$ backward from $P_1 = \\frac{1}{5}\\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix}$ on $(1, 2)$ and $P_2 = I - P_1 = \\frac{1}{5}\\begin{bmatrix} 4 & -2 \\\\ -2 & 1 \\end{bmatrix}$ on $(-2, 1)$!",
+          "Panel 4 – Quick check on $\\mathbf{u}_1 = (1, 1)$ and $\\mathbf{u}_2 = (1, -1)$: What are $P_1$ and $P_2$, what symmetric matrix is $B = 6P_1 + 2P_2$—and what is $B^{-1}$ directly from $P_1$ and $P_2$?"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "pivot-signs",
+      "assetSlug": "u12-03-pivot-signs",
+      "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "3e4032bd-4d8c-4e72-bfdd-64a34df053c9",
+        "f7dcf8c8-06c1-5972-b02a-9d35e5ab7600"
+      ],
+      "de": {
+        "title": "Pivotvorzeichen & Eigenwerte zählen: Wie verrät Elimination ohne Polynom, wo die Eigenwerte liegen?",
+        "goalTitle": "Positive und negative Eigenwerte anhand der Pivots zählen",
+        "summary": "Liefert die Elimination an einer symmetrischen $n \\times n$-Matrix $A$ ohne Zeilentausch $n$ Pivots ungleich 0, so stimmen die Anzahlen positiver und negativer Pivots exakt mit den Anzahlen positiver und negativer Eigenwerte überein – und liefert auch $A - cI$ ohne Zeilentausch $n$ Pivots ungleich 0, zählen ihre positiven Pivots die Eigenwerte von $A$ oberhalb von $c$!",
+        "coreIdea": "Bei einer symmetrischen $n \\times n$-Matrix $A$ ($A^{\\mathrm T} = A$), deren Elimination ohne Zeilentausch $n$ Pivots ungleich 0 liefert, ist die Anzahl positiver Pivots gleich der Anzahl positiver Eigenwerte und die Anzahl negativer Pivots gleich der Anzahl negativer Eigenwerte ($0$ ist kein Eigenwert, da das Produkt der Pivots gleich $\\det A = \\lambda_1 \\cdots \\lambda_n$ ist; wir beweisen den $2 \\times 2$-Fall und nutzen den allgemeinen Satz ohne Beweis). Im Fall $2 \\times 2$ mit $a \\neq 0$ und $ac - b^2 \\neq 0$ lauten die Pivots $a$ und $\\frac{ac - b^2}{a}$ mit Produkt $ac - b^2 = \\lambda_1\\lambda_2$: Für $\\det A < 0$ ist genau je einer negativ; für $\\det A > 0$ erzwingt $ac > b^2 \\geq 0$, dass $c$ und die Spur $\\lambda_1 + \\lambda_2 = a + c$ das Vorzeichen von $a$ teilen. Pivots sind NICHT die Eigenwerte – nur ihre Anzahlen nach Vorzeichen und ihr Produkt $\\det A$ stimmen überein! Symmetrie ist unverzichtbar: Nichtsymmetrische Matrizen können trotz positiver Pivots negative reelle Eigenwerte haben (dort muss man zusätzlich die Diskriminante $> 0$ prüfen). Da $A - cI$ die Eigenwerte $\\lambda - c$ hat, zählen die positiven Pivots einer eigenen zeilentauschfreien Elimination von $A - cI$ (mit $n$ Pivots $\\neq 0$) genau die Eigenwerte von $A$ oberhalb von $c$!",
+        "stumblingBlock": "„Elimination verändert doch die Eigenwerte einer Matrix komplett – wie können die bloßen Vorzeichen der Pivots trotzdem exakt zählen, wie viele Eigenwerte positiv, negativ oder größer als $4$ sind, und warum bricht die Regel ohne Symmetrie sofort zusammen?!“",
+        "openQuestion": "Zähle für die symmetrische Matrix $M = \\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & 2 & 1 \\\\ 0 & 1 & 4 \\end{bmatrix}$ ganz ohne charakteristisches Polynom anhand der Pivots von $M$ und $M - 2I$, wie viele Eigenwerte von $M$ negativ sind, im offenen Intervall $(0, 2)$ liegen bzw. größer als $2$ sind!",
+        "openQuestionAnswer": "Beide Matrizen sind symmetrisch und kommen ohne Zeilentausch aus: $M$ hat die drei Pivots $1$, $2 - 1 = 1$ und $4 - 1 = 3$ (alle 3 positiv, keiner 0), also hat $M$ drei positive und 0 negative Eigenwerte! Die verschobene Matrix $M - 2I = \\begin{bmatrix} -1 & 1 & 0 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 2 \\end{bmatrix}$ hat ohne Zeilentausch die drei Pivots $-1$, $0 + 1 = 1$ und $2 - 1 = 1$ (2 positiv, 1 negativ, keiner 0), sodass genau 2 Eigenwerte von $M$ größer als 2 sind (und keiner gleich 2 ist). Zusammen hat $M$ also 0 negative Eigenwerte, genau 1 Eigenwert im offenen Intervall $(0, 2)$ und 2 Eigenwerte oberhalb von 2!",
+        "prerequisites": "Gauß-Elimination und Pivots, Determinante als Pivotprodukt, reelle Eigenwerte symmetrischer Matrizen sowie Verschiebung $A - cI$ (Comics „Symmetrische Matrizen $A^{\\mathrm T} = A$“ und „Verschiebung $A + cI$ vs. Summe $A + B$“).",
+        "learningPath": {
+          "before": "Comics „Symmetrische Matrizen $A^{\\mathrm T} = A$“ und „Verschiebung $A + cI$ vs. Summe $A + B$“",
+          "current": "Baustein „Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen“ · Pivotvorzeichen zählen Eigenwertvorzeichen, Schwellenzählung mit $A - cI$ & Symmetriebedingung",
+          "next": "Abschlussaufgabe des Bausteins „Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen“ & Comic „Positiv definite Matrizen prüfen“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Vorzeichen der Pivots und Trägheitssatz für Eigenwerte symmetrischer Matrizen, im Baustein „Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen“) · Brücke zur Sek II (Gauß-Verfahren ohne Zeilentausch sowie Vorzeichen- und Diskriminantenanalyse quadratischer Gleichungen)",
+        "keywords": [
+          "Pivotvorzeichen Eigenwerte zählen symmetrische Matrix",
+          "Eigenwerte oberhalb Schwelle A minus cI",
+          "Trägheitssatz Elimination ohne Polynom",
+          "Gegenbeispiel ohne Symmetrie Pivots Eigenwerte",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zum Zählen positiver und negativer Eigenwerte anhand der Pivots: Links hat A = [[2, 2, 0], [2, 1, 2], [0, 2, 5]] ohne Zeilentausch die Pivots 2, −1, 9 (2 positive, 1 negativer Eigenwert) und A − 4I = [[−2, 2, 0], [2, −3, 2], [0, 2, 1]] die Pivots −2, −1, 5 (1 Eigenwert > 4, also je einer < 0, in (0, 4) und > 4); rechts erklärt der 2×2-Beweis die Vorzeichengleichheit und kontrastiert mit nichtsymmetrischem N = [[1, 3], [−3, −6]] (Pivots 1, 3 > 0, aber Eigenwerte (−5 ± √13)/2 < 0).",
+        "panels": [
+          "Panel 1 – Pivotregel für symmetrisches $A^{\\mathrm T} = A$: Liefert Elimination ohne Zeilentausch $n$ Pivots $\\neq 0$, stimmen die Anzahlen positiver und negativer Pivots mit den Anzahlen positiver und negativer Eigenwerte überein ($0$ ist kein Eigenwert; Pivots $\\neq$ Eigenwerte!), und falls auch $A - cI$ ohne Zeilentausch $n$ Pivots $\\neq 0$ liefert, zählen ihre positiven Pivots die Eigenwerte $\\lambda > c$!",
+          "Panel 2 – Mias Denkanstoß: Warum bleiben die Vorzeichen-Anzahlen der Eigenwerte bei den Pivots erhalten, obwohl Elimination die Eigenwerte selbst verändert – und warum gilt das nur bei $A^{\\mathrm T} = A$?",
+          "Panel 3 – Einrahmen mit $A$ und $A - 4I$ vs. Falle ohne Symmetrie: Links liefert $A = \\begin{bmatrix} 2 & 2 & 0 \\\\ 2 & 1 & 2 \\\\ 0 & 2 & 5 \\end{bmatrix}$ ohne Zeilentausch die Pivots $2, -1, 9$ (2 positive, 1 negativer Eigenwert) und $A - 4I = \\begin{bmatrix} -2 & 2 & 0 \\\\ 2 & -3 & 2 \\\\ 0 & 2 & 1 \\end{bmatrix}$ die Pivots $-2, -1, 5$ (1 Eigenwert $> 4$), also liegt je ein Eigenwert unter $0$, in $(0, 4)$ und über $4$. Rechts beweist $ac > b^2 \\geq 0$ den $2 \\times 2$-Fall, während das nichtsymmetrische $N = \\begin{bmatrix} 1 & 3 \\\\ -3 & -6 \\end{bmatrix}$ trotz positiver Pivots $1$ und $3$ wegen $\\operatorname{Spur}(N) = -5$, $\\det N = 3$ und Diskriminante $25 - 12 = 13 > 0$ zwei reelle negative Eigenwerte $\\frac{-5 \\pm \\sqrt{13}}{2} < 0$ besitzt!",
+          "Panel 4 – Schnelltest für symmetrisches $M = \\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & 2 & 1 \\\\ 0 & 1 & 4 \\end{bmatrix}$ und $M - 2I$: Wie viele Eigenwerte von $M$ sind negativ, liegen in $(0, 2)$ bzw. sind größer als $2$?"
+        ]
+      },
+      "en": {
+        "title": "Pivot Signs & Counting Eigenvalues: How Does Elimination Tell Where Eigenvalues Lie Without Any Polynomial?",
+        "goalTitle": "Count positive and negative eigenvalues from the pivots",
+        "summary": "When elimination on a symmetric $n \\times n$ matrix $A$ needs no row exchanges and gives $n$ nonzero pivots, the counts of positive and negative pivots match the counts of positive and negative eigenvalues—and when $A - cI$ likewise gives $n$ nonzero pivots without row exchanges, its positive pivots count the eigenvalues of $A$ above $c$!",
+        "coreIdea": "For a symmetric $n \\times n$ matrix $A$ ($A^{\\mathrm T} = A$), whenever elimination runs without row exchanges and gives $n$ nonzero pivots, the number of positive pivots equals the number of positive eigenvalues and the number of negative pivots equals the number of negative eigenvalues ($0$ is no eigenvalue since the pivots multiply to $\\det A = \\lambda_1 \\cdots \\lambda_n$; we prove the $2 \\times 2$ case and use the general fact without proof). In the $2 \\times 2$ case with $a \\neq 0$ and $ac - b^2 \\neq 0$, the pivots $a$ and $\\frac{ac - b^2}{a}$ multiply to $ac - b^2 = \\lambda_1\\lambda_2$: when $\\det A < 0$, one of each is negative; when $\\det A > 0$, $ac > b^2 \\geq 0$ forces $c$ and the trace $\\lambda_1 + \\lambda_2 = a + c$ to share the sign of $a$. Pivots are NOT the eigenvalues—only their counts by sign and their product $\\det A$ agree! Symmetry is essential: a nonsymmetric matrix can have all positive pivots yet negative real eigenvalues (checking discriminant $> 0$ confirms they are real). Since $A - cI$ has eigenvalues $\\lambda - c$, running a fresh row-exchange-free elimination on $A - cI$ (with $n$ nonzero pivots) counts the eigenvalues of $A$ strictly above $c$!",
+        "stumblingBlock": "“Elimination changes a matrix’s eigenvalues completely—how can the signs of the pivots still count exactly how many eigenvalues are positive, negative, or above $4$, and why does the rule collapse the instant $A$ isn’t symmetric?!”",
+        "openQuestion": "For the symmetric matrix $M = \\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & 2 & 1 \\\\ 0 & 1 & 4 \\end{bmatrix}$, compute the pivots of $M$ and $M - 2I$ without any characteristic polynomial to find how many eigenvalues of $M$ are negative, lie in the open interval $(0, 2)$, and exceed $2$!",
+        "openQuestionAnswer": "Both matrices are symmetric and need no row exchanges: $M$ has the three pivots $1$, $2 - 1 = 1$, and $4 - 1 = 3$ (all 3 positive, none 0), so $M$ has 3 positive and 0 negative eigenvalues! Next, $M - 2I = \\begin{bmatrix} -1 & 1 & 0 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 2 \\end{bmatrix}$ has pivots $-1$, $0 + 1 = 1$, and $2 - 1 = 1$ without row exchanges (2 positive, 1 negative, none 0), meaning exactly 2 eigenvalues of $M$ exceed 2 (and none equals 2). Comparing the two counts, $M$ has 0 negative eigenvalues, 1 eigenvalue in $(0, 2)$, and 2 eigenvalues above 2!",
+        "prerequisites": "Gaussian elimination and pivots, determinant as pivot product, real eigenvalues of symmetric matrices, and shifting $A - cI$ (comics “Symmetric Matrices $A^{\\mathrm T} = A$” and “Shifting $A + cI$ vs. Adding $A + B$”).",
+        "learningPath": {
+          "before": "Comics “Symmetric Matrices $A^{\\mathrm T} = A$” and “Shifting $A + cI$ vs. Adding $A + B$”",
+          "current": "Building block “Symmetric matrices, $Q\\Lambda Q^{\\mathrm T}$ and the signs of pivots” · Counting Eigenvalue Signs From Pivots, Threshold Shift $A - cI$ & Why Symmetry Matters",
+          "next": "Closing task of “Symmetric matrices, $Q\\Lambda Q^{\\mathrm T}$ and the signs of pivots” & comic “Testing Positive Definite Matrices”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Signs of Pivots and Eigenvalue Counts for Symmetric Matrices, in the building block “Symmetric matrices, $Q\\Lambda Q^{\\mathrm T}$ and the signs of pivots”) · Upper Secondary Bridge (Gaussian elimination without row swaps plus sign and discriminant analysis of quadratic equations)",
+        "keywords": [
+          "count eigenvalues from pivot signs",
+          "eigenvalues above threshold A minus cI",
+          "symmetric matrix inertia elimination",
+          "nonsymmetric counterexample positive pivots negative eigenvalues",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on counting positive and negative eigenvalues from pivots: left card eliminates A = [[2, 2, 0], [2, 1, 2], [0, 2, 5]] without row exchanges to get pivots 2, −1, 9 (2 positive, 1 negative eigenvalue) and eliminates A − 4I = [[−2, 2, 0], [2, −3, 2], [0, 2, 1]] to get pivots −2, −1, 5 (1 eigenvalue > 4, placing one eigenvalue < 0, one in (0, 4), and one > 4); right card explains the 2×2 proof and contrasts with nonsymmetric N = [[1, 3], [−3, −6]] (pivots 1, 3 > 0 yet real negative eigenvalues (−5 ± √13)/2 < 0).",
+        "panels": [
+          "Panel 1 – Pivot-sign rule for symmetric $A^{\\mathrm T} = A$: When elimination needs no row exchanges and gives $n$ nonzero pivots, positive and negative pivot counts match positive and negative eigenvalue counts ($0$ is no eigenvalue; pivots $\\neq$ eigenvalues!), and when $A - cI$ also gives $n$ nonzero pivots without row exchanges, its positive pivots count eigenvalues $\\lambda > c$!",
+          "Panel 2 – Mia’s question: Why do pivot signs match eigenvalue signs even though elimination changes the eigenvalues themselves—and why does the rule fail without $A^{\\mathrm T} = A$?",
+          "Panel 3 – Bracketing with $A$ and $A - 4I$ vs. nonsymmetric trap: Left card eliminates $A = \\begin{bmatrix} 2 & 2 & 0 \\\\ 2 & 1 & 2 \\\\ 0 & 2 & 5 \\end{bmatrix}$ without row exchanges to get pivots $2, -1, 9$ (2 positive, 1 negative eigenvalue) and $A - 4I = \\begin{bmatrix} -2 & 2 & 0 \\\\ 2 & -3 & 2 \\\\ 0 & 2 & 1 \\end{bmatrix}$ to get pivots $-2, -1, 5$ (1 eigenvalue $> 4$), so one eigenvalue lies below $0$, one in $(0, 4)$, and one above $4$. Right card proves the $2 \\times 2$ sign match via $ac > b^2 \\geq 0$ and contrasts with nonsymmetric $N = \\begin{bmatrix} 1 & 3 \\\\ -3 & -6 \\end{bmatrix}$, which has positive pivots $1$ and $3$ yet trace $-5$, determinant $3$, discriminant $25 - 12 = 13 > 0$, and two real negative eigenvalues $\\frac{-5 \\pm \\sqrt{13}}{2} < 0$!",
+          "Panel 4 – Quick check on symmetric $M = \\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & 2 & 1 \\\\ 0 & 1 & 4 \\end{bmatrix}$ and $M - 2I$: How many eigenvalues of $M$ are negative, lie in $(0, 2)$, and exceed $2$?"
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "positive-definite",
+      "assetSlug": "u12-04-positive-definite",
+      "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "3e4032bd-4d8c-4e72-bfdd-64a34df053c9",
+        "a1c79897-6ded-57f8-bee1-2d365a5083c9"
+      ],
+      "de": {
+        "title": "Positiv definite Matrizen prüfen: Vier äquivalente Tests – und warum stehen die Pivots direkt vor den Quadraten?",
+        "goalTitle": "Positive Definitheit einer symmetrischen Matrix prüfen",
+        "summary": "Eine symmetrische $n \\times n$-Matrix $A$ ist genau dann positiv definit, wenn alle $n$ Eigenwerte positiv sind, alle $n$ Pivots (ohne Zeilentausch) positiv sind, alle führenden Hauptminoren positiv sind oder $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ für alle $\\mathbf{x} \\neq \\mathbf{0}$ gilt – bei $n$ Pivots $\\neq 0$ ohne Zeilentausch stehen die Pivots beim quadratischen Ergänzen direkt als Gewichte vor den Quadraten!",
+        "coreIdea": "Für eine symmetrische $n \\times n$-Matrix $A$ führen vier Tests zur selben Entscheidung (positiv definit): (1) Alle $n$ Eigenwerte $\\lambda_i > 0$; (2) die Elimination ohne Zeilentausch liefert $n$ positive Pivots (die volle Anzahl $n$ ist wesentlich!); (3) Sylvester-Kriterium: alle führenden Hauptminoren – die linken oberen Determinanten der Größen $1 \\times 1$, $2 \\times 2$ bis $n \\times n$, bei zeilentauschfreien Pivots jeweils Produkt $p_1 \\cdots p_k$ der ersten $k$ Pivots – sind positiv ($\\det A > 0$ allein genügt nicht, da auch zwei negative Eigenwerte ein positives Produkt haben!); (4) die quadratische Form $\\mathbf{x}^{\\mathrm T}A\\mathbf{x}$ ist für jeden Vektor $\\mathbf{x} \\neq \\mathbf{0}$ strikt positiv (ihr Graph ist eine Schüssel mit eindeutigem Minimum 0 bei $\\mathbf{x} = \\mathbf{0}$). Für $A = \\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix}$ mit $a \\neq 0$ zählt der Nebendiagonaleintrag $b$ in $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = ax^2 + 2bxy + cy^2$ doppelt, und quadratische Ergänzung entspricht der Elimination: $ax^2 + 2bxy + cy^2 = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ac - b^2}{a}y^2$ trägt für $ac - b^2 \\neq 0$ außen die beiden Pivots und innen den Multiplikator $\\frac{b}{a}$ ($A = LDL^{\\mathrm T}$; ist das zweite Gewicht 0, fehlt der zweite Pivot)! Gilt $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} \\geq 0$ für alle $\\mathbf{x}$ mit Wert 0 bei einem $\\mathbf{x} \\neq \\mathbf{0}$ ($\\det A = 0$), ist $A$ nur positiv semidefinit; treten beide Vorzeichen auf, ist $A$ indefinit (Sattelpunkt im Ursprung).",
+        "stumblingBlock": "„Warum genügt $\\det A > 0$ allein NICHT für positive Definitheit – und wieso stehen nach dem quadratischen Ergänzen von $ax^2 + 2bxy + cy^2$ plötzlich exakt die Pivots vor den Quadraten und der Eliminationsfaktor in der Klammer?!“",
+        "openQuestion": "Prüfe $B = \\begin{bmatrix} 2 & 2 & 0 \\\\ 2 & 5 & 3 \\\\ 0 & 3 & 7 \\end{bmatrix}$ mit den führenden Hauptminoren und Pivots auf positive Definitheit – und schreibe $q(x, y) = 3x^2 - 6xy + 2y^2$ als $\\mathbf{x}^{\\mathrm T}C\\mathbf{x}$ mit symmetrischem $C$ sowie durch quadratische Ergänzung: Hat $q$ bei $(0, 0)$ ein Minimum (gib ein $(x, y)$ mit $q(x, y) < 0$ an)?",
+        "openQuestionAnswer": "Für $B$ sind alle drei führenden Hauptminoren positiv: $2 > 0$, $2 \\cdot 5 - 4 = 6 > 0$ und $\\det B = 2(35 - 9) - 2 \\cdot 14 = 24 > 0$ (die drei Pivots sind $2$, $6/2 = 3$ und $24/6 = 4 > 0$), also ist $B$ positiv definit! Wegen $2b = -6$ gehört $q(x, y) = 3x^2 - 6xy + 2y^2$ zur symmetrischen Matrix $C = \\begin{bmatrix} 3 & -3 \\\\ -3 & 2 \\end{bmatrix}$ ($\\det C = 6 - 9 = -3 < 0$). Quadratische Ergänzung liefert $q(x, y) = 3(x - y)^2 - y^2$ (Pivots $3 > 0$ und $-1 < 0$): Für $(x, y) = (1, 1)$ ist $q(1, 1) = -1 < 0$ (während $q(1, 0) = 3 > 0$ ist), also ist $C$ indefinit und $(0, 0)$ ein Sattelpunkt statt eines Minimums!",
+        "prerequisites": "Vorzeichen der Pivots symmetrischer Matrizen, Determinanten durch Elimination sowie quadratische Ergänzung (Comic „Pivotvorzeichen & Eigenwerte zählen“).",
+        "learningPath": {
+          "before": "Comic „Pivotvorzeichen & Eigenwerte zählen“",
+          "current": "Baustein „Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$“ · Vier Kriterien, Sylvester-Hauptminoren, $A = LDL^{\\mathrm T}$ als Quadratsumme & Abgrenzung semidefinit/indefinit",
+          "next": "Comics „Wann sind $A^{\\mathrm T}A$, Summen & Inverse positiv definit?“ und „Ellipsenachsen von $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Positive Definitheit, Sylvester-Kriterium und quadratische Formen $\\mathbf{x}^{\\mathrm T}A\\mathbf{x}$, im Baustein „Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$“) · Brücke zur Sek II (Scheitelpunktform durch quadratische Ergänzung und Extremwertbestimmung ohne Ableitungen, z. B. KCGO Hessen Themenfeld E.2)",
+        "keywords": [
+          "positiv definite Matrix prüfen Kriterien",
+          "Sylvester Kriterium führende Hauptminoren",
+          "quadratische Form Summe von Quadraten Pivots",
+          "positiv semidefinit indefinit Sattelpunkt",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zum Prüfen positiver Definitheit: Links besteht A = [[2, 6], [6, 23]] alle Tests (Hauptminoren 2, 10 > 0; Pivots 2, 5 > 0; xᵀAx = 2x² + 12xy + 23y² = 2(x + 3y)² + 5y² > 0 mit Schüssel-Minimum bei (0, 0)); rechts kontrastieren die det-Falle D = [[−2, 1], [1, −3]] (det = 5 > 0, aber p₁ = −2 < 0), das semidefinite S₀ = [[2, 6], [6, 18]] (2(x + 3y)² = 0 bei (−3, 1)) und das indefinite U = [[2, 6], [6, 15]] (2(x + 3y)² − 3y² = −3 bei (−3, 1), Sattelpunkt).",
+        "panels": [
+          "Panel 1 – Vier übereinstimmende Tests für symmetrisches $A$: (1) alle $n$ Eigenwerte $\\lambda_i > 0$, (2) $n$ positive Pivots ohne Zeilentausch, (3) alle führenden Hauptminoren $> 0$, (4) $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ für alle $\\mathbf{x} \\neq \\mathbf{0}$; für $a \\neq 0$ und $ac - b^2 \\neq 0$ stehen in $ax^2 + 2bxy + cy^2 = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ac - b^2}{a}y^2$ die Pivots direkt vor den Quadraten ($A = LDL^{\\mathrm T}$)!",
+          "Panel 2 – Leos Denkanstoß: Warum genügt $\\det A > 0$ allein nicht – und wieso stehen beim quadratischen Ergänzen exakt die Pivots vor den Quadraten und der Eliminationsfaktor in der Klammer?",
+          "Panel 3 – Schüssel vs. Gegenfälle: Links erfüllt $A = \\begin{bmatrix} 2 & 6 \\\\ 6 & 23 \\end{bmatrix}$ alle Tests (Hauptminoren $2 > 0$ und $10 > 0$, Pivots $2 > 0$ und $5 > 0$, $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 2x^2 + 12xy + 23y^2 = 2(x + 3y)^2 + 5y^2 > 0$ für $(x, y) \\neq (0, 0)$). Rechts hat $D = \\begin{bmatrix} -2 & 1 \\\\ 1 & -3 \\end{bmatrix}$ trotz $\\det D = 5 > 0$ den negativen ersten Pivot $-2 < 0$, $S_0 = \\begin{bmatrix} 2 & 6 \\\\ 6 & 18 \\end{bmatrix}$ ist wegen $2(x + 3y)^2 \\geq 0$ und Nullstelle $(-3, 1)$ nur positiv semidefinit, und $U = \\begin{bmatrix} 2 & 6 \\\\ 6 & 15 \\end{bmatrix}$ ist wegen $2(x + 3y)^2 - 3y^2$ ($+2$ bei $(1, 0)$, $-3$ bei $(-3, 1)$) indefinit mit Sattelpunkt in $(0, 0)$!",
+          "Panel 4 – Schnelltest für $B = \\begin{bmatrix} 2 & 2 & 0 \\\\ 2 & 5 & 3 \\\\ 0 & 3 & 7 \\end{bmatrix}$ (Hauptminoren & Pivots) und $q(x, y) = 3x^2 - 6xy + 2y^2$ (symmetrische Matrix $C$, quadratische Ergänzung & Vektor mit $q(x, y) < 0$?)"
+        ]
+      },
+      "en": {
+        "title": "Testing Positive Definite Matrices: Four Equivalent Tests — and Why Do the Pivots Stand Outside the Squares?",
+        "goalTitle": "Test a symmetric matrix for positive definiteness",
+        "summary": "A symmetric $n \\times n$ matrix $A$ is positive definite iff all $n$ eigenvalues are positive, all $n$ pivots (without row exchanges) are positive, all upper left determinants are positive, or $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ for every $\\mathbf{x} \\neq \\mathbf{0}$—and when $n$ nonzero pivots exist without row exchanges, completing the square puts them right outside the squares!",
+        "coreIdea": "For a symmetric $n \\times n$ matrix $A$, four tests always agree on positive definiteness: (1) all $n$ eigenvalues $\\lambda_i > 0$; (2) elimination without row exchanges gives $n$ positive pivots (having all $n$ pivots is essential!); (3) Sylvester’s criterion: all upper left determinants of sizes $1 \\times 1$, $2 \\times 2$, up to $n \\times n$—equal to the pivot product $p_1 \\cdots p_k$ whenever the first $k$ pivots exist without row exchanges—are positive ($\\det A > 0$ alone is not enough, since two negative eigenvalues also multiply to a positive determinant!); (4) the quadratic form $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ for every nonzero $\\mathbf{x} \\neq \\mathbf{0}$ (its graph is an upward bowl with unique minimum 0 at $\\mathbf{x} = \\mathbf{0}$). For $A = \\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix}$ with $a \\neq 0$, off-diagonal $b$ enters twice in $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = ax^2 + 2bxy + cy^2$, and completing the square mirrors elimination: $ax^2 + 2bxy + cy^2 = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ac - b^2}{a}y^2$ has the two pivots outside the squares and multiplier $\\frac{b}{a}$ inside whenever $ac - b^2 \\neq 0$ ($A = LDL^{\\mathrm T}$; a second weight of 0 means the second pivot is missing)! When $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} \\geq 0$ everywhere and hits 0 at a nonzero $\\mathbf{x}$ ($\\det A = 0$), $A$ is positive semidefinite; when values of both signs occur, $A$ is indefinite (a saddle at the origin).",
+        "stumblingBlock": "“Why isn’t $\\det A > 0$ enough for positive definiteness—and why does completing the square on $ax^2 + 2bxy + cy^2$ place the exact pivots outside the squares and the elimination multiplier inside?!”",
+        "openQuestion": "Test $B = \\begin{bmatrix} 2 & 2 & 0 \\\\ 2 & 5 & 3 \\\\ 0 & 3 & 7 \\end{bmatrix}$ for positive definiteness using its upper left determinants and pivots—and rewrite $q(x, y) = 3x^2 - 6xy + 2y^2$ as $\\mathbf{x}^{\\mathrm T}C\\mathbf{x}$ with symmetric $C$ and by completing the square: does $q$ have a minimum at $(0, 0)$ (give a vector $(x, y)$ with $q(x, y) < 0$)?",
+        "openQuestionAnswer": "For $B$, all three upper left determinants are positive: $2 > 0$, $2 \\cdot 5 - 4 = 6 > 0$, and $\\det B = 2(35 - 9) - 2 \\cdot 14 = 24 > 0$ (giving positive pivots $2$, $6/2 = 3$, and $24/6 = 4 > 0$), so $B$ is positive definite! Since $2b = -6$, $q(x, y) = 3x^2 - 6xy + 2y^2$ has symmetric matrix $C = \\begin{bmatrix} 3 & -3 \\\\ -3 & 2 \\end{bmatrix}$ ($\\det C = 6 - 9 = -3 < 0$). Completing the square gives $q(x, y) = 3(x - y)^2 - y^2$ (pivots $3 > 0$ and $-1 < 0$): at $(x, y) = (1, 1)$ we get $q(1, 1) = -1 < 0$ (while $q(1, 0) = 3 > 0$), so $C$ is indefinite and $(0, 0)$ is a saddle point, not a minimum!",
+        "prerequisites": "Pivot signs of symmetric matrices, determinants by elimination, and completing the square (comic “Pivot Signs & Counting Eigenvalues”).",
+        "learningPath": {
+          "before": "Comic “Pivot Signs & Counting Eigenvalues”",
+          "current": "Building block “Positive definite matrices, ellipses and $A^{\\mathrm T}A$” · Four Equivalent Tests, Upper Left Determinants, $A = LDL^{\\mathrm T}$ Squares & Semidefinite/Indefinite Cases",
+          "next": "Comics “When Are $A^{\\mathrm T}A$, Sums & Inverses Positive Definite?” and “Axes of the Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Positive Definiteness, Sylvester’s Criterion, and Quadratic Forms $\\mathbf{x}^{\\mathrm T}A\\mathbf{x}$, in the building block “Positive definite matrices, ellipses and $A^{\\mathrm T}A$”) · Upper Secondary Bridge (completing the square to vertex form and finding minima without derivatives)",
+        "keywords": [
+          "test positive definite matrix four criteria",
+          "Sylvester criterion upper left determinants",
+          "quadratic form completing the square pivots",
+          "positive semidefinite indefinite saddle",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on testing positive definiteness: left card checks A = [[2, 6], [6, 23]] across all tests (upper left determinants 2, 10 > 0; pivots 2, 5 > 0; xᵀAx = 2x² + 12xy + 23y² = 2(x + 3y)² + 5y² > 0 with bowl minimum at (0, 0)); right card contrasts the det trap D = [[−2, 1], [1, −3]] (det = 5 > 0 yet p₁ = −2 < 0), semidefinite S₀ = [[2, 6], [6, 18]] (2(x + 3y)² = 0 at (−3, 1)), and indefinite U = [[2, 6], [6, 15]] (2(x + 3y)² − 3y² = −3 at (−3, 1), saddle point).",
+        "panels": [
+          "Panel 1 – Four matching tests for symmetric $A$: (1) all $n$ eigenvalues $\\lambda_i > 0$, (2) $n$ positive pivots without row exchanges, (3) all upper left determinants $> 0$, (4) $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ for all $\\mathbf{x} \\neq \\mathbf{0}$; when $a \\neq 0$ and $ac - b^2 \\neq 0$, completing the square $ax^2 + 2bxy + cy^2 = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ac - b^2}{a}y^2$ places the pivots outside the squares ($A = LDL^{\\mathrm T}$)!",
+          "Panel 2 – Leo’s question: Why isn’t $\\det A > 0$ enough on its own—and why does completing the square put the exact pivots outside the squares and the multiplier inside?",
+          "Panel 3 – Bowl vs. border & saddle cases: Left card verifies $A = \\begin{bmatrix} 2 & 6 \\\\ 6 & 23 \\end{bmatrix}$ (upper left determinants $2 > 0$ and $10 > 0$, pivots $2 > 0$ and $5 > 0$, $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 2x^2 + 12xy + 23y^2 = 2(x + 3y)^2 + 5y^2 > 0$ for $(x, y) \\neq (0, 0)$). Right card shows $D = \\begin{bmatrix} -2 & 1 \\\\ 1 & -3 \\end{bmatrix}$ failing via first pivot $-2 < 0$ despite $\\det D = 5 > 0$, $S_0 = \\begin{bmatrix} 2 & 6 \\\\ 6 & 18 \\end{bmatrix}$ being only positive semidefinite ($2(x + 3y)^2 = 0$ at $(-3, 1)$), and $U = \\begin{bmatrix} 2 & 6 \\\\ 6 & 15 \\end{bmatrix}$ being indefinite ($2(x + 3y)^2 - 3y^2$ gives $+2$ at $(1, 0)$ and $-3$ at $(-3, 1)$)!",
+          "Panel 4 – Quick check on $B = \\begin{bmatrix} 2 & 2 & 0 \\\\ 2 & 5 & 3 \\\\ 0 & 3 & 7 \\end{bmatrix}$ (upper left determinants & pivots) and $q(x, y) = 3x^2 - 6xy + 2y^2$ (symmetric matrix $C$, completing the square & vector where $q(x, y) < 0$?)"
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "positive-definite-construction",
+      "assetSlug": "u12-05-positive-definite-construction",
+      "goalId": "0f09b12e-b8b7-545a-8c14-cda9a88929d0",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "2ac2e902-a6ad-53c9-b139-d1c63d823023",
+        "9460c3ff-e72d-4107-bc73-087d217200aa"
+      ],
+      "de": {
+        "title": "Wann sind $A^{\\mathrm T}A$, Summen & Inverse positiv definit? Wie $\\lVert A\\mathbf{x}\\rVert^2$ ohne Eigenwertrechnung entscheidet!",
+        "goalTitle": "Begründen, wann $A^{\\mathrm T}A$, Summen und Inverse positiv definit sind",
+        "summary": "Für jede $m \\times n$-Matrix $A$ gilt $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\lVert A\\mathbf{x}\\rVert^2 \\geq 0$, sodass $A^{\\mathrm T}A$ genau bei unabhängigen Spalten von $A$ positiv definit ist – und über dieselbe Energieform beweist man ohne neue Eigenwerte, wann Summen (sogar zweier semidefiniter Matrizen!) und $A^{-1}$ positiv definit sind!",
+        "coreIdea": "Für eine rechteckige $m \\times n$-Matrix $A$ ist $A^{\\mathrm T}A$ stets symmetrisch, und das Energiekriterium liefert $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = (A\\mathbf{x})^{\\mathrm T}(A\\mathbf{x}) = \\lVert A\\mathbf{x}\\rVert^2 \\geq 0$. Dieses Längenquadrat verschwindet genau für $A\\mathbf{x} = \\mathbf{0}$: Hat $A$ linear unabhängige Spalten (Rang $n$, $N(A) = \\{\\mathbf{0}\\}$), ist $A^{\\mathrm T}A$ positiv definit; bei abhängigen Spalten liefert ein $\\mathbf{x} \\neq \\mathbf{0}$ aus $N(A)$ den Wert 0, und $A^{\\mathrm T}A$ ist nur positiv semidefinit. Für Summen umgeht $\\mathbf{x}^{\\mathrm T}(A + B)\\mathbf{x} = \\mathbf{x}^{\\mathrm T}A\\mathbf{x} + \\mathbf{x}^{\\mathrm T}B\\mathbf{x}$ jede Eigenwertrechnung: Positiv definit plus positiv definit (oder plus positiv semidefinit, etwa $B^{\\mathrm T}B + cI$ für $c > 0$) ist stets positiv definit. Selbst zwei singuläre positiv semidefinite Matrizen $B^{\\mathrm T}B + R^{\\mathrm T}R = T^{\\mathrm T}T$ (mit $T = \\begin{bmatrix} B \\\\ R \\end{bmatrix}$) ergeben wegen $\\lVert B\\mathbf{x}\\rVert^2 + \\lVert R\\mathbf{x}\\rVert^2 = \\lVert T\\mathbf{x}\\rVert^2$ genau dann eine positiv definite Summe, wenn $N(B) \\cap N(R) = \\{\\mathbf{0}\\}$ gilt ($T$ hat unabhängige Spalten!). Ist $A$ positiv definit, so ist $A^{-1}$ symmetrisch mit Eigenwerten $1/\\lambda_i > 0$ (bzw. $\\mathbf{x}^{\\mathrm T}A^{-1}\\mathbf{x} = \\mathbf{y}^{\\mathrm T}A\\mathbf{y} > 0$ für $\\mathbf{y} = A^{-1}\\mathbf{x} \\neq \\mathbf{0}$) und damit ebenfalls positiv definit!",
+        "stumblingBlock": "„$\\lVert A\\mathbf{x}\\rVert^2$ ist doch nie negativ – wann verfehlt $A^{\\mathrm T}A$ trotzdem die positive Definitheit, und wie können zwei singuläre, bloß semidefinite Matrizen zusammen eine strikt positiv definite Summe ergeben?!“",
+        "openQuestion": "Gegeben sind $G = \\begin{bmatrix} 1 & -2 \\\\ -3 & 6 \\end{bmatrix}$ und $H = \\begin{bmatrix} 2 & 1 \\end{bmatrix}$: Entscheide ganz ohne Ausrechnen von $G^{\\mathrm T}G$ oder $H^{\\mathrm T}H$, ob $G^{\\mathrm T}G$ positiv definit ist (gib ein $\\mathbf{x} \\neq \\mathbf{0}$ mit $G\\mathbf{x} = \\mathbf{0}$ an), ob $G^{\\mathrm T}G + H^{\\mathrm T}H$ positiv definit ist – und welche Eigenwerte $P^{-1}$ hat, wenn positiv definites $P$ die Eigenwerte $2, 5, 8$ besitzt!",
+        "openQuestionAnswer": "In $G$ ist Spalte 2 das $(-2)$-Fache von Spalte 1, also gilt $G \\cdot (2, 1) = (0, 0)$ und $\\lVert G(2, 1)\\rVert^2 = 0$: $G^{\\mathrm T}G$ ist daher NUR positiv semidefinit ($N(G)$ ist die Gerade durch $(2, 1)$). Für jedes Vielfache $t(2, 1)$ mit $t \\neq 0$ liefert jedoch $H \\cdot t(2, 1) = 5t \\neq 0$, also gilt $N(G) \\cap N(H) = \\{(0, 0)\\}$ (der Stapel aus $G$ über $H$ hat unabhängige Spalten $(1, -3, 2)$ und $(-2, 6, 1)$) – folglich ist $G^{\\mathrm T}G + H^{\\mathrm T}H$ positiv definit! Schließlich ist $P^{-1}$ symmetrisch mit den positiven Eigenwerten $\\frac{1}{2}, \\frac{1}{5}, \\frac{1}{8} > 0$ und somit ebenfalls positiv definit!",
+        "prerequisites": "Kriterien für positive Definitheit (insbesondere $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$), Nullraum $N(A)$ und lineare Unabhängigkeit von Spalten (Comic „Positiv definite Matrizen prüfen“).",
+        "learningPath": {
+          "before": "Comic „Positiv definite Matrizen prüfen“",
+          "current": "Baustein „Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$“ · Energie $\\lVert A\\mathbf{x}\\rVert^2$, positiv definite Summen ($N(B) \\cap N(R) = \\{\\mathbf{0}\\}$) & Inverse $A^{-1}$",
+          "next": "Comic „Ellipsenachsen von $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$“ & Abschlussaufgabe des Bausteins „Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Konstruktion positiv definiter Matrizen über $A^{\\mathrm T}A$, Summen und Inverse, im Baustein „Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$“) · Brücke zur Sek II (Skalarprodukt, Längenquadrat $\\lVert\\mathbf{v}\\rVert^2 = \\mathbf{v} \\cdot \\mathbf{v}$ und Schnitt zweier Ursprungsgeraden, z. B. KCGO Hessen Themenfelder Q2.1 & Q2.2)",
+        "keywords": [
+          "ATA positiv definit unabhängige Spalten",
+          "Summe positiv semidefiniter Matrizen positiv definit",
+          "Inverse positiv definiter Matrix Beweis",
+          "Längenquadrat Norm Ax zum Quadrat",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu AᵀA, Summen und Inversen positiv definiter Matrizen: Links ist AᵀA = [[5, 1], [1, 5]] für A = [[1, 1], [2, 0], [0, 2]] (unabhängige Spalten) positiv definit, während B = [[1, 3], [2, 6]] wegen B·(3, −1) = (0, 0) nur semidefinites BᵀB liefert (aber BᵀB + 4I positiv definit ist); rechts ergibt BᵀB + RᵀR mit R = [1, 1] wegen N(B) ∩ N(R) = {(0, 0)} eine positiv definite Summe, und positiv definites K liefert positiv definites K⁻¹ mit Eigenwerten 1/λᵢ > 0.",
+        "panels": [
+          "Panel 1 – Konstruktion über $\\mathbf{x}^{\\mathrm T}M\\mathbf{x} > 0$: $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\lVert A\\mathbf{x}\\rVert^2 \\geq 0$ ist genau für unabhängige Spalten von $A$ ($N(A) = \\{\\mathbf{0}\\}$) positiv definit; Summen mit mindestens einem positiv definiten Summanden (etwa $B^{\\mathrm T}B + cI$, $c > 0$), Summen $B^{\\mathrm T}B + R^{\\mathrm T}R$ mit $N(B) \\cap N(R) = \\{\\mathbf{0}\\}$ sowie $K^{-1}$ für positiv definites $K$ (Eigenwerte $1/\\lambda_i > 0$) sind positiv definit!",
+          "Panel 2 – Aminas Denkanstoß: Wann ist $A^{\\mathrm T}A$ trotz $\\lVert A\\mathbf{x}\\rVert^2 \\geq 0$ nur semidefinit – und wie können zwei singuläre Matrizen zusammen eine positiv definite Summe bilden?",
+          "Panel 3 – Spaltenunabhängigkeit & Nullraumschnitt: Links hat $A = \\begin{bmatrix} 1 & 1 \\\\ 2 & 0 \\\\ 0 & 2 \\end{bmatrix}$ unabhängige Spalten ($A^{\\mathrm T}A = \\begin{bmatrix} 5 & 1 \\\\ 1 & 5 \\end{bmatrix}$ positiv definit), während $B = \\begin{bmatrix} 1 & 3 \\\\ 2 & 6 \\end{bmatrix}$ wegen $B(3, -1) = (0, 0)$ nur semidefinites $B^{\\mathrm T}B$ liefert, das durch $+ 4I$ positiv definit wird ($\\lVert B\\mathbf{x}\\rVert^2 + 4\\lVert\\mathbf{x}\\rVert^2 > 0$). Rechts sind $B^{\\mathrm T}B$ ($N(B)$ durch $(3, -1)$) und $R^{\\mathrm T}R$ zu $R = \\begin{bmatrix} 1 & 1 \\end{bmatrix}$ ($N(R)$ durch $(1, -1)$) beide singulär, aber wegen $N(B) \\cap N(R) = \\{(0, 0)\\}$ ist $B^{\\mathrm T}B + R^{\\mathrm T}R$ positiv definit; ebenso hat $K^{-1}$ für positiv definites $K$ mit $\\lambda = 4, 10$ die positiven Eigenwerte $1/4, 1/10 > 0$!",
+          "Panel 4 – Schnelltest ohne Ausmultiplizieren für $G = \\begin{bmatrix} 1 & -2 \\\\ -3 & 6 \\end{bmatrix}$ und $H = \\begin{bmatrix} 2 & 1 \\end{bmatrix}$ ($G^{\\mathrm T}G$ und $G^{\\mathrm T}G + H^{\\mathrm T}H$ positiv definit?) sowie $P^{-1}$ zu $\\lambda(P) = 2, 5, 8$!"
+        ]
+      },
+      "en": {
+        "title": "When Are $A^{\\mathrm T}A$, Sums & Inverses Positive Definite? How $\\lVert A\\mathbf{x}\\rVert^2$ Decides Without Computing Eigenvalues!",
+        "goalTitle": "Explain when $A^{\\mathrm T}A$, sums and inverses are positive definite",
+        "summary": "For any $m \\times n$ matrix $A$, $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\lVert A\\mathbf{x}\\rVert^2 \\geq 0$ makes $A^{\\mathrm T}A$ positive definite iff the columns of $A$ are independent—and the same energy test explains without new eigenvalues when sums (even of two singular matrices!) and $A^{-1}$ are positive definite!",
+        "coreIdea": "For a rectangular $m \\times n$ matrix $A$, $A^{\\mathrm T}A$ is always symmetric and the energy test gives $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = (A\\mathbf{x})^{\\mathrm T}(A\\mathbf{x}) = \\lVert A\\mathbf{x}\\rVert^2 \\geq 0$. That squared length is 0 only when $A\\mathbf{x} = \\mathbf{0}$: if the columns of $A$ are independent (rank $n$, $N(A) = \\{\\mathbf{0}\\}$), $A^{\\mathrm T}A$ is positive definite; if they are dependent, a nonzero $\\mathbf{x} \\in N(A)$ gives 0 and $A^{\\mathrm T}A$ is only positive semidefinite. For sums, $\\mathbf{x}^{\\mathrm T}(A + B)\\mathbf{x} = \\mathbf{x}^{\\mathrm T}A\\mathbf{x} + \\mathbf{x}^{\\mathrm T}B\\mathbf{x}$ bypasses eigenvalues of $A + B$: positive definite plus positive definite (or plus positive semidefinite, such as $B^{\\mathrm T}B + cI$ for $c > 0$) is always positive definite. Even two singular positive semidefinite pieces $B^{\\mathrm T}B + R^{\\mathrm T}R = T^{\\mathrm T}T$ (with $T = \\begin{bmatrix} B \\\\ R \\end{bmatrix}$) have $\\lVert B\\mathbf{x}\\rVert^2 + \\lVert R\\mathbf{x}\\rVert^2 = \\lVert T\\mathbf{x}\\rVert^2 > 0$ for all $\\mathbf{x} \\neq \\mathbf{0}$ precisely when $N(B) \\cap N(R) = \\{\\mathbf{0}\\}$ ($T$ has independent columns!). Finally, if $A$ is positive definite, $A^{-1}$ is symmetric with eigenvalues $1/\\lambda_i > 0$ (and $\\mathbf{x}^{\\mathrm T}A^{-1}\\mathbf{x} = \\mathbf{y}^{\\mathrm T}A\\mathbf{y} > 0$ for $\\mathbf{y} = A^{-1}\\mathbf{x} \\neq \\mathbf{0}$), so $A^{-1}$ is positive definite too!",
+        "stumblingBlock": "“$\\lVert A\\mathbf{x}\\rVert^2$ is never negative—when does $A^{\\mathrm T}A$ still fail to be positive definite, and how can adding two singular, merely semidefinite matrices produce a strictly positive definite matrix?!”",
+        "openQuestion": "Given $G = \\begin{bmatrix} 1 & -2 \\\\ -3 & 6 \\end{bmatrix}$ and $H = \\begin{bmatrix} 2 & 1 \\end{bmatrix}$: without multiplying out $G^{\\mathrm T}G$ or $H^{\\mathrm T}H$, decide whether $G^{\\mathrm T}G$ is positive definite (give a nonzero $\\mathbf{x}$ with $G\\mathbf{x} = \\mathbf{0}$), whether $G^{\\mathrm T}G + H^{\\mathrm T}H$ is positive definite—and what eigenvalues $P^{-1}$ has when positive definite $P$ has eigenvalues $2, 5, 8$!",
+        "openQuestionAnswer": "In $G$, Column 2 is $-2$ times Column 1, so $G \\cdot (2, 1) = (0, 0)$ and $\\lVert G(2, 1)\\rVert^2 = 0$: hence $G^{\\mathrm T}G$ is ONLY positive semidefinite ($N(G)$ is the line through $(2, 1)$). However, on every nonzero multiple $t(2, 1)$, $H \\cdot t(2, 1) = 5t \\neq 0$, meaning $N(G) \\cap N(H) = \\{(0, 0)\\}$ (stacking $G$ above $H$ gives independent columns $(1, -3, 2)$ and $(-2, 6, 1)$)—so $G^{\\mathrm T}G + H^{\\mathrm T}H$ IS positive definite! Finally, $P^{-1}$ is symmetric with positive eigenvalues $\\frac{1}{2}, \\frac{1}{5}, \\frac{1}{8} > 0$, so $P^{-1}$ is positive definite too!",
+        "prerequisites": "Tests for positive definiteness (especially $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$), nullspace $N(A)$, and column independence (comic “Testing Positive Definite Matrices”).",
+        "learningPath": {
+          "before": "Comic “Testing Positive Definite Matrices”",
+          "current": "Building block “Positive definite matrices, ellipses and $A^{\\mathrm T}A$” · Energy $\\lVert A\\mathbf{x}\\rVert^2$, Positive Definite Sums ($N(B) \\cap N(R) = \\{\\mathbf{0}\\}$) & Inverse $A^{-1}$",
+          "next": "Comic “Axes of the Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$” & closing task of “Positive definite matrices, ellipses and $A^{\\mathrm T}A$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Building Positive Definite Matrices From $A^{\\mathrm T}A$, Sums, and Inverses, in the building block “Positive definite matrices, ellipses and $A^{\\mathrm T}A$”) · Upper Secondary Bridge (dot product, squared length $\\lVert\\mathbf{v}\\rVert^2 = \\mathbf{v} \\cdot \\mathbf{v}$, and intersection of lines through the origin)",
+        "keywords": [
+          "ATA positive definite independent columns",
+          "sum of positive semidefinite matrices positive definite",
+          "inverse of positive definite matrix eigenvalues",
+          "squared norm Ax",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on AᵀA, sums, and inverses of positive definite matrices: left card shows A = [[1, 1], [2, 0], [0, 2]] (independent columns) giving positive definite AᵀA = [[5, 1], [1, 5]], while B = [[1, 3], [2, 6]] has B·(3, −1) = (0, 0) so BᵀB is only semidefinite (yet BᵀB + 4I is positive definite); right card adds singular BᵀB and RᵀR for R = [1, 1] to get a positive definite sum via N(B) ∩ N(R) = {(0, 0)} and shows positive definite K gives positive definite K⁻¹ with eigenvalues 1/λᵢ > 0.",
+        "panels": [
+          "Panel 1 – Building via $\\mathbf{x}^{\\mathrm T}M\\mathbf{x} > 0$: $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\lVert A\\mathbf{x}\\rVert^2 \\geq 0$ is positive definite iff $A$ has independent columns ($N(A) = \\{\\mathbf{0}\\}$); sums with at least one positive definite piece (such as $B^{\\mathrm T}B + cI$, $c > 0$), sums $B^{\\mathrm T}B + R^{\\mathrm T}R$ with $N(B) \\cap N(R) = \\{\\mathbf{0}\\}$, and $K^{-1}$ for positive definite $K$ (eigenvalues $1/\\lambda_i > 0$) are all positive definite!",
+          "Panel 2 – Amina’s question: When is $A^{\\mathrm T}A$ only semidefinite despite $\\lVert A\\mathbf{x}\\rVert^2 \\geq 0$—and how can two singular matrices add up to a positive definite matrix?",
+          "Panel 3 – Column independence & nullspace intersection: Left card contrasts $A = \\begin{bmatrix} 1 & 1 \\\\ 2 & 0 \\\\ 0 & 2 \\end{bmatrix}$ (independent columns, $A^{\\mathrm T}A = \\begin{bmatrix} 5 & 1 \\\\ 1 & 5 \\end{bmatrix}$ positive definite) with $B = \\begin{bmatrix} 1 & 3 \\\\ 2 & 6 \\end{bmatrix}$ ($B(3, -1) = (0, 0)$, $B^{\\mathrm T}B$ only semidefinite, fixed by $+ 4I$ via $\\lVert B\\mathbf{x}\\rVert^2 + 4\\lVert\\mathbf{x}\\rVert^2 > 0$). Right card adds singular $B^{\\mathrm T}B$ ($N(B)$ along $(3, -1)$) and singular $R^{\\mathrm T}R$ for $R = \\begin{bmatrix} 1 & 1 \\end{bmatrix}$ ($N(R)$ along $(1, -1)$): since $N(B) \\cap N(R) = \\{(0, 0)\\}$, $B^{\\mathrm T}B + R^{\\mathrm T}R$ is positive definite, and $K^{-1}$ for positive definite $K$ with $\\lambda = 4, 10$ has eigenvalues $1/4, 1/10 > 0$!",
+          "Panel 4 – Quick check without multiplying out $G^{\\mathrm T}G$ or $H^{\\mathrm T}H$ for $G = \\begin{bmatrix} 1 & -2 \\\\ -3 & 6 \\end{bmatrix}$ and $H = \\begin{bmatrix} 2 & 1 \\end{bmatrix}$ ($G^{\\mathrm T}G$ and $G^{\\mathrm T}G + H^{\\mathrm T}H$ positive definite?) plus $P^{-1}$ when $\\lambda(P) = 2, 5, 8$!"
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "ellipse",
+      "assetSlug": "u12-06-ellipse",
+      "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+        "9460c3ff-e72d-4107-bc73-087d217200aa"
+      ],
+      "de": {
+        "title": "Ellipsenachsen von $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$: Warum gehört zum größeren Eigenwert die kürzere Halbachse $1/\\sqrt{\\lambda}$?",
+        "goalTitle": "Die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ bestimmen",
+        "summary": "Zerlegt man eine symmetrische $2 \\times 2$-Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ mit normierten orthogonalen Eigenvektoren $\\mathbf{q}_1, \\mathbf{q}_2$ und setzt $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$, wird $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ zu $\\lambda_1y_1^2 + \\lambda_2y_2^2 = 1$: Für $\\lambda_1, \\lambda_2 > 0$ liegen die Ellipsenachsen entlang $\\mathbf{q}_1, \\mathbf{q}_2$ mit den Halbachsenlängen $1/\\sqrt{\\lambda_1}$ und $1/\\sqrt{\\lambda_2}$ – zum größeren Eigenwert gehört die kürzere Achse!",
+        "coreIdea": "Zerlegt man eine symmetrische $2 \\times 2$-Matrix als $A = Q\\Lambda Q^{\\mathrm T}$ und führt die Koordinaten $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$ entlang der normierten Eigenvektoren $\\mathbf{q}_1, \\mathbf{q}_2$ ein, so verschwindet der gemischte Term: $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\mathbf{y}^{\\mathrm T}\\Lambda\\mathbf{y} = \\lambda_1y_1^2 + \\lambda_2y_2^2$. Sind beide Eigenwerte positiv ($A$ positiv definit), beschreibt $\\lambda_1y_1^2 + \\lambda_2y_2^2 = 1$ eine Ellipse mit Hauptachsen in Richtung $\\mathbf{q}_1$ und $\\mathbf{q}_2$, den Halbachsenlängen $h_1 = \\frac{1}{\\sqrt{\\lambda_1}}$ und $h_2 = \\frac{1}{\\sqrt{\\lambda_2}}$ und den Scheitelpunkten $\\pm\\frac{1}{\\sqrt{\\lambda_i}}\\mathbf{q}_i$ (für $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = c > 0$ sind die Halbachsenlängen $\\sqrt{c/\\lambda_i}$; ein Kreis entsteht genau bei $\\lambda_1 = \\lambda_2$, also $A = \\lambda I$). Weil ein großes $\\lambda_i$ das Niveau 1 schon bei kleinem $|y_i|$ erreicht, gehört zum größeren Eigenwert stets die kürzere Halbachse! Umgekehrt liefert eine Ellipse mit Halbachsenlängen $h_1, h_2$ entlang $\\mathbf{q}_1, \\mathbf{q}_2$ sofort $A = \\frac{1}{h_1^2}\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\frac{1}{h_2^2}\\mathbf{q}_2\\mathbf{q}_2^{\\mathrm T}$. Hat $A$ dagegen einen positiven und einen negativen Eigenwert (indefinit), ist $\\lambda_1y_1^2 + \\lambda_2y_2^2 = 1$ eine Hyperbel, die die Gerade durch den Eigenvektor des negativen Eigenwerts nie schneidet!",
+        "stumblingBlock": "„In $5x^2 - 4xy + 8y^2 = 1$ kippt der Mischterm $-4xy$ die Ellipse schief ins Gitter – wie richtet $Q\\Lambda Q^{\\mathrm T}$ ihre Achsen aus, und warum gehört zum GRÖSSEREN Eigenwert $\\lambda_1 = 9$ ausgerechnet die KÜRZERE Halbachse $1/3$?!“",
+        "openQuestion": "Bestimme für $B = \\begin{bmatrix} 10 & -6 \\\\ -6 & 10 \\end{bmatrix}$ die Achsenrichtungen und Halbachsenlängen der Ellipse $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 1$ (welche Richtung trägt die kürzere Halbachse?), gib die Halbachsenlängen für $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 9$ an – und welche symmetrische $2 \\times 2$-Matrix $K$ liefert für $\\mathbf{x}^{\\mathrm T}K\\mathbf{x} = 1$ einen Kreis mit Radius $\\frac{1}{2}$?",
+        "openQuestionAnswer": "Aus $\\operatorname{Spur}(B) = 20$ und $\\det B = 100 - 36 = 64$ folgen $\\lambda_1 = 16$ entlang $\\mathbf{q}_1 = \\frac{1}{\\sqrt{2}}(1, -1)$ und $\\lambda_2 = 4$ entlang $\\mathbf{q}_2 = \\frac{1}{\\sqrt{2}}(1, 1)$ ($B$ ist positiv definit). Auf $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 1$ liegt die kürzere Halbachse $h_1 = \\frac{1}{\\sqrt{16}} = \\frac{1}{4}$ entlang $(1, -1)$ (zum größeren Eigenwert 16!) und die längere Halbachse $h_2 = \\frac{1}{\\sqrt{4}} = \\frac{1}{2}$ entlang $(1, 1)$! Auf $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 9$ skalieren beide Längen mit $\\sqrt{9} = 3$ auf $\\frac{3}{4}$ und $\\frac{3}{2}$. Ein Kreis benötigt $\\lambda_1 = \\lambda_2 = \\lambda > 0$, also $K = \\lambda I$; Radius $\\frac{1}{\\sqrt{\\lambda}} = \\frac{1}{2}$ erzwingt $\\lambda = 4$ und damit $K = 4I = \\begin{bmatrix} 4 & 0 \\\\ 0 & 4 \\end{bmatrix}$!",
+        "prerequisites": "Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$ und positive Definitheit quadratischer Formen $\\mathbf{x}^{\\mathrm T}A\\mathbf{x}$ (Comics „Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$“ und „Positiv definite Matrizen prüfen“).",
+        "learningPath": {
+          "before": "Comics „Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$“ und „Positiv definite Matrizen prüfen“",
+          "current": "Baustein „Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$“ · Hauptachsen entlang $\\mathbf{q}_i$, Halbachsenlängen $1/\\sqrt{\\lambda_i}$, Rückwärtskonstruktion & Hyperbel im indefiniten Fall",
+          "next": "Abschlussaufgabe des Bausteins „Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$“ & Baustein „Ähnliche Matrizen und jordansche Normalform“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Hauptachsentransformation von Ellipsen $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ und Hyperbeln, im Baustein „Positiv definite Matrizen, Ellipsen und $A^{\\mathrm T}A$“) · Brücke zur Sek II (Kreisgleichung aus Mittelpunkt und Radius, Streckung entlang orthogonaler Achsen sowie Skalarprodukt, z. B. KCGO Hessen Themenfeld Q2.2)",
+        "keywords": [
+          "Ellipse Achsen bestimmen xTAx gleich 1",
+          "Hauptachsentransformation Halbachsenlängen 1 durch Wurzel lambda",
+          "Ellipse aus Matrix Eigenvektoren",
+          "indefinite Matrix Hyperbel",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu den Achsen der Ellipse xᵀAx = 1: Links dreht y = Qᵀx die Gleichung 5x² − 4xy + 8y² = 1 für A = [[5, −2], [−2, 8]] in 9y₁² + 4y₂² = 1 mit kurzer Halbachse h₁ = 1/3 entlang q₁ = (1/√5)(−1, 2) und langer Halbachse h₂ = 1/2 entlang q₂ = (1/√5)(2, 1); rechts konstruiert M = 9q₁q₁ᵀ + 1q₂q₂ᵀ = [[5, 4], [4, 5]] rückwärts aus h₁ = 1/3, h₂ = 1 auf (1, 1), (−1, 1) und zeigt die Hyperbel 3y₁² − y₂² = 1 für indefinites J = [[1, 2], [2, 1]].",
+        "panels": [
+          "Panel 1 – Hauptachsentransformation für symmetrisches $2 \\times 2$-$A = Q\\Lambda Q^{\\mathrm T}$ ($Q = \\begin{bmatrix} \\mathbf{q}_1 & \\mathbf{q}_2 \\end{bmatrix}$ orthonormal, $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$): $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2 = 1$ hat für $\\lambda_1, \\lambda_2 > 0$ Achsen entlang $\\mathbf{q}_1, \\mathbf{q}_2$ mit Halbachsenlängen $h_i = 1/\\sqrt{\\lambda_i}$ (bei $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = c > 0$: $\\sqrt{c/\\lambda_i}$; größeres $\\lambda \\Rightarrow$ kürzere Achse; Rückwärtsbau $A = \\sum \\frac{1}{h_i^2}\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$; indefinit $\\Rightarrow$ Hyperbel)!",
+          "Panel 2 – Noahs Denkanstoß: Wie beseitigt $Q\\Lambda Q^{\\mathrm T}$ den Mischterm $-4xy$ in $5x^2 - 4xy + 8y^2 = 1$ – und warum gehört zum größeren Eigenwert $\\lambda_1 = 9$ die kürzere Halbachse $1/3$?",
+          "Panel 3 – Ellipse, Rückwärtskonstruktion & Hyperbel: Links hat $A = \\begin{bmatrix} 5 & -2 \\\\ -2 & 8 \\end{bmatrix}$ die Eigenwerte $\\lambda_1 = 9$ zu $\\mathbf{q}_1 = \\frac{1}{\\sqrt{5}}(-1, 2)$ und $\\lambda_2 = 4$ zu $\\mathbf{q}_2 = \\frac{1}{\\sqrt{5}}(2, 1)$, also $9y_1^2 + 4y_2^2 = 1$ mit kurzer Halbachse $h_1 = \\frac{1}{3}$ entlang $\\mathbf{q}_1$ (nach links oben) und langer Halbachse $h_2 = \\frac{1}{2}$ entlang $\\mathbf{q}_2$ (nach rechts oben). Rechts baut $h_1 = \\frac{1}{3}$ ($\\lambda_1 = 9$) auf $(1, 1)$ und $h_2 = 1$ ($\\lambda_2 = 1$) auf $(-1, 1)$ rückwärts $M = \\begin{bmatrix} 5 & 4 \\\\ 4 & 5 \\end{bmatrix}$, während das indefinite $J = \\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ ($\\lambda_1 = 3, \\lambda_2 = -1$) die Hyperbel $3y_1^2 - y_2^2 = 1$ erzeugt, die die Gerade durch $(-1, 1)$ nie trifft!",
+          "Panel 4 – Schnelltest für $B = \\begin{bmatrix} 10 & -6 \\\\ -6 & 10 \\end{bmatrix}$ (Achsen & Halbachsen von $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 1$ und $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 9$) sowie die Kreismatrix $K$ mit Radius $\\frac{1}{2}$!"
+        ]
+      },
+      "en": {
+        "title": "Axes of the Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$: Why Does the Larger Eigenvalue Give the Shorter Half-Axis $1/\\sqrt{\\lambda}$?",
+        "goalTitle": "Find the axes of the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$",
+        "summary": "Factoring a symmetric $2 \\times 2$ matrix as $A = Q\\Lambda Q^{\\mathrm T}$ with orthonormal eigenvectors $\\mathbf{q}_1, \\mathbf{q}_2$ and setting $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$ turns $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ into $\\lambda_1y_1^2 + \\lambda_2y_2^2 = 1$: when $\\lambda_1, \\lambda_2 > 0$, the ellipse axes lie along $\\mathbf{q}_1, \\mathbf{q}_2$ with half-lengths $1/\\sqrt{\\lambda_1}$ and $1/\\sqrt{\\lambda_2}$—the larger eigenvalue gives the shorter axis!",
+        "coreIdea": "Factoring a symmetric $2 \\times 2$ matrix as $A = Q\\Lambda Q^{\\mathrm T}$ and switching to coordinates $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$ along the unit eigenvectors $\\mathbf{q}_1, \\mathbf{q}_2$ wipes out the cross term: $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\mathbf{y}^{\\mathrm T}\\Lambda\\mathbf{y} = \\lambda_1y_1^2 + \\lambda_2y_2^2$. When both eigenvalues are positive ($A$ positive definite), $\\lambda_1y_1^2 + \\lambda_2y_2^2 = 1$ is an ellipse whose principal axes lie along $\\mathbf{q}_1$ and $\\mathbf{q}_2$ with half-lengths $h_1 = \\frac{1}{\\sqrt{\\lambda_1}}$ and $h_2 = \\frac{1}{\\sqrt{\\lambda_2}}$ and tips $\\pm\\frac{1}{\\sqrt{\\lambda_i}}\\mathbf{q}_i$ (for $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = c > 0$ the half-lengths are $\\sqrt{c/\\lambda_i}$; equal eigenvalues $A = \\lambda I$ give a circle). Because a large factor $\\lambda_i$ reaches level 1 at a small coordinate $|y_i|$, the larger eigenvalue always gives the shorter half-axis! Backward, an ellipse with half-lengths $h_1, h_2$ along $\\mathbf{q}_1, \\mathbf{q}_2$ comes from $A = \\frac{1}{h_1^2}\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\frac{1}{h_2^2}\\mathbf{q}_2\\mathbf{q}_2^{\\mathrm T}$. When one eigenvalue is positive and the other negative (indefinite), $\\lambda_1y_1^2 + \\lambda_2y_2^2 = 1$ is a hyperbola that never meets the line of the negative-eigenvalue eigenvector!",
+        "stumblingBlock": "“In $5x^2 - 4xy + 8y^2 = 1$ the cross term $-4xy$ tilts the ellipse diagonally—how does $Q\\Lambda Q^{\\mathrm T}$ line up its axes, and why does the LARGER eigenvalue $\\lambda_1 = 9$ get the SHORTER half-axis $1/3$?!”",
+        "openQuestion": "For $B = \\begin{bmatrix} 10 & -6 \\\\ -6 & 10 \\end{bmatrix}$, find the axis directions and half-lengths of the ellipse $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 1$ (which direction gets the shorter half-axis?), give the half-lengths of $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 9$—and which symmetric $2 \\times 2$ matrix $K$ makes $\\mathbf{x}^{\\mathrm T}K\\mathbf{x} = 1$ a circle of radius $\\frac{1}{2}$?",
+        "openQuestionAnswer": "From $\\operatorname{trace}(B) = 20$ and $\\det B = 100 - 36 = 64$ we find $\\lambda_1 = 16$ along $\\mathbf{q}_1 = \\frac{1}{\\sqrt{2}}(1, -1)$ and $\\lambda_2 = 4$ along $\\mathbf{q}_2 = \\frac{1}{\\sqrt{2}}(1, 1)$ ($B$ is positive definite). On $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 1$, the shorter half-axis $h_1 = \\frac{1}{\\sqrt{16}} = \\frac{1}{4}$ lies along $(1, -1)$ (the larger eigenvalue 16!) while the longer half-axis $h_2 = \\frac{1}{\\sqrt{4}} = \\frac{1}{2}$ lies along $(1, 1)$! On $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 9$, both half-lengths scale by $\\sqrt{9} = 3$ to $\\frac{3}{4}$ and $\\frac{3}{2}$. A circle requires $\\lambda_1 = \\lambda_2 = \\lambda > 0$, i.e. $K = \\lambda I$; radius $\\frac{1}{\\sqrt{\\lambda}} = \\frac{1}{2}$ forces $\\lambda = 4$, giving $K = 4I = \\begin{bmatrix} 4 & 0 \\\\ 0 & 4 \\end{bmatrix}$!",
+        "prerequisites": "Spectral theorem $A = Q\\Lambda Q^{\\mathrm T}$ and positive definite quadratic forms $\\mathbf{x}^{\\mathrm T}A\\mathbf{x}$ (comics “Spectral Theorem $A = Q\\Lambda Q^{\\mathrm T}$” and “Testing Positive Definite Matrices”).",
+        "learningPath": {
+          "before": "Comics “Spectral Theorem $A = Q\\Lambda Q^{\\mathrm T}$” and “Testing Positive Definite Matrices”",
+          "current": "Building block “Positive definite matrices, ellipses and $A^{\\mathrm T}A$” · Principal Axes Along $\\mathbf{q}_i$, Half-Lengths $1/\\sqrt{\\lambda_i}$, Backward Construction & Indefinite Hyperbola",
+          "next": "Closing task of “Positive definite matrices, ellipses and $A^{\\mathrm T}A$” & building block “Similar matrices and the Jordan form”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Principal Axes of Ellipses $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ and Hyperbolas, in the building block “Positive definite matrices, ellipses and $A^{\\mathrm T}A$”) · Upper Secondary Bridge (circle equations from center and radius, stretching along orthogonal axes, and dot products)",
+        "keywords": [
+          "axes of ellipse xTAx equals 1",
+          "principal axis theorem half lengths 1 over root lambda",
+          "build symmetric matrix from ellipse axes",
+          "indefinite matrix hyperbola",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on finding the axes of the ellipse xᵀAx = 1: left card rotates 5x² − 4xy + 8y² = 1 for A = [[5, −2], [−2, 8]] via y = Qᵀx into 9y₁² + 4y₂² = 1 with short half-axis h₁ = 1/3 along q₁ = (1/√5)(−1, 2) and long half-axis h₂ = 1/2 along q₂ = (1/√5)(2, 1); right card builds M = 9q₁q₁ᵀ + 1q₂q₂ᵀ = [[5, 4], [4, 5]] backward from h₁ = 1/3, h₂ = 1 on (1, 1), (−1, 1) and contrasts with the hyperbola 3y₁² − y₂² = 1 of indefinite J = [[1, 2], [2, 1]].",
+        "panels": [
+          "Panel 1 – Principal axes for symmetric $2 \\times 2$ $A = Q\\Lambda Q^{\\mathrm T}$ (orthonormal $Q = \\begin{bmatrix} \\mathbf{q}_1 & \\mathbf{q}_2 \\end{bmatrix}$, $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$): $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2 = 1$ has axes along $\\mathbf{q}_1, \\mathbf{q}_2$ with half-lengths $h_i = 1/\\sqrt{\\lambda_i}$ when $\\lambda_1, \\lambda_2 > 0$ (for $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = c > 0$: $\\sqrt{c/\\lambda_i}$; larger $\\lambda \\Rightarrow$ shorter axis; backward $A = \\sum \\frac{1}{h_i^2}\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$; indefinite $\\Rightarrow$ hyperbola)!",
+          "Panel 2 – Noah’s question: How does $Q\\Lambda Q^{\\mathrm T}$ remove the cross term $-4xy$ in $5x^2 - 4xy + 8y^2 = 1$—and why does the larger eigenvalue $\\lambda_1 = 9$ give the shorter half-axis $1/3$?",
+          "Panel 3 – Ellipse, backward design & hyperbola: Left card factors $A = \\begin{bmatrix} 5 & -2 \\\\ -2 & 8 \\end{bmatrix}$ ($\\lambda_1 = 9$ on $\\mathbf{q}_1 = \\frac{1}{\\sqrt{5}}(-1, 2)$, $\\lambda_2 = 4$ on $\\mathbf{q}_2 = \\frac{1}{\\sqrt{5}}(2, 1)$) into $9y_1^2 + 4y_2^2 = 1$ with short half-axis $h_1 = \\frac{1}{3}$ along $\\mathbf{q}_1$ (up-and-left) and long half-axis $h_2 = \\frac{1}{2}$ along $\\mathbf{q}_2$ (up-and-right). Right card builds $M = \\begin{bmatrix} 5 & 4 \\\\ 4 & 5 \\end{bmatrix}$ backward from $h_1 = \\frac{1}{3}$ ($\\lambda_1 = 9$) on $(1, 1)$ and $h_2 = 1$ ($\\lambda_2 = 1$) on $(-1, 1)$, while indefinite $J = \\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ ($\\lambda_1 = 3, \\lambda_2 = -1$) gives the hyperbola $3y_1^2 - y_2^2 = 1$ that never meets the line through $(-1, 1)$!",
+          "Panel 4 – Quick check on $B = \\begin{bmatrix} 10 & -6 \\\\ -6 & 10 \\end{bmatrix}$ (axes & half-lengths of $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 1$ and $\\mathbf{x}^{\\mathrm T}B\\mathbf{x} = 9$) plus the circle matrix $K$ of radius $\\frac{1}{2}$!"
+        ]
+      }
+    }
+  ]
+}
