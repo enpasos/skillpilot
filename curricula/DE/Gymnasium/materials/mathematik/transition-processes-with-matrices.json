@@ -6,7 +6,7 @@
       "goalId": "5e893892-393e-5df0-b705-fb3b3458122f",
       "de": {
         "title": "Die fehlenden Schleifen",
-        "prompt": "Auf einer Jugendfreizeit wechseln Lesende zwischen Terrasse und Garten. Von $42$ auf der Terrasse gehen $14$ in den Garten, von $55$ im Garten gehen $11$ auf die Terrasse. Alle anderen bleiben. Beschreibe den Übergangsgraphen einer Pause als vollständige Pfeilliste. Erkläre an einem Pfeil, auf wen sich sein Anteil bezieht.\n\nHier sind Zustände Spaltenvektoren. In der Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an. Jede Spalte ergibt $1$.",
+        "prompt": "Auf einer Jugendfreizeit wechseln Lesende zwischen Terrasse und Garten. Von $42$ auf der Terrasse gehen $14$ in den Garten, von $55$ im Garten gehen $11$ auf die Terrasse. Alle anderen bleiben. Beschreibe den Übergangsgraphen einer Pause als vollständige Pfeilliste. Erkläre an einem Pfeil, auf wen sich sein Anteil bezieht.",
         "hint": "Beginne an einem Ort und verfolge alle, die vor der Pause dort waren.",
         "solution": "Die Knoten $T$ und $G$ stehen für Terrasse und Garten. Die Liste lautet $T\\to G:1/3$, $T\\to T:2/3$, $G\\to T:1/5$, $G\\to G:4/5$. Der Anteil $14/42=1/3$ gehört zu den Menschen, die vor der Pause auf der Terrasse waren.",
         "evidenceCriteria": [
@@ -16,7 +16,7 @@
       },
       "en": {
         "title": "The missing loops",
-        "prompt": "At a youth camp readers move between a terrace and a garden. Of $42$ people on the terrace, $14$ go to the garden. Of $55$ in the garden, $11$ move to the terrace. Everyone else stays. Describe the transition graph for one break as a complete arrow list. Use one arrow to explain which people its fraction refers to.\n\nHere states are column vectors. In a transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$. Each column sums to $1$.",
+        "prompt": "At a youth camp readers move between a terrace and a garden. Of $42$ people on the terrace, $14$ go to the garden. Of $55$ in the garden, $11$ move to the terrace. Everyone else stays. Describe the transition graph for one break as a complete arrow list. Use one arrow to explain which people its fraction refers to.",
         "hint": "Start in one place and account for everyone who was there before the break.",
         "solution": "The nodes $T$ and $G$ stand for the terrace and the garden. The list is $T\\to G:1/3$, $T\\to T:2/3$, $G\\to T:1/5$, $G\\to G:4/5$. The fraction $14/42=1/3$ refers to the people who were on the terrace before the break.",
         "evidenceCriteria": [
@@ -144,22 +144,22 @@
       "goalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
       "de": {
         "title": "Zwei Wege zum selben Ausgang",
-        "prompt": "Eine Murmel läuft an zwei Weichen jeweils links oder rechts weiter. Die erste Runde hat die Matrix\n\n$$\nA=\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}\n$$\n\nAn der zweiten Weiche gehen von links unbekannt viele, von rechts die Hälfte nach links. Über beide Weichen zusammen kommen von den links gestarteten Murmeln $11/25$ links an. Bestimme den fehlenden Anteil und die gesamte Matrix für beide Runden. Erkläre das Format des Produkts.\n\nHier sind Zustände Spaltenvektoren. In der Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an. Jede Spalte ergibt $1$.",
+        "prompt": "Eine Murmel läuft an zwei Weichen jeweils links oder rechts weiter. Die erste Runde hat die Matrix\n\n$$\nA=\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}\n$$\n\nAn der zweiten Weiche gehen von links unbekannt viele, von rechts die Hälfte nach links. Über beide Weichen zusammen kommen von den links gestarteten Murmeln $11/25$ links an. Bestimme den fehlenden Anteil und die gesamte Matrix für beide Runden. Erkläre das Format des Produkts.\n\nAn einer anderen Bahn wechselt jede Murmel an jeder Weiche die Seite. Gib die Matrix für zwei solche Weichen an und erkläre ihre Nullen.\n\nHier sind Zustände Spaltenvektoren. In der Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an. Jede Spalte ergibt $1$.",
         "hint": "Schreibe den Anteil am Ende als Summe der beiden Wege von links nach links.",
-        "solution": "Mit $p$ für links nach links an der zweiten Weiche gilt $3p/5+(2/5)(1/2)=11/25$, also $p=2/5$. Für die beiden Runden ergibt sich\n\n$$\nBA=\\begin{pmatrix}2/5&1/2\\\\3/5&1/2\\end{pmatrix}\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}=\\begin{pmatrix}11/25&12/25\\\\14/25&13/25\\end{pmatrix}\n$$\n\nZwei Zwischenzustände verbinden die beiden inneren Dimensionen. Zwei Zielzeilen und zwei Herkunftsspalten bleiben.",
+        "solution": "Mit $p$ für links nach links an der zweiten Weiche gilt $3p/5+(2/5)(1/2)=11/25$, also $p=2/5$. Für die beiden Runden ergibt sich\n\n$$\nBA=\\begin{pmatrix}2/5&1/2\\\\3/5&1/2\\end{pmatrix}\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}=\\begin{pmatrix}11/25&12/25\\\\14/25&13/25\\end{pmatrix}\n$$\n\nZwei Zwischenzustände verbinden die beiden inneren Dimensionen. Zwei Zielzeilen und zwei Herkunftsspalten bleiben.\n\nAn der anderen Bahn gilt\n\n$$\nW=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad W\\cdot W=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nEine Null oben rechts heißt: Von rechts kommt nach zwei Weichen keine Murmel links an. Über links fehlt der zweite Schritt, denn links bleibt keine Murmel. Über rechts fehlt schon der erste, denn rechts bleibt auch keine. Unten links gilt dasselbe für den Weg von links nach rechts.",
         "evidenceCriteria": [
           "Den fehlenden Anteil aus beiden Zwischenwegen bestimmen.",
-          "Die vollständige Produktmatrix und ihre inneren und äußeren Dimensionen erklären."
+          "Die vollständige Produktmatrix mit ihrem Format und die Nullen bei zwei Seitenwechseln erklären."
         ]
       },
       "en": {
         "title": "Two routes to the same exit",
-        "prompt": "A marble takes a left or a right branch at each of two junctions. The first round has matrix\n\n$$\nA=\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}\n$$\n\nAt the second junction an unknown fraction from the left and half from the right go left. Across both junctions $11/25$ of the marbles that started on the left end up on the left. Find the missing fraction and the full two-round matrix. Explain the dimensions of the product.\n\nHere states are column vectors. In a transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$. Each column sums to $1$.",
+        "prompt": "A marble takes a left or a right branch at each of two junctions. The first round has matrix\n\n$$\nA=\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}\n$$\n\nAt the second junction an unknown fraction from the left and half from the right go left. Across both junctions $11/25$ of the marbles that started on the left end up on the left. Find the missing fraction and the full two-round matrix. Explain the dimensions of the product.\n\nOn another track every marble changes sides at every junction. Give the matrix for two such junctions and explain its zeros.\n\nHere states are column vectors. In a transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$. Each column sums to $1$.",
         "hint": "Express the final fraction as the sum of the two paths starting and ending on the left.",
-        "solution": "Write $p$ for left to left at the second junction. Then $3p/5+(2/5)(1/2)=11/25$, giving $p=2/5$. Across both rounds the matrix is\n\n$$\nBA=\\begin{pmatrix}2/5&1/2\\\\3/5&1/2\\end{pmatrix}\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}=\\begin{pmatrix}11/25&12/25\\\\14/25&13/25\\end{pmatrix}\n$$\n\nThe two intermediate states match the inner dimensions. Two destination rows and two source columns remain.",
+        "solution": "Write $p$ for left to left at the second junction. Then $3p/5+(2/5)(1/2)=11/25$, giving $p=2/5$. Across both rounds the matrix is\n\n$$\nBA=\\begin{pmatrix}2/5&1/2\\\\3/5&1/2\\end{pmatrix}\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}=\\begin{pmatrix}11/25&12/25\\\\14/25&13/25\\end{pmatrix}\n$$\n\nThe two intermediate states match the inner dimensions. Two destination rows and two source columns remain.\n\nOn the other track\n\n$$\nW=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad W\\cdot W=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nThe zero at the top right means that no marble from the right arrives on the left after two junctions. Via the left the second step is missing because no marble stays on the left. Via the right the first step is already missing because none stays on the right either. The same holds at the bottom left for the way from left to right.",
         "evidenceCriteria": [
           "Recover the missing fraction using both intermediate paths.",
-          "Give the full product and explain the inner and outer dimensions."
+          "Give the full product with its dimensions and explain the zeros for two changes of side."
         ]
       }
     },
@@ -187,33 +187,10 @@
       }
     },
     {
-      "goalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
-      "de": {
-        "title": "Was zeigen zwei gleiche Bestände?",
-        "prompt": "Ein Kleidertausch hat einen vorderen und einen hinteren Ständer. Vor und nach einer Pause hängen vorne $39$ und hinten $26$ Jacken. Während der Pause sind genau $13$ von vorne nach hinten und ebenso viele zurückgehängt worden. Entwirf im Chat eine Darstellung, an der man die Wechsel und das Bleiben ablesen kann. Begründe die Wahl gegenüber einer Darstellung, die nur die Bestände zeigt.\n\nHier sind Zustände Spaltenvektoren. In der Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an. Jede Spalte ergibt $1$.",
-        "hint": "Beschrifte Anfang und Ende jedes Flusses. Auch eine Beschreibung mit vier beschrifteten Verbindungen genügt.",
-        "solution": "Ein Flussbild hat links die Ständer vor der Pause, rechts dieselben Ständer danach. Von vorne gehen $26$ nach vorne und $13$ nach hinten. Von hinten gehen $13$ nach vorne und $13$ nach hinten. Die Verbindungen machen die Herkunft jeder Teilmenge sichtbar. Zwei Stapelsäulen der Bestände sähen gleich aus und könnten auch eine Pause ganz ohne Wechsel beschreiben.",
-        "evidenceCriteria": [
-          "Eine lesbare Darstellung mit zeitlicher Zuordnung und allen Herkunfts-Ziel-Mengen entwerfen.",
-          "Am Beispiel erklären, warum reine Bestände die Wechsel nicht zeigen."
-        ]
-      },
-      "en": {
-        "title": "What do identical totals show?",
-        "prompt": "A clothes swap has a front rail and a back rail. Before and after a break there are $39$ jackets at the front and $26$ at the back. During the break exactly $13$ went from front to back and just as many moved the other way. Design a representation in the chat that shows both moves and stays. Justify it against a display of the counts alone.\n\nHere states are column vectors. In a transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$. Each column sums to $1$.",
-        "hint": "Label the source and destination of each flow. A description of four labelled connections will do.",
-        "solution": "A flow diagram places the rails before the break on the left and the same rails afterwards on the right. From the front, $26$ remain at the front and $13$ go to the back. From the back, $13$ go to the front and $13$ stay at the back. The connections show where each group came from. Two stacked bars of the counts would be identical and could also describe a break with no moves at all.",
-        "evidenceCriteria": [
-          "Design a readable representation showing the times and all source-to-destination amounts.",
-          "Use the example to explain why counts alone do not reveal moves."
-        ]
-      }
-    },
-    {
       "goalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
       "de": {
         "title": "Welche Füllstände sind erreichbar?",
-        "prompt": "Eine Werkstatt verteilt insgesamt $84$ Liter Öl auf zwei Wannen. Vom Öl in der linken Wanne bleiben genau $2/3$ links, aus der rechten Wanne gelangen $1/6$ nach links. Nimm gleichbleibende Dichte und verlustfreies Umfüllen an. Welche heutigen Volumina links sind erreichbar? Der Zettel nennt $63$ Liter links. Bestimme den rechnerischen Vorgänger und beurteile Eindeutigkeit und Zulässigkeit. Was wäre bei einer anderen Regel, die aus jeder Wanne ein Drittel nach links leitet?\n\nHier sind Zustände Spaltenvektoren. In der Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an. Jede Spalte ergibt $1$.",
+        "prompt": "Eine Werkstatt verteilt insgesamt $84$ Liter Öl auf zwei Wannen. Vom Öl in der linken Wanne bleiben genau $2/3$ links, aus der rechten Wanne gelangen $1/6$ nach links. Nimm gleichbleibende Dichte und verlustfreies Umfüllen an. Welche heutigen Volumina links sind erreichbar? Der Zettel nennt $63$ Liter links. Bestimme den rechnerischen Vorgänger und beurteile Eindeutigkeit und Zulässigkeit. Was wäre bei einer anderen Regel, die aus jeder Wanne ein Drittel nach links leitet?",
         "hint": "Schreibe beide gestrigen Volumina mit nur einer Unbekannten.",
         "solution": "Waren links $x$ Liter, so sind es heute $y=2x/3+(84-x)/6=14+x/2$. Für $0\\le x\\le84$ erhältst du genau $14\\le y\\le56$. Bei $y=63$ ist $x=98$ erzwungen, rechts wären es $-14$ Liter. Die einzige Lösung ist unzulässig. Mit der anderen Regel entstehen stets $28$ Liter links, alle gestrigen Aufteilungen passen dann zu diesem Wert und keine zu irgendeinem anderen Wert.",
         "evidenceCriteria": [
@@ -223,7 +200,7 @@
       },
       "en": {
         "title": "Which levels can be reached?",
-        "prompt": "A workshop distributes $84$ litres of oil between two trays. Exactly $2/3$ of the oil in the left tray stays there and $1/6$ of the oil in the right tray goes left. Assume constant density and no loss during transfer. Which volumes on the left are possible today? A note says $63$ litres on the left. Find the numerical predecessor and judge uniqueness and feasibility. What changes if a different rule sends one third from either tray to the left?\n\nHere states are column vectors. In a transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$. Each column sums to $1$.",
+        "prompt": "A workshop distributes $84$ litres of oil between two trays. Exactly $2/3$ of the oil in the left tray stays there and $1/6$ of the oil in the right tray goes left. Assume constant density and no loss during transfer. Which volumes on the left are possible today? A note says $63$ litres on the left. Find the numerical predecessor and judge uniqueness and feasibility. What changes if a different rule sends one third from either tray to the left?",
         "hint": "Express both volumes yesterday using a single unknown.",
         "solution": "If the left tray held $x$ litres, it now holds $y=2x/3+(84-x)/6=14+x/2$. For $0\\le x\\le84$ this gives precisely $14\\le y\\le56$. At $y=63$ the only solution is $x=98$, leaving $-14$ litres on the right. The unique solution is infeasible. Under the other rule exactly $28$ litres end up on the left. Every earlier split produces that reading and none produces any other reading.",
         "evidenceCriteria": [
@@ -236,7 +213,7 @@
       "goalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
       "de": {
         "title": "Zwei Rechenblätter rückgängig machen",
-        "prompt": "Zwei Rechenblätter verarbeiten beliebige Zahlenpaare. Ihre Matrizen lauten\n\n$$\nF=\\begin{pmatrix}3&2\\\\1&1\\end{pmatrix},\\qquad D=\\begin{pmatrix}6&0\\\\0&11\\end{pmatrix}\n$$\n\nBestimme die beiden Inversen und prüfe sie durch Multiplizieren. Was ginge bei der zweiten Rückrechnung verloren, wenn der letzte Diagonaleintrag null würde?\n\nHier sind Zustände Spaltenvektoren. In der Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an. Jede Spalte ergibt $1$.",
+        "prompt": "Zwei Rechenblätter verarbeiten beliebige Zahlenpaare. Ihre Matrizen lauten\n\n$$\nF=\\begin{pmatrix}3&2\\\\1&1\\end{pmatrix},\\qquad D=\\begin{pmatrix}6&0\\\\0&11\\end{pmatrix}\n$$\n\nBestimme die beiden Inversen und prüfe sie durch Multiplizieren. Was ginge bei der zweiten Rückrechnung verloren, wenn der letzte Diagonaleintrag null würde?",
         "hint": "Benenne die beiden Ausgaben. Welche Eingabe kannst du durch Subtrahieren von Gleichungen isolieren?",
         "solution": "Für die Ausgaben $u=3x+2y$ und $v=x+y$ gilt $x=u-2v$ und $y=3v-u$. Beim zweiten Blatt teilst du jede Ausgabe durch ihren eigenen Faktor. Damit gilt\n\n$$\nF^{-1}=\\begin{pmatrix}1&-2\\\\-1&3\\end{pmatrix},\\qquad D^{-1}=\\begin{pmatrix}1/6&0\\\\0&1/11\\end{pmatrix}\n$$\n\nDie Proben sind\n\n$$\nFF^{-1}=\\begin{pmatrix}3-2&-6+6\\\\1-1&-2+3\\end{pmatrix}=I,\\qquad DD^{-1}=\\begin{pmatrix}6/6&0\\\\0&11/11\\end{pmatrix}=I\n$$\n\nMit null an letzter Stelle wäre die zweite Ausgabe immer null, die zweite Eingabe also nicht eindeutig rekonstruierbar.",
         "evidenceCriteria": [
@@ -246,7 +223,7 @@
       },
       "en": {
         "title": "Undoing two spreadsheets",
-        "prompt": "Two spreadsheets process arbitrary pairs of numbers. Their matrices are\n\n$$\nF=\\begin{pmatrix}3&2\\\\1&1\\end{pmatrix},\\qquad D=\\begin{pmatrix}6&0\\\\0&11\\end{pmatrix}\n$$\n\nFind both inverses and check them by multiplication. What information would the second sheet lose if the last diagonal entry became zero?\n\nHere states are column vectors. In a transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$. Each column sums to $1$.",
+        "prompt": "Two spreadsheets process arbitrary pairs of numbers. Their matrices are\n\n$$\nF=\\begin{pmatrix}3&2\\\\1&1\\end{pmatrix},\\qquad D=\\begin{pmatrix}6&0\\\\0&11\\end{pmatrix}\n$$\n\nFind both inverses and check them by multiplication. What information would the second sheet lose if the last diagonal entry became zero?",
         "hint": "Name the two outputs. Which input can you isolate by subtracting equations?",
         "solution": "With outputs $u=3x+2y$ and $v=x+y$ you get $x=u-2v$ and $y=3v-u$. On the second sheet divide each output by its own factor. This gives\n\n$$\nF^{-1}=\\begin{pmatrix}1&-2\\\\-1&3\\end{pmatrix},\\qquad D^{-1}=\\begin{pmatrix}1/6&0\\\\0&1/11\\end{pmatrix}\n$$\n\nThe checks are\n\n$$\nFF^{-1}=\\begin{pmatrix}3-2&-6+6\\\\1-1&-2+3\\end{pmatrix}=I,\\qquad DD^{-1}=\\begin{pmatrix}6/6&0\\\\0&11/11\\end{pmatrix}=I\n$$\n\nWith a zero in the last position the second output would always be zero, so you could no longer recover the second input uniquely.",
         "evidenceCriteria": [

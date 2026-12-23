@@ -29,9 +29,9 @@
       "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
       "de": {
         "title": "Die fehlende Abzweigung",
-        "prompt": "Ein Suchspiel schickt dich mit Wahrscheinlichkeit $7/15$ in den Garten, sonst auf den Hof. Im Garten findest du den Hinweis mit Wahrscheinlichkeit $3/7$. Insgesamt beträgt die Fundchance $8/15$. Beschreibe den vollständigen Baum mit Astwahrscheinlichkeiten. Wie groß ist die Fundchance auf dem Hof? Erkläre, wie die beiden Fundpfade zum Gesamtergebnis beitragen.",
+        "prompt": "Ein Suchspiel schickt dich mit Wahrscheinlichkeit $7/15$ in den Garten, sonst auf den Hof. Im Garten findest du den Hinweis mit Wahrscheinlichkeit $3/7$. Insgesamt beträgt die Fundchance $1/3$. Beschreibe den vollständigen Baum mit Astwahrscheinlichkeiten. Wie groß ist die Fundchance auf dem Hof? Erkläre, wie die beiden Fundpfade zum Gesamtergebnis beitragen.",
         "hint": "Welcher Teil aller Spiele endet bereits mit einem Fund im Garten?",
-        "solution": "Der Start teilt sich in Garten $7/15$ und Hof $8/15$. Im Garten folgen Fund $3/7$ und kein Fund $4/7$. Der Gartenfund ist ein Anteil eines Anteils, also $(7/15)(3/7)=3/15$. Beide Orte schließen einander aus. Die Beiträge addieren sich, daher entfallen $8/15-3/15=5/15$ auf den Hofpfad mit Fund. Hinter Hof folgen Fund $(5/15)/(8/15)=5/8$ und kein Fund $3/8$.",
+        "solution": "Der Start teilt sich in Garten $7/15$ und Hof $8/15$. Im Garten folgen Fund $3/7$ und kein Fund $4/7$. Der Gartenfund ist ein Anteil eines Anteils, also $(7/15)(3/7)=3/15$. Beide Orte schließen einander aus. Die Beiträge addieren sich, daher entfallen $5/15-3/15=2/15$ auf den Hofpfad mit Fund. Hinter Hof folgen Fund $(2/15)/(8/15)=1/4$ und kein Fund $3/4$.",
         "evidenceCriteria": [
           "Der Baum enthält zu jedem Knoten die passenden Äste und ihre Wahrscheinlichkeiten.",
           "Die Begründung erklärt Produkt und Summe und gewinnt den fehlenden Ast aus dem Pfadanteil."
@@ -39,9 +39,9 @@
       },
       "en": {
         "title": "The missing turn",
-        "prompt": "A trail game sends you to the garden with probability $7/15$ and to the yard otherwise. In the garden the probability of finding the clue is $3/7$. Overall the probability of finding it is $8/15$. Describe the complete tree with its branch probabilities. What is the chance of finding the clue in the yard? Explain how the two successful paths contribute to the total.",
+        "prompt": "A trail game sends you to the garden with probability $7/15$ and to the yard otherwise. In the garden the probability of finding the clue is $3/7$. Overall the probability of finding it is $1/3$. Describe the complete tree with its branch probabilities. What is the chance of finding the clue in the yard? Explain how the two successful paths contribute to the total.",
         "hint": "What fraction of all games end with a find in the garden?",
-        "solution": "The first split is garden $7/15$ and yard $8/15$. After garden come find $3/7$ and no find $4/7$. Finding the clue in the garden has the probability $(7/15)(3/7)=3/15$ because it takes a share of a share. The locations are mutually exclusive, so their contributions add. The successful yard path therefore accounts for $8/15-3/15=5/15$. After yard come find $(5/15)/(8/15)=5/8$ and no find $3/8$.",
+        "solution": "The first split is garden $7/15$ and yard $8/15$. After garden come find $3/7$ and no find $4/7$. Finding the clue in the garden has the probability $(7/15)(3/7)=3/15$ because it takes a share of a share. The locations are mutually exclusive, so their contributions add. The successful yard path therefore accounts for $5/15-3/15=2/15$. After yard come find $(2/15)/(8/15)=1/4$ and no find $3/4$.",
         "evidenceCriteria": [
           "The tree gives the correct branches and probabilities at each node.",
           "The explanation accounts for the product and sum and recovers the missing branch from its path contribution."
@@ -54,7 +54,7 @@
         "title": "Schon repariert?",
         "prompt": "In einer Werkstatt liegen Jacken und Hosen. In der Zeile Jacken stehen $26$ reparierte und $13$ unreparierte Stücke, in der Zeile Hosen $22$ reparierte und $33$ unreparierte. Ein Stück wird unter allen gleichwahrscheinlich gewählt. Du weißt, dass es noch nicht repariert ist. Wie wahrscheinlich ist eine Hose? Nenne die Spalte, rechne und deute dein Ergebnis.",
         "hint": "Welche Stücke hättest du nach dieser Auskunft noch ziehen können?",
-        "solution": "Nur die Spalte „unrepariert“ kommt infrage. Sie enthält $13+33=46$ Stücke, darunter $33$ Hosen. Die Wahrscheinlichkeit beträgt $33/46$. Von allen unreparierten Stücken sind also knapp drei Viertel Hosen.",
+        "solution": "Nur die Spalte „unrepariert“ kommt infrage. Sie enthält $13+33=46$ Stücke, darunter $33$ Hosen. Die Wahrscheinlichkeit beträgt $33/46$. Von zehn unreparierten Stücken sind also im Schnitt gut sieben Hosen.",
         "evidenceCriteria": [
           "Die Auskunft legt den Spaltenumfang als Nenner fest.",
           "Bruch und Deutung beziehen sich auf die unreparierten Stücke."
@@ -64,7 +64,7 @@
         "title": "Already repaired?",
         "prompt": "A workshop has jackets and trousers. The jacket row shows $26$ repaired and $13$ unrepaired garments. The trousers row shows $22$ repaired and $33$ unrepaired. A garment is chosen uniformly at random. You know it has yet to be repaired. How likely is it to be a pair of trousers? Name the column, calculate the probability and explain your result.",
         "hint": "Which garments could you still have drawn, given that information?",
-        "solution": "Only the “unrepaired” column applies. It contains $13+33=46$ garments, including $33$ pairs of trousers. The probability is $33/46$. Just under three quarters of the unrepaired garments are trousers.",
+        "solution": "Only the “unrepaired” column applies. It contains $13+33=46$ garments, including $33$ pairs of trousers. The probability is $33/46$. On average, a little over seven in ten unrepaired garments are trousers.",
         "evidenceCriteria": [
           "The information identifies the column total as the denominator.",
           "The fraction and its interpretation refer to unrepaired garments."
@@ -75,22 +75,22 @@
       "goalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
       "de": {
         "title": "Wo hängen die Nistkästen?",
-        "prompt": "Ein Verein betreut $126$ Nistkästen. Zwei Siebtel hängen im Park. Von den Parkkästen sind fünf Sechstel belegt. Insgesamt sind $81$ Kästen belegt. Stelle die Vierfeldertafel mit Rändern auf. Wie groß ist die Wahrscheinlichkeit für „außerhalb des Parks“, wenn ein belegter Kasten gleichwahrscheinlich ausgewählt wird? Beschrifte den entsprechenden Weg in einem Baum, der zuerst nach Belegung trennt.",
+        "prompt": "Ein Verein betreut $126$ Nistkästen. Zwei Siebtel hängen im Park. Von den Parkkästen sind fünf Sechstel belegt. Insgesamt sind $81$ Kästen belegt. Stelle die Vierfeldertafel mit Rändern auf. Wie groß ist die Wahrscheinlichkeit für „außerhalb des Parks“, wenn ein belegter Kasten gleichwahrscheinlich ausgewählt wird? Beschrifte den entsprechenden Weg in einem Baum, der zuerst nach Belegung trennt. Von einem zweiten Verein kennst du nur Anteile: $20\\,\\%$ seiner Kästen hängen am Waldrand. Davon sind $90\\,\\%$ belegt, von den übrigen $40\\,\\%$. Wie wahrscheinlich hängt ein zufällig gewählter belegter Kasten dieses Vereins am Waldrand?",
         "hint": "Welcher der beiden Anteile im Text bezieht sich nur auf eine Zeile?",
-        "solution": "Im Park hängen $126\\cdot2/7=36$ Kästen, dort sind $36\\cdot5/6=30$ belegt. Spalten belegt, leer, Summe: Park $(30,6,36)$, außerhalb $(51,39,90)$, insgesamt $(81,45,126)$. Vom Start führt der Ast mit $81/126$ zu „belegt“. Von dort führt $51/81=17/27$ zu „außerhalb“. Der zweite Ast gibt die erfragte Wahrscheinlichkeit an.",
+        "solution": "Im Park hängen $126\\cdot2/7=36$ Kästen, dort sind $36\\cdot5/6=30$ belegt. Spalten belegt, leer, Summe: Park $(30,6,36)$, außerhalb $(51,39,90)$, insgesamt $(81,45,126)$. Vom Start führt der Ast mit $81/126$ zu „belegt“. Von dort führt $51/81=17/27$ zu „außerhalb“. Der zweite Ast gibt die erfragte Wahrscheinlichkeit an. Beim zweiten Verein rechnest du mit Anteilen an allen Kästen. Am Waldrand und belegt sind $0{,}2\\cdot0{,}9=0{,}18$, anderswo und belegt $0{,}8\\cdot0{,}4=0{,}32$, belegt sind zusammen $0{,}5$. Die gesuchte Wahrscheinlichkeit ist $0{,}18/0{,}5=0{,}36$, obwohl am Waldrand fast alle Kästen belegt sind. Dort hängen eben nur wenige.",
         "evidenceCriteria": [
           "Die Tafel nutzt die richtige Grundmenge für jeden Anteil und hat stimmige Ränder.",
-          "Beide Astbeschriftungen passen zur Reihenfolge. Die zweite beantwortet die Frage."
+          "Beide Astbeschriftungen passen zur Reihenfolge, die zweite beantwortet die Frage. Beim zweiten Verein sind die Anteile auf alle Kästen bezogen, bevor geteilt wird."
         ]
       },
       "en": {
         "title": "Where are the nest boxes?",
-        "prompt": "A club maintains $126$ nest boxes. Two sevenths are in the park. Five sixths of the park boxes are occupied. In all, $81$ boxes are occupied. Construct the two-way table including totals. If an occupied box is picked uniformly at random, what is the probability that it is outside the park? Label the corresponding path in a tree that splits first by occupancy.",
+        "prompt": "A club maintains $126$ nest boxes. Two sevenths are in the park. Five sixths of the park boxes are occupied. In all, $81$ boxes are occupied. Construct the two-way table including totals. If an occupied box is picked uniformly at random, what is the probability that it is outside the park? Label the corresponding path in a tree that splits first by occupancy. For a second club you only know proportions: $20\\,\\%$ of its boxes are at the edge of a wood. Of these, $90\\,\\%$ are occupied, and of the others $40\\,\\%$. If an occupied box of this club is picked at random, how likely is it to be at the edge of the wood?",
         "hint": "Which fraction in the description refers to just one row?",
-        "solution": "There are $126\\cdot2/7=36$ boxes in the park and $36\\cdot5/6=30$ of them are occupied. In columns occupied, empty and total, the park row is $(30,6,36)$, the outside row $(51,39,90)$ and the totals row $(81,45,126)$. The first branch to “occupied” carries $81/126$. The branch from there to “outside” carries $51/81=17/27$. The second branch gives the requested probability.",
+        "solution": "There are $126\\cdot2/7=36$ boxes in the park and $36\\cdot5/6=30$ of them are occupied. In columns occupied, empty and total, the park row is $(30,6,36)$, the outside row $(51,39,90)$ and the totals row $(81,45,126)$. The first branch to “occupied” carries $81/126$. The branch from there to “outside” carries $51/81=17/27$. The second branch gives the requested probability. For the second club, work with shares of all its boxes. At the edge of the wood and occupied: $0.2\\cdot0.9=0.18$. Elsewhere and occupied: $0.8\\cdot0.4=0.32$. Together $0.5$ of all boxes are occupied. The probability is $0.18/0.5=0.36$, even though almost all boxes at the edge of the wood are occupied. Only a few boxes are there.",
         "evidenceCriteria": [
           "The table applies each fraction to the right group and has consistent totals.",
-          "Both labels match the branching order and the second answers the question."
+          "Both labels match the branching order and the second answers the question. For the second club, the proportions refer to all boxes before the division."
         ]
       }
     },
