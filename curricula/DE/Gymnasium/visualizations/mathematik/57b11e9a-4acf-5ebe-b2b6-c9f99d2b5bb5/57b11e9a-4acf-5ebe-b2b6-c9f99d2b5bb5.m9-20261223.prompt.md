@@ -4,7 +4,7 @@
 
 - SkillPilot-ID: `57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5`
 - Titel: Schnittwinkel über Richtungs- und Normalenvektoren bestimmen
-- Beschreibung: Die lernende Person kann den nichtstumpfen Schnittwinkel α zwischen einer Geraden mit Richtungsvektor u und einer Ebene mit Normalenvektor n orientierungsunabhängig über sin α = |u · n|/(‖u‖ · ‖n‖) bestimmen, als Ergänzungswinkel zum nichtstumpfen Winkel zwischen Geraden- und Normalenrichtung deuten und geometrisch prüfen.
+- Beschreibung: Die lernende Person kann den nichtstumpfen Schnittwinkel $\alpha$ zwischen einer Geraden mit Richtungsvektor $\vec u$ und einer Ebene mit Normalenvektor $\vec n$ orientierungsunabhängig über $\sin\alpha=\frac{|\vec u\cdot\vec n|}{|\vec u|\cdot|\vec n|}$ bestimmen, als Ergänzungswinkel zum nichtstumpfen Winkel zwischen Geraden- und Normalenrichtung deuten und geometrisch prüfen.
 
 ## Generator
 
