@@ -1036,6 +1036,13 @@ function showSchool(o) {
   const tiles = (term,subject) => '<div class="tiles">'+blocks.filter(b=>b.term===term && b.subject===subject).map(b=>
     `<button class="s${b.state}" data-block="${html(b.id)}" aria-pressed="false" aria-controls="block-info"
      aria-label="${subject==='M'?'Mathematik':'Physik'} · ${html(term)} · ${html(b.name)} · ${schoolLabels[b.state]}"></button>`).join('')+'</div>'
+  const shown = Math.max(0,active)+4
+  const row = (p,i) => `<li class="${i===active?'active':''}">
+        <div><strong>${html(p.name)}</strong> <span class="small">${html(p.note)}</span>
+        ${i===active && steps.length?`<ul>${steps.map(step=>`<li>${html(step)}</li>`).join('')}</ul>
+          <span class="small">Lokaler Stand vom ${date(work.asOf,{dateStyle:'medium',timeStyle:'short'})} Uhr, zählt erst auf main</span>`:''}</div>
+        <div class="small">${share(p)}${i===active?'<b>in Arbeit</b> · ':''}${num(p.read)} von ${num(p.total)} geprüft, ${num(p.m9)} auf M9${
+          p.left && !p.eta?'':'<br>'+(p.left?'geprüft ':'')+when(p)}</div></li>`
   $('overview').className='school-view'
   $('overview').innerHTML = `
     <div class="panel">
@@ -1046,12 +1053,9 @@ function showSchool(o) {
     </div>
     <div class="panel" id="school-work">
       <div class="split"><h2>Woran wir gerade arbeiten</h2><span class="small">und was danach kommt, in dieser Reihenfolge</span></div>
-      <ol class="packages">${packages.map((p,i)=>`<li class="${i===active?'active':''}">
-        <div><strong>${html(p.name)}</strong> <span class="small">${html(p.note)}</span>
-        ${i===active && steps.length?`<ul>${steps.map(step=>`<li>${html(step)}</li>`).join('')}</ul>
-          <span class="small">Lokaler Stand vom ${date(work.asOf,{dateStyle:'medium',timeStyle:'short'})} Uhr, zählt erst auf main</span>`:''}</div>
-        <div class="small">${share(p)}${i===active?'<b>in Arbeit</b> · ':''}${num(p.read)} von ${num(p.total)} geprüft, ${num(p.m9)} auf M9${
-          p.left && !p.eta?'':'<br>'+(p.left?'geprüft ':'')+when(p)}</div></li>`).join('')}</ol>
+      <ol class="packages">${packages.slice(0,shown).map(row).join('')}</ol>
+      ${packages.length>shown?`<details class="small footnote"><summary>${arrow}${num(packages.length-shown)} weitere Pakete</summary>
+        <ol class="packages" start="${shown+1}">${packages.slice(shown).map((p,i)=>row(p,i+shown)).join('')}</ol></details>`:''}
     </div>
     <div class="panel">
       <div class="split"><h2>Ziele und Prognose</h2><label>Zieldatum <input type="date" id="deadline"></label></div>
@@ -1060,8 +1064,8 @@ function showSchool(o) {
       <details class="small footnote" id="counting"><summary>${arrow}Wie wird gezählt?</summary>
         <p>M9 hat ein Baustein, wenn alle fünf Kriterien belegt sind: Lernweg, Abschlussaufgabe, Niveau, Durchlauf im Chat mit und ohne AutoPilot und unabhängige Abnahme. „Geprüft bis auf Chat“ heißt, dass die anderen vier erfüllt sind.</p>
         <p>Gezählt wird der ${githubLink('https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json','zentrale Bericht')} auf main. Ändert sich ein Baustein, verliert er seine Belege, bis sie erneuert sind.</p>
-        <p>Das Tempo zählt alle Bausteine, die seit dem ${date(pace.since,{dateStyle:'long'})} bis auf den Chat geprüft sind, je Kalendertag. Ein Datum erscheint ab ${num(rule.sample)} solchen Bausteinen und ${num(rule.days)} Tagen und reicht höchstens zehnmal so weit wie das bisher Geschaffte. Darüber hinaus wäre es geraten. Die Etappen folgen aufeinander.</p>
-        <p>Das Datum gilt ohne die Durchläufe im Chat. M9 wird deshalb frühestens dann erreicht. Danach folgen je Etappe die Prüfung des ganzen Kurses und vollständige Abituraufgaben.</p></details>
+        <p>Das Tempo zählt alle Bausteine, die seit dem ${date(pace.since,{dateStyle:'long'})} bis auf den Chat geprüft sind, je Kalendertag. Ein Datum erscheint ab ${num(rule.sample)} solchen Bausteinen und ${num(rule.days)} Tagen und reicht höchstens zehnmal so weit wie das bisher Geschaffte. Darüber hinaus wäre es geraten. Die Halbjahre folgen aufeinander, beide Fächer nebeneinander.</p>
+        <p>Das Datum gilt ohne die Durchläufe im Chat. M9 wird deshalb frühestens dann erreicht. Danach folgen die Prüfung des ganzen Kurses und vollständige Abituraufgaben.</p></details>
     </div>
     <div class="panel">
       <div class="split"><h2>Alle Bausteine</h2><span class="small">Ein Feld je Baustein. Antippen zeigt, was noch fehlt.</span></div>

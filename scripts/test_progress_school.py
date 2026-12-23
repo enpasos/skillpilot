@@ -21,8 +21,8 @@ class SchoolTest(TestCase):
         self.now = datetime(2026, 12, 26, 12, tzinfo=BERLIN)
         self.courses, self.reports = {}, {}
         for code, subject in (("M", "mathematik"), ("P", "physik")):
-            blocks = [dict(id=f"{code}{i}", title=f"{code}{i}", question="?", term="E1", goalIds=["g"],
-                           level="EGLIX"[i % 5]) for i in range(100)]
+            blocks = [dict(id=f"{code}{i}", title=f"{code}{i}", question="?", level="E", goalIds=["g"],
+                           term=("E1", "E1", "E2", "7", "frei")[i % 5]) for i in range(100)]
             self.courses[code] = dict(subject=subject, blocks=blocks)
             self.reports[code] = dict(subject=subject, buildingBlocks=[
                 dict(unitId=b["id"], met=[], missing=sorted(ALL)) for b in blocks])
@@ -54,7 +54,8 @@ class SchoolTest(TestCase):
         self.confirm(8)
         result = self.get()
         first, second = result["stages"][:2]
-        # 80 blocks up to the basic course, 8 of the sample are spread over the levels: M0, M1, M5, M6 count here.
+        # 80 blocks in the first half-year. The sample is spread over the terms: M0, M1, M5, M6 count here.
+        self.assertEqual("Mathematik 40, Physik 40", first["note"])
         self.assertEqual((80, 4, 76), (first["total"], first["read"], first["left"]))
         self.assertEqual((self.now.date() + timedelta(days=round(76*5/8))).isoformat(), first["eta"])
         self.assertIsNone(second["eta"])
@@ -103,4 +104,4 @@ class SchoolTest(TestCase):
         self.assertEqual(len(blocks), len(set(blocks)))
         for p in plan["packages"]:
             self.assertLessEqual(len(p["blocks"]), 5)
-            self.assertLessEqual({known[p["subject"]][key] for key in p["blocks"]}, set(STAGES[0][2]))
+            self.assertLessEqual({known[p["subject"]][key] for key in p["blocks"]}, set("EG"))

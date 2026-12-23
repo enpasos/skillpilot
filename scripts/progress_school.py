@@ -8,8 +8,10 @@ from progress_overview import BERLIN, COURSES
 
 STATUS = "docs/qa-ci/status/school-building-block-quality-status.json"
 PACKAGES = "scripts/config/school-m9-packages.json"
-STAGES = (("Etappe 1", "Oberstufe bis zum Grundkurs", "EG"), ("Etappe 2", "Kern des Leistungskurses", "L"),
-          ("Etappe 3", "Klassen 5 bis 10", "I"), ("Etappe 4", "Erweiterungen", "X"))
+# The upper secondary half-years come first, both subjects side by side (Product Owner, 23 December 2026).
+STAGES = (*((term, (term,)) for term in ("E1", "E2", "Q1", "Q2", "Q3")),
+          ("Klassen 5 bis 10", tuple("56789") + ("10",)), ("Erweiterungen", ("frei",)))
+SUBJECTS = {"M": "Mathematik", "P": "Physik"}
 # A pace is worth a date from this many finished blocks on, measured over this many days, and only for ten times as much.
 SAMPLE, DAYS, REACH = 5, 3, 10
 EMPTY, STARTED, COMPLETE, READ, M9 = range(5)
@@ -99,8 +101,10 @@ def school(head, now, objects, note=None):
         before += item["left"]
         packages.append({**item, "blocks": entry["blocks"]})
     stages, before = [], 0
-    for name, text, levels in STAGES:
-        item = milestone(name, text, [b for b in rows if b["level"] in levels], before, pace, today)
+    for name, terms in STAGES:
+        part = [b for b in rows if b["term"] in terms]
+        text = ", ".join(f"{label} {sum(b['subject'] == key for b in part)}" for key, label in SUBJECTS.items())
+        item = milestone(name, text, part, before, pace, today)
         before += item["left"]
         stages.append(item)
     total = milestone("Beide Fächer auf M9", "alle Bausteine", rows, 0, pace, today)
