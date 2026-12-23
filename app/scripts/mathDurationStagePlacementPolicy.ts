@@ -41,7 +41,14 @@ interface AssessmentEditionLayer {
   previousCatalogSha256WithoutLearningUnits: string
 }
 
+/** Closing tasks a block of the course received after the calendar was recorded, in catalog order. */
+interface CourseTaskLayer {
+  tasks: { goalId: string; parentId: string; currentSha256: string }[]
+  previousCatalogSha256WithoutLearningUnits: string
+}
+
 export interface MathCoursePrerequisiteDelta {
+  courseTasks?: CourseTaskLayer
   assessmentEditions?: AssessmentEditionLayer[]
   currentCatalogSha256WithoutLearningUnits: string
   q3Assessments?: {
@@ -199,6 +206,47 @@ function restoreAssessmentEditions(catalog: MathCatalog, layer: AssessmentEditio
   }
 }
 
+/** A task names only its nearest prerequisites. It examines these and goals they build on, nothing else. */
+function examinesWhatItRequires(requires: unknown, covered: unknown, rows: NonNullable<MathCatalog['goals']>) {
+  if (!identifiers(requires) || !requires.length || !identifiers(covered) || !requires.every(id => covered.includes(id))) return false
+  const reached = new Set<string>()
+  const pending = [...requires]
+  while (pending.length) {
+    const id = pending.pop()!
+    if (reached.has(id)) continue
+    reached.add(id)
+    pending.push(...rows.find(goal => goal.id === id)?.requires ?? [])
+  }
+  return covered.every(id => reached.has(id))
+}
+
+/** Leave out the closing tasks the calendar never knew. A further task of a block only adds a row here. */
+function removeCourseTasks(catalog: MathCatalog, layer: CourseTaskLayer) {
+  const rows = catalog.goals ?? []
+  const ids = layer.tasks.map(row => row.goalId)
+  if (!ids.length || new Set(ids).size !== ids.length
+    || JSON.stringify(rows.slice(-ids.length).map(goal => goal.id)) !== JSON.stringify(ids)) {
+    throw new Error('Invalid Mathematics course tasks')
+  }
+  const added = rows.splice(-ids.length)
+  for (const [index, row] of [...layer.tasks.entries()].reverse()) {
+    const task = added[index]
+    const exam = task.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
+    const parent = rows.find(goal => goal.id === row.parentId)
+    if (task.type !== 'atomic' || task.nodeKind !== 'exam' || !Array.isArray(task.contains) || task.contains.length
+      || exam?.reviewStatus !== 'released' || !examinesWhatItRequires(task.requires, exam.coveredGoalIds, rows)
+      || differs(task, row, 'currentSha256') || parent?.type !== 'cluster' || !Array.isArray(parent.contains)
+      || parent.contains.at(-1) !== row.goalId) {
+      throw new Error('Invalid Mathematics course task: ' + row.goalId)
+    }
+    parent.contains.pop()
+  }
+  if (rows.some(goal => [...goal.contains ?? [], ...goal.requires ?? []].some(id => ids.includes(id)))
+    || differs(catalog, layer, 'previousCatalogSha256WithoutLearningUnits')) {
+    throw new Error('Mathematics course tasks do not restore the previous catalog')
+  }
+}
+
 /** Undo just the two appended prerequisites before checking the earlier task and image pins. */
 function restoreApplicationPreparations(
   catalog: MathCatalog, change: MathCoursePrerequisiteDelta['pathB']['applicationPreparations'],
@@ -304,6 +352,7 @@ export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, de
   }
   const { pathB, ...earlier } = delta
   const previous = structuredClone(live)
+  if (delta.courseTasks) removeCourseTasks(previous, delta.courseTasks)
   for (const layer of [...delta.assessmentEditions ?? []].reverse()) restoreAssessmentEditions(previous, layer)
   if ('q3Assessments' in delta) restoreQ3Assessments(previous, delta.q3Assessments)
   if ('applicationPreparations' in pathB) restoreApplicationPreparations(previous, pathB.applicationPreparations)

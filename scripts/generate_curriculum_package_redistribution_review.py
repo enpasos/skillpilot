@@ -176,6 +176,8 @@ STRUCTURED_ASSESSMENT_SOURCES = (
     ("late-packets", "data/assessment-sources/late-packets-20261218-v7/author-assessment.json"),
     ("seedling-trays", "data/assessment-sources/seedling-trays-20261218-v7/author-assessment.json"),
     ("harbour-raffle-v6", "data/assessment-sources/harbour-raffle-20261222-v6/author-assessment.json"),
+    *((task["source"], f"data/assessment-sources/{task['source']}/author-assessment.json") for task in json.loads(
+        (Path(__file__).resolve().parent / "config/mathematics-course-tasks.json").read_text(encoding="utf8"))["tasks"]),
 )
 
 USER_PROVIDED_RE = re.compile(r"user-provided", re.IGNORECASE)
