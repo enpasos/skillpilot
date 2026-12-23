@@ -124,7 +124,9 @@ A block teaches one idea and ends with its own closing task. A folder is
 worthwhile only with a larger question of its own and a connecting block at
 its end. Only such a folder has an opening, and the course keeps its own.
 A block needs none. Stages, grades and semesters order a course in time and
-need no question, connecting block or opening. Apply this to new cuts and
+need no question, connecting block or opening. The learner map shows each
+such folder once for Mathematics and Physics together (decided 19, built
+23 December 2026). Apply this to new cuts and
 whenever an existing cut is revised. Built in the Linear Algebra course,
 decided for all others. Existing openings,
 sections, IDs and checks stay. Removals need an approved list. See the
