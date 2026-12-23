@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "linear-algebra",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitSlug": "u15",
+  "unitId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Lineare Algebra",
+    "en": "Linear Algebra"
+  },
+  "courseNote": {
+    "de": "angelehnt an MIT 18.06 (MIT OpenCourseWare)",
+    "en": "aligned with MIT 18.06 (MIT OpenCourseWare)"
+  },
+  "unitTitle": {
+    "de": "Komplexe Zahlen, komplexe Vektoren, hermitesche Matrizen und Fourier",
+    "en": "Complex numbers, complex vectors, Hermitian matrices and Fourier"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Lineare Algebra · Teil III · Eigenwerte, Singulärwerte und Basiswechsel · Bausteine „Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen“ und „Fourier: Reihen, Matrix und schnelle Transformation“ (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Part III · Eigenvalues at work, the SVD and changes of basis · Building blocks “Complex numbers, complex vectors and Hermitian matrices” and “Fourier series, the Fourier matrix and the FFT” (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-23",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-23",
+  "educationalLevel": {
+    "de": "Oberstufe Vertiefung und erstes Semester MINT",
+    "en": "Upper secondary enrichment and first-year university STEM"
+  },
+  "about": {
+    "de": [
+      "Lineare Algebra",
+      "Komplexe Zahlen, Konjugation, Division und Einheitswurzeln",
+      "Komplexe Vektoren, Skalarprodukt mit konjugiert Transponierter und unitäre Matrizen",
+      "Hermitesche Matrizen, reelle Eigenwerte, orthogonale Eigenvektoren und unitärer Spektralsatz",
+      "Fourier-Reihen durch Projektion, Fourier-Matrix und schnelle Fourier-Transformation (FFT)"
+    ],
+    "en": [
+      "Linear algebra",
+      "Complex numbers, conjugation, division, and roots of unity",
+      "Complex vectors, inner products via conjugate transpose, and unitary matrices",
+      "Hermitian matrices, real eigenvalues, orthogonal eigenvectors, and unitary spectral theorem",
+      "Fourier series by projection, the Fourier matrix, and the fast Fourier transform (FFT)"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "complex-numbers",
+      "assetSlug": "u15-01-complex-numbers",
+      "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "f7dcf8c8-06c1-5972-b02a-9d35e5ab7600",
+        "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+        "4d78bbcc-89b8-47f0-aa45-516199e4da5d"
+      ],
+      "de": {
+        "title": "Komplexe Zahlen $z = a + bi$: Wie machen $\\bar{z}$ und der Einheitskreis Division und $z^n = 1$ kinderleicht?",
+        "goalTitle": "Mit komplexen Zahlen rechnen",
+        "summary": "Für $z = a + bi$ ($a, b \\in \\mathbf{R}$, $i^2 = -1$) und die konjugiert komplexe Zahl $\\bar{z} = a - bi$ wird $z\\bar{z} = a^2 + b^2 = \\lvert z\\rvert^2 \\geq 0$ reell, $\\frac{z}{u} = \\frac{z\\bar{u}}{\\lvert u\\rvert^2}$ ($u \\neq 0$) räumt $i$ aus dem Nenner, und $w = e^{2\\pi i/n}$ dreht eine Lösung $z_0$ von $z^n = c \\neq 0$ zu allen $n$ Lösungen $z_0w^k$ ($k = 0, \\dots, n - 1$)!",
+        "coreIdea": "Die komplexen Zahlen ergänzen die reellen Zahlen um $i$ mit $i^2 = -1$ ($i^3 = -i, i^4 = 1$, Periode $4$): Jede Zahl $z = a + bi$ ($a, b \\in \\mathbf{R}$) wird wie gewohnt addiert und über $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$ multipliziert. Ihre konjugiert komplexe Zahl $\\bar{z} = a - bi$ spiegelt $(a, b)$ an der reellen Achse und liefert $z\\bar{z} = a^2 + b^2 = \\lvert z\\rvert^2 \\geq 0$ ($z = \\bar{z} \\Leftrightarrow z \\in \\mathbf{R}$, $\\overline{zu} = \\bar{z}\\bar{u}$, $\\lvert zu\\rvert = \\lvert z\\rvert\\lvert u\\rvert$). Zum Dividieren durch $u \\neq 0$ erweitert man mit $\\bar{u}$ zu $\\frac{z}{u} = \\frac{z\\bar{u}}{\\lvert u\\rvert^2}$ (auf dem Einheitskreis $\\lvert u\\rvert = 1$ gilt $\\frac{1}{u} = \\bar{u}$). Quadratische Ergänzung an $\\lambda^2 + p\\lambda + q = 0$ ($p, q \\in \\mathbf{R}$) mit $\\left(\\lambda + \\frac{p}{2}\\right)^2 = -d^2 < 0$ ($d > 0$) liefert das konjugierte Paar $\\lambda = -\\frac{p}{2} \\pm di$. Für jedes ganze $n \\geq 1$ liegen die $n$ Lösungen von $z^n = 1$ gleichmäßig auf dem Einheitskreis: Mit $w = e^{2\\pi i/n}$ als erstem Schritt gegen den Uhrzeigersinn ab $1$ ($n > 1$; $\\bar{w} = w^{-1} = w^{n-1}$) durchlaufen $1, w, \\dots, w^{n-1}$ alle Einheitswurzeln, und aus einer Lösung $z_0^n = c \\neq 0$ entstehen alle $n$ Lösungen $z_0, z_0w, \\dots, z_0w^{n-1}$.",
+        "stumblingBlock": "„Wie soll ich durch $2 - i$ teilen, wenn $i$ unten im Nenner steht – und wie liefern die dritten Einheitswurzeln aus einer einzigen Lösung $z_0 = -2$ sofort alle drei Lösungen von $z^3 = -8$?!“",
+        "openQuestion": "Berechne für $z_1 = 7 + i$ und $z_2 = 2 + i$ den Betrag $\\lvert z_1\\rvert$ sowie den Quotienten $\\frac{z_1}{z_2}$ (mit Multiplikationsprobe), löse $\\lambda^2 + 4\\lambda + 29 = 0$ – und gib alle vier Lösungen von $z^4 = 81$ an!",
+        "openQuestionAnswer": "Es gilt $\\lvert z_1\\rvert = \\sqrt{49 + 1} = \\sqrt{50} = 5\\sqrt{2}$ und $\\lvert z_2\\rvert^2 = 4 + 1 = 5$, also $\\frac{z_1}{z_2} = \\frac{(7 + i)(2 - i)}{5} = \\frac{14 - 5i - i^2}{5} = \\frac{15 - 5i}{5} = 3 - i$ (Probe: $(2 + i)(3 - i) = 6 + i - i^2 = 7 + i$)! Quadratische Ergänzung formt $\\lambda^2 + 4\\lambda + 29 = 0$ zu $(\\lambda + 2)^2 = -25$ um, also $\\lambda = -2 + 5i$ oder $\\lambda = -2 - 5i$. Aus $z_0 = 3$ ($3^4 = 81$) und den vier vierten Einheitswurzeln $1, i, -1, -i$ ($w_4 = i$) folgen alle vier Lösungen von $z^4 = 81$: $3, 3i, -3, -3i$!",
+        "prerequisites": "Satz des Pythagoras, quadratische Ergänzung, Einheitskreis und Vektoraddition in der Ebene.",
+        "learningPath": {
+          "before": "Comic „Einseitige Inverse & Pseudoinverse $A^+ = V\\Sigma^+U^{\\mathrm T}$“ (Einheit U14)",
+          "current": "Baustein „Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen“ · Rechnen mit $i^2 = -1$, Konjugation $\\bar{z}$, Division & Einheitswurzeln $z^n = 1$",
+          "next": "Comic „Komplexe Vektoren $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & unitäre Matrizen $U^{\\mathrm H}U = I$“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Kurseigene Vorbereitung zu komplexen Zahlen, Konjugation, quadratischen Gleichungen und Einheitswurzeln $z^n = 1$, im Baustein „Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen“) · Brücke zur Sek I/II (Quadratische Ergänzung, Satz des Pythagoras und Einheitskreis)",
+        "keywords": [
+          "komplexe Zahlen konjugiert dividieren",
+          "Betrag komplexer Zahlen Einheitskreis",
+          "Einheitswurzeln z hoch n gleich 1",
+          "quadratische Gleichung komplexe Lösungen",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu komplexen Zahlen z = a + bi: Links wird (4 + 3i) / (2 − i) durch Erweitern mit 2 + i über |2 − i|² = 5 zu 1 + 2i vereinfacht und λ² − 2λ + 10 = 0 über (λ − 1)² = −9 zu 1 ± 3i gelöst; rechts liefern w₄ = i für z⁴ = 1 die Punkte 1, i, −1, −i und w₃ = (−1 + i√3)/2 für z³ = 1 aus z₀ = −2 alle drei Lösungen −2, 1 − i√3 und 1 + i√3 von z³ = −8.",
+        "panels": [
+          "Panel 1 – Regeln & Einheitskreis: Für $z = a + bi$ ($a, b \\in \\mathbf{R}$, $i^2 = -1$) und $\\bar{z} = a - bi$ gilt $z\\bar{z} = \\lvert z\\rvert^2 \\geq 0$ und $\\frac{z}{u} = \\frac{z\\bar{u}}{\\lvert u\\rvert^2}$ ($u \\neq 0$); $w = e^{2\\pi i/n}$ erzeugt alle Lösungen von $z^n = 1$ und über $z_0w^k$ ($k = 0, \\dots, n - 1$) alle Lösungen von $z^n = c \\neq 0$!",
+          "Panel 2 – Mias Denkanstoß: Wie wird der Nenner $2 - i$ reell – und wie entstehen aus $z_0 = -2$ alle drei Lösungen von $z^3 = -8$?",
+          "Panel 3 – Division & Einheitswurzeln: Links ergibt $\\frac{4 + 3i}{2 - i} = \\frac{(4 + 3i)(2 + i)}{5} = 1 + 2i$ und $(\\lambda - 1)^2 = -9 \\Rightarrow \\lambda = 1 \\pm 3i$. Rechts dreht $w_3 = \\frac{-1 + i\\sqrt{3}}{2}$ die Lösung $z_0 = -2$ zu $-2$, $1 - i\\sqrt{3}$ und $1 + i\\sqrt{3}$!",
+          "Panel 4 – Schnelltest zu $z_1 = 7 + i$, $z_2 = 2 + i$, $\\lambda^2 + 4\\lambda + 29 = 0$ und allen vier Lösungen von $z^4 = 81$!"
+        ]
+      },
+      "en": {
+        "title": "Complex Numbers $z = a + bi$: How Do $\\bar{z}$ and the Unit Circle Make Division and $z^n = 1$ Effortless?",
+        "goalTitle": "Compute with complex numbers",
+        "summary": "For $z = a + bi$ ($a, b \\in \\mathbf{R}$, $i^2 = -1$) and conjugate $\\bar{z} = a - bi$, $z\\bar{z} = a^2 + b^2 = \\lvert z\\rvert^2 \\geq 0$ becomes real, $\\frac{z}{u} = \\frac{z\\bar{u}}{\\lvert u\\rvert^2}$ ($u \\neq 0$) clears $i$ from the denominator, and $w = e^{2\\pi i/n}$ rotates one root $z_0$ of $z^n = c \\neq 0$ into all $n$ roots $z_0w^k$ ($k = 0, \\dots, n - 1$)!",
+        "coreIdea": "Complex numbers adjoin $i$ with $i^2 = -1$ ($i^3 = -i, i^4 = 1$, period $4$): numbers $z = a + bi$ ($a, b \\in \\mathbf{R}$) add componentwise and multiply by $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$. Conjugating to $\\bar{z} = a - bi$ reflects $(a, b)$ across the real axis and gives $z\\bar{z} = a^2 + b^2 = \\lvert z\\rvert^2 \\geq 0$ ($z = \\bar{z} \\Leftrightarrow z \\in \\mathbf{R}$, $\\overline{zu} = \\bar{z}\\bar{u}$, $\\lvert zu\\rvert = \\lvert z\\rvert\\lvert u\\rvert$). Dividing by $u \\neq 0$ multiplies top and bottom by $\\bar{u}$: $\\frac{z}{u} = \\frac{z\\bar{u}}{\\lvert u\\rvert^2}$ (on the unit circle $\\lvert u\\rvert = 1$, $\\frac{1}{u} = \\bar{u}$). Completing the square on $\\lambda^2 + p\\lambda + q = 0$ ($p, q \\in \\mathbf{R}$) with $\\left(\\lambda + \\frac{p}{2}\\right)^2 = -d^2 < 0$ ($d > 0$) gives conjugate roots $\\lambda = -\\frac{p}{2} \\pm di$. For each integer $n \\geq 1$, the $n$ roots of $z^n = 1$ sit equally spaced on the unit circle: taking $w = e^{2\\pi i/n}$ as the first step counterclockwise from $1$ ($n > 1$; $\\bar{w} = w^{-1} = w^{n-1}$), $1, w, \\dots, w^{n-1}$ list all $n$ roots, and one solution $z_0^n = c \\neq 0$ yields all $n$ roots $z_0, z_0w, \\dots, z_0w^{n-1}$.",
+        "stumblingBlock": "“How do I divide by $2 - i$ when $i$ sits in the denominator—and how do the cube roots of unity turn one solution $z_0 = -2$ into all three solutions of $z^3 = -8$?!”",
+        "openQuestion": "For $z_1 = 7 + i$ and $z_2 = 2 + i$, find $\\lvert z_1\\rvert$ and $\\frac{z_1}{z_2}$ (and check by multiplication), solve $\\lambda^2 + 4\\lambda + 29 = 0$—and list all four solutions of $z^4 = 81$!",
+        "openQuestionAnswer": "We have $\\lvert z_1\\rvert = \\sqrt{49 + 1} = \\sqrt{50} = 5\\sqrt{2}$ and $\\lvert z_2\\rvert^2 = 4 + 1 = 5$, so $\\frac{z_1}{z_2} = \\frac{(7 + i)(2 - i)}{5} = \\frac{15 - 5i}{5} = 3 - i$ (check: $(2 + i)(3 - i) = 6 + i - i^2 = 7 + i$)! Completing the square turns $\\lambda^2 + 4\\lambda + 29 = 0$ into $(\\lambda + 2)^2 = -25$, giving $\\lambda = -2 + 5i$ or $\\lambda = -2 - 5i$. From $z_0 = 3$ ($3^4 = 81$) times the fourth roots of unity $1, i, -1, -i$ ($w_4 = i$), the four solutions of $z^4 = 81$ are $3, 3i, -3, -3i$!",
+        "prerequisites": "Pythagorean theorem, completing the square, the unit circle, and planar vector addition.",
+        "learningPath": {
+          "before": "Comic “One-Sided Inverses & Pseudoinverse $A^+ = V\\Sigma^+U^{\\mathrm T}$” (Unit U14)",
+          "current": "Building block “Complex numbers, complex vectors and Hermitian matrices” · Arithmetic With $i^2 = -1$, Conjugates $\\bar{z}$, Division & Roots of $z^n = 1$",
+          "next": "Comic “Complex Vectors $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & Unitary Matrices $U^{\\mathrm H}U = I$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Preparatory Goal on Complex Arithmetic, Conjugates, Quadratic Roots, and Roots of Unity $z^n = 1$, in the building block “Complex numbers, complex vectors and Hermitian matrices”) · Secondary Bridge (completing the square, Pythagorean distance, and the unit circle)",
+        "keywords": [
+          "complex numbers conjugate division",
+          "modulus complex plane unit circle",
+          "roots of unity z to the n equals 1",
+          "complex roots quadratic equation",
+          "MIT 18.06",
+          "OER worksheet linear algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on complex numbers z = a + bi: On the left, (4 + 3i) / (2 − i) is simplified via conjugate 2 + i and |2 − i|² = 5 to 1 + 2i, while λ² − 2λ + 10 = 0 gives (λ − 1)² = −9 and λ = 1 ± 3i; on the right, w₄ = i gives 1, i, −1, −i for z⁴ = 1, and w₃ = (−1 + i√3)/2 rotates z₀ = −2 into all three roots −2, 1 − i√3, and 1 + i√3 of z³ = −8.",
+        "panels": [
+          "Panel 1 – Rules & unit circle: For $z = a + bi$ ($a, b \\in \\mathbf{R}$, $i^2 = -1$) and $\\bar{z} = a - bi$, $z\\bar{z} = \\lvert z\\rvert^2 \\geq 0$ and $\\frac{z}{u} = \\frac{z\\bar{u}}{\\lvert u\\rvert^2}$ ($u \\neq 0$); $w = e^{2\\pi i/n}$ generates all roots of $z^n = 1$ and $z_0w^k$ ($k = 0, \\dots, n - 1$) gives all $n$ roots of $z^n = c \\neq 0$!",
+          "Panel 2 – Mia's question: How do we clear $i$ from $2 - i$ in a denominator—and turn $z_0 = -2$ into all three solutions of $z^3 = -8$?",
+          "Panel 3 – Division & roots of unity: On the left, $\\frac{4 + 3i}{2 - i} = \\frac{(4 + 3i)(2 + i)}{5} = 1 + 2i$ and $(\\lambda - 1)^2 = -9 \\Rightarrow \\lambda = 1 \\pm 3i$. On the right, $w_3 = \\frac{-1 + i\\sqrt{3}}{2}$ rotates $z_0 = -2$ into $-2$, $1 - i\\sqrt{3}$, and $1 + i\\sqrt{3}$!",
+          "Panel 4 – Quick check on $z_1 = 7 + i$, $z_2 = 2 + i$, $\\lambda^2 + 4\\lambda + 29 = 0$, and all four roots of $z^4 = 81$!"
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "complex-vectors",
+      "assetSlug": "u15-02-complex-vectors",
+      "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+        "9460c3ff-e72d-4107-bc73-087d217200aa",
+        "ce198bc9-b014-52ba-814f-25cc3e020668"
+      ],
+      "de": {
+        "title": "Komplexe Vektoren $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & unitäre Matrizen $U^{\\mathrm H}U = I$: Warum muss man beim Skalarprodukt konjugieren?",
+        "goalTitle": "Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden",
+        "summary": "In $\\mathbf{C}^n$ ersetzt die konjugiert Transponierte $\\mathbf{z}^{\\mathrm H} = \\bar{\\mathbf{z}}^{\\mathrm T}$ das bloße Transponieren: $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} = \\sum \\lvert z_k\\rvert^2 > 0$ ($\\mathbf{z} \\neq \\mathbf{0}$), $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = \\sum \\bar{x}_ky_k$ konjugiert den ersten Vektor, und unitäre $n \\times n$-Matrizen ($U^{\\mathrm H}U = I$) erfüllen ohne Elimination $U^{-1} = U^{\\mathrm H}$!",
+        "coreIdea": "Ohne Konjugation versagt die Längenformel in $\\mathbf{C}^n$, weil $(1, i)^{\\mathrm T}(1, i) = 1 + i^2 = 0$ trotz $(1, i) \\neq (0, 0)$ verschwindet. Mit der konjugiert Transponierten $\\mathbf{z}^{\\mathrm H} = \\bar{\\mathbf{z}}^{\\mathrm T}$ ($A^{\\mathrm H} = \\bar{A}^{\\mathrm T}$, $(AB)^{\\mathrm H} = B^{\\mathrm H}A^{\\mathrm H}$) ist $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} = \\lvert z_1\\rvert^2 + \\dots + \\lvert z_n\\rvert^2$ für jedes $\\mathbf{z} \\neq \\mathbf{0}$ positiv. Das Skalarprodukt $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = \\bar{x}_1y_1 + \\dots + \\bar{x}_ny_n$ konjugiert den ersten Vektor ($\\mathbf{y}^{\\mathrm H}\\mathbf{x} = \\overline{\\mathbf{x}^{\\mathrm H}\\mathbf{y}}$, $(c\\mathbf{x})^{\\mathrm H}\\mathbf{y} = \\bar{c}\\,\\mathbf{x}^{\\mathrm H}\\mathbf{y}$); $\\mathbf{x} \\perp \\mathbf{y} \\Leftrightarrow \\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ liefert Pythagoras $\\lVert\\mathbf{x} + \\mathbf{y}\\rVert^2 = \\lVert\\mathbf{x}\\rVert^2 + \\lVert\\mathbf{y}\\rVert^2$ und die Geradenprojektion $\\mathbf{p} = \\frac{\\mathbf{a}^{\\mathrm H}\\mathbf{b}}{\\mathbf{a}^{\\mathrm H}\\mathbf{a}}\\mathbf{a}$. Hat eine reelle Matrix $A$ ein komplexes Eigenpaar $A\\mathbf{x} = \\lambda\\mathbf{x}$, folgt durch Konjugieren ohne zweite Elimination $A\\bar{\\mathbf{x}} = \\bar{\\lambda}\\bar{\\mathbf{x}}$. Eine $n \\times n$-Matrix $U$ mit orthonormalen Spalten in $\\mathbf{C}^n$ heißt unitär ($U^{\\mathrm H}U = I \\Leftrightarrow U^{-1} = U^{\\mathrm H}$, $UU^{\\mathrm H} = I$): Sie erhält Längen und Skalarprodukte, und jeder ihrer Eigenwerte hat $\\lvert\\lambda\\rvert = 1$.",
+        "stumblingBlock": "„Wieso liefert $(1, i)^{\\mathrm T}(1, i) = 0$ plötzlich Länge null für einen von null verschiedenen Vektor – welcher Vektor wird in $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ konjugiert, und wie liefert $U^{\\mathrm H}U = I$ sofort $U^{-1} = U^{\\mathrm H}$ ganz ohne Elimination?!“",
+        "openQuestion": "Gegeben sind $\\mathbf{a} = (1 + i, 2i)$, $\\mathbf{b} = (2, -1 - i)$ und $U = \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 & i \\\\ i & 1 \\end{bmatrix}$: Bestimme $\\lVert\\mathbf{a}\\rVert$, $\\lVert\\mathbf{b}\\rVert$ und prüfe $\\mathbf{a}^{\\mathrm H}\\mathbf{b} = 0$ – zeige dann $U^{\\mathrm H}U = I_2$, gib $U^{-1}$ ohne Elimination an und löse $U\\mathbf{z} = (\\sqrt{2}, 0)$!",
+        "openQuestionAnswer": "Es gilt $\\lVert\\mathbf{a}\\rVert^2 = (1 + 1) + 4 = 6$ ($\\lVert\\mathbf{a}\\rVert = \\sqrt{6}$), $\\lVert\\mathbf{b}\\rVert^2 = 4 + (1 + 1) = 6$ ($\\lVert\\mathbf{b}\\rVert = \\sqrt{6}$) und $\\mathbf{a}^{\\mathrm H}\\mathbf{b} = (1 - i)\\cdot 2 + (-2i)(-1 - i) = (2 - 2i) + (-2 + 2i) = 0$, also $\\mathbf{a} \\perp \\mathbf{b}$! Für $U$ haben beide Spalten das Längenquadrat $\\frac{1}{2}(1 + 1) = 1$ und das Skalarprodukt $\\frac{1}{2}(1\\cdot i + (-i)\\cdot 1) = 0$, also $U^{\\mathrm H}U = I_2$ (unitär). Ohne Elimination folgt $U^{-1} = U^{\\mathrm H} = \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 & -i \\\\ -i & 1 \\end{bmatrix}$ und damit $\\mathbf{z} = U^{\\mathrm H}(\\sqrt{2}, 0) = (1, -i)$ (Probe: $U(1, -i) = \\frac{1}{\\sqrt{2}}(1 - i^2, i - i) = (\\sqrt{2}, 0)$)!",
+        "prerequisites": "Rechnen mit komplexen Zahlen und Konjugation $\\bar{z}$, orthogonale Matrizen $Q^{\\mathrm T}Q = I$ sowie Eigenwerte reeller $2 \\times 2$-Matrizen (Comics „Komplexe Zahlen $z = a + bi$“ und „Orthonormale Spalten $Q$“).",
+        "learningPath": {
+          "before": "Comic „Komplexe Zahlen $z = a + bi$“",
+          "current": "Baustein „Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen“ · Konjugiert Transponierte $\\mathbf{z}^{\\mathrm H}$, Skalarprodukt $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & unitäre Matrizen $U^{-1} = U^{\\mathrm H}$",
+          "next": "Comic „Hermitesche Matrizen $A^{\\mathrm H} = A$ & Zerlegung $U\\Lambda U^{\\mathrm H}$“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Komplexe Vektoren, Skalarprodukt $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, konjugierte Eigenpaare und unitäre Matrizen $U^{\\mathrm H}U = I$, im Baustein „Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen“) · Brücke zur Sek II (Vektorbetrag, Skalarprodukt als Orthogonalitätskriterium und inverse Matrizen, z. B. KCGO Hessen Themenfeld Q2.2 und Wahlthemenfelder Q2.4/Q2.5)",
+        "keywords": [
+          "komplexes Skalarprodukt konjugiert Transponierte",
+          "unitäre Matrix Inverse ohne Elimination",
+          "komplexe Eigenvektoren reelle Matrix",
+          "Länge komplexer Vektoren Pythagoras",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu komplexen Vektoren xᴴy und unitären Matrizen UᴴU = I: Links stehen x = (1 − 2i, 2) und y = (2i, 2 − i) mit ‖x‖² = ‖y‖² = 9 wegen xᴴy = (1 + 2i)(2i) + 2(2 − i) = 0 senkrecht aufeinander, und zu A = [[2, −2], [1, 4]] liefert Konjugation aus v₁ = (2, −1 − i) zu 3 + i sofort v₂ = (2, −1 + i) zu 3 − i; rechts ist U = (1/3)[[2 + i, 2i], [2i, 2 − i]] unitär mit U⁻¹ = Uᴴ und löst Uz = (3, 0) direkt durch z = Uᴴ(3, 0) = (2 − i, −2i).",
+        "panels": [
+          "Panel 1 – Konjugiert Transponierte & Unitarität: $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} > 0$ ($\\mathbf{z} \\neq \\mathbf{0}$), $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ konjugiert den ersten Vektor ($\\mathbf{x} \\perp \\mathbf{y} \\Leftrightarrow \\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$), und unitäres $U$ ($U^{\\mathrm H}U = I$) erfüllt $U^{-1} = U^{\\mathrm H}$ mit $\\lvert\\lambda\\rvert = 1$!",
+          "Panel 2 – Leos Denkanstoß: Warum versagt $(1, i)^{\\mathrm T}(1, i) = 0$, welcher Vektor wird in $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ konjugiert, und wie liefert $U^{\\mathrm H}U = I$ sofort $U^{-1}$?",
+          "Panel 3 – Orthogonalität & unitäre Inverse: Links gilt für $\\mathbf{x} = (1 - 2i, 2), \\mathbf{y} = (2i, 2 - i)$ genau $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ ($\\lVert\\mathbf{x} + \\mathbf{y}\\rVert^2 = 18 = 9 + 9$), und zu $A = \\begin{bmatrix} 2 & -2 \\\\ 1 & 4 \\end{bmatrix}$ folgt aus $\\mathbf{v}_1 = (2, -1 - i)$ sofort $\\mathbf{v}_2 = (2, -1 + i)$. Rechts hat $U = \\frac{1}{3}\\begin{bmatrix} 2 + i & 2i \\\\ 2i & 2 - i \\end{bmatrix}$ die Inverse $U^{\\mathrm H}$ und löst $U\\mathbf{z} = (3, 0)$ zu $(2 - i, -2i)$!",
+          "Panel 4 – Schnelltest zu $\\mathbf{a} = (1 + i, 2i)$, $\\mathbf{b} = (2, -1 - i)$ und der unitären Matrix $U = \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 & i \\\\ i & 1 \\end{bmatrix}$!"
+        ]
+      },
+      "en": {
+        "title": "Complex Vectors $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & Unitary Matrices $U^{\\mathrm H}U = I$: Why Must the Inner Product Conjugate?",
+        "goalTitle": "Find lengths and inner products of complex vectors and use unitary matrices",
+        "summary": "In $\\mathbf{C}^n$, the conjugate transpose $\\mathbf{z}^{\\mathrm H} = \\bar{\\mathbf{z}}^{\\mathrm T}$ replaces plain transposition: $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} = \\sum \\lvert z_k\\rvert^2 > 0$ ($\\mathbf{z} \\neq \\mathbf{0}$), $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = \\sum \\bar{x}_ky_k$ conjugates the first vector, and unitary $n \\times n$ matrices ($U^{\\mathrm H}U = I$) invert as $U^{-1} = U^{\\mathrm H}$ with no elimination!",
+        "coreIdea": "Without conjugation, lengths break in $\\mathbf{C}^n$: $(1, i)^{\\mathrm T}(1, i) = 1 + i^2 = 0$ even though $(1, i) \\neq (0, 0)$. Using the conjugate transpose $\\mathbf{z}^{\\mathrm H} = \\bar{\\mathbf{z}}^{\\mathrm T}$ ($A^{\\mathrm H} = \\bar{A}^{\\mathrm T}$, $(AB)^{\\mathrm H} = B^{\\mathrm H}A^{\\mathrm H}$), $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} = \\lvert z_1\\rvert^2 + \\dots + \\lvert z_n\\rvert^2$ is positive for every $\\mathbf{z} \\neq \\mathbf{0}$. The inner product $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = \\bar{x}_1y_1 + \\dots + \\bar{x}_ny_n$ conjugates the first vector ($\\mathbf{y}^{\\mathrm H}\\mathbf{x} = \\overline{\\mathbf{x}^{\\mathrm H}\\mathbf{y}}$, $(c\\mathbf{x})^{\\mathrm H}\\mathbf{y} = \\bar{c}\\,\\mathbf{x}^{\\mathrm H}\\mathbf{y}$); $\\mathbf{x} \\perp \\mathbf{y} \\Leftrightarrow \\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ gives Pythagoras $\\lVert\\mathbf{x} + \\mathbf{y}\\rVert^2 = \\lVert\\mathbf{x}\\rVert^2 + \\lVert\\mathbf{y}\\rVert^2$ and line projection $\\mathbf{p} = \\frac{\\mathbf{a}^{\\mathrm H}\\mathbf{b}}{\\mathbf{a}^{\\mathrm H}\\mathbf{a}}\\mathbf{a}$. When a real matrix $A$ has a complex eigenpair $A\\mathbf{x} = \\lambda\\mathbf{x}$, conjugating gives $A\\bar{\\mathbf{x}} = \\bar{\\lambda}\\bar{\\mathbf{x}}$ with no second elimination. An $n \\times n$ matrix $U$ with orthonormal columns in $\\mathbf{C}^n$ is unitary ($U^{\\mathrm H}U = I \\Leftrightarrow U^{-1} = U^{\\mathrm H}$, $UU^{\\mathrm H} = I$): it preserves lengths and inner products, and every eigenvalue satisfies $\\lvert\\lambda\\rvert = 1$.",
+        "stumblingBlock": "“Why does $(1, i)^{\\mathrm T}(1, i) = 0$ give zero length for a nonzero vector—which vector gets conjugated in $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, and how does $U^{\\mathrm H}U = I$ hand us $U^{-1} = U^{\\mathrm H}$ with zero elimination?!”",
+        "openQuestion": "Given $\\mathbf{a} = (1 + i, 2i)$, $\\mathbf{b} = (2, -1 - i)$, and $U = \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 & i \\\\ i & 1 \\end{bmatrix}$: find $\\lVert\\mathbf{a}\\rVert$, $\\lVert\\mathbf{b}\\rVert$ and check $\\mathbf{a}^{\\mathrm H}\\mathbf{b} = 0$—then verify $U^{\\mathrm H}U = I_2$, write $U^{-1}$ without elimination, and solve $U\\mathbf{z} = (\\sqrt{2}, 0)$!",
+        "openQuestionAnswer": "We have $\\lVert\\mathbf{a}\\rVert^2 = 2 + 4 = 6$ ($\\lVert\\mathbf{a}\\rVert = \\sqrt{6}$), $\\lVert\\mathbf{b}\\rVert^2 = 4 + 2 = 6$ ($\\lVert\\mathbf{b}\\rVert = \\sqrt{6}$), and $\\mathbf{a}^{\\mathrm H}\\mathbf{b} = (1 - i)\\cdot 2 + (-2i)(-1 - i) = (2 - 2i) + (-2 + 2i) = 0$, proving $\\mathbf{a} \\perp \\mathbf{b}$! Both columns of $U$ have squared norm $\\frac{1}{2}(1 + 1) = 1$ and inner product $\\frac{1}{2}(1\\cdot i + (-i)\\cdot 1) = 0$, so $U^{\\mathrm H}U = I_2$ (unitary). Without elimination, $U^{-1} = U^{\\mathrm H} = \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 & -i \\\\ -i & 1 \\end{bmatrix}$, giving $\\mathbf{z} = U^{\\mathrm H}(\\sqrt{2}, 0) = (1, -i)$ (check: $U(1, -i) = (\\sqrt{2}, 0)$)!",
+        "prerequisites": "Complex arithmetic and conjugates $\\bar{z}$, orthogonal matrices $Q^{\\mathrm T}Q = I$, and $2 \\times 2$ eigenvalues (comics “Complex Numbers $z = a + bi$” and “Orthonormal Columns $Q$”).",
+        "learningPath": {
+          "before": "Comic “Complex Numbers $z = a + bi$”",
+          "current": "Building block “Complex numbers, complex vectors and Hermitian matrices” · Conjugate Transpose $\\mathbf{z}^{\\mathrm H}$, Inner Product $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & Unitary Matrices $U^{-1} = U^{\\mathrm H}$",
+          "next": "Comic “Hermitian Matrices $A^{\\mathrm H} = A$ & Factorization $U\\Lambda U^{\\mathrm H}$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Complex Vectors, Inner Products $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, Conjugate Eigenpairs, and Unitary Matrices $U^{\\mathrm H}U = I$, in the building block “Complex numbers, complex vectors and Hermitian matrices”) · Upper Secondary Bridge (vector norm, dot-product orthogonality, and matrix inverses)",
+        "keywords": [
+          "complex inner product conjugate transpose",
+          "unitary matrix inverse without elimination",
+          "complex eigenvectors of real matrix",
+          "length of complex vector Pythagoras",
+          "MIT 18.06",
+          "OER worksheet linear algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on complex vectors xᴴy and unitary matrices UᴴU = I: On the left, x = (1 − 2i, 2) and y = (2i, 2 − i) have ‖x‖² = ‖y‖² = 9 and xᴴy = (1 + 2i)(2i) + 2(2 − i) = 0, while real A = [[2, −2], [1, 4]] conjugates v₁ = (2, −1 − i) for 3 + i into v₂ = (2, −1 + i) for 3 − i; on the right, U = (1/3)[[2 + i, 2i], [2i, 2 − i]] is unitary with U⁻¹ = Uᴴ, solving Uz = (3, 0) at once as z = (2 − i, −2i).",
+        "panels": [
+          "Panel 1 – Conjugate transpose & unitarity: $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} > 0$ ($\\mathbf{z} \\neq \\mathbf{0}$), $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ conjugates the first vector ($\\mathbf{x} \\perp \\mathbf{y} \\Leftrightarrow \\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$), and unitary $U$ ($U^{\\mathrm H}U = I$) satisfies $U^{-1} = U^{\\mathrm H}$ with $\\lvert\\lambda\\rvert = 1$!",
+          "Panel 2 – Leo's question: Why does $(1, i)^{\\mathrm T}(1, i) = 0$ fail, which vector gets conjugated in $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, and how does $U^{\\mathrm H}U = I$ give $U^{-1}$?",
+          "Panel 3 – Orthogonality & unitary inverse: On the left, $\\mathbf{x} = (1 - 2i, 2), \\mathbf{y} = (2i, 2 - i)$ satisfy $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ ($\\lVert\\mathbf{x} + \\mathbf{y}\\rVert^2 = 18 = 9 + 9$), and real $A = \\begin{bmatrix} 2 & -2 \\\\ 1 & 4 \\end{bmatrix}$ conjugates $\\mathbf{v}_1 = (2, -1 - i)$ into $\\mathbf{v}_2 = (2, -1 + i)$. On the right, $U = \\frac{1}{3}\\begin{bmatrix} 2 + i & 2i \\\\ 2i & 2 - i \\end{bmatrix}$ inverts as $U^{\\mathrm H}$ and solves $U\\mathbf{z} = (3, 0)$ to $(2 - i, -2i)$!",
+          "Panel 4 – Quick check on $\\mathbf{a} = (1 + i, 2i)$, $\\mathbf{b} = (2, -1 - i)$, and unitary $U = \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 & i \\\\ i & 1 \\end{bmatrix}$!"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "hermitian-matrices",
+      "assetSlug": "u15-03-hermitian-matrices",
+      "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "9460c3ff-e72d-4107-bc73-087d217200aa",
+        "304111dd-426b-520b-a275-3fa37da1b0e0",
+        "9023226b-fc17-412b-807c-2bb45cd551d5"
+      ],
+      "de": {
+        "title": "Hermitesche Matrizen $A^{\\mathrm H} = A$ & Zerlegung $U\\Lambda U^{\\mathrm H}$: Warum sind alle Eigenwerte reell und Eigenvektoren zu $\\lambda_1 \\neq \\lambda_2$ orthogonal?",
+        "goalTitle": "Zeigen, dass eine hermitesche Matrix reelle Eigenwerte und zu verschiedenen Eigenwerten orthogonale Eigenvektoren hat",
+        "summary": "Für jede hermitesche $n \\times n$-Matrix $A^{\\mathrm H} = A$ ist $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ reell, aus $A\\mathbf{x} = \\lambda\\mathbf{x}$ ($\\mathbf{x} \\neq \\mathbf{0}$) folgt $\\lambda = \\frac{\\mathbf{x}^{\\mathrm H}A\\mathbf{x}}{\\mathbf{x}^{\\mathrm H}\\mathbf{x}} \\in \\mathbf{R}$, Eigenvektoren zu $\\lambda_1 \\neq \\lambda_2$ stehen orthogonal ($\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$), und mit einer unitären Eigenvektormatrix $U$ gilt $A = U\\Lambda U^{\\mathrm H}$!",
+        "coreIdea": "Eine quadratische komplexe Matrix $A$ ist hermitesch, wenn $A^{\\mathrm H} = A$ ($a_{kj} = \\bar{a}_{jk}$) gilt: Ihre Diagonaleinträge sind reell, und jede reelle symmetrische Matrix ist hermitesch. Für jedes $\\mathbf{x} \\in \\mathbf{C}^n$ folgt $\\overline{\\mathbf{x}^{\\mathrm H}A\\mathbf{x}} = (\\mathbf{x}^{\\mathrm H}A\\mathbf{x})^{\\mathrm H} = \\mathbf{x}^{\\mathrm H}A^{\\mathrm H}\\mathbf{x} = \\mathbf{x}^{\\mathrm H}A\\mathbf{x}$, also ist $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ reell. Aus $A\\mathbf{x} = \\lambda\\mathbf{x}$ ($\\mathbf{x} \\neq \\mathbf{0}$) liefert $\\mathbf{x}^{\\mathrm H}A\\mathbf{x} = \\lambda\\,\\mathbf{x}^{\\mathrm H}\\mathbf{x}$ sofort $\\lambda = \\frac{\\mathbf{x}^{\\mathrm H}A\\mathbf{x}}{\\mathbf{x}^{\\mathrm H}\\mathbf{x}} \\in \\mathbf{R}$. Für $A\\mathbf{x} = \\lambda_1\\mathbf{x}$, $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ mit $\\lambda_1 \\neq \\lambda_2$ gilt $\\lambda_1\\mathbf{x}^{\\mathrm H}\\mathbf{y} = (A\\mathbf{x})^{\\mathrm H}\\mathbf{y} = \\mathbf{x}^{\\mathrm H}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, also $(\\lambda_1 - \\lambda_2)\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ und damit $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$! Mit orthonormalen Eigenvektoren in einer unitären Matrix $U$ ($U^{-1} = U^{\\mathrm H}$) lautet der Spektralsatz $A = U\\Lambda U^{\\mathrm H} = \\sum_{j=1}^n \\lambda_j\\mathbf{u}_j\\mathbf{u}_j^{\\mathrm H}$. Bei $B^{\\mathrm H} = -B$ ist $iB$ hermitesch, sodass alle Eigenwerte von $B$ rein imaginär oder $0$ sind.",
+        "stumblingBlock": "„Wenn abseits der Diagonalen komplexe Einträge wie $1 - 2i$ und $1 + 2i$ stehen – wieso sind dann $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ und alle Eigenwerte $\\lambda$ trotzdem reell, während $S^{\\mathrm T} = S$ ohne Konjugation nichtreelle Eigenwerte haben kann?!“",
+        "openQuestion": "Prüfe für $M = \\begin{bmatrix} 3 & 2 + i \\\\ 2 - i & -1 \\end{bmatrix}$, dass $M^{\\mathrm H} = M$ gilt, berechne $\\mathbf{z}^{\\mathrm H}M\\mathbf{z}$ für $\\mathbf{z} = (1, i)$ und bestimme die reellen Eigenwerte, eine unitäre Eigenbasis $U$ sowie die Zerlegung $M = U\\Lambda U^{\\mathrm H}$!",
+        "openQuestionAnswer": "Die Diagonaleinträge $3, -1$ sind reell und $\\overline{2 + i} = 2 - i$, also gilt $M^{\\mathrm H} = M$! Für $\\mathbf{z} = (1, i)$ ist $M\\mathbf{z} = (2 + 2i, 2 - 2i)$ und $\\mathbf{z}^{\\mathrm H}M\\mathbf{z} = (2 + 2i) - i(2 - 2i) = 0 \\in \\mathbf{R}$. Aus $(3 - \\lambda)(-1 - \\lambda) - 5 = \\lambda^2 - 2\\lambda - 8 = (\\lambda - 4)(\\lambda + 2) = 0$ folgen die reellen Eigenwerte $\\lambda_1 = 4$ und $\\lambda_2 = -2$ mit den orthogonalen Eigenvektoren $\\mathbf{x}_1 = (2 + i, 1)$ zu $4$ und $\\mathbf{x}_2 = (-1, 2 - i)$ zu $-2$ ($\\mathbf{x}_1^{\\mathrm H}\\mathbf{x}_2 = -(2 - i) + (2 - i) = 0$, $\\lVert\\mathbf{x}_1\\rVert^2 = \\lVert\\mathbf{x}_2\\rVert^2 = 6$). Mit der unitären Matrix $U = \\frac{1}{\\sqrt{6}}\\begin{bmatrix} 2 + i & -1 \\\\ 1 & 2 - i \\end{bmatrix}$ gilt $M = U\\begin{bmatrix} 4 & 0 \\\\ 0 & -2 \\end{bmatrix}U^{\\mathrm H}$!",
+        "prerequisites": "Konjugiert Transponierte $A^{\\mathrm H}$, komplexes Skalarprodukt $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, unitäre Matrizen $U^{-1} = U^{\\mathrm H}$ und reeller Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$ (Comics „Komplexe Vektoren $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & unitäre Matrizen“ und „Spektralsatz $A = Q\\Lambda Q^{\\mathrm T}$“).",
+        "learningPath": {
+          "before": "Comic „Komplexe Vektoren $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & unitäre Matrizen $U^{\\mathrm H}U = I$“",
+          "current": "Baustein „Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen“ · Hermitesche Symmetrie $A^{\\mathrm H} = A$, reelle Eigenwerte & Spektralsatz $A = U\\Lambda U^{\\mathrm H}$",
+          "next": "Comic „Fourier-Reihen durch Projektion“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Hermitesche Matrizen, Beweis reeller Eigenwerte und orthogonaler Eigenvektoren sowie Spektralsatz $A = U\\Lambda U^{\\mathrm H}$, im Baustein „Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen“) · Brücke zur Sek I/II (Orthogonalitätskriterium, Matrizenmultiplikation und quadratische Gleichungen)",
+        "keywords": [
+          "hermitesche Matrix reelle Eigenwerte Beweis",
+          "orthogonale Eigenvektoren hermitesche Matrix",
+          "Spektralsatz U Lambda U H",
+          "reelle Energie x H A x",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu hermiteschen Matrizen Aᴴ = A und der Zerlegung UΛUᴴ: Links hat H = [[6, 1 − 2i], [1 + 2i, 2]] für z = (1, i) den reellen Wert zᴴHz = 12, die reellen Eigenwerte λ₁ = 7 und λ₂ = 1 sowie orthogonale Eigenvektoren x₁ = (1 − 2i, 1) und x₂ = (−1, 1 + 2i) mit x₁ᴴx₂ = 0; rechts zerlegt unitäres U = (1/√6)[[1 − 2i, −1], [1, 1 + 2i]] die Matrix in H = U diag(7, 1) Uᴴ, während S = [[1, i], [i, 1]] mit Sᵀ = S, aber Sᴴ ≠ S die nichtreellen Eigenwerte 1 ± i besitzt.",
+        "panels": [
+          "Panel 1 – Drei Kurzbeweise & Spektralsatz: Aus $A^{\\mathrm H} = A$ folgen $\\mathbf{x}^{\\mathrm H}A\\mathbf{x} \\in \\mathbf{R}$, für $A\\mathbf{x} = \\lambda\\mathbf{x}$ ($\\mathbf{x} \\neq \\mathbf{0}$) sofort $\\lambda = \\frac{\\mathbf{x}^{\\mathrm H}A\\mathbf{x}}{\\mathbf{x}^{\\mathrm H}\\mathbf{x}} \\in \\mathbf{R}$, für $\\lambda_1 \\neq \\lambda_2$ außerdem $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ sowie mit unitärer Eigenvektormatrix $U$ die Zerlegung $A = U\\Lambda U^{\\mathrm H}$!",
+          "Panel 2 – Aminas Denkanstoß: Warum kürzt sich $i$ trotz komplexer Einträge $1 \\mp 2i$ aus allen Eigenwerten weg – und warum genügt $S^{\\mathrm T} = S$ nicht?",
+          "Panel 3 – Beispiel & Gegenprobe: Links liefert $H = \\begin{bmatrix} 6 & 1 - 2i \\\\ 1 + 2i & 2 \\end{bmatrix}$ die reellen Eigenwerte $7, 1$ mit $\\mathbf{x}_1 = (1 - 2i, 1) \\perp \\mathbf{x}_2 = (-1, 1 + 2i)$. Rechts faktorisiert $U = \\frac{1}{\\sqrt{6}}\\begin{bmatrix} 1 - 2i & -1 \\\\ 1 & 1 + 2i \\end{bmatrix}$ zu $H = U\\operatorname{diag}(7, 1)U^{\\mathrm H}$, während $S = \\begin{bmatrix} 1 & i \\\\ i & 1 \\end{bmatrix}$ ($S^{\\mathrm H} \\neq S$) die Eigenwerte $1 \\pm i \\notin \\mathbf{R}$ hat!",
+          "Panel 4 – Schnelltest für $M = \\begin{bmatrix} 3 & 2 + i \\\\ 2 - i & -1 \\end{bmatrix}$ mit $\\mathbf{z} = (1, i)$ und $M = U\\Lambda U^{\\mathrm H}$!"
+        ]
+      },
+      "en": {
+        "title": "Hermitian Matrices $A^{\\mathrm H} = A$ & Factorization $U\\Lambda U^{\\mathrm H}$: Why Are All Eigenvalues Real and Eigenvectors for $\\lambda_1 \\neq \\lambda_2$ Orthogonal?",
+        "goalTitle": "Show that a Hermitian matrix has real eigenvalues and orthogonal eigenvectors for different eigenvalues",
+        "summary": "For every Hermitian $n \\times n$ matrix $A^{\\mathrm H} = A$, $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ is real, $A\\mathbf{x} = \\lambda\\mathbf{x}$ ($\\mathbf{x} \\neq \\mathbf{0}$) gives $\\lambda = \\frac{\\mathbf{x}^{\\mathrm H}A\\mathbf{x}}{\\mathbf{x}^{\\mathrm H}\\mathbf{x}} \\in \\mathbf{R}$, eigenvectors for $\\lambda_1 \\neq \\lambda_2$ satisfy $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$, and a unitary eigenvector matrix $U$ factors $A = U\\Lambda U^{\\mathrm H}$!",
+        "coreIdea": "A square complex matrix $A$ is Hermitian when $A^{\\mathrm H} = A$ ($a_{kj} = \\bar{a}_{jk}$): its diagonal entries are real, and every real symmetric matrix is Hermitian. For every $\\mathbf{x} \\in \\mathbf{C}^n$, $\\overline{\\mathbf{x}^{\\mathrm H}A\\mathbf{x}} = (\\mathbf{x}^{\\mathrm H}A\\mathbf{x})^{\\mathrm H} = \\mathbf{x}^{\\mathrm H}A^{\\mathrm H}\\mathbf{x} = \\mathbf{x}^{\\mathrm H}A\\mathbf{x}$, so $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ is real. If $A\\mathbf{x} = \\lambda\\mathbf{x}$ ($\\mathbf{x} \\neq \\mathbf{0}$), $\\mathbf{x}^{\\mathrm H}A\\mathbf{x} = \\lambda\\,\\mathbf{x}^{\\mathrm H}\\mathbf{x}$ gives $\\lambda = \\frac{\\mathbf{x}^{\\mathrm H}A\\mathbf{x}}{\\mathbf{x}^{\\mathrm H}\\mathbf{x}} \\in \\mathbf{R}$. For $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ and $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ with $\\lambda_1 \\neq \\lambda_2$, $\\lambda_1\\mathbf{x}^{\\mathrm H}\\mathbf{y} = (A\\mathbf{x})^{\\mathrm H}\\mathbf{y} = \\mathbf{x}^{\\mathrm H}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, so $(\\lambda_1 - \\lambda_2)\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ and $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$! Placing orthonormal eigenvectors into a unitary matrix $U$ ($U^{-1} = U^{\\mathrm H}$) gives the spectral theorem $A = U\\Lambda U^{\\mathrm H} = \\sum_{j=1}^n \\lambda_j\\mathbf{u}_j\\mathbf{u}_j^{\\mathrm H}$. When $B^{\\mathrm H} = -B$, $iB$ is Hermitian, so the eigenvalues of $B$ are purely imaginary or $0$.",
+        "stumblingBlock": "“If complex numbers like $1 - 2i$ and $1 + 2i$ sit off the diagonal—why do $\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ and every eigenvalue $\\lambda$ still come out real, whereas $S^{\\mathrm T} = S$ without conjugation can have nonreal eigenvalues?!”",
+        "openQuestion": "For $M = \\begin{bmatrix} 3 & 2 + i \\\\ 2 - i & -1 \\end{bmatrix}$, verify $M^{\\mathrm H} = M$, compute $\\mathbf{z}^{\\mathrm H}M\\mathbf{z}$ at $\\mathbf{z} = (1, i)$, and find its real eigenvalues, a unitary eigenbasis $U$, and the decomposition $M = U\\Lambda U^{\\mathrm H}$!",
+        "openQuestionAnswer": "The diagonal entries $3, -1$ are real and $\\overline{2 + i} = 2 - i$, so $M^{\\mathrm H} = M$! At $\\mathbf{z} = (1, i)$, $M\\mathbf{z} = (2 + 2i, 2 - 2i)$ and $\\mathbf{z}^{\\mathrm H}M\\mathbf{z} = (2 + 2i) - i(2 - 2i) = 0 \\in \\mathbf{R}$. Solving $(3 - \\lambda)(-1 - \\lambda) - 5 = \\lambda^2 - 2\\lambda - 8 = (\\lambda - 4)(\\lambda + 2) = 0$ gives real eigenvalues $\\lambda_1 = 4$ and $\\lambda_2 = -2$ with orthogonal eigenvectors $\\mathbf{x}_1 = (2 + i, 1)$ for $4$ and $\\mathbf{x}_2 = (-1, 2 - i)$ for $-2$ ($\\mathbf{x}_1^{\\mathrm H}\\mathbf{x}_2 = -(2 - i) + (2 - i) = 0$, $\\lVert\\mathbf{x}_1\\rVert^2 = \\lVert\\mathbf{x}_2\\rVert^2 = 6$). Unitary $U = \\frac{1}{\\sqrt{6}}\\begin{bmatrix} 2 + i & -1 \\\\ 1 & 2 - i \\end{bmatrix}$ yields $M = U\\begin{bmatrix} 4 & 0 \\\\ 0 & -2 \\end{bmatrix}U^{\\mathrm H}$!",
+        "prerequisites": "Conjugate transpose $A^{\\mathrm H}$, complex inner products $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, unitary matrices $U^{-1} = U^{\\mathrm H}$, and the real spectral theorem $A = Q\\Lambda Q^{\\mathrm T}$ (comics “Complex Vectors $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & Unitary Matrices” and “Spectral Theorem $A = Q\\Lambda Q^{\\mathrm T}$”).",
+        "learningPath": {
+          "before": "Comic “Complex Vectors $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & Unitary Matrices $U^{\\mathrm H}U = I$”",
+          "current": "Building block “Complex numbers, complex vectors and Hermitian matrices” · Hermitian Symmetry $A^{\\mathrm H} = A$, Real Eigenvalues & Spectral Theorem $A = U\\Lambda U^{\\mathrm H}$",
+          "next": "Comic “Fourier Series by Projections”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Hermitian Matrices, Proofs of Real Eigenvalues and Orthogonal Eigenvectors, and Spectral Theorem $A = U\\Lambda U^{\\mathrm H}$, in the building block “Complex numbers, complex vectors and Hermitian matrices”) · Secondary Bridge (orthogonality criterion, matrix multiplication, and quadratic equations)",
+        "keywords": [
+          "Hermitian matrix real eigenvalues proof",
+          "orthogonal eigenvectors Hermitian matrix",
+          "unitary spectral theorem U Lambda U H",
+          "real quadratic form x H A x",
+          "MIT 18.06",
+          "OER worksheet linear algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on Hermitian matrices Aᴴ = A and UΛUᴴ: On the left, H = [[6, 1 − 2i], [1 + 2i, 2]] has real energy zᴴHz = 12 at z = (1, i), real eigenvalues λ₁ = 7 and λ₂ = 1, and orthogonal eigenvectors x₁ = (1 − 2i, 1) and x₂ = (−1, 1 + 2i) with x₁ᴴx₂ = 0; on the right, unitary U = (1/√6)[[1 − 2i, −1], [1, 1 + 2i]] factors H = U diag(7, 1) Uᴴ, whereas complex symmetric S = [[1, i], [i, 1]] with Sᴴ ≠ S has nonreal eigenvalues 1 ± i.",
+        "panels": [
+          "Panel 1 – Three proofs & spectral theorem: $A^{\\mathrm H} = A$ proves $\\mathbf{x}^{\\mathrm H}A\\mathbf{x} \\in \\mathbf{R}$, $\\lambda = \\frac{\\mathbf{x}^{\\mathrm H}A\\mathbf{x}}{\\mathbf{x}^{\\mathrm H}\\mathbf{x}} \\in \\mathbf{R}$ when $A\\mathbf{x} = \\lambda\\mathbf{x}$ ($\\mathbf{x} \\neq \\mathbf{0}$), $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$ for $\\lambda_1 \\neq \\lambda_2$, and $A = U\\Lambda U^{\\mathrm H}$ with unitary eigenvector matrix $U$!",
+          "Panel 2 – Amina's question: Why does $i$ cancel out of every eigenvalue despite entries $1 \\mp 2i$—and why isn't $S^{\\mathrm T} = S$ enough?",
+          "Panel 3 – Worked example & contrast: On the left, $H = \\begin{bmatrix} 6 & 1 - 2i \\\\ 1 + 2i & 2 \\end{bmatrix}$ has real eigenvalues $7, 1$ with $\\mathbf{x}_1 = (1 - 2i, 1) \\perp \\mathbf{x}_2 = (-1, 1 + 2i)$. On the right, $U = \\frac{1}{\\sqrt{6}}\\begin{bmatrix} 1 - 2i & -1 \\\\ 1 & 1 + 2i \\end{bmatrix}$ gives $H = U\\operatorname{diag}(7, 1)U^{\\mathrm H}$, while $S = \\begin{bmatrix} 1 & i \\\\ i & 1 \\end{bmatrix}$ ($S^{\\mathrm H} \\neq S$) has eigenvalues $1 \\pm i \\notin \\mathbf{R}$!",
+          "Panel 4 – Quick check on $M = \\begin{bmatrix} 3 & 2 + i \\\\ 2 - i & -1 \\end{bmatrix}$ with $\\mathbf{z} = (1, i)$ and $M = U\\Lambda U^{\\mathrm H}$!"
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "fourier-series",
+      "assetSlug": "u15-04-fourier-series",
+      "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+        "3016ec37-1c2e-47db-83f5-e767923bc97e",
+        "2afba4a2-287d-5e8f-aeee-a3bcf8652236"
+      ],
+      "de": {
+        "title": "Fourier-Reihen durch Projektion: Warum teilt $a_0$ durch $2\\pi$, jedes $a_k$ und $b_k$ aber durch $\\pi$?",
+        "goalTitle": "Eine Funktion durch Projektionen in ihre Fourier-Reihe entwickeln",
+        "summary": "Für reelle stetige Funktionen auf $[0, 2\\pi]$ mit $(f, g) = \\int_0^{2\\pi} f(x)g(x)\\,dx$ sind $1, \\cos x, \\sin x, \\cos 2x, \\sin 2x, \\dots$ paarweise orthogonal mit $\\lVert 1\\rVert^2 = 2\\pi$ und $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$ ($k \\geq 1$): Daher liefern $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$, $b_k = \\frac{(f, \\sin kx)}{\\pi}$ die orthogonale Projektion $p$ auf die ersten $m$ Harmonischen mit $\\lVert f - p\\rVert^2 = \\lVert f\\rVert^2 - \\lVert p\\rVert^2$!",
+        "coreIdea": "Stetige reelle Funktionen auf $[0, 2\\pi]$ bilden einen unendlichdimensionalen Vektorraum mit dem Skalarprodukt $(f, g) = \\int_0^{2\\pi} f(x)g(x)\\,dx$ und $\\lVert f\\rVert^2 = (f, f)$ (ohne dass Integrale von Hand berechnet werden müssen, sobald die Skalarprodukte bekannt sind). Die Funktionen $1, \\cos x, \\sin x, \\cos 2x, \\sin 2x, \\dots$ sind paarweise orthogonal mit den Längenquadraten $\\lVert 1\\rVert^2 = 2\\pi$ sowie $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$ für alle $k \\geq 1$. Genau wie bei orthogonalen Vektoren ist jeder Fourier-Koeffizient das Skalarprodukt geteilt durch das Längenquadrat seiner Basisfunktion: $a_0 = \\frac{(f, 1)}{2\\pi}$ (Mittelwert), $a_k = \\frac{(f, \\cos kx)}{\\pi}$ und $b_k = \\frac{(f, \\sin kx)}{\\pi}$. Die Teilsumme $p = a_0 + \\sum_{k=1}^m (a_k\\cos kx + b_k\\sin kx)$ ist die orthogonale Projektion von $f$: Da $f - p$ senkrecht auf dem Unterraum steht, minimiert $p$ den Abstand unter allen Linearkombinationen $q$ ($\\lVert f - q\\rVert^2 = \\lVert f - p\\rVert^2 + \\lVert p - q\\rVert^2$), mit $\\lVert p\\rVert^2 = 2\\pi a_0^2 + \\pi\\sum_{k=1}^m (a_k^2 + b_k^2)$ und $\\lVert f - p\\rVert^2 = \\lVert f\\rVert^2 - \\lVert p\\rVert^2$.",
+        "stumblingBlock": "„Wie kann ich eine stetige Funktion $f(x)$ ganz ohne eigenes Integrieren wie einen Vektor projizieren – und warum steht bei $a_0$ unten $2\\pi$ im Nenner, bei allen $a_k$ und $b_k$ aber $\\pi$?!“",
+        "openQuestion": "Von einem Signal $h$ auf $[0, 2\\pi]$ sind $(h, 1) = 8\\pi$, $(h, \\cos x) = -2\\pi$, $(h, \\sin x) = 3\\pi$ und $\\lVert h\\rVert^2 = 49\\pi$ bekannt: Bestimme $a_0, a_1, b_1$, die beste Näherung $p(x)$ aus $1, \\cos x, \\sin x$ sowie das kleinste Abstandsquadrat $\\lVert h - p\\rVert^2$!",
+        "openQuestionAnswer": "Division durch die Längenquadrate $\\lVert 1\\rVert^2 = 2\\pi$ bzw. $\\lVert\\cos x\\rVert^2 = \\lVert\\sin x\\rVert^2 = \\pi$ liefert $a_0 = \\frac{8\\pi}{2\\pi} = 4$, $a_1 = \\frac{-2\\pi}{\\pi} = -2$ und $b_1 = \\frac{3\\pi}{\\pi} = 3$! Die beste Näherung aus $1, \\cos x, \\sin x$ ist die orthogonale Projektion $p(x) = 4 - 2\\cos x + 3\\sin x$. Ihr Längenquadrat beträgt $\\lVert p\\rVert^2 = 2\\pi(4^2) + \\pi((-2)^2 + 3^2) = 32\\pi + 13\\pi = 45\\pi$, sodass nach Pythagoras das minimale Abstandsquadrat $\\lVert h - p\\rVert^2 = 49\\pi - 45\\pi = 4\\pi$ folgt!",
+        "prerequisites": "Vektorräume, Skalarprodukt, orthogonale Projektion und Signalkompression in orthogonalen Basen (Comics „Signalkompression $\\hat{\\mathbf{x}} = \\sum c_i\\mathbf{w}_i$“ und „Projektion ohne Gleichungslösen“).",
+        "learningPath": {
+          "before": "Comic „Hermitesche Matrizen $A^{\\mathrm H} = A$ & Zerlegung $U\\Lambda U^{\\mathrm H}$“",
+          "current": "Baustein „Fourier: Reihen, Matrix und schnelle Transformation“ · Funktionenraum auf $[0, 2\\pi]$, Fourier-Koeffizienten & beste Näherung",
+          "next": "Comic „Die Fourier-Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Funktionenräume, Fourier-Reihen durch orthogonale Projektion und Fehlerquadrat, im Baustein „Fourier: Reihen, Matrix und schnelle Transformation“) · Brücke zur Sek I/II (Periodische Sinus- und Kosinusfunktionen, Skalarprodukt-Projektion und Integralbegriff)",
+        "keywords": [
+          "Fourier-Reihe orthogonale Projektion",
+          "Fourier-Koeffizienten 2pi und pi",
+          "Funktionen als Vektoren Skalarprodukt",
+          "beste Näherung trigonometrisches Polynom",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Fourier-Reihen durch Projektion: Links liefern auf [0, 2π] die Skalarprodukte (f, 1) = −2π, (f, cos x) = 3π, (f, sin x) = 4π, (f, cos 2x) = 0, (f, sin 2x) = −2π bei ‖f‖² = 35π über ‖1‖² = 2π und ‖cos kx‖² = ‖sin kx‖² = π die beste Näherung p₁(x) = −1 + 3 cos x + 4 sin x mit ‖p₁‖² = 27π und Fehlerquadrat 8π (mit −2 sin 2x weiter gesenkt auf 4π); rechts werden an g(x) = 3 − 2 cos x + 5 sin 3x direkt ‖g‖² = 47π und die beste Näherung 3 − 2 cos x mit Fehlerquadrat 25π abgelesen.",
+        "panels": [
+          "Panel 1 – Funktionen als Vektoren: Für reelle stetige Funktionen auf $[0, 2\\pi]$ mit $(f, g) = \\int_0^{2\\pi} f(x)g(x)\\,dx$ sind $1, \\cos kx, \\sin kx$ ($k \\geq 1$) paarweise orthogonal mit $\\lVert 1\\rVert^2 = 2\\pi$ und $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$, also liefert die Projektion $p$ sofort $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$, $b_k = \\frac{(f, \\sin kx)}{\\pi}$ und $\\lVert f - p\\rVert^2 = \\lVert f\\rVert^2 - \\lVert p\\rVert^2$!",
+          "Panel 2 – Noahs Denkanstoß: Wie projiziert man $f(x)$ ohne eigenes Integrieren – und warum teilt nur $a_0$ durch $2\\pi$, jedes $a_k, b_k$ aber durch $\\pi$?",
+          "Panel 3 – Projektion & direktes Ablesen: Links ergibt $\\lVert f\\rVert^2 = 35\\pi$ die beste Näherung $p_1 = -1 + 3\\cos x + 4\\sin x$ ($\\lVert p_1\\rVert^2 = 27\\pi, \\lVert f - p_1\\rVert^2 = 8\\pi$, mit $-2\\sin 2x$ noch $4\\pi$). Rechts hat $g = 3 - 2\\cos x + 5\\sin 3x$ das Längenquadrat $47\\pi$ und zu $\\operatorname{span}(1, \\cos x, \\sin x)$ das Abstandsquadrat $25\\pi$!",
+          "Panel 4 – Schnelltest für $h$ mit $(h, 1) = 8\\pi, (h, \\cos x) = -2\\pi, (h, \\sin x) = 3\\pi$ und $\\lVert h\\rVert^2 = 49\\pi$!"
+        ]
+      },
+      "en": {
+        "title": "Fourier Series by Projections: Why Does $a_0$ Divide by $2\\pi$ While Every $a_k$ and $b_k$ Divides by $\\pi$?",
+        "goalTitle": "Expand a function in its Fourier series by projections",
+        "summary": "For real continuous functions on $[0, 2\\pi]$ under $(f, g) = \\int_0^{2\\pi} f(x)g(x)\\,dx$, $1, \\cos x, \\sin x, \\cos 2x, \\sin 2x, \\dots$ are pairwise orthogonal with $\\lVert 1\\rVert^2 = 2\\pi$ and $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$ ($k \\geq 1$): thus $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$, $b_k = \\frac{(f, \\sin kx)}{\\pi}$ build the orthogonal projection $p$ onto the first $m$ harmonics with $\\lVert f - p\\rVert^2 = \\lVert f\\rVert^2 - \\lVert p\\rVert^2$!",
+        "coreIdea": "Continuous real functions on $[0, 2\\pi]$ form an infinite-dimensional vector space with inner product $(f, g) = \\int_0^{2\\pi} f(x)g(x)\\,dx$ and $\\lVert f\\rVert^2 = (f, f)$ (requiring zero hand integration once inner products are given). The waves $1, \\cos x, \\sin x, \\cos 2x, \\sin 2x, \\dots$ are pairwise orthogonal with squared lengths $\\lVert 1\\rVert^2 = 2\\pi$ and $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$ for $k \\geq 1$. Just as for orthogonal vectors, each Fourier coefficient divides the inner product by the squared length of its basis wave: $a_0 = \\frac{(f, 1)}{2\\pi}$ (the average), $a_k = \\frac{(f, \\cos kx)}{\\pi}$, and $b_k = \\frac{(f, \\sin kx)}{\\pi}$. The partial sum $p = a_0 + \\sum_{k=1}^m (a_k\\cos kx + b_k\\sin kx)$ is the orthogonal projection of $f$: since $f - p$ is perpendicular to the subspace, $p$ minimizes $\\lVert f - q\\rVert^2 = \\lVert f - p\\rVert^2 + \\lVert p - q\\rVert^2$, with $\\lVert p\\rVert^2 = 2\\pi a_0^2 + \\pi\\sum_{k=1}^m (a_k^2 + b_k^2)$ and $\\lVert f - p\\rVert^2 = \\lVert f\\rVert^2 - \\lVert p\\rVert^2$.",
+        "stumblingBlock": "“How can we project a continuous function $f(x)$ like a vector without computing a single integral—and why does $a_0$ divide by $2\\pi$ while every $a_k$ and $b_k$ divides by $\\pi$?!”",
+        "openQuestion": "For a signal $h$ on $[0, 2\\pi]$ with $(h, 1) = 8\\pi$, $(h, \\cos x) = -2\\pi$, $(h, \\sin x) = 3\\pi$, and $\\lVert h\\rVert^2 = 49\\pi$: find $a_0, a_1, b_1$, the closest combination $p(x)$ of $1, \\cos x, \\sin x$, and the minimal squared distance $\\lVert h - p\\rVert^2$!",
+        "openQuestionAnswer": "Dividing by the squared norms $\\lVert 1\\rVert^2 = 2\\pi$ and $\\lVert\\cos x\\rVert^2 = \\lVert\\sin x\\rVert^2 = \\pi$ gives $a_0 = \\frac{8\\pi}{2\\pi} = 4$, $a_1 = \\frac{-2\\pi}{\\pi} = -2$, and $b_1 = \\frac{3\\pi}{\\pi} = 3$! The closest combination of $1, \\cos x, \\sin x$ is the orthogonal projection $p(x) = 4 - 2\\cos x + 3\\sin x$. Its squared length is $\\lVert p\\rVert^2 = 2\\pi(4^2) + \\pi((-2)^2 + 3^2) = 32\\pi + 13\\pi = 45\\pi$, so by Pythagoras the minimal squared distance is $\\lVert h - p\\rVert^2 = 49\\pi - 45\\pi = 4\\pi$!",
+        "prerequisites": "Vector spaces, inner products, orthogonal projection, and signal compression in orthogonal bases (comics “Signal Compression $\\hat{\\mathbf{x}} = \\sum c_i\\mathbf{w}_i$” and “Projecting Without Solving Equations”).",
+        "learningPath": {
+          "before": "Comic “Hermitian Matrices $A^{\\mathrm H} = A$ & Factorization $U\\Lambda U^{\\mathrm H}$”",
+          "current": "Building block “Fourier series, the Fourier matrix and the FFT” · Function Space on $[0, 2\\pi]$, Fourier Coefficients & Best Mean-Square Approximation",
+          "next": "Comic “The Fourier Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Function Spaces, Fourier Series by Orthogonal Projection, and Mean-Square Error, in the building block “Fourier series, the Fourier matrix and the FFT”) · Secondary Bridge (periodic sine and cosine waves, dot-product projections, and definite integrals)",
+        "keywords": [
+          "Fourier series orthogonal projection",
+          "Fourier coefficients 2pi vs pi",
+          "functions as vectors inner product",
+          "best trigonometric approximation Pythagoras",
+          "MIT 18.06",
+          "OER worksheet linear algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on Fourier series by projections: On the left, given inner products (f, 1) = −2π, (f, cos x) = 3π, (f, sin x) = 4π, (f, cos 2x) = 0, (f, sin 2x) = −2π with ‖f‖² = 35π on [0, 2π], dividing by ‖1‖² = 2π and ‖cos kx‖² = ‖sin kx‖² = π yields p₁(x) = −1 + 3 cos x + 4 sin x with ‖p₁‖² = 27π and squared error 8π (dropping to 4π when −2 sin 2x is added); on the right, g(x) = 3 − 2 cos x + 5 sin 3x has ‖g‖² = 47π and closest fit 3 − 2 cos x with squared distance 25π.",
+        "panels": [
+          "Panel 1 – Functions as vectors: For real continuous functions on $[0, 2\\pi]$ under $(f, g) = \\int_0^{2\\pi} f(x)g(x)\\,dx$, $1, \\cos kx, \\sin kx$ ($k \\geq 1$) are pairwise orthogonal with $\\lVert 1\\rVert^2 = 2\\pi$ and $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$, giving projection $p$ with $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$, $b_k = \\frac{(f, \\sin kx)}{\\pi}$, and $\\lVert f - p\\rVert^2 = \\lVert f\\rVert^2 - \\lVert p\\rVert^2$!",
+          "Panel 2 – Noah's question: How can we project $f(x)$ without computing integrals—and why does only $a_0$ divide by $2\\pi$ while $a_k, b_k$ divide by $\\pi$?",
+          "Panel 3 – Projecting & reading off: On the left, $\\lVert f\\rVert^2 = 35\\pi$ gives closest fit $p_1 = -1 + 3\\cos x + 4\\sin x$ ($\\lVert p_1\\rVert^2 = 27\\pi, \\lVert f - p_1\\rVert^2 = 8\\pi$, dropping to $4\\pi$ with $-2\\sin 2x$). On the right, $g = 3 - 2\\cos x + 5\\sin 3x$ has $\\lVert g\\rVert^2 = 47\\pi$ and squared distance $25\\pi$ from $\\operatorname{span}(1, \\cos x, \\sin x)$!",
+          "Panel 4 – Quick check on $h$ with $(h, 1) = 8\\pi, (h, \\cos x) = -2\\pi, (h, \\sin x) = 3\\pi$, and $\\lVert h\\rVert^2 = 49\\pi$!"
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "fourier-matrix",
+      "assetSlug": "u15-05-fourier-matrix",
+      "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+        "304111dd-426b-520b-a275-3fa37da1b0e0",
+        "ce198bc9-b014-52ba-814f-25cc3e020668"
+      ],
+      "de": {
+        "title": "Die Fourier-Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$: Wie invertiert man eine vollbesetzte Matrix durch bloßes Konjugieren?",
+        "goalTitle": "Die Fourier-Matrix aufstellen und mit $F_n^{\\mathrm H}F_n = nI$ invertieren",
+        "summary": "Mit Indizes $j, k = 0, \\dots, n - 1$ und $w = e^{2\\pi i/n}$ hat $(F_n)_{jk} = w^{jk}$ orthogonale Spalten der Länge $\\sqrt{n}$ ($1 + u + \\dots + u^{n-1} = 0$ für $u = w^{k-j} \\neq 1$): Aus $F_n^{\\mathrm H}F_n = nI$ und $F_n^{\\mathrm T} = F_n$ folgt sofort $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$!",
+        "coreIdea": "Mit $w = e^{2\\pi i/n}$ ($w^n = 1, \\bar{w} = w^{-1}$) und ab $0$ gezählten Indizes $j, k = 0, \\dots, n - 1$ hat die $n \\times n$-Fourier-Matrix $F_n$ den Eintrag $(F_n)_{jk} = w^{jk}$ (Zeile $0$ und Spalte $0$ bestehen aus Einsen). Wegen $w^{jk} = w^{kj}$ ist $F_n^{\\mathrm T} = F_n$ symmetrisch, für $n \\geq 3$ wegen $(F_n)_{11} = w \\neq \\bar{w}$ jedoch nicht hermitesch. Das Skalarprodukt der Spalten $j$ und $k$ ist $\\sum_{m=0}^{n-1} u^m$ mit $u = w^{k-j}$: Für $j = k$ ergibt sich $n$, für $j \\neq k$ folgt aus $(1 - u)(1 + u + \\dots + u^{n-1}) = 1 - u^n = 0$ wegen $u \\neq 1$ sofort $0$. Also gilt $F_n^{\\mathrm H}F_n = nI$: $\\frac{1}{\\sqrt{n}}F_n$ ist unitär, und die Inverse lautet ohne Elimination $F_n^{-1} = \\frac{1}{n}F_n^{\\mathrm H} = \\frac{1}{n}\\bar{F}_n$! Dabei wertet $\\mathbf{y} = F_n\\mathbf{c}$ die Kombination $\\sum c_k z^k$ an $z = w^j$ aus, und $\\mathbf{c} = \\frac{1}{n}\\bar{F}_n\\mathbf{y}$ gewinnt die Koeffizienten zurück. Zudem gilt $F_n^2 = nJ$ ($J$ hält Index $0$ fest und tauscht $k \\leftrightarrow n - k$ für $k \\geq 1$) und $F_n^4 = n^2I$, sodass alle Eigenwerte von $F_n$ in $\\{\\pm\\sqrt{n}, \\pm i\\sqrt{n}\\}$ liegen.",
+        "stumblingBlock": "„In $F_4$ ist kein einziger Eintrag null – warum stehen trotzdem alle vier Spalten senkrecht aufeinander, warum ist $F_4$ symmetrisch, aber nicht hermitesch, und wie invertiere ich $F_4$ allein durch $i \\leftrightarrow -i$ und Teilen durch $4$?!“",
+        "openQuestion": "Gewinne aus den vier Messwerten $\\mathbf{y} = F_4\\mathbf{c} = (2, 2 + 2i, -2, 2 - 2i)$ mit $F_4^{-1} = \\frac{1}{4}\\bar{F}_4$ ohne Gleichungssystem alle vier Koeffizienten $\\mathbf{c} = (c_0, c_1, c_2, c_3)$ zurück – und gib mit $F_4^2 = 4J_4$ sofort $F_4^2\\mathbf{y}$ an!",
+        "openQuestionAnswer": "Mit $w = i$ hat $\\bar{F}_4$ die Zeilen $(1, 1, 1, 1)$, $(1, -i, -1, i)$, $(1, -1, 1, -1)$ und $(1, i, -1, -i)$. Aus $\\mathbf{c} = \\frac{1}{4}\\bar{F}_4\\mathbf{y}$ folgen ohne Gleichungssystem $c_0 = \\frac{1}{4}(2 + (2 + 2i) - 2 + (2 - 2i)) = 1$, $c_1 = \\frac{1}{4}(2 - i(2 + 2i) + 2 + i(2 - 2i)) = \\frac{8}{4} = 2$, $c_2 = \\frac{1}{4}(2 - (2 + 2i) - 2 - (2 - 2i)) = -1$ und $c_3 = \\frac{1}{4}(2 + i(2 + 2i) + 2 - i(2 - 2i)) = 0$, also $\\mathbf{c} = (1, 2, -1, 0)$! Da $J_4$ die Indizes $0$ und $2$ festhält und $1 \\leftrightarrow 3$ vertauscht, gilt sofort $F_4^2\\mathbf{y} = 4J_4\\mathbf{y} = 4(2, 2 - 2i, -2, 2 + 2i) = (8, 8 - 8i, -8, 8 + 8i)$!",
+        "prerequisites": "Einheitswurzeln $w = e^{2\\pi i/n}$, komplexes Skalarprodukt $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, unitäre Matrizen $U^{-1} = U^{\\mathrm H}$ und Fourier-Reihen (Comics „Komplexe Zahlen $z = a + bi$“, „Komplexe Vektoren $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$“ und „Fourier-Reihen durch Projektion“).",
+        "learningPath": {
+          "before": "Comic „Fourier-Reihen durch Projektion“",
+          "current": "Baustein „Fourier: Reihen, Matrix und schnelle Transformation“ · Aufbau $(F_n)_{jk} = w^{jk}$, Spalten-Orthogonalität $F_n^{\\mathrm H}F_n = nI$ & Inverse $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$",
+          "next": "Comic „Schnelle Fourier-Transformation (FFT)“"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Diskrete Fourier-Matrix $F_n$, Spalten-Orthogonalität $F_n^{\\mathrm H}F_n = nI$ und Umkehrung $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$, im Baustein „Fourier: Reihen, Matrix und schnelle Transformation“) · Brücke zur Sek I/II (Einheitskreis, Matrizenmultiplikation und inverse Matrizen)",
+        "keywords": [
+          "Fourier-Matrix F4 Inverse konjugieren",
+          "orthogonale Spalten Einheitswurzeln",
+          "diskrete Fourier-Transformation Matrix",
+          "unitäre Matrix 1 durch Wurzel n Fn",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Fourier-Matrix Fₙ und FₙᴴFₙ = nI: Links hat F₄ mit w = i und Indizes 0..3 vier paarweise orthogonale Spalten der Länge 2, ist symmetrisch (F₄ᵀ = F₄), wegen Eintrag (1, 1) = i ≠ −i aber nicht hermitesch, und erfüllt F₄ᴴF₄ = 4I₄; rechts kehrt F₄⁻¹ = (1/4)F̄₄ durch Vorzeichenwechsel i ↔ −i die Werte y = F₄(2, 1, 0, 1) = (4, 2, 0, 2) ohne Gleichungssystem in c = (2, 1, 0, 1) um.",
+        "panels": [
+          "Panel 1 – Aufbau & Orthogonalität: Für $j, k = 0, \\dots, n - 1$ und $w = e^{2\\pi i/n}$ liefert $(F_n)_{jk} = w^{jk}$ über $1 + u + \\dots + u^{n-1} = 0$ ($u = w^{k-j} \\neq 1$) sofort $F_n^{\\mathrm H}F_n = nI$, $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$ und $F_n^4 = n^2I$!",
+          "Panel 2 – Mias Denkanstoß: Warum hat das vollbesetzte $F_4$ orthogonale Spalten, warum ist es symmetrisch, aber nicht hermitesch, und wieso genügt $i \\leftrightarrow -i$ für $F_4^{-1}$?",
+          "Panel 3 – $F_4$ & Sofort-Inverse: Links zeigt $F_4$ ($w = i$) das Skalarprodukt $1 + i - 1 - i = 0$ und $F_4^{\\mathrm H}F_4 = 4I_4$ ($\\frac{1}{2}F_4$ unitär). Rechts gewinnt $F_4^{-1} = \\frac{1}{4}\\bar{F}_4$ aus $\\mathbf{y} = (4, 2, 0, 2)$ direkt $\\mathbf{c} = (2, 1, 0, 1)$ zurück!",
+          "Panel 4 – Schnelltest zu $\\mathbf{y} = F_4\\mathbf{c} = (2, 2 + 2i, -2, 2 - 2i)$ und $F_4^2\\mathbf{y}$ über $F_4^2 = 4J_4$!"
+        ]
+      },
+      "en": {
+        "title": "The Fourier Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$: How Do You Invert a Completely Dense Matrix Just by Conjugating?",
+        "goalTitle": "Build the Fourier matrix and invert it with $F_n^{\\mathrm H}F_n = nI$",
+        "summary": "Counting indices $j, k = 0, \\dots, n - 1$ from $0$ with $w = e^{2\\pi i/n}$, $(F_n)_{jk} = w^{jk}$ has orthogonal columns of length $\\sqrt{n}$ ($1 + u + \\dots + u^{n-1} = 0$ for $u = w^{k-j} \\neq 1$): $F_n^{\\mathrm H}F_n = nI$ and $F_n^{\\mathrm T} = F_n$ give $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$ at once!",
+        "coreIdea": "With $w = e^{2\\pi i/n}$ ($w^n = 1, \\bar{w} = w^{-1}$) and zero-based indices $j, k = 0, \\dots, n - 1$, the $n \\times n$ Fourier matrix $F_n$ has entry $(F_n)_{jk} = w^{jk}$ (row $0$ and column $0$ are all ones). Because $w^{jk} = w^{kj}$, $F_n^{\\mathrm T} = F_n$ is symmetric, yet for $n \\geq 3$ it is not Hermitian since $(F_n)_{11} = w \\neq \\bar{w}$. The inner product of columns $j$ and $k$ is $\\sum_{m=0}^{n-1} u^m$ with $u = w^{k-j}$: for $j = k$ the sum is $n$, while for $j \\neq k$, $(1 - u)(1 + u + \\dots + u^{n-1}) = 1 - u^n = 0$ with $u \\neq 1$ forces the sum to $0$. Hence $F_n^{\\mathrm H}F_n = nI$: $\\frac{1}{\\sqrt{n}}F_n$ is unitary and $F_n^{-1} = \\frac{1}{n}F_n^{\\mathrm H} = \\frac{1}{n}\\bar{F}_n$ with zero elimination! Forward, $\\mathbf{y} = F_n\\mathbf{c}$ evaluates $\\sum c_k z^k$ at $z = w^j$; backward, $\\mathbf{c} = \\frac{1}{n}\\bar{F}_n\\mathbf{y}$ recovers the coefficients. Moreover, $F_n^2 = nJ$ ($J$ fixes index $0$ and swaps $k \\leftrightarrow n - k$ for $k \\geq 1$) and $F_n^4 = n^2I$, constraining eigenvalues of $F_n$ to $\\{\\pm\\sqrt{n}, \\pm i\\sqrt{n}\\}$.",
+        "stumblingBlock": "“Not a single entry of $F_4$ is zero—why are all four columns orthogonal anyway, why is $F_4$ symmetric yet not Hermitian, and how does flipping $i \\leftrightarrow -i$ and dividing by $4$ invert $F_4$ at once?!”",
+        "openQuestion": "From the four sampled values $\\mathbf{y} = F_4\\mathbf{c} = (2, 2 + 2i, -2, 2 - 2i)$, use $F_4^{-1} = \\frac{1}{4}\\bar{F}_4$ without solving a linear system to recover $\\mathbf{c} = (c_0, c_1, c_2, c_3)$—and use $F_4^2 = 4J_4$ to write down $F_4^2\\mathbf{y}$ at once!",
+        "openQuestionAnswer": "Since $w = i$, $\\bar{F}_4$ has rows $(1, 1, 1, 1)$, $(1, -i, -1, i)$, $(1, -1, 1, -1)$, and $(1, i, -1, -i)$. Computing $\\mathbf{c} = \\frac{1}{4}\\bar{F}_4\\mathbf{y}$ gives $c_0 = \\frac{1}{4}(2 + (2 + 2i) - 2 + (2 - 2i)) = 1$, $c_1 = \\frac{1}{4}(2 - i(2 + 2i) + 2 + i(2 - 2i)) = \\frac{8}{4} = 2$, $c_2 = \\frac{1}{4}(2 - (2 + 2i) - 2 - (2 - 2i)) = -1$, and $c_3 = \\frac{1}{4}(2 + i(2 + 2i) + 2 - i(2 - 2i)) = 0$, so $\\mathbf{c} = (1, 2, -1, 0)$! Since $J_4$ fixes indices $0, 2$ and swaps $1 \\leftrightarrow 3$, $F_4^2\\mathbf{y} = 4J_4\\mathbf{y} = 4(2, 2 - 2i, -2, 2 + 2i) = (8, 8 - 8i, -8, 8 + 8i)$!",
+        "prerequisites": "Roots of unity $w = e^{2\\pi i/n}$, complex inner products $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, unitary matrices $U^{-1} = U^{\\mathrm H}$, and Fourier series (comics “Complex Numbers $z = a + bi$”, “Complex Vectors $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$”, and “Fourier Series by Projections”).",
+        "learningPath": {
+          "before": "Comic “Fourier Series by Projections”",
+          "current": "Building block “Fourier series, the Fourier matrix and the FFT” · Building $(F_n)_{jk} = w^{jk}$, Column Orthogonality $F_n^{\\mathrm H}F_n = nI$ & Inverse $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$",
+          "next": "Comic “Fast Fourier Transform (FFT)”"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Discrete Fourier Matrix $F_n$, Column Orthogonality $F_n^{\\mathrm H}F_n = nI$, and Inverse $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$, in the building block “Fourier series, the Fourier matrix and the FFT”) · Secondary Bridge (unit circle, matrix multiplication, and matrix inverses)",
+        "keywords": [
+          "Fourier matrix F4 inverse conjugate",
+          "orthogonal columns roots of unity",
+          "discrete Fourier transform matrix",
+          "unitary normalized Fourier matrix",
+          "MIT 18.06",
+          "OER worksheet linear algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the Fourier matrix Fₙ and FₙᴴFₙ = nI: On the left, F₄ with w = i and indices 0..3 has four orthogonal columns of length 2, is symmetric (F₄ᵀ = F₄) yet not Hermitian since entry (1, 1) = i ≠ −i, and satisfies F₄ᴴF₄ = 4I₄; on the right, F₄⁻¹ = (1/4)F̄₄ flips i ↔ −i to recover c = (2, 1, 0, 1) directly from y = F₄c = (4, 2, 0, 2).",
+        "panels": [
+          "Panel 1 – Structure & orthogonality: For $j, k = 0, \\dots, n - 1$ and $w = e^{2\\pi i/n}$, $(F_n)_{jk} = w^{jk}$ satisfies $1 + u + \\dots + u^{n-1} = 0$ ($u = w^{k-j} \\neq 1$), giving $F_n^{\\mathrm H}F_n = nI$, $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$, and $F_n^4 = n^2I$!",
+          "Panel 2 – Mia's question: Why are all four columns of dense $F_4$ orthogonal, why isn't symmetric $F_4$ Hermitian, and how does $i \\leftrightarrow -i$ give $F_4^{-1}$?",
+          "Panel 3 – $F_4$ & instant inverse: On the left, $F_4$ ($w = i$) verifies $1 + i - 1 - i = 0$ and $F_4^{\\mathrm H}F_4 = 4I_4$ ($\\frac{1}{2}F_4$ unitary). On the right, $F_4^{-1} = \\frac{1}{4}\\bar{F}_4$ recovers $\\mathbf{c} = (2, 1, 0, 1)$ from $\\mathbf{y} = (4, 2, 0, 2)$!",
+          "Panel 4 – Quick check recovering $\\mathbf{c}$ from $\\mathbf{y} = F_4\\mathbf{c} = (2, 2 + 2i, -2, 2 - 2i)$ and finding $F_4^2\\mathbf{y}$ via $F_4^2 = 4J_4$!"
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "fast-fourier-transform",
+      "assetSlug": "u15-06-fast-fourier-transform",
+      "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+        "304111dd-426b-520b-a275-3fa37da1b0e0",
+        "67c4d6f8-45fc-53d5-8c95-a4c423e421a6"
+      ],
+      "de": {
+        "title": "Schnelle Fourier-Transformation (FFT): Wie senken zwei Kopien von $F_{n/2}$ den Aufwand von $n^2$ auf $\\frac{1}{2}n\\log_2 n$?",
+        "goalTitle": "Schnell mit $F_n$ multiplizieren, indem du zweimal $F_{n/2}$ verwendest",
+        "summary": "Für gerades $n = 2m \\geq 2$ ($w_n = e^{2\\pi i/n}$) gelten $w_n^2 = w_m$ und $w_n^m = -1$: Sortiert $P$ gerade vor ungerade Indizes und ist $D = \\operatorname{diag}(1, w_n, \\dots, w_n^{m-1})$, zerlegt $F_n = \\begin{bmatrix} I_m & D \\\\ I_m & -D \\end{bmatrix}\\begin{bmatrix} F_m & 0 \\\\ 0 & F_m \\end{bmatrix}P$ ein volles Produkt in zwei halbe Transformationen und senkt für $n = 2^\\ell$ die Multiplikationszahl von $n^2$ auf $\\frac{1}{2}n\\log_2 n$!",
+        "coreIdea": "Die direkte Multiplikation $F_n\\mathbf{c}$ benötigt $n^2$ Multiplikationen, weil kein Eintrag von $F_n$ null ist. Für gerades $n = 2m$ liefern $w_n^2 = w_m$ und $w_n^m = -1$ beim Trennen in gerade Komponenten $\\mathbf{c}' = (c_0, c_2, \\dots)$ und ungerade Komponenten $\\mathbf{c}'' = (c_1, c_3, \\dots)$ ($P\\mathbf{c} = (\\mathbf{c}', \\mathbf{c}'')$) mit $\\mathbf{y}' = F_m\\mathbf{c}'$ und $\\mathbf{y}'' = F_m\\mathbf{c}''$ für $j = 0, \\dots, m - 1$ die Gleichungen $y_j = y'_j + w_n^j y''_j$ und $y_{j+m} = y'_j - w_n^j y''_j$. Mit $D = \\operatorname{diag}(1, w_n, \\dots, w_n^{m-1})$ heißt das $F_n = \\begin{bmatrix} I_m & D \\\\ I_m & -D \\end{bmatrix}\\begin{bmatrix} F_m & 0 \\\\ 0 & F_m \\end{bmatrix}P$ ($n^2$ sinkt auf $2m^2 + m = \\frac{1}{2}n^2 + \\frac{1}{2}n$). Genau für Zweierpotenzen $n = 2^\\ell$ lässt sich dieser Schritt über alle $\\ell = \\log_2 n$ Stufen bis $F_1 = \\begin{bmatrix} 1 \\end{bmatrix}$ wiederholen: Jede Stufe braucht $\\frac{n}{2}$ Multiplikationen mit Einträgen von $D$ (Einträge $1$ mitgezählt, Additionen nicht), insgesamt also $\\frac{1}{2}n\\log_2 n$ Multiplikationen (ebenso für $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$ mit $\\bar{w}_n$).",
+        "stumblingBlock": "„In $F_n$ steht keine einzige Null – wie kann bloßes Sortieren in gerade und ungerade Indizes aus über einer Million Multiplikationen bei $n = 1024$ plötzlich nur $5120$ machen, und wieso nutzen $y_j$ und $y_{j+m}$ exakt dasselbe Produkt $w_n^j y''_j$?!“",
+        "openQuestion": "Berechne $\\mathbf{y} = F_4\\mathbf{c}$ für $\\mathbf{c} = (5, 2, -1, 4)$ ohne direkte $F_4$-Multiplikation über $\\mathbf{c}', \\mathbf{c}''$, zweimal $F_2$ und $D = \\operatorname{diag}(1, i)$ – und vergleiche für $n = 2^8 = 256$ die Anzahl der Multiplikationen von $F_{256}\\mathbf{x}$ direkt gegenüber der FFT!",
+        "openQuestionAnswer": "Umordnen liefert $\\mathbf{c}' = (c_0, c_2) = (5, -1)$ und $\\mathbf{c}'' = (c_1, c_3) = (2, 4)$. Mit $F_2 = \\begin{bmatrix} 1 & 1 \\\\ 1 & -1 \\end{bmatrix}$ folgt $\\mathbf{y}' = F_2\\mathbf{c}' = (4, 6)$ und $\\mathbf{y}'' = F_2\\mathbf{c}'' = (6, -2)$, und mit $D = \\operatorname{diag}(1, i)$ ergibt sich $D\\mathbf{y}'' = (6, -2i)$. Zusammenführen liefert $y_0 = 4 + 6 = 10$, $y_1 = 6 - 2i$, $y_2 = 4 - 6 = -2$ und $y_3 = 6 + 2i$, also $F_4\\mathbf{c} = (10, 6 - 2i, -2, 6 + 2i)$! Für $n = 2^8 = 256$ ($\\ell = 8$) braucht das direkte Produkt $256^2 = 65\\,536$ Multiplikationen, die FFT dagegen nur $\\frac{1}{2} \\cdot 256 \\cdot 8 = 1024$ Multiplikationen – exakt $64$-mal weniger!",
+        "prerequisites": "Fourier-Matrix $F_n$, Einheitswurzeln $w_n = e^{2\\pi i/n}$, Blockmatrizen und Permutationsmatrizen (Comics „Die Fourier-Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$“, „Blockmultiplikation“ und „Permutationsmatrizen“).",
+        "learningPath": {
+          "before": "Comic „Die Fourier-Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$“",
+          "current": "Baustein „Fourier: Reihen, Matrix und schnelle Transformation“ · Gerade/Ungerade-Zerlegung, dünnbesetzte Faktorisierung & Aufwand $\\frac{1}{2}n\\log_2 n$",
+          "next": "Baustein „Teil III verbinden“ (Abschluss von Teil III)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Schnelle Fourier-Transformation als Matrixfaktorisierung und Multiplikationsaufwand $\\frac{1}{2}n\\log_2 n$, im Baustein „Fourier: Reihen, Matrix und schnelle Transformation“) · Brücke zur Sek II (Verkettung als Matrizenprodukt, Matrizenmultiplikation und rekursive Folgen)",
+        "keywords": [
+          "schnelle Fourier-Transformation FFT Matrix",
+          "gerade ungerade Zerlegung Drehfaktoren",
+          "Aufwand n log2 n statt n Quadrat",
+          "Cooley Tukey Faktorisierung F4 F2",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur schnellen Fourier-Transformation (FFT): Links wird F₄c für c = (4, 1, 2, −3) in c' = (4, 2) und c'' = (1, −3) geteilt, über zweimal F₂ zu y' = (6, 2) und y'' = (−2, 4) transformiert und mit D = diag(1, i) über y' ± Dy'' zu F₄c = (4, 2 + 4i, 8, 2 − 4i) zusammengesetzt; rechts zeigt die Rekursion über ℓ = log₂ n Stufen für n = 2^ℓ den Aufwand (1/2) n log₂ n statt n², etwa 5120 statt 1048576 Multiplikationen bei n = 1024.",
+        "panels": [
+          "Panel 1 – Halbierung & Faktorisierung: Für $n = 2m \\geq 2$, $w_n = e^{2\\pi i/n}$, $D = \\operatorname{diag}(1, w_n, \\dots, w_n^{m-1})$ und Gerade/Ungerade-Permutation $P$ zerlegt $F_n = \\begin{bmatrix} I_m & D \\\\ I_m & -D \\end{bmatrix}\\begin{bmatrix} F_m & 0 \\\\ 0 & F_m \\end{bmatrix}P$ dank $w_n^2 = w_m, w_n^m = -1$ ein $F_n$-Produkt in zwei $F_m$-Produkte und senkt den Aufwand für $n = 2^\\ell$ auf $\\frac{1}{2}n\\log_2 n$!",
+          "Panel 2 – Leos Denkanstoß: Wie werden ohne eine einzige Null in $F_{1024}$ aus $1\\,048\\,576$ Multiplikationen nur $5120$ – und warum teilen sich $y_j$ und $y_{j+m}$ dasselbe Produkt?",
+          "Panel 3 – $F_4$-Schritt & $n = 1024$: Links liefert $\\mathbf{c} = (4, 1, 2, -3)$ über $\\mathbf{y}' = F_2(4, 2) = (6, 2)$, $\\mathbf{y}'' = F_2(1, -3) = (-2, 4)$ und $D\\mathbf{y}'' = (-2, 4i)$ sofort $F_4\\mathbf{c} = (4, 2 + 4i, 8, 2 - 4i)$. Rechts kosten $\\ell = 10$ Stufen bei $n = 1024$ nur $512 \\cdot 10 = 5120$ statt $1\\,048\\,576$ Multiplikationen!",
+          "Panel 4 – Schnelltest für $\\mathbf{c} = (5, 2, -1, 4)$ über zweimal $F_2$ sowie den Aufwandsvergleich bei $n = 2^8 = 256$!"
+        ]
+      },
+      "en": {
+        "title": "Fast Fourier Transform (FFT): How Do Two Copies of $F_{n/2}$ Cut $n^2$ Multiplications Down to $\\frac{1}{2}n\\log_2 n$?",
+        "goalTitle": "Multiply by $F_n$ fast with two copies of $F_{n/2}$",
+        "summary": "For even $n = 2m \\geq 2$ ($w_n = e^{2\\pi i/n}$), $w_n^2 = w_m$ and $w_n^m = -1$: sorting even before odd indices via $P$ with $D = \\operatorname{diag}(1, w_n, \\dots, w_n^{m-1})$ factors $F_n = \\begin{bmatrix} I_m & D \\\\ I_m & -D \\end{bmatrix}\\begin{bmatrix} F_m & 0 \\\\ 0 & F_m \\end{bmatrix}P$ into two half-size transforms, cutting $n = 2^\\ell$ multiplications from $n^2$ down to $\\frac{1}{2}n\\log_2 n$!",
+        "coreIdea": "Multiplying directly by $F_n$ takes $n^2$ multiplications because none of its entries is zero. For even $n = 2m$, $w_n^2 = w_m$ and $w_n^m = -1$ split $\\mathbf{c}$ into even-indexed $\\mathbf{c}' = (c_0, c_2, \\dots)$ and odd-indexed $\\mathbf{c}'' = (c_1, c_3, \\dots)$ ($P\\mathbf{c} = (\\mathbf{c}', \\mathbf{c}'')$): with $\\mathbf{y}' = F_m\\mathbf{c}'$ and $\\mathbf{y}'' = F_m\\mathbf{c}''$, $y_j = y'_j + w_n^j y''_j$ and $y_{j+m} = y'_j - w_n^j y''_j$ for $j = 0, \\dots, m - 1$. Putting $D = \\operatorname{diag}(1, w_n, \\dots, w_n^{m-1})$ writes this as $F_n = \\begin{bmatrix} I_m & D \\\\ I_m & -D \\end{bmatrix}\\begin{bmatrix} F_m & 0 \\\\ 0 & F_m \\end{bmatrix}P$ (lowering $n^2$ to $2m^2 + m = \\frac{1}{2}n^2 + \\frac{1}{2}n$). Precisely when $n = 2^\\ell$ is a power of $2$, halving repeats across all $\\ell = \\log_2 n$ levels down to $F_1 = \\begin{bmatrix} 1 \\end{bmatrix}$: each level costs $\\frac{n}{2}$ multiplications by entries of $D$ (counting $1$s, excluding additions), totaling $\\frac{1}{2}n\\log_2 n$ multiplications (and likewise for $F_n^{-1} = \\frac{1}{n}\\bar{F}_n$ with $\\bar{w}_n$).",
+        "stumblingBlock": "“$F_n$ has no zero entries at all—how can merely sorting into even and odd indices cut over a million multiplications at $n = 1024$ down to $5120$, and why do $y_j$ and $y_{j+m}$ reuse the exact same product $w_n^j y''_j$?!”",
+        "openQuestion": "Compute $\\mathbf{y} = F_4\\mathbf{c}$ for $\\mathbf{c} = (5, 2, -1, 4)$ without multiplying directly by $F_4$, using $\\mathbf{c}', \\mathbf{c}''$, two copies of $F_2$, and $D = \\operatorname{diag}(1, i)$—and at $n = 2^8 = 256$, compare the multiplication count of direct $F_{256}\\mathbf{x}$ against the FFT!",
+        "openQuestionAnswer": "Reordering gives $\\mathbf{c}' = (c_0, c_2) = (5, -1)$ and $\\mathbf{c}'' = (c_1, c_3) = (2, 4)$. Applying $F_2 = \\begin{bmatrix} 1 & 1 \\\\ 1 & -1 \\end{bmatrix}$ yields $\\mathbf{y}' = F_2\\mathbf{c}' = (4, 6)$ and $\\mathbf{y}'' = F_2\\mathbf{c}'' = (6, -2)$, and $D = \\operatorname{diag}(1, i)$ gives $D\\mathbf{y}'' = (6, -2i)$. Combining yields $y_0 = 4 + 6 = 10$, $y_1 = 6 - 2i$, $y_2 = 4 - 6 = -2$, and $y_3 = 6 + 2i$, so $F_4\\mathbf{c} = (10, 6 - 2i, -2, 6 + 2i)$! At $n = 2^8 = 256$ ($\\ell = 8$), direct multiplication needs $256^2 = 65{,}536$ multiplications, whereas the FFT needs only $\\frac{1}{2} \\cdot 256 \\cdot 8 = 1024$ multiplications—exactly $64$ times fewer!",
+        "prerequisites": "The Fourier matrix $F_n$, roots of unity $w_n = e^{2\\pi i/n}$, block multiplication, and permutation matrices (comics “The Fourier Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$”, “Block Multiplication”, and “Permutation Matrices”).",
+        "learningPath": {
+          "before": "Comic “The Fourier Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$”",
+          "current": "Building block “Fourier series, the Fourier matrix and the FFT” · Even/Odd Split, Sparse Factorization & $\\frac{1}{2}n\\log_2 n$ Count",
+          "next": "Building block “Connecting Part III” (Capstone of Part III)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Fast Fourier Transform as a Sparse Matrix Factorization and $\\frac{1}{2}n\\log_2 n$ Operation Count, in the building block “Fourier series, the Fourier matrix and the FFT”) · Upper Secondary Bridge (composition via matrix products, matrix multiplication, and recursive sequences)",
+        "keywords": [
+          "fast Fourier transform FFT matrix factorization",
+          "even odd split twiddle factors",
+          "n log2 n vs n squared multiplications",
+          "Cooley Tukey F4 from two F2",
+          "MIT 18.06",
+          "OER worksheet linear algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the Fast Fourier Transform (FFT): On the left, F₄c for c = (4, 1, 2, −3) splits into c' = (4, 2) and c'' = (1, −3), applies two copies of F₂ to get y' = (6, 2) and y'' = (−2, 4), and recombines with D = diag(1, i) via y' ± Dy'' into F₄c = (4, 2 + 4i, 8, 2 − 4i); on the right, recursion across ℓ = log₂ n levels for n = 2^ℓ cuts n² multiplications to (1/2) n log₂ n, reducing 1,048,576 multiplications at n = 1024 to 5,120.",
+        "panels": [
+          "Panel 1 – Split & factorization: For $n = 2m \\geq 2$, $w_n = e^{2\\pi i/n}$, $D = \\operatorname{diag}(1, w_n, \\dots, w_n^{m-1})$, and even/odd permutation $P$, $w_n^2 = w_m$ and $w_n^m = -1$ factor $F_n = \\begin{bmatrix} I_m & D \\\\ I_m & -D \\end{bmatrix}\\begin{bmatrix} F_m & 0 \\\\ 0 & F_m \\end{bmatrix}P$ into two $F_m$ products and lower $n = 2^\\ell$ cost to $\\frac{1}{2}n\\log_2 n$!",
+          "Panel 2 – Leo's question: With zero $0$s in $F_{1024}$, how do $1{,}048{,}576$ multiplications drop to $5120$—and why do $y_j$ and $y_{j+m}$ share the same product?",
+          "Panel 3 – $F_4$ split & $n = 1024$: On the left, $\\mathbf{c} = (4, 1, 2, -3)$ gives $\\mathbf{y}' = F_2(4, 2) = (6, 2)$, $\\mathbf{y}'' = F_2(1, -3) = (-2, 4)$, $D\\mathbf{y}'' = (-2, 4i)$, and $F_4\\mathbf{c} = (4, 2 + 4i, 8, 2 - 4i)$. On the right, $\\ell = 10$ levels at $n = 1024$ take $512 \\cdot 10 = 5120$ instead of $1{,}048{,}576$ multiplications!",
+          "Panel 4 – Quick check computing $F_4(5, 2, -1, 4)$ via two copies of $F_2$ and comparing counts at $n = 2^8 = 256$!"
+        ]
+      }
+    }
+  ]
+}
