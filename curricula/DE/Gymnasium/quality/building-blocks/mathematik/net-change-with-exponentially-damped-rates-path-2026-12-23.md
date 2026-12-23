@@ -15,3 +15,5 @@ Must fix: none.
 Should improve: none.
 
 Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Same edition of the block; only the prior-knowledge goal with the f'' and f''' criteria for extrema and inflection points is now in TeX. Each derivative order and inequality agrees with the old line, so the damped-rate path is unaffected.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only change is the reworded prior goal on shifting graphs, now stated for g(x)=f(x-c)+d; it names the same x- and y-shifts as the removed line. The damped-rate balances use a shifted linear factor at most, which that goal still secures, and the path record's statements about k=1/12 and the 10.5 mg comparison are unaffected.

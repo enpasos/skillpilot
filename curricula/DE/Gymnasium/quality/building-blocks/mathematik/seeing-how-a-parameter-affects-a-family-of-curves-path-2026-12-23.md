@@ -12,3 +12,5 @@ Closing task:
 Must fix: none.
 Should improve:
 - Optional: a wrong shift sign in D costs only half a point.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only change is the reworded prior goal on shifting graphs, now stated for g(x)=f(x-c)+d; it names the same x- and y-shifts as the removed line. The closing task on parameter effects, including the shifted periodic g in part D, loses nothing, and no path sentence changes.

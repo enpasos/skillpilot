@@ -16,3 +16,5 @@ Must fix: none.
 Should improve: none.
 
 Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The prior goal on sufficient criteria for extrema and inflection points is retypeset only. No statement about f″ or f‴ was removed or reworded, so the antiderivative path holds.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. One prior goal left (derivatives of e^x and a^x). The antiderivative of e^{ax+b} in lesson 1 and closing B and D needs only (e^x)'=e^x and the chain rule, both still in the prior knowledge (natural exponential function goals) and shown again by the check (G(mx+d)/m)'=g(mx+d); no general base a^x occurs.

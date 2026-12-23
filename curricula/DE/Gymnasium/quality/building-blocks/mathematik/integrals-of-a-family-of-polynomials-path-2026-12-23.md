@@ -12,3 +12,5 @@ Closing task:
 Must fix: none.
 
 Should improve: none.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only change is the reworded prior goal on shifting graphs, now stated for g(x)=f(x-c)+d; it names the same x- and y-shifts as the removed line. Integrals of the polynomial family with moving limits and normalised antiderivative do not rest on the old wording, so the path record holds.

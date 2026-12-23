@@ -10,3 +10,5 @@ Closing task:
 - D: goals 1 and 2; transfer: recover the parameter from height and type.
 Must fix: none.
 Should improve: none.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only change is the reworded prior goal on shifting graphs, now stated for g(x)=f(x-c)+d; it names the same x- and y-shifts as the removed line. Finding parameters from zeros and classifying extrema by sign change does not use anything that was removed.
