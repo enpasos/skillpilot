@@ -13,3 +13,5 @@ Must fix: none.
 
 Should improve:
 1. The single lesson is dense for chat; the coach should take it in several steps.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The file lists no changed picture, passage or prior-knowledge line, and the edition named in all three records (53728f88...) is the new contentSha256, which the full packet also carries. There is therefore no difference that could affect the trapping argument or closing tasks A to D.

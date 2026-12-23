@@ -10,3 +10,5 @@ Closing task:
 - D: goal 2; transfer: testing a wrong sign rule.
 Must fix: none.
 Should improve: none.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The three trigonometry and similarity goals left (43 to 40). Lesson 2, the exercise and closing D use only the non-obtuse angle via cos(α)=|u·v|/(|u||v|) and arccos, which the course goals on defining the scalar product and computing angles still secure; no right-triangle ratio or similarity argument appears.

@@ -16,3 +16,5 @@ Must fix: none.
 Should improve: none.
 
 Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Same edition; only the prior goal on extremum and inflection conditions changed typography. The criteria the lesson on peak time and height relies on are identical, so the path record still holds.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only difference in prior knowledge is that the sine and cosine goal and its lesson now also name the period 2π; a word diff shows pure additions. The choice of a function family for the flash of light (parabola, peak time 2/k, baseline) is unaffected by the added sentences.

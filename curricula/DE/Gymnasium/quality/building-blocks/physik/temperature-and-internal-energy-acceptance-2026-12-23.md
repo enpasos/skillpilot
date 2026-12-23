@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:86c1d2385f9aa5a115f6fcbb64db2a6eb9992323936a23c7c7a1be5e64270488
+Edition: sha256:da6453943ad13b2590a077818479b3db09742bacffbe61974438b7f48f53da1a
 
 Remaining must fix: none.
 
@@ -12,3 +12,5 @@ Omission scripts:
 Fair pass: a learner with the ideas right passes despite arithmetic or unit slips, which cost at most 0.5 per step, and other valid methods count.
 
 Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:88519c2e2679ea3680982a244d9dbee578d96ec537df9974f7d5232202b2d0db with this one. Lesson 2 was only split into paragraphs; rubric D's core now holds the 1:2 rms ratio from equal mean kinetic energy, the single faster heavy atom and the misconceptions, with the justification as detail, so the last reader's point is solved in DE, EN and the indispensable performance (omitting D gives 9 of 12, below 10). Checked task and solution D in the full packets and the two picture descriptions against goals and lessons; recomputed 1325 m/s (He, 280 K), 558 m/s (Ne, 252 K) and 260 K.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:86c1d2385f9aa5a115f6fcbb64db2a6eb9992323936a23c7c7a1be5e64270488 with this one. The heat-energy goal now states that internal energy is stored while heat is transferred because of a temperature difference. Lesson 1 teaches exactly this contrast (ice in a warmer dish, pot against cup) in DE and EN, the spoon exercise applies it, and closing A scores that doubling the counted gas is no heat flow.

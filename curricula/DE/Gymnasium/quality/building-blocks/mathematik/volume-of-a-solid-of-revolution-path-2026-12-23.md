@@ -14,3 +14,7 @@ Closing task:
 Must fix: none.
 Should improve:
 - Rubric A weights the integral derivation with only 0,5 point.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The block is unchanged; only the text 'Ableitungen von e^x und a^x verwenden' left the prior knowledge. A search of lessons, exercises, closing task and solutions in DE and EN found no e^x, a^x, logarithm or their derivatives, so the disc, washer, modelling and formula parts do not need it.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only difference in prior knowledge is that the sine and cosine goal and its lesson now also name the period 2π; a word diff shows pure additions. The disc, washer, modelling and volume-formula path of this block loses no prior statement.

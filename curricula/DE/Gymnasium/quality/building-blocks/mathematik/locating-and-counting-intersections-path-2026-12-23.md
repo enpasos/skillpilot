@@ -17,3 +17,5 @@ Should improve:
 - Goal 1: justify the rising and falling of d by the sign of d'. (solved)
 
 Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:3fc22c508d097d0d251e381c597de11a02bf4c16bc97526d5d5a8925aa6334bd with this one. Lesson 1 now justifies the rise and fall of d(x)=x³−3x+2 by the sign of d′=3x²−3 in both languages; d(−3)=−16, d(−1)=4, d(−2)=0, d(1)=0 and the common slope 3 recompute. The only prior-knowledge change is the removed angle-convention paragraph, which this block does not use.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Block unchanged; the only prior change against the lesen-16 packet is the reworded intersection-angle goal. Counting, bisection and the intermediate value argument of this block do not use angles, so the path holds.

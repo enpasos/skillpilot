@@ -11,3 +11,7 @@ Closing task:
 - E: goal 2; transfer: hidden interval, −16 ≤ p < 0 or p ≤ −81.
 Must fix: none.
 Should improve: none.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only change is the reworded prior goal on shifting graphs, now stated for g(x)=f(x-c)+d; it names the same x- and y-shifts as the removed line. The symmetry, zero, extremum and parameter-range analysis of the families does not depend on the changed wording.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only difference in prior knowledge is that the sine and cosine goal and its lesson now also name the period 2π; a word diff shows pure additions. The analysis of polynomial families with even powers and the solution counting of closing parts D and E lose no prior statement.
