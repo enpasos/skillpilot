@@ -275,20 +275,23 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
 // points with the flow and each Rückgriff is drawn against it.
 const read = async (path: string) => JSON.parse(await readFile(fileURLToPath(new URL(`../../curricula/DE/Gymnasium/${path}`, import.meta.url)), 'utf8'))
 const source = prepareLandscapeEntries(await Promise.all(['MATHEMATIK', 'PHYSIK'].map(subject => read(`canonical/DE_DEU_S_GYM_CANONICAL_${subject}.de.json`))))
-const views = [await read('composition-views/mathematik/de-by-gk.view.json'), await read('composition-views/physik/de-by-gk.view.json')]
-// The Cockpit's learner tree: after the rule that a task belongs to the unit of what it examines (3 December 2026).
-const projected = applyTaskUnitPlacement(views.reduce<LandscapeEntry[]>((entries, view) => applyCompositionViewProjection(entries, view), source)
-  .map(entry => normalizeLearnerProjectedEntries([entry])[0] ?? entry), { canonicalGoals: source.flatMap(entry => entry.goals) })
-const goalIndexAll = new Map(projected.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
-const { childrenByParent: visibleChildrenByParent } = collapseLearnerSubjectRoots(goalIndexAll, buildDirectChildrenMap(goalIndexAll))
-const rootGoals = [...goalIndexAll.values()].filter(goal => goal.tags?.includes('root'))
-const visibleGoalIds = new Set<string>()
-const visit = (id: string) => { if (visibleGoalIds.has(id)) return; visibleGoalIds.add(id); (visibleChildrenByParent.get(id) ?? []).forEach(visit) }
-rootGoals.forEach(goal => visit(goal.id))
-const tree = { rootGoals, goalIndexAll, canonicalGoalIndexAll: new Map(source.flatMap(entry => entry.goals).map(goal => [goal.id, goal])),
-  visibleGoalIds, visibleChildrenByParent }
-const preview = deriveLearnerUnitMapPreview(tree, 2)
-const map = buildLearnerUnitMapProjection({ ...tree, units: preview.units, after: preview.after })
+async function realMap(...files: string[]) {
+  const views = await Promise.all(files.map(file => read(`composition-views/${file}.view.json`)))
+  // The Cockpit's learner tree: after the rule that a task belongs to the unit of what it examines (3 December 2026).
+  const projected = applyTaskUnitPlacement(views.reduce<LandscapeEntry[]>((entries, view) => applyCompositionViewProjection(entries, view), source)
+    .map(entry => normalizeLearnerProjectedEntries([entry])[0] ?? entry), { canonicalGoals: source.flatMap(entry => entry.goals) })
+  const goalIndexAll = new Map(projected.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
+  const { childrenByParent: visibleChildrenByParent } = collapseLearnerSubjectRoots(goalIndexAll, buildDirectChildrenMap(goalIndexAll))
+  const rootGoals = [...goalIndexAll.values()].filter(goal => goal.tags?.includes('root'))
+  const visibleGoalIds = new Set<string>()
+  const visit = (id: string) => { if (visibleGoalIds.has(id)) return; visibleGoalIds.add(id); (visibleChildrenByParent.get(id) ?? []).forEach(visit) }
+  rootGoals.forEach(goal => visit(goal.id))
+  const tree = { rootGoals, goalIndexAll, canonicalGoalIndexAll: new Map(source.flatMap(entry => entry.goals).map(goal => [goal.id, goal])),
+    visibleGoalIds, visibleChildrenByParent }
+  const preview = deriveLearnerUnitMapPreview(tree, 2)
+  return buildLearnerUnitMapProjection({ ...tree, units: preview.units, after: preview.after })
+}
+const map = await realMap('mathematik/de-by-gk', 'physik/de-by-gk')
 const stage = map.unitEntryIds.sek1
 const relations = map.scopeRelations?.[stage] ?? []
 assert(relations.some(relation => relation.unitOrder === 'declared'),
@@ -300,25 +303,30 @@ for (const relation of relations) {
   if (relation.backward) assert.equal(real.edges.find(edge => edge.id === `sibling:${relation.source}->${relation.target}`)?.reversed, true)
 }
 
-// The same board is too long for one row: wrapped, it reads row by row, and every box and arrow stays.
-const wrapped = await computeLearningScopeLayout(elk, map, stage, 'RIGHT')
-assert.equal(real.wrappable, true)
+// The Sekundarstufe I board of the course without a Land is too long for one row: wrapped, it reads row by row, and every box and arrow stays.
+const longMap = await realMap('mathematik/de-de-lk', 'physik/de-de-gym-physics-lk')
+const longStage = longMap.unitEntryIds.sek1
+const longRelations = longMap.scopeRelations?.[longStage] ?? []
+assert(longRelations.some(relation => relation.unitOrder === 'declared'))
+const oneRow = await computeLearningScopeLayout(elk, longMap, longStage, 'RIGHT', { wrap: false })
+const wrapped = await computeLearningScopeLayout(elk, longMap, longStage, 'RIGHT')
+assert.equal(oneRow.wrappable, true)
 assert.equal(wrapped.wrappable, true)
-assert(wrapped.width < real.width, 'a wrapped board is narrower than one row')
-assert.deepEqual(Object.keys(wrapped.positions).sort(), Object.keys(real.positions).sort())
-assert.deepEqual(wrapped.edges.map(edge => edge.id).sort(), real.edges.map(edge => edge.id).sort())
-for (const relation of relations.filter(({ unitOrder }) => unitOrder === 'declared')) {
+assert(wrapped.width < oneRow.width, 'a wrapped board is narrower than one row')
+assert.deepEqual(Object.keys(wrapped.positions).sort(), Object.keys(oneRow.positions).sort())
+assert.deepEqual(wrapped.edges.map(edge => edge.id).sort(), oneRow.edges.map(edge => edge.id).sort())
+for (const relation of longRelations.filter(({ unitOrder }) => unitOrder === 'declared')) {
   const from = wrapped.positions[relation.source], to = wrapped.positions[relation.target]
-  assert(from.x < to.x || from.y < to.y, `${map.entries[relation.target].title}: a declared order reads to the right or in a lower row`)
+  assert(from.x < to.x || from.y < to.y, `${longMap.entries[relation.target].title}: a declared order reads to the right or in a lower row`)
 }
 // Where ELK cannot wrap a board (it can fail on partitioned layers), the board keeps one row and offers no wrapping.
 {
   const failingWrap = { ...elk, layout: (graph: Parameters<typeof elk.layout>[0]) => graph.layoutOptions?.['elk.layered.wrapping.strategy']
     ? Promise.reject(new TypeError('wrapping failed')) : elk.layout(graph) } as typeof elk
-  const fallback = await computeLearningScopeLayout(failingWrap, map, stage, 'RIGHT')
+  const fallback = await computeLearningScopeLayout(failingWrap, longMap, longStage, 'RIGHT')
   assert.equal(fallback.wrappable, undefined, 'a board that cannot be wrapped offers no wrapping')
-  assert.equal(fallback.width, real.width, 'it keeps one row')
-  assert.deepEqual(fallback.edges.map(edge => edge.id).sort(), real.edges.map(edge => edge.id).sort())
+  assert.equal(fallback.width, oneRow.width, 'it keeps one row')
+  assert.deepEqual(fallback.edges.map(edge => edge.id).sort(), oneRow.edges.map(edge => edge.id).sort())
 }
 
 // On a phone every board is one column in learning order, whatever its size.

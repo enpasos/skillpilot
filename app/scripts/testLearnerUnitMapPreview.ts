@@ -205,6 +205,48 @@ for (const profile of ['gk', 'lk']) {
   }
 }
 const stageKeys = PROVISIONAL_STAGE_PLAN_UNITS.map(stage => stage.key)
+// A folder that only orders the course in time stands once on the map (Product Owner, 19 December 2026).
+const periodCases: [string, string, string, Record<string, string[]>, Record<string, string[]>?][] = [
+  ['no Land, GK', 'de-de-gk', 'de-de-gym-physics-gk', {
+    sek1: [5, 6, 7, 8, 9, 10].map(year => `Klasse ${year}`),
+    sek2: ['E1 · Einführungsphase', 'E2 · Einführungsphase', 'Halbjahr Q1', 'Halbjahr Q2', 'Halbjahr Q3', 'Q4 · Wiederholung und Abitur'] },
+  { sek2: ['E1 · Introductory phase', 'E2 · Introductory phase', 'Semester Q1', 'Semester Q2', 'Semester Q3', 'Q4 · Revision and Abitur'] }],
+  ['no Land, upper stage LK', 'de-de-sekii-lk', 'de-de-gym-sekii-physics-lk', {
+    sek2: ['E1 · Einführungsphase', 'E2 · Einführungsphase', 'Halbjahr Q1', 'Halbjahr Q2', 'Halbjahr Q3', 'Q4 · Wiederholung und Abitur',
+      'Erweiterungen ohne festes Halbjahr'] }],
+  ['BY', 'de-by-gk', 'de-by-gk', { sek1: [8, 9, 10].map(year => `Jahrgangsstufe ${year}`), sek2: [11, 12, 13].map(year => `Jahrgangsstufe ${year}`) }],
+  ['NW', 'de-nw-gk', 'de-nw-gk', { sek2: ['Einführungsphase', 'Qualifikationsphase'] }],
+  ['BW', 'de-bw-gk', 'de-bw-gk', { sek1: ['Jahrgangsstufen 7/8', 'Jahrgangsstufen 9/10'], sek2: ['Qualifikationsphase'] }],
+  ['MV', 'de-mv-gk', 'de-mv-gk', { sek1: [7, 8, 9].map(year => `Jahrgangsstufe ${year}`), sek2: ['Einführungsphase', 'Qualifikationsphase'] }],
+  // Physics in Bremen has one folder up to the end of year 8, which is not year 8.
+  ['HB', 'de-hb-gk', 'de-hb-gk', { sek1: ['Jahrgangsstufe 9'], sek2: ['Einführungsphase', 'Qualifikationsphase', 'Abiturprüfung'] }],
+  ['SL', 'de-sl-gk', 'de-sl-gk', { sek1: [7, 8, 9, 10].map(year => `Jahrgangsstufe ${year}`), sek2: ['Einführungsphase', 'Qualifikationsphase'] }],
+  // Physics plans double years here, Mathematics single ones: folders of different length stay apart.
+  ['BB', 'de-bb-gk', 'de-bb-gk', { sek1: [], sek2: ['Abiturprüfung'] }],
+]
+for (const [name, mathView, physicsView, shared, english] of periodCases) {
+  const real = learnerTree(canonical, [await read(`composition-views/mathematik/${mathView}.view.json`), await read(`composition-views/physik/${physicsView}.view.json`)])
+  for (const [language, expected] of [['de', shared], ['en', english ?? {}]] as const) {
+    const preview = deriveLearnerUnitMapPreview({ ...real, language })
+    const map = buildLearnerUnitMapProjection({ ...real, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+    const bad = map.findings.filter(finding => ['contradictoryAfter', 'afterNotSiblings', 'unitInTwoPlaces', 'nestedUnitKey', 'unknownUnit'].includes(finding.kind))
+    assert.deepEqual(bad, [], `${name}: shared periods contradict no order`)
+    for (const [stage, titles] of Object.entries(expected)) {
+      const folders = map.entries[`__unit__:${stage}`].children!.filter(id => map.entries[id].kind === 'unit').map(id => map.entries[id])
+      const both = folders.filter(entry => entry.subjects?.length === 2)
+      assert.deepEqual(both.map(entry => entry.title), titles, `${name} ${stage} (${language}): folders of both subjects`)
+      assert.equal(new Set(folders.map(entry => entry.title)).size, folders.length, `${name} ${stage}: no folder stands twice`)
+    }
+    if (name !== 'no Land, GK' || language !== 'de') continue
+    const [e1, e2] = ['E1', 'E2'].map(phase => map.unitEntryIds[`sek2:period:${phase}`])
+    assert.equal(map.scopeRelations?.['__unit__:sek2']?.filter(relation => relation.source === e1 && relation.target === e2).length, 1)
+    for (const subject of [math, physics]) {
+      const alone = filterLearnerUnitMapToSubjects(map, new Set([subject]))
+      assert.deepEqual(alone.entries[e1].subjects, [subject], 'the same folder stays when the learner hides the other subject')
+      assert(alone.entries[e1].children!.length < map.entries[e1].children!.length)
+    }
+  }
+}
 for (const [land, mathView, physicsView] of [['BY', 'de-by-gk', 'de-by-gk'], ['HE', 'de-he-gk-g9', 'de-he-gk']]) {
   const real = learnerTree(canonical, [await read(`composition-views/mathematik/${mathView}.view.json`), await read(`composition-views/physik/${physicsView}.view.json`)])
   const deepest = deriveLearnerUnitMapPreview(real).maxStep

@@ -294,6 +294,13 @@ function checkReceipt(root: string, catalog: SkillLandscape[], graph: UnitGraph,
  * A requirement without an arrow of its own holds when the drawn forward arrows of the lowest board holding both
  * goals lead from the node of the one to the node of the other. Returns that board and its two nodes.
  */
+/** Whether a node of the map is the folder of this view section. Two subjects share one folder per period
+ * (Product Owner, 19 December 2026); each section then leads to it as an alias. */
+function inFolder(map: ReturnType<typeof earlyMap>['map'], id: string, section: string) {
+  return id === section || id.endsWith(':' + section) || Object.entries(map.entryPaths ?? {})
+    .some(([alias, path]) => alias.endsWith(':' + section) && !map.entries[alias] && path.at(-2) === id)
+}
+
 function impliedForward(map: ReturnType<typeof earlyMap>['map'], trail: Map<string, string[]>, need: string, goal: string) {
   if (!trail.has(need) || !trail.has(goal)) return undefined
   const up = [...trail.get(need)!, need]
@@ -301,8 +308,12 @@ function impliedForward(map: ReturnType<typeof earlyMap>['map'], trail: Map<stri
   let depth = 0
   while (depth < up.length && depth < down.length && up[depth] === down[depth]) depth++
   const [board, from, to] = [up[depth - 1], up[depth], down[depth]]
-  if (board === undefined || from === undefined || to === undefined || !map.entries[board]?.boardOrder) return undefined
-  const forward = getLearningScopeRelations(map, board).filter(edge => !edge.backward)
+  if (board === undefined || from === undefined || to === undefined) return undefined
+  // Folders shared by both subjects can show a demand against the calendar of a Land. Such a board
+  // has no reduced order, but its declared steps still lead from the earlier to the later year.
+  const relations = getLearningScopeRelations(map, board)
+  if (!map.entries[board]?.boardOrder && !relations.some(edge => edge.backward)) return undefined
+  const forward = relations.filter(edge => !edge.backward)
   const reached = new Set([from])
   for (let grown = true; grown;) {
     grown = false
@@ -720,7 +731,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       }
     }
     const order = [...trail.keys()]
-    const under = (id: string, unit: string) => assert(trail.get(id)?.some(p => p.endsWith(':' + unit)), viewId + ':' + id)
+    const under = (id: string, unit: string) => assert(trail.get(id)?.some(p => inFolder(map, p, unit)), viewId + ':' + id)
     const route = [diagram.id, ...early, ...(later ? [cart.id, uniform.id, uniformExam.id, area.id, areaExam.id] : [])]
     for (const [i, id] of route.entries()) {
       regular(id)
@@ -790,7 +801,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       const context = [m.viewId, p.viewId, need, goal].join('|')
       if (!match.length) {
         const implied = impliedForward(map, trail, need, goal)
-        const named = (id: string, name: string) => id === name || id.endsWith(':' + name)
+        const named = (id: string, name: string) => inFolder(map, id, name)
         assert(implied && implied.board === board && named(implied.source, source) && named(implied.target, target), context)
         return
       }
@@ -798,22 +809,22 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       const { id, edge, f } = match[0]
       assert(!f.inherited && !f.unresolved && !edge.backward, context)
       assert.equal(id, board, context)
-      assert(source === need ? edge.source === need : edge.source.endsWith(':' + source), context)
-      assert(edge.target.endsWith(':' + target), context)
+      assert(source === need ? edge.source === need : inFolder(map, edge.source, source), context)
+      assert(inFolder(map, edge.target, target), context)
     }
-    return { regular, check, seeds, trail }
+    return { regular, check, seeds, trail, map }
   }
   const partners = single.filter(v => v.scope.jurisdiction === 'DE-SL' && v.scope.courseProfile)
   assert.equal(partners.length * paired.length, 4)
   for (const m of paired) for (const p of partners) {
-    const { regular, check, trail } = bridges(m, p)
+    const { regular, check, trail, map } = bridges(m, p)
     regular(functionValues)
     regular(accel.id)
     regular(laws.id)
     for (const [from, to, year] of [[figureArea, accel.id, 'j5-6'], [termValue, laws.id, 'j7']]) {
       regular(from)
-      assert(trail.get(from)?.some(id => id.endsWith(':math-layout-seki-' + year)), m.viewId)
-      assert(trail.get(to)?.some(id => id.endsWith(':physics-sl-unit-e')), p.viewId)
+      assert(trail.get(from)?.some(id => inFolder(map, id, 'math-layout-seki-' + year)), m.viewId)
+      assert(trail.get(to)?.some(id => inFolder(map, id, 'physics-sl-unit-e')), p.viewId)
       check(from, to, '__learner_goal_map_root__', 'sek1', 'sek2')
     }
   }
@@ -833,13 +844,13 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     const lower = m.scope.stage === 'SekI'
     assert.equal(partners.length, lower ? 1 : 2)
     for (const p of partners) {
-      const { regular, check, seeds, trail } = bridges(m, p)
+      const { regular, check, seeds, trail, map } = bridges(m, p)
       regular(axes)
       regular(axesExam.id)
       // The authored exam remains in 7/8. The learner map places this single-skill
       // assessment with its goal in 5/6. It is not a prerequisite of the cart.
       const axesPath = trail.get(axes)!
-      assert(axesPath.some(id => id.endsWith(':math-layout-seki-j5-6')), m.viewId)
+      assert(axesPath.some(id => inFolder(map, id, 'math-layout-seki-j5-6')), m.viewId)
       assert.deepEqual(trail.get(axesExam.id), axesPath, m.viewId)
       regular(measure.id)
       for (const target of [diagram.id, find('13b338eb').id]) {
@@ -850,7 +861,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       check(termValue, laws.id, '__unit__:sek1', 'math-layout-seki-j7-8', 'physics-st-unit-j9')
       if (lower) {
         assert(!seeds.has(functionValues) && !trail.has(functionValues))
-        check(mean.id, accel.id, 'composition:' + p.viewId + ':structure:physics-st-unit-j9',
+        check(mean.id, accel.id, trail.get(accel.id)!.find(id => inFolder(map, id, 'physics-st-unit-j9'))!,
           mean.id, 'physics-st-j9-topic-c3f9e8323c3a')
       } else regular(functionValues)
     }
@@ -878,17 +889,26 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         for (const id of [axes, axesExam.id, diagram.id]) regular(id)
         if (land === 'sn' || level !== 'seki') regular(measure.id)
         assert.deepEqual(trail.get(axesExam.id), trail.get(axes), m.viewId)
+        if (land === 'nw') {
+          // Both subjects teach this in the one folder for years 5/6, so the arrow runs inside it.
+          for (const [id, section] of [[axes, 'math-layout-seki-' + mathYear], [diagram.id, 'physics-nw-unit-' + physicsYear]]) {
+            assert(trail.get(id)?.some(part => inFolder(map, part, section)), m.viewId)
+          }
+          assert(!getLearningScopeRelations(map, trail.get(axes)![2]).some(e => e.backward && e.provenance.some(r =>
+            r.requiredGoalId === axes && r.dependentGoalId === diagram.id)), p.viewId)
+          continue
+        }
         const arrows = getLearningScopeRelations(map, '__unit__:sek1').filter(e =>
           e.provenance.some(r => r.requiredGoalId === axes && r.dependentGoalId === diagram.id))
         const implied = arrows.length ? undefined : impliedForward(map, trail, axes, diagram.id)
         const arrow = arrows.length === 1 ? arrows[0] : implied
         assert(arrow && (implied === undefined || implied.board === '__unit__:sek1'), m.viewId)
-        assert(arrow.source.endsWith(':math-layout-seki-' + mathYear), m.viewId)
-        assert(arrow.target.endsWith(':physics-' + land + '-unit-' + physicsYear), p.viewId)
+        assert(inFolder(map, arrow.source, 'math-layout-seki-' + mathYear), m.viewId)
+        assert(inFolder(map, arrow.target, 'physics-' + land + '-unit-' + physicsYear), p.viewId)
         assert(!arrow.backward, p.viewId)
         if (land === 'sn' && level !== 'seki') {
           regular(functionValues)
-          assert(trail.get(functionValues)?.some(id => id.endsWith(':math-layout-seki-j8')), m.viewId)
+          assert(trail.get(functionValues)?.some(id => inFolder(map, id, 'math-layout-seki-j8')), m.viewId)
           for (const [from, to, year] of [[figureArea, accel.id, 'j5'], [termValue, laws.id, 'j7']]) {
             regular(from)
             regular(to)
@@ -897,8 +917,8 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
             const implied = demand.length ? undefined : impliedForward(map, trail, from, to)
             const link = demand.length === 1 ? demand[0] : implied
             assert(link && (implied === undefined || implied.board === '__unit__:sek1'), p.viewId)
-            assert(link.source.endsWith(':math-layout-seki-' + year), m.viewId)
-            assert(link.target.endsWith(':physics-sn-unit-j9'), p.viewId)
+            assert(inFolder(map, link.source, 'math-layout-seki-' + year), m.viewId)
+            assert(inFolder(map, link.target, 'physics-sn-unit-j9'), p.viewId)
             assert(!link.backward, p.viewId)
           }
         }
@@ -1041,12 +1061,12 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
           for (const [goal, year] of [[diagram.id, '7'], [find('13b338eb').id, '7'],
             [find('da26294f').id, '8'], [find('d3c153b9').id, '8']]) {
             regular(goal)
-            assert(trail.get(goal)?.some(k => k.endsWith(':physics-j' + year)), label)
+            assert(trail.get(goal)?.some(k => inFolder(map, k, 'physics-j' + year)), label)
             assert(positions.get(goal)! < positions.get(cart.id)!, label)
           }
           for (const year of [7, 8]) {
-            assert(edges.some(e => e.unitOrder === 'declared' && e.source.endsWith(':physics-j' + (year - 1))
-              && e.target.endsWith(':physics-j' + year)), label)
+            assert(edges.some(e => e.unitOrder === 'declared' && inFolder(map, e.source, 'physics-j' + (year - 1))
+              && inFolder(map, e.target, 'physics-j' + year)), label)
           }
         }
         checkResources(view.viewId, reading, cart.id, unit.id, [measure.id, uniform.id, area.id])
@@ -1297,7 +1317,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         for (const [id, year] of [[mapping, 'j6'], [figureArea, 'j6'], [termValue, 'j7'], [concept, 'j8']]) {
           if (fullCourse) regular(id)
           else assert(!seeds.has(id), context)
-          assert(trail.get(id)?.some(part => part.endsWith(':' + (fullCourse ? year : 'math-e1'))), context + ': ' + id)
+          assert(trail.get(id)?.some(part => inFolder(map, part, (fullCourse ? year : 'math-e1'))), context + ': ' + id)
         }
       }
       if (activeExtensions.length) {
@@ -1306,7 +1326,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         if (fullCourse) regular(rational)
         else assert(!seeds.has(rational), context)
         const family = fullCourse ? 'math-layout-seki-' : 'math-acquisition-seki-'
-        assert(trail.get(rational)?.some(s => s.endsWith(':' + family + year)), context)
+        assert(trail.get(rational)?.some(s => inFolder(map, s, family + year)), context)
         const edge = edges.filter(e => e.provenance.some(f => f.requiredGoalId === rational
           && f.dependentGoalId === rounding.id && !f.inherited && !f.unresolved))
         assert.equal(edge.length, 1, context)
@@ -1320,7 +1340,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
           // The year 7 board reduces the direct year 6 → year 8 requirement.
           const years = getLearningScopeRelations(map, '__unit__:sek1')
           for (const [before, after] of [['j6', 'j7'], ['j7', 'j8']]) {
-            assert(years.some(e => e.source.endsWith(':' + before) && e.target.endsWith(':' + after)
+            assert(years.some(e => inFolder(map, e.source, before) && inFolder(map, e.target, after)
               && e.unitOrder === 'declared' && !e.backward), context)
           }
           assert.equal(links.length, 0, context)
@@ -1335,12 +1355,14 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
           const start = earlier ? 'math-layout-seki-' : 'math-acquisition-seki-'
           if (land !== 'de') assert(trail.get(from)?.some(id => id.includes(':' + start)), context)
           if (land === 'de' && !fullCourse) {
-            assert(link.source.endsWith(':math-e1') && link.target.endsWith(':physics-e1'), context)
+            // One folder E1 for both subjects: the arrow runs inside it.
+            assert(trail.get(from)?.some(part => inFolder(map, part, 'math-e1'))
+              && trail.get(to)?.some(part => inFolder(map, part, 'physics-e1')), context)
           } else if (split) {
             const year = from === figureArea ? (land === 'by' ? 'j5' : 'j5-6') : (land === 'by' ? 'j7' : 'j7-8')
             const modelYear = land === 'by' ? 'physics-by-year-10' : 'physics-bw-unit-j9-10'
-            assert(link.source.endsWith(':' + start + year), context)
-            assert(link.target.endsWith(':' + modelYear), context)
+            assert(inFolder(map, link.source, start + year), context)
+            assert(inFolder(map, link.target, modelYear), context)
           } else {
             assert(link.source.endsWith(':sek1') && link.target === '__unit__:sek2', context)
           }
@@ -1364,8 +1386,8 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         de: fullCourse ? 'j8' : 'math-e1', by: 'math-layout-seki-j8', bw: 'math-layout-seki-j7-8',
       }
       const model = models[land] ?? 'math-layout-sekii-e'
-      assert(trail.get(axes)?.some(section => section.endsWith(':' + year)), context + ': ' + trail.get(axes))
-      assert(trail.get(functionValues)?.some(section => section.endsWith(':' + model)), context + ': ' + trail.get(functionValues))
+      assert(trail.get(axes)?.some(section => inFolder(map, section, year)), context + ': ' + trail.get(axes))
+      assert(trail.get(functionValues)?.some(section => inFolder(map, section, model)), context + ': ' + trail.get(functionValues))
     }
     return upper.configurations.map(c => c.label)
   }

@@ -114,6 +114,9 @@ groups blocks. This rule holds for every subject and course.
   with the same start and end on the selected timeline. A full year and its
   first semester remain distinct. Preserve each subject's section IDs,
   learning order, plan bindings and results.
+  Built on 23 December 2026 for every Land and the courses without a Land
+  (`sharedPeriodSections.ts`; Hesse keeps its earlier records). A demand of
+  one subject against the calendar of the other shows as a backward arrow.
 
 Apply the rule to new cuts and whenever an existing cut is revised. It is
 built in the Linear Algebra course and decided for all others. Existing
