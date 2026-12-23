@@ -1,0 +1,18 @@
+Verdict: confirmed (at or above)
+Edition: sha256:46090f674dda715fd65b42f92f58af2da94575123a4ca29cfb7f642e1c90a9b3
+
+Real tasks compared: basic level (gA), IQB pool: 2018 B AG/LA(A1) WTR a, b; 2021 B AG/LA(A1) WTR a, e; 2022 A AG/LA(A1) 1 a; 2025 B AG/LA(A1) WTR 1 a, b.
+
+Comparison:
+- Diagram from text or matrix (2018, 2021): direct. Part A first reconstructs the counter-flow from an unchanged stock.
+- Matching matrix and diagram, changed behaviour (2022, 2021 e): selection among given ones. Part E builds a matrix from a tally with unknown proportions; part B transfers it to a changed state order.
+- Next distribution and judging a claim (2018 b, 2025 b): comparable to part C.
+- Part D (stochastic check) and the matrix from a tally with a reasoned rejection of the prediction in E (again part of the core) exceed what these parts ask, without harder technique. No part is beyond the basic level; five parts are a manageable load.
+
+What real tasks demand beyond this:
+- Stationary distributions (2021 b, 2025 c) and meaning of higher powers (2018 f): GK goals 8d893e63 and 33c6e64c sit only in level L block ca710fe1, a course-cut gap.
+- Population models whose columns do not sum to 1 (2025 B): named in goal 2, not examined.
+- Range of possible next values (2021 c): touched by a3ab424b part A.
+
+Must fix: none.
+Should improve: give the basic course a place for the GK goals in ca710fe1; add one non-stochastic population example.

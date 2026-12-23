@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+      "de": {
+        "title": "Zwei Sorten in einer Schale",
+        "prompt": "In einer Schale liegen ständig $d$ weiße Steine. Vor dem ersten Spielzug liegen außerdem $a$ schwarze darin. Bei jedem Zug wird jeder schwarze Stein durch zwei schwarze ersetzt. Nach dem zweiten Zug sind es insgesamt $35$ Steine, nach dem dritten $59$. Bestimme die beiden Anfangsbestände. Die Spielleitung notiert zusätzlich den Zuwachs zwischen diesen beiden Zügen. Erkläre, ob das eine dritte unabhängige Angabe ist.",
+        "hint": "Welche Farbe trägt zum Unterschied der beiden Gesamtzahlen bei?",
+        "solution": "Die beiden Gesamtzahlen liefern\n\n$$\n\\begin{aligned}4a+d&=35\\\\8a+d&=59\\end{aligned}\n$$\n\nDer Unterschied ist $4a=24$, also $a=6$. Damit ist $d=11$. Die Schale enthält anfangs sechs schwarze und elf weiße Steine. Der Zuwachs folgt durch Subtraktion der beiden bekannten Gesamtzahlen und schränkt die Anfangsbestände nicht weiter ein.",
+        "evidenceCriteria": [
+          "Leite beide Anfangsbestände aus den angegebenen Spielzügen her.",
+          "Begründe anhand der beiden Gesamtzahlen, ob die Zusatzangabe unabhängig ist."
+        ]
+      },
+      "en": {
+        "title": "Two kinds of counters in a bowl",
+        "prompt": "A bowl always contains $d$ white counters. Before the first move it also contains $a$ black counters. On every move each black counter is replaced by two black ones. There are $35$ counters altogether after the second move and $59$ after the third. Find both starting counts. The referee also records the increase between those moves. Explain whether it gives a third independent piece of information.",
+        "hint": "Which colour accounts for the difference between the two totals?",
+        "solution": "The totals give\n\n$$\n\\begin{aligned}4a+d&=35\\\\8a+d&=59\\end{aligned}\n$$\n\nTheir difference gives $4a=24$, so $a=6$. It follows that $d=11$. The bowl starts with six black and eleven white counters. Subtracting the known totals already gives the increase, so it places no further constraint on the starting counts.",
+        "evidenceCriteria": [
+          "Derive both starting counts from the specified moves.",
+          "Use the two totals to explain whether the extra information is independent."
+        ]
+      }
+    },
+    {
+      "goalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+      "de": {
+        "title": "Eine Mulde im Querschnitt",
+        "prompt": "Eine längs aufgeschnittene Holzschale soll innen eine Parabel zeigen. Beide Achsen sind in Millimetern skaliert, die Höhe zählt nach oben. Der tiefste Punkt liegt bei $(13\\mid7)$. Vom tiefsten Punkt aus steigt die Innenfläche auf einem waagerechten Weg von sechs Millimetern nach rechts um neun Millimeter an. Bestimme das Modell und belege, dass es eine Mulde beschreibt. Welche Höhe gehört zur Stelle sieben Millimeter links vom tiefsten Punkt?",
+        "hint": "Der angegebene Anstieg ist ein Höhenunterschied. Welche Höhe hat sein Anfang?",
+        "solution": "Die Parabel hat die Form $p(x)=7+a(x-13)^2$. Der Anstieg liefert $36a=9$, also $a=1/4$. Das Quadrat ist nur bei $x=13$ null und sonst positiv. Damit ist die Höhe dort kleiner als an jeder anderen Stelle. Links im Abstand sieben ergibt sich $p(6)=7+49/4=77/4$ Millimeter.",
+        "evidenceCriteria": [
+          "Nutze den tiefsten Punkt und den Höhenunterschied, um den Term zu bestimmen.",
+          "Belege das Minimum und berechne die erfragte Höhe auf der linken Seite."
+        ]
+      },
+      "en": {
+        "title": "A hollow in cross section",
+        "prompt": "The inside of a wooden bowl should show a parabola in lengthwise cross section. Both axes are in millimetres and height increases upwards. The lowest point is $(13,7)$. Going six millimetres horizontally to the right of that point raises the surface by nine millimetres. Find the model and show that it describes a hollow. What is the height seven millimetres to the left of the lowest point?",
+        "hint": "The stated rise is a height difference. At what height does it start?",
+        "solution": "The parabola has the form $p(x)=7+a(x-13)^2$. The rise gives $36a=9$, so $a=1/4$. The square is zero only at $x=13$ and positive elsewhere. The height there is therefore less than at any other point. Seven millimetres to the left the height is $p(6)=7+49/4=77/4$ millimetres.",
+        "evidenceCriteria": [
+          "Use the lowest point and the rise to determine the expression.",
+          "Establish the minimum and calculate the height on the left."
+        ]
+      }
+    },
+    {
+      "goalId": "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+      "de": {
+        "title": "Wo wird ein Schriftzug am schnellsten breiter?",
+        "prompt": "Entlang eines Schriftzugs zählt $x$ waagerecht nach rechts, die Strichbreite $B$ senkrecht dazu, beides in Millimetern. Auf $0\\le x\\le7$ soll die Breite einem kubischen Polynom folgen. Sie beginnt mit einem Millimeter und ändert sich anfangs mit Steigung null. Bei $x=4$ soll die Breite am schnellsten zunehmen, um lokal $3/4$ Millimeter je Millimeter. Bestimme den Term. Prüfe, wie sich das Breiterwerden beiderseits dieser Stelle verändert.",
+        "hint": "Welche Ableitung beschreibt das Breiterwerden? Welche beschreibt die Änderung seiner Geschwindigkeit?",
+        "solution": "Die Anfangsdaten lassen $B(x)=1+ax^3+bx^2$ übrig. Für die Steigung und ihren Wechsel ergeben sich\n\n$$\n\\begin{aligned}48a+8b&=3/4\\\\24a+2b&=0\\end{aligned}\n$$\n\nMit $b=-12a$ folgt $a=-1/64$ und $b=3/16$. Die zweite Ableitung $B''(x)=3(4-x)/32$ ist links von vier positiv und rechts negativ. Daher nimmt die Steigung erst zu, dann ab. Sie ist dort im ganzen Abschnitt am größten. Die größte Breite liegt weiter rechts, denn $B'(x)=3x(8-x)/64$ bleibt bis zum rechten Rand positiv.",
+        "evidenceCriteria": [
+          "Übersetze Start, größte Zunahme und angegebene Steigung in Bedingungen und bestimme den Term.",
+          "Prüfe die Änderung der Steigung auf beiden Seiten im betrachteten Abschnitt."
+        ]
+      },
+      "en": {
+        "title": "Where does a pen stroke widen fastest?",
+        "prompt": "Along a pen stroke $x$ runs horizontally to the right. The width $B$ is measured at right angles to that direction, also in millimetres. On $0\\le x\\le7$ the width is to follow a cubic polynomial. It starts at one millimetre with zero slope. At $x=4$ it should be widening fastest, at a local rate of $3/4$ millimetres per millimetre. Find the expression. Check how the rate of widening changes on either side of this position.",
+        "hint": "Which derivative describes the rate of widening? Which describes the change in that rate?",
+        "solution": "The starting conditions leave $B(x)=1+ax^3+bx^2$. The slope and its change give\n\n$$\n\\begin{aligned}48a+8b&=3/4\\\\24a+2b&=0\\end{aligned}\n$$\n\nSubstitute $b=-12a$ to obtain $a=-1/64$ and $b=3/16$. The second derivative $B''(x)=3(4-x)/32$ is positive to the left of four and negative to its right. The slope increases and then decreases, making it greatest there over the full section. The greatest width comes farther right, since $B'(x)=3x(8-x)/64$ stays positive from just after the start to the right endpoint.",
+        "evidenceCriteria": [
+          "Translate the start, the location of fastest widening and the stated rate into conditions and recover the function.",
+          "Check the change in slope on both sides within the given interval."
+        ]
+      }
+    },
+    {
+      "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+      "de": {
+        "title": "Eine Naht in der Tischkante",
+        "prompt": "Auf dem Plan einer Tischkante läuft $x$ waagerecht nach rechts und die Höhe nach oben, beides in Zentimetern. Links von der Naht gilt $L(x)=23-x^2/18$. Rechts beginnt ein Stück mit $R(x)=a+b(x-9)+(x-9)^3/27$. Finde $a$ und $b$, damit sich die Stücke bei $x=9$ ohne Sprung und Knick treffen. Ein Tischler verlangt außerdem identische Kurvenstücke in der Nähe der Naht. Entscheide mit Begründung, ob das nötig ist.",
+        "hint": "Was legt die Tangente an der Naht fest?",
+        "solution": "An der Naht ist $L(9)=37/2$, also $a=37/2$. Aus $L'(x)=-x/9$ folgt die linke Steigung $-1$. Rechts hat der kubische Zusatz an der Naht Steigung null, also $b=-1$. Beide Stücke gehen durch denselben Punkt mit derselben Steigung und haben dort dieselbe Tangente. Das genügt, obwohl links ein quadratischer und rechts ein kubischer Term den weiteren Verlauf bestimmt.",
+        "evidenceCriteria": [
+          "Bestimme die beiden Parameter aus Höhe und Steigung am gemeinsamen Ort.",
+          "Entscheide über die Zusatzforderung mit einer Begründung zur Tangente."
+        ]
+      },
+      "en": {
+        "title": "A seam in the edge of a table",
+        "prompt": "On a drawing of a table edge, $x$ runs horizontally to the right and height increases upwards, both in centimetres. The left section follows $L(x)=23-x^2/18$. On the right a new section follows $R(x)=a+b(x-9)+(x-9)^3/27$. Find $a$ and $b$ so that the sections meet at $x=9$ without a jump or a kink. A carpenter also asks for identical curves in a neighbourhood of the seam. Explain whether this is necessary.",
+        "hint": "What determines the tangent at the seam?",
+        "solution": "At the seam $L(9)=37/2$, so $a=37/2$. From $L'(x)=-x/9$ the slope on the left is $-1$. The cubic term on the right contributes zero slope at the seam, so $b=-1$. Both sections pass through the same point with the same slope and therefore share a tangent there. This is sufficient even though a quadratic on one side and a cubic on the other determine the shape farther away.",
+        "evidenceCriteria": [
+          "Find both parameters from the height and slope at the common position.",
+          "Evaluate the additional demand using the tangent at the seam."
+        ]
+      }
+    },
+    {
+      "goalId": "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+      "de": {
+        "title": "Drei Pfeile und ein fehlender Eintrag",
+        "prompt": "Drei Verschiebungspfeile haben in der Reihenfolge der Raumachsen die Komponenten $(1,2,1)$, $(2,1,1)$ und $(1,1,2)$. Mit welchen reellen Faktoren ergeben sie zusammen $(11,10,15)$? Stelle die Koordinatengleichungen auf und zeige eine nachvollziehbare Stufenrechnung. Streiche danach die Angabe der dritten Zielkoordinate. Welche Faktoren sind jetzt möglich?",
+        "hint": "Setze die Komponenten der Pfeile spaltenweise ins Schema. Lass bei der zweiten Frage den letzten Faktor frei.",
+        "solution": "Mit den Faktoren $u,v,w$ gelten\n\n$$\n\\begin{aligned}u+2v+w&=11\\\\2u+v+w&=10\\\\u+v+2w&=15\\end{aligned}\n$$\n\nZiehe von Zeile zwei zweimal und von Zeile drei einmal die erste ab. Es bleiben $-3v-w=-12$ und $-v+w=4$. Dreimal die letzte Zeile minus die mittlere liefert $4w=24$. Rückwärts folgt $w=6$, $v=2$, $u=1$. Ohne die dritte Koordinate bleiben die erste Zeile und $3v+w=12$. Mit $w=t$ erhältst du $v=4-t/3$ und $u=3-t/3$ für jedes reelle $t$.",
+        "evidenceCriteria": [
+          "Ordne die Koordinaten richtig zu und leite die eindeutige Lösung durch Eliminieren her.",
+          "Beschreibe alle Möglichkeiten ohne die dritte Zielkoordinate durch einen freien Parameter."
+        ]
+      },
+      "en": {
+        "title": "Three arrows and a missing entry",
+        "prompt": "In coordinate order, three displacement vectors have components $(1,2,1)$, $(2,1,1)$ and $(1,1,2)$. Which real factors make their sum $(11,10,15)$? Set up the coordinate equations and show how you reduce them to echelon form. Then remove the third target coordinate. Which factors are now possible?",
+        "hint": "Enter the vector components as columns of the array. Leave the last factor free in the second question.",
+        "solution": "With factors $u,v,w$, the equations are\n\n$$\n\\begin{aligned}u+2v+w&=11\\\\2u+v+w&=10\\\\u+v+2w&=15\\end{aligned}\n$$\n\nSubtract twice the first row from the second and once from the third. The last two become $-3v-w=-12$ and $-v+w=4$. Three times the last row minus the middle one gives $4w=24$. Working back gives $w=6$, $v=2$, $u=1$. Without the third coordinate the first row and $3v+w=12$ remain. Choose $w=t$ to obtain $v=4-t/3$ and $u=3-t/3$ for every real $t$.",
+        "evidenceCriteria": [
+          "Match the coordinates and use elimination to derive the unique solution.",
+          "Describe all possibilities without the third target coordinate using a free parameter."
+        ]
+      }
+    },
+    {
+      "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+      "de": {
+        "title": "Zwei Seiten eines verschobenen Graphen",
+        "prompt": "Eine Funktion ist auf der ganzen Zahlengeraden durch $p(x)=5+(x+6)^3-7(x+6)$ gegeben. Prüfe, ob ihr Graph bei $x=-6$ zu einer senkrechten Geraden oder zu einem Punkt symmetrisch ist. Begründe die Symmetrie des Ableitungsgraphen durch die Wirkung der passenden Spiegelung auf die Steigung. Welche Steigung folgt bei $x=-8$ aus der bei $x=-4$?",
+        "hint": "Vergleiche bei gleichem Abstand die Höhen und die Richtungen der Steigungsdreiecke.",
+        "solution": "In der Mitte liegt die Höhe $5$. Bei Abstand $h$ lauten die Höhen $5+h^3-7h$ und $5-h^3+7h$. Ihre Summe ist immer $10$, sie sind nicht immer gleich. Der Graph ist zum Punkt $(-6\\mid5)$ symmetrisch. Bei der halben Drehung wechseln die beiden Schritte eines Steigungsdreiecks ihr Vorzeichen. So bleibt die Steigung gleich, und der Ableitungsgraph ist achsensymmetrisch zu $x=-6$. Aus $p'(x)=3(x+6)^2-7$ folgt $p'(-4)=5$, also auch $p'(-8)=5$.",
+        "evidenceCriteria": [
+          "Belege die Symmetrie des Ausgangsgraphen für beliebige Abstände und benenne seine Mitte.",
+          "Begründe die Symmetrie der Steigungen und bestimme den erfragten Wert."
+        ]
+      },
+      "en": {
+        "title": "Two sides of a shifted graph",
+        "prompt": "A function is defined on the real line by $p(x)=5+(x+6)^3-7(x+6)$. Determine whether its graph has symmetry about a vertical line or about a point at $x=-6$. Explain the symmetry of its derivative graph using the effect of the corresponding reflection or half-turn on slope. What slope at $x=-8$ can you infer from the slope at $x=-4$?",
+        "hint": "Compare the heights and the directions of the slope triangles at equal offsets.",
+        "solution": "The central height is $5$. At offset $h$ the heights are $5+h^3-7h$ and $5-h^3+7h$. They always sum to $10$ but are not always equal. The graph has half-turn symmetry about $(-6,5)$. A half-turn reverses both steps of a slope triangle. Their ratio stays the same, so the derivative graph has reflection symmetry about $x=-6$. From $p'(x)=3(x+6)^2-7$ we get $p'(-4)=5$ and therefore $p'(-8)=5$ as well.",
+        "evidenceCriteria": [
+          "Establish the original symmetry for arbitrary offsets and identify its centre.",
+          "Explain the symmetry of the slopes and determine the requested value."
+        ]
+      }
+    },
+    {
+      "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+      "de": {
+        "title": "Vom Weg zur Zahl der Stiche",
+        "prompt": "Eine Nähmaschine setzt im Modell vier Stiche je Zentimeter Naht. Die waagerechte Zeitachse zählt Sekunden, der bis dahin genähte Weg in Zentimetern steht senkrecht darüber. Der Weggraph verbindet geradlinig $(0\\mid0)$, $(6\\mid18)$ und $(14\\mid26)$. Gib an, wie du die Stichzahl aus der Zeit erhältst. Wie viele Stiche sind nach zehn Sekunden fertig, und wann ist der sechsundneunzigste Stich fertig? Betrachte nur Zeitpunkte mit vollständig ausgeführten Stichen.",
+        "hint": "Wie lang muss die Naht für eine vorgegebene Stichzahl sein?",
+        "solution": "Die innere Funktion $s(t)$ liefert die Nahtlänge zur Zeit, die äußere $N(s)=4s$ die Zahl der fertigen Stiche bei dieser Länge. Nach sechs Sekunden kommt pro Sekunde ein Zentimeter hinzu. Deshalb ist $s(10)=22$ und $N(s(10))=88$. Rückwärts braucht man für den sechsundneunzigsten Stich $96/4=24$ Zentimeter. Diese Länge wird nach $6+(24-18)=12$ Sekunden erreicht.",
+        "evidenceCriteria": [
+          "Erkläre die Reihenfolge der beiden Zuordnungen und ermittle die Stichzahl.",
+          "Ermittle die Zeit über die zum gefragten Stich gehörende Nahtlänge."
+        ]
+      },
+      "en": {
+        "title": "From distance to stitch count",
+        "prompt": "In a model a sewing machine makes four stitches per centimetre of seam. The horizontal axis shows time in seconds and the vertical axis shows the length sewn in centimetres. The distance graph connects $(0,0)$, $(6,18)$ and $(14,26)$ by straight segments. Explain how to find the stitch count from time. How many stitches have been completed after ten seconds, and when is stitch number ninety-six complete? Consider only times at which a whole stitch has been completed.",
+        "hint": "What length of seam does a given number of stitches require?",
+        "solution": "The inner function $s(t)$ gives length from time and the outer function $N(s)=4s$ gives the number of completed stitches at that length. After six seconds the machine adds one centimetre per second. Thus $s(10)=22$ and $N(s(10))=88$. Working backwards, the ninety-sixth stitch requires $96/4=24$ centimetres. That length is reached after $6+(24-18)=12$ seconds.",
+        "evidenceCriteria": [
+          "Explain the order of the two mappings and work out the stitch count.",
+          "Work backwards from the specified stitch count through seam length to time."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+  "shortKey": "assess_return_to_the_start",
+  "type": "atomic",
+  "nodeKind": "exam",
+  "tags": [
+    "GK",
+    "LK",
+    "canonical",
+    "Practice",
+    "Assessment",
+    "ExamTask"
+  ],
+  "weight": 1,
+  "description": "Du führst eine Simulation aus, prüfst eine Zufallsregel und erschließt aus der Anzahl der Treffer eine Spieleinstellung.",
+  "descriptionEn": "You run a simulation, test a randomisation rule and infer a game setting from observed returns.",
+  "requires": [
+    "e55edcb9-2184-4a24-890e-70cc91028990"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityFromRequires": true
+  },
+  "dimensionTags": {
+    "framework": "canonical-gymnasium-math",
+    "demandLevel": "AB2",
+    "processCompetencies": [
+      "K1.2",
+      "K3.1",
+      "K5.1"
+    ],
+    "guidingIdeas": [
+      "L5"
+    ],
+    "phase": "J10",
+    "area": "Probability",
+    "topicCode": "CANONICAL.MATH.SEK1.J10.ASSESS_RETURN_TO_THE_START"
+  },
+  "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/return-to-the-start-20261223-v1/author-assessment.json",
+  "title": "Zurück auf dem Startfeld",
+  "titleEn": "Back on the starting square",
+  "examData": {
+    "reviewStatus": "draft",
+    "reviewNote": "Course placement and final review of this edition are pending.",
+    "coveredGoalIds": [
+      "e55edcb9-2184-4a24-890e-70cc91028990"
+    ],
+    "coveredStrands": [
+      "L5"
+    ],
+    "demandLevels": [
+      "AB1",
+      "AB2"
+    ],
+    "scoring": {
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "steps": [
+        {
+          "id": "A",
+          "points": 3,
+          "description": "Kern: Ein faires, wiederholbares Modell des Zugs wirklich auf die Ziffern anwenden und den Anteil der markierten Züge als Schätzung gewinnen. Eine theoretische Wahrscheinlichkeit ohne selbst ausgewertete Durchgänge belegt keine Simulation. Detail: Die Einzelentscheidungen vollständig und ohne Übertragungsfehler angeben. Für alle Schritte gilt: Jeder belegte Kern zählt $2{,}5$ Punkte, das erfragte Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm fachlich, gibt es für den Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen-, Schreib- und Rundungsfehler lassen den belegten Kern bestehen. Ein Folgefehler zählt nur dort, wo er entsteht.",
+          "descriptionEn": "Essential: Actually apply a fair, repeatable model of a turn to the digits and obtain the estimate from the proportion of marked turns. A theoretical probability without evaluated trials does not demonstrate a simulation. Detail: Report all individual decisions without transcription slips. For all steps: Award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the requested detail. Award zero for the step if the essential reasoning is absent or contradicted. Accept equivalent evidence anywhere in the answer and other correct methods for full credit. Minor arithmetic, notation and rounding slips preserve credit for demonstrated reasoning. Count a carried error only where it arose."
+        },
+        {
+          "id": "B",
+          "points": 3,
+          "description": "Kern: Die falsche Kopplung an tatsächlich fehlenden Zugfolgen nachweisen und ihre Wirkung auf das Rückkehrereignis erklären. Gleiche Einzelchancen allein rechtfertigen die Simulation nicht. Detail: Den resultierenden Anteil angeben.",
+          "descriptionEn": "Essential: Demonstrate the spurious dependence using missing sequences and explain its effect on returns. Equal single-step probabilities alone do not validate the simulation. Detail: Give the resulting proportion."
+        },
+        {
+          "id": "C",
+          "points": 3,
+          "description": "Kern: Die Monte-Carlo-Schätzung als zufallsabhängigen Anteil deuten: Mehr unabhängige Wiederholungen stabilisieren typischerweise die ursprüngliche Schätzung, zusätzliche Schritte verändern das Ereignis. Eine Genauigkeitsgarantie oder Gleichsetzung beider Vorschläge widerspricht diesem Urteil. Detail: Die typische Änderung der Schwankung für Kims Umfang beziffern.",
+          "descriptionEn": "Essential: Interpret the Monte Carlo estimate as a random proportion: more independent repetitions typically stabilise the original estimate, while extra steps change the event. An accuracy guarantee or treating the proposals as equivalent contradicts this judgement. Detail: Quantify the typical change in fluctuation for Kim's trial count."
+        },
+        {
+          "id": "D",
+          "points": 3,
+          "description": "Kern: Den Anteil der Züge mit Hilfe aus der beobachteten Häufigkeit zurückrechnen und dabei die Treffer ohne Hilfe berücksichtigen. Wer den Trefferanteil als Anteil mit Hilfe liest, verfehlt den Kern. Detail: Begründen, dass der beobachtete Anteil allein die Hilfe nicht belegt.",
+          "descriptionEn": "Essential: Work back from the observed frequency to the share of turns with the assist, taking returns without the assist into account. Reading the share of returns as the share with the assist misses the core. Detail: Explain why the observed proportion alone does not establish that an assist was used."
+        }
+      ]
+    },
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/return-to-the-start-20261223-v1/author-assessment.json",
+    "taskContent": "Bei einem Brettspiel beginnt jeder Zug auf demselben Startfeld mit mindestens acht freien Feldern auf jeder Seite. Die Figur macht zwei gleich lange Schritte von je einem Feld, jeden unabhängig und gleich wahrscheinlich nach links oder rechts.\n\n**A.** Wie wahrscheinlich ist die Rückkehr zum Startfeld am Ende eines Zugs? Eine Rückkehr zählt als Treffer. Führe eine Simulation mit diesen unabhängigen, gleichverteilten Zufallsziffern aus, von links nach rechts: $9,5,2,8,1,5,7,1,6,9,3,4,7,6,2,4,9,8,6,6,4,3,8,5$. Lege vor der Auswertung eine faire Zuordnung der Ziffern zu den Richtungen fest. Beschreibe deinen Ablauf so, dass jemand ihn mit weiteren Ziffern fortsetzen kann. Gib für jeden Zug Rückkehr oder keine Rückkehr und deinen Schätzwert an.\n\n**B.** Eine zweite Simulation liest für jeden Zug nur eine frische Ziffer. Bei einer geraden Ziffer geht die Figur erst links, dann rechts, bei einer ungeraden erst rechts, dann links. Die Autorin verteidigt das Verfahren: „Bei jedem der beiden Schritte ist links genauso wahrscheinlich wie rechts.“ Beurteile, ob ihre Simulation die Rückkehrchance des Brettspiels schätzen kann. Belege dein Urteil an möglichen Zügen und gib den Anteil an, auf den ihr Verfahren kommt.\n\n**C.** Ein korrektes Programm führt $384$ Züge durch. Für eine genauere Schätzung will Jo dieselbe Zahl von Zügen mit acht Schritten statt zwei spielen. Kim will bei zwei Schritten bleiben und $1536$ Züge spielen. Beurteile beide Vorschläge für die ursprüngliche Frage. Wie ändert sich bei Kims Vorschlag die typische Schwankung, und was kannst du über die Genauigkeit eines einzelnen Ergebnisses sagen?\n\n**D.** Eine Spielvariante schaltet bei einem unbekannten Anteil der Züge eine Hilfe ein. Mit Hilfe kehrt die Figur sicher zurück. Ohne Hilfe gilt die ursprüngliche Spielregel. In $1625$ unabhängig gespielten Zügen der Variante gab es $1105$ Treffer. Schätze den Anteil der Züge mit Hilfe und gib ihn in Prozent an. Begründe, wie du die Treffer ohne Hilfe berücksichtigst. Kann der beobachtete Anteil allein belegen, dass die Hilfe verwendet wurde? Begründe.",
+    "solutionContent": "**A.** Eine mögliche Zuordnung ist $0,1,2,3,4$ nach links und $5,6,7,8,9$ nach rechts. Lies je Zug die nächsten zwei Ziffern, beginne jeden Zug neu am Startfeld und markiere bei verschiedenen Richtungen eine Rückkehr. Mit eins für Rückkehr lautet die Folge $0,1,1,1,0,0,0,0,0,0,0,0$. Der Schätzwert ist $3/12=1/4$. Jede vorab festgelegte faire Zuordnung mit dazu passender Auswertung ist gleichwertig.\n\n**B.** Die einzelnen Richtungen sind tatsächlich gleich wahrscheinlich, aber die zweite ist durch die erste festgelegt. Zwei Schritte nach links oder zwei nach rechts sind im Spiel möglich und fehlen in der Simulation. Jeder simulierte Zug kehrt zurück. Der Anteil ist $1$, unabhängig von der Anzahl der Züge.\n\n**C.** Jo schätzt die Rückkehr nach acht Schritten und damit ein anderes Ereignis. Ein Zug kann nach zwei Schritten am Start sein und nach acht anderswo. Kim wiederholt dagegen denselben Versuch unabhängig viermal so oft, denn $1536/384=4$. Die typische Schwankung des Anteils ist dann erfahrungsgemäß etwa halb so groß. Verschiedene Zufallsfolgen ergeben verschiedene Trefferzahlen. Eine einzelne Schätzung kann daher weiter vom Modellwert entfernt sein, selbst bei mehr Zügen.\n\n**D.** Ohne Hilfe kehrt die Figur mit Wahrscheinlichkeit $1/2$ zurück, denn nach jedem ersten Schritt führt genau eine der beiden gleich wahrscheinlichen Richtungen zurück. Mit $q$ für den Anteil mit Hilfe ist die Rückkehrchance $q+(1-q)/2$. Die Daten liefern $1105/1625=0{,}68$. Gleichsetzen zur Schätzung ergibt $q\\approx2\\cdot0{,}68-1=0{,}36$. Das sind rund $36\\,\\%$ unter der angenommenen Spielregel. Der Anteil schwankt zufällig, und andere Regeln können ebenfalls zu mehr Treffern führen. Eine Trefferliste allein weist die Hilfe nicht nach.",
+    "taskContentEn": "In a board game every turn begins on the same starting square with at least eight free squares on either side. The piece takes two steps of one square each, each independently and equally likely to be left or right.\n\n**A.** How likely is the piece to be back on its starting square at the end of a turn? Count each return as one hit. Run a simulation using these independent, uniformly distributed random digits from left to right: $9,5,2,8,1,5,7,1,6,9,3,4,7,6,2,4,9,8,6,6,4,3,8,5$. Before processing them, assign the digits fairly to the two directions. Describe the procedure so someone can continue it with fresh digits. Report return or no return for each turn and give your estimate.\n\n**B.** A second simulation reads just one fresh digit per turn. An even digit gives left then right, and an odd digit gives right then left. Its author argues, “At either step the chance of left is one half and so is the chance of right.” Decide whether her simulation can estimate the board game's return probability. Support your answer using possible turns and state the proportion that her procedure produces.\n\n**C.** A correct program runs $384$ turns. For a more precise estimate Jo wants the same number of turns but eight steps per turn instead of two. Kim wants to keep two steps and play $1536$ turns. Assess both proposals for the original question. How does Kim's proposal change the typical fluctuation and what can you say about the accuracy of any one result?\n\n**D.** A variant switches on an assist for an unknown proportion of turns. With the assist the piece always returns. Without it the original rule applies. Among $1625$ independently played turns of the variant there were $1105$ returns. Estimate the proportion of turns using the assist and express it as a percentage. Explain how you account for unassisted returns. Can the observed proportion alone establish that an assist was used? Explain.",
+    "solutionContentEn": "**A.** One possible mapping assigns $0,1,2,3,4$ to left and $5,6,7,8,9$ to right. Read the next two digits for each turn, reset to the starting square between turns, and record a return when the directions differ. With one denoting a return the record is $0,1,1,1,0,0,0,0,0,0,0,0$. The estimate is $3/12=1/4$. Any fair mapping specified in advance with its matching evaluation is equally valid.\n\n**B.** The directions at each individual step are indeed equally likely, but the first step determines the second. Two steps left or two steps right are possible in the game and absent from the simulation. Every simulated turn returns. The proportion is $1$ for any number of turns.\n\n**C.** Jo estimates return after eight steps, which is a different event. A turn can be at the start after two steps and elsewhere after eight. Kim independently repeats the same trial four times as often since $1536/384=4$. As a rule of thumb, typical fluctuations in the proportion are then about half as large. Different random sequences yield different counts, so even with more turns a single estimate can be further from the model value.\n\n**D.** Unassisted turns return with probability $1/2$ because after either first step exactly one of two equally likely directions leads back. Writing $q$ for the share of assisted turns gives return probability $q+(1-q)/2$. The observed proportion is $1105/1625=0.68$. Equating these for estimation gives $q\\approx2\\cdot0.68-1=0.36$. That is about $36\\,\\%$ under the assumed game rule. The observed proportion fluctuates, and other rules can also increase returns. A record of returns alone cannot establish that an assist was used."
+  }
+}

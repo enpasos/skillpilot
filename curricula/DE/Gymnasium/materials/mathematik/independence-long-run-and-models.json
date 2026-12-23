@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+      "de": {
+        "title": "Der gesperrte Regler",
+        "prompt": "Drei Richtungen haben die Vektoren $\\vec a=(2,0,1)$, $\\vec b=(0,3,-2)$ und $\\vec c=(4,k,6)$. Für welche Einstellung $k$ geht eine unabhängige Richtung verloren? Begründe rechnerisch und beschreibe alle erreichbaren Ziele vom Ursprung aus.",
+        "hint": "Was legen die ersten beiden Koordinaten über eine Kombination der ersten beiden Vektoren fest?",
+        "solution": "Soll der dritte aus den ersten beiden entstehen, erzwingen die ersten Koordinaten die Faktoren $2$ und $k/3$. Die letzte Komponente verlangt $2-2k/3=6$, also $k=-6$. Die ersten beiden sind unabhängig, daher ist dies der einzige Ausfall. Ihre Kombination mit den Faktoren $x/2$ und $y/3$ erreicht genau $(x,y,x/2-2y/3)$. Das ist die gemeinsame Ebene der drei Richtungen in dieser Einstellung.",
+        "evidenceCriteria": [
+          "Die einzige abhängige Einstellung aus Komponenten herleiten.",
+          "Die Menge aller erreichbaren Punkte mit einer allgemeinen Kombination begründen."
+        ]
+      },
+      "en": {
+        "title": "The locked control",
+        "prompt": "Three directions are given by $\\vec a=(2,0,1)$, $\\vec b=(0,3,-2)$ and $\\vec c=(4,k,6)$. At which setting $k$ is an independent direction lost? Justify your answer algebraically and describe all targets reachable from the origin at that setting.",
+        "hint": "What do the first two coordinates determine about a combination of the first two vectors?",
+        "solution": "To build the third vector from the first two, the first two coordinates force the factors $2$ and $k/3$. The final component requires $2-2k/3=6$, hence $k=-6$. The first two vectors are independent, so this is the only exceptional setting. Combining them with factors $x/2$ and $y/3$ reaches exactly $(x,y,x/2-2y/3)$. This is the common plane of all three directions at this setting.",
+        "evidenceCriteria": [
+          "Derive the only dependent setting from the components.",
+          "Use a general combination to justify the full set of reachable points."
+        ]
+      }
+    },
+    {
+      "goalId": "f257b71b-0250-5b4b-86bb-f317f79c355a",
+      "de": {
+        "title": "Eine abgerissene Ecke",
+        "prompt": "Von einem dreieckigen Aufkleber kennst du die Ortsvektoren zweier Ecken $(7,-3,6)$ und $(-2,4,8)$ sowie den Schwerpunkt $(3,2,7)$. Rekonstruiere die dritte Ecke. Begründe aus den Seitenhalbierenden, warum die Rückrechnung gilt.",
+        "hint": "Welche Gewichte erhalten die beiden Enden einer Seite, wenn du von der anderen Ecke zwei Drittel des Weges zur Seitenmitte gehst?",
+        "solution": "Mit den Eckvektoren $\\vec a,\\vec b,\\vec c$ ist $\\vec a+(2/3)((\\vec b+\\vec c)/2-\\vec a)=(\\vec a+\\vec b+\\vec c)/3$. Der Ausdruck bleibt beim Vertauschen der Ecken gleich und liegt deshalb auf jeder Seitenhalbierenden. Die gesuchte Ecke hat den Ortsvektor $3(3,2,7)-(7,-3,6)-(-2,4,8)=(4,5,7)$.",
+        "evidenceCriteria": [
+          "Den Eckmittelwert aus dem Weg zur Seitenmitte begründen und für alle drei Seitenhalbierenden prüfen.",
+          "Die fehlende Ecke aus dem gegebenen Schwerpunkt rekonstruieren."
+        ]
+      },
+      "en": {
+        "title": "A torn corner",
+        "prompt": "For a triangular sticker you know the position vectors of two vertices, $(7,-3,6)$ and $(-2,4,8)$, and of its centroid, $(3,2,7)$. Recover the third vertex. Use the medians to explain why your calculation works.",
+        "hint": "What weights do the endpoints of a side receive when you travel two thirds of the way from the opposite vertex to its midpoint?",
+        "solution": "With vertex vectors $\\vec a,\\vec b,\\vec c$ the construction gives $\\vec a+(2/3)((\\vec b+\\vec c)/2-\\vec a)=(\\vec a+\\vec b+\\vec c)/3$. Permuting the vertices leaves the expression unchanged, so the point lies on each median. The missing vertex has position vector $3(3,2,7)-(7,-3,6)-(-2,4,8)=(4,5,7)$.",
+        "evidenceCriteria": [
+          "Derive the mean from the path towards the midpoint and check it for all three medians.",
+          "Recover the missing vertex from the given centroid."
+        ]
+      }
+    },
+    {
+      "goalId": "33f2da84-d6ac-54d2-931a-76aed5cbc0c2",
+      "de": {
+        "title": "Einen Mittelpunkt spiegeln",
+        "prompt": "Bei der Spiegelung an einem Punkt $Z$ ist der Bildpunkt so festgelegt, dass $Z$ genau in der Mitte zwischen Original und Bild liegt. Schreibe einen gegliederten Beweis, dass das Bild der Mitte einer Strecke die Mitte der beiden Bildpunkte ist. Stütze jeden Schritt auf die passende Regel.",
+        "hint": "Wie lässt sich die Mittelpunktbedingung nach dem Ortsvektor eines Bildpunkts auflösen?",
+        "solution": "Voraussetzung. Die Strecke mit Endpunkten $P,Q$ hat die Mitte $U$. Gespiegelt wird am selben Punkt $Z$. Behauptung. Das Bild der Mitte ist die Mitte der Bilder. Begründung. Mit Kleinbuchstaben für Ortsvektoren und Strichen für Bilder liefert die Definition $\\vec p'=2\\vec z-\\vec p$ und $\\vec q'=2\\vec z-\\vec q$. Die Mitte der Bilder hat daher den Ortsvektor $(\\vec p'+\\vec q')/2=2\\vec z-(\\vec p+\\vec q)/2=2\\vec z-\\vec u$. Schluss. Nach der Spiegelungsregel ist dies genau der Ortsvektor des Bildes der Mitte.",
+        "evidenceCriteria": [
+          "Voraussetzung, Behauptung, Begründung und Schluss erkennbar verbinden.",
+          "Die Gleichheit aus der Spiegelungsdefinition und der Mittelpunktformel herleiten."
+        ]
+      },
+      "en": {
+        "title": "Reflecting a midpoint",
+        "prompt": "In a reflection in a point $Z$, the image of a point is defined by having $Z$ as the midpoint between the original and its image. Write a structured proof that the image of the midpoint of a segment is the midpoint of the two images. Give a reason for each inference.",
+        "hint": "How can you solve the midpoint condition for the position of an image?",
+        "solution": "Assumptions. The segment with endpoints $P,Q$ has midpoint $U$. Both endpoints are reflected in the same point $Z$. Claim. The image of the midpoint is the midpoint of the images. Reasoning. With lowercase letters for position vectors and primes for images, the definition gives $\\vec p'=2\\vec z-\\vec p$ and $\\vec q'=2\\vec z-\\vec q$. The midpoint of the images therefore has position vector $(\\vec p'+\\vec q')/2=2\\vec z-(\\vec p+\\vec q)/2=2\\vec z-\\vec u$. Conclusion. By the reflection rule this is precisely the position vector of the image of the midpoint.",
+        "evidenceCriteria": [
+          "Connect assumptions, claim, reasoning and conclusion clearly.",
+          "Derive the equality from the reflection definition and midpoint formula."
+        ]
+      }
+    },
+    {
+      "goalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+      "de": {
+        "title": "Zwei Blicke auf eine Sortierung",
+        "prompt": "Ein Lesegerät stuft Streifen als kurz oder lang ein. Bei jeder erneuten Lesung gilt für die Einstufung $T=\\frac17\\begin{pmatrix}5&1\\\\2&6\\end{pmatrix}$ in dieser Reihenfolge. Berechne die Zweischrittmatrix und erkläre, welcher Anteil der anfangs als lang eingestuften Streifen nach zwei Durchgängen als kurz gilt.",
+        "hint": "Über welche Zwischenzustände führt der Weg von lang nach kurz?",
+        "solution": "Das Matrixprodukt ergibt $T^2=\\frac1{49}\\begin{pmatrix}27&11\\\\22&38\\end{pmatrix}$. Für lang nach kurz tragen die Wege über kurz und über lang die Anteile $(1/7)(5/7)$ und $(6/7)(1/7)$ bei. Zusammen sind das $11/49$ der anfangs als lang eingestuften Streifen.",
+        "evidenceCriteria": [
+          "Die Zweischrittmatrix durch Verkettung berechnen.",
+          "Den gesuchten Anteil mit beiden Zwischenwegen und seiner Ausgangsgruppe erklären."
+        ]
+      },
+      "en": {
+        "title": "Two passes through a sorter",
+        "prompt": "A reader classifies strips as short or long. Each new reading uses $T=\\frac17\\begin{pmatrix}5&1\\\\2&6\\end{pmatrix}$ in that order. Calculate the two-step matrix and explain which fraction of the strips initially classified as long are classified as short after two passes.",
+        "hint": "Which intermediate states lead from long to short?",
+        "solution": "Matrix multiplication gives $T^2=\\frac1{49}\\begin{pmatrix}27&11\\\\22&38\\end{pmatrix}$. From long to short, paths through short and through long contribute $(1/7)(5/7)$ and $(6/7)(1/7)$ respectively. Together they account for $11/49$ of the strips initially classified as long.",
+        "evidenceCriteria": [
+          "Calculate the two-step matrix by composing transitions.",
+          "Explain the fraction using both paths and its starting group."
+        ]
+      }
+    },
+    {
+      "goalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+      "de": {
+        "title": "Leere und belegte Felder",
+        "prompt": "In einem Modell für eine Tafel wird je Runde ein Siebtel der leeren Felder belegt und ein Drittel der belegten frei. Bestimme bei $2170$ Feldern die stabilen Bestände und erkläre, was dabei in einer Runde geschieht.",
+        "hint": "Welche beiden Mengen müssen gleich groß sein, damit die Zahl leerer Felder gleich bleibt?",
+        "solution": "Für die Anzahlen leer und belegt $a,b$ verlangt die Fixgleichung $a/7=b/3$. Aus $a+b=2170$ folgen $a=1519$ und $b=651$. In jeder Richtung wechseln $217$ Felder je Runde. Die beiden Bestände bleiben deshalb gleich.",
+        "evidenceCriteria": [
+          "Fixgleichung und Gesamtzahl für beide Bestände nutzen.",
+          "Die ausgeglichenen Wechsel und ihre Wirkung auf beide Bestände erklären."
+        ]
+      },
+      "en": {
+        "title": "Empty and occupied squares",
+        "prompt": "In a model of a noticeboard one seventh of empty squares become occupied each round and one third of occupied squares become free. For $2170$ squares find the stable stocks and explain what happens in one round.",
+        "hint": "Which two flows have to agree for the number of empty squares to stay unchanged?",
+        "solution": "For empty and occupied counts $a,b$ the fixed-vector equation requires $a/7=b/3$. From $a+b=2170$ you get $a=1519$ and $b=651$. In each direction $217$ squares switch per round, so both stocks stay unchanged.",
+        "evidenceCriteria": [
+          "Use the fixed-vector equation and the total to obtain both stocks.",
+          "Explain the balanced flows and their effect on both stocks."
+        ]
+      }
+    },
+    {
+      "goalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+      "de": {
+        "title": "Fünf Prüfdurchgänge",
+        "prompt": "Eine automatische Prüfung stuft eine Naht als hell oder dunkel ein. Bei unverändertem Licht beschreibt $T=\\frac15\\begin{pmatrix}1&4\\\\4&1\\end{pmatrix}$ die nächste Einstufung aus der bisherigen, in dieser Reihenfolge. Berechne die Matrix für fünf Durchgänge, ohne fünf Zustandslisten zu führen. Deute einen Eintrag nach vier Durchgängen.",
+        "hint": "Wie kannst du eine schon berechnete Potenz mehrfach verwenden?",
+        "solution": "Quadrieren ergibt $T^2=\\frac1{25}\\begin{pmatrix}17&8\\\\8&17\\end{pmatrix}$ und $T^4=\\frac1{625}\\begin{pmatrix}353&272\\\\272&353\\end{pmatrix}$. Von den anfangs als hell eingestuften Nähten sind nach vier Durchgängen $272/625$ als dunkel eingestuft. Ein weiterer Durchgang ergibt $T^5=T T^4=\\frac1{3125}\\begin{pmatrix}1441&1684\\\\1684&1441\\end{pmatrix}$.",
+        "evidenceCriteria": [
+          "Die Fünfschrittmatrix durch Zusammensetzen von Potenzen berechnen.",
+          "Einen Zwischeneintrag auf Zeitpunkt und Ausgangsgruppe beziehen."
+        ]
+      },
+      "en": {
+        "title": "Five inspection passes",
+        "prompt": "An automated inspection classifies a seam as light or dark. Under steady lighting $T=\\frac15\\begin{pmatrix}1&4\\\\4&1\\end{pmatrix}$ describes the next classification given the current one, in that order. Calculate the matrix for five passes without writing out five state lists. Interpret an entry after four passes.",
+        "hint": "How can you reuse a power you have already calculated?",
+        "solution": "Squaring gives $T^2=\\frac1{25}\\begin{pmatrix}17&8\\\\8&17\\end{pmatrix}$ and $T^4=\\frac1{625}\\begin{pmatrix}353&272\\\\272&353\\end{pmatrix}$. Of the seams initially classified as light, a fraction $272/625$ are classified as dark after four passes. One further pass gives $T^5=T T^4=\\frac1{3125}\\begin{pmatrix}1441&1684\\\\1684&1441\\end{pmatrix}$.",
+        "evidenceCriteria": [
+          "Find the five-step matrix by composing powers.",
+          "Relate an intermediate entry to its stage and starting group."
+        ]
+      }
+    },
+    {
+      "goalId": "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+      "de": {
+        "title": "Die unveränderte Anzeige",
+        "prompt": "Ein Speicher bewahrt jedes Bit in jedem Takt unverändert. Beschreibe die Grenzmatrix in der Reihenfolge aus, an. Ein Techniker sagt, mit einer Grenzmatrix sei der Start immer vergessen. Prüfe das an zwei Starts.",
+        "hint": "Welche Spalten erhältst du aus einem reinen Aus- und einem reinen An-Start?",
+        "solution": "Für jeden Takt und jede positive Potenz gilt $I=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$. Diese konstante Folge hat die Grenzmatrix $I$. Der reine Aus-Start bleibt aus, der reine An-Start bleibt an. Die Spalten unterscheiden sich, der Techniker irrt.",
+        "evidenceCriteria": [
+          "Die Grenzmatrix aus dem Verhalten beider Spalten bestimmen.",
+          "Die Aussage mit zwei unterschiedlichen Grenzverteilungen prüfen."
+        ]
+      },
+      "en": {
+        "title": "An unchanged display",
+        "prompt": "A memory keeps every bit unchanged at each tick. Describe the limiting matrix in off, on order. A technician claims that whenever there is a limiting matrix, the start is forgotten. Test this using two starts.",
+        "hint": "What columns do you get by starting entirely off or entirely on?",
+        "solution": "For one tick and for every positive power the matrix is $I=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$. The constant sequence has limiting matrix $I$. The all-off start stays off and the all-on start stays on. The columns differ, refuting the claim.",
+        "evidenceCriteria": [
+          "Derive the limiting matrix from both columns.",
+          "Test the claim using two different limiting distributions."
+        ]
+      }
+    },
+    {
+      "goalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+      "de": {
+        "title": "Ein Vorsprung wechselt das Vorzeichen",
+        "prompt": "In einem Modell wandert je Etappe derselbe Anteil zwischen zwei Gruppen in beide Richtungen. Aus einem Vorsprung von $42$ Prozentpunkten wird für die erste Gruppe ein Rückstand von $21$ Prozentpunkten. Bestimme den Wechselanteil und begründe die Grenzmatrix für alle Starts.",
+        "hint": "Welchen Faktor hat der vorzeichenbehaftete Unterschied in einer Etappe?",
+        "solution": "Der Faktor ist $-21/42=-1/2$. Für den Wechselanteil $p$ gilt damit $1-2p=-1/2$, also $p=3/4$. Nach beliebig vielen Etappen wird der Unterschied im Betrag immer kleiner, weil sich sein Betrag jedes Mal halbiert. Bei Summe eins streben beide Anteile zur Hälfte, also gilt $L=\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$.",
+        "evidenceCriteria": [
+          "Den Wechselanteil aus dem gerichteten Unterschied zurückgewinnen.",
+          "Den Grenzwert beider Spalten für beliebige Starts begründen."
+        ]
+      },
+      "en": {
+        "title": "A lead changes sign",
+        "prompt": "In a model the same fraction switches each way between two groups per stage. A lead of $42$ percentage points for the first group becomes a deficit of $21$ percentage points. Find the switching fraction and justify the limiting matrix for every start.",
+        "hint": "By what factor has the signed difference changed in one stage?",
+        "solution": "The factor is $-21/42=-1/2$. The switching fraction $p$ therefore satisfies $1-2p=-1/2$, so $p=3/4$. Over many stages the magnitude of the difference shrinks because it halves every time. Since the shares sum to one, both tend to one half and $L=\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$.",
+        "evidenceCriteria": [
+          "Recover the switching fraction from the signed difference.",
+          "Justify the limit of both columns for arbitrary starts."
+        ]
+      }
+    },
+    {
+      "goalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+      "de": {
+        "title": "Zwei Wege zum selben Anteil",
+        "prompt": "In einer Ausleihe mit zwei Abteilungen wird der erste Anteil $a$ pro Woche zu $a'=1/8+a/2$. Für die langfristige Planung schlägt jemand vor, ab heute so lange zu rechnen, bis zwei gerundete Werte gleich sind. Vergleiche das mit der Fixgleichung nach Aufwand, Genauigkeit und Anwendbarkeit bei wechselnden Wochenregeln. Welchen Weg wählst du bei fester Regel?",
+        "hint": "Wie ändert sich der Abstand vom Fixwert?",
+        "solution": "Die Fixgleichung ergibt $a=1/4$. Wegen $a'-1/4=(a-1/4)/2$ nähern sich alle Starts diesem Wert. Eine kurze exakte Rechnung genügt. Die Iteration braucht mehrere Schritte und gleiche gerundete Werte belegen den Grenzwert nicht. Wechseln die Regeln, kann man Woche für Woche weiterrechnen, während diese eine Fixgleichung keine gemeinsame Langzeitverteilung sichert. Bei fester Regel überzeugt die Fixgleichung mit dem Nachweis der Annäherung.",
+        "evidenceCriteria": [
+          "Beide Strategien für dieselbe Langzeitfrage konkret nach den drei Kriterien vergleichen.",
+          "Die Wahl mit einem begründeten Grenzwert stützen."
+        ]
+      },
+      "en": {
+        "title": "Two routes to the same share",
+        "prompt": "In a lending service with two departments, the first share $a$ changes each week to $a'=1/8+a/2$. For long-term planning someone proposes iterating from today's stock until two rounded values agree. Compare this with the fixed equation in terms of effort, accuracy and applicability if weekly rules change. Which method do you choose for a fixed rule?",
+        "hint": "What happens to the distance from the fixed value?",
+        "solution": "The fixed equation gives $a=1/4$. Since $a'-1/4=(a-1/4)/2$, all starts approach this value. One short exact calculation suffices. Iteration takes several steps and equal rounded values do not establish the limit. If rules change, you can still work week by week, while the single fixed equation no longer guarantees a common long-term distribution. With a fixed rule, the fixed equation and the proof of convergence settle the question.",
+        "evidenceCriteria": [
+          "Compare the methods for the same long-run question on all three criteria.",
+          "Support the choice with a justified limit."
+        ]
+      }
+    },
+    {
+      "goalId": "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+      "de": {
+        "title": "Ein Ausdruck für viele Starts",
+        "prompt": "Ein Rechenblatt führt für jede neue Anfangsverteilung zehn Updates mit der Regel $a'=2/9+a/3$ aus. Hier ist $a$ der erste Anteil. Ersetze die zehn Updates durch einen Ausdruck für einen beliebigen Startanteil $s$. Erkläre den Vorteil, wenn viele Starts geprüft werden.",
+        "hint": "Welcher Anteil bleibt beim Update unverändert?",
+        "solution": "Aus $a=2/9+a/3$ folgt der Fixwert $1/3$. Die Abweichung davon wird je Runde gedrittelt, denn $a'-1/3=(a-1/3)/3$. Nach zehn Runden lautet der Ausdruck $1/3+(s-1/3)/59049$. Der Faktor für zehn Runden wird einmal berechnet und für jeden Start wiederverwendet.",
+        "evidenceCriteria": [
+          "Eine zum bisherigen Ablauf gleichwertige Rechnung für beliebige Starts herleiten.",
+          "Die ersparte Arbeit bei wiederholter Anwendung benennen."
+        ]
+      },
+      "en": {
+        "title": "One expression for many starts",
+        "prompt": "A spreadsheet performs ten updates under the rule $a'=2/9+a/3$ for every new starting distribution. Here $a$ is the first share. Replace those ten updates by one expression for any initial share $s$. Explain the benefit when many starts are tested.",
+        "hint": "Which share stays fixed under the update?",
+        "solution": "From $a=2/9+a/3$ you get the fixed share $1/3$. Each round divides the deviation by three because $a'-1/3=(a-1/3)/3$. After ten rounds the expression is $1/3+(s-1/3)/59049$. The ten-round factor is calculated once and reused for every start.",
+        "evidenceCriteria": [
+          "Derive an equivalent calculation for arbitrary starts.",
+          "Identify the work saved on repeated use."
+        ]
+      }
+    },
+    {
+      "goalId": "8b885220-9985-52f1-a236-449d2f897acc",
+      "de": {
+        "title": "Eine Zahl fürs Protokoll",
+        "prompt": "Von einem Anfangsanteil ist nur bekannt, dass er zwischen null und eins liegt. In jeder Schicht halbiert sich sein Abstand vom Fixwert $3/8$, ohne das Vorzeichen der Abweichung zu wechseln. Für Schicht neun brauchst du in einer Minute ohne Rechner eine Angabe mit Fehler höchstens $1/500$. Entscheide dich für eine Angabe und begründe die garantierte Genauigkeit.",
+        "hint": "Welcher Start liegt am weitesten vom Fixwert entfernt?",
+        "solution": "Die Angabe $3/8$ lässt sich sofort notieren. Selbst der größte Anfangsabstand $5/8$ sinkt auf $(5/8)/2^9=5/4096<1/500$. Der unbekannte Start verhindert einen exakten Einzelwert, aber die Schranke genügt für alle Starts.",
+        "evidenceCriteria": [
+          "Eine mit Zeit und Hilfsmitteln erreichbare Angabe wählen.",
+          "Die Fehlerforderung für jeden zulässigen Start absichern."
+        ]
+      },
+      "en": {
+        "title": "A value for the log",
+        "prompt": "All you know about an initial share is that it lies between zero and one. Each shift halves its distance from the fixed share $3/8$ without changing the sign of the deviation. For shift nine you have one minute without a calculator to give a value with error at most $1/500$. Choose a value and justify its guaranteed accuracy.",
+        "hint": "Which start is farthest from the fixed share?",
+        "solution": "You can report $3/8$ immediately. Even the greatest initial distance $5/8$ falls to $(5/8)/2^9=5/4096<1/500$. The unknown start prevents a single exact prediction, but the bound meets the requirement for every start.",
+        "evidenceCriteria": [
+          "Choose a value obtainable in time with the given tools.",
+          "Establish the required accuracy for every possible start."
+        ]
+      }
+    },
+    {
+      "goalId": "74f28ce7-e568-5d6e-b946-17445b344fcc",
+      "de": {
+        "title": "Das wachsende Wortregister",
+        "prompt": "Ein Wortregister enthält an zwei aufeinanderfolgenden Stichtagen $72$ und $81$ Einträge. Entwickle zwei unterschiedliche Modelle für die Anzahl nach weiteren Wochen, wenn die Stichtage eine Woche auseinanderliegen. Erkläre zu jedem Modell eine mögliche Annahme über die Arbeit der Redaktion.",
+        "hint": "Welche Größe könnte sich bei gleich langen Schritten wiederholen?",
+        "solution": "Für $t$ Wochen seit dem ersten Termin liefert ein festes Arbeitspensum $L(t)=72+9t$. Es kommen jede Woche gleich viele Einträge hinzu. Wenn jeder vorhandene Eintrag im Mittel gleich viele neue Querverweise anstößt, könnte die Redaktion proportional zum Bestand ergänzen. Das ergäbe $E(t)=72(9/8)^t$, denn $81/72=9/8$. Beide Modelle treffen die zwei Zählungen.",
+        "evidenceCriteria": [
+          "Zwei passende verschiedene Modelle aus denselben Angaben entwickeln.",
+          "Beide Schrittregeln als Annahmen im Kontext erklären."
+        ]
+      },
+      "en": {
+        "title": "A growing word index",
+        "prompt": "A word index contains $72$ and $81$ entries at two successive counts one week apart. Develop two different models for the number after further weeks. For each model explain a possible assumption about the editors' work.",
+        "hint": "What quantity might repeat over steps of equal length?",
+        "solution": "For $t$ weeks since the first count, a fixed workload gives $L(t)=72+9t$. The same number of entries is added each week. If each existing entry generates the same average number of new cross-references, the editors might add entries in proportion to the size of the index. This gives $E(t)=72(9/8)^t$ since $81/72=9/8$. Both models reproduce both counts.",
+        "evidenceCriteria": [
+          "Develop two different models consistent with the same data.",
+          "Interpret each update rule as an assumption about the editors' work."
+        ]
+      }
+    },
+    {
+      "goalId": "163dd583-8308-53f0-b60d-34588787988d",
+      "de": {
+        "title": "Ein Belag breitet sich aus",
+        "prompt": "Ein Belag bedeckt zu Beginn $45$ Quadratzentimeter. Zwei feste Modelle für seine Fläche nach $t$ Tagen lauten $L(t)=45+15t$ und $E(t)=45(4/3)^t$. Nach zwei Tagen werden $78$ Quadratzentimeter mit höchstens $4$ Quadratzentimetern Fehler abgelesen. Vergleiche die Modelle für eine Prognose bis zum Rand der Unterlage nach Datenpassung, Einfachheit und Deutbarkeit.",
+        "hint": "Welche Flächen sind mit der Ablesung vereinbar?",
+        "solution": "Die Modelle liefern $75$ und $80$ Quadratzentimeter. Beide liegen in $[74,82]$. Das lineare Modell lässt sich durch Addition fortsetzen, sein Parameter ist Fläche je Tag. Der Faktor des exponentiellen Modells ist das Flächenverhältnis zweier aufeinanderfolgender Tage. Seine Zuwächse werden immer größer. Keines berücksichtigt die begrenzte Unterlage. Für eine Prognose am Rand reicht diese Messung nicht zur Wahl.",
+        "evidenceCriteria": [
+          "Die Abweichungen zur Messunsicherheit ins Verhältnis setzen.",
+          "Rechenaufwand, Parameter und Verhalten am Rand für die Prognose vergleichen."
+        ]
+      },
+      "en": {
+        "title": "A spreading coating",
+        "prompt": "A coating covers $45$ square centimetres initially. Two fixed models for the area after $t$ days are $L(t)=45+15t$ and $E(t)=45(4/3)^t$. After two days the reading is $78$ square centimetres with error at most $4$ square centimetres. Compare the models for a forecast up to the edge of the surface, considering fit, simplicity and interpretation.",
+        "hint": "What areas are compatible with the reading?",
+        "solution": "The models give $75$ and $80$ square centimetres. Both lie in $[74,82]$. The linear model can be extended by addition and its parameter is area per day. The exponential factor is the ratio of areas on successive days. Its increments grow larger over time. Neither model includes the finite size of the surface. The reading is insufficient to choose a model near the edge.",
+        "evidenceCriteria": [
+          "Relate the discrepancies to measurement uncertainty.",
+          "Compare computational effort, parameters and behaviour near the edge for this forecast."
+        ]
+      }
+    },
+    {
+      "goalId": "519660d0-85e5-57a6-a219-d0a253336649",
+      "de": {
+        "title": "Die nächste Wägung",
+        "prompt": "Zwei feste Modelle für die Masse eines wachsenden Kristalls passen zu den bisherigen Messungen. Für die nächste Wägung sagen sie $92$ und $107$ Milligramm voraus. Welche maximale Messabweichung erlaubt eine sichere Unterscheidung, falls eines der Modelle genau zutrifft? Gib eine mögliche Anzeige mit Fehlergrenze an und begründe deine Entscheidung für diese Wägung.",
+        "hint": "Wie weit dürfen sich die beiden Bereiche für die Anzeige einander nähern?",
+        "solution": "Für die Fehlergrenze $u$ müssen die beiden Bereiche getrennt sein, also $92+u<107-u$. Damit ist jeder Wert $u<7{,}5$ Milligramm bei nichtnegativem Fehler zulässig. Beim Grenzwert können beide dieselbe Mitte liefern. Eine Anzeige von $105$ Milligramm mit höchstens $3$ Milligramm Fehler passt nur zur zweiten Vorhersage. Das entscheidet zwischen diesen festen Werten für diese Wägung.",
+        "evidenceCriteria": [
+          "Die zulässige Messabweichung mit der strengen Grenze begründen.",
+          "Die Beispielanzeige samt Fehler für eine bedingte Entscheidung nutzen."
+        ]
+      },
+      "en": {
+        "title": "The next weighing",
+        "prompt": "Two fixed models of the mass of a growing crystal fit the observations so far. For the next weighing they predict $92$ and $107$ milligrams. What maximum measurement error would allow you to distinguish them reliably if one model is exactly right? Give a possible reading and error bound and justify your decision for this weighing.",
+        "hint": "How close can the two ranges of possible readings come?",
+        "solution": "For an error bound $u$ the ranges must be disjoint, so $92+u<107-u$. Thus any nonnegative $u<7.5$ milligrams is acceptable. At the boundary both models can give the same midpoint reading. A reading of $105$ milligrams with error at most $3$ milligrams fits only the second prediction. This distinguishes the fixed predictions for this weighing.",
+        "evidenceCriteria": [
+          "Justify the strict bound on measurement error.",
+          "Use the example reading and its error bound to make a conditional decision."
+        ]
+      }
+    }
+  ]
+}

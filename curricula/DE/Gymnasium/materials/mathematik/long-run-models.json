@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+      "de": {
+        "title": "Die fehlende Zeile im Wiegeprotokoll",
+        "prompt": "Wie viel Masse behält trocknendes Papier bei gleichbleibender Luftfeuchte auf Dauer? In drei aufeinanderfolgenden Viertelstunden verliert es $7{,}5$, $4{,}5$ und $2{,}7$ Gramm. Am Ende der ersten Viertelstunde wiegt das Papier $39{,}25$ Gramm. Die Verluste sind auf Zehntelgramm gerundet, die Wägung auf Hundertstelgramm. Nutze die Anzeigen als Modellwerte. Bestimme das begrenzte Zerfallsmodell in Abhängigkeit von der Zahl der Viertelstunden seit Beginn. Welche Annahme über das Trocknen machst du? Ein Randvermerk nennt $36$ Gramm als endgültige Masse. Prüfe ihn.",
+        "hint": "Als die Masse gewogen wurde, war der erste Verlust schon eingetreten. Was wog das Papier ganz zu Beginn?",
+        "solution": "Im Modell bleibt je Viertelstunde derselbe Anteil der noch abgebbaren Masse. Beide Quotienten der Verluste sind $3/5$. Die Anfangsmasse war $39{,}25+7{,}5=46{,}75$ Gramm. Der erste Verlust war zwei Fünftel des Anfangsabstands, also war dieser $7{,}5/(2/5)=18{,}75$ Gramm. Die Grenze ist $46{,}75-18{,}75=28$ Gramm. Nach $v$ Viertelstunden sind es $M(v)=28+18{,}75(3/5)^v$ Gramm. Schon nach der zweiten Viertelstunde sind es nur $39{,}25-4{,}5=34{,}75$ Gramm. Eine untere Grenze von $36$ Gramm passt weder zu dieser Wägereihe noch zum Modellwert der Grenze.",
+        "evidenceCriteria": [
+          "Leite aus den Verlusten und der zeitlich zugeordneten Wägung den Faktor, die Grenze und den Term her.",
+          "Erkläre die Annahme über die noch abgebbare Masse und prüfe den Randvermerk an einem konkreten Widerspruch."
+        ]
+      },
+      "en": {
+        "title": "A missing entry in the weighing log",
+        "prompt": "What mass does drying paper retain in the long run at constant humidity? It loses $7.5$, $4.5$ and $2.7$ grams in three successive quarter hours. At the end of the first quarter hour the paper weighs $39.25$ grams. The losses are rounded to the nearest tenth of a gram and the weighing to the nearest hundredth. Use the readings as model values. Find a bounded decay model in terms of the number of quarter hours since drying began. What assumption are you making about drying? A note in the margin gives $36$ grams as the final mass. Check it.",
+        "hint": "The first loss occurred before the first recorded mass. What did the paper weigh at the start?",
+        "solution": "The model assumes that the same fraction of the removable mass remains every quarter hour. Both ratios of successive losses equal $3/5$. The initial mass was $39.25+7.5=46.75$ grams. The first loss was two fifths of the initial gap, so that gap was $7.5/(2/5)=18.75$ grams. The limit is $46.75-18.75=28$ grams. After $v$ quarter hours the mass in grams is $M(v)=28+18.75(3/5)^v$. By the end of the second interval the mass was already down to $39.25-4.5=34.75$ grams. A lower limit of $36$ grams disagrees with both the recorded losses and the fitted limit.",
+        "evidenceCriteria": [
+          "Derive the factor, limiting mass and formula from the losses and the timing of the weighing.",
+          "Explain the assumption about removable mass and give concrete evidence against the note."
+        ]
+      }
+    },
+    {
+      "goalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+      "de": {
+        "title": "Welche Vorhersage taugt für die Nachtschicht?",
+        "prompt": "Welches Modell eignet sich für die Belegung eines Lesesaals mit $144$ Plätzen? Eine Stunde vor einer langen Abendveranstaltung sind $48$ Plätze belegt, bei Beginn $72$, beide Zahlen sind genau gezählt. Drei Modelle schreiben diese Entwicklung ab der ersten Zählung fort. Eines addiert stündlich gleich viele Personen, eines vervielfacht die Zahl stündlich mit demselben Faktor und im dritten wird jede Stunde derselbe Bruchteil der noch freien Plätze belegt. Bestimme die drei Regeln so, dass sie zu den Zählungen passen. Welche taugt für die Planung bis spät in die Nacht, wenn niemand geht und weiter Gäste kommen? Was lässt sich über einzelne Ankunftszeiten sagen?",
+        "hint": "Prüfe für jedes Modell, welche Größe nach einer Stunde denselben absoluten oder relativen Zuwachs hat.",
+        "solution": "Für die seit der ersten Zählung verstrichenen Stunden $t$ lauten die Regeln $48+24t$, $48(3/2)^t$ und $144-96(3/4)^t$. Im dritten Fall sinkt die Zahl freier Plätze von $96$ auf $72$. Die ersten beiden Modelle steigen schließlich über die Platzzahl und taugen hier nur für kurze Zeit. Das dritte bleibt unter der Kapazität und nähert sich ihr. Es beschreibt einen geglätteten Belegungstrend. Plätze werden tatsächlich einzeln belegt und können auch alle besetzt sein. Wann jemand eintraf, zeigen die zwei Zählungen nicht.",
+        "evidenceCriteria": [
+          "Passe alle drei Regeln an beide Zählungen an und benenne beim begrenzten Modell den Faktor für die freien Plätze.",
+          "Beurteile die langfristigen Aussagen an der Platzzahl und erkläre, was der geglättete Verlauf über Ankünfte aussagt."
+        ]
+      },
+      "en": {
+        "title": "Which forecast can the night shift use?",
+        "prompt": "Which model would you use for the occupancy of a reading room with $144$ seats? An hour before a long evening event $48$ seats are occupied, and $72$ are occupied when the event begins. Both are exact counts. Three models extend this pattern from the first count. One adds a fixed number of people per hour, another multiplies occupancy by a fixed factor per hour, and the third fills a fixed fraction of the remaining seats each hour. Find three rules that fit the counts. Which is suitable for planning late into the night if nobody leaves and visitors keep coming? What can you tell about individual arrival times?",
+        "hint": "For each model, identify the quantity with a fixed absolute or relative change per hour.",
+        "solution": "With $t$ hours since the first count the three rules are $48+24t$, $48(3/2)^t$ and $144-96(3/4)^t$. In the third model the number of free seats drops from $96$ to $72$. The first two models eventually exceed capacity and are suitable only for a short interval here. The third stays below capacity and approaches it. It describes a smoothed occupancy trend. Actual seats fill one at a time and may all be taken. The two counts do not give individual arrival times.",
+        "evidenceCriteria": [
+          "Fit all three rules to both counts and identify the remaining-seat factor in the bounded model.",
+          "Judge the long-term predictions against capacity and explain what the smoothed trend tells you about arrivals."
+        ]
+      }
+    },
+    {
+      "goalId": "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+      "de": {
+        "title": "Wann ist der Rest zu klein für die Waage?",
+        "prompt": "Eine Probe nimmt unter gleichbleibenden Bedingungen Wasser auf. Ihre Masse nach $t$ Tagen beträgt im Modell $M(t)=57-25(1/5)^t$ Gramm. Bei einem Unterschied unter $0{,}2$ Gramm kann die Waage die Masse nicht mehr zuverlässig von der Sättigungsmasse unterscheiden. Für welche Zeiten gilt das? Begründe, ob die Probe im Modell dann überhaupt noch Wasser aufnimmt und was aus der momentanen Änderungsrate wird.",
+        "hint": "Unterscheide die Grenze der Masse von der Grenze der Änderungsrate. Prüfe beim Schwellenwert, ob Gleichheit genügt.",
+        "solution": "Der Rest $25(1/5)^t$ beträgt nach drei Tagen genau $25/125=0{,}2$ Gramm. Er fällt streng, also gilt die Bedingung genau für $t>3$. Der Rest bleibt zu jeder endlichen Zeit positiv, die Masse nähert sich $57$ Gramm von unten. Ihre Rate $M'(t)=25\\ln(5)(1/5)^t$ bleibt positiv und geht gegen null. Die Aufnahme setzt sich im Modell fort, auch wenn die Waage den Unterschied zur Sättigung nicht mehr auflösen kann.",
+        "evidenceCriteria": [
+          "Gib den ganzen Zeitbereich mit der richtigen Grenze an und begründe ihn aus dem Verlauf des Restes.",
+          "Erkläre am Rest und an der Rate, wie sich weitere Aufnahme und Messgenauigkeit vertragen."
+        ]
+      },
+      "en": {
+        "title": "When is the gap too small for the balance?",
+        "prompt": "A sample absorbs water under constant conditions. After $t$ days its modelled mass in grams is $M(t)=57-25(1/5)^t$. If the difference from the saturation mass is below $0.2$ grams, the balance can no longer reliably resolve it. For which times does this happen? Explain whether the model predicts any further absorption then and what happens to the instantaneous rate of change.",
+        "hint": "Distinguish the limit of the mass from that of its rate of change. Check whether equality meets the measurement condition.",
+        "solution": "The gap $25(1/5)^t$ is exactly $25/125=0.2$ grams after three days. It decreases strictly, so the condition holds precisely for $t>3$. The gap stays positive at every finite time and the mass approaches $57$ grams from below. Its rate $M'(t)=25\\ln(5)(1/5)^t$ is positive and tends to zero. The model still predicts absorption when the difference from saturation is too small for the balance to resolve.",
+        "evidenceCriteria": [
+          "Give the entire time range with the correct boundary and justify it using the behaviour of the gap.",
+          "Use the gap and the rate to explain how absorption can continue below measurement accuracy."
+        ]
+      }
+    },
+    {
+      "goalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+      "de": {
+        "title": "Vier Terme ohne Graph",
+        "prompt": "Vergleiche $U(x)=x^5-x$, $V(x)=x^{-3}$, $W(x)=3^x-7$ und $Z(x)=\\sin(4x)$. Wohin geht jeder Graph ganz links und ganz rechts? Gib für jeden Term eine begründete Obergrenze für die Zahl der Extrem- und Wendestellen an oder erkläre, warum keine endliche Grenze genügt. Finde für jeden eine geeignete Nullstellenstrategie und führe sie aus.",
+        "hint": "Achte auf den Definitionsbereich und darauf, ob der Grad eine Höchstzahl oder eine tatsächliche Anzahl liefert.",
+        "solution": "Beim Polynom dominiert $x^5$, links geht es gegen minus unendlich, rechts gegen plus unendlich. Die Ableitungsgrade vier und drei erlauben höchstens vier Extrem- und drei Wendestellen. Aus $x(x^2-1)(x^2+1)=0$ folgen die reellen Nullstellen $-1,\\ 0,\\ 1$. Beim Kehrwert $1/x^3$ geht der Wert links von unten und rechts von oben gegen null. Zähler eins, erste Ableitung $-3/x^4$ und zweite Ableitung $12/x^5$ sind im Definitionsbereich nie null. Also gibt es keine Null-, Extrem- oder Wendestellen.\n\nDie Exponentialfunktion nähert sich links $-7$ und wächst rechts unbegrenzt. Beide Ableitungen sind positiv, also hat sie keine Extrem- oder Wendestelle. Aus $3^x=7$ folgt $x=\\ln(7)/\\ln(3)$. Der Sinus hat wegen der Wiederholung auf keiner Seite einen Grenzwert. Jede Periode liefert neue Hoch-, Tief- und Wendestellen. Die Winkelgleichung $4x=k\\pi$ liefert $x=k\\pi/4$ für jede ganze Zahl $k$.",
+        "evidenceCriteria": [
+          "Begründe für alle vier Terme das Verhalten auf beiden Seiten und die Höchstzahlen auf dem jeweiligen Definitionsbereich.",
+          "Führe jede Nullstellensuche so weit, dass alle reellen Lösungen erfasst sind."
+        ]
+      },
+      "en": {
+        "title": "Four formulas without graphs",
+        "prompt": "Compare $U(x)=x^5-x$, $V(x)=x^{-3}$, $W(x)=3^x-7$ and $Z(x)=\\sin(4x)$. What does each graph do far to the left and far to the right? For each formula justify an upper bound on the number of local extrema and inflection points, or explain why no finite bound suffices. Choose and carry out a suitable method for finding the zeros of each function.",
+        "hint": "Pay attention to the domain and to the difference between a degree bound and an actual count.",
+        "solution": "The polynomial is dominated by $x^5$, so it tends to negative infinity on the left and positive infinity on the right. Derivative degrees four and three allow at most four local extrema and three inflection points. From $x(x^2-1)(x^2+1)=0$ the real zeros are $-1,\\ 0,\\ 1$. The reciprocal $1/x^3$ approaches zero from below on the left and from above on the right. The numerator one, the first derivative $-3/x^4$ and the second derivative $12/x^5$ never vanish on the domain. There are no zeros, local extrema or inflection points.\n\nThe exponential approaches $-7$ on the left and grows without bound on the right. Both derivatives are positive, so there are no local extrema or inflection points. Solving $3^x=7$ gives $x=\\ln(7)/\\ln(3)$. Sine repeats and has no limit on either side. Each period contributes new maxima, minima and inflection points. The angle equation $4x=k\\pi$ gives $x=k\\pi/4$ for every integer $k$.",
+        "evidenceCriteria": [
+          "Justify both tails and the bounds on the counts for all four formulas on their respective domains.",
+          "Carry each search far enough to obtain all real zeros."
+        ]
+      }
+    },
+    {
+      "goalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+      "de": {
+        "title": "Zwei Einträge in einem Protokoll",
+        "prompt": "Nach dem Loslassen nimmt eine Auslenkung nach dem Modell $X(t)=76\\cdot2^{-t/6}$ ab. Die Zeit $t$ zählt Sekunden, die Auslenkung Millimeter. Im Protokoll fehlen die Zeit, zu der noch $19$ Millimeter Auslenkung bleiben, und die momentane Änderungsrate zu dieser Zeit. Wähle für jeden Eintrag eine passende Rechnung und begründe deine Wahl. Bei einer anderen Bewegung beschreibt $S(t)=A\\sin(bt)$ mit positiven Parametern die Auslenkung. Der erste Tiefpunkt nach dem Start liegt nach $15$ Sekunden bei $-9$ Millimetern. Ermittle den Term und begründe, welche Information jeweils welchen Parameter bestimmt.",
+        "hint": "Welche Größe misst die Höhe, welche die Steigung? Wo liegt der erste Tiefpunkt innerhalb einer Sinusperiode?",
+        "solution": "Für die gesuchte Zeit muss der Funktionswert stimmen. Aus $76\\cdot2^{-t/6}=19$ folgt $2^{-t/6}=1/4=2^{-2}$, also $t=12$ Sekunden. Für die Rate brauche ich die Steigung. Mit $2^{-t/6}=e^{-(\\ln 2)t/6}$ ergibt sich $X'(t)=-(\\ln 2)X(t)/6$. Zu dieser Zeit beträgt die momentane Änderungsrate $-19\\ln(2)/6$ Millimeter pro Sekunde. Beim Sinus entspricht der erste Tiefpunkt dem Winkel $3\\pi/2$. Aus $15b=3\\pi/2$ folgt $b=\\pi/10$. Der Tiefpunkt hat den Wert der negativen Amplitude, also $A=9$ und $S(t)=9\\sin(\\pi t/10)$.",
+        "evidenceCriteria": [
+          "Begründe und berechne den Zeitpunkt mit der Wertgleichung und die momentane Rate mit der Steigung.",
+          "Leite aus der ersten Tiefpunktzeit und der zugehörigen Auslenkung beide Sinusparameter her."
+        ]
+      },
+      "en": {
+        "title": "Two entries in a log",
+        "prompt": "After release, a displacement decreases according to $X(t)=76\\cdot2^{-t/6}$. Time $t$ is in seconds and displacement in millimetres. A log is missing the time at which the displacement is down to $19$ millimetres and the instantaneous rate of change at that time. Choose and justify a calculation for each entry. A different motion has displacement $S(t)=A\\sin(bt)$ with positive parameters. The first trough after the start comes at $15$ seconds and $-9$ millimetres. Find the formula and explain which piece of information fixes each parameter.",
+        "hint": "Which quantity measures height and which measures slope? Where in a sine period does the first trough occur?",
+        "solution": "To recover the time I need the specified function value. From $76\\cdot2^{-t/6}=19$ I get $2^{-t/6}=1/4=2^{-2}$, hence $t=12$ seconds. For the rate I need the slope. Writing $2^{-t/6}=e^{-(\\ln 2)t/6}$ gives $X'(t)=-(\\ln 2)X(t)/6$. At that instant the signed rate of change is $-19\\ln(2)/6$ millimetres per second. For sine the first trough corresponds to the angle $3\\pi/2$. From $15b=3\\pi/2$ I obtain $b=\\pi/10$. The trough value is the negative of the amplitude, so $A=9$ and $S(t)=9\\sin(\\pi t/10)$.",
+        "evidenceCriteria": [
+          "Justify and find the time using the value equation and the instantaneous rate using the slope.",
+          "Derive both sine parameters from the time of the first trough and its displacement."
+        ]
+      }
+    },
+    {
+      "goalId": "49f9059a-876c-5051-8146-d008b5cc691c",
+      "de": {
+        "title": "Zwei Brüche mit demselben Zähler",
+        "prompt": "Für $x\\ge1$ sollst du die Quotienten $P(x)=x^8/e^x$ und $Q(x)=x^8/(e^x+x^8)$ vergleichen. Weshalb werden beide beliebig klein? Begründe für den ersten den entscheidenden Wachstumsvorteil und nutze ihn dann für den zweiten. Eine Mitschülerin meint, bei einer Multiplikation des Zählers von $P$ mit einer Million bliebe schließlich ein positiver Rest. Prüfe das. Was ändert sich am Vorzeichen, wenn du stattdessen $x^5e^x$ ganz links untersuchst?",
+        "hint": "Vergleiche beim ersten Quotienten zwei Argumente im Abstand eins. Beim zweiten kannst du Zähler und Nenner durch dieselbe positive Größe teilen.",
+        "solution": "Der Schrittfaktor von $P$ ist $(1+1/x)^8/e$. Er geht gegen $1/e$ und bleibt schließlich unter $2/e<1$. Wiederholte Schritte drücken den Wert geometrisch gegen null. Zwischen ganzen Zahlen $k$ und $k+1$ genügt die obere Schranke $eP(k+1)$, weil der Zähler dort höchstens den rechten, der Nenner mindestens den linken Randwert annimmt. Durch Teilen durch $e^x$ folgt $Q(x)=P(x)/(1+P(x))\\to0$. Auch $10^6P(x)$ geht gegen null, da der Faktor fest ist. Für $u=-x\\to+\\infty$ gilt $x^5e^x=-u^5/e^u$. Der Betrag geht gegen null, der Graph nähert sich der Achse von unten.",
+        "evidenceCriteria": [
+          "Begründe die feste Schranke für den Schrittfaktor und erkläre, warum sie den Grenzwert auch für reelle Argumente sichert.",
+          "Übertrage das Ergebnis auf den zweiten Bruch, den festen Vorfaktor und die Annäherungsseite links."
+        ]
+      },
+      "en": {
+        "title": "Two fractions with the same numerator",
+        "prompt": "For $x\\ge1$ consider the ratios $P(x)=x^8/e^x$ and $Q(x)=x^8/(e^x+x^8)$. Why do both become arbitrarily small? Establish the decisive growth advantage for the first, then use it for the second. A classmate claims that multiplying the numerator of $P$ by a million would leave a positive remainder in the limit. Check this. What happens to the sign if you examine $x^5e^x$ far to the left instead?",
+        "hint": "Compare the first ratio at inputs one unit apart. For the second, you can divide the numerator and denominator by the same positive quantity.",
+        "solution": "The step factor for $P$ is $(1+1/x)^8/e$. It tends to $1/e$ and eventually stays below $2/e<1$. Iteration then forces geometric decay to zero. Between the integers $k$ and $k+1$ an upper bound is $eP(k+1)$ because the numerator is at most its right endpoint value and the denominator is at least its left endpoint value. Dividing by $e^x$ gives $Q(x)=P(x)/(1+P(x))\\to0$. Also $10^6P(x)$ tends to zero since the multiplier is fixed. With $u=-x\\to+\\infty$ we have $x^5e^x=-u^5/e^u$. Its magnitude tends to zero and the graph approaches the axis from below.",
+        "evidenceCriteria": [
+          "Justify a fixed bound on the step factor and explain why the limit also holds for real inputs.",
+          "Apply the result to the second fraction, the fixed multiplier and the side of approach on the left."
+        ]
+      }
+    }
+  ]
+}
