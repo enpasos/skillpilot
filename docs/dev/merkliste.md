@@ -21,6 +21,13 @@ C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfu
 - **Voraussetzungen und Themenfolgen der Länder.** Diese Voraussetzungen sind im Kurs ohne Land sinnvoll, widersprechen aber der Themenfolge einzelner Länder: `cb0e05ff`, `dfa53498`, `48e77690` und `2eecd0e2` → `7eeff2de`; `dfa53498` und `c5413852` → `6270e558`; `51bc5513` → `1a1c09f0`; `b1f00a6d` → `5c57dbc7`; `8c97c234` → `d1e26b52`; `d2860d7f` → `53afbda1`. Drei weitere hätten dort nur zusätzliche Vorbereitungen gebracht: `c15fe32d` → `9023226b`, `3bf1ce9e` → `3a5bf7e5` und `b9bbd2a8`, `2ac2e902` → `97b3232d`. Sie stehen deshalb nicht im Graphen. Der Kurs ordnet die Bausteine passend, und die Lektionen erklären den nötigen Gedanken selbst.
 - **Räumliche Ziele in Klasse 9.** `eb070ed2` und `b4fd63de` sind in Hessen Ziele der Klasse 9, ihr Text und ihre Lektion arbeiten aber mit Vektoren auf dem Stand von Q3. Beim Bau der Klasse 9 prüfen, ob die frühere Stufe ein eigenes Ziel braucht.
 - **Abstände im Raum.** `fac75b4a` (Abstandsverfahren auswählen) steht in vielen Ländersichten vor dem Lotfußpunktverfahren. Es gehört in deren Abstandsgruppe.
+- **Aus den Lesungen von Q3.** Diese Punkte halten keinen Baustein auf.
+  - `2f8a3a90` (alte Aufgabe zum Thema von `1a2f287d`) nennt in der Lösung einen falschen Grund. Vor der nächsten Nutzung berichtigen.
+  - Veröffentlichte Aufgaben auf grundlegendem Niveau verlangen den Lotfußpunkt auf einer Geraden. Der Kurs lehrt ihn erst im Leistungskurs (`d2f009c6`).
+  - `f77b9b40` nennt Verhältnisziele, die es nicht prüft. `d110ab96` braucht späteres Wissen. `3c8c4a64` nennt einen Zwischenwert anders, als er sich ergibt ($994{,}9744$).
+  - `45b3a745` zählt die Ordnungen links der Mitte negativ, die Karten und der neue Baustein `bb304d37` nicht.
+  - `6644a4dc` steht jetzt als Übung in `0671f3a2` und hat noch keinen englischen Text.
+  - Zusätzliche Übungen wünschen sich die Leser zu $\mu$ und $\sigma$ am Graphen der Normalverteilung, zum Potenzialtopf bei Farbstoffmolekülen und zu mehreren Elektronen im Topf.
 - **Natürlicher Logarithmus.** Er steht bisher nur im Leistungskursbaustein `f48b5d47`, kein Ziel des Grundkurses nennt ihn. Beim Bau von Q1 klären.
 
 ## Mathematik
