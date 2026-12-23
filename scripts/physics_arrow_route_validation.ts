@@ -42,6 +42,9 @@ export const courseArrowConsumerIds = [
   '006bb12a-1aee-5488-9f4d-c9d44b0dca25', // weight and drag of a falling capsule, names b77a7e93 itself
   '639e999e-c27c-57ab-83f7-cf36f7412200', // field strength and force at a map point of a moon
   'c4b0e421-9878-5e4b-aad6-e0ab74928a28', // velocity and force of a planet on a circular orbit
+  'e7e55310-0f96-5da5-812d-ecbc1025b756', // two field contributions and their sum at one point
+  '6c641fa2-f9f9-5814-af1b-88b42e60142a', // resultant field at a holder
+  '9122cc19-d19d-5672-ac44-1326180c00d0', // field at the centre of a contact grid, names b77a7e93 itself
 ]
 const arrowLedgerPath = 'curricula/DE/Gymnasium/quality/release-model/physik.semantic-kinds.json'
 const arrowDigest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex')
