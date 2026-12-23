@@ -90,6 +90,21 @@ function restoreCoursePreparations(view: CompositionView): string {
   return JSON.stringify(view, null, 2) + '\n'
 }
 
+// Sections before a goal repeat its title. The Path A edition holds the title before its correction.
+function restoreFormerLabels(nodes: CompositionViewNode[], read: (path: string) => string) {
+  const { previousTextByGoalId: texts } = JSON.parse(
+    read('app/scripts/config/physics-course-prerequisite-replay-20261217.json')) as { previousTextByGoalId: Record<string, { title?: string }> }
+  const visit = (rows: CompositionViewNode[]) => {
+    for (const row of rows) {
+      if (row.kind !== 'structure') continue
+      const title = texts[row.id.slice(-36)]?.title
+      if (title) row.label = row.label.slice(0, row.label.indexOf(': ') + 2) + title
+      visit(row.children)
+    }
+  }
+  visit(nodes)
+}
+
 // Bind all five national predecessors to the same edition as the Land
 // projections. Both saved-plan lookup and these checks read the same bytes.
 export function physicsViewAtPathA(repoRoot: string, raw: string): string {
@@ -119,6 +134,7 @@ export function physicsViewAtPathA(repoRoot: string, raw: string): string {
     assert.equal(view.viewId, previous.viewId, binding.path)
     return original
   }
+  restoreFormerLabels(view.rootNodes, read)
   const original = restoreCoursePreparations(view)
   assert.equal(sha256(original), binding.sha256, binding.path)
   return original

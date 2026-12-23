@@ -309,13 +309,21 @@ def lapse_publication_profile(predecessor_path: Path, predecessor_profile: dict,
         assert row["historicalHumanReviewer"] and row["historicalHumanReviewedAt"]
         assert current["humanApproved"] == row["currentHumanApproved"] == "no"
         assert not current["humanReviewer"] and current["humanReviewedAt"] is None
-        assert current["imageUrl"] == row["newImageUrl"]
-        assert current["assetSha256"] == current["aiApprovedAssetSha256"] == "sha256:" + row["newImageSha256"]
         old = row["oldImageUrl"].removeprefix("/assets/goal-visualizations/")
         new = row["newImageUrl"].removeprefix("/assets/goal-visualizations/")
         assert old != new and row["oldImageSha256"] != row["newImageSha256"]
         assert history[old]["sha256"] == row["oldImageSha256"] and history[old]["supersededBy"] == new
-        for path, digest in ((old, row["oldImageSha256"]), (new, row["newImageSha256"])):
+        # A later picture leaves the approval lapsed. The register of replaced pictures must lead to it without a gap.
+        images = [(old, row["oldImageSha256"]), (new, row["newImageSha256"])]
+        while (latest := images[-1][0]) in history:
+            assert history[latest]["sha256"] == images[-1][1]
+            successor = history[latest]["supersededBy"]
+            assert successor not in dict(images)
+            following = history[successor]["sha256"] if successor in history else current["assetSha256"].removeprefix("sha256:")
+            images.append((successor, following))
+        assert current["imageUrl"] == "/assets/goal-visualizations/" + images[-1][0]
+        assert current["assetSha256"] == current["aiApprovedAssetSha256"] == "sha256:" + images[-1][1]
+        for path, digest in images:
             for mirror in ("app/public/assets/goal-visualizations/", "curricula/DE/Gymnasium/visualizations/"):
                 assert hashlib.sha256((ROOT / (mirror + path)).read_bytes()).hexdigest() == digest
     counts = profile["expectedCounts"]["quality"]

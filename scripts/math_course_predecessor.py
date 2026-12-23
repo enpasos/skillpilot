@@ -32,6 +32,10 @@ PATH_B_VISUALIZATIONS = {
     'd8305a49-6d45-52aa-ab88-9163c3b9f198': 'jpg',
 }
 VISUALIZATION_FIELDS = ('provider', 'description', 'altText', 'license')
+# What a reviewed edit may change in a goal. An exam gets a new edition with its own ID instead.
+EDITED_TEXTS = {'title', 'titleEn', 'description', 'descriptionEn'}
+EDITED_LISTS = {'requires', 'tags'}
+EDITED_PICTURE_FIELDS = {'title', 'url', 'provider', 'altText', 'license', 'reviewStatus'}
 
 
 def _sha256(value):
@@ -160,6 +164,45 @@ def _remove_course_tasks(catalog, layer):
         raise ValueError('Mathematics course tasks do not restore the previous catalog')
 
 
+def former_math_requires(root):
+    """The prerequisites each edited goal had in the published Land courses."""
+    replay = json.loads((root / 'app/scripts/config/math-course-prerequisite-replay-20261217.json').read_text())
+    return {key: edition['previous']['requires'] for key, edition in replay.get('goalEditions', {}).get('goals', {}).items()
+            if 'requires' in edition['previous']}
+
+
+def _restore_goal_editions(catalog, layer):
+    """Give every edited goal back the text, prerequisites and picture data the calendar knows."""
+    if (not isinstance(layer, dict) or set(layer) != {'goals', 'previousCatalogSha256WithoutLearningUnits'}
+            or not isinstance(layer['goals'], dict) or not layer['goals']):
+        raise ValueError('Invalid Mathematics goal editions')
+
+    def former_text(old, current):
+        return isinstance(old, str) and old.strip() and isinstance(current, str) and old != current
+
+    goals = {g['id']: g for g in catalog['goals']}
+    for goal_id, edition in layer['goals'].items():
+        goal = goals.get(goal_id, {})
+        previous = edition.get('previous') if isinstance(edition, dict) else None
+        if (goal.get('type') != 'atomic' or not isinstance(previous, dict) or not previous
+                or set(edition) != {'currentSha256', 'previous'} or _sha256(goal) != edition['currentSha256']
+                or set(previous) - EDITED_TEXTS - EDITED_LISTS - {'picture'}
+                or any(not former_text(previous[key], goal.get(key)) for key in EDITED_TEXTS & previous.keys())
+                or any(not _identifiers(previous[key]) or previous[key] == goal.get(key)
+                       for key in EDITED_LISTS & previous.keys())):
+            raise ValueError('Invalid Mathematics goal edition: ' + goal_id)
+        if 'picture' in previous:
+            links = [link for link in goal.get('resourceLinks') or [] if link.get('type') == 'goal-visualization']
+            picture = previous['picture']
+            if (len(links) != 1 or not isinstance(picture, dict) or not picture or set(picture) - EDITED_PICTURE_FIELDS
+                    or any(not former_text(old, links[0].get(key)) for key, old in picture.items())):
+                raise ValueError('Invalid Mathematics goal edition: ' + goal_id)
+            links[0].update(picture)
+        goal.update(deepcopy({key: value for key, value in previous.items() if key != 'picture'}))
+    if _sha256(project_out_learning_units(catalog)) != layer['previousCatalogSha256WithoutLearningUnits']:
+        raise ValueError('Mathematics goal editions do not restore the previous catalog')
+
+
 def _restore_application_preparations(catalog, change):
     """Undo just the two appended prerequisites before checking the earlier task and image pins."""
     pins = change.get('currentSha256ByGoalId') if isinstance(change, dict) else None
@@ -244,6 +287,8 @@ def _before_path_b(catalog, delta):
     previous = deepcopy(catalog)
     if 'courseTasks' in delta:
         _remove_course_tasks(previous, delta['courseTasks'])
+    if 'goalEditions' in delta:
+        _restore_goal_editions(previous, delta['goalEditions'])
     for layer in reversed(delta.get('assessmentEditions', [])):
         _restore_assessment_editions(previous, layer)
     if 'q3Assessments' in delta:

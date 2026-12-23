@@ -226,6 +226,16 @@ class CircuitProjection:
             self.previous[key] = dict(self.goals[key], **fields)
         self.requires = closure(self.goals)
         self.old_requires = closure(self.previous)
+        self.titles = {key: (old["title"], goals[key]["title"])
+                       for key, old in physics.items() if key in goals and goals[key]["title"] != old["title"]}
+
+    def _named(self, view, former=False):
+        """Sections before a goal repeat its title. A corrected title changes nothing else in them."""
+        view = deepcopy(view)
+        for row in walk(view["rootNodes"]):
+            if "children" in row and (titles := self.titles.get(row["id"][-36:])):
+                row["label"] = row["label"].replace(titles[former], titles[not former])
+        return view
 
     @contextmanager
     def source_graph(self, goals, prerequisites):
@@ -251,7 +261,7 @@ class CircuitProjection:
             from canonical_school_course import project
             return project(view)
         self._retire(view, self.current_requires, _retired_physics_places)
-        return view
+        return self._named(view)
 
     def _retire(self, view, requires, prior_places):
         raw = self.roles(view)["target"]
@@ -400,6 +410,7 @@ class CircuitProjection:
         if fingerprint(view) == receipt["beforeSha256"]:
             return view
         result = physics_view_before_math_course(physics_view_before_physics_course(view))
+        result = self._named(result, former=True)
         rows = list(walk(result["rootNodes"]))
         if any(not (0 <= i < len(rows)) for key in ("inserted", "earlierAcquisitions") for i in receipt[key]):
             raise ValueError("Invalid circuit places in " + view["viewId"])
@@ -412,6 +423,7 @@ class CircuitProjection:
                 row["children"][:] = [child for child in row["children"] if id(child) not in extra]
             if row.get("id") in orders:
                 row["childOrder"] = orders[row["id"]]
-        if fingerprint(result) != receipt["beforeSha256"] or self.author(result) != view:
+        if (fingerprint(result) != receipt["beforeSha256"]
+                or self.author(result) != self._named(view)):
             raise ValueError("Invalid circuit edition in " + view["viewId"])
         return result

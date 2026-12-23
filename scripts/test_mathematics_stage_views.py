@@ -75,13 +75,14 @@ def seki_backward_demands(n, view, configured):
 class MathematicsPathBReplayTest(unittest.TestCase):
     def test_q3_replay_preserves_the_original_solutions_and_scope(self):
         from math_course_predecessor import (_remove_course_tasks, _restore_assessment_editions,
-                                             _restore_q3_assessments, _sha256)
+                                             _restore_goal_editions, _restore_q3_assessments, _sha256)
         replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
         change = replay['q3Assessments']
         self.assertEqual(change['previousCatalogSha256WithoutLearningUnits'],
                          'b45e491ab1ba053983c88a1792cd6a21968e5cf4aa9ce8e842f84fa0f81c2902')
         catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
         _remove_course_tasks(catalog, replay['courseTasks'])
+        _restore_goal_editions(catalog, replay['goalEditions'])
         for layer in reversed(replay['assessmentEditions']):  # Later layers are undone first, as in the replay.
             _restore_assessment_editions(catalog, layer)
         _restore_q3_assessments(copy.deepcopy(catalog), change)
@@ -103,10 +104,12 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                                             dict(change, currentSha256ByGoalId=pins))
 
     def test_a_revised_edition_restores_only_its_unchanged_predecessor(self):
-        from math_course_predecessor import _remove_course_tasks, _restore_assessment_editions, _sha256
+        from math_course_predecessor import (_remove_course_tasks, _restore_assessment_editions,
+                                             _restore_goal_editions, _sha256)
         replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
         catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
         _remove_course_tasks(catalog, replay['courseTasks'])
+        _restore_goal_editions(catalog, replay['goalEditions'])
         layer = replay['assessmentEditions'][-1]
         _restore_assessment_editions(copy.deepcopy(catalog), layer)
         goals = {row['id']: row for row in catalog['goals']}
@@ -146,6 +149,46 @@ class MathematicsPathBReplayTest(unittest.TestCase):
         used['goals'][0]['requires'] = [*used['goals'][0].get('requires', []), last['id']]
         with self.assertRaisesRegex(ValueError, 'course tasks do not restore'):
             _remove_course_tasks(used, layer)
+
+    def test_an_edited_goal_gets_back_only_its_former_text_prerequisites_and_picture(self):
+        from math_course_predecessor import _restore_goal_editions, _sha256
+        picture = dict(type='goal-visualization', url='/alt.png', altText='Alt', provider='P')
+        old = dict(id='goal', type='atomic', title='T', description='Alt', requires=['a'], contains=[],
+                   resourceLinks=[picture, dict(type='tool', url='/werkzeug')], examData=dict(points=3))
+        new = dict(old, description='Neu', requires=['a', 'b'], resourceLinks=[dict(picture, url='/neu.png', altText='Neu'),
+                                                                              old['resourceLinks'][1]])
+        former = dict(description='Alt', requires=['a'], picture=dict(url='/alt.png', altText='Alt'))
+        cluster = dict(id='group', type='cluster', title='Neu', contains=['goal'])
+
+        def restore(goal, previous, key='goal', **override):
+            # Every live goal is pinned anew. The predecessor still binds everything else.
+            rows = [copy.deepcopy(goal), copy.deepcopy(cluster)]
+            pins = {g['id']: _sha256(g) for g in rows}
+            layer = dict(goals={key: dict(currentSha256=pins.get(key, ''), previous=previous)},
+                         previousCatalogSha256WithoutLearningUnits=_sha256(dict(goals=[old, cluster])))
+            _restore_goal_editions(dict(goals=rows), dict(layer, **override))
+            return rows[0]
+
+        self.assertEqual(restore(new, former), old)
+        for previous in ({}, dict(former, description='Neu'), dict(former, description=' '), dict(former, titleEn='T'),
+                         dict(former, requires=['a', 'b']), dict(former, requires=['a', 'a']), dict(former, picture={}),
+                         dict(former, picture=dict(url='/neu.png')), dict(former, picture=dict(role='primary')),
+                         dict(former, examData=dict(points=2)), dict(former, contains=[])):
+            with self.subTest(previous=previous), self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(new, previous)
+        for goal in (dict(new, resourceLinks=[]), dict(new, resourceLinks=[new['resourceLinks'][0]] * 2)):
+            with self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(goal, former)
+        for key, previous in (('group', dict(title='Alt')), ('missing', former)):
+            with self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(new, previous, key=key)
+        # An unnamed edit, also one of the exam, never passes.
+        for goal in (dict(new, title='Anders'), dict(new, examData=dict(points=4))):
+            with self.assertRaisesRegex(ValueError, 'goal editions do not restore'):
+                restore(goal, former)
+        for override in (dict(goals={}), dict(other='unexpected')):
+            with self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal editions'):
+                restore(new, former, **override)
 
     def test_only_the_two_reviewed_applications_gain_their_preparations(self):
         from math_course_predecessor import _restore_application_preparations, _sha256
