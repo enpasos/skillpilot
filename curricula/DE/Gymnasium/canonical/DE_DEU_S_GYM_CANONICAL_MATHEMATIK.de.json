@@ -3824,7 +3824,15 @@
         "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
         "c9710df6-4066-5c56-94f1-66751eb8c7f4",
         "449f56c0-2ee5-5861-9ecd-90b1c4b0a63a",
-        "fbe2acd2-0182-514c-8b02-7cad1ded4be0"
+        "fbe2acd2-0182-514c-8b02-7cad1ded4be0",
+        "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+        "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+        "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+        "3a9d8e9e-01a0-5b2b-bf36-61ebb796306e",
+        "3d68edb5-a647-57ab-b653-7b202bf742ef",
+        "2901220c-f533-5c66-befe-299b53ab5e69",
+        "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+        "f4a61216-0a92-5a36-a250-0357b061a49f"
       ],
       "requires": [],
       "applicability": {
@@ -108841,14 +108849,14 @@
             {
               "id": "D",
               "points": 3,
-              "description": "Kern: Die Freigabe mit den Spaltensummen ablehnen, weil jeder Ausgangsbestand genau einmal ganz verteilt werden muss. Wer die passenden Zeilensummen zur Freigabe nutzt, verfehlt den Kern. Detail: Die quadratische Form und die Nichtnegativität aus der Sache begründen.",
-              "descriptionEn": "Essential: Reject the approval using the column sums because each source stock must be allocated in full exactly once. Approving the proposal on the basis of its row sums misses the core. Detail: Justify the square shape and nonnegativity in context."
+              "description": "Kern: Die Freigabe mit den Spaltensummen ablehnen, weil jeder Ausgangsbestand genau einmal ganz verteilt werden muss. Wer die passenden Zeilensummen zur Freigabe nutzt, verfehlt den Kern. Detail: Die quadratische Form, die Nichtnegativität und eine auffällige Summe aus der Sache deuten.",
+              "descriptionEn": "Essential: Reject the approval using the column sums because each source stock must be allocated in full exactly once. Approving the proposal on the basis of its row sums misses the core. Detail: Interpret the square shape, the nonnegativity and one sum that stands out in context."
             },
             {
               "id": "E",
               "points": 3,
-              "description": "Kern: Aus Bestandsänderung und Transportverhältnis die Wechselanteile beider Herkünfte rekonstruieren und damit die Übergangsmatrix angeben. Bloße Bestandsdifferenzen sind keine Wechselanteile. Detail: Die Vorhersage für morgen ablehnen, weil die neue Regel nicht nur vom jetzigen Ort abhängt.",
-              "descriptionEn": "Essential: Recover the switching fractions of both sources from the change in stock and the ratio of flows and use them to give the transition matrix. Differences in stock alone are not switching fractions. Detail: Reject the prediction for tomorrow because the new rule does not depend on present location alone."
+              "description": "Kern: Aus Bestandsänderung und Transportverhältnis die Übergangsmatrix des heutigen Wechsels entwickeln und begründet ablehnen, damit morgen vorherzusagen. Bloße Bestandsdifferenzen sind keine Wechselanteile. Wer die eine Beobachtung als feste Regel für morgen nimmt, verfehlt den Kern. Detail: Die Zahl der hinein- und der hinausgetragenen Stühle angeben.",
+              "descriptionEn": "Essential: Develop the transition matrix of today's move from the change in stock and the ratio of flows, and reject its use for predicting tomorrow with a reason. Differences in stock alone are not switching fractions. Taking the one observation as a fixed rule for tomorrow misses the core. Detail: State how many chairs went in and how many came out."
             }
           ]
         },
@@ -109563,6 +109571,922 @@
         "solutionContentEn": "**A.** One possible mapping assigns $0,1,2,3,4$ to left and $5,6,7,8,9$ to right. Read the next two digits for each turn, reset to the starting square between turns, and record a return when the directions differ. With one denoting a return the record is $0,1,1,1,0,0,0,0,0,0,0,0$. The estimate is $3/12=1/4$. Any fair mapping specified in advance with its matching evaluation is equally valid.\n\n**B.** The directions at each individual step are indeed equally likely, but the first step determines the second. Two steps left or two steps right are possible in the game and absent from the simulation. Every simulated turn returns. The proportion is $1$ for any number of turns.\n\n**C.** Jo estimates return after eight steps, which is a different event. A turn can be at the start after two steps and elsewhere after eight. Kim independently repeats the same trial four times as often since $1536/384=4$. As a rule of thumb, typical fluctuations in the proportion are then about half as large. Different random sequences yield different counts, so even with more turns a single estimate can be further from the model value.\n\n**D.** Unassisted turns return with probability $1/2$ because after either first step exactly one of two equally likely directions leads back. Writing $q$ for the share of assisted turns gives return probability $q+(1-q)/2$. The observed proportion is $1105/1625=0.68$. Equating these for estimation gives $q\\approx2\\cdot0.68-1=0.36$. That is about $36\\,\\%$ under the assumed game rule. The observed proportion fluctuates, and other rules can also increase returns. A record of returns alone cannot establish that an assist was used."
       },
       "phase": "Q1"
+    },
+    {
+      "id": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+      "shortKey": "assess_mixing_desk_traces",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du rekonstruierst Signalverläufe und prüfst, was ein Mischpultprotokoll über eine Aufnahme verrät.",
+      "descriptionEn": "You reconstruct signal traces and assess what a mixing desk log establishes about a recording.",
+      "requires": [
+        "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+        "d0475ed5-cb6f-5694-9501-a1c94288d65a"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB3",
+        "processCompetencies": [
+          "K1.4",
+          "K4.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "GLOBAL",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_MIXING_DESK_TRACES"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/mixing-desk-traces-20261223-v1/author-assessment.json",
+      "title": "Zwei Spuren eines Mischpults",
+      "titleEn": "Two traces from a mixing desk",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+          "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+          "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+          "55fa9261-c48e-5f0a-8821-20fe0ca6507d",
+          "d0475ed5-cb6f-5694-9501-a1c94288d65a"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB2",
+          "AB3"
+        ],
+        "scoring": {
+          "maxPoints": 15,
+          "passingPoints": 12.5,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Den Summengraphen durch Addition zeitgleicher Höhen so skizzieren, dass sein Maximum aus dem Verlauf folgt. Die Lage eines Einzelmaximums ist kein Beleg. Detail: Die Höhe am Maximum nennen. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Ohne Kern erhält der Schritt null Punkte. Gleichwertige Belege und andere richtige Wege zählen voll, auch wenn ein Beleg in einem anderen Teil steht. Richtige Weiterarbeit mit einem früheren Ergebnis zählt voll. Kleine Rechen-, Schreib- und Einheitenfehler kosten bei richtigem Verständnis zusammen höchstens $0{,}5$ Punkte. Ein Vorzeichen oder eine Aussage, die den geprüften Zusammenhang inhaltlich umkehrt, ist kein kleiner Fehler.",
+              "descriptionEn": "Core: Sketch the sum by adding heights at matching times so that the graph establishes its maximum. The position of an individual peak is insufficient. Detail: Give the height at the maximum. For all steps: Award $2.5$ marks for a justified core and a further $0.5$ for the detail. Without the core the step earns zero. Give full credit for equivalent evidence and other valid methods, including evidence given in another part. Give full credit for correct subsequent work based on an earlier result. With sound understanding, minor arithmetic, notation and unit slips cost at most $0.5$ marks in total. A sign or statement that reverses the relationship being tested is a conceptual error."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die Vorzeichenskizze des Produkts aus den Nulldurchgängen und Vorzeichen der Faktoren begründen. Wer beim Ausgleich zweier von null verschiedener Höhen auch das Produkt null setzt, verfehlt diese Zuordnung. Detail: Die Produkthöhe beim Ausgleich ausrechnen.",
+              "descriptionEn": "Core: Justify the sign sketch of the product from the zeros and signs of its factors. Setting the product to zero when two nonzero heights cancel contradicts that argument. Detail: Calculate the product height at cancellation."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Die fehlende Spur durch einen Rückschluss rekonstruieren, der Skizzenverlauf, Tabellenhöhen und den im Text gegebenen Höhenbezug tatsächlich nutzt. Detail: Die Verbindung der rekonstruierten Werte begründen.",
+              "descriptionEn": "Core: Reconstruct the missing track by an argument that uses the shape of the sketch, the tabulated heights and the offset in the note. Detail: Justify how the recovered values are connected."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Eine beschriftete Darstellung entwerfen, in der Einstellung und zugehörige stumme Zeiten unterscheidbar sind, und ihre Lesart an konkreten Einstellungen zeigen. Die bloße Nennung einer Diagrammart genügt nicht. Detail: Eine für diese Darstellung unsichtbare Einzelinformation benennen.",
+              "descriptionEn": "Core: Design a labelled representation that distinguishes settings and their silent times and demonstrate how it is read for concrete settings. A chart type alone is insufficient. Detail: Identify one piece of individual information hidden in that representation."
+            },
+            {
+              "id": "E",
+              "points": 3,
+              "description": "Kern: Die behauptete erste Überschreitungszeit anhand der Datenlücke beurteilen und eine Verbesserung vorschlagen, die gerade diese zeitliche Lücke verkleinert. Wer verbundene Messpunkte als beobachteten Zwischenverlauf liest, verfehlt den Kern. Detail: Die an den Enden trotz Messfehler gesicherte Schwellenlage angeben.",
+              "descriptionEn": "Core: Assess the proposed first crossing time using the gap in the observations and propose an improvement that addresses this timing gap. Treating the connecting line as an observed trace misses the core. Detail: State what the endpoint readings establish despite their errors."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/mixing-desk-traces-20261223-v1/author-assessment.json",
+        "taskContent": "**A.** Ein digitales Mischpult addiert zwei vorzeichenbehaftete Signale $f$ und $g$ in derselben Einheit. Die Tabelle gibt ihre exakten Höhen zu den Zeiten $t$ in Sekunden an, beide Graphen verlaufen zwischen benachbarten Spalten gerade. Skizziere die Summe als Verlauf in Worten oder als Tabelle mit Verbindungsregel und begründe, wo und wie hoch ihr Maximum ist.\n\n| $t$ | $31$ | $37$ | $43$ | $49$ |\n| --- | --- | --- | --- | --- |\n| $f(t)$ | $18$ | $16$ | $6$ | $-6$ |\n| $g(t)$ | $-18$ | $9$ | $12$ | $15$ |\n\n**B.** Eine zweite Anzeige zeigt das Produkt derselben Signale. Beschreibe für den ganzen Ausschnitt, wo der Produktgraph über, auf und unter der Achse liegt. Belege die Übergänge und gib für einen Zeitpunkt, an dem die Summe null ist, die Produkthöhe an.\n\n**C.** In einem anderen Ausschnitt fehlen alle Werte der zweiten Spur. Der Summengraph verläuft von Sekunde $51$ bis $57$ geradlinig um zwölf Einheiten nach oben und bis Sekunde $63$ geradlinig auf die Anfangshöhe zurück, die senkrechte Skala hat keine Zahlen. Die Tabelle der ersten Spur gibt für diese drei Zeiten $19,7,13$ an, verbunden durch Strecken. Laut Protokoll lag die Summe zu Beginn acht Einheiten über der ersten Spur. Rekonstruiere den ganzen fehlenden Verlauf und erkläre, wie die drei Quellen zusammenwirken.\n\n**D.** Beim Abmischen lässt sich die zweite Spur des ersten Ausschnitts mit einem festen Faktor $k$ von null bis einschließlich eins gewichten. Die Redaktion möchte verschiedene Einstellungen vergleichen und für jede sehen, wann sich die beiden Beiträge aufheben. Entwirf eine dafür brauchbare Darstellung als Text. Zeige an zwei selbst gewählten Einstellungen, wie man sie liest. Welche Einzelinformation bleibt darin unsichtbar?\n\n**E.** Ein Ausdruck aus einer weiteren Aufnahme verbindet nur zwei Messpunkte. Bei Sekunde $71$ zeigt er $96$, bei Sekunde $79$ zeigt er $104$ Einheiten, jeweils mit höchstens einer Einheit Messfehler. Seine Höhenachse beginnt bei $95$. Die Redaktion liest für das erstmalige Überschreiten von $100$ Einheiten die Sekunde $75$ ab. Was ist trotz Messfehler gesichert? Beurteile die Zeitangabe für den Schnitt und schlage eine gezielte Verbesserung vor.\n\nJeder Teil zählt $3$ Punkte. Bestanden ab $12{,}5$ von $15$ Punkten. Gib deine Lösung als Text ab.",
+        "solutionContent": "**A.** Zu den Zeiten $31,37,43,49$ hat die Summe die Höhen $0,25,18,9$. Die Summe zweier gleichmäßiger Änderungen ist auf jedem Abschnitt wieder gleichmäßig. Die Strecken steigen bis zur Sekunde $37$ und fallen dann, also ist $25$ die größte Höhe. Die höchsten Punkte der Einzelspuren liegen an anderen Stellen.\n\n**B.** Die erste Spur erreicht in der Mitte des letzten Abschnitts, bei $46$, die Null. Die zweite gewinnt auf dem ersten Abschnitt $27$ Einheiten in sechs Sekunden und erreicht nach $18/(27/6)=4$ Sekunden bei $35$ die Null. Auf $[31,35)$ und $(46,49]$ haben die Spuren verschiedene Vorzeichen, auf $(35,46)$ sind beide positiv. Genau bei $35$ und $46$ ist das Produkt null. Beim Ausgleich der Höhen in Sekunde $31$ ergibt es $18\\cdot(-18)=-324$.\n\n**C.** Tabelle und Protokoll verankern die Summenspur bei $19+8=27$. Der Graph liefert damit die Summenhöhen $27,39,27$. Nach Abzug der tabellierten ersten Spur bleiben $8,32,14$. Zwischen den drei Zeiten sind Summe und erster Summand gerade, also auch ihre Differenz. Zwei Strecken verbinden die rekonstruierten Höhen.\n\n**D.** Eine Kurvenschar hat die Zeit waagerecht und die gemischte Höhe $f(t)+kg(t)$ senkrecht. Jede Linie wird mit ihrer Einstellung beschriftet. Ihre Schnittstellen mit der Zeitachse zeigen die stummen Zeiten. Bei $k=0$ ist das Sekunde $46$, bei $k=1$ Sekunde $31$. Eine einzelne Summenhöhe verrät die beiden Beiträge nicht. Auch eine Darstellung mit Einstellung und zugehörigen Nullzeiten auf den Achsen erfüllt den Zweck, wenn alle Nullzeiten ablesbar sind.\n\n**E.** Die erste tatsächliche Höhe liegt sicher unter, die zweite sicher über der Schwelle, denn $97<100<103$. Die Verbindungsstrecke erreicht die Schwelle in der Mitte. Gemessen wurde dort nichts. Der Verlauf könnte schon kurz nach der ersten Ablesung über der Schwelle liegen oder bis kurz vor der zweiten darunter bleiben. Sogar frühere Überschreitungen sind durch die zwei Punkte nicht ausgeschlossen. Für den ersten aufgezeichneten Wert über der Schwelle hilft die vollständige digitale Folge ab Aufnahmebeginn mit Zeitmarken und ausreichender Genauigkeit. Ein vergrößerter Achsenausschnitt macht Unterschiede sichtbar, liefert aber keine weiteren Zeiten.",
+        "taskContentEn": "**A.** A digital mixing desk adds two signed signals $f$ and $g$ measured in the same unit. The table gives their exact heights at times $t$ in seconds, and both graphs are straight between adjacent columns. Sketch the sum in words or as a table with a joining rule and justify the position and height of its maximum.\n\n| $t$ | $31$ | $37$ | $43$ | $49$ |\n| --- | --- | --- | --- | --- |\n| $f(t)$ | $18$ | $16$ | $6$ | $-6$ |\n| $g(t)$ | $-18$ | $9$ | $12$ | $15$ |\n\n**B.** A second display shows the product of the same signals. Describe where its graph is above, on and below the axis throughout the extract. Justify the transitions and give the product height at a time when the sum is zero.\n\n**C.** All values of the second track are missing in a different extract. The sum graph rises in a straight line by twelve units from second $51$ to $57$ and returns in a straight line to its initial height by second $63$; the vertical scale is unnumbered. The table for the first track gives $19,7,13$ at those times, joined by line segments. A log note puts the initial sum eight units above the first track. Recover the entire missing trace and explain how the three sources work together.\n\n**D.** For the first extract the editor can scale the second track by a fixed factor $k$ between zero and one inclusive. The editor wants to compare settings and see when the two contributions cancel for each setting. Design a suitable representation in text. Use two settings of your choice to show how to read it. What information about the individual signals is hidden?\n\n**E.** A printout from another recording joins just two readings. At second $71$ it shows $96$ units and at second $79$ it shows $104$, each accurate to within one unit. Its vertical axis begins at $95$. Looking for the first time the signal exceeded $100$, the editor reads off second $75$. What is certain despite the measurement errors? Assess that time as a basis for editing and suggest a specific improvement.\n\nEach part carries $3$ marks. The pass mark is $12.5$ out of $15$. Submit your answer as text.",
+        "solutionContentEn": "**A.** At times $31,37,43,49$ the sum has heights $0,25,18,9$. Adding two constant rates of change gives a constant rate on each section. The segments rise until second $37$ and then fall, so $25$ is the greatest height. The individual tracks peak elsewhere.\n\n**B.** The first track stays positive up to the midpoint of the final segment, at $46$. The second gains $27$ units in six seconds on the first segment and reaches zero after $18/(27/6)=4$ seconds, at $35$. On $[31,35)$ and $(46,49]$ the signs differ, whereas on $(35,46)$ both are positive. The product is zero precisely at $35$ and $46$. When the heights cancel at second $31$, the product is $18\\cdot(-18)=-324$.\n\n**C.** The table and note anchor the sum at $19+8=27$. Its graph then gives heights $27,39,27$. Subtracting the tabulated first track leaves $8,32,14$. Both the sum and the first track are straight between the three times, so their difference is straight there too. Two segments join the recovered heights.\n\n**D.** Use a family of curves with time horizontally and mixed height $f(t)+kg(t)$ vertically. Label each curve with its setting. Its intersections with the time axis give the silent times. At $k=0$ this is second $46$ and at $k=1$ second $31$. A single mixed height does not identify its two contributions. A plot of setting against associated zero times also works if all zero times can be read off.\n\n**E.** The first true height is certainly below the threshold and the second above it, since $97<100<103$. The joining segment reaches the threshold halfway across, but no reading was taken there. The signal could already be above the threshold shortly after the first reading or stay below until just before the second. Even earlier crossings are consistent with the two points. To locate the first recorded value above threshold, one could use the complete digital sequence from the start with time stamps and adequate precision. Enlarging the vertical scale makes differences visible without supplying extra timing information."
+      }
+    },
+    {
+      "id": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+      "shortKey": "assess_slider_readout",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du untersuchst eine Anzeige, deren Wert von einer veränderlichen Einstellung abhängt, und rekonstruierst die Bewegung der Einstellung.",
+      "descriptionEn": "You investigate a display driven by a changing setting and reconstruct how the setting moves.",
+      "requires": [
+        "91311908-9209-58e4-8429-99dad9df546d",
+        "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB3",
+        "processCompetencies": [
+          "K2.3",
+          "K5.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "GLOBAL",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_SLIDER_READOUT"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/slider-readout-20261223-v1/author-assessment.json",
+      "title": "Was zeigt die zweite Skala?",
+      "titleEn": "What does the second scale show?",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "91311908-9209-58e4-8429-99dad9df546d",
+          "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB2",
+          "AB3"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Den Anzeigegraphen aus der Reihenfolge der durchlaufenen Einstellungen skizzieren, sodass die Umkehr der Skala und die des Schiebers im Verlauf erkennbar sind. Ein direkt gegen die Zeit gelesener Skalengraph verfehlt die Verkettung. Detail: Die Nullzeiten angeben. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Ohne Kern erhält der Schritt null Punkte. Gleichwertige Belege und andere richtige Wege zählen voll, auch wenn ein Beleg in einem anderen Teil steht. Richtige Weiterarbeit mit einem früheren Ergebnis zählt voll. Kleine Rechen-, Schreib- und Einheitenfehler kosten bei richtigem Verständnis zusammen höchstens $0{,}5$ Punkte. Ein Vorzeichen oder eine Aussage, die den geprüften Zusammenhang inhaltlich umkehrt, ist kein kleiner Fehler.",
+              "descriptionEn": "Core: Sketch the display graph from the order in which the settings are visited so that both the reversal of the scale and the reversal of the slider appear. Reading the scale straight against time misses the composition. Detail: Give the zero times. For all steps: Award $2.5$ marks for a justified core and a further $0.5$ for the detail. Without the core the step earns zero. Give full credit for equivalent evidence and other valid methods, including evidence given in another part. Give full credit for correct subsequent work based on an earlier result. With sound understanding, minor arithmetic, notation and unit slips cost at most $0.5$ marks in total. A sign or statement that reverses the relationship being tested is a conceptual error."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die Ableitung der Verkettung aus der äußeren Tangentensteigung an der erreichten Einstellung und der inneren Einstellrate herleiten, mit erkennbarer Zuordnung der Funktionen. Die äußere Steigung allein oder an der Zeit als Argument genügt nicht. Detail: Das Vorzeichen als Richtung der Anzeige deuten.",
+              "descriptionEn": "Core: Derive the composite rate from the outer tangent slope at the attained setting and the inner setting rate, identifying the two functions in the argument. The outer slope alone or evaluated at the time is insufficient. Detail: Interpret the sign as a direction of change."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Den behaupteten Vergleich durch das Zusammenwirken der beiden Raten an beiden Zeitpunkten prüfen. Allein aus der kleineren Einstellrate auf eine kleinere Anzeigerate zu schließen verfehlt den Kern. Detail: Die beiden Raten mit ihrer Zeiteinheit angeben.",
+              "descriptionEn": "Core: Test the proposed comparison using the joint effect of the two rates at both instants. Inferring a lower display rate solely from a lower setting rate misses the core. Detail: Give both rates with their time unit."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Die für den protokollierten Wert möglichen Einstellraten rückwärts aus der jeweils zugehörigen lokalen Steigung gewinnen. Nur einen Ast als grundsätzlich möglich zu behandeln lässt die Rekonstruktion unvollständig. Detail: Die Raten mit Einheit eindeutig ihren Einstellungen zuordnen.",
+              "descriptionEn": "Core: Recover the possible setting rates for the logged reading from the local slope on each relevant branch. Treating only one branch as possible leaves the reconstruction incomplete. Detail: Pair the rates and their units unambiguously with their settings."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/slider-readout-20261223-v1/author-assessment.json",
+        "taskContent": "**A.** Eine Anzeige übersetzt die Einstellung eines Schiebers in einen Wert. Der Zeitgraph der Einstellung verbindet die Punkte $(32\\mid11)$, $(41\\mid20)$ und $(50\\mid11)$ geradlinig, mit Sekunden waagerecht. Die Skala der Anzeige verbindet in den Koordinaten (Einstellung, Anzeigewert) die Punkte $(11\\mid3)$, $(14\\mid-6)$ und $(20\\mid6)$ geradlinig. Skizziere den Zeitgraphen der Anzeige mit allen Richtungswechseln und bestimme, wann er die Nullhöhe passiert. Eine Beschreibung genügt.\n\n**B.** Eine andere, glatte Skala hat die Funktion $F$. Bei Einstellung $20$ verläuft ihre Tangente durch $(20\\mid42)$ und $(27\\mid37)$. Der Schieber folgt in der Nähe der achten Sekunde dem Gesetz $u(t)=29-(t-11)^2$. Ermittle die momentane Anzeigerate bei $t=8$. Kennzeichne im Ableitungsweg die innere und die äußere Funktion und deute das Vorzeichen.\n\n**C.** Eine dritte Skala liefert $H(u)=u^3/27$. In einem Lauf steigt die Einstellung zuerst bei $u=6$ mit neun und später bei $u=15$ mit vier Einstellungseinheiten pro Sekunde. Eine Kollegin schließt daraus, die Anzeige steige beim späteren Zeitpunkt langsamer. Prüfe ihren Schluss für diese beiden Zeitpunkte und erkläre, was sich am Schieber und was sich an der Skala geändert hat.\n\n**D.** Bei einer weiteren Skala $J(u)=(u-33)^2+14$ speichert das Protokoll nur den Anzeigewert $63$ und die momentane Anzeigerate von $-21$ Einheiten pro Sekunde. Alle reellen Einstellungen sind möglich. Rekonstruiere alle dazu passenden Einstellraten in Einstellungseinheiten pro Sekunde und ordne jeder ihre Einstellung zu.\n\nJeder Teil zählt $3$ Punkte. Bestanden ab $10$ von $12$ Punkten. Gib deine Lösung als Text ab.",
+        "solutionContent": "**A.** Die Einstellung bewegt sich pro Sekunde um eine Einheit, erst aufwärts, dann abwärts. Die Einstellung $14$ durchläuft sie bei $35$ und $47$. Dort kehrt die äußere Skala ihre Richtung um. Bei $41$ kehrt der Schieber selbst um. So entstehen geradlinig verbunden die Punkte $(32\\mid3)$, $(35\\mid-6)$, $(41\\mid6)$, $(47\\mid-6)$ und $(50\\mid3)$. Die erste Skalenstrecke fällt je Einstellungseinheit um drei, die zweite steigt um zwei. Die Skala passiert null bei den Einstellungen $12$ und $17$. Auf Hinweg und Rückweg sind das die Sekunden $33,38,44,49$.\n\n**B.** Innen liefert $u(8)=20$ die richtige Eingabe für die äußere Funktion $F$. Aus der Tangente folgt $F'(20)=(37-42)/(27-20)=-5/7$. Innen gilt $u'(t)=-2(t-11)$, also $u'(8)=6$. Für die Verkettung ergibt sich $(F\\circ u)'(8)=(-5/7)\\cdot6=-30/7$. Die Anzeige fällt momentan um etwa $4{,}29$ Einheiten pro Sekunde.\n\n**C.** Die Empfindlichkeit, also die Änderung der Anzeige je Einstellungseinheit, ist $H'(u)=u^2/9$. Sie steigt zwischen den betrachteten Einstellungen von $4$ auf $25$. Damit ergeben sich die Anzeigeraten $4\\cdot9=36$ und $25\\cdot4=100$ Einheiten pro Sekunde. Der Schieber bewegt sich später langsamer, die Skala ist dort so viel steiler, dass die Anzeige schneller steigt. Die Aussage über die beiden Zeitpunkte ist falsch.\n\n**D.** Aus $(u-33)^2=49$ folgen $u=26$ und $u=40$. Die äußere Steigung $J'(u)=2(u-33)$ beträgt dort $-14$ bzw. $14$. Damit die Anzeige mit der verlangten Rate fällt, muss die innere Rate an der kleineren Einstellung $(-21)/(-14)=3/2$ betragen und an der größeren $(-21)/14=-3/2$, jeweils in Einstellungseinheiten pro Sekunde. Andere Einstellungen liefern den gespeicherten Wert nicht.",
+        "taskContentEn": "**A.** A display converts a slider setting to a reading. The time graph of the setting joins $(32, 11)$, $(41, 20)$ and $(50, 11)$ by straight segments, with seconds horizontal. In coordinates (setting, reading) the display scale joins $(11, 3)$, $(14, -6)$ and $(20, 6)$ by straight segments. Sketch the reading against time, including all changes of direction, and find when it passes through zero. A description is sufficient.\n\n**B.** A different, smooth scale has function $F$. At setting $20$ its tangent passes through $(20, 42)$ and $(27, 37)$. Near the eighth second the slider follows $u(t)=29-(t-11)^2$. Find the instantaneous rate of the reading at $t=8$. Identify the inner and outer functions in your differentiation and interpret the sign.\n\n**C.** A third scale reads $H(u)=u^3/27$. During one run the setting is rising at nine setting units per second when $u=6$ and later at four when $u=15$. A colleague concludes that the reading must rise more slowly at the later instant. Test her conclusion at these two instants and explain what has changed at the slider and on the scale.\n\n**D.** For another scale $J(u)=(u-33)^2+14$, the log stores only the reading $63$ and its instantaneous rate of $-21$ units per second. All real settings are possible. Recover all possible setting rates in setting units per second and pair each with its setting.\n\nEach part carries $3$ marks. The pass mark is $10$ out of $12$. Submit your answer as text.",
+        "solutionContentEn": "**A.** The setting moves one unit per second, first up and then down. It passes setting $14$ at $35$ and $47$. That is where the outer scale changes direction. At $41$ the slider itself reverses. Straight segments therefore join $(32, 3)$, $(35, -6)$, $(41, 6)$, $(47, -6)$ and $(50, 3)$. The first scale segment falls by three per setting unit and the second rises by two. The scale passes zero at settings $12$ and $17$. On the outward and return trips these occur at seconds $33,38,44,49$.\n\n**B.** The inner function gives $u(8)=20$, the input to the outer function $F$. The tangent gives $F'(20)=(37-42)/(27-20)=-5/7$. The inner derivative is $u'(t)=-2(t-11)$, so $u'(8)=6$. The composition therefore gives $(F\\circ u)'(8)=(-5/7)\\cdot6=-30/7$. The display is falling at about $4.29$ units per second.\n\n**C.** The sensitivity, meaning change in the reading per setting unit, is $H'(u)=u^2/9$. It increases from $4$ to $25$ between the two settings. The reading rates are therefore $4\\cdot9=36$ and $25\\cdot4=100$ units per second. The slider is moving more slowly later, but the scale there is sufficiently steeper to make the reading rise faster. The claim about the two instants is false.\n\n**D.** From $(u-33)^2=49$ we get $u=26$ and $u=40$. The outer slope $J'(u)=2(u-33)$ is $-14$ and $14$ respectively. To make the display fall at the required rate, the inner rate must be $(-21)/(-14)=3/2$ at the lower setting and $(-21)/14=-3/2$ at the higher one, in setting units per second. No other setting gives the recorded reading."
+      }
+    },
+    {
+      "id": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+      "shortKey": "assess_logarithmic_graduations",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du rekonstruierst Beschriftung und Verlauf einer Logarithmusskala und prüfst den Geltungsbereich einer Umformung.",
+      "descriptionEn": "You reconstruct the labels and shape of a logarithmic scale and check where a proposed rewriting is valid.",
+      "requires": [
+        "a111f535-ff21-5953-90f6-bee81d61b186",
+        "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB3",
+        "processCompetencies": [
+          "K2.3",
+          "K5.2",
+          "K6.3"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "GLOBAL",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_LOGARITHMIC_GRADUATIONS"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/logarithmic-graduations-20261223-v1/author-assessment.json",
+      "title": "Teilstriche einer Logarithmusskala",
+      "titleEn": "Graduations on a logarithmic scale",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+          "a111f535-ff21-5953-90f6-bee81d61b186",
+          "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+          "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB2",
+          "AB3"
+        ],
+        "scoring": {
+          "maxPoints": 15,
+          "passingPoints": 12.5,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Die fehlenden Punkte des Umkehrgraphen aus der multiplikativen Höhenangabe und der geometrischen Vertauschung von Eingabe und Ausgabe gewinnen. Eine bloße Nennung der Spiegelgeraden beantwortet die Rückfrage nach den Punkten nicht. Detail: Die Spiegelgerade ausdrücklich angeben. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Ohne Kern erhält der Schritt null Punkte. Gleichwertige Belege und andere richtige Wege zählen voll, auch wenn ein Beleg in einem anderen Teil steht. Richtige Weiterarbeit mit einem früheren Ergebnis zählt voll. Kleine Rechen-, Schreib- und Einheitenfehler kosten bei richtigem Verständnis zusammen höchstens $0{,}5$ Punkte. Ein Vorzeichen oder eine Aussage, die den geprüften Zusammenhang inhaltlich umkehrt, ist kein kleiner Fehler.",
+              "descriptionEn": "Core: Obtain the missing inverse points using the multiplicative height information and the geometric interchange of input and output. Naming a reflection line alone does not recover the points. Detail: Specify the line of reflection explicitly. For all steps: Award $2.5$ marks for a justified core and a further $0.5$ for the detail. Without the core the step earns zero. Give full credit for equivalent evidence and other valid methods, including evidence given in another part. Give full credit for correct subsequent work based on an earlier result. With sound understanding, minor arithmetic, notation and unit slips cost at most $0.5$ marks in total. A sign or statement that reverses the relationship being tested is a conceptual error."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die Aufspaltung unter Prüfung der einzelnen Argumente so berichtigen, dass sie auch den zulässigen linken Ast erfasst. Die Positivität allein des Produkts rechtfertigt den Entwurf nicht. Detail: Den Ausschluss der Grenzstellen ausdrücklich begründen.",
+              "descriptionEn": "Core: Check the individual arguments and correct the split so it also covers the valid left branch. Positivity of the product alone does not justify the draft. Detail: Explicitly justify excluding the boundary points."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Das Profil als Folgerung aus der umgekehrten Zuordnung von Eingaben und Höhen begründen, insbesondere die fehlende Schranke trotz Abflachung. Eine Liste von Eigenschaften ohne diese Herleitung genügt nicht. Detail: Die Nullstelle mit ihrer Koordinate angeben.",
+              "descriptionEn": "Core: Justify the profile from the inverse assignment of inputs and heights, in particular the absence of a bound despite the flattening. A list of properties without this derivation is insufficient. Detail: Give the input at the zero."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Die Transformation aus Asymptote und beiden Marken als Term rekonstruieren, mit einem nachvollziehbaren Schluss auf die unbekannte Höhenstreckung. Eine nach links verlegte Definitionsseite oder das Aufteilen der Differenz im Argument in zwei Logarithmen widerspricht der Rekonstruktion. Detail: Die Definitionsseite durch eine ausdrückliche Ungleichung belegen.",
+              "descriptionEn": "Core: Reconstruct the transformation as an expression from the asymptote and both marks, showing how the unknown vertical factor is determined. Placing the domain on the left or splitting a difference in the argument into two logarithms contradicts the reconstruction. Detail: Justify the side of the domain with an explicit inequality."
+            },
+            {
+              "id": "E",
+              "points": 3,
+              "description": "Kern: Die gemeinsame Verschiebung anhand der Wirkung derselben waagerechten Streckung auf die beiden unterschiedlich skalierten Höhen beurteilen. Ein Nein ohne diesen Vergleich genügt nicht. Detail: Beide senkrechten Verschiebungen mit Betrag und Richtung nennen.",
+              "descriptionEn": "Core: Judge the common shift by comparing how the same horizontal stretch affects the two differently scaled heights. An unsupported negative verdict is insufficient. Detail: Give the magnitude and direction of both vertical shifts."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/logarithmic-graduations-20261223-v1/author-assessment.json",
+        "taskContent": "**A.** Auf dem Graphen von $y=e^x$ sind zwei Punkte markiert. Der linke hat die waagerechte Koordinate $-7$, die Höhe des rechten ist das $e^{11}$-Fache der Höhe des linken. Stelle das zugehörige Punktpaar auf dem Graphen der Umkehrfunktion dar. Beschreibe die geometrische Zuordnung beider Graphen und begründe die fehlenden Koordinaten.\n\n**B.** Ein Entwurf für eine Skalenbeschriftung behauptet: Wo $\\ln((x-41)(x-47))$ definiert ist, darf man dafür $\\ln(x-41)+\\ln(x-47)$ drucken. Prüfe den vollständigen Geltungsbereich dieser Ersetzung. Gib eine für den ganzen ursprünglichen Bereich gültige Fassung mit zwei Logarithmen an und begründe sie.\n\n**C.** Eine umgekehrt beschriftete Skala hat bei der waagerechten Eingabe $w$ die Höhe $-\\ln(w)$. Jemand vermutet, die immer flachere Kurve ende rechts an einer untersten Höhe. Verfasse aus der Umkehrbeziehung zur Exponentialfunktion ein begründetes Profil der Skala mit Definitionsmenge, Wertemenge, Nullstelle, Monotonie und Verhalten an beiden Rändern. Entscheide damit über die Vermutung.\n\n**D.** Eine verschobene Skala hat die Form $a\\ln(x-c)+d$. Ihre senkrechte Asymptote liegt bei $x=23$. Die beiden exakten Marken sind $(23+e^{-2}\\mid25)$ und $(23+e^4\\mid-17)$. Rekonstruiere den Funktionsterm aus den Marken und begründe, auf welcher Seite der Asymptote die Kurve liegt.\n\n**E.** Zwei Skalen $V(x)=5\\ln(x-59)$ und $W(x)=-8\\ln(x-67)$ sollen auf breiteres Papier. Jede Marke soll ihren waagerechten Abstand zur jeweiligen Asymptote verdreifachen und ihre Höhe behalten. Die Druckerei kann beide ursprünglichen Kurven nur um dieselbe Strecke in dieselbe senkrechte Richtung versetzen. Prüfe rechnerisch, ob das den Auftrag erfüllt. Gib die jeweils nötige Verschiebung an.\n\nJeder Teil zählt $3$ Punkte. Bestanden ab $12{,}5$ von $15$ Punkten. Gib deine Lösung als Text ab.",
+        "solutionContent": "**A.** Links ist die Höhe $e^{-7}$, rechts ist sie $e^{11}e^{-7}=e^4$, also gehört rechts der Exponent $4$ dazu. Die Umkehrfunktion liest jeden Exponentialwert als Eingabe und gibt seinen Exponenten zurück. Das vertauscht beide Koordinaten. Auf dem Umkehrgraphen liegen $(e^{-7}\\mid-7)$ und $(e^4\\mid4)$. Bei gleichen Achseneinheiten ist die Zuordnung eine Spiegelung an $y=x$.\n\n**B.** Das Produkt ist für $x<41$ oder $x>47$ positiv. Zwischen den Grenzen ist es negativ, an den Grenzen null. Der Produktsatz erlaubt die gedruckte Aufspaltung nur bei zwei positiven Faktoren, also für $x>47$. Links sind beide Faktoren negativ. Im gesamten ursprünglichen Bereich ist das Produkt gleich dem Produkt seiner beiden positiven Beträge. Deshalb gilt dort $\\ln((x-41)(x-47))=\\ln|x-41|+\\ln|x-47|$.\n\n**C.** Zur Höhe $y$ gehört die Eingabe $w=e^{-y}$. Diese Eingaben sind stets positiv und durchlaufen alle positiven Zahlen, die möglichen Höhen ganz $\\mathbb R$. Zu $y=0$ gehört $w=1$. Größere Eingaben verlangen größere Exponenten und damit kleinere Höhen. Die Skala fällt streng. Nähert sich die Eingabe von rechts der Null, fällt der Exponent unter jede Grenze und die Höhe wächst unbegrenzt. Für beliebig große Eingaben wird der Exponent beliebig groß, die Höhe beliebig klein. Rechts gibt es keine untere Schranke.\n\n**D.** Der waagerechte Versatz ist $c=23$. Die Abstände zur Asymptote haben die Logarithmen $-2$ und $4$. Die zugehörigen Höhen liefern $-2a+d=25$ und $4a+d=-17$. Subtraktion ergibt $6a=-42$, also $a=-7$ und $d=11$. Der gesuchte Term ist $-7\\ln(x-23)+11$. Wegen $x-23>0$ liegt der Graph rechts der Asymptote. Der negative Höhenfaktor ändert diese Seite nicht.\n\n**E.** Sei $z>0$ der neue Abstand einer Marke von ihrer Asymptote. Der alte war $z/3$. Für einen Höhenfaktor $a$ ist die gesuchte neue Höhe damit $a\\ln(z/3)=a\\ln(z)-a\\ln(3)$. Die Änderung gegenüber der ursprünglichen Kurve am selben neuen Ort ist für jede einzelne Skala konstant, hängt aber von ihrem Höhenfaktor ab. Die erste Kurve müsste um $5\\ln(3)$ nach unten, die zweite um $8\\ln(3)$ nach oben. Eine gemeinsame Verschiebung ist unmöglich.",
+        "taskContentEn": "**A.** Two points are marked on the graph of $y=e^x$. The horizontal coordinate of the left point is $-7$ and the right point is $e^{11}$ times as high as the left. Represent the corresponding pair on the inverse graph. Describe the geometric relationship between the graphs and justify the missing coordinates.\n\n**B.** A draft scale label claims that wherever $\\ln((x-41)(x-47))$ exists one can print $\\ln(x-41)+\\ln(x-47)$ instead. Determine exactly where this replacement works. Give a version with two logarithms valid on the entire original domain and justify it.\n\n**C.** At horizontal input $w$, a reversed scale has height $-\\ln(w)$. Someone thinks the flattening curve has a lowest limiting height on the right. Use the inverse relationship with the exponential function to give a justified profile of the domain, range, zero, monotonicity and behaviour at both ends. Use it to decide the claim.\n\n**D.** A shifted scale has the form $a\\ln(x-c)+d$. Its vertical asymptote is at $x=23$. Its two exact marks are $(23+e^{-2}, 25)$ and $(23+e^4, -17)$. Recover the expression from the marks and justify which side of the asymptote contains the curve.\n\n**E.** Two scales $V(x)=5\\ln(x-59)$ and $W(x)=-8\\ln(x-67)$ are to be printed on wider paper. Each mark should triple its horizontal distance from its own asymptote while retaining its height. The printer can only shift both original curves by the same vertical distance in the same direction. Test mathematically whether this will do the job. Give the shift needed for each.\n\nEach part carries $3$ marks. The pass mark is $12.5$ out of $15$. Submit your answer as text.",
+        "solutionContentEn": "**A.** The left height is $e^{-7}$ and the right height is $e^{11}e^{-7}=e^4$, so the exponent on the right is $4$. The inverse takes each exponential output as its input and returns its exponent, interchanging the two coordinates. Its graph contains $(e^{-7}, -7)$ and $(e^4, 4)$. With equal axis units the correspondence is reflection in $y=x$.\n\n**B.** The product is positive for $x<41$ or $x>47$, negative between the limits and zero at them. The product law permits the printed split only when both factors are positive, that is, for $x>47$. On the left both are negative. Throughout the original domain the product equals the product of the two positive absolute values. Hence $\\ln((x-41)(x-47))=\\ln|x-41|+\\ln|x-47|$ there.\n\n**C.** Height $y$ corresponds to input $w=e^{-y}$. These inputs are always positive and cover all positive numbers, while the possible heights fill $\\mathbb R$. Height $y=0$ occurs at $w=1$. Larger inputs require larger exponents and hence smaller heights. The scale strictly decreases. As the input approaches zero from above, the exponent falls without bound and the height increases without bound. For arbitrarily large inputs the exponent becomes arbitrarily large and the height becomes arbitrarily negative. There is no lower bound on the right.\n\n**D.** The horizontal offset is $c=23$. The distances from the asymptote have logarithms $-2$ and $4$. The heights give $-2a+d=25$ and $4a+d=-17$. Subtraction yields $6a=-42$, hence $a=-7$ and $d=11$. The expression is $-7\\ln(x-23)+11$. Since $x-23>0$, the graph lies to the right of the asymptote. The negative vertical factor does not change this side.\n\n**E.** Let $z>0$ be the new distance of a mark from its asymptote. Its old distance was $z/3$. For a vertical factor $a$ the required new height is therefore $a\\ln(z/3)=a\\ln(z)-a\\ln(3)$. The change relative to the original curve at the same new position is constant for each scale but depends on its vertical factor. The first curve must shift down by $5\\ln(3)$ and the second up by $8\\ln(3)$. A common shift is impossible."
+      }
+    },
+    {
+      "id": "3a9d8e9e-01a0-5b2b-bf36-61ebb796306e",
+      "shortKey": "assess_monotonicity_manuscript",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du überarbeitest eine Aussage zum Monotoniesatz und bestimmst die einzige Einstellung einer Polynomfamilie mit strengem Wachstum und genau einer flachen Stelle.",
+      "descriptionEn": "You revise a statement about monotonicity and find the unique setting for a polynomial family to increase strictly with a single flat point.",
+      "requires": [
+        "f76d00dc-6b31-59cd-b01a-3610eadc9908",
+        "b35f8254-dfcc-5d4d-b77f-7b182999617f"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB3",
+        "processCompetencies": [
+          "K1.2",
+          "K6.3"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "GLOBAL",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_MONOTONICITY_MANUSCRIPT"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/monotonicity-manuscript-20261223-v1/author-assessment.json",
+      "title": "Eine Regel auf dem Prüfstand",
+      "titleEn": "Putting a rule to the test",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "f76d00dc-6b31-59cd-b01a-3610eadc9908",
+          "b35f8254-dfcc-5d4d-b77f-7b182999617f"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB2",
+          "AB3"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Einen eigenen präzisen Ersatztext schreiben, dessen Schluss auf strenges Fallen genau den durch die Tangenten belegten Abschnitt erfasst. Eine Äquivalenz oder ein allgemeiner Merksatz ohne Bezug auf die Abschnitte leistet das nicht. Detail: Die Wirkung einer Änderung erklären. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Ohne Kern erhält der Schritt null Punkte. Gleichwertige Belege und andere richtige Wege zählen voll, auch wenn ein Beleg in einem anderen Teil steht. Richtige Weiterarbeit mit einem früheren Ergebnis zählt voll. Kleine Rechen-, Schreib- und Einheitenfehler kosten bei richtigem Verständnis zusammen höchstens $0{,}5$ Punkte. Ein Vorzeichen oder eine Aussage, die den geprüften Zusammenhang inhaltlich umkehrt, ist kein kleiner Fehler.",
+              "descriptionEn": "Core: Write a precise replacement whose conclusion about strict decrease covers exactly the section supported by the tangent evidence. An equivalence or a generic theorem without reference to the sections is insufficient. Detail: Explain the effect of one edit. For all steps: Award $2.5$ marks for a justified core and a further $0.5$ for the detail. Without the core the step earns zero. Give full credit for equivalent evidence and other valid methods, including evidence given in another part. Give full credit for correct subsequent work based on an earlier result. With sound understanding, minor arithmetic, notation and unit slips cost at most $0.5$ marks in total. A sign or statement that reverses the relationship being tested is a conceptual error."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Ein eigenes Gegenbeispiel am verlangten Ort konstruieren, das durch belegtes strenges Fallen und die dort waagerechte Tangente die Umkehrung widerlegt. Ein lokaler Tiefpunkt ist kein solches Beispiel. Detail: Die verlangte Höhe ausdrücklich prüfen.",
+              "descriptionEn": "Core: Construct a counterexample at the specified input that refutes the converse by established strict decrease together with a horizontal tangent there. A local minimum is not such an example. Detail: Check the required height explicitly."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Den einzigen zulässigen Parameter aus der globalen Forderung nach strengem Wachstum mit genau einer flachen Stelle herleiten. Bloßes Einsetzen eines geratenen Parameters belegt seine Eindeutigkeit nicht, und eine einzelne Nullsteigung widerlegt strenges Wachstum nicht. Detail: Die Stelle der Tangente angeben.",
+              "descriptionEn": "Core: Derive the unique admissible parameter from the global requirement of strict increase with exactly one flat point. Checking a guessed parameter does not prove uniqueness, and an isolated zero slope does not refute strict increase. Detail: Give the input at the tangent."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Das globale Urteil durch einen gültigen Vergleich über die Lücke begründen und dabei den Monotoniesatz auf Intervalle beschränken. Die positiven Steigungen allein sichern die Ordnung über der Lücke nicht. Detail: Die Steigung auf den einzelnen Intervallen angeben.",
+              "descriptionEn": "Core: Justify the global verdict by a valid comparison across the gap while restricting the theorem to intervals. Positive slopes alone do not order values on opposite sides of the gap. Detail: Give the slope on the individual intervals."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/monotonicity-manuscript-20261223-v1/author-assessment.json",
+        "taskContent": "**A.** Eine stetige Funktion ist im Inneren ihres Intervalls differenzierbar. Von $61$ bis $67$ fallen alle inneren Tangenten nach rechts, im anschließenden Abschnitt bis $73$ ist das nur für die Tangente bei $69$ bekannt. Im Manuskript steht: „Dort ist es negativ. Genau dann fällt sie auf der ganzen Strecke streng.“ Ersetze den Absatz durch eine eindeutige Aussage, die genau so weit reicht wie die Befunde. Erkläre an einer Änderung, welchen Fehlschluss sie verhindert.\n\n**B.** Für das Manuskript wird ein Gegenbeispiel zur Behauptung gesucht, bei strengem Fallen sei jede Tangente abwärts geneigt. Der Graph soll durch $(-13\\mid31)$ verlaufen und gerade dort eine waagerechte Tangente haben. Entwirf eine auf ganz $\\mathbb R$ differenzierbare Funktion mit diesen Eigenschaften und belege, dass sie den behaupteten Schluss widerlegt.\n\n**C.** Die Redaktion ergänzt die Familie $P_k(x)=x^3+kx^2+147x$ mit $k>0$. Bestimme alle zulässigen Parameter, für die der Graph auf ganz $\\mathbb R$ streng steigt und genau eine waagerechte Tangente hat. Begründe die Eindeutigkeit und gib die Stelle der Tangente an.\n\n**D.** In einem Nachtrag ist eine Funktion nur für $x<53$ oder $x>57$ definiert. Links lautet ihr Term $x-53$, rechts $x-57$. Ein Leser meint: „Wegen der Lücke ist strenges Wachstum auf der gesamten Definitionsmenge unmöglich.“ Prüfe die Aussage für diese Funktion. Erkläre dabei, welche Vergleiche der Monotoniesatz trägt und wie du die übrigen entscheidest. Gib die Steigungen an.\n\nJeder Teil zählt $3$ Punkte. Bestanden ab $10$ von $12$ Punkten. Gib deine Lösung als Text ab.",
+        "solutionContent": "**A.** Eine mögliche Fassung lautet: Die stetige Funktion $f$ hat an jeder inneren Stelle von $[61,67]$ eine negative Ableitung und fällt daher auf diesem Intervall streng. Für den zweiten Abschnitt ist nur $f'(69)<0$ belegt. Daraus folgt kein Urteil über den ganzen zweiten Abschnitt. Der konkrete Bereich ersetzt „dort“. Der Schluss auf das erste Intervall ist ein Wenn-Satz. Eine Umkehrung oder eine Ausweitung auf beide Abschnitte wäre unbegründet.\n\n**B.** Eine Wahl ist $h(x)=31-(x+13)^5$. Die fünfte Potenz steigt streng. Bei positiven Zahlen wächst mit der Zahl auch ihre fünfte Potenz. Werden negative Zahlen größer, werden ihre Beträge kleiner. Ihre fünften Potenzen sind negativ und rücken dabei näher an null. Über null hinweg trennt das Vorzeichen beide Seiten. Durch das Minus fällt $h$ also streng. Gleichzeitig ist $h(-13)=31$ und $h'(-13)=-5\\cdot0^4=0$. Auch eine passend verschobene und gespiegelte Kubikfunktion genügt.\n\n**C.** Die Ableitung $P_k'(x)=3x^2+2kx+147$ ist eine nach oben geöffnete Parabel. Genau eine waagerechte Tangente verlangt genau eine Nullstelle, also einen Scheitel auf der Achse. Wegen $P_k'(x)=3(x+k/3)^2+147-k^2/3$ ist das genau bei $k^2=441$ möglich. Wegen der positiven Parameter bleibt $k=21$. Dann ist $P_k'(x)=3(x+7)^2$. Nur bei $x=-7$ ist die Ableitung null. Auf jeder Seite steigt das Polynom streng bis zum gemeinsamen Randpunkt. Für Stellen links und rechts davon folgt die strenge Ordnung durch diesen Zwischenwert.\n\n**D.** Auf beiden Teilintervallen ist die Steigung $1$, also folgt dort jeweils strenges Wachstum. Über die Lücke hinweg gilt der Satz nicht. Links sind alle Werte negativ, rechts alle positiv. Daher liegt auch bei jedem Vergleich über die Lücke der rechte Wert höher. Die Funktion steigt auf ihrer gesamten Definitionsmenge streng. Die Lücke verhindert die direkte Anwendung des Satzes über beide Teile, aber nicht diese Ordnung der Werte.",
+        "taskContentEn": "**A.** A continuous function is differentiable in the interior of its interval. From $61$ to $67$ all interior tangents slope down to the right, while on the next section ending at $73$ this is known only for the tangent at $69$. The manuscript reads, “There it is negative. That is exactly when it decreases strictly over the whole stretch.” Replace the paragraph with an unambiguous statement that goes as far as the evidence permits. Explain how one edit prevents a faulty inference.\n\n**B.** The manuscript needs a counterexample to the claim that every tangent to a strictly decreasing graph slopes down. The graph must pass through $(-13, 31)$ and have a horizontal tangent there. Construct a function differentiable on all of $\\mathbb R$ that meets these conditions and show that it refutes the claim.\n\n**C.** The editors add the family $P_k(x)=x^3+kx^2+147x$ with $k>0$. Find every admissible parameter for which the graph is strictly increasing on all of $\\mathbb R$ and has exactly one horizontal tangent. Justify uniqueness and give the input at the tangent.\n\n**D.** An appendix defines a function only for $x<53$ or $x>57$. Its expression is $x-53$ on the left and $x-57$ on the right. A reader claims, “The gap makes strict increase on the entire domain impossible.” Test the statement for this function. Explain which comparisons the monotonicity theorem covers and how you decide the rest. Give the slopes.\n\nEach part carries $3$ marks. The pass mark is $10$ out of $12$. Submit your answer as text.",
+        "solutionContentEn": "**A.** One possible version is: The continuous function $f$ has a negative derivative at every interior point of $[61,67]$ and is therefore strictly decreasing on that interval. On the second section the only established slope is $f'(69)<0$. This gives no verdict on the whole second section. Naming the interval replaces “there”. The implication on the first section goes one way. Neither its converse nor an extension to both sections is justified.\n\n**B.** One choice is $h(x)=31-(x+13)^5$. The fifth power increases strictly: for positive inputs a larger base gives a larger product, and for negative inputs the odd power preserves the sign while the magnitude decreases as the input increases. Across zero the signs separate the sides. The minus sign therefore makes $h$ strictly decreasing. Yet $h(-13)=31$ and $h'(-13)=-5\\cdot0^4=0$. A suitably shifted and reflected cubic also works.\n\n**C.** The derivative $P_k'(x)=3x^2+2kx+147$ is an upward-opening parabola. Exactly one horizontal tangent requires exactly one zero, so the vertex must lie on the axis. Since $P_k'(x)=3(x+k/3)^2+147-k^2/3$, this happens exactly when $k^2=441$. Positivity leaves $k=21$. Then $P_k'(x)=3(x+7)^2$. The derivative vanishes only at $x=-7$. On either side the polynomial increases strictly up to the shared endpoint. Points on opposite sides are strictly ordered by comparison through that intermediate value.\n\n**D.** The slope on both component intervals is $1$, so the function increases strictly on each. The theorem does not apply across the gap. Every left value is negative and every right value positive. In every comparison across the gap the right value is therefore greater as well. The function increases strictly on its full domain. The gap prevents a direct application of the theorem across both pieces, but does not prevent this ordering of values."
+      }
+    },
+    {
+      "id": "3d68edb5-a647-57ab-b653-7b202bf742ef",
+      "shortKey": "assess_drawing_controls",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du untersuchst, wann drei Regler den ganzen Raum erreichen und welche Regler bei einem Ausfall entbehrlich sind.",
+      "descriptionEn": "You investigate when three controls can reach every point in space and which controls can be removed when a direction is lost.",
+      "requires": [
+        "6fc9246a-9448-4cdb-b627-cf20ea1c65d3"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB3",
+        "processCompetencies": [
+          "K1.1",
+          "K4.1"
+        ],
+        "guidingIdeas": [
+          "L1",
+          "L3"
+        ],
+        "phase": "GLOBAL",
+        "area": "LinearAlgebra",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_DRAWING_CONTROLS"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/drawing-controls-20261223-v1/author-assessment.json",
+      "title": "Die Regler eines Zeichenprogramms",
+      "titleEn": "Controls in a drawing program",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "6fc9246a-9448-4cdb-b627-cf20ea1c65d3"
+        ],
+        "coveredStrands": [
+          "L1",
+          "L3"
+        ],
+        "demandLevels": [
+          "AB2",
+          "AB3"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Die Einstellung aus der Bedingung für eine nichttriviale Nullkombination herleiten. Detail: Einen konkreten Satz von Reglerwerten angeben. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm, zählt der Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen- oder Formfehler kosten höchstens den Detailpunkt, sofern der Gedanke stimmt. Einen Folgefehler nur an der ersten Stelle werten.",
+              "descriptionEn": "Essential: Derive the setting from the condition for a nontrivial zero combination. Detail: Give an explicit set of control values. For all steps: Award $2.5$ marks for a demonstrated core and a further $0.5$ for the detail. A missing or contradicted core earns zero for that step. Accept equivalent evidence given elsewhere and give full credit for other valid methods. Minor arithmetic or presentation slips cost at most the detail mark if the reasoning holds. Count a carried error only at its source."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die erreichbare Punktmenge durch eine notwendige und hinreichende Bedingung begründen. Detail: Eine passende Reglerbelegung ausdrücklich angeben.",
+              "descriptionEn": "Essential: Justify a necessary and sufficient condition for reachability. Detail: Give an explicit choice of control values."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Begründen, für welche Einstellungen jedes Ziel genau eine Belegung besitzt. Ein paarweiser Richtungstest liefert dafür keine Begründung und die Garantie bei der Ausfalleinstellung ist falsch. Detail: Die paarweise Nichtparallelität im Ausfall an den konkreten Richtungen prüfen.",
+              "descriptionEn": "Essential: Justify which settings give exactly one configuration for every target. A pairwise direction test cannot justify the guarantee, and the guarantee is false at the exceptional setting. Detail: Check that the actual directions at failure are pairwise nonparallel."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Die Entbehrlichkeit der einzelnen Richtungen aus ihren Darstellungsmöglichkeiten begründen. Dass in einer abhängigen Familie jeder Vektor ersetzbar sei, widerspricht dem Kern. Detail: Die Austauschbeziehung der beiden parallelen Regler mit ihrem Faktor angeben.",
+              "descriptionEn": "Essential: Justify redundancy for each direction by determining which can be represented by the others. Claiming that every member of a dependent family is replaceable contradicts the core. Detail: Give the scale factor relating the two parallel controls."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/drawing-controls-20261223-v1/author-assessment.json",
+        "taskContent": "In einem Zeichenprogramm verschieben drei Regler einen Griffpunkt von $P=(9,-6,8)$ aus. Steht genau ein Regler auf eins und stehen die übrigen auf null, erreicht der Griffpunkt je nach Regler einen dieser Punkte: $(10,-5,10)$, $(9,-5,7)$ und $(9+h,1,13+h)$. Bei fester Einstellung $h$ lassen sich die drei Probeverschiebungen mit beliebigen reellen Faktoren kombinieren.\n\n**A.** Der Hersteller sucht die Einstellung, bei der eine Belegung mit mindestens einem Reglerwert ungleich null den Griffpunkt an seinen Ausgangsort zurückbringt. Bestimme alle solchen Einstellungen und gib eine solche Belegung an.\n\n**B.** Für die gefundene Einstellung soll das Programm beliebige Zielpunkte $(x,y,z)$ als erreichbar oder unerreichbar kennzeichnen. Entwickle ein vollständiges Kriterium und gib für erreichbare Punkte eine mögliche Reglerbelegung an.\n\n**C.** Bei der Abnahme heißt es: „Keine zwei Regler zeigen parallel. Das garantiert in jeder Einstellung, dass es zu jedem Ziel genau eine Belegung gibt.“ Prüfe das Argument an der Ausfalleinstellung. Begründe außerdem, ob die Garantie für alle übrigen Einstellungen gilt.\n\n**D.** Eine zweite Version besitzt die Richtungen $\\vec u=(2,-3,4)$, $\\vec v=(-6,9,-12)$ und $\\vec w=(5,2,-1)$. Ein Entwickler will bei dieser abhängigen Familie einen beliebigen der drei Regler entfernen, ohne erreichbare Punkte zu verlieren. Entscheide für jeden Regler und begründe deine Empfehlung.",
+        "solutionContent": "**A.** Ziel minus Start liefert die Richtungen $\\vec a=(1,1,2)$, $\\vec b=(0,1,-1)$ und $\\vec c=(h,7,h+5)$. Bei den Reglerwerten $r,s,t$ muss für die Rückkehr $r+ht=0$, $r+s+7t=0$ und $2r-s+(h+5)t=0$ gelten. Aus den ersten Zeilen folgen $r=-ht$ und $s=(h-7)t$. In der letzten bleibt $(12-2h)t=0$. Bei $t=0$ verschwinden alle Werte, also ist allein $h=6$ möglich. Zum Beispiel liefern $(-6,-1,1)$ die Nullverschiebung.\n\n**B.** Für die Verschiebung $(X,Y,Z)=(x-9,y+6,z-8)$ genügen die ersten beiden Regler, denn $\\vec c=6\\vec a+\\vec b$. Aus $X=r$ und $Y=r+s$ folgt $Z=2r-s=3X-Y$. Umgekehrt erreichen $r=X,s=Y-X,t=0$ jeden Punkt mit dieser Bedingung. Die erreichbaren Punkte bilden die Ebene $z-8=3(x-9)-(y+6)$ durch den Startpunkt.\n\n**C.** Beim Ausfall sind $(1,1,2)$, $(0,1,-1)$ und $(6,7,11)$ paarweise keine Vielfachen. Trotzdem ist der dritte Vektor eine Kombination der anderen. Paarweises Prüfen übersieht diese Relation. Für ein beliebiges Ziel ergeben die ersten zwei Zeilen $r=X-ht$ und $s=Y-X+(h-7)t$. Die dritte wird zu $(12-2h)t=Z-3X+Y$. Für $h\\ne6$ bestimmt sie einen Wert, danach sind auch die restlichen eindeutig. Das sind drei unabhängige Richtungen.\n\n**D.** Es gilt $\\vec v=-3\\vec u$. Jeder dieser beiden Regler kann den anderen ersetzen. Ohne den dritten bleiben allein Vielfache von $\\vec u$. Der Vektor $\\vec w$ ist kein solches Vielfaches, denn seine erste Komponente würde den Faktor $5/2$ verlangen, die zweite passt dazu nicht. Ohne ihn geht daher eine Richtung verloren. Es genügt, einen der ersten beiden zu entfernen.",
+        "taskContentEn": "In a drawing program three controls move a handle from $P=(9,-6,8)$. Moving the controls individually to one reaches the points $(10,-5,10)$, $(9,-5,7)$ and $(9+h,1,13+h)$ from there. Here $h$ is a fixed setting, each control scales its trial displacement by any real factor, and the displacements add.\n\n**A.** The manufacturer wants a setting for which some nonzero combination of control values returns the handle to its starting point. Find all such settings and give an example of control values that do this.\n\n**B.** For that setting the program must classify any target $(x,y,z)$ as reachable or unreachable. Develop a complete test and give a possible control configuration for reachable targets.\n\n**C.** A reviewer says, “No pair of controls is parallel. That guarantees exactly one configuration for each target at every setting.” Test the argument at the exceptional setting. Also decide with reasons whether the guarantee holds at every other setting.\n\n**D.** A second version has directions $\\vec u=(2,-3,4)$, $\\vec v=(-6,9,-12)$ and $\\vec w=(5,2,-1)$. A developer wants to remove any one of these dependent controls without losing reachable targets. Decide which controls can be removed and justify your recommendation for each.",
+        "solutionContentEn": "**A.** Subtracting the starting position gives directions $\\vec a=(1,1,2)$, $\\vec b=(0,1,-1)$ and $\\vec c=(h,7,h+5)$. For control values $r,s,t$ a return requires $r+ht=0$, $r+s+7t=0$ and $2r-s+(h+5)t=0$. The first rows give $r=-ht$ and $s=(h-7)t$. The last reduces to $(12-2h)t=0$. With $t=0$ all control values vanish, so the only possible setting is $h=6$. For example, $(-6,-1,1)$ gives zero displacement.\n\n**B.** For the displacement $(X,Y,Z)=(x-9,y+6,z-8)$ the first two controls suffice because $\\vec c=6\\vec a+\\vec b$. From $X=r$ and $Y=r+s$ it follows that $Z=2r-s=3X-Y$. Conversely, $r=X,s=Y-X,t=0$ reaches every point satisfying this condition. The reachable points form the plane $z-8=3(x-9)-(y+6)$ through the start.\n\n**C.** At the exceptional setting $(1,1,2)$, $(0,1,-1)$ and $(6,7,11)$ are not pairwise multiples. Yet the third vector is a combination of the other two. Checking pairs misses that relation. For an arbitrary target the first two rows give $r=X-ht$ and $s=Y-X+(h-7)t$. The third becomes $(12-2h)t=Z-3X+Y$. For $h\\ne6$ it fixes one value and the others then follow uniquely. These are three independent directions.\n\n**D.** We have $\\vec v=-3\\vec u$. Either of those controls can replace the other. Without the third, only multiples of $\\vec u$ remain. The vector $\\vec w$ is not such a multiple, since its first component would require a factor of $5/2$, incompatible with its second component. Removing it loses a direction. Either of the first two can be removed."
+      }
+    },
+    {
+      "id": "2901220c-f533-5c66-befe-299b53ab5e69",
+      "shortKey": "assess_hinged_triangle_panels",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du erschließt die Lage zweier Schwerpunkte aus den gemeinsamen Ecken und prüfst einen Beweis über Seitenhalbierende.",
+      "descriptionEn": "You derive the positions of two centroids from shared vertices and examine a proof about medians.",
+      "requires": [
+        "f257b71b-0250-5b4b-86bb-f317f79c355a",
+        "33f2da84-d6ac-54d2-931a-76aed5cbc0c2"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-SL"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB3",
+        "processCompetencies": [
+          "K1.1",
+          "K4.1",
+          "K6.3"
+        ],
+        "guidingIdeas": [
+          "L2",
+          "L3"
+        ],
+        "phase": "GLOBAL",
+        "area": "LinearAlgebra",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_HINGED_TRIANGLE_PANELS"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/hinged-triangle-panels-20261223-v1/author-assessment.json",
+      "title": "Zwei Dreiecke an einer Kante",
+      "titleEn": "Two triangles sharing an edge",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "f257b71b-0250-5b4b-86bb-f317f79c355a",
+          "33f2da84-d6ac-54d2-931a-76aed5cbc0c2"
+        ],
+        "coveredStrands": [
+          "L2",
+          "L3"
+        ],
+        "demandLevels": [
+          "AB2",
+          "AB3"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Den gemeinsamen Punkt aus den drei gespeicherten Mitten über die Seitenhalbierenden herleiten. Ein unverbundener Mittelwert oder die Prüfung nur einer Strecke belegt den Kern nicht. Detail: Die Rekonstruktion einer Ecke aus den Mitten ausdrücklich ausweisen. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm, zählt der Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen- oder Formfehler kosten höchstens den Detailpunkt, sofern der Gedanke stimmt. Einen Folgefehler nur an der ersten Stelle werten.",
+              "descriptionEn": "Essential: Derive the common point from the three stored midpoints using the medians. An unexplained mean or a check on only one segment does not establish the core. Detail: Explicitly identify how one vertex is recovered from the midpoints. For all steps: Award $2.5$ marks for a demonstrated core and a further $0.5$ for the detail. A missing or contradicted core earns zero for that step. Accept equivalent evidence given elsewhere and give full credit for other valid methods. Minor arithmetic or presentation slips cost at most the detail mark if the reasoning holds. Count a carried error only at its source."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die gerichtete Verschiebung in einer in sich verständlichen, gegliederten Ausarbeitung aus benannten Regeln begründen. Überschriften allein oder nur die fertige Gleichung ersetzen den Beweis nicht. Detail: Die Rolle der beiden gemeinsamen Ecken im Schluss ausdrücklich benennen.",
+              "descriptionEn": "Essential: Justify the directed displacement in a coherent, structured written proof grounded in identifiable rules. Headings alone or the final equation without reasoning do not establish the core. Detail: Identify the role of the two shared vertices in the conclusion."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Die fehlende gemeinsame Ecke aus der Mitte der Schwerpunkte rekonstruieren. Detail: Die Ecke an beiden Schwerpunkten und ihrer Mitte prüfen.",
+              "descriptionEn": "Essential: Recover the missing shared vertex from the midpoint of the centroids. Detail: Check the vertex using both centroids and their midpoint."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Den Fehlschluss anhand der gegensinnigen Skalen für denselben geometrischen Punkt reparieren. Den bekannten Bruch auf beide Skalen zu übertragen widerspricht dem Kern. Detail: Die Eindeutigkeit der gemeinsamen Markierung ausdrücklich begründen.",
+              "descriptionEn": "Essential: Repair the inference by accounting for the opposing scale directions at the same geometric point. Applying the familiar fraction on both scales contradicts the core. Detail: Explicitly justify uniqueness of the common mark."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/hinged-triangle-panels-20261223-v1/author-assessment.json",
+        "taskContent": "Zwei dreieckige Platten teilen die Kante $BC$. Die freien Ecken heißen $A$ und $D$, beide Dreiecke sind nicht entartet. Kleinbuchstaben mit Pfeil bezeichnen die Ortsvektoren der entsprechenden Punkte.\n\n**A.** Für die erste Platte sind nur die Seitenmitten $U,V,W$ von $AB,AC,BC$ gespeichert. Leite allein aus diesen drei Ortsangaben einen Ausdruck für den gemeinsamen Punkt der drei Seitenhalbierenden her. Zeige dabei, wie der Weg von einer Ecke zur gegenüberliegenden Mitte in den Ausdruck eingeht und warum er für alle drei Ecken gilt.\n\n**B.** Die Schwerpunkte der Platten heißen $G$ und $H$, in der Reihenfolge der freien Ecken. Verfasse für die Werkzeichnung einen kurzen Beweis, wie die gerichtete Verschiebung von $G$ nach $H$ von der Bewegung von $A$ nach $D$ abhängt. Mache Voraussetzungen, Behauptung, begründete Rechnung und Schluss erkennbar. Gib an, auf welche Definition oder welchen Satz sich deine Schritte stützen.\n\n**C.** Für ein Plattenpaar sind $A=(2,-4,8)$, $D=(-4,8,2)$ und $C=(7,5,-2)$ bekannt. Die Mitte zwischen den beiden Schwerpunkten hat den Ortsvektor $(5,2,4)$. Rekonstruiere den gemeinsamen Eckpunkt $B$ und prüfe ihn an der gespeicherten Mitte.\n\n**D.** Auf der zweiten Platte haben zwei Seitenhalbierende Skalen von null bis eins. Eine beginnt an der Ecke $D$, die andere an der Mitte der Seite $DC$ und endet an der Ecke $B$. Ein Entwurf behauptet, gleiche Skalenwerte markierten den Schnitt. Prüfe den Schluss und begründe, welche Markierungen für den Schnitt tatsächlich zusammengehören.",
+        "solutionContent": "**A.** Nach der Mittelpunktformel ist $\\vec u+\\vec v-\\vec w=\\vec a$. Zwei Drittel des Weges von dort nach $W$ ergeben $\\vec g=\\vec a+(2/3)(\\vec w-\\vec a)=(\\vec u+\\vec v+\\vec w)/3$. Beim Start an jeder anderen Ecke tauschen die drei Mitten nur ihre Rollen. Der Ausdruck bleibt gleich und liefert somit einen Punkt auf jeder Seitenhalbierenden. Die Nichtkollinearität stellt sicher, dass zwei dieser Geraden verschieden sind und ihr Schnitt eindeutig ist.\n\n**B.** Voraussetzung. Beide Dreiecke haben dieselben beiden Kantenendpunkte. Behauptung. Es gilt $\\overrightarrow{GH}=\\overrightarrow{AD}/3$. Begründung. Nach der Schwerpunktformel ist $\\vec g=(\\vec a+\\vec b+\\vec c)/3$ und $\\vec h=(\\vec d+\\vec b+\\vec c)/3$. Nach der Definition der Verschiebung ist $\\vec h-\\vec g=(\\vec d-\\vec a)/3$. Schluss. Die gemeinsamen Ecken heben sich heraus. Eine Verschiebung der freien Ecke überträgt sich in derselben Richtung mit einem Drittel ihrer Länge auf den Schwerpunkt.\n\n**C.** Für den Ortsvektor $\\vec k$ der Mitte liefert die gemittelte Schwerpunktformel $3\\vec k=(\\vec a+\\vec d)/2+\\vec b+\\vec c$. Daher ist $\\vec b=(15,6,12)-(-1,2,5)-(7,5,-2)=(9,-1,9)$. Mit dieser Ecke haben die Schwerpunkte die Ortsvektoren $(6,0,5)$ und $(4,4,3)$. Ihre Mitte ist tatsächlich $(5,2,4)$.\n\n**D.** Von einer Ecke aus hat ein Punkt beim Weganteil $r$ das Gewicht $1-r$ für diese Ecke und $r/2$ für jede andere. Das gemeinsame Mittel erfordert $1-r=r/2$, also $r=2/3$. Die erste Skala zeigt diesen Anteil direkt. Die zweite beginnt am anderen Ende. Für denselben Punkt zeigt sie den Rest $1-2/3=1/3$. Gleiche Zahlen können den Schnitt also nicht kennzeichnen, da es nur diesen einen Schnittpunkt gibt.",
+        "taskContentEn": "Two triangular panels share edge $BC$. Their free vertices are $A$ and $D$, and neither triangle is degenerate. Lowercase letters with arrows denote the position vectors of the corresponding points.\n\n**A.** For the first panel only the midpoints $U,V,W$ of $AB,AC,BC$ are stored. Derive an expression in those three positions alone for the common point of the medians. Show how the path from a vertex towards the opposite midpoint enters your expression and why it works for all three vertices.\n\n**B.** The panel centroids are $G$ and $H$ in the order of the free vertices. Write a short proof for the drawing that establishes how the directed displacement from $G$ to $H$ depends on the displacement from $A$ to $D$. Make the assumptions, claim, reasoning and conclusion clear. Identify the definition or theorem behind your steps.\n\n**C.** For one pair of panels you know $A=(2,-4,8)$, $D=(-4,8,2)$ and $C=(7,5,-2)$. The midpoint between their centroids has position vector $(5,2,4)$. Recover their shared vertex $B$ and check it against the stored midpoint.\n\n**D.** Two medians on the second panel carry scales from zero to one. One starts at vertex $D$. The other starts at the midpoint of side $DC$ and ends at vertex $B$. A draft claims that matching scale readings mark the intersection. Test the inference and justify which readings actually mark the same point.",
+        "solutionContentEn": "**A.** By the midpoint formula $\\vec u+\\vec v-\\vec w=\\vec a$. Travelling two thirds of the way from there to $W$ gives $\\vec g=\\vec a+(2/3)(\\vec w-\\vec a)=(\\vec u+\\vec v+\\vec w)/3$. Starting at another vertex only permutes the roles of the midpoints. The expression stays the same and thus gives a point on every median. Noncollinearity ensures that two of these lines are distinct, so their intersection is unique.\n\n**B.** Assumptions. The two triangles share both endpoints of an edge. Claim. We have $\\overrightarrow{GH}=\\overrightarrow{AD}/3$. Reasoning. By the centroid formula $\\vec g=(\\vec a+\\vec b+\\vec c)/3$ and $\\vec h=(\\vec d+\\vec b+\\vec c)/3$. By the definition of displacement $\\vec h-\\vec g=(\\vec d-\\vec a)/3$. Conclusion. The shared vertices cancel. Moving the free vertex shifts the centroid in the same direction by one third of the distance.\n\n**C.** Writing $\\vec k$ for the midpoint position, averaging the two centroid formulas gives $3\\vec k=(\\vec a+\\vec d)/2+\\vec b+\\vec c$. Therefore $\\vec b=(15,6,12)-(-1,2,5)-(7,5,-2)=(9,-1,9)$. With this vertex the centroid positions are $(6,0,5)$ and $(4,4,3)$. Their midpoint is indeed $(5,2,4)$.\n\n**D.** At fraction $r$ from a vertex a point gives weight $1-r$ to that vertex and $r/2$ to each other vertex. The common mean requires $1-r=r/2$, hence $r=2/3$. The first scale reads this fraction directly. The second starts at the opposite end. At the same point it reads the complement $1-2/3=1/3$. Equal numbers therefore cannot identify the intersection, since it is unique."
+      }
+    },
+    {
+      "id": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+      "shortKey": "assess_ochre_and_blue",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du rekonstruierst einen Farbwechsel, prüfst sein Grenzverhalten und begründest eine endliche Prognose unter Zeitdruck.",
+      "descriptionEn": "You reconstruct a colour change, investigate its limiting behaviour and justify a finite forecast under a time constraint.",
+      "requires": [
+        "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+        "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+        "8b885220-9985-52f1-a236-449d2f897acc"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB3",
+        "processCompetencies": [
+          "K2.4",
+          "K3.3",
+          "K4.1"
+        ],
+        "guidingIdeas": [
+          "L1",
+          "L2",
+          "L4"
+        ],
+        "phase": "GLOBAL",
+        "area": "LinearAlgebra",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_OCHRE_AND_BLUE"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/ochre-and-blue-20261223-v1/author-assessment.json",
+      "title": "Ocker und Blau im Wechsel",
+      "titleEn": "Switching between ochre and blue",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+          "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+          "0de1e45c-aea9-5e53-932a-027dcf509efa",
+          "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+          "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+          "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+          "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+          "8b885220-9985-52f1-a236-449d2f897acc"
+        ],
+        "coveredStrands": [
+          "L1",
+          "L2",
+          "L4"
+        ],
+        "demandLevels": [
+          "AB2",
+          "AB3"
+        ],
+        "scoring": {
+          "maxPoints": 15,
+          "passingPoints": 12.5,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Den Wechselanteil je Takt aus dem Zweischritteintrag über die vollständigen Rückkehrwege rekonstruieren. Einträge einzeln zu potenzieren und den anderen Weg zu verlieren widerspricht dem Kern. Detail: Den ohne Mehrheitsangabe ebenfalls möglichen Wechselanteil angeben. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm, zählt der Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen- oder Formfehler kosten höchstens den Detailpunkt, sofern der Gedanke stimmt. Einen Folgefehler nur an der ersten Stelle werten.",
+              "descriptionEn": "Essential: Recover the one-tick fraction from the two-step entry by accounting for all return paths. Squaring entries separately and losing the other path contradicts the core. Detail: Identify the other fraction possible without the majority observation. For all steps: Award $2.5$ marks for a demonstrated core and a further $0.5$ for the detail. A missing or contradicted core earns zero for that step. Accept equivalent evidence given elsewhere and give full credit for other valid methods. Minor arithmetic or presentation slips cost at most the detail mark if the reasoning holds. Count a carried error only at its source."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die stationäre Verteilung als Ausgleich tatsächlicher Gegenströme bestimmen. Wer Stabilität als Stillstand der Wechsel deutet, widerspricht dem Kern. Detail: Einen Gegenstrom als Anteil der Gesamtmenge beziffern.",
+              "descriptionEn": "Essential: Determine the stationary distribution by balancing the actual opposing flows. Interpreting stability as a halt to switching contradicts the core. Detail: Quantify one flow as a fraction of the total."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Die Behauptung über den Grenzprozess aus dem Verhalten beider Potenzfolgen prüfen. Aus einem Fixvektor allein auf Annäherung aller Starts zu schließen widerspricht dem Kern. Detail: Die Beobachtung nur bei geraden Takten im Tauschbetrieb deuten.",
+              "descriptionEn": "Essential: Test the claim about convergence by establishing the behaviour of both sequences of powers. Inferring convergence for all starts from a fixed vector alone contradicts the core. Detail: Interpret observing the complete swap only at even ticks."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Eine nachweislich gleichwertige Verbesserung des endlichen Rechenwegs durch den konkreten Vergleich mit der gerundeten Fortschreibung begründen. Der Vergleich braucht einen gedeuteten endlichen Zwischenstand als Beleg dafür, was der kürzere Weg bewahrt. Der Grenzwert allein belegt das nicht. Detail: Die Anzahl der eingesparten oder wiederverwendbaren Rechenschritte konkretisieren.",
+              "descriptionEn": "Essential: Justify an equivalent improvement to the finite calculation through a concrete comparison with rounded iteration. The comparison needs an interpreted finite intermediate state as evidence of what the shorter calculation preserves. The limit alone does not provide this. Detail: Quantify the operations saved or reused."
+            },
+            {
+              "id": "E",
+              "points": 3,
+              "description": "Kern: Eine unter den Vorgaben ausführbare Strategie durch eine gültige Fehlergarantie für jeden Start rechtfertigen. Eine bloße Langzeitvermutung genügt nicht. Detail: Die Ansage als konkreten Anteil nennen.",
+              "descriptionEn": "Essential: Justify a feasible strategy under the stated constraints by a valid error guarantee for every start. A conjecture based on long-run behaviour is insufficient. Detail: State the actual share to announce."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/ochre-and-blue-20261223-v1/author-assessment.json",
+        "taskContent": "In einer Simulation wandert bei jedem Takt aus jeder der beiden Farben Ocker und Blau derselbe feste Anteil zur anderen Farbe. Zustände sind Spaltenvektoren in dieser Farbreihenfolge, Zeile $i$ und Spalte $j$ geben den Anteil von $j$ nach $i$ an, jede Spalte ergibt eins.\n\n**A.** Beim Start ganz in Ocker sind nach zwei Takten $25/32$ wieder ocker, und im ersten Takt wechselte die Mehrheit. Welchen Wechselanteil je Takt verwendet die Simulation? Rekonstruiere ihn aus den möglichen Wegen und erkläre, wozu die Angabe zur Mehrheit nötig ist.\n\n**B.** Ein Protokoll zählt alle Umfärbungen zusammen und meldet jede Runde dieselbe Gesamtmenge. Lässt sich daran ein stabiler Start erkennen? Bestimme die stabile Farbverteilung und erkläre anhand der Größe der beiden Gegenströme, woran man Stabilität erkennen könnte.\n\n**C.** Eine zweite Betriebsart färbt bei jedem Takt alles um. Jemand erwartet in beiden Betriebsarten dieselbe Grenzmatrix, weil dieselbe Verteilung stabil ist. Untersuche das für beliebige Starts, begründe Existenz oder Fehlen der Grenzmatrix und gib eine vorhandene Grenzmatrix an. Was wäre beim vollständigen Wechsel anders, wenn nur gerade Takte protokolliert würden?\n\n**D.** Für viele bekannte Starts wird im ersten Modus der Ockeranteil nach genau sechzehn Takten gebraucht. Der Entwurf schreibt jeden Zustand aus und rundet nach jedem Takt. Vergleiche ihn mit einem verbesserten, wiederverwendbaren Rechenweg nach Aufwand, Genauigkeit und Anfälligkeit für Zwischenrundung. Zeige an deinem Weg, was ein Zwischenergebnis nach acht Takten bedeutet.\n\n**E.** Eine Durchsage nennt den Ockeranteil nach vierundzwanzig Takten. Jetzt darf der Wechselanteil von Takt zu Takt schwanken. Er ist in beiden Richtungen gleich und liegt zwischen der Hälfte und dem in A gefundenen Anteil, beide Grenzen eingeschlossen. Der Start ist unbekannt. Du hast eine Minute, Papier und keinen Rechner. Wähle eine Strategie samt Ansage für den Ockeranteil, die höchstens $1/1000$ vom Modellwert abweicht. Begründe die Garantie für alle Starts.",
+        "solutionContent": "**A.** Für den Wechselanteil $p$ liefern zweimal Bleiben und zweimal Wechseln den Rückkehranteil $(1-p)^2+p^2=25/32$. Verdoppeln beider Seiten und Abziehen von eins ergibt $(1-2p)^2=9/16$. Daher ist $1-2p=\\pm3/4$. Weil die Mehrheit wechselt, gilt $p=7/8$. Ohne die Zusatzangabe käme auch $p=1/8$ infrage.\n\n**B.** Für beliebige Anteile $a,b$ ist die Summe der Wechsel $p(a+b)=p$, verrät also den Start nicht. Für Stabilität muss der Abfluss aus Ocker seinem Zufluss entsprechen: $pa=pb$. Wegen $p>0$ und $a+b=1$ ergibt sich $a=b=1/2$. In jeder Richtung wechselt pro Takt $7/16$ der Gesamtmenge. Die Farbanteile bleiben gleich, obwohl sich einzelne Farbzuordnungen ändern.\n\n**C.** Für die erste Betriebsart wird der Unterschied $d=a-b$ nach einem Takt zu $((1-p)a+pb)-(pa+(1-p)b)=(1-2p)d$. Nach $n$ Takten bleibt $(-3/4)^n d$, was gegen null geht. Beide Anteile nähern sich daher der Hälfte, auch für beide reinen Starts. Ihre Grenzspalten ergeben $L=\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$. Beim vollständigen Wechsel wird der Unterschied zu $-d$. Ungleiche Starts pendeln, insbesondere wechseln die Spalten bei jedem Takt ihre Plätze. Nur die Gleichverteilung bleibt unverändert. Eine Grenzmatrix existiert dort nicht. Nach jedem geraden Takt ist aber der Start wiederhergestellt. Für diese Teilfolge ist die Grenzmatrix die Einheitsmatrix $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$.\n\n**D.** Für einen anfänglichen Ockeranteil $s$ ist $s-1/2$ der Überschuss über die Hälfte. Er ist der halbe Farbunterschied. Durch wiederholtes Quadrieren von $-3/4$ erhält man die Faktoren für zwei, vier und acht Takte. Nach acht Takten ist $(3/4)^8(s-1/2)$ der vorzeichenbehaftete Rest des anfänglichen Überschusses. Ein weiteres Quadrat liefert für sechzehn Takte den Ockeranteil $1/2+(3/4)^{16}(s-1/2)$. Vier Quadrierungen genügen für alle Starts zusammen. Der Entwurf braucht je Start sechzehn Updates. Ohne Rundung wären beide exakt. Der verbesserte Weg kann den Bruch unverändert stehen lassen. Er vermeidet dadurch, dass bei jedem Update ein neuer Rundungsfehler eingeht.\n\n**E.** Die Hälfte ist sofort angebbar. Ob sie genau genug ist, entscheidet der größte mögliche Anfangsabstand $1/2$. Für jeden zulässigen Takt gilt $|1-2p|\\le3/4$. Auch das Produkt wechselnder Faktoren bleibt im Betrag durch das Produkt dieser oberen Grenzen beschränkt. Weil $(3/4)^4=81/256<1/3$, gilt nach vierundzwanzig Takten $|a-1/2|\\le(1/2)(3/4)^{24}<(1/2)(1/3)^6=1/1458<1/1000$. Eine einzige Abschätzung ohne Startwert erfüllt Zeit- und Genauigkeitsvorgabe. Eine Rechnung für einen ausgewählten Start würde die Garantie nicht liefern.",
+        "taskContentEn": "In a simulation the same fixed fraction of each colour, ochre and blue, switches to the other colour at every tick. States are column vectors in that colour order, row $i$ and column $j$ give the fraction moving from $j$ to $i$, and each column sums to one.\n\n**A.** Starting entirely in ochre gives an ochre share of $25/32$ after two ticks, and a majority switched at the first tick. Which one-tick switching fraction does the simulation use? Recover it from the possible paths and explain why the majority observation is needed.\n\n**B.** A log adds up all colour changes and reports the same total at every tick. Can this identify a stable start? Determine the stable distribution and use the sizes of the opposing flows to explain how stability could be identified.\n\n**C.** A second mode switches every item at every tick. Someone expects the same limiting matrix in both modes because the same distribution is stable. Investigate this for arbitrary starts, justify existence or failure of a limiting matrix and give any limiting matrix that exists. What would change under a complete switch if the log recorded only even ticks?\n\n**D.** For many known starts in the first mode the exact ochre share after sixteen ticks is needed. A draft writes out every state and rounds after each tick. Compare it with an improved, reusable calculation in terms of effort, accuracy and susceptibility to intermediate rounding. Explain what an intermediate result at eight ticks means in your method.\n\n**E.** For an announcement after twenty-four ticks the switching fraction, still equal in both directions, can now vary each tick between one half and the fraction found in A, inclusive. The start is unknown. You have one minute, paper and no calculator. Choose a method and a value for the ochre share guaranteed to be within $1/1000$ of the model value. Justify the guarantee for every start.",
+        "solutionContentEn": "**A.** For switching fraction $p$, staying twice or switching twice gives the return share $(1-p)^2+p^2=25/32$. Doubling both sides and subtracting one yields $(1-2p)^2=9/16$. Hence $1-2p=\\pm3/4$. As a majority switches, $p=7/8$. Without that observation $p=1/8$ would also be possible.\n\n**B.** For any shares $a,b$ the total switching is $p(a+b)=p$, so it cannot identify the start. For stability the flow leaving ochre must equal the flow entering it: $pa=pb$. Since $p>0$ and $a+b=1$ it follows that $a=b=1/2$. A fraction $7/16$ of the total switches in each direction per tick. The colour shares remain the same even though individual colour assignments change.\n\n**C.** In the first mode the difference $d=a-b$ becomes $((1-p)a+pb)-(pa+(1-p)b)=(1-2p)d$ after one tick. After $n$ ticks the remaining difference is $(-3/4)^n d$, which tends to zero. Both shares therefore approach one half, including for both pure starts. Their limiting columns give $L=\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$. Under a complete switch the difference becomes $-d$. Unequal starts oscillate, and in particular the columns exchange places every tick. Only an even start stays unchanged. That mode has no limiting matrix. Every even tick restores the start, however. For that subsequence the limiting matrix is the identity matrix $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$.\n\n**D.** For initial ochre share $s$ the excess above half is $s-1/2$, half the colour difference. Repeatedly squaring $-3/4$ gives the factors for two, four and eight ticks. After eight ticks $(3/4)^8(s-1/2)$ is the signed amount remaining of the original excess. One more squaring gives the sixteen-tick ochre share $1/2+(3/4)^{16}(s-1/2)$. Four squarings serve all starts together. The draft needs sixteen updates per start. Without rounding both methods would be exact. The improved method can keep the fraction throughout, avoiding a fresh rounding error at each update.\n\n**E.** One half is easy to announce. To decide whether it is accurate enough, use the greatest possible initial distance $1/2$. Each allowed tick has $|1-2p|\\le3/4$. The product of varying factors is still bounded in magnitude by the product of those bounds. Since $(3/4)^4=81/256<1/3$, after twenty-four ticks $|a-1/2|\\le(1/2)(3/4)^{24}<(1/2)(1/3)^6=1/1458<1/1000$. One short bound that needs no starting value meets the time and accuracy constraints. Calculating for a particular start would not give the guarantee."
+      }
+    },
+    {
+      "id": "f4a61216-0a92-5a36-a250-0357b061a49f",
+      "shortKey": "assess_pronunciation_dictionary_storage",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du entwickelst zwei Wachstumsmodelle für Tondateien und entscheidest unter Messunsicherheit über Speicherbedarf und Messgenauigkeit.",
+      "descriptionEn": "You develop two growth models for sound files and use uncertain data to decide storage and measurement requirements.",
+      "requires": [
+        "519660d0-85e5-57a6-a219-d0a253336649"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB3",
+        "processCompetencies": [
+          "K3.4"
+        ],
+        "guidingIdeas": [
+          "L2",
+          "L4"
+        ],
+        "phase": "GLOBAL",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_PRONUNCIATION_DICTIONARY_STORAGE"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/pronunciation-dictionary-storage-20261223-v1/author-assessment.json",
+      "title": "Speicher für ein Aussprachewörterbuch",
+      "titleEn": "Storage for a pronunciation dictionary",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "74f28ce7-e568-5d6e-b946-17445b344fcc",
+          "163dd583-8308-53f0-b60d-34588787988d",
+          "519660d0-85e5-57a6-a219-d0a253336649"
+        ],
+        "coveredStrands": [
+          "L2",
+          "L4"
+        ],
+        "demandLevels": [
+          "AB2",
+          "AB3"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Zwei sachlich verschiedene Wachstumsannahmen für dieselben Planwerte in passende Modelle übersetzen. Zwei Zahlenfolgen ohne erkennbare Schrittannahmen belegen diesen Kern nicht. Detail: Die Parameter aus dem Abstand der beiden Plantermine ausdrücklich herleiten. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm, zählt der Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen- oder Formfehler kosten höchstens den Detailpunkt, sofern der Gedanke stimmt. Einen Folgefehler nur an der ersten Stelle werten.",
+              "descriptionEn": "Essential: Translate two substantively different growth assumptions into models consistent with the same targets. Two number sequences without identifiable update assumptions do not establish this core. Detail: Explicitly derive the parameters using the spacing of the target dates. For all steps: Award $2.5$ marks for a demonstrated core and a further $0.5$ for the detail. A missing or contradicted core earns zero for that step. Accept equivalent evidence given elsewhere and give full credit for other valid methods. Minor arithmetic or presentation slips cost at most the detail mark if the reasoning holds. Count a carried error only at its source."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Den Vorschlag anhand eines Vergleichs der Modellannahmen und ihrer mit dem Messfehler bewerteten Passung beurteilen. Kleinere Abweichung als Wahrheitsbeweis zu behandeln widerspricht dem Kern. Detail: Den unterschiedlichen Rechenaufwand bei der Fortschreibung konkretisieren.",
+              "descriptionEn": "Essential: Judge the proposal by comparing model assumptions and fit in relation to measurement error. Treating the smaller discrepancy as proof of truth contradicts the core. Detail: Identify the difference in computational effort when extending the forecasts."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Die Speicherentscheidung daran begründen, welche noch plausiblen Entwicklungen die Kapazität unter der jeweils geltenden Annahme überschreiten können. Gute Anpassung als Garantie für die Fernprognose zu behandeln widerspricht dem Kern. Detail: Die beiden unbeschränkten Prognosen mit Einheit angeben.",
+              "descriptionEn": "Essential: Base the storage decision on which still plausible developments could exceed capacity under the assumption in force. Treating a good fit as a guarantee for the extrapolation contradicts the core. Detail: Give both uncapped forecasts with units."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Die zulässige Messunsicherheit rückwärts aus der Trennbarkeit der beiden Prognosen herleiten. Ein Beispiel für eine günstige Anzeige allein liefert keine Garantie. Detail: Eine passende entscheidende Anzeige mit ihrer Fehlergrenze angeben.",
+              "descriptionEn": "Essential: Derive the permissible measurement uncertainty from the need to separate both forecasts. One favourable reading alone gives no guarantee. Detail: Give a suitable discriminating reading and its error bound."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/pronunciation-dictionary-storage-20261223-v1/author-assessment.json",
+        "taskContent": "Für ein digitales Aussprachewörterbuch plant eine Redaktion den Speicherbedarf ihrer Tondateien. Zwei feste Planungsmodelle sollen bei Beginn genau $192$ und zwei Wochen später genau $300$ Megabyte ansetzen. Es geht um die gesamte Dateigröße am jeweiligen Wochenende.\n\n**A.** Entwickle ein lineares und ein exponentielles Modell, für dieselbe Sammlung. Beide sollen die Planwerte treffen. Welche Annahme über die Arbeitsweise der Redaktion könnte die jeweilige Wochenregel erklären?\n\n**B.** Eine unabhängige Messung am Ende der ersten Woche ergab $242$ Megabyte mit einem Fehler von höchstens $6$ Megabyte. Die Redaktion möchte das Modell mit der kleinsten Abweichung für die Speicherplanung übernehmen. Vergleiche deine Modelle nach Messverträglichkeit, Einfachheit und Bedeutung der Parameter. Trägt die Messung den Vorschlag?\n\n**C.** Am Ende der vierten Woche stehen $448$ Megabyte zur Verfügung. Soll die Redaktion damit fest planen oder zusätzlichen Speicher vorsehen, wenn Platzmangel unbedingt vermieden werden soll? Begründe die Entscheidung und prüfe, ob sie sich bei einer verbindlichen Obergrenze von $45$ Megabyte neuer Daten pro Woche ab Ende der zweiten Woche ändert. Rechne dabei ab dem zweiten Planwert.\n\n**D.** Ohne die neue Obergrenze kann die Redaktion am Ende der dritten Woche nachmessen. Das Messgerät zeigt wegen mitgezählter Verwaltungsdaten entweder die tatsächliche Dateigröße oder einen zu großen Wert an. Bestimme, wie groß der maximale Messfehler sein darf, damit sich die beiden festen Prognosen sicher unterscheiden lassen, sofern eine davon genau eintritt. Gib eine mögliche Anzeige samt Fehlergrenze an, die nur für eines der Modelle spricht.",
+        "solutionContent": "**A.** Mit $t$ in Wochen seit Beginn ergibt ein festes wöchentliches Aufnahmevolumen $L(t)=192+54t$, denn $(300-192)/2=54$. Wenn vorhandene Aufnahmen im Mittel proportional viele Ergänzungen anstoßen, passt ein konstanter Faktor $q>0$ mit $q^2=300/192=25/16$. Daher gilt $E(t)=192(5/4)^t$. Beide Regeln erfüllen die Vorgaben. Die Positivität wählt die positive Wurzel.\n\n**B.** Die beiden Werte $L(1)=246$ und $E(1)=240$ weichen um $4$ und $2$ Megabyte ab. Beide liegen im erlaubten Bereich $[236,248]$. Die kleinere Abweichung entscheidet deshalb nicht über den Wachstumsmechanismus. Der lineare Ansatz ist durch Addition fortzusetzen, sein Parameter gibt die wöchentliche Datenmenge an. Der exponentielle Ansatz verlangt Multiplikation, sein Faktor beschreibt das Größenverhältnis aufeinanderfolgender Wochen. Beide Regeln sind einfach, wenn die jeweils angenommene Arbeitsweise gilt.\n\n**C.** Ohne neue Obergrenze ergeben sich $L(4)=408$ und $E(4)=468{,}75$ Megabyte. Die erste Annahme lässt Platz frei, die ebenfalls messverträgliche zweite überschreitet die Kapazität. Für den verlangten Schutz sollte die Redaktion zusätzlichen Speicher vorsehen, sofern sie beide Szenarien abdecken will. Ein guter bisheriger Fit garantiert keine ausreichende Kapazität. Mit der neuen Obergrenze sind höchstens $300+2\\cdot45=390$ Megabyte möglich. Dann reicht der Platz. Die Obergrenze ersetzt die alten Fortschreibungsannahmen für diese beiden Wochen.\n\n**D.** Es gilt $L(3)=354$ und $E(3)=375$. Bei maximalem Fehler $u$ dürfen sich die beiden Anzeigenbereiche nicht berühren. Die Bereiche $[354,354+u]$ und $[375,375+u]$ sind genau dann getrennt, wenn $354+u<375$. Das ergibt $0\\le u<21$ Megabyte. Bei Gleichheit wäre der größere Modellwert zugleich die obere Anzeigegrenze des kleineren. Zum Beispiel spricht eine Anzeige von $379$ Megabyte mit höchstens $6$ Megabyte Fehler nur für die zweite Prognose. Das ist eine Unterscheidung der festen Vorhersagen für diese Woche.",
+        "taskContentEn": "An editorial team is planning storage for the sound files in a digital pronunciation dictionary. Two fixed planning models must start at exactly $192$ megabytes and give exactly $300$ megabytes two weeks later. The quantity of interest is the total file size at the end of each week.\n\n**A.** Develop a linear and an exponential model for the same collection. Both must meet the planning targets. What assumption about the editors’ work could explain each weekly rule?\n\n**B.** An independent reading at the end of week one was $242$ megabytes with error at most $6$ megabytes. The team wants to adopt the model with the smallest discrepancy for storage planning. Compare your models for compatibility with the reading, simplicity and interpretation of their parameters. Does the reading support the proposal?\n\n**C.** At the end of week four $448$ megabytes will be available. Should the team rely on that capacity or arrange more space if running short must be avoided? Justify your decision and test whether it changes under a binding cap of $45$ megabytes of new data per week after the end of week two. Work from the second target.\n\n**D.** Without the new cap the team can take a reading at the end of week three. Because the instrument may include administrative data, it reports either the actual file size or a value above it. Determine how large the maximum error may be for the two fixed forecasts to be distinguishable with certainty if either is exactly right. Give a possible reading and error bound that support only one model.",
+        "solutionContentEn": "**A.** With $t$ in weeks since the start, a fixed weekly volume of recordings gives $L(t)=192+54t$ since $(300-192)/2=54$. If existing recordings prompt further additions in proportion to their size, a constant factor $q>0$ fits, with $q^2=300/192=25/16$. Hence $E(t)=192(5/4)^t$. Both rules meet the targets. Positivity selects the positive root.\n\n**B.** The predictions $L(1)=246$ and $E(1)=240$ differ from the reading by $4$ and $2$ megabytes. Both fall inside the allowed interval $[236,248]$. The smaller discrepancy therefore does not identify the growth mechanism. The linear rule needs addition and its parameter gives weekly data volume. The exponential rule needs multiplication and its factor is the size ratio between consecutive weeks. Each is simple if its assumed editorial process applies.\n\n**C.** Without a new cap the models give $L(4)=408$ and $E(4)=468.75$ megabytes. The first leaves space free, while the second, also compatible with the reading, exceeds capacity. To avoid a shortage across these scenarios the team should arrange more storage. A good fit so far cannot guarantee sufficient capacity. With the new cap the total can be at most $300+2\\cdot45=390$ megabytes. The available space then suffices. For those two weeks the cap changes the assumptions used for extrapolation.\n\n**D.** We have $L(3)=354$ and $E(3)=375$. With maximum overread $u$ the possible ranges must be disjoint. The intervals $[354,354+u]$ and $[375,375+u]$ are disjoint exactly when $354+u<375$. This gives $0\\le u<21$ megabytes. At equality the larger prediction would be the highest possible reading for the smaller one. For instance, a reading of $379$ megabytes with error at most $6$ megabytes supports only the second forecast. This distinguishes the fixed predictions for that week."
+      }
     }
   ]
 }
