@@ -1068,8 +1068,9 @@ unit, course or language is a manifest entry, never a hand-written page or
 application code. Addresses are `/comics/<course>/<unit>/<comic>`, the first
 language of a course bare and every other one with its two-letter code
 appended, and never change once published. The page stays small (title, one
-sentence, sheet, comic, Pilot's question with its answer, the way on);
-what machines need goes into the head and into the files. Reviewed originals
+sentence, sheet, comic, Pilot's question with its answer, the way on) under a
+trail that leads up by the headings of unit, course and all comics (23 December
+2026); what machines need goes into the head and into the files. Reviewed originals
 stay unchanged; published images are derived by hand
 (`scripts/derive_comic_web_images.py`, needs Pillow) and show the frame
 signature `skillpilot.com`. A curriculum alignment is published only after a

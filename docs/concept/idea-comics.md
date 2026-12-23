@@ -28,6 +28,12 @@ An overview of all comics of a unit or building block belongs on the public comi
 4. Pilot's closing question with the answer behind a click,
 5. the way on: the same goal with the SkillPilot coach, and the next comic of the unit.
 
+Above the title a trail shows where the page belongs and leads up level by level (asked for by the Product Owner, 23 December 2026):
+
+> [Idea comics](https://skillpilot.com/comics) › [Linear Algebra](https://skillpilot.com/comics/linear-algebra/en) › [Systems of Linear Equations: Geometry and Elimination](https://skillpilot.com/comics/linear-algebra/u1/en) › Comic 1 of 7
+
+The overviews of a course and of a unit carry the same trail. Each name is the heading of the page it leads to, and the page itself stands last and is no link. Because the trail names the levels above, a heading names only its own page.
+
 The text of the panels is available on request for readers who cannot see the image. Review marks, pixel sizes, unit codes and curriculum paragraphs do not belong on the page.
 
 **The sheet** is a PDF of two pages that prints on A4 and on US Letter, because all content lies inside the area both formats share.
@@ -80,7 +86,7 @@ The visible page stays small. What search engines, directories and AI assistants
 | --- | --- |
 | Page head | Title, description, canonical address, one `hreflang` link per language and `x-default`, `rel="license"`, a link to the PDF, Open Graph tags with a link preview image |
 | Page head, JSON-LD | A schema.org `LearningResource`: name, description, language, licence, `teaches`, educational level, audience, position in its series, the image with its text alternative and digital source type, the PDF as `encoding`; and the breadcrumb trail |
-| Overviews, JSON-LD | A `CollectionPage` with the list of its comics |
+| Overviews, JSON-LD | A `CollectionPage` with the list of its comics and, for a course or a unit, the breadcrumb trail |
 | `comics/sitemap.xml` | Every page with its language alternates and its image; named in `robots.txt` |
 | `comics/catalog.json` | Every comic edition with page, sheet and licence, for agents that prefer one file |
 | PDF, XMP | Title, description, keywords, language, licence (`cc:license`, rights statement), attribution name and address, digital source type |
