@@ -10,6 +10,7 @@ import { compositionSiblingOrder } from '../unitStudyOrder'
 import { isOrientationGoal } from '../../goalTypes'
 import { projectViewLearningUnits, type ProjectedViewUnit } from '../compositionViewUnits'
 import { learnerMapProjectionSignature } from './learnerMapProjection'
+import { sharedPeriodSections } from './sharedPeriodSections'
 import { buildLearnerUnitMapProjection, type LearnerMapMemberUnit, type LearnerMapUnitIdentity,
   type LearnerMapUnitOrder, type LearnerUnitMapFixture } from './learnerUnitMapProjection'
 import { MATHEMATICS_LANDSCAPE_ID, PHYSICS_LANDSCAPE_ID, UNIT_MAP_INCLUDES_DECLARED_UNIT_COURSES, UNIT_MAP_LEARNING_MATERIALS,
@@ -289,7 +290,8 @@ export function resolveLearnerStagePlanContext(goals: ReadonlyMap<string, UiGoal
  * regular target is a learning unit, in every subject and view format: it keeps its focus ID, carries no
  * stand-in mark, starts at its own opening (if it has one) and its board draws the order of `boardOrder.ts`.
  * A selected stage plan, the provisional stage table and the Hesse compatibility records keep their shared
- * identities. Step 1 makes the outermost sections below a subject root units; each further step adds the
+ * identities. The folders of a shared stage that mean the same period in both subjects ("Klasse 7", "Halbjahr Q1")
+ * are one unit as well (`sharedPeriodSections`). Step 1 makes the outermost sections below a subject root units; each further step adds the
  * sections directly inside. Subject roots and canonical clusters are never units here.
  */
 export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, requestedStep?: number): LearnerUnitMapPreview {
@@ -327,8 +329,9 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
   const children = (id: string) => (visibleChildrenByParent.get(id) ?? []).filter(child => visibleGoalIds.has(child))
   const depthOf = new Map<string, number>()
   const siblingSections: { parent: string; sections: string[] }[] = []
+  const sectionParent = new Map<string, string>()
   const seen = new Set<string>()
-  const walk = (id: string, sectionDepth: number) => {
+  const walk = (id: string, sectionDepth: number, within?: string) => {
     if (seen.has(id)) return
     seen.add(id)
     const sections: string[] = []
@@ -338,8 +341,9 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
       if (section) {
         depthOf.set(child, sectionDepth + 1)
         sections.push(child)
+        if (within !== undefined) sectionParent.set(child, within)
       }
-      walk(child, section ? sectionDepth + 1 : sectionDepth)
+      walk(child, section ? sectionDepth + 1 : sectionDepth, section ? child : within)
     }
     if (sections.length > 1) siblingSections.push({ parent: id, sections })
   }
@@ -349,7 +353,7 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
     if (!visibleGoalIds.has(root.id)) continue
     const depth = isSection(root) ? depthOf.get(root.id) ?? 1 : 0
     if (depth) depthOf.set(root.id, depth)
-    walk(root.id, depth)
+    walk(root.id, depth, depth ? root.id : undefined)
   }
   const maxStep = Math.max(0, ...depthOf.values())
   const step = maxStep === 0 ? 0 : Math.min(maxStep, Math.max(1, Math.round(requestedStep ?? maxStep)))
@@ -357,18 +361,29 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
   for (const [id] of hesseCompatibility) if (planBoundViewIds.has(viewId(goalIndexAll.get(id)!))) hesseCompatibility.delete(id)
 
   for (const id of viewUnits.keys()) if (declaredViewUnit(id) && !declaredUnits.has(id)) hesseCompatibility.delete(id)
+  const sharedPeriods = sharedPeriodSections([...depthOf.keys()].flatMap(id => {
+    const goal = goalIndexAll.get(id)!, parent = goalIndexAll.get(sectionParent.get(id) ?? '')
+    const stage = parent && sectionSubjects.has(parent.landscapeId ?? '') && !planBoundViewIds.has(viewId(parent))
+      ? stageByViewNodeId.get(viewNodeId(parent) ?? '') : undefined
+    // Hesse keeps its own records, which also hold its durations apart.
+    return !stage || hesseCompatibilityViews.has(viewId(goal)) || declaredViewUnit(id)
+      || materials.some(item => isUnitMaterialSource(item, goal)) ? []
+      : [{ id, stage: stage.key, subject: goal.landscapeId!, label: goal.title }]
+  }))
   const keyOf = (goal: UiGoal) => {
     const declared = declaredUnits.get(goal.id)
     if (declared && stagePlanContext) return `plan:${stagePlanContext.plan.planId}:${declared.id}`
     if (declaredViewUnit(goal.id)) return `${goal.landscapeId}:${viewId(goal)}:${viewNodeId(goal)}`
     const compatibility = hesseCompatibility.get(goal.id)
     if (compatibility) return compatibility.key
+    const period = sharedPeriods.get(goal.id)
+    if (period) return period.key
     const nodeId = viewNodeId(goal)!
     const stage = sectionSubjects.has(goal.landscapeId ?? '') && !planBoundViewIds.has(viewId(goal)) ? stageByViewNodeId.get(nodeId) : undefined
     return stage?.key ?? `${goal.landscapeId}:${viewId(goal)}:${nodeId}`
   }
   // Identities in this precedence: a selected plan's unit, a declared view unit, the provisional stage table, the
-  // Hesse compatibility records, then the section's own unit. A section without any regular target is no unit
+  // Hesse compatibility records, a period shared by both subjects, then the section's own unit. A section without any regular target is no unit
   // by the rule and keeps the stand-in mark. A section that a learning material binds keeps the material's board
   // (its opening and guided study order, unchanged).
   const units = new Map<string, LearnerMapUnitIdentity>()
@@ -382,13 +397,15 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
     const stage = planBoundViewIds.has(viewId(goal)) || declaredView || !sectionSubjects.has(goal.landscapeId ?? '') ? undefined
       : stageByViewNodeId.get(viewNodeId(goal)!)
     const material = materials.some(item => isUnitMaterialSource(item, goal))
-    const viewUnit = declared || stage || (!declaredView && hesseCompatibility.has(id)) || (!declaredView && material) ? undefined : viewUnits.get(id)
+    const period = declared || declaredView || stage || hesseCompatibility.has(id) ? undefined : sharedPeriods.get(id)
+    const viewUnit = declared || stage || period || (!declaredView && hesseCompatibility.has(id)) || (!declaredView && material) ? undefined : viewUnits.get(id)
     if (viewUnit) sectionUnits.set(id, viewUnit)
     units.set(id, declared ? { key: keyOf(goal), label: language === 'en' ? declared.labelEn ?? declared.label : declared.label }
       : viewUnit ? { key: keyOf(goal), ...(language === 'en' && viewUnit.labelEn ? { label: viewUnit.labelEn } : {}), boardOrder: true,
         ...(viewUnit.openingGoalId !== undefined ? { openingGoalId: viewUnit.openingGoalId } : {}),
         ...(viewUnit.declaration ? {} : { presentsSingleGoalDirectly: true as const }) }
       : stage ? { key: stage.key, label: stage.label[language] }
+      : period ? { key: period.key, label: (language === 'en' ? viewUnits.get(id)?.labelEn : undefined) ?? period.label }
         : hesseCompatibility.has(id) ? { key: keyOf(goal), label: hesseCompatibility.get(id)!.label, ...(material ? { materialBound: true as const } : {}) }
           : { key: keyOf(goal), ...(material ? { materialBound: true as const } : { presentationGroup: true as const }) })
   }
@@ -493,7 +510,13 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
       }
     }
   }
-  return { maxStep, step, units, after, memberUnits }
+  // Two subjects that share their periods declare the same step twice.
+  const steps = new Set<string>()
+  const distinct = after.filter(order => {
+    const step = JSON.stringify([order.unit, order.after, order.legacyOn])
+    return !steps.has(step) && !!steps.add(step)
+  })
+  return { maxStep, step, units, after: distinct, memberUnits }
 }
 
 /**
