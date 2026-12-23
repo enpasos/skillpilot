@@ -139,6 +139,15 @@ def main():
         if any(PERIODS.get(period(goals[goal]), -1) > PERIODS.get(period(task), 9) for goal in task["requires"] if goal in goals):
             task.pop("phase", None)
             task["dimensionTags"]["phase"] = "GLOBAL"
+        # A Mathematics task that examines only goals with a badge of the lower stage takes over their badge. Otherwise the
+        # quality status counts it in the upper stage, where nothing leads from it to a selected goal.
+        stages = {period(goals[goal]) or "" for goal in task["examData"]["coveredGoalIds"] if goal in goals}
+        if args.subject == "mathematik" and stages and all(re.fullmatch(r"J\d+", stage) for stage in stages):
+            stage = max(stages, key=lambda name: int(name[1:]))
+            task.pop("phase", None)
+            task["tags"] = [tag for tag in task["tags"] if tag != "phase:SekII"]
+            task["dimensionTags"].update(
+                phase=stage, topicCode=task["dimensionTags"]["topicCode"].replace(".SEK2.", f".SEK1.{stage}."))
         tasks.append((order[id(block)], path, task, block))
     listed = []
     for _, path, task, block in sorted(tasks, key=lambda row: row[0]):

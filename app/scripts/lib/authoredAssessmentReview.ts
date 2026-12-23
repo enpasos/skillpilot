@@ -7,11 +7,12 @@ import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
 import { findUnitPracticeExercise } from '../../src/utils/unitLearningMaterial'
 import { concreteExamReadinessIssues } from './concreteExamReadiness'
 import { assessmentReviewRevisions, UnitGraph } from './learningUnitContracts'
+import { blockHoldsTask } from './courseBlockTasks'
 import { checkTwoLanguages } from './twoLanguageCheck'
 import { readGoalExercises } from './unitLearningMaterialCatalog'
 import { w1Digest as sha } from './w1GoalScopedIndex'
 
-type ReviewBlock = { id: string; title: string; titleEn: string; goalIds: string[]; taskId?: string }
+type ReviewBlock = { id: string; title: string; titleEn: string; goalIds: string[]; taskId?: string; practiceIds?: string[] }
 type Marking = { steps: [string, number][]; passingPoints: number }
 type Edition = { goalId: string; parentId: string; source: string }
   & ({ block: ReviewBlock } | ({ skillId: string } & Marking))
@@ -74,7 +75,8 @@ function checkEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: S
   assert.equal(new Set(steps.map(s => s.id)).size, steps.length, id)
   assert(steps.every(s => Number.isSafeInteger(s.points) && s.points > 0), id)
   assert.equal(maxPoints, steps.reduce((sum, s) => sum + s.points, 0))
-  assert(Number.isSafeInteger(passingPoints) && passingPoints > 0 && passingPoints <= maxPoints * 0.85, id)
+  // Half points are part of the marking: a detail counts 0.5, so 12.5 of 15 separates five small slips from one missing part.
+  assert(Number.isSafeInteger(passingPoints * 2) && passingPoints > 0 && passingPoints <= maxPoints * 0.85, id)
   assert(steps.every(s => s.descriptionEn?.trim() && maxPoints - s.points < passingPoints),
     id + ' / missing a required part must prevent passing')
   assert(maxPoints - steps.length * 0.5 >= passingPoints, id + ' / one small slip per part')
@@ -204,7 +206,8 @@ export const physicsBlockRecords = (root: string): BlockRecord[] =>
 
 /**
  * The replay pins the complete raw edition, including the exact parts and passing mark. A task has its review in a
- * folder of its own or, since 22 December 2026, in the readings of its building block.
+ * folder of its own or, since 22 December 2026, in the readings of its building block. A task that a new edition has
+ * replaced stays with its block as an exercise.
  */
 export function checkPhysicsAssessmentReleases(root: string, physics: SkillLandscape, graph: UnitGraph,
   blocks: ReviewBlock[], releases: { goalId: string; releasedSha256: string }[], records = physicsBlockRecords(root)) {
@@ -215,7 +218,7 @@ export function checkPhysicsAssessmentReleases(root: string, physics: SkillLands
     releases.map(row => row.goalId), 'Missing or unregistered Physics assessment')
   const exercises = readGoalExercises(resolve(root, 'curricula'))
   for (const task of tasks) {
-    const matches = blocks.filter(b => b.taskId === task.id)
+    const matches = blocks.filter(b => blockHoldsTask(b, task.id))
     assert.equal(matches.length, 1, task.id)
     const block = matches[0]
     const source = /^curricula\/DE\/Gymnasium\/assessments\/physik\/(([a-z0-9-]+)-\d{8}-v\d+)\/author-assessment\.json$/u
