@@ -919,10 +919,13 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   const math = motionCourse(root, inputs, 'mathematik', 'f8ca34cae65671569db3ade695b671eb66c5caff539ce9a292fb1a8be3ea173e')
   const physics = motionCourse(root, inputs, 'physik', 'aee3f6242bef6b2be205572358f6a08dbbc9c609e78039eaf9ac69db501e9dee')
   const decks = motionCourse(root, inputs, 'physik', '951d44b62fc5b281dbc8d67841849b6927b7926ec2fa866958764aff17532723', 'wagenfahrt-stapel')
-  // One card answer changed in every profile that offers it, after all placements above.
-  const reading = motionCourse(root, inputs, 'physik', '895e961e8e741afcfa8808d6b58ae7f5aaad929f9afacf252ff58285907b88c9', 'wagenfahrt-karte')
+  // Two card texts and the neighbours of one exercise folder changed after all placements above.
+  const reading = motionCourse(root, inputs, 'physik', '684d0133d800d24a8435b09d652160d0ba3f9d41cdee6078e74f8d8d6cddac51', 'wagenfahrt-karte')
   if (!math || !physics || !reading) return []
-  return individualReviews(root, unit, inputs).flatMap(observed => {
+  return individualReviews(root, unit, inputs).flatMap(latest => {
+    // Every earlier edition is replayed with the neighbours it was signed with.
+    const observed = previousCoursePath(latest, reading)
+    if (!observed) return []
     const intermediate = previousCoursePath(observed, physics)
     if (!intermediate) return []
     const path = previousCoursePath(intermediate, math)
@@ -966,10 +969,10 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
       // before binding the revised deck placements to the same learning path.
       if (!extended || !decks?.profiles[key]) return []
       const placed = courseReview(extended, observed, decks)
-      const answered = placed && courseReview(placed, observed, reading)
+      const answered = placed && courseReview(placed, latest, reading)
       return answered ? [answered] : []
     }
-    const answered = courseReview(currentReview, observed, reading)
+    const answered = courseReview(currentReview, latest, reading)
     return answered ? [answered] : []
   })
 }

@@ -1,6 +1,6 @@
 Verdict: confirmed
 
-Edition: sha256:2fb9c713158266dc48be4ffc6526852ea1ab1701ca5ca800dc3cf123532d04a7
+Edition: sha256:486b22b64b661e5a3313ce534a10f4ca32e42ffe917b22e009284e584cc11344
 
 Path:
 - Error types: scatter and fixed offset, reference test; example and exercise correct.
@@ -19,3 +19,6 @@ Must fix: none.
 
 Should improve:
 - Clarify the reading uncertainties of the cart exercise.
+
+Change since the previous edition:
+Only the card physics_e_cov_001 changed: it now asks which error types a clock shows when its readings vary and are all too high, and what shows each one. This matches lesson 1, its exercise and closing part A in both languages and asks nothing the block does not teach, so the path still holds.

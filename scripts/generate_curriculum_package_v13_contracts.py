@@ -18,6 +18,7 @@ BASE = ROOT / "contracts/curriculum-package/v1"
 UNITS = BASE.parent / "v1.2"
 OUTPUT = BASE.parent / "v1.3"
 PUBLICATION_PROFILE_ID = source_verification.V13_CANDIDATE.profile_id
+PUBLICATION_PROFILE_VERSION = "1.3.17"
 PUBLICATION_PROFILE = ROOT / source_verification.V13_CANDIDATE.profile_path
 PUBLICATION_PROFILE_PREDECESSOR = ROOT / source_verification.V13_CANDIDATE_PREDECESSOR.profile_path
 PUBLICATION_PROFILE_20261202 = ROOT / source_verification.V13_CANDIDATE_20261202.profile_path
@@ -35,6 +36,9 @@ PUBLICATION_PROFILE_20261213_CISTERN = ROOT / source_verification.V13_CANDIDATE_
 PUBLICATION_PROFILE_20261214_MATRIX = ROOT / source_verification.V13_CANDIDATE_20261214_MATRIX.profile_path
 PUBLICATION_PROFILE_20261216_PATH_A = ROOT / source_verification.V13_CANDIDATE_20261216_PATH_A.profile_path
 PUBLICATION_PROFILE_20261217_COURSE_MAP = ROOT / source_verification.V13_CANDIDATE_20261217_COURSE_MAP.profile_path
+PUBLICATION_PROFILE_20261218_PATH_B = ROOT / source_verification.V13_CANDIDATE_20261218_PATH_B.profile_path
+# The ledgers of the school course, renewed with each package until a further generation replaces this one.
+SCHOOL_COURSE = ROOT / "curricula/DE/Gymnasium/quality/learning-units/school-course-cards-20261223-v1"
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -588,18 +592,31 @@ def publication_evidence_20261217_course_map_profile() -> dict:
     )
 
 
-def publication_evidence_profile() -> dict:
+def publication_evidence_20261218_path_b_profile() -> dict:
     predecessor = publication_evidence_20261217_course_map_profile()
     if PUBLICATION_PROFILE_20261217_COURSE_MAP.read_bytes() != raw(predecessor):
         raise ValueError("Immutable 17 December course map publication profile differs from its derivation")
     folder = ROOT / "curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/recall-and-atomicity"
     successions = folder / "successions.actual.json"
     successor = apply_review_successions(
-        predecessor, successions, PUBLICATION_PROFILE_ID, "1.3.16", advance_cards=True,
+        predecessor, successions, source_verification.V13_CANDIDATE_20261218_PATH_B.profile_id, "1.3.16", advance_cards=True,
     )
     return apply_quality_count_record(
         successor, PUBLICATION_PROFILE_20261217_COURSE_MAP, successions,
-        folder / "package-publication-quality-counts.actual.json", PUBLICATION_PROFILE,
+        folder / "package-publication-quality-counts.actual.json", PUBLICATION_PROFILE_20261218_PATH_B,
+    )
+
+
+def publication_evidence_profile() -> dict:
+    """The current generation. scripts/renew_course_card_review.py writes both records it reads."""
+    predecessor = publication_evidence_20261218_path_b_profile()
+    if PUBLICATION_PROFILE_20261218_PATH_B.read_bytes() != raw(predecessor):
+        raise ValueError("Immutable 18 December path B publication profile differs from its derivation")
+    successions = SCHOOL_COURSE / "successions.actual.json"
+    return apply_quality_count_record(
+        apply_review_successions(predecessor, successions, PUBLICATION_PROFILE_ID, PUBLICATION_PROFILE_VERSION, advance_cards=True),
+        PUBLICATION_PROFILE_20261218_PATH_B, successions,
+        SCHOOL_COURSE / "package-publication-quality-counts.actual.json", PUBLICATION_PROFILE,
     )
 
 
@@ -781,6 +798,7 @@ def generated() -> dict[Path, bytes]:
     result[PUBLICATION_PROFILE_20261214_MATRIX] = raw(publication_evidence_20261214_matrix_profile())
     result[PUBLICATION_PROFILE_20261216_PATH_A] = raw(publication_evidence_20261216_path_a_profile())
     result[PUBLICATION_PROFILE_20261217_COURSE_MAP] = raw(publication_evidence_20261217_course_map_profile())
+    result[PUBLICATION_PROFILE_20261218_PATH_B] = raw(publication_evidence_20261218_path_b_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
     result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
     result[source_verification.V13_CANDIDATE_20261202.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261202))
@@ -798,6 +816,7 @@ def generated() -> dict[Path, bytes]:
     result[source_verification.V13_CANDIDATE_20261214_MATRIX.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261214_MATRIX))
     result[source_verification.V13_CANDIDATE_20261216_PATH_A.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261216_PATH_A))
     result[source_verification.V13_CANDIDATE_20261217_COURSE_MAP.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261217_COURSE_MAP))
+    result[source_verification.V13_CANDIDATE_20261218_PATH_B.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261218_PATH_B))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)
