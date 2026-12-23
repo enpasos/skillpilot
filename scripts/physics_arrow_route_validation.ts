@@ -33,6 +33,11 @@ export const heP1ArrowConsumerIds = [
   '90c1eaca-f54d-5d18-8639-d7c6a0d0abf6',
   'ff194dd3-4c7d-509f-89ff-279aaa34957f',
 ]
+/** Closing tasks of course building blocks that draw force or velocity arrows; each was read with its block. */
+export const courseArrowConsumerIds = [
+  '0a134e40-7270-5acd-9913-5c5ef3190105', // static and sliding friction, through 5fd45dbc
+  '75dc50f0-4aac-5937-8d1f-742233b49cc7', // force on a circular path, through e918b31f
+]
 const arrowLedgerPath = 'curricula/DE/Gymnasium/quality/release-model/physik.semantic-kinds.json'
 const arrowDigest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex')
 
@@ -54,10 +59,12 @@ export function buildPhysicsArrowConsumerSuccessor(root: string, catalog: any[],
   // The pilot's closing tasks enter the catalog with their release; each present one is a reviewed consumer.
   const catalogIds = new Set(catalog.flatMap(document => document.goals.map((goal: any) => goal.id)))
   const heP1Present = heP1ArrowConsumerIds.filter(id => catalogIds.has(id))
-  const expectedIds = [...priorIds, ...w1ArrowConsumerIds, ...heP1Present].sort()
+  const coursePresent = courseArrowConsumerIds.filter(id => catalogIds.has(id))
+  const expectedIds = [...priorIds, ...w1ArrowConsumerIds, ...heP1Present, ...coursePresent].sort()
   assert.equal(new Set(currentIds).size, currentIds.length, 'Duplicate reviewed arrow consumer')
-  assert.deepEqual([...currentIds].sort(), expectedIds, 'Current arrow consumer set differs from reviewed A2 plus W1 cut and Hessian pilot')
-  assert.deepEqual(currentIds.filter(id => !w1ArrowConsumerIds.includes(id) && !heP1ArrowConsumerIds.includes(id)), priorIds,
+  assert.deepEqual([...currentIds].sort(), expectedIds, 'Current arrow consumer set differs from reviewed A2 plus W1 cut, Hessian pilot and course tasks')
+  const added = [...w1ArrowConsumerIds, ...heP1ArrowConsumerIds, ...courseArrowConsumerIds]
+  assert.deepEqual(currentIds.filter(id => !added.includes(id)), priorIds,
     'Historical A2 consumer identities or order changed')
   const goals = new Map<string, any>(catalog.flatMap(document => document.goals.map((goal: any) => [goal.id, goal] as const)))
   const binding = (goalId: string) => {
@@ -75,6 +82,7 @@ export function buildPhysicsArrowConsumerSuccessor(root: string, catalog: any[],
     predecessorConsumerGoalIds: priorIds,
     addedGoalIds: w1ArrowConsumerIds,
     heP1AddedGoalIds: heP1Present,
+    ...(coursePresent.length ? { courseAddedGoalIds: coursePresent, courseAddedGoalBindings: coursePresent.map(binding) } : {}),
     consumerGoalIds: currentIds,
     heP1AddedGoalBindings: heP1Present.map(binding),
     addedGoalBindings: w1ArrowConsumerIds.map(goalId => {
