@@ -12,9 +12,11 @@ An author writes the files outside the repository, laid out as inside it:
                                                                          both languages, {"<block id>": {"de", "en"}}
 
 This copies them, names them in the registers and gives each building block its closing task. A task belongs to the
-building block whose goals it covers. Running it again after a correction replaces the earlier edition of the same task.
-It issues no receipt and renews no view: docs/dev/m9-mathematik-physik.md lists the steps that follow.
+building block whose goals it covers and applies in the Länder where all its prerequisites do. Running it again after a
+correction replaces the earlier edition of the same task. It issues no receipt and renews no view:
+docs/dev/m9-mathematik-physik.md lists the steps that follow.
 
+  npm --prefix app run report:applicability
   python3 -B scripts/integrate_building_block_package.py --subject mathematik --package <folder> --date 2026-12-23
 """
 import argparse
@@ -88,6 +90,13 @@ def main():
     goals = {goal["id"]: goal for goal in catalog["goals"]}
     blocks = {frozenset(block["goalIds"]): block for block in course["blocks"]}
 
+    # What the goals of the course compile to, which can be more than their own field says.
+    reports = [read(path) for path in (ROOT / "tmp/applicability").glob("*-*.json")]
+    applies = {row["goalId"]: set(row["compiledApplicability"].get("jurisdiction", []))
+               for report in reports for row in report["goals"]}
+    if not applies:
+        raise SystemExit("Run npm --prefix app run report:applicability first")
+
     taught = {}
     for kind, field, pattern in (("lessons", "goalLessons", "lessons/*.json"), ("exercises", "goalExercises", "*.json")):
         for path in sorted((source / GYM / "materials" / folder).glob(pattern)):
@@ -116,6 +125,7 @@ def main():
         block = blocks.get(frozenset(task["examData"]["coveredGoalIds"]))
         if block is None or not set(task["requires"]) <= set(block["goalIds"]):
             raise SystemExit(f"{path.parent.name} covers no building block of the course exactly")
+        task["applicability"] = {"jurisdiction": sorted(set.intersection(*(applies[goal] for goal in task["requires"])))}
         tasks.append((order[id(block)], path, task, block))
     listed = []
     for _, path, task, block in sorted(tasks, key=lambda row: row[0]):
