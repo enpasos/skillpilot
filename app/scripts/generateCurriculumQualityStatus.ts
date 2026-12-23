@@ -1,3 +1,4 @@
+import { mathCourseTasks } from './lib/mathCourseTasks'
 import { midpointTask, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, type NationalCourse } from './lib/nationalCourseEndpoints'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
 import { learningFlowStatus } from './lib/learningFlowInventory'
@@ -1245,6 +1246,7 @@ export const routeProfileDefinitions: RouteProfile[] = [
       '0bec15f2-3120-57c7-bc57-b92127998c35',
       'da541e89-01bf-5d65-895d-c1bb86793e1f',
       'eabc6f4d-f079-54f8-a278-0abda01247f8',
+      ...mathCourseTasks.map(task => task.goalId),
     ],
     // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
     // Keep the stage anchor and the complete route check for subject goals and assessments.

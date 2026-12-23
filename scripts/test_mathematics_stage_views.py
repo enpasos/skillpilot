@@ -74,12 +74,14 @@ def seki_backward_demands(n, view, configured):
 
 class MathematicsPathBReplayTest(unittest.TestCase):
     def test_q3_replay_preserves_the_original_solutions_and_scope(self):
-        from math_course_predecessor import _restore_assessment_editions, _restore_q3_assessments, _sha256
+        from math_course_predecessor import (_remove_course_tasks, _restore_assessment_editions,
+                                             _restore_q3_assessments, _sha256)
         replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
         change = replay['q3Assessments']
         self.assertEqual(change['previousCatalogSha256WithoutLearningUnits'],
                          'b45e491ab1ba053983c88a1792cd6a21968e5cf4aa9ce8e842f84fa0f81c2902')
         catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        _remove_course_tasks(catalog, replay['courseTasks'])
         for layer in reversed(replay['assessmentEditions']):  # Later layers are undone first, as in the replay.
             _restore_assessment_editions(catalog, layer)
         _restore_q3_assessments(copy.deepcopy(catalog), change)
@@ -101,10 +103,11 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                                             dict(change, currentSha256ByGoalId=pins))
 
     def test_a_revised_edition_restores_only_its_unchanged_predecessor(self):
-        from math_course_predecessor import _restore_assessment_editions, _sha256
-        layers = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['assessmentEditions']
+        from math_course_predecessor import _remove_course_tasks, _restore_assessment_editions, _sha256
+        replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
         catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
-        layer = layers[-1]
+        _remove_course_tasks(catalog, replay['courseTasks'])
+        layer = replay['assessmentEditions'][-1]
         _restore_assessment_editions(copy.deepcopy(catalog), layer)
         goals = {row['id']: row for row in catalog['goals']}
         for edition in layer['editions']:
@@ -121,6 +124,24 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                 editions = [dict(e, currentSha256=_sha256(broader)) if e is edition else e for e in layer['editions']]
                 with self.assertRaisesRegex(ValueError, 'Invalid Mathematics assessment edition: '):
                     _restore_assessment_editions(copy.deepcopy(dict(catalog, goals=rows)), dict(layer, editions=editions))
+
+    def test_course_tasks_leave_the_calendar_only_as_they_were_released(self):
+        from math_course_predecessor import _remove_course_tasks, _sha256
+        layer = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['courseTasks']
+        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        listed = read(ROOT / 'scripts/config/mathematics-course-tasks.json')['tasks']
+        self.assertEqual([task['goalId'] for task in listed], [task['goalId'] for task in layer['tasks']])
+        _remove_course_tasks(copy.deepcopy(catalog), layer)
+        last = catalog['goals'][-1]
+        draft = dict(last, examData=dict(last['examData'], reviewStatus='draft'))
+        rows = [*layer['tasks'][:-1], dict(layer['tasks'][-1], currentSha256=_sha256(draft))]
+        with self.assertRaisesRegex(ValueError, 'Invalid Mathematics course task: '):
+            _remove_course_tasks(dict(copy.deepcopy(catalog), goals=[*copy.deepcopy(catalog['goals'][:-1]), draft]),
+                                 dict(layer, tasks=rows))
+        used = copy.deepcopy(catalog)
+        used['goals'][0]['requires'] = [*used['goals'][0].get('requires', []), last['id']]
+        with self.assertRaisesRegex(ValueError, 'course tasks do not restore'):
+            _remove_course_tasks(used, layer)
 
     def test_only_the_two_reviewed_applications_gain_their_preparations(self):
         from math_course_predecessor import _restore_application_preparations, _sha256
@@ -282,13 +303,14 @@ class MathematicsStageViewsTest(unittest.TestCase):
         editions = {e['former']: e['current'] for layer in replay['assessmentEditions'] for e in layer['editions']}
         cls.path_b_former = released & editions.keys()
         cls.path_b_tasks = {editions.get(task, task) for task in released}
+        cls.course_tasks = {row['goalId'] for row in replay['courseTasks']['tasks']}
 
     def test_land_replay_keeps_the_published_root_with_warm_live_caches(self):
         root = 'c01b1ce9-a667-4a46-b251-ec33ae602b15'
         live, published = self.normalizer, self.before_course
         self.assertEqual(self.path_b['previousCatalogSha256WithoutLearningUnits'],
                          'cfc001b7891eaa37f6b4734f7721962f4033292c03e4842c66b619270af6edfc')
-        root_additions = self.path_b_tasks | {HARMONIC_TASK}
+        root_additions = self.path_b_tasks | self.course_tasks | {HARMONIC_TASK}
         additions = root_additions | PREVIOUS_Q3.keys()
         self.assertTrue(additions <= live.atoms(root))
         for task in root_additions:
@@ -3028,7 +3050,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
         prior, _ = math_course_editions(catalog, ROOT)
         first = copy.copy(n)
-        later = self.path_b_tasks | PREVIOUS_Q3.keys()
+        later = self.path_b_tasks | self.course_tasks | PREVIOUS_Q3.keys()
         first.goals = {k: row for k, row in n.goals.items() if k not in later}
         first.goals.update({row['id']: row for row in prior['goals']})
         first.math_atoms = n.math_atoms - later
@@ -3189,7 +3211,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertEqual(roles.get(HARMONIC_TASK), 'target' if harmonic else None)
                 national_upper = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json',
                                                'de-de-gk.view.json', 'de-de-sekii-gk.view.json')
-                for task in self.path_b_tasks:
+                for task in self.path_b_tasks | self.course_tasks:
                     self.assertEqual(roles.get(task), 'target' if national_upper else None, task)
                 self.assertEqual(len(set(self.normalizer.path_closings)), 10)
                 for task in self.normalizer.path_closings:

@@ -3766,7 +3766,11 @@
         "bb6ff941-f449-560d-a15e-a5e11d0d67ee",
         "0bec15f2-3120-57c7-bc57-b92127998c35",
         "da541e89-01bf-5d65-895d-c1bb86793e1f",
-        "eabc6f4d-f079-54f8-a278-0abda01247f8"
+        "eabc6f4d-f079-54f8-a278-0abda01247f8",
+        "a91ccbba-c106-540f-a403-68fcbebacdef",
+        "47a31060-4002-5c30-9fa5-9f5a45d97598",
+        "0f708970-00dc-5706-9415-140ae3c7cc22",
+        "7982e06c-3f47-54ea-83eb-c537002c4ce5"
       ],
       "requires": [],
       "applicability": {
@@ -102743,6 +102747,476 @@
         "taskContentEn": "**A** · A game at the harbour stall at a school fair costs two tokens per round. You draw one ticket from a bag. All eight tickets are equally likely to be drawn. Two show a moon, three a boat, two a fish and one a lighthouse.\n\n| Picture | Moon | Boat | Fish | Lighthouse |\n|---|---:|---:|---:|---:|\n| Tokens paid out | 0 | 2 | 2 | 7 |\n\nInvestigate how the number of tokens a player has changes in one round. Define a suitable random variable, give its distribution and justify your entries.\n\nNow she plays two rounds. After the first round she puts her ticket back and the bag is mixed again. How can both rounds together change the number of tokens she has? Show the full distribution in a table or diagram and explain how you obtain the probabilities. What is the probability that the player has at least as many tokens after both rounds as before?\n\n**B** · A second version keeps the eight equally likely tickets, the entry fee and the payout for each picture. Only the number of tickets showing each picture may change. Each picture must occur at least once. After every round the ticket is replaced and the tickets are mixed again. The probability of a net loss in both of two independent rounds must be $1/64$. The probability of making a profit in a single round must be $3/8$.\n\nCan you recover the number of each type of ticket uniquely? Explain your answer and list all possible combinations.\n\n**C** · In another game a player draws a single card. Each card shows a number. The organiser has written down the following for the score $Y$ on one draw.\n\n$$P(Y=1)=0.2,\\quad P(Y=3)=0.3,\\quad P(Y=6)=0.4,\\quad P(Y=9)=0.1.$$\n\nMia records the following scores in order on five draws with replacement.\n\n$$1,\\quad 3,\\quad 6,\\quad 6,\\quad 9.$$\n\nWhat does the organiser's note describe? What does Mia's record describe? Decide whether the record contradicts the note and justify your decision. The cards are shuffled before each draw.",
         "solutionContentEn": "**A** · Let $X$ be the net change in tokens. Subtract the two-token fee from each payout. A moon costs the player two tokens, a boat or fish leaves the total unchanged and a lighthouse gives a net gain of five. Each ticket has the same chance of being drawn. The three boats and two fish give five tickets with no change.\n\n| $x$ in tokens | $-2$ | $0$ | $5$ |\n|---|---:|---:|---:|\n| $P(X=x)$ | $2/8$ | $5/8$ | $1/8$ |\n\nFor two rounds I add the two changes. The first ticket is back in the mixed bag for the second draw, so the rounds are independent and I can multiply along the paths. If the two changes differ, there are two orders. For example, $-2$ followed by $5$ and $5$ followed by $-2$ both give a total of $3$ tokens. This gives $2\\cdot\\frac28\\cdot\\frac18=\\frac4{64}$.\n\n| Change after two rounds | $-4$ | $-2$ | $0$ | $3$ | $5$ | $10$ |\n|---|---:|---:|---:|---:|---:|---:|\n| Probability | $4/64$ | $20/64$ | $25/64$ | $4/64$ | $10/64$ | $1/64$ |\n\nTogether these make $64/64$. The player has at least as many tokens as before for $0$, $3$, $5$ and $10$. The probability is $\\frac{25+4+10+1}{64}=\\frac{40}{64}=\\frac58$.\n\n**B** · The eight tickets give 64 equally likely ordered pairs. Exactly one pair must give two losses, so there is exactly one moon. Only a lighthouse makes a profit, so three tickets must show a lighthouse. That leaves four tickets. At least one must show a boat and at least one a fish. The only possible numbers of boats and fish respectively are $(1,3)$, $(2,2)$ and $(3,1)$. The contents of the bag are not uniquely determined.\n\n**C** · The note gives probabilities for one draw. Mia recorded five actual outcomes. The observed proportions for scores of 1, 3, 6 and 9 are $1/5$, $1/5$, $2/5$ and $1/5$, respectively. Each score has positive probability. Replacement and shuffling make a repeat of any score possible. This short sequence is consistent with the model."
       }
+    },
+    {
+      "id": "a91ccbba-c106-540f-a403-68fcbebacdef",
+      "shortKey": "assess_boat_separation",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Die lernende Person rekonstruiert eine Entfernung, vergleicht mittlere und momentane Änderungen und beurteilt die Aussagekraft einer Tangente.",
+      "descriptionEn": "The learner recovers a distance, compares average and instantaneous changes, and judges what a tangent can tell us.",
+      "requires": [
+        "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+        "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K3.2",
+          "K4.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "E",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_BOAT_SEPARATION"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/boat-separation-20261223-v1/author-assessment.json",
+      "title": "Nähern sich die Boote gerade?",
+      "titleEn": "Are the boats getting closer?",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+          "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A1",
+              "points": 3,
+              "description": "A · Rückwärtsfrage. Kern: Die Zunahme über sechs Sekunden herleiten und vom Endwert zurück auf $27$ schließen. Detail: Einheit Meter beim Abstand. Für alle Schritte gilt: Ein schlüssig belegter Kern zählt $2{,}5$ Punkte, das genannte Detail weitere $0{,}5$. Ohne den Kern gibt es für den Schritt null Punkte. Ein kleiner Rechen-, Schreib- oder Einheitenfehler bei richtigem Verständnis kostet höchstens einen halben Punkt, auch wenn er sich fortsetzt. Diese Fehlerregel hat Vorrang. Gleichwertige Belege aus jedem Aufgabenteil und andere richtige Wege zählen voll.",
+              "descriptionEn": "A · Inverse question. Establish the increase over six seconds and work back from the end to $27$. Detail: metres for the distance. For all steps, award $2.5$ marks for sound evidence of the essential reasoning and another $0.5$ for the specified detail. Without the essential reasoning the step scores zero. An arithmetic, notation or unit slip with sound understanding costs at most half a mark, including any consequences. This slip rule takes precedence. Give full credit for equivalent evidence anywhere in the response and for other valid methods."
+            },
+            {
+              "id": "A2",
+              "points": 3,
+              "description": "A · Kern: $8/3$ aus Änderung und zugehöriger Dauer bestimmen und der Verbindungsgeraden zuordnen. Detail: Die Zunahme in Metern pro Sekunde ausdrücken.",
+              "descriptionEn": "A · Find $8/3$ from the change over its duration and identify the line joining the readings. Detail: express the increase in metres per second."
+            },
+            {
+              "id": "A3",
+              "points": 3,
+              "description": "A · Kern: Den Punkt bei vier Sekunden festhalten, auf jeder Seite mindestens die Steigung zum nächstgelegenen Messpunkt bestimmen und daraus die negative Tangentensteigung und das Annähern der Boote begründen. Detail: Die Schätzung von etwa $-3$ als begrenzt genau einordnen, weil nur endlich viele Messungen vorliegen.",
+              "descriptionEn": "A · Hold the four-second point fixed, find at least the slope to the nearest reading on each side and use them to justify a negative tangent slope and decreasing separation. Detail: explain that the estimate of about $-3$ has limited precision because there are only finitely many readings."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "B · Ansatzprüfung. Kern: Aus den Punkten der Tangente die lokale Rate $-2$ ermitteln und begründen, warum die wirkliche Temperaturänderung offenbleibt. Detail: Grad pro Minute beim Zeitpunkt zwei Minuten.",
+              "descriptionEn": "B · Interpretation. Find the local rate $-2$ from points on the tangent and explain why the actual temperature change is undetermined. Detail: degrees per minute at the two-minute mark."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/boat-separation-20261223-v1/author-assessment.json",
+        "taskContent": "**A · Die Messfahrt.** Ein Gerät misst den Abstand zweier Boote. Der Abstand verändert sich glatt. Nach $7$ Sekunden beträgt er $39$ Meter. Von Sekunde $1$ bis Sekunde $7$ nimmt er im Mittel um $2$ Meter pro Sekunde zu. Der erste Messwert ist verloren. Wie weit waren die Boote nach einer Sekunde voneinander entfernt?\n\nEin Auszug aus dem Protokoll enthält weitere Messungen.\n\n| Zeit in Sekunden | $3{,}5$ | $3{,}9$ | $4$ | $4{,}2$ | $4{,}4$ |\n|---|---:|---:|---:|---:|---:|\n| Abstand in Metern | $32{,}25$ | $31{,}29$ | $31$ | $30{,}36$ | $29{,}64$ |\n\nDer Bootsführer möchte zweierlei wissen. Wie rasch ändert sich der Abstand im Mittel von Sekunde $4$ bis Sekunde $7$? Und wie rasch und in welche Richtung ändert er sich nach genau vier Sekunden? Vergleiche dafür die Messung bei Sekunde $4$ jeweils mit einer Messung davor und einer danach. Begründe, wie genau du antworten kannst. Beschreibe, was den beiden Antworten im Zeit-Abstands-Graphen entspricht.\n\n**B · Die Kühlplatte.** Bei einem anderen Versuch zeigt ein Ausdruck nur die Tangente an die Temperaturkurve nach zwei Minuten. Auf dieser Geraden liegen bei Minute $1$ der Wert $20$ und bei Minute $3$ der Wert $16$, jeweils in Grad Celsius. Im Protokoll steht: „Auf der Platte ist es zwischen diesen Zeitpunkten um vier Grad kälter geworden.“ Was lässt sich aus dem Ausdruck über die Änderung der Temperatur begründen? Prüfe den Eintrag.",
+        "solutionContent": "**A.** In sechs Sekunden wächst der Abstand insgesamt um $6\\cdot2=12$ Meter. Der verlorene Wert ist $39-12=27$ Meter. Zur Probe: $(39-27)/(7-1)=2$ Meter pro Sekunde. Von Sekunde vier bis sieben nimmt der Abstand um acht Meter in drei Sekunden zu. Die Sekante durch die beiden Messpunkte hat die Steigung $(39-31)/(7-4)=8/3$ Meter pro Sekunde.\n\nHalte den Messpunkt bei vier Sekunden fest. Mit dem zweiten Punkt bei $3{,}5$ bzw. $3{,}9$ Sekunden ergeben sich Steigungen von $-2{,}5$ bzw. $-2{,}9$ Metern pro Sekunde. Rechts ergeben die Punkte bei $4{,}4$ und $4{,}2$ Sekunden $-3{,}4$ und $-3{,}2$ Meter pro Sekunde. Zum Beispiel ist $(30{,}36-31)/(4{,}2-4)=-3{,}2$. Die näheren Punkte sprechen von beiden Seiten für eine Tangentensteigung von ungefähr $-3$ Metern pro Sekunde. Die Boote nähern sich gerade, auch wenn sie später weiter auseinander sind. Aus den wenigen Messungen folgt kein exakter Wert für den Augenblick.\n\n**B.** Auf der Tangente beträgt die Änderung $16-20=-4$ Grad in zwei Minuten. Ihre Steigung ist $-4/2=-2$ Grad pro Minute. Genau nach zwei Minuten kühlt die Platte mit dieser Rate ab. Die beiden abgelesenen Temperaturen gehören zur Geraden. Die Kurve kann zwischen den Zeitpunkten von der Geraden abweichen. Eine Abkühlung um vier Grad ist möglich, aus dem Ausdruck aber nicht gesichert.",
+        "taskContentEn": "**A · A trial on the water.** A device measures the distance between two boats. The distance varies smoothly. After $7$ seconds it is $39$ metres. From $1$ to $7$ seconds the distance increases at an average of $2$ metres per second. The first reading was lost. How far apart were the boats one second into the trial?\n\nHere are some other readings from the log.\n\n| Time in seconds | $3.5$ | $3.9$ | $4$ | $4.2$ | $4.4$ |\n|---|---:|---:|---:|---:|---:|\n| Distance in metres | $32.25$ | $31.29$ | $31$ | $30.36$ | $29.64$ |\n\nThe skipper has two questions. How quickly does the distance change on average from $4$ to $7$ seconds? How fast and in which direction is it changing exactly four seconds into the trial? For that instant compare the four-second reading with one before it and with one after it. Explain how precisely you can answer. Describe what each answer corresponds to on the distance versus time graph.\n\n**B · A cooling plate.** In another experiment a printout shows only the tangent to the temperature curve at two minutes. On this line the value at minute $1$ is $20$ and the value at minute $3$ is $16$, both in degrees Celsius. The log reads, “The plate cooled by four degrees between these times.” What does the printout establish about how the temperature is changing? Assess the entry.",
+        "solutionContentEn": "**A.** In six seconds the distance increases by $6\\cdot2=12$ metres in total. The missing reading is $39-12=27$ metres. Checking gives $(39-27)/(7-1)=2$ metres per second. From the fourth to the seventh second the distance grows by eight metres in three seconds. The line through those two readings is a secant with slope $(39-31)/(7-4)=8/3$ metres per second.\n\nKeep the reading at four seconds fixed. Taking the second point at $3.5$ and then $3.9$ seconds gives slopes of $-2.5$ and $-2.9$ metres per second. On the right, the readings at $4.4$ and $4.2$ seconds give $-3.4$ and $-3.2$ metres per second. For example, $(30.36-31)/(4.2-4)=-3.2$. As the points move closer on either side, the readings suggest a tangent slope of about $-3$ metres per second. The boats are drawing closer at that instant even though they are farther apart later. The limited set of readings cannot establish an exact instantaneous rate.\n\n**B.** The tangent shows a change of $16-20=-4$ degrees over two minutes. Its slope is $-4/2=-2$ degrees per minute. At two minutes the plate is cooling at this rate. Both temperatures used in the calculation are points on the line. The curve can depart from the line over the interval. A four-degree drop is possible but the printout does not establish it."
+      },
+      "phase": "E"
+    },
+    {
+      "id": "47a31060-4002-5c30-9fa5-9f5a45d97598",
+      "shortKey": "assess_rolling_credits",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Die lernende Person gewinnt die Geschwindigkeit eines Schriftzugs aus seinem Ort, beurteilt einen Übergang und bestimmt einen passenden Endpunkt.",
+      "descriptionEn": "The learner derives the velocity of an animated title from its position, examines a join and chooses a suitable endpoint.",
+      "requires": [
+        "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+        "b1dcc191-d046-50de-984a-ee5c17157628",
+        "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+        "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+        "01acfcc8-7204-5c22-8774-13f6383f4fd4"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K4.2",
+          "K5.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "E",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_ROLLING_CREDITS"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/rolling-credits-20261223-v1/author-assessment.json",
+      "title": "Der Schriftzug im Trickfilm",
+      "titleEn": "The title in the animation",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+          "b1dcc191-d046-50de-984a-ee5c17157628",
+          "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+          "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+          "01acfcc8-7204-5c22-8774-13f6383f4fd4"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A1",
+              "points": 3,
+              "description": "A · Kern: Den Quotienten für von null verschiedene Schritte begründen und seine Annäherung von beiden Seiten an $4$ als vollständige Grenzwertgleichung angeben. Andere Begründungen über beliebig kleine Intervalle zählen. Detail: die mittlere Geschwindigkeit $6$ und ein Zahlenbeispiel je Seite. Für alle Schritte gilt: Ein schlüssig belegter Kern zählt $2{,}5$ Punkte, das genannte Detail weitere $0{,}5$. Ohne den Kern gibt es für den Schritt null Punkte. Ein kleiner Rechen-, Schreib- oder Einheitenfehler bei richtigem Verständnis kostet höchstens einen halben Punkt, auch wenn er sich fortsetzt. Diese Fehlerregel hat Vorrang. Gleichwertige Belege aus jedem Aufgabenteil und andere richtige Wege zählen voll.",
+              "descriptionEn": "A · Justify the quotient for nonzero steps and express its approach to $4$ from both sides in a complete limit equation. Other arguments using arbitrarily short intervals count. Detail: the average velocity $6$ and a numerical example on each side. For all steps, award $2.5$ marks for sound evidence of the essential reasoning and another $0.5$ for the specified detail. Without the essential reasoning the step scores zero. An arithmetic, notation or unit slip with sound understanding costs at most half a mark, including any consequences. This slip rule takes precedence. Give full credit for equivalent evidence anywhere in the response and for other valid methods."
+            },
+            {
+              "id": "A2",
+              "points": 3,
+              "description": "A · Kern: Beide Stücke der Geschwindigkeit aus den Höhen begründen, $4t$ und $-2$ mit passenden Bereichen, und die Lücke aus verschiedenen einseitigen Steigungen erklären. Detail: Beide Achsen mit Einheiten benennen.",
+              "descriptionEn": "A · Derive both velocity pieces from the heights, $4t$ and $-2$ on the correct ranges, and explain the gap using the different slopes at the join. Detail: name both axes with units."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "B · Rückwärtsfrage. Kern: Vom Übergang bei $24$ Millimetern aus gleiche einseitige Steigungen fordern und daraus $48$ Millimeter herleiten. Detail: Eindeutigkeit über den festen Anschlusspunkt und die feste Steigung oder eine eindeutige Gleichung begründen.",
+              "descriptionEn": "B · Inverse question. Starting from the join at $24$ millimetres, require matching slopes from either side and derive the height of $48$ millimetres. Detail: justify uniqueness by the fixed point and slope or an equation with a unique solution."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "C · Ansatzprüfung. Kern: Tangentensteigung und momentane Abnahme bei vier Sekunden deuten und erklären, warum die Änderung seit Beginn offenbleibt. Detail: Dezibel pro Sekunde als Einheit angeben.",
+              "descriptionEn": "C · Interpretation. Explain the tangent slope and instantaneous decrease at four seconds and why the change since the start is undetermined. Detail: give the unit as decibels per second."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/rolling-credits-20261223-v1/author-assessment.json",
+        "taskContent": "**A · Die Vorschau.** Im Trickfilm wandert ein Schriftzug auf und ab. Seine Höhe $y(t)$ über der unteren Bildkante zählt in Millimetern, die Zeit $t$ in Sekunden. Bis einschließlich Sekunde $3$ gilt $y(t)=6+2t^2$. Danach verläuft der Höhengraph geradlinig bis zum Punkt mit der Zeit $5$ und der Höhe $20$.\n\nDie Zeichnerin braucht die mittlere Geschwindigkeit von Sekunde $1$ bis Sekunde $2$ und die Geschwindigkeit genau bei Sekunde $1$, aufwärts positiv. Begründe den Augenblickswert für beliebig kleine Zeitabstände auf beiden Seiten. Zeige an je einem Zahlenwert, wie die Annäherung aussieht, und schreibe den Grenzübergang als Gleichung.\n\nBeschreibe für alle Zeiten zwischen Beginn und Ende den Geschwindigkeitsgraphen so genau, dass die Zeichnerin ihn anlegen kann. Begründe Verlauf und mögliche Lücken. Welche Höhe hat der Schriftzug am Übergang?\n\n**B · Die Änderung.** Die ersten drei Sekunden bleiben wie in der Vorschau. Auch danach soll der Höhengraph bis Sekunde $5$ gerade verlaufen. Bei welcher Endhöhe hat der Schriftzug auch am Übergang eine eindeutige momentane Geschwindigkeit? Begründe, ob es weitere passende Endhöhen gibt.\n\n**C · Eine Tonspur.** In einem getrennten Protokoll steht $L'(4)=-5$. Dabei ist $L$ der Schallpegel in Dezibel, die Zeit zählt in Sekunden. Jemand liest daraus ab, bei Sekunde $4$ liege der Pegel fünf Dezibel unter dem Anfangspegel. Deute den Eintrag am Graphen und in Worten. Prüfe diese Lesart.",
+        "solutionContent": "**A.** Die Höhen sind $y(1)=8$ und $y(2)=14$ Millimeter. Die Sekante hat die Steigung $(14-8)/(2-1)=6$ Millimeter pro Sekunde. Für einen Zeitschritt $h\\ne0$ in der Nähe von Sekunde eins ist $y(1+h)=8+4h+2h^2$. Die Sekantensteigung ist $(4h+2h^2)/h=4+2h$. Für $h=-0{,}1$ ergibt das $3{,}8$, für $h=0{,}1$ dagegen $4{,}2$. Weil $2h$ von beiden Seiten gegen null geht, gilt\n$$\n\\lim_{h\\to0}\\frac{y(1+h)-y(1)}{h}=4.\n$$\nDer Schriftzug steigt in diesem Augenblick mit $4$ Millimetern pro Sekunde. Das ist die Steigung der Tangente.\n\nFür jeden inneren Zeitpunkt $t$ des ersten Stücks ergibt dieselbe Rechnung $(2(t+h)^2-2t^2)/h=4t+2h$. Die Geschwindigkeit ist also $4t$. Im Geschwindigkeitsgraphen steht die Zeit in Sekunden waagerecht, die Geschwindigkeit in Millimetern pro Sekunde senkrecht. Für $0<t<3$ steigt eine Gerade von $0$ in Richtung $12$. Bei Sekunde drei ist die Höhe $24$ Millimeter. Das zweite Stück hat die konstante Steigung $(20-24)/(5-3)=-2$. Für $3<t<5$ liegt der Geschwindigkeitsgraph waagerecht bei $-2$. Bei $t=3$ bleibt eine Lücke, denn links nähern sich die Steigungen $12$, rechts sind sie $-2$.\n\n**B.** Rechts muss die Steigung ebenfalls $12$ sein. Die verbleibenden zwei Sekunden verlangen einen Anstieg um $24$ Millimeter. Die Endhöhe ist $24+24=48$ Millimeter. Durch den festen Anschlusspunkt gibt es nur eine Gerade mit dieser Steigung.\n\n**C.** Nach vier Sekunden hat die Tangente an den Pegelgraphen die Steigung $-5$ Dezibel pro Sekunde. Der Schallpegel fällt gerade mit dieser Rate. Über frühere Raten steht dort nichts. Ob der Pegel insgesamt um fünf Dezibel gefallen ist, bleibt offen.",
+        "taskContentEn": "**A · The preview.** A title moves up and down in an animation. Its height $y(t)$ above the bottom of the frame is measured in millimetres and time $t$ in seconds. Up to and including second $3$, its height is $y(t)=6+2t^2$. The height graph then follows a straight line to the point at time $5$ and height $20$.\n\nThe animator needs the average velocity from $1$ to $2$ seconds and the velocity at exactly $1$ second, counting upward motion as positive. Justify the instantaneous value for arbitrarily short time steps on both sides. Show one numerical example on each side and write the limit as an equation.\n\nDescribe the velocity graph for every time strictly between the start and the end in enough detail for the animator to draw it. Justify its shape and any missing points. What is the height at the join?\n\n**B · The edit.** The first three seconds stay as in the preview. From there to second $5$ the height graph must still be a straight line. What final height would give the title a well-defined instantaneous velocity at the join too? Explain whether any other final height would work.\n\n**C · A soundtrack.** A separate log reads $L'(4)=-5$, where $L$ is the sound level in decibels and time is measured in seconds. Someone reads this as a level five decibels below the starting level at $4$ seconds. Interpret the entry on the graph and in context. Assess that reading.",
+        "solutionContentEn": "**A.** The heights are $y(1)=8$ and $y(2)=14$ millimetres. The secant slope is $(14-8)/(2-1)=6$ millimetres per second. For a time step $h\\ne0$ near the one-second mark, $y(1+h)=8+4h+2h^2$. The secant slope is $(4h+2h^2)/h=4+2h$. A step of $h=-0.1$ gives $3.8$, while $h=0.1$ gives $4.2$. Since $2h$ tends to zero from either side,\n$$\n\\lim_{h\\to0}\\frac{y(1+h)-y(1)}{h}=4.\n$$\nThe title is rising at $4$ millimetres per second at that instant. This is the tangent slope.\n\nAt any interior time $t$ on the first piece the same calculation gives $(2(t+h)^2-2t^2)/h=4t+2h$, so the velocity is $4t$. On the velocity graph plot seconds horizontally and millimetres per second vertically. For $0<t<3$ a straight line rises from $0$ towards $12$. At three seconds the height is $24$ millimetres. The second piece has constant slope $(20-24)/(5-3)=-2$. For $3<t<5$ the velocity graph is horizontal at $-2$. Leave a gap at $t=3$. The slopes approach $12$ from the left but are $-2$ on the right.\n\n**B.** The slope on the right must also be $12$. Over the remaining two seconds the title must gain $24$ millimetres. Its final height is $24+24=48$ millimetres. Only one line through the fixed joining point has that slope.\n\n**C.** At four seconds the sound level graph has a tangent slope of $-5$ decibels per second. The sound level is falling at this rate at that instant. The entry says nothing about earlier rates. A total fall of five decibels cannot be inferred."
+      },
+      "phase": "E"
+    },
+    {
+      "id": "0f708970-00dc-5706-9415-140ae3c7cc22",
+      "shortKey": "assess_dune_survey",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Die lernende Person übersetzt ein Geländeprofil in einen Steigungsgraphen und gewinnt aus einem zweiten Steigungsgraphen den Höhenverlauf.",
+      "descriptionEn": "The learner converts a ground profile into a slope graph and reconstructs the shape of another profile from its slopes.",
+      "requires": [
+        "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+        "845440ce-f63f-5835-903f-739145ca27bd"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K3.2",
+          "K4.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "E",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_DUNE_SURVEY"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/dune-survey-20261223-v1/author-assessment.json",
+      "title": "Zwei Profile durch die Düne",
+      "titleEn": "Two survey lines across a dune",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "5518ceb3-f668-5b52-a9b1-57653b16ca98",
+          "845440ce-f63f-5835-903f-739145ca27bd"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "A · Rückwärtsfrage. Kern: Den gleichen Höhenverlust auf gleichen Strecken zur Starthöhe $9$ zurückverfolgen. Aus allen Stücken den Steigungsverlauf mit Werten und der Achsenberührung ohne Richtungswechsel bei drei Metern begründen. Detail: Die Steigungswerte mit ihrer Einheit angeben. Für alle Schritte gilt: Ein schlüssig belegter Kern zählt $2{,}5$ Punkte, das genannte Detail weitere $0{,}5$. Ohne den Kern gibt es für den Schritt null Punkte. Ein kleiner Rechen-, Schreib- oder Einheitenfehler bei richtigem Verständnis kostet höchstens einen halben Punkt, auch wenn er sich fortsetzt. Diese Fehlerregel hat Vorrang. Gleichwertige Belege aus jedem Aufgabenteil und andere richtige Wege zählen voll.",
+              "descriptionEn": "A · Inverse question. Use equal drops over equal distances to recover the start height of $9$. Explain the slope graph on all pieces including its values and why touching zero at three metres involves no reversal. Detail: give the slope values with their unit. For all steps, award $2.5$ marks for sound evidence of the essential reasoning and another $0.5$ for the specified detail. Without the essential reasoning the step scores zero. An arithmetic, notation or unit slip with sound understanding costs at most half a mark, including any consequences. This slip rule takes precedence. Give full credit for equivalent evidence anywhere in the response and for other valid methods."
+            },
+            {
+              "id": "B1",
+              "points": 3,
+              "description": "B · Kern: Anstieg und Abstieg mit wechselnder Steilheit beschreiben und das Maximum bei vier Metern aus dem Vorzeichenwechsel und dem Verlauf bis zu den Rändern begründen. Detail: freie vertikale Verschiebung erläutern.",
+              "descriptionEn": "B · Describe the rise and fall with their changing steepness and justify the maximum at four metres from the sign change and behaviour up to the ends. Detail: explain the freedom to shift the profile vertically."
+            },
+            {
+              "id": "B2",
+              "points": 3,
+              "description": "B · Kern: Die negative Schwelle richtig deuten, die beiden Grenzen $5$ und $7{,}5$ herleiten und die Länge $2{,}5$ Meter bestimmen. Detail: beide Grenzen einschließen. „Von $5$ bis $7{,}5$ Meter“ genügt dafür.",
+              "descriptionEn": "B · Interpret the negative threshold, derive both boundaries $5$ and $7.5$ and calculate the length of $2.5$ metres. Detail: include both endpoints. “From $5$ to $7.5$ metres” is enough."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "C · Ansatzprüfung. Kern: Den örtlich geringsten Anstieg vom Tiefpunkt der Höhe unterscheiden und die Senke anhand des positiven Vorzeichens auf beiden Seiten ausschließen. Detail: beide Koordinaten mit Einheiten deuten.",
+              "descriptionEn": "C · Interpretation. Distinguish the locally gentlest climb from a low point in height and rule out the hollow using positive slopes on both sides. Detail: interpret both coordinates with units."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/dune-survey-20261223-v1/author-assessment.json",
+        "taskContent": "**A · Die erste Messlinie.** Entlang einer geraden Messlinie ist $x$ der waagerechte Abstand vom Start in Metern. Die Höhe über einer festen Marke zählt in Dezimetern. Das Profil ist glatt. Von $x=0$ bis $x=2$ verläuft es geradlinig, mit einer Höhe von $7$ bei $x=1$ und $5$ bei $x=2$. Danach fällt das Profil immer flacher bis zu einer waagerechten Tangente bei $x=3$. Unmittelbar danach fällt es weiter, bis $x=4$ immer steiler. Dort verliert es einen Dezimeter Höhe je waagerechtem Meter. Mit dieser Steigung geht es geradlinig bis $x=6$ weiter.\n\nDie Startmarke ist verschüttet. Auf welcher Höhe lag sie? Beschreibe den Graphen der Steigung entlang der ganzen Messlinie. Begründe Vorzeichen, Verlauf und die Bedeutung der Stelle bei $x=3$. Eine Beschreibung in Worten genügt.\n\n**B · Die zweite Messlinie.** Hier ist nur der Steigungsgraph erhalten. Seine Achsen zeigen den Abstand in Metern und die Steigung in Dezimetern pro Meter. Der Graph verbindet die Punkte $(0\\mid1)$, $(2\\mid3)$, $(6\\mid-3)$ und $(8\\mid-1)$ in dieser Reihenfolge geradlinig.\n\nBeschreibe ein dazu passendes Geländeprofil. Wo liegt seine höchste Stelle? Worin können sich zwei passende Höhenprofile unterscheiden? Auf welcher zusammenhängenden Strecke verliert das Gelände mindestens $1{,}5$ Dezimeter Höhe pro waagerechtem Meter, und wie lang ist sie?\n\n**C · Der Karteneintrag.** Auf einer dritten Messlinie steht im Steigungsgraphen bei $x=5$ ein Tiefpunkt mit dem Wert $2$. Eine Kartografin markiert bei $x=5$ eine Senke im Gelände. Deute die beiden Koordinaten und prüfe ihre Markierung. Der Steigungsgraph ist in der Umgebung des Punktes durchgehend positiv.",
+        "solutionContent": "**A.** Im ersten Stück beträgt die Steigung $(5-7)/(2-1)=-2$ Dezimeter pro Meter. Einen Meter vor der ersten Höhenangabe lag die Startmarke bei $7+2=9$ Dezimetern. Im Steigungsgraphen steht nach rechts der Abstand in Metern, nach oben die Steigung in Dezimetern pro Meter. Zunächst liegt der Graph waagerecht bei $-2$. Zwischen zwei und drei Metern steigt er bis auf null, weil das Gefälle nachlässt. Danach sinkt er bis auf $-1$ bei vier Metern und bleibt auf dieser Höhe bis zum Ende. Bei drei Metern berührt er die Achse. Das Gelände fällt auf beiden Seiten, trotz waagerechter Tangente liegt dort keine Senke.\n\n**B.** Das Gelände steigt zunächst immer steiler bis zwei Meter, dann immer flacher bis vier Meter. Dort wechselt die Steigung von positiv zu negativ. Da das Gelände anschließend bis zum Ende fällt, ist diese Stelle die höchste. Bis sechs Meter fällt das Gelände immer steiler, dann immer flacher. Die Anfangshöhe ist frei. Eine feste Höhenverschiebung ändert keine Steigung.\n\nGesucht sind Steigungen bei oder unter $-1{,}5$. Auf dem mittleren Stück sinkt die Steigung in vier Metern um sechs Einheiten, also um $1{,}5$ je Meter. Einen Meter hinter dem Nulldurchgang erreicht sie die Grenze, bei $x=5$. Im letzten Stück wächst sie von $-3$ auf $-1$ in zwei Metern, also um eine Einheit pro Meter. Die zweite Grenze liegt bei $x=7{,}5$. Beide Grenzen gehören dazu. Die Strecke ist $7{,}5-5=2{,}5$ Meter lang.\n\n**C.** Fünf Meter vom Start steigt das Gelände mit zwei Dezimetern pro Meter. Die Steigung ist dort in der näheren Umgebung am kleinsten. Die Höhe nimmt aber auf beiden Seiten zu. Hier liegt eine örtlich besonders flache Stelle im Anstieg. Eine Senke würde voraussetzen, dass das Gelände erst fällt und dann steigt.",
+        "taskContentEn": "**A · The first survey line.** The coordinate $x$ gives horizontal distance in metres from the start of a straight survey line. Ground height above a fixed mark is measured in decimetres. The profile is smooth. From $x=0$ to $x=2$ it is straight, with height $7$ at $x=1$ and height $5$ at $x=2$. The ground then continues downhill, getting flatter until the tangent is horizontal at $x=3$. Immediately afterwards it continues downhill, getting steeper up to $x=4$. There it loses one decimetre of height per horizontal metre. It keeps this slope in a straight line to $x=6$.\n\nThe start marker was buried. What was its height? Describe the slope graph along the entire survey line. Justify its sign and shape and explain the significance of $x=3$. A description in words is sufficient.\n\n**B · The second survey line.** Only the slope graph survives. Its axes show distance in metres and slope in decimetres per metre. The graph joins $(0,1)$, $(2,3)$, $(6,-3)$ and $(8,-1)$ in order with straight segments.\n\nDescribe a possible ground profile. Where is its highest point? How can two matching height profiles differ? Over what continuous stretch does the ground lose at least $1.5$ decimetres in height per horizontal metre, and how long is that stretch?\n\n**C · A mark on a map.** On a third survey line the slope graph has a local minimum of $2$ at $x=5$. A cartographer marks a hollow in the ground at $x=5$. Interpret both coordinates and assess the mark. The slope graph is positive throughout a neighbourhood of this point.",
+        "solutionContentEn": "**A.** The slope of the first segment is $(5-7)/(2-1)=-2$ decimetres per metre. One metre before the first height reading, the start marker was at $7+2=9$ decimetres. Plot distance in metres horizontally and slope in decimetres per metre vertically. The slope graph starts out horizontal at $-2$. From two to three metres it rises to zero as the downhill slope eases. It then drops to $-1$ at four metres and stays there to the end. At three metres it touches the axis. The ground falls on both sides, so the horizontal tangent does not mark a hollow.\n\n**B.** The ground climbs more steeply up to two metres and then more gently up to four metres. There the slope changes from positive to negative. The ground falls all the way from there to the end, so this is its highest point. The descent steepens up to six metres and then eases. The starting height is free. Shifting every height by a fixed amount preserves every slope.\n\nThe slopes must be at or below $-1.5$. On the middle segment the slope drops six units in four metres, or $1.5$ per metre. It reaches the threshold one metre beyond the zero crossing, at $x=5$. On the final segment it rises from $-3$ to $-1$ in two metres, or one unit per metre. The second boundary is $x=7.5$. Both boundaries are included. The stretch is $7.5-5=2.5$ metres long.\n\n**C.** Five metres from the start the ground climbs at two decimetres per metre. This is the smallest slope in the immediate neighbourhood. The height is increasing on either side. The climb is locally gentlest here. A hollow would require the ground to fall and then rise."
+      },
+      "phase": "E"
+    },
+    {
+      "id": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+      "shortKey": "assess_ceramic_template",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Die lernende Person passt ein Polynom an eine geforderte Steigung an, begründet die Ableitung einer Potenz mit negativem Exponenten und prüft eine Aussage über die Steigung einer veränderten Kopie.",
+      "descriptionEn": "The learner fits a polynomial to a slope requirement, justifies the derivative of a power with a negative exponent and assesses a claim about the slope of a modified copy.",
+      "requires": [
+        "e9445479-c188-5c09-842d-faa5e8678099",
+        "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+        "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+        "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K3.2",
+          "K5.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "E",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_CERAMIC_TEMPLATE"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/ceramic-template-20261223-v1/author-assessment.json",
+      "title": "Die Schablone für eine Keramikkante",
+      "titleEn": "The template for a ceramic rim",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "e9445479-c188-5c09-842d-faa5e8678099",
+          "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+          "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+          "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A1",
+              "points": 3,
+              "description": "A · Kern: Alle Beiträge mit ihren festen Faktoren einschließlich des linearen und konstanten Terms richtig ableiten und zu $3x^2+2ax-4$ vereinfachen. Eine gliedweise Rechnung ohne Regelnamen genügt. Detail: Dem Steigungsterm die Einheit Millimeter pro Zentimeter zuordnen. Für alle Schritte gilt: Ein schlüssig belegter Kern zählt $2{,}5$ Punkte, das genannte Detail weitere $0{,}5$. Ohne den Kern gibt es für den Schritt null Punkte. Ein kleiner Rechen-, Schreib- oder Einheitenfehler bei richtigem Verständnis kostet höchstens einen halben Punkt, auch wenn er sich fortsetzt. Diese Fehlerregel hat Vorrang. Gleichwertige Belege aus jedem Aufgabenteil und andere richtige Wege zählen voll.",
+              "descriptionEn": "A · Differentiate all terms correctly with their fixed coefficients, including the linear and constant terms, and simplify to $3x^2+2ax-4$. Working term by term without naming the rules is enough. Detail: assign millimetres per centimetre to the slope expression. For all steps, award $2.5$ marks for sound evidence of the essential reasoning and another $0.5$ for the specified detail. Without the essential reasoning the step scores zero. An arithmetic, notation or unit slip with sound understanding costs at most half a mark, including any consequences. This slip rule takes precedence. Give full credit for equivalent evidence anywhere in the response and for other valid methods."
+            },
+            {
+              "id": "A2",
+              "points": 3,
+              "description": "A · Rückwärtsfrage. Kern: Die waagerechte Tangente in die Bedingung $H'(2)=0$ übersetzen, $a=-2$ herleiten und damit Höhe $7$ und Steigung $11$ an der Kontrollstelle bestimmen. Detail: beiden Ergebnissen die richtige Einheit zuordnen.",
+              "descriptionEn": "A · Inverse question. Translate a horizontal tangent to the condition $H'(2)=0$, derive $a=-2$ and use it to obtain height $7$ and slope $11$ at the check point. Detail: attach the appropriate unit to each result."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "B · Kern: Für eine beliebige Seitenlänge aus verschiedenen Nachbarwerten den Differenzenquotienten oder ein gleichwertiges Argument aufstellen, den Schritt kürzen und beim Übergang zu kleinen Schritten $-108/b^3$ gewinnen. Daraus bei drei Zentimetern die Rate $-4$ als Abnahme der Dicke deuten. „$h$ geht gegen null“ genügt für den Übergang. Detail: Die Begründung auf den Exponenten $-2$ beschränken.",
+              "descriptionEn": "B · At an arbitrary side length set up the difference quotient from distinct nearby values or give an equivalent argument, cancel the step and obtain $-108/b^3$ as the step becomes small. From this interpret the rate $-4$ at three centimetres as a decrease in thickness. “$h$ tends to zero” is enough for the limit. Detail: limit the justification to the exponent $-2$."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "C · Ansatzprüfung. Kern: Die Änderung der Kopie in die beiden gewichteten Änderungen zerlegen, das Ausklammern der festen Faktoren und den Übergang zur Steigung $3F'(x)-2$ begründen und damit den Eintrag widerlegen. Gleichwertige Begründungen mit Änderungsdreiecken zählen. Detail: Erklären, warum $-2x$ keine reine Verschiebung in der Höhe ist.",
+              "descriptionEn": "C · Interpretation. Split the change of the copy into the two weighted changes, justify the fixed factors and the passage to the slope $3F'(x)-2$ and use it to refute the entry. Equivalent arguments with slope triangles count. Detail: explain why $-2x$ is not a pure shift in height."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/ceramic-template-20261223-v1/author-assessment.json",
+        "taskContent": "**A · Die Schablone.** Für eine Keramikkante gibt die Werkstatt das Höhenprofil $H(x)=x^3+a x^2-4x+10$ vor. Der Abstand $x$ vom linken Rand zählt in Zentimetern und reicht von $0$ bis $4$. Die Höhe zählt in Millimetern. Die Zahl $a$ ist einstellbar. Zwei Zentimeter vom linken Rand soll die Tangente waagerecht sein. Welche Einstellung benötigt die Werkstatt? Gib für diese Einstellung die Höhe und die Steigung drei Zentimeter vom Rand an. Leite den vereinfachten Steigungsterm für das Profil nachvollziehbar her und nenne die Einheit der Steigung.\n\n**B · Die Glasur.** Eine feste Menge Glasur wird gleichmäßig auf einem Quadrat verteilt. Bei einer Seitenlänge von $b$ Zentimetern ist die Schicht $D(b)=\\dfrac{54}{b^2}$ Zehntelmillimeter dick. Die Seitenlänge liegt zwischen $2$ und $6$ Zentimetern. Wie rasch ändert sich die Schichtdicke bei drei Zentimetern, wenn man das Quadrat größer wählt? Begründe den Steigungsterm, den du dafür benutzt, für eine beliebige Seitenlänge aus den Werten von $D$ selbst. Die Regel allein als Begründung reicht hier nicht. Was ist damit über andere ganzzahlige Exponenten gezeigt?\n\n**C · Die Kopie.** Für eine zweite Kante ist $F(x)$ ein beliebiges glattes Höhenprofil in denselben Einheiten wie in A. Die Kopie erhält das Profil $G(x)=3F(x)-2x$. Ein Kollege schreibt ins Heft: „Die Kopie ist überall genau dreimal so steil wie das Original. Das $-2x$ verschiebt sie nur in der Höhe.“ Prüfe den Eintrag. Begründe aus der Änderung zwischen zwei Stellen, welche Steigung die Kopie wirklich hat. Welche Rolle spielt es, dass die beiden Faktoren fest sind?",
+        "solutionContent": "**A.** Die Summenregel zerlegt das Profil in Beiträge, feste Faktoren bleiben stehen. Nach der Potenzregel liefern der kubische und der quadratische Summand $3x^2$ und $2ax$. Der lineare Summand liefert $-4$, die konstante Höhe $10$ liefert null. Damit ist $H'(x)=3x^2+2ax-4$ in Millimetern pro Zentimeter. An der geforderten Stelle gilt $0=H'(2)=12+4a-4$. Also ist $a=-2$. Die Probe ergibt $12-8-4=0$. Bei $x=3$ ist die Höhe $27-18-12+10=7$ Millimeter, die Steigung $27-12-4=11$ Millimeter pro Zentimeter.\n\n**B.** Vergleiche die Schichtdicken bei den verschiedenen Seitenlängen $b$ und $b+h$. Für $h\\ne0$ gilt\n\n$$\n\\frac{D(b+h)-D(b)}{h}=\\frac{54}{h}\\cdot\\frac{b^2-(b+h)^2}{b^2(b+h)^2}=\\frac{54}{h}\\cdot\\frac{-2bh-h^2}{b^2(b+h)^2}=-\\frac{54\\,(2b+h)}{b^2(b+h)^2}.\n$$\n\nGeht der Schritt gegen null, bleibt $D'(b)=-\\dfrac{54\\cdot2b}{b^4}=-\\dfrac{108}{b^3}$. Dasselbe liefert die Potenzregel mit $D(b)=54b^{-2}$ und $54\\cdot(-2)b^{-3}$. Bei drei Zentimetern ist $D'(3)=-108/27=-4$. Die Schicht wird dort um $4$ Zehntelmillimeter pro Zentimeter dünner, wenn man das Quadrat größer wählt. Begründet ist damit der Exponent $-2$. Für andere Exponenten ist das Beispiel kein Beweis.\n\n**C.** Bei zwei verschiedenen Stellen lautet die mittlere Rate der Kopie\n\n$$\n\\frac{G(x+h)-G(x)}{h}=3\\frac{F(x+h)-F(x)}{h}-2\\frac{(x+h)-x}{h}=3\\frac{F(x+h)-F(x)}{h}-2.\n$$\n\nDie festen Zahlen stehen an beiden Stellen vor demselben Beitrag und lassen sich deshalb ausklammern. Für beliebig kleine Schritte geht der Bruch für das glatte Original in dessen Tangentensteigung über. Damit gilt $G'(x)=3F'(x)-2$. Der Eintrag ist falsch. Die Steigung ist an jeder Stelle um zwei Millimeter pro Zentimeter kleiner als das Dreifache. Eine reine Verschiebung in der Höhe wäre ein fester Summand wie $-2$. Der Beitrag $-2x$ ändert sich von Stelle zu Stelle und hat selbst die Steigung $-2$.",
+        "taskContentEn": "**A · The template.** A workshop uses the height profile $H(x)=x^3+a x^2-4x+10$ for a ceramic rim. Distance $x$ from the left edge runs from $0$ to $4$ centimetres. Height is measured in millimetres. The number $a$ is adjustable. The tangent must be horizontal two centimetres from the left edge. Which setting does the workshop need? For that setting, give both the height and the slope three centimetres from the edge. Show how you obtain a simplified expression for the slope of the profile. State the unit of the slope.\n\n**B · The glaze.** A fixed amount of glaze is spread evenly over a square. For a side length of $b$ centimetres the layer is $D(b)=\\dfrac{54}{b^2}$ tenths of a millimetre thick. The side length is between $2$ and $6$ centimetres. How rapidly does the thickness change at three centimetres when a larger square is chosen? Justify the expression you use for the slope at an arbitrary side length from the values of $D$ itself. Quoting the rule is insufficient here. What does this establish about other integer exponents?\n\n**C · The copy.** A second rim has an arbitrary smooth height profile $F(x)$ in the same units as in A. The copy has profile $G(x)=3F(x)-2x$. A colleague writes, “The copy is exactly three times as steep as the original everywhere. The $-2x$ only shifts it in height.” Assess this entry. Use the change between two positions to show which slope the copy really has. Why does it matter that the two multipliers are fixed?",
+        "solutionContentEn": "**A.** By the sum rule the contributions can be differentiated separately and constant factors stay in place. The power rule gives $3x^2$ and $2ax$ for the cubic and quadratic terms. The linear term contributes $-4$ and the constant height of $10$ contributes zero. The result is $H'(x)=3x^2+2ax-4$ in millimetres per centimetre. At the specified position $0=H'(2)=12+4a-4$, so $a=-2$. Checking gives $12-8-4=0$. At $x=3$ the height is $27-18-12+10=7$ millimetres and the slope is $27-12-4=11$ millimetres per centimetre.\n\n**B.** Compare the thickness at the distinct side lengths $b$ and $b+h$. For $h\\ne0$,\n\n$$\n\\frac{D(b+h)-D(b)}{h}=\\frac{54}{h}\\cdot\\frac{b^2-(b+h)^2}{b^2(b+h)^2}=\\frac{54}{h}\\cdot\\frac{-2bh-h^2}{b^2(b+h)^2}=-\\frac{54\\,(2b+h)}{b^2(b+h)^2}.\n$$\n\nAs the step tends to zero, $D'(b)=-\\dfrac{54\\cdot2b}{b^4}=-\\dfrac{108}{b^3}$ remains. The power rule gives the same with $D(b)=54b^{-2}$ and $54\\cdot(-2)b^{-3}$. At three centimetres $D'(3)=-108/27=-4$. There the layer gets thinner by $4$ tenths of a millimetre per centimetre when the square is made larger. This justifies the exponent $-2$. It does not prove the rule for other exponents.\n\n**C.** For two distinct positions the average rate for the copy is\n\n$$\n\\frac{G(x+h)-G(x)}{h}=3\\frac{F(x+h)-F(x)}{h}-2\\frac{(x+h)-x}{h}=3\\frac{F(x+h)-F(x)}{h}-2.\n$$\n\nEach fixed multiplier is the same at both positions, so it factors out of the difference. As the step shrinks, the quotient for the smooth original approaches its tangent slope. Thus $G'(x)=3F'(x)-2$. The entry is wrong. At every position the slope is two millimetres per centimetre less than three times the original. A pure shift in height would be a fixed term such as $-2$. The contribution $-2x$ changes from position to position and has slope $-2$ itself."
+      },
+      "phase": "E"
     }
   ]
 }

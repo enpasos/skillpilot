@@ -121,6 +121,32 @@ def _restore_assessment_editions(catalog, layer):
         raise ValueError('Mathematics assessment editions do not restore the previous catalog')
 
 
+def _remove_course_tasks(catalog, layer):
+    """Leave out the closing tasks the calendar never knew. A further task of a block only adds a row here."""
+    if (not isinstance(layer, dict) or set(layer) != {'tasks', 'previousCatalogSha256WithoutLearningUnits'}
+            or not layer['tasks'] or any(set(row) != {'goalId', 'parentId', 'currentSha256'} for row in layer['tasks'])):
+        raise ValueError('Invalid Mathematics course tasks')
+    ids = [row['goalId'] for row in layer['tasks']]
+    rows, count = catalog['goals'], len(ids)
+    if len(set(ids)) != count or [g['id'] for g in rows[-count:]] != ids:
+        raise ValueError('Invalid Mathematics course tasks')
+    added = rows[-count:]
+    del rows[-count:]
+    parents = {g['id']: g for g in rows}
+    for row, task in reversed(list(zip(layer['tasks'], added))):
+        exam, parent = task.get('examData'), parents.get(row['parentId'], {})
+        if (task.get('type') != 'atomic' or task.get('nodeKind') != 'exam' or task.get('contains') != []
+                or not isinstance(exam, dict) or exam.get('reviewStatus') != 'released'
+                or not _identifiers(task.get('requires')) or not task['requires']
+                or exam.get('coveredGoalIds') != task['requires'] or _sha256(task) != row['currentSha256']
+                or parent.get('type') != 'cluster' or parent.get('contains', [])[-1:] != [row['goalId']]):
+            raise ValueError('Invalid Mathematics course task: ' + row['goalId'])
+        parent['contains'].pop()
+    if (any(set(ids) & {*g.get('contains', []), *g.get('requires', [])} for g in rows)
+            or _sha256(project_out_learning_units(catalog)) != layer['previousCatalogSha256WithoutLearningUnits']):
+        raise ValueError('Mathematics course tasks do not restore the previous catalog')
+
+
 def _restore_application_preparations(catalog, change):
     """Undo just the two appended prerequisites before checking the earlier task and image pins."""
     pins = change.get('currentSha256ByGoalId') if isinstance(change, dict) else None
@@ -203,6 +229,8 @@ def _before_path_b(catalog, delta):
         raise ValueError('Unreviewed Mathematics course catalog')
     path = delta['pathB']
     previous = deepcopy(catalog)
+    if 'courseTasks' in delta:
+        _remove_course_tasks(previous, delta['courseTasks'])
     for layer in reversed(delta.get('assessmentEditions', [])):
         _restore_assessment_editions(previous, layer)
     if 'q3Assessments' in delta:

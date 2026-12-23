@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url'
 import { crc32 } from 'node:zlib'
 import { curriculumContractLocation } from './curriculumPackageContractPaths'
 import { completionContentLicenseDecision } from './curriculumPackageLicenses'
+import { mathCourseTasks } from './lib/mathCourseTasks'
 import { assertPackageScratchPath, packageScratchRoot } from './curriculumPackageScratchRoot'
 import {
   createDeterministicZip32,
@@ -342,6 +343,7 @@ const STRUCTURED_ASSESSMENT_SOURCES = [
   'data/assessment-sources/late-packets-20261218-v7/author-assessment.json',
   'data/assessment-sources/seedling-trays-20261218-v7/author-assessment.json',
   'data/assessment-sources/harbour-raffle-20261222-v6/author-assessment.json',
+  ...mathCourseTasks.map(task => `data/assessment-sources/${task.source}/author-assessment.json`),
 ]
 const REDISTRIBUTION_REVIEW_CHECKER_PATH = 'scripts/generate_curriculum_package_redistribution_review.py'
 const SOURCE_VERIFICATION_CHECKER_PATH = 'scripts/generate_curriculum_source_verification_review.py'
