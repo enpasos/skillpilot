@@ -6777,37 +6777,40 @@
       "oldAssetSha256": "sha256:3ec64898d8b00aa18311b84279e4459b2c84468c1854707a0182da1c68dfe5c3",
       "previousAltText": "Didaktische Visualisierung zum Lernziel \"Gesamtbestände und Gesamteffekte aus Änderungsraten oder Randfunktionen ermitteln\". Die lernende Person kann in Sachsituationen Gesamtbestände oder Gesamteffekte aus Änderungsraten oder Randfunktionen mit bestimmten Integralen bestimmen und die Bedeutung der Ergebnisse fachlich erläutern.",
       "imageUrl": "/assets/goal-visualizations/mathematik/23c8b5f9-ab35-4071-a3d4-b76a669a0995/23c8b5f9-ab35-4071-a3d4-b76a669a0995.m9-20261223.jpg",
-      "assetSha256": "sha256:e7cf6eb6fcaa848d2d987707d668090fd17f0caff2d530968e4cac71ba32dd5d",
-      "altText": "Die Randkosten K′(x) = 4x + 10 steigen von 10 Euro pro Stück bei 0 Stück auf 30 Euro pro Stück bei 5 Stück. Die schraffierte Fläche ist ein Trapez und entspricht Zusatzkosten von 100 Euro für die ersten fünf Stück. Bei 40 Euro Fixkosten ergeben sich Gesamtkosten von 140 Euro.",
-      "provider": "OpenAI Codex / local correction with Python and Pillow (base image: Google Gemini / Nano Banana Pro (gemini-3-pro-image))",
+      "assetSha256": "sha256:9cdd4ddc62d8a32764bee558160c316d2b3960f9fabfc118cca9cfcfc881aa9e",
+      "altText": "Die Grenzkosten K′(x) = 4x + 10 steigen von 10 Euro pro Stück bei 0 Stück auf 30 Euro pro Stück bei 5 Stück. Die schraffierte Fläche ist ein Trapez und entspricht Zusatzkosten von 100 Euro für die ersten fünf Stück. Bei 40 Euro Fixkosten ergeben sich Gesamtkosten von 140 Euro.",
+      "provider": "OpenAI Codex and Claude Code / local correction with Python and Pillow (base image: Google Gemini / Nano Banana Pro (gemini-3-pro-image))",
       "license": "AI-generated, SkillPilot-curated",
       "route": "retouch",
-      "change": "Die Auswertung des Integrals verwendet durchgehend Gleichheitszeichen und endet einmalig bei 100 Euro. Ein Beispiel mit 40 Euro Fixkosten ergänzt den Anfangsbestand. Die Stückachse ist auf das Ende der Schraffur bei 5 abgestimmt.",
+      "change": "Die Auswertung des Integrals verwendet durchgehend Gleichheitszeichen und endet einmalig bei 100 Euro. Ein Beispiel mit 40 Euro Fixkosten ergänzt den Anfangsbestand. Die Stückachse ist auf das Ende der Schraffur bei 5 abgestimmt. Die Gerade heißt jetzt Grenzkosten statt Randkosten. Die beiden Sprechblasen sprechen von der Änderungsrate statt von einer Randfunktion, weil K′(x) eine Änderungsrate in Euro pro Stück ist.",
       "promptFile": "curricula/DE/Gymnasium/visualizations/mathematik/23c8b5f9-ab35-4071-a3d4-b76a669a0995/23c8b5f9-ab35-4071-a3d4-b76a669a0995.m9-20261223.prompt.md",
-      "promptSha256": "sha256:59d4555de825c0ee4b276f0fc004c12a5cd659cbc0e912d6dc0e8f20bf9b43ce",
+      "promptSha256": "sha256:3f26d5506d91e40f9af9ac87b7db912e6744b67bf8f58c9c5bd66c01dac899bf",
       "firstReview": {
-        "reviewer": "OpenAI gpt-6.2-astra · image author, measured self-check",
-        "reviewedAt": "2026-12-23T17:19:40Z",
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check; earlier edition by OpenAI gpt-6.2-astra",
+        "reviewedAt": "2026-12-23T23:07:30Z",
         "checks": [
           "Ursprung bei (310|917) px. Der fünfte Teilstrich und die Endbegrenzung liegen bei x ≈ 1818 px, also bei 301,6 px je Stück. Höhen bei 0, 1, 2, 3, 4, 5 Stück: 10, 14, 18, 22, 26, 30 Euro/Stück. Minimum 10 und Maximum 30 an den Intervallenden, keine Nullstelle.",
           "Trapezfläche 5 · (10 + 30)/2 = 100. Stammfunktion bei 5 und 0: 100 und 0. Gesamtkosten 40 + 100 = 140 Euro.",
-          "Im fertigen JPEG liegt die Geradenmitte bei Stückzahlen 0 bis 4 auf den Pixelzeilen 734, 663,5, 591, 518 und 445. Das Endkreuz bei 5 liegt auf der 30er-Linie bei y ≈ 372 px."
+          "Im fertigen JPEG liegt die Geradenmitte bei Stückzahlen 0 bis 4 auf den Pixelzeilen 734, 663,5, 591, 518 und 445. Das Endkreuz bei 5 liegt auf der 30er-Linie bei y ≈ 372 px.",
+          "Trapez: (10 + 30)/2 · 5 = 100, gleich der Rechnung mit der Stammfunktion 2x² + 10x.",
+          "Versalhöhe der ersetzten Zeilen 37 Pixel wie in der Vorlage, Laufweite an der Vorlage gemessen.",
+          "Geändert sind nur die drei Beschriftungen, Graph, Rechnung und Figur bleiben gleich."
         ]
       },
       "secondReview": {
         "reviewer": "Claude Sonnet 5.6 · independent reader of picture, alternative text and understanding profile",
-        "reviewedAt": "2026-12-23T17:23:05Z",
+        "reviewedAt": "2026-12-23T23:08:01Z",
         "accepted": true,
-        "measured": "x ticks 282 px/unit (display), dashed line at tick 5; line from (0|10) to (5|30) correct (17.03 px per unit on y). Trapezoid (10+30)/2*5=100 equals the integral; 40+100=140. Equals signs only.",
-        "polish": "Tiny white notches on the x axis beside the tick marks. The owl speech box overlaps the lower border of the calculation box."
+        "measured": "Line runs from (0;10) to (5;30) on the axis scale, so 4x+10. Integral 2*25+10*5=100, trapezoid (10+30)/2*5=100, total 40+100=140. Pixel differences to the former picture lie only in the three replaced labels, no leftovers of Randkosten or Randfunktion.",
+        "polish": "The gridlines at 20 and 25 stop with a gap beside the Grenzkosten label, as in the former picture."
       },
       "profileReading": {
         "reviewer": "Claude Sonnet 5.6 · independent reader of picture and understanding profile",
-        "reviewedAt": "2026-12-23T17:23:05Z",
+        "reviewedAt": "2026-12-23T23:08:01Z",
         "image": "fits",
         "altText": "correct",
         "profile": "unchanged",
-        "reason": "Das Bild integriert die Randkosten 4x + 10 von 0 bis 5 zu 100 Euro und ergänzt 40 Euro Fixkosten zu 140 Euro. Der Tank mit wechselndem Vorzeichen der Zuflussrate und die Beetfläche zwischen zwei Randfunktionen ohne Anfangsbestand bleiben eigene Arbeit.",
+        "reason": "Das Bild zeigt die Grenzkosten K′(x) = 4x + 10 von 0 bis 5 Stück mit 100 Euro Zusatzkosten als Fläche und 140 Euro Gesamtkosten bei 40 Euro Fixkosten. Eigene Arbeit bleibt, beim Tank mit r(t) = 6 − 2t Zufluss und Abfluss zu deuten und beim Beet die Fläche aus zwei Randfunktionen ohne Anfangsbestand zu bestimmen.",
         "dissent": []
       }
     },
