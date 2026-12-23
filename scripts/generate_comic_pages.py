@@ -107,6 +107,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding-top
 .trail{margin-bottom:.7rem;color:var(--soft);font-size:.9rem;line-height:1.75}
 .trail ol{margin:0;padding:0;list-style:none}
 .trail li{display:inline}
+.trail a{padding:.25rem 0}
 .trail li:not(:last-child)::after{content:"\\00a0\\203a";content:"\\00a0\\203a" / ""}
 h1{margin:0 0 .6rem;font-size:clamp(1.55rem,4.6vw,2.1rem);line-height:1.2}
 h2{margin:2.2rem 0 .2rem;font-size:1.2rem;line-height:1.3}
