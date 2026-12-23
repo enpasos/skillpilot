@@ -9,7 +9,7 @@ Closing task:
 - B: goal 2; transfer is working back to the starting time.
 - C: goal 1; transfer is testing a claim against two reading ranges.
 
-Corrected after the first reading: the card on a horizontal section claimed rest. It now says what the readings leave open.
+Corrected after the first reading: the card on a horizontal section claimed rest. It now says that the position readings stay the same, which is consistent with rest. A second independent reader confirmed the path for this wording, edition sha256:debdc7ee00a77c2a699429411999bad0cd1a4a23c3bfc63688fc0f9ad55a8c04.
 
 Must fix: none.
 

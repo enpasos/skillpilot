@@ -725,6 +725,9 @@ test('Motion evidence applies only to the independently reviewed learner project
     [courseProof + 'physik/wagenfahrt.md', /^de-de-gym-/, 6],
     [courseProof + 'physik/wagenfahrt-stapel.md', /^de-de-gym-/, 6],
     [courseProof + 'physik/wagenfahrt-stapel.actual.json', /^de-de-gym-/, 6],
+    // The revised answer on reading a graph reaches every profile except those that only prepare the motion.
+    [courseProof + 'physik/wagenfahrt-karte.md', /^(?!de-(rp-gym-seki-|(?:by|bw)-gym-sekii-)physics)/, 108],
+    [courseProof + 'physik/wagenfahrt-karte.actual.json', /./, 115],
     ['/chat-de-prediction.json', /^de-de-gym-/, 6],
     ['/chat-de-camera.json', /^de-de-gym-/, 6],
     ['/chat-de-limits.json', /^de-de-gym-.*physics-lk/, 4],
