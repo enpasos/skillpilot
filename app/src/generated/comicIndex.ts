@@ -1758,6 +1758,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/linear-algebra/u14/u14-04-pseudoinverse.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Komplexe Zahlen $z = a + bi$: Wie machen $\\bar{z}$ und der Einheitskreis Division und $z^n = 1$ kinderleicht?",
+        "path": "/comics/linear-algebra/u15/complex-numbers",
+        "pdfPath": "/comics/linear-algebra/u15/u15-01-complex-numbers.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-01-complex-numbers.de.thumb.webp"
+      },
+      "en": {
+        "title": "Complex Numbers $z = a + bi$: How Do $\\bar{z}$ and the Unit Circle Make Division and $z^n = 1$ Effortless?",
+        "path": "/comics/linear-algebra/u15/complex-numbers/en",
+        "pdfPath": "/comics/linear-algebra/u15/u15-01-complex-numbers.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-01-complex-numbers.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Komplexe Vektoren $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & unitäre Matrizen $U^{\\mathrm H}U = I$: Warum muss man beim Skalarprodukt konjugieren?",
+        "path": "/comics/linear-algebra/u15/complex-vectors",
+        "pdfPath": "/comics/linear-algebra/u15/u15-02-complex-vectors.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-02-complex-vectors.de.thumb.webp"
+      },
+      "en": {
+        "title": "Complex Vectors $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ & Unitary Matrices $U^{\\mathrm H}U = I$: Why Must the Inner Product Conjugate?",
+        "path": "/comics/linear-algebra/u15/complex-vectors/en",
+        "pdfPath": "/comics/linear-algebra/u15/u15-02-complex-vectors.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-02-complex-vectors.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Hermitesche Matrizen $A^{\\mathrm H} = A$ & Zerlegung $U\\Lambda U^{\\mathrm H}$: Warum sind alle Eigenwerte reell und Eigenvektoren zu $\\lambda_1 \\neq \\lambda_2$ orthogonal?",
+        "path": "/comics/linear-algebra/u15/hermitian-matrices",
+        "pdfPath": "/comics/linear-algebra/u15/u15-03-hermitian-matrices.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-03-hermitian-matrices.de.thumb.webp"
+      },
+      "en": {
+        "title": "Hermitian Matrices $A^{\\mathrm H} = A$ & Factorization $U\\Lambda U^{\\mathrm H}$: Why Are All Eigenvalues Real and Eigenvectors for $\\lambda_1 \\neq \\lambda_2$ Orthogonal?",
+        "path": "/comics/linear-algebra/u15/hermitian-matrices/en",
+        "pdfPath": "/comics/linear-algebra/u15/u15-03-hermitian-matrices.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-03-hermitian-matrices.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fourier-Reihen durch Projektion: Warum teilt $a_0$ durch $2\\pi$, jedes $a_k$ und $b_k$ aber durch $\\pi$?",
+        "path": "/comics/linear-algebra/u15/fourier-series",
+        "pdfPath": "/comics/linear-algebra/u15/u15-04-fourier-series.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-04-fourier-series.de.thumb.webp"
+      },
+      "en": {
+        "title": "Fourier Series by Projections: Why Does $a_0$ Divide by $2\\pi$ While Every $a_k$ and $b_k$ Divides by $\\pi$?",
+        "path": "/comics/linear-algebra/u15/fourier-series/en",
+        "pdfPath": "/comics/linear-algebra/u15/u15-04-fourier-series.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-04-fourier-series.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Die Fourier-Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$: Wie invertiert man eine vollbesetzte Matrix durch bloßes Konjugieren?",
+        "path": "/comics/linear-algebra/u15/fourier-matrix",
+        "pdfPath": "/comics/linear-algebra/u15/u15-05-fourier-matrix.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-05-fourier-matrix.de.thumb.webp"
+      },
+      "en": {
+        "title": "The Fourier Matrix $F_n$ & $F_n^{\\mathrm H}F_n = nI$: How Do You Invert a Completely Dense Matrix Just by Conjugating?",
+        "path": "/comics/linear-algebra/u15/fourier-matrix/en",
+        "pdfPath": "/comics/linear-algebra/u15/u15-05-fourier-matrix.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-05-fourier-matrix.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Schnelle Fourier-Transformation (FFT): Wie senken zwei Kopien von $F_{n/2}$ den Aufwand von $n^2$ auf $\\frac{1}{2}n\\log_2 n$?",
+        "path": "/comics/linear-algebra/u15/fast-fourier-transform",
+        "pdfPath": "/comics/linear-algebra/u15/u15-06-fast-fourier-transform.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-06-fast-fourier-transform.de.thumb.webp"
+      },
+      "en": {
+        "title": "Fast Fourier Transform (FFT): How Do Two Copies of $F_{n/2}$ Cut $n^2$ Multiplications Down to $\\frac{1}{2}n\\log_2 n$?",
+        "path": "/comics/linear-algebra/u15/fast-fourier-transform/en",
+        "pdfPath": "/comics/linear-algebra/u15/u15-06-fast-fourier-transform.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u15/u15-06-fast-fourier-transform.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -1966,6 +2074,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u14",
       "en": "/comics/linear-algebra/u14/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/linear-algebra/u15",
+      "en": "/comics/linear-algebra/u15/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
