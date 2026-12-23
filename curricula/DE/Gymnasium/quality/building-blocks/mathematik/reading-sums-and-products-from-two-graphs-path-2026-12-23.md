@@ -1,0 +1,20 @@
+Verdict: confirmed
+Edition: sha256:336d8c3277ce5e0ac36760f71d78db53d25e0d3c3040b0bc59b631f55facb13b
+
+Path:
+- ebc41c8b sums from two graphs: pointwise addition justified; example 0, 13, 7 and exercise (12|9), (15|0), (18|6) correct.
+- 0c5e2ed1 products from two graphs: signs, zeros, size factor and curvature explained; example and exercise correct.
+- c23c4364 designing a display: family of curves and parameter axis; example 12 and 7 days, exercise 7 and 9 letters correct.
+- 55fa9261 combining representations: example 11, 20, 11 and exercise 17 minutes correct.
+- d0475ed5 power and limits of a display: example and exercise correct.
+
+Closing task:
+- A: ebc41c8b; transfer: maximum from the vertices.
+- B: 0c5e2ed1; transfer: computing the zeros of the factor segments (35, 46).
+- C: ebc41c8b and 55fa9261; transfer: reading the sum backwards from three sources.
+- D: c23c4364; transfer: weighted sum with a parameter.
+- E: d0475ed5; transfer: limits for a time of first crossing.
+
+Must fix: none.
+
+Should improve: none.
