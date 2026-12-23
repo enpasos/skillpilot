@@ -1,31 +1,41 @@
-# Die Karte zum Zeit-Ort-Diagramm in der Wagenfahrt
+# Zwei Karten und die Abschnittsfolge der Wagenfahrt
 
-Die Karte `physics_e1_ts_diagram_reading` fragt, was man im Zeit-Ort-Diagramm
-einer gemessenen Bewegung abliest. Ihre Antwort nannte einen waagerechten
-Abschnitt bisher „Ruhe“. Messwerte belegen das nicht, denn zwischen zwei
-Ablesungen kann sich der Körper kurz bewegt haben. Jetzt lautet die Antwort:
-„Die abgelesenen Orte bleiben gleich, das passt zu Ruhe.“ Die englische
-Fassung sagt dasselbe. Frage, Platz und Ursprungsziel der Karte bleiben.
+Seit der letzten Abnahme der Wagenfahrt haben sich zwei Kartentexte geändert,
+in einem Kurs auch die Reihenfolge der Abschnitte. Alles andere ist gleich
+geblieben. Das hat ein Programm am 23. Dezember 2026 an allen 115 Lernwegen
+von S1.06 geprüft.
 
-Ein Programm hat am 23. Dezember 2026 alle 115 Lernwege von S1.06 mit dem
-Stand davor verglichen. In 108 Lernwegen ändert sich allein diese Antwort.
-Die sieben Wege, die nur auf die Fahrt vorbereiten, sind unverändert.
+- **Zeit-Ort-Diagramm** (`physics_e1_ts_diagram_reading`, 108 Lernwege): Die
+  Antwort nannte einen waagerechten Abschnitt bisher „Ruhe“. Messwerte belegen
+  das nicht, denn zwischen zwei Ablesungen kann sich der Körper kurz bewegt
+  haben. Jetzt lautet sie: „Die abgelesenen Orte bleiben gleich, das passt zu
+  Ruhe.“
+- **Messabweichungen** (`physics_e_cov_001`, 19 Lernwege): Die Karte nannte nur
+  zwei Begriffe. Jetzt schildert sie eine Uhr, deren Anzeigen schwanken und
+  alle zu hoch liegen, und fragt, welche Fehlerarten daran zu erkennen sind.
+- **Abschnittsfolge** (Kurs ohne Land, Grundkurs der Oberstufe, 2 Lernwege):
+  Durch die neuen Abschlussaufgaben folgen „Haften und Gleiten auf dem
+  Förderband“ und „Bahntempo und Kraft auf dem Karussell“ jetzt beide auf
+  „Geschwindigkeit in verschiedenen Bezugssystemen“ und auf „Kraft, Masse und
+  Beschleunigung“. Auf das Förderband folgt deshalb kein anderer Baustein mehr,
+  sondern der Ordner „Weitere Aufgaben“. Er enthält die Aufgabe `ee7d5f3d`, die
+  zur Wagenfahrt gehört, und bleibt der letzte Abschnitt. Ihre Voraussetzungen
+  sind gleich.
 
-Ein unabhängiger Leser (Claude Sonnet 5.6) hat die Karte zusammen mit allen
-Zielen, Karten, Aufgaben, Lösungen und Bewertungen der Einheit geprüft. Eine
-erste Fassung mit einem Zusatz über die Zeit zwischen den Messungen lehnte er
-ab: Die Vorderseite fragt nicht danach, eine richtige Antwort ohne den Zusatz
-wäre also nicht eindeutig zu werten. Die jetzige Fassung bestätigte er in
-allen vier Punkten.
+Unabhängige Leser (Claude Sonnet 5.6) haben jede Karte zusammen mit den
+Zielen, Karten, Aufgaben, Lösungen und Bewertungen der Einheit geprüft. Die
+ersten Fassungen lehnten sie ab, weil die Vorderseite nicht nach allem fragte,
+was die Rückseite verlangte. Die jetzigen Fassungen und die neue Reihenfolge
+bestätigten sie in allen vier Punkten.
 
 | Prüfpunkt | Befund |
 | --- | --- |
-| Versprechen | Die Rückseite beschreibt einen waagerechten Abschnitt als gleichbleibende abgelesene Orte, die zu Ruhe passen, ohne Stillstand als gesichert auszugeben. Die deutsche und die englische Fassung entsprechen sich. |
-| Lernweg | Die Karte passt inhaltlich zum Ziel `ce431132` und setzt kein zusätzliches Vorwissen voraus. |
-| Bewertung | Zwischen der Rückseite und den Aufgaben, Musterlösungen und Bewertungen der Einheit wurde kein Widerspruch gefunden. |
-| Chat | Die Rückseite beantwortet nur die Fragen der Vorderseite. Wer „waagerecht: Ruhe“ und die übrigen Punkte nennt, weiß die Karte. |
+| Versprechen | Beide Karten sind fachlich richtig und sagen auf Deutsch und Englisch dasselbe. Die Antwort zum Diagramm gibt Stillstand nicht als gesichert aus. Die Karte zu Messabweichungen verlangt genau die Unterscheidung, die ihr Ziel nennt. |
+| Lernweg | Beide Karten setzen nichts voraus, was die Einheit und die Lektion ihres Ziels nicht lehren. Die Folge der Abschnitte ist kreisfrei, und „Weitere Aufgaben“ bleibt der letzte Abschnitt. |
+| Bewertung | Keine Rückseite widerspricht einer Aufgabe, Musterlösung oder Bewertung der Einheit. |
+| Chat | Jede Vorderseite fragt nach allem, was ihre Rückseite verlangt. Eine Antwort lässt sich eindeutig einordnen. |
 
 Die [Quittung](wagenfahrt-karte.actual.json) bindet für jeden der 108
-Lernwege vier Befunde an den neuen Kartentext. Die bisherigen automatisierten
-Chatproben rufen die Karte über ihre Kennung auf und bleiben Teil des
+Lernwege vier Befunde an den neuen Stand. Die bisherigen automatisierten
+Chatproben rufen die Karten über ihre Kennung auf und bleiben Teil des
 Nachweises. Die menschliche Erprobung ist offen.
