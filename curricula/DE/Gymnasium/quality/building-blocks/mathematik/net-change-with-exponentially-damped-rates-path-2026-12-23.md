@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:2bf1f12ecb3561e631696de65f717cc2251b3c39bb1d5e9713194c3115312721
+
+Path:
+- Families: derivative, peak, order in $k$, sum and composition, reverse question; exercise ($k=2/11$) correct.
+- Integrals: antiderivative by ansatz and check, amounts $0.264$, $0.148$, $0.330$ L, comparison through rates; exercise $4e^{-4}-8e^{-12}$ correct.
+
+Closing task:
+- A: goal 1; transfer: shifted linear factor, $k=1/12$, boundary from $k=1/5$.
+- B: goal 2; transfer: judge a claim on amounts for all later windows through the ratio of rates.
+- C: goal 2; transfer: find and repair a faulty amount model.
+- D: goal 2; transfer: compare two consecutive windows, second larger by about $10.5$ mg.
+
+Must fix: none.
+Should improve: none.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Same edition of the block; only the prior-knowledge goal with the f'' and f''' criteria for extrema and inflection points is now in TeX. Each derivative order and inequality agrees with the old line, so the damped-rate path is unaffected.

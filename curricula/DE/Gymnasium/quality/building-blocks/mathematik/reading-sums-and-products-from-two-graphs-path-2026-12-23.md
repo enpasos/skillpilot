@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:336d8c3277ce5e0ac36760f71d78db53d25e0d3c3040b0bc59b631f55facb13b
+Edition: sha256:5ce16b0d49eb34a223f15831d71c70fb2775030e7180e4670a00e715652ea1e9
 
 Path:
 - ebc41c8b sums from two graphs: pointwise addition justified; example 0, 13, 7 and exercise (12|9), (15|0), (18|6) correct.
@@ -18,3 +18,5 @@ Closing task:
 Must fix: none.
 
 Should improve: none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:336d8c3277ce5e0ac36760f71d78db53d25e0d3c3040b0bc59b631f55facb13b with this one. Only five picture descriptions are new and prior knowledge was added. I checked the values (h(1)=2, h(2)=6; products -3,0,1,0,-3; a(x^3+x) giving 2,4,6 at x=1; x^2-4) against the goals and the records and found no contradiction.

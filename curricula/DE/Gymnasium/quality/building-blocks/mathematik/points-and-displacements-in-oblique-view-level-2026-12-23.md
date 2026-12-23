@@ -1,0 +1,7 @@
+Verdict: confirmed (at or above)
+Edition: sha256:da451a8f251cd68a8c094848612e8e9648c358743f85a76b4a991947df09913d
+Real tasks compared: Basic level: 2024 A AG/LA 1.1 a/b (vertex of a cuboid, shift it so its centre is the origin); 2017 B AG/LA CAS 2a (draw a pyramid from coordinates); 2022 B AG/LA MMS 1a (draw an oblique pyramid frustum); 2025 A AG/LA 1.2 a (justify position relative to a coordinate plane).
+Comparison: The real parts are mostly one or two direct steps. The closing task asks for an own reference system (A), a constructed oblique view with hidden edges and a refuted apparent intersection (B), a displacement reconstructed from an unchanged picture (C) and a position rebuilt from two views (D). This is clearly more linked and reverse reasoning, still within introductory means; the amount is full but feasible. I compared the corrected closing task with this record, and the comparison still holds.
+What real tasks demand beyond this: Vector sums and multiples of position vectors, such as 2024 A 1.2 (E block "Verschiebungen im Raum addieren und vervielfachen"); lengths and areas (E, "Abstand zweier Punkte im Raum"); pyramids and prisms with their properties (G, "Die Form eines Körpers aus Eckpunkten bestimmen").
+Must fix: none.
+Should improve: B draws only an axis-parallel box. A solid with a vertex off the axis-parallel pattern (pyramid apex, slanted face) given by coordinates would match the real drawing parts more closely.

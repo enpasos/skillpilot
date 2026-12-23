@@ -1,6 +1,6 @@
 Verdict: confirmed (at or above)
 
-Edition: sha256:7ecdce4dfc0884b50b1539c4df7a64f6df8dbbbc1fe95ff80718076da6869a63
+Edition: sha256:70afa5e6c08f78dc714702983fb6d2875bb108f65a561ea014ff910e8794954e
 
 Real tasks compared:
 - Sachsen-Anhalt 2024, grundlegend, G2 1.1, p. 4 (3 BE): show the speed at the end of a frictionless incline. https://www.bildung-lsa.de/files/7b813937649657c8710d2f97f06bb735/2024_Phy_gAN_Aufgaben_V_.pdf
@@ -15,3 +15,5 @@ What real tasks demand beyond this: Sachsen-Anhalt 2005 computes the loss as fri
 Must fix: none.
 
 Should improve: let D (or an exercise) predict a height or speed from a given friction force and path length.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:7ecdce4dfc0884b50b1539c4df7a64f6df8dbbbc1fe95ff80718076da6869a63 with this one. Only the pictures and descriptions for mechanical energy, conservation of energy and friction are new. The balances add up (100+0, 40+60, 0+100 J; 70 J mechanical plus 30 J internal = 100 J) and agree with the goals and the record statements on system and zero level.

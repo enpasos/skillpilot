@@ -1,7 +1,9 @@
 Verdict: confirmed (at or above)
-Edition: sha256:c1f72228da36fb5335db05c63b88ff1d489baad03e74b76c2df1a0f37e6f2bbf
+Edition: sha256:e752b537e3462668215b8b26328bdfc220591a22b14d46fd29d523ded2c4e95c
 Real tasks compared: The pool has no task on the empirical spread of a data set. Nearest basic-level parts: 2023 A Stochastik 1.1 a (recover a missing value from the expected value) and b (show from a partly given distribution that the standard deviation exceeds 1); 2021 B Stochastik WTR 1e (mean cost from a table).
 Comparison: The new A asks to refute a given claim by equal weighting of fills, recover both group sizes (reverse, weighted) and write joint instructions; as a task it exceeds 2023 a, though its core credits the explanation and instructions (now including the joint log line), the sizes only as detail, with a workable mutual check. B and C (unchanged in demand) require full variance and standard deviation for frequency data, a judgement on a given claim and on a wrong centre, with no formula offered; that exceeds routine calculation. D adds interpretation in context and now accepts a reasoned second criterion.
 What real tasks demand beyond this: Mean, variance and standard deviation of a random variable weighted by probabilities (G block "Erwartungswert und Streuung beim Spielen"). A lower bound for the spread from incomplete information, without computing it, (2023 b) needs distributions, so the same block fits.
 Must fix: none.
 Should improve: Put the group sizes 5 and 15 into A's core; at present a script can pass without solving any reverse question. A prescribed-spread question would also help.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:c1f72228da36fb5335db05c63b88ff1d489baad03e74b76c2df1a0f37e6f2bbf with this one. Changed only picture descriptions for cooperation, spread, experiment data and communication. {4,6} and {1,9} have mean 5 and standard deviations 1 and 4; 4, 5, 5, 6, 10 has mean 30/5=6, median 5, range 6; 40 cm^2 and 26 cm fit an 8 by 5 rectangle, with no conflict with the records.

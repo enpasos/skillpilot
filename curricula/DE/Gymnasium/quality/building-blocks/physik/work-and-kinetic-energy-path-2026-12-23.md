@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:cf9cbef04db56def01398ea29388b25acff924b4b0973cc66fd8517f390444d9
+Edition: sha256:da2625bba645ae0052995d3bf0fc92e3605dffefd197eb911d882a40ed615dbb
 Path:
 - Work as energy transfer: system boundary, sign from the directions, component along the path, work of external forces equals the energy change, potential energy only for Earth and body together; example and exercise correct.
 - Derivation of the kinetic energy from the work of the net force: velocity graph and mean speed give the factor one half; example and exercise correct.
@@ -13,3 +13,5 @@ Must fix: none.
 Should improve:
 - The goal image note of goal 3 only repeats the goal text.
 - Add a card on the system boundary or on work as energy change.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:cf9cbef04db56def01398ea29388b25acff924b4b0973cc66fd8517f390444d9 with this one. Only two picture descriptions are new (derivation of kinetic energy and kinetic energy table). Recomputed: 0 to 4 m/s in 2 s covers 4 m, 2 N does 8 J on a 1 kg cart, which equals ½·1·4²; 2 kg at 1, 2, 3 m/s has 1, 4, 9 J.

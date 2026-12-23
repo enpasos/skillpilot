@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:6095406a0bf851e619f932e13873b0d7ac38efee42c746f554331bbfc17327c6
+Edition: sha256:38c477106c78a8a5582e6fa505450302dbf477b990a820e5788cef407543ef42
 
 Path:
 - ad66009f: concavity from the sign of $f''$ and inflection points by its sign change; example and exercise correct.
@@ -14,3 +14,5 @@ Closing task:
 Must fix: none.
 
 Should improve: none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:6095406a0bf851e619f932e13873b0d7ac38efee42c746f554331bbfc17327c6 with this one. Only the description of the curvature picture for x³ changed. f′=3x², f″=6x, concave down for x<0, concave up for x>0 and the sign change of f″ at W(0|0) are correct and fit the path record.

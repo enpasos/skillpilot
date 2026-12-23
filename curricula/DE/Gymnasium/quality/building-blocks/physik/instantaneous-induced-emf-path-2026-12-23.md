@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:3f99bf0d8301b36d1a9092143009ede0c6a7176fb1073a5517dabd6254303e3f
+Path:
+- Law of induction with the derivative: secant to tangent, sign and meter connections, rotating coil, period and angular speed, peak voltage, reconstruction of the flux; worked examples and exercise correct.
+Closing task:
+- A: derivative with sum and chain rule; transfer is a flux with two components.
+- B: rotating coil; transfer is the period from two opposite peaks.
+- C: reverse direction from voltage to flux; transfer is two successive sections.
+- D: sign of the slope; transfer is the meter with swapped connections.
+Must fix: none.
+Should improve: none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:d9a547b15772820b3fba52905ade69460431a18850da5478dc121829e79e3778 with this one. The goal's induction law U_ind(t) = -N dΦ/dt and two prior goals (flux Φ = B·A·cos α, mean emf -N ΔΦ/Δt with Lenz's rule) were retypeset in TeX. Signs, N and the angle definition between field and area normal are unchanged, so the derivative lesson still builds on the same prior knowledge.

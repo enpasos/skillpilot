@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:25880ac0ab031d5da2e132244c94242c455824460242fedfc3f4f06e6400342e
+Edition: sha256:3053eb933310dcda96c3d326629f42738b261b4360aeddd9a3a5dbb17e84e89b
 
 Path:
 - Properties of a^x: step factor, intercept, three base cases with base 1/2 as example; example and exercise correct.
@@ -19,3 +19,5 @@ Closing task:
 Must fix: none.
 
 Should improve: none that matters; the stem of A rightly keeps the growth law, without which A cannot be solved.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:25880ac0ab031d5da2e132244c94242c455824460242fedfc3f4f06e6400342e with this one. New picture descriptions (among them 2^x/0.5^x and 3·1.5^x+2 with f(0)=5) and one reworded sentence in the model-comparison lesson. The sentence now names linear and quadratic growth explicitly as the cases where the step factor approaches 1 while the exponential factor stays constant; this is correct in German and English and agrees with the long-run statement in the path record.

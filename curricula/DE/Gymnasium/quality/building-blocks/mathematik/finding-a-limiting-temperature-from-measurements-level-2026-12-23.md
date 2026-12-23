@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:c281f62c3b65932f962c60699d2669e4813973655139f89f27d8e6c9812ea6d1
+Edition: sha256:79c8daf69a336b7befd54357169e5b35edb5263286b6ff741b41ace1720b887a
 Real tasks compared:
 - IQB pool 2024, basic level, part B (MMS_1), 1a to 1d: warming water with given model and room temperature; time for a value, instantaneous and average rate, proportionality of gap and rate, a question matching a given calculation.
 - 2017, basic, part B (CAS), 1c and 1e: long-term course in context; parameters of a cooling term from value and rate.
@@ -8,3 +8,5 @@ Comparison: A goes further, since room temperature, start value and factor all c
 What real tasks demand beyond this: computing and interpreting an average rate beside the instantaneous one (rate blocks of the introductory phase); solving for a time with logarithms (introductory logarithm blocks); formulating the question to a given calculation (no particular later block).
 Must fix: none.
 Should improve: none for level.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:c281f62c3b65932f962c60699d2669e4813973655139f89f27d8e6c9812ea6d1 with this one. Lesson 3 now introduces Euler's number e≈2.718 before explaining ln(b) by e^(ln b)=b, correct in both languages, and the following rate ln2·8≈5.5 mg/h still holds; this solves the path wish. Recomputed the plant picture (remaining 20, 10, 5, 2.5 cm) and H(2), H(4), H(6)=53.04, 67.89, 74.56 cm.

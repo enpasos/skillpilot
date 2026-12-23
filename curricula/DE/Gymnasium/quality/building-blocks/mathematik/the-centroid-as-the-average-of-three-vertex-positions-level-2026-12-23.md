@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:c2ccc39bad8c9a1b9a3efcea5e1bd5047b7ee350f47c0ae435abffbabab150a7
+Edition: sha256:3ad5d15eb35604f525a6f231a120a9bedd2d8a4c03f082e0a559dc37c7342bce
 
 Real tasks compared: IQB elevated; none on medians or centroid. 2017 part B AG/LA (A2) CAS_2 d (point on a segment from position vectors); 2018 part A AG/LA (A2) 2 b (vertex of a square); 2024 part A AG/LA (A2) 2_1 b (vertex of a solid).
 
@@ -10,3 +10,5 @@ What real tasks demand beyond this: dividing ratios (9bb88f4a) and line intersec
 Must fix: none.
 
 Should improve: none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:c2ccc39bad8c9a1b9a3efcea5e1bd5047b7ee350f47c0ae435abffbabab150a7 with this one. Only two picture descriptions (centroid derivation with AS:SM = 2:1, and the written even-sum proof) and one prior-knowledge elimination step changed. Both descriptions agree with their goals and the records; in the prior step s+t=5 and s−t=1 give s=3, t=2, and the third row 2·3=6 holds.

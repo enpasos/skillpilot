@@ -1,7 +1,9 @@
 Verdict: confirmed (at or above)
-Edition: sha256:f4d5898286e0133894bb9ae7bab0b7bff5d73d6f582af16ff340fbd959f6c840
+Edition: sha256:568b02a0b7deee60f3098150ff14c9e48bec82d7764b9222b25081ab0f293fb0
 Real tasks compared: 2022 grundlegend, hilfsmittelfrei (part A), Analysis 1_3 (shifts only); 2024 grundlegend, part B (calculator), Analysis WTR_2 d; 2023 grundlegend, part B (calculator), Analysis WTR_2 1e; 2025 grundlegend, part A, Analysis 2_1 a.
 Comparison: Real parts: name two shifts between reciprocal-square graphs; find and interpret a, b in a·f(b·x) from one point pair; count the different graphs for all orders of reflect/shift/shift and justify; sketch a shifted graph. The closing task covers these abilities (a described graph replaces the sketch), with more independence: derive the reading rule and full term for unknown f from intervals and height marks (A), choose a template and reconstruct a root term (B, reverse), test a given proposal for reflection of a shifted graph (C). Demand is at or above. A (A1 plus A2: reversed, rescaled, unknown f) is clearly more than basic level, at the very start of the course.
 What real tasks demand beyond this: proving point symmetry by shifting to a symmetric function (2018 part B WTR 1b; symmetry/polynomial block); using transformations to relate integrals (2022 part B WTR_2 1f; integral block); transformations of sine and exponential (their blocks).
 Must fix: none.
 Should improve: A is unchanged in demand. Lighten it, for instance by giving the direction of the height change or one intermediate step, or accept it knowingly as above basic level.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:f4d5898286e0133894bb9ae7bab0b7bff5d73d6f582af16ff340fbd959f6c840 with this one. Changed only picture descriptions for shifts, stretches, recognising, power and root graphs and the general term. I recomputed the point maps (1|1)->(1|2), (2|4)->(2|2), (2|4)->(1|4) and, for g(x)=-2f(0.5(x-3))+1, (u|v)->(2u+3|1-2v); all match the lessons and records.

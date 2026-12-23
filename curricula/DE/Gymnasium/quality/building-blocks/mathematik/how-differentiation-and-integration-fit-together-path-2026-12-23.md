@@ -1,0 +1,23 @@
+Verdict: confirmed
+Edition: sha256:09bd46381c859cf82a04098b8e6f30712cc2c9bf395b3055abe018ca04a7a3af
+
+Path:
+- Goal 24f21c0c (integral function): definition and signed areas; snail example and garage exercise correct.
+- Goal 90662398 (geometric proof of the theorem): shrinking strip from both sides; example and exercise correct.
+- Goal 8675a3d8 (explain and apply the theorem): constant difference justified, two values suffice; example and exercise correct.
+- Goal b9bbd2a8 (use F(b)-F(a)): signed area balance; example and balloon exercise correct.
+- Goal 649b673c (additivity and linearity): example and tank exercise correct.
+- Goal a9ed219d (simple integrals): antiderivatives of powers, exp, sine, cosine from known derivatives; example and exercise correct.
+
+Closing task:
+- A: goals 24f21c0c and 649b673c; transfer: rebase a display at a later reading.
+- B: goal 90662398; transfer: strip argument for a falling curved rate.
+- C: goals 8675a3d8 and b9bbd2a8; transfer: justify and interpret two readings without a term.
+- D: goal 649b673c; transfer: recover a reversed partial balance from combined rates.
+- E: goals a9ed219d and b9bbd2a8; transfer: repair a wrong draft antiderivative.
+
+Must fix: none.
+
+Should improve: none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:84e8a79895b97438fcd8fd0d2113110125aa73c3491f379461a33f8887f87f4c with this one. Only the picture description for the geometric proof of the fundamental theorem is new. Recomputed for f(t)=2t: area 9 up to 3, strips of 7, 3.25 and 0.61 for widths 1, 0.5 and 0.1, mean heights 7, 6.5 and 6.1 approaching f(3)=6; this fits the goal and the shrinking-strip path.

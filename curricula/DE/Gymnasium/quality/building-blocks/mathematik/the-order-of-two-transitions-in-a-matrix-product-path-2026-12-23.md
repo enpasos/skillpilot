@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:b26c974f72b64a544947d144bebfe33ee0326a3b19b624f615ed1aa84f80e950
+Edition: sha256:293e1d7a107ab248cc0a02abdbb2226c308f6bde78a5825e64abccc2bbc96c6d
 
 Path:
 - Forward states (10a33d93): the result of one step is the next input; example and exercise correct.
@@ -16,3 +16,5 @@ Must fix: none.
 
 Should improve:
 - Rubric D: say whether rejecting the inference without a counterexample suffices, and that the three-step route with 3/32 counts.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:b26c974f72b64a544947d144bebfe33ee0326a3b19b624f615ed1aa84f80e950 with this one. Only the description of the composition picture is new. I recomputed the shear and stretch: (1|2) goes to (3|2) and then to (6|2), and B·A (matrix acting first on the right) matches the lesson goal and the path record.

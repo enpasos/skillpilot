@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:30ffb1170ff4d9de65aea3f6bed68a8eac0900ce7c9441fcd8fd8f6c43df2665
+Edition: sha256:249a1ce56c247719489bf73a5c2d340465cc3cab24828cbc1a35454e75f453c5
 
 Real tasks compared:
 - 2023, basic, B Analysis MMS_2, 1c and 1g
@@ -13,3 +13,5 @@ What real tasks demand beyond this: joining non-polynomial pieces and fixing a t
 Must fix: none.
 
 Should improve: none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:30ffb1170ff4d9de65aea3f6bed68a8eac0900ce7c9441fcd8fd8f6c43df2665 with this one. Only the join-condition picture and its description are new; p(2)=q(2)=3 and p′(2)=q′(2)=1 hold for q(x)=0.2(x−2)²+x+1. Opened the image: the exponent is set and the tangent label and 'kein Sprung' are now free, so the path wish on the picture is met.

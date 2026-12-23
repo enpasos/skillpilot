@@ -1,0 +1,18 @@
+Verdict: confirmed
+
+Edition: sha256:007d4b4c1621c5cecdfd0d1cbdeb18ec0915001fc3bcc19dac4bcca0847f1d59
+
+Path:
+- Extended function class: choice by the whole course of the quantity, peak time and height, start slope, limit, baseline and growth with a ceiling; examples and exercise correct.
+
+Closing task:
+- A: lesson on the parabola; transfer: long-term forecast and what rounded readings establish.
+- B: lesson on the start shape and the limit; transfer: three candidates against the required curve.
+- C: lesson on peak time 2/k and baseline; transfer: peak time from a time condition and peak from half the rise.
+- D: lesson on dependence of peak time and height on the parameters; transfer: coupled change at a new baseline.
+
+Must fix: none.
+
+Should improve: none.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Same edition; only the prior goal on extremum and inflection conditions changed typography. The criteria the lesson on peak time and height relies on are identical, so the path record still holds.

@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:37a69063e1f9d36d4e4e276e74a7dd53fabacc2add47fd77d95cb98b05b45f79
+Edition: sha256:c93db0ae008ca05a5dfc56b394bd9c6d9e0f6be64a3cc4e915dd5b51f77072f8
 Real tasks compared:
 - IQB pool 2020, basic level, part A (1_2): quadratic term from a point and a tangent.
 - 2018, basic, part B (CAS_1), 2a and 2b: derive the family of parabolas from launch height and position of the peak.
@@ -9,3 +9,5 @@ Comparison: A recovers a rational model and asks which information is missing. B
 What real tasks demand beyond this: a one-parameter family from too few conditions, then the parameter from a further requirement (2018; parameter blocks d14403b3 and 5805979c); solving larger systems from data points with technology (2019).
 Must fix: none.
 Should improve: none for level.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:37a69063e1f9d36d4e4e276e74a7dd53fabacc2add47fd77d95cb98b05b45f79 with this one. Rubric B now also accepts rejecting the old summit argument because a horizontal tangent can occur at a minimum (DE and EN agree); the established maximum is still required and the misconception still loses the core, so such a script stays at 9 of 12 below 10. Model solution B (16 = 19 + 9a, a = -1/3) fits, and the three new picture descriptions check out (h(1)=5, h(2)=0; f(0)=17, f'(0)=3, f(2)=21, f'(2)=0).

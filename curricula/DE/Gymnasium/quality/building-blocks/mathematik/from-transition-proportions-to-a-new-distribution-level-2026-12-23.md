@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:46090f674dda715fd65b42f92f58af2da94575123a4ca29cfb7f642e1c90a9b3
+Edition: sha256:4d3882ce7ebd8e94458c7f01d51d6172393e239a63889fbd53473a7a0ca92c17
 
 Real tasks compared: basic level (gA), IQB pool: 2018 B AG/LA(A1) WTR a, b; 2021 B AG/LA(A1) WTR a, e; 2022 A AG/LA(A1) 1 a; 2025 B AG/LA(A1) WTR 1 a, b.
 
@@ -16,3 +16,7 @@ What real tasks demand beyond this:
 
 Must fix: none.
 Should improve: give the basic course a place for the GK goals in ca710fe1; add one non-stochastic population example.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:46090f674dda715fd65b42f92f58af2da94575123a4ca29cfb7f642e1c90a9b3 with this one. Only five picture descriptions are new. I compared them with the goals, the column convention of the lessons and closing task D. The stochastic-matrix picture has since been replaced: it now uses the column convention of the lessons (current state in the columns, next state in the rows), clearly labelled, with all three column sums equal to 1.0.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:7c23c2b46b18fa90d501aa6ef541fec0811edd617892bcdc326b7d58850c7a51 with this one. New picture and description for the stochastic-matrix goal; opened the image, which now shows the column convention and matches the description. Column sums 0.6+0.4+0.0, 0.2+0.5+0.3 and 0.1+0.0+0.9 are each 1.0, consistent with the lesson and rubric D; the records' statement that the picture uses the row convention is no longer true and is replaced.

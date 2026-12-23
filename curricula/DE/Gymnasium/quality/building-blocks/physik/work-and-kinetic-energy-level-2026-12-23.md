@@ -1,6 +1,6 @@
 Verdict: confirmed (at or above)
 
-Edition: sha256:cf9cbef04db56def01398ea29388b25acff924b4b0973cc66fd8517f390444d9
+Edition: sha256:da2625bba645ae0052995d3bf0fc92e3605dffefd197eb911d882a40ed615dbb
 
 Real tasks compared:
 - Brandenburg 2003 sample, Grundkurs, II 1.1.3, p. 22: work to accelerate a train between two non-zero speeds, then fuel use via efficiency. https://www.selbstlernmaterial.de/p/abi/BB/03_Ph_GKLK_AL.pdf
@@ -13,3 +13,5 @@ What real tasks demand beyond this: Unit handling (km/h, tonnes, MeV) with large
 Must fix: none.
 
 Should improve: one input in km/h or tonnes. Part B is demanding for this place (beyond basic level); watch learner results.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:cf9cbef04db56def01398ea29388b25acff924b4b0973cc66fd8517f390444d9 with this one. Only two picture descriptions are new (derivation of kinetic energy and kinetic energy table). Recomputed: 0 to 4 m/s in 2 s covers 4 m, 2 N does 8 J on a 1 kg cart, which equals ½·1·4²; 2 kg at 1, 2, 3 m/s has 1, 4, 9 J.
