@@ -87,7 +87,7 @@ All 38 closing tasks had been revised, so every block was read and walked again.
 
 ## Idea comics of U12 to U14, 23 December 2026
 
-Fourteen learning goals of seven blocks got an idea comic (pull requests #615, #619 and #620). The texts of a comic are part of its block, so these blocks and the walk of the whole course lost their evidence. Nothing else in the course had changed: without the fourteen comics its digest is still `sha256:ac97d5e2211cfbc8e25271e94eb91aabfda7a2de25376dd854619c6b18406b61`, the one of both walks.
+Fourteen learning goals of seven blocks got an idea comic (pull requests #615, #619 and #620). Under rules version 1 the texts of a comic were part of its block, so these blocks and the walk of the whole course lost their evidence. Nothing else in the course had changed: without the fourteen comics its digest was still `sha256:ac97d5e2211cfbc8e25271e94eb91aabfda7a2de25376dd854619c6b18406b61`, the one of both walks.
 
 | Criterion | What happened |
 |---|---|
@@ -102,4 +102,12 @@ The files of this day carry the date in their name. The files of the carried-ove
 
 **What the coach gets.** By default no comic. All recorded chats and both walks ran that way. A learner can select the package "SkillPilot Ideen-Comics · Lineare Algebra" in the web app. For the active goal the coach then gets the title of the comic, its link and one sentence, in the Claude and Gemini lanes and never for a closing task. The approvals had been told only the default. The reader got the exact facts in [one further question](comics-u12-u14-coach-2026-12-23.md), kept the verdict on the chats of all seven blocks and confirmed both walks. The fourteen package entries were read for the first time then, and ten of them were corrected. No recorded chat shows a coach with the package selected.
 
-**The next comics** need the same steps: [Adding comics](../../../../../../docs/concept/idea-comics.md#adding-comics).
+## Comics count for path and approval only, 23 December 2026
+
+The Product Owner decided that a new or changed comic takes only criteria 1 and 5 from its block (rules version `building-block-quality-v2`). The level compares closing tasks, and by default the coach gets no comic. Criteria 3 and 4 and the walk of the whole course therefore keep their evidence.
+
+The digest `contentSha256` of a block now leaves its comics out. The records of criteria 1 and 5 bind them separately in `comicsSha256`. The 192 records that were valid under version 1 got their digests anew from the unchanged course; 162 of them changed. No reading, chat or walk was repeated for this, and no evidence file changed. The 98 superseded records keep the digests of their day, and so does every digest named inside a file.
+
+The change can be checked on the seven blocks above: without comics, each has exactly the digest its path reading of 21 December is bound to.
+
+The next comics need a new path reading and approval: [Adding comics](../../../../../../docs/concept/idea-comics.md#adding-comics).

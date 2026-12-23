@@ -5,9 +5,9 @@
  *
  *   tsx scripts/schoolBuildingBlockPacket.ts --out <directory outside the repository> --block <unitId prefix>... [--lang de|en]
  *
- * `-a.md` is what the learner has: question, goals with their lessons, exercises, prior knowledge and the closing task.
- * `-b.md` is for the grader: model solution, scoring, indispensable performances and cards. `-prior.md` holds the texts
- * of the prior goals. The digests are those of the report, so a reading binds to exactly what the report evaluates.
+ * `-a.md` is what the learner has: question, goals with their lessons, comics and exercises, prior knowledge and the
+ * closing task. `-b.md` is for the grader: model solution, scoring, indispensable performances and cards. `-prior.md`
+ * holds the texts of the prior goals. The digests are those of the report, so a reading binds to exactly what the report evaluates.
  */
 import assert from 'node:assert/strict'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import type { LearningGoal, ResourceLink } from '../src/landscapeTypes'
 import { readSchoolCourses } from './generateSchoolBuildingBlockStatus'
-import { linkText } from './lib/buildingBlockResources'
+import { comicLines, linkText } from './lib/buildingBlockResources'
 import { blockCards, buildingBlockPriorKnowledge } from './lib/buildingBlockQuality'
 import { evaluateSchoolCourse, withLesson } from './lib/schoolBuildingBlocks'
 
@@ -56,6 +56,7 @@ export function schoolPackets(prefixes: string[], language: Language) {
           const image = linkText(link, language)
           a.push('', `Goal image “${image.title}”: ${image.altText}`)
         }
+        a.push(...comicLines(input.comics.get(id), language))
         for (const exercise of input.exercises.filter(entry => entry.goalId === id).map(entry => entry[language] as Exercise)) {
           a.push('', `#### Exercise “${exercise.title}”`, '', exercise.prompt, '', `Hint on request: ${exercise.hint}`, '',
             `Solution to compare afterwards: ${exercise.solution}`)

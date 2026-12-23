@@ -58,6 +58,21 @@ export function comicText(handout: Handout | undefined, language: Language) {
   }
 }
 
+/** A comic as a reader of the block gets it. */
+export function comicLines(handout: Handout | undefined, language: Language) {
+  const comic = comicText(handout, language)
+  if (!comic) return []
+  const lines = ['', `Idea comic “${comic.title}” (four panels, shown with its page):`]
+  if (comic.summary) lines.push(`- In one sentence: ${comic.summary}`)
+  if (comic.altText) lines.push(`- Alternative text: ${comic.altText}`)
+  for (const panel of comic.panels) lines.push(`- ${panel}`)
+  if (comic.coreIdea) lines.push(`- Core idea: ${comic.coreIdea}`)
+  if (comic.stumblingBlock) lines.push(`- Stumbling block: ${comic.stumblingBlock}`)
+  if (comic.openQuestion) lines.push(`- Pilot's question: ${comic.openQuestion}`)
+  if (comic.openQuestionAnswer) lines.push(`- Its answer on the page: ${comic.openQuestionAnswer}`)
+  return lines
+}
+
 export function linkText(link: ResourceLink, language: Language) {
   const { title, description, altText, url } = resourceLinkInLanguage(link, language)
   return { title: title ?? '', description: description ?? '', altText: altText ?? '', url: url ?? '' }
