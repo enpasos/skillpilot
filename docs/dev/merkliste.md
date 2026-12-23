@@ -4,6 +4,15 @@ Die [Arbeitsgrundlage](kern-vertiefung-erweiterung.md) bestimmt die Reihenfolge.
 
 C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfung des Verfassers der damaligen Merkliste anhand von Katalog, Code oder amtlichem Text. Die übrigen Einträge sind Prüfhypothesen. Die Zahlen beziehen sich auf die damalige Stichprobe.
 
+## Bausteine mit Lektionen · 23. Dezember 2026
+
+- **Kleine Verbesserungen.** Jede Lesung nennt unter „Should improve“, was noch besser werden kann ([Mathematik](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/building-blocks/mathematik), [Physik](https://github.com/enpasos/skillpilot/tree/main/curricula/DE/Gymnasium/quality/building-blocks/physik)). Eine Textänderung macht die Lesungen des Bausteins ungültig. Deshalb erledigen wir sie gesammelt, bevor der Baustein im Chat durchlaufen wird.
+- **Große Frage auf Englisch.** Sie fehlt bei den fünf Bausteinen aus Weg B, den fünf zur Änderungsrate und den fünf zur Bewegung. Die Übersetzungen sind gelesen und kommen in derselben Runde.
+- **Formeln in der großen Frage.** Bei 46 weiteren Mathematikbausteinen stehen sie noch nicht in TeX. Jeder Baustein bekommt beide Sprachen und TeX beim Bau.
+- **Bilder.** Das Bild zu `1eb7b2ce` benutzt eine Ableitung, die dort noch niemand kennt. Das zu `30c013ac` nennt den Wendepunkt. Das zu `00245a43` benutzt $\mathrm{m/s^2}$ und Newton vor ihrer Einführung. Das zu `e918b31f` schreibt $a_r$ und $F_\mathrm{res}$, die Lektion $a_z$ und $F_z$. Das zu `31a2ef52` wiederholt nur den Zieltext.
+- **Reibungszahl und schiefe Ebene (Physik).** $F_R=\mu F_N$ an der schiefen Ebene steht in keinem Kernbaustein der Einführungsphase oder des Grundkurses. Beim Bau von „Bremsen, Arbeit und Energie“ prüfen, ob der Grundkurs sie braucht.
+- **Bahnradius im Magnetfeld (Physik).** Der Grundkursbaustein `8855532c` beschreibt die Kreisbahn nur qualitativ, die Rechnung steht im Leistungskurs (`500ede8f`). Die Niveaulesung fand veröffentlichte Aufgaben auf grundlegendem Niveau, die den Radius verlangen. Beim Bau von Q1 klären.
+
 ## Mathematik
 
 ### Weg B · 18. Dezember 2026
