@@ -669,7 +669,7 @@ async function walkMode({ mode, store, header, options, context, control: shared
   } else {
     assert.ok(!store.exists(), `A walk exists in ${relative(root, directory)}; resume it with --resume or use another --state-dir`)
     // A fresh learner of the course with AutoPilot as the mode needs it and nothing else, as a new learner has it.
-    const learnerId = await backend.freshLearner(context.suite.learnerProfiles['lineare-algebra'], autoPilot)
+    const learnerId = await backend.freshLearner(context.suite.learnerProfiles[context.walkthrough.course.learnerProfile], autoPilot)
     const state = await backend.observe(learnerId)
     assert.deepEqual(state.mastered, [], 'The fresh learner already has results')
     assert.equal(state.autoPilot, autoPilot, 'AutoPilot is not set as the walk needs it')

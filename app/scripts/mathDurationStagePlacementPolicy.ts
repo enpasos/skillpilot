@@ -33,7 +33,16 @@ export interface MathDurationStagePlacementPolicy {
 export const mathDurationViewSha256 = (value: unknown): string => createHash('sha256')
   .update(`${JSON.stringify(value, null, 2)}\n`).digest('hex')
 
+/** Later editions of closing tasks, oldest layer first. Each names where the task is offered and where the former is kept. */
+interface AssessmentEditionLayer {
+  active: string
+  archive: string
+  editions: { former: string; current: string; currentSha256: string; formerExtendedData: Record<string, unknown> }[]
+  previousCatalogSha256WithoutLearningUnits: string
+}
+
 export interface MathCoursePrerequisiteDelta {
+  assessmentEditions?: AssessmentEditionLayer[]
   currentCatalogSha256WithoutLearningUnits: string
   q3Assessments?: {
     previousCatalogSha256WithoutLearningUnits: string
@@ -84,6 +93,30 @@ interface MathCatalog {
 const identifiers = (values: unknown): values is string[] => Array.isArray(values)
   && values.every(value => typeof value === 'string' && value.trim()) && values.length === new Set(values).size
 
+let renewing = false
+
+/** True where a value no longer matches its pin. While the pins are renewed, the new digest is written instead. */
+function differs(value: unknown, pins: object, key: string): boolean {
+  const digest = mathDurationViewSha256(value)
+  if (renewing) Object.assign(pins, { [key]: digest })
+  return (pins as Record<string, unknown>)[key] !== digest
+}
+
+/**
+ * New pins for a catalog whose reviewed edits stay within texts and tasks of the replayed goals. Every structural check
+ * still applies, and the catalog before the course must come out unchanged. An edit that reaches further back is refused.
+ */
+export function renewMathCoursePins<T extends MathCatalog>(live: T, delta: MathCoursePrerequisiteDelta) {
+  const pins = structuredClone(delta)
+  renewing = true
+  try { replayMathCoursePrerequisites(live, pins) } finally { renewing = false }
+  if (pins.previousCatalogSha256WithoutLearningUnits !== delta.previousCatalogSha256WithoutLearningUnits) {
+    throw new Error('The edit changes a text the Mathematics calendar replays from before the course')
+  }
+  replayMathCoursePrerequisites(live, pins)
+  return pins
+}
+
 /** Recover the two Q3 slots on the calendar copy. Each original keeps its own exam data. */
 function restoreQ3Assessments(catalog: MathCatalog, change: MathCoursePrerequisiteDelta['q3Assessments']) {
   const editions = [
@@ -109,7 +142,7 @@ function restoreQ3Assessments(catalog: MathCatalog, change: MathCoursePrerequisi
     const exam = task?.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
     if (!active.includes(current) || active.includes(former) || !old || 'applicability' in old
       || history?.applicabilityProjection !== 'excluded' || history.applicabilityMappingInheritance !== 'boundary'
-      || Object.keys(history).length !== 2 || !task?.applicability || mathDurationViewSha256(task) !== pins[current]
+      || Object.keys(history).length !== 2 || !task?.applicability || differs(task, pins, current)
       || task.type !== 'atomic' || !Array.isArray(task.contains) || task.contains.length
       || JSON.stringify(task.tags) !== JSON.stringify(old.tags) || JSON.stringify(task.requires) !== JSON.stringify(old.requires)
       || exam?.reviewStatus !== 'released' || !original
@@ -123,8 +156,46 @@ function restoreQ3Assessments(catalog: MathCatalog, change: MathCoursePrerequisi
   }
   rows.splice(-editions.length)
   archive.splice(-editions.length)
-  if (mathDurationViewSha256(catalog) !== change.previousCatalogSha256WithoutLearningUnits) {
+  if (differs(catalog, change, 'previousCatalogSha256WithoutLearningUnits')) {
     throw new Error('Mathematics Q3 assessments do not restore the previous catalog')
+  }
+}
+
+/** Put a former edition back in its place on the calendar copy. The former keeps its own text, exam and evidence. */
+function restoreAssessmentEditions(catalog: MathCatalog, layer: AssessmentEditionLayer) {
+  const { editions } = layer
+  const rows = catalog.goals ?? []
+  const goals = new Map(rows.map(goal => [goal.id, goal] as const))
+  const active = goals.get(layer.active)?.contains
+  const archive = goals.get(layer.archive)?.contains
+  if (!editions.length || !identifiers(active) || !identifiers(archive)
+    || JSON.stringify(archive.slice(-editions.length)) !== JSON.stringify(editions.map(row => row.former))
+    || JSON.stringify(rows.slice(-editions.length).map(goal => goal.id)) !== JSON.stringify(editions.map(row => row.current))) {
+    throw new Error('Invalid Mathematics assessment editions')
+  }
+  for (const edition of editions) {
+    const old = goals.get(edition.former)
+    const task = goals.get(edition.current)
+    const exam = task?.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
+    const original = old?.examData as { coveredGoalIds?: string[] } | undefined
+    if (!active.includes(edition.current) || active.includes(edition.former) || !old || 'applicability' in old
+      || JSON.stringify(old.extendedData) !== JSON.stringify({ applicabilityProjection: 'excluded', applicabilityMappingInheritance: 'boundary' })
+      || !task?.applicability || differs(task, edition, 'currentSha256') || task.type !== 'atomic' || task.nodeKind !== 'exam'
+      || !Array.isArray(task.contains) || task.contains.length || JSON.stringify(task.tags) !== JSON.stringify(old.tags)
+      || JSON.stringify(task.requires) !== JSON.stringify(old.requires) || exam?.reviewStatus !== 'released' || !original
+      || JSON.stringify(exam.coveredGoalIds) !== JSON.stringify(original.coveredGoalIds)) {
+      throw new Error('Invalid Mathematics assessment edition: ' + edition.current)
+    }
+    active[active.indexOf(edition.current)] = edition.former
+    // The predecessor digest binds the position of both fields in the original JSON.
+    rows[rows.indexOf(old)] = Object.fromEntries(Object.entries(old).flatMap(([field, value]) => field === 'extendedData'
+      ? [['applicability', structuredClone(task.applicability)], ['extendedData', structuredClone(edition.formerExtendedData)]]
+      : [[field, value]]))
+  }
+  rows.splice(-editions.length)
+  archive.splice(-editions.length)
+  if (differs(catalog, layer, 'previousCatalogSha256WithoutLearningUnits')) {
+    throw new Error('Mathematics assessment editions do not restore the previous catalog')
   }
 }
 
@@ -145,12 +216,12 @@ function restoreApplicationPreparations(
   for (const [id, preparation] of applications) {
     const goal = goals.get(id)
     if (!goal || !identifiers(goal.requires) || goal.requires.at(-1) !== preparation
-      || !goals.has(preparation) || mathDurationViewSha256(goal) !== pins[id]) {
+      || !goals.has(preparation) || differs(goal, pins, id)) {
       throw new Error('Invalid Mathematics Path B application: ' + id)
     }
     goal.requires = goal.requires.slice(0, -1)
   }
-  if (mathDurationViewSha256(catalog) !== change.previousCatalogSha256WithoutLearningUnits) {
+  if (differs(catalog, change, 'previousCatalogSha256WithoutLearningUnits')) {
     throw new Error('Mathematics Path B applications do not restore the previous catalog')
   }
 }
@@ -175,14 +246,14 @@ function restorePathBVisualizations(catalog: MathCatalog, change: MathCoursePrer
     if (!old || Object.keys(old).length !== fields.length || Object.keys(item).length !== 2
       || link?.type !== 'goal-visualization' || link.resourceType !== 'image' || link.role !== 'primary'
       || link.skillpilotId !== id || link.url !== `${base}.verteilungen-20261218.png`
-      || mathDurationViewSha256(link) !== item.currentSha256
+      || differs(link, item, 'currentSha256')
       || fields.some(k => typeof old[k] !== 'string' || !old[k].trim()
         || typeof link[k] !== 'string' || !link[k].trim() || link[k].trim() === old[k].trim())) {
       throw new Error('Invalid Mathematics Path B visualization: ' + id)
     }
     Object.assign(link, old, { url: `${base}.${suffix}` })
   }
-  if (mathDurationViewSha256(catalog) !== change.previousCatalogSha256WithoutLearningUnits) {
+  if (differs(catalog, change, 'previousCatalogSha256WithoutLearningUnits')) {
     throw new Error('Mathematics Path B visualizations do not restore the previous catalog')
   }
 }
@@ -207,7 +278,7 @@ function restoreDistributionRequires(
   const covered = exam?.coveredGoalIds
   if (!identifiers(old) || Object.keys(change).length !== 3 || change.goalId !== id
     || task?.type !== 'atomic' || 'nodeKind' in task || !Array.isArray(task.contains) || task.contains.length
-    || mathDurationViewSha256(task) !== change.currentSha256 || exam?.reviewStatus !== 'released'
+    || differs(task, change, 'currentSha256') || exam?.reviewStatus !== 'released'
     || !identifiers(covered) || old.some(key => !covered.includes(key))
     || [...via.keys()].some(key => !old.includes(key)) || !identifiers(task.requires)
     || old.includes(approximation)) {
@@ -228,11 +299,12 @@ function restoreDistributionRequires(
 
 /** Recover the calendar input on a copy. All digests cover every projected catalog field. */
 export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, delta: MathCoursePrerequisiteDelta): T {
-  if (mathDurationViewSha256(live) !== delta.currentCatalogSha256WithoutLearningUnits) {
+  if (differs(live, delta, 'currentCatalogSha256WithoutLearningUnits')) {
     throw new Error('Unreviewed Mathematics course catalog')
   }
   const { pathB, ...earlier } = delta
   const previous = structuredClone(live)
+  for (const layer of [...delta.assessmentEditions ?? []].reverse()) restoreAssessmentEditions(previous, layer)
   if ('q3Assessments' in delta) restoreQ3Assessments(previous, delta.q3Assessments)
   if ('applicationPreparations' in pathB) restoreApplicationPreparations(previous, pathB.applicationPreparations)
   if ('visualizations' in pathB) restorePathBVisualizations(previous, pathB.visualizations)
@@ -248,7 +320,7 @@ export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, de
   for (const [index, task] of rows.splice(-ids.length).entries()) {
     const exam = task.examData as { reviewStatus?: string; coveredGoalIds?: string[] } | undefined
     if (task.type !== 'atomic' || task.nodeKind !== 'exam' || !Array.isArray(task.contains) || task.contains.length
-      || exam?.reviewStatus !== 'released' || mathDurationViewSha256(task) !== pathB.assessments[index].releasedSha256) {
+      || exam?.reviewStatus !== 'released' || differs(task, pathB.assessments[index], 'releasedSha256')) {
       throw new Error('Invalid Mathematics Path B assessment: ' + task.id)
     }
     for (const id of exam.coveredGoalIds ?? []) covered.add(id)
@@ -259,12 +331,13 @@ export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, de
     throw new Error('Duplicate Mathematics Path B assessment')
   }
   restoreDistributionRequires(goals, pathB.distributionAssessment)
-  for (const [id, { previous: old, currentSha256 }] of Object.entries(pathB.skills)) {
+  for (const [id, skill] of Object.entries(pathB.skills)) {
+    const old = skill.previous
     const goal = goals.get(id)
     const keys = Object.keys(old)
     const text = ['description', 'descriptionEn'] as const
     if (!covered.has(id) || goal?.type !== 'atomic' || goal.nodeKind || goal.examData != null
-      || mathDurationViewSha256(goal) !== currentSha256 || !keys.length
+      || differs(goal, skill, 'currentSha256') || !keys.length
       || keys.some(k => k !== 'description' && k !== 'descriptionEn' && k !== 'requires')
       || (text.some(k => keys.includes(k)) && text.some(k => typeof old[k] !== 'string' || !old[k].trim()
         || typeof goal[k] !== 'string' || !goal[k].trim() || goal[k] === old[k]))
@@ -288,7 +361,7 @@ export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, de
     const deck = goals.get(id)
     const tags = deck?.tags
     if (deck?.type !== 'atomic' || deck.nodeKind !== 'memory' || deck.examData != null
-      || mathDurationViewSha256(deck) !== pathB.decks[id] || !identifiers(tags)
+      || differs(deck, pathB.decks, id) || !identifiers(tags)
       || tags.filter(tag => tag.startsWith('srs-deck-rule:')).length !== rules.size
       || [...rules].some(rule => !tags.includes(rule))) {
       throw new Error('Invalid Mathematics Path B deck: ' + id)
@@ -296,14 +369,19 @@ export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, de
     deck.tags = tags.filter(tag => !rules.has(tag))
   }
   // The earlier catalog includes the harmonic assessment. Verify it before touching any older release.
-  return replayEarlierMathCourse(previous, {
-    ...earlier, currentCatalogSha256WithoutLearningUnits: pathB.previousCatalogSha256WithoutLearningUnits,
-  })
+  const pins = { ...earlier, currentCatalogSha256WithoutLearningUnits: pathB.previousCatalogSha256WithoutLearningUnits }
+  const before = replayEarlierMathCourse(previous, pins)
+  if (renewing) {
+    const { currentCatalogSha256WithoutLearningUnits: pathBefore, ...renewed } = pins
+    pathB.previousCatalogSha256WithoutLearningUnits = pathBefore
+    Object.assign(delta, renewed)
+  }
+  return before
 }
 
 export function replayEarlierMathCourse<T extends MathCatalog>(live: T,
   delta: Omit<MathCoursePrerequisiteDelta, 'pathB'>): T {
-  if (mathDurationViewSha256(live) !== delta.currentCatalogSha256WithoutLearningUnits) {
+  if (differs(live, delta, 'currentCatalogSha256WithoutLearningUnits')) {
     throw new Error('Unreviewed Mathematics course catalog')
   }
   const previous = structuredClone(live)
@@ -314,14 +392,14 @@ export function replayEarlierMathCourse<T extends MathCatalog>(live: T,
   const parent = rows.find(goal => goal.id === 'c01b1ce9-a667-4a46-b251-ec33ae602b15')
   if (task?.id !== harmonicId || task.type !== 'atomic' || task.nodeKind !== 'exam'
     || (task.examData as { reviewStatus?: string } | undefined)?.reviewStatus !== 'released'
-    || mathDurationViewSha256(task) !== delta.harmonicAssessmentSha256 || parent?.type !== 'cluster'
+    || differs(task, delta, 'harmonicAssessmentSha256') || parent?.type !== 'cluster'
     || !Array.isArray(parent.contains) || parent.contains.at(-1) !== task.id) {
     throw new Error('Invalid Mathematics harmonic assessment')
   }
   rows.pop()
   parent.contains.pop()
   if (rows.some(goal => goal.id === harmonicId || goal.contains?.includes(harmonicId))
-    || mathDurationViewSha256(previous) !== delta.beforeHarmonicAssessmentSha256WithoutLearningUnits) {
+    || differs(previous, delta, 'beforeHarmonicAssessmentSha256WithoutLearningUnits')) {
     throw new Error('Mathematics harmonic assessment does not restore the previous catalog')
   }
   const goals = new Map(rows.map(goal => [goal.id, goal] as const))
@@ -342,7 +420,7 @@ export function replayEarlierMathCourse<T extends MathCatalog>(live: T,
     }
     Object.assign(path, structuredClone(change))
   }
-  if (mathDurationViewSha256(previous) !== delta.beforeOutlookSha256WithoutLearningUnits) {
+  if (differs(previous, delta, 'beforeOutlookSha256WithoutLearningUnits')) {
     throw new Error('Mathematics course outlook does not restore the previous catalog')
   }
   for (const [id, requires] of Object.entries(delta.previousRequiresByGoalId)) {
@@ -408,7 +486,7 @@ export function replayEarlierMathCourse<T extends MathCatalog>(live: T,
     }
     jurisdictions.splice(jurisdictions.indexOf('DE-BY'), 1)
   }
-  if (mathDurationViewSha256(previous) !== delta.previousCatalogSha256WithoutLearningUnits) {
+  if (differs(previous, delta, 'previousCatalogSha256WithoutLearningUnits')) {
     throw new Error('Mathematics course prerequisites do not restore the previous catalog')
   }
   return previous

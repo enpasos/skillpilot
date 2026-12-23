@@ -423,6 +423,7 @@ node scripts/claude_course_walk.mjs check
 
 # One block in both modes against a running test backend.
 node scripts/claude_block_walkthrough.mjs run --block u1 --mode both
+node scripts/claude_block_walkthrough.mjs check --course mathematik   # blocks of a canonical school course; run and batch take it too
 
 # Every block, detached and resumable: two runs at once here, at most six,
 # waiting while the one-minute load is above 13 (--max-load).

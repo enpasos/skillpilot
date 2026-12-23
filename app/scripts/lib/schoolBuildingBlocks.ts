@@ -27,9 +27,10 @@ export interface SchoolBlock {
 }
 export interface SchoolCourse { schemaVersion: 1; subject: string; blocks: SchoolBlock[] }
 export interface GoalExercise { goalId: string; [field: string]: unknown }
+export interface GoalLesson { goalId: string; de: string; en: string }
 
 /** What a block still needs before anybody can read it. The recorded criteria come after that. */
-export type MissingPart = 'goal' | 'closingTask' | 'exercise'
+export type MissingPart = 'goal' | 'closingTask' | 'lesson' | 'exercise'
 export interface SchoolBlockResult extends BuildingBlockResult { term: string; level: string; missing: MissingPart[] }
 
 type ExamGoal = BlockGoal & { extendedData?: { applicabilityProjection?: string } }
@@ -44,6 +45,14 @@ export function closingTask(block: SchoolBlock, goals: ExamGoal[]): ExamGoal | u
   return exact.length === 1 ? exact[0] : undefined
 }
 
+/** What the coach teaches a goal from: its description followed by its lesson, as CoachStateProjection delivers it. */
+export function withLesson<T extends BlockGoal>(goal: T, lessons: GoalLesson[]): T {
+  const lesson = lessons.find(item => item.goalId === goal.id)
+  if (!lesson) return goal
+  const taught = (text: string | undefined, added: string) => text?.trim() ? text.trimEnd() + '\n\n' + added : added
+  return { ...goal, description: taught(goal.description, lesson.de), descriptionEn: taught(goal.descriptionEn, lesson.en) }
+}
+
 export function evaluateSchoolCourse(course: SchoolCourse, catalog: SkillLandscape, input: {
   /** Built over every catalog the course can need. */
   knowledge: KnowledgeContextIndex
@@ -51,6 +60,7 @@ export function evaluateSchoolCourse(course: SchoolCourse, catalog: SkillLandsca
   register: EvidenceRegister | null
   decks: Deck[]
   exercises: GoalExercise[]
+  lessons: GoalLesson[]
   comics: BlockComics
   readEvidence: (file: string) => Buffer | null
 }) {
@@ -61,6 +71,7 @@ export function evaluateSchoolCourse(course: SchoolCourse, catalog: SkillLandsca
   const records = own(input.register)?.records ?? []
   const buildingBlocks = course.blocks.map((block): SchoolBlockResult => {
     const understanding = block.goalIds.map(id => goals.get(id)).filter(goal => !!goal)
+      .map(goal => withLesson(goal, input.lessons))
     const task = closingTask(block, [...goals.values()])
     const exercises = block.goalIds.flatMap(id => input.exercises.filter(exercise => exercise.goalId === id))
     const result = evaluateBuildingBlock({
@@ -70,6 +81,7 @@ export function evaluateSchoolCourse(course: SchoolCourse, catalog: SkillLandsca
     const missing: MissingPart[] = []
     if (understanding.length < block.goalIds.length) missing.push('goal')
     if (!task) missing.push('closingTask')
+    if (block.goalIds.some(id => !input.lessons.some(lesson => lesson.goalId === id))) missing.push('lesson')
     if (block.goalIds.some(id => !exercises.some(exercise => exercise.goalId === id))) missing.push('exercise')
     return { ...result, term: block.term, level: block.level, missing,
       // A block whose goals are not all in the catalog is never finished, whatever was recorded.

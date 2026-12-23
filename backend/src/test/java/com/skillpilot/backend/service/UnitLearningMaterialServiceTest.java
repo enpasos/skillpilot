@@ -114,6 +114,27 @@ class UnitLearningMaterialServiceTest {
     }
 
     @Test
+    void aLessonBelongsToItsGoalInBothLanguagesAndIsNamedOnce(@TempDir Path repository) throws IOException {
+        var mapper = new ObjectMapper();
+        var catalog = repository.resolve("unit-learning-materials.json").toFile();
+        mapper.writeValue(repository.resolve("lessons.json").toFile(), Map.of("schemaVersion", 1, "landscapeId", PHYSICS,
+                "lessons", List.of(Map.of("goalId", "goal", "de", "Erklärung", "en", "Explanation"))));
+        mapper.writeValue(catalog, Map.of("schemaVersion", 1, "materials", List.of(), "goalLessons", List.of("lessons.json")));
+        var service = UnitLearningMaterialService.fromRepository(repository, mapper);
+        assertThat(service.goalLesson("goal").orElseThrow().in("de")).isEqualTo("Erklärung");
+        assertThat(service.goalLesson("goal").orElseThrow().in("en")).isEqualTo("Explanation");
+        assertThat(service.goalLesson("other")).isEmpty();
+        assertThat(service.goalLesson(null)).isEmpty();
+        assertThat(service.goalExercise(PHYSICS, "goal", "de")).isEmpty();
+
+        Files.copy(repository.resolve("lessons.json"), repository.resolve("again.json"));
+        mapper.writeValue(catalog, Map.of("schemaVersion", 1, "materials", List.of(),
+                "goalLessons", List.of("lessons.json", "again.json")));
+        assertThatThrownBy(() -> UnitLearningMaterialService.fromRepository(repository, mapper))
+                .isInstanceOf(IOException.class).hasMessageContaining("Duplicate goal lesson");
+    }
+
+    @Test
     void explicitMergedLocationIsExactAndCannotHideAnExistingUnit(@TempDir Path repository) throws IOException {
         var mapper = new ObjectMapper();
         String gk = "de-he-gym-sekii-physics-gk";

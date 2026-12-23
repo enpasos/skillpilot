@@ -140,11 +140,21 @@ export function checkAuthoredAssessment(root: string, landscape: SkillLandscape,
   })
 }
 
-/** Several blocks can share one material file while retaining independent assessment and lesson bindings. */
-export function checkAuthoredBlocks(root: string, landscape: SkillLandscape, blocks: ReviewBlock[], series: Marking & {
+export type AuthoredBlocks = Marking & {
   review: string; material: string; parentId: string
   tasks: { blockId: string; goalId: string; source: string; preparations?: string[] }[]
-}) {
+}
+
+/** Several blocks can share one material file while retaining independent assessment and lesson bindings. */
+export function checkAuthoredBlocks(root: string, landscape: SkillLandscape, blocks: ReviewBlock[], series: AuthoredBlocks) {
+  const read = reader(root)
+  const { receipts, bindings } = authoredBlockBindings(root, landscape, blocks, series)
+  assert.deepEqual(JSON.parse(read(series.review + 'assessments.actual.json')), receipts)
+  assert.deepEqual(JSON.parse(read(series.review + 'review-bindings.actual.json')), bindings)
+}
+
+/** The bindings of the current editions. Everything except the two stored files is checked here. */
+export function authoredBlockBindings(root: string, landscape: SkillLandscape, blocks: ReviewBlock[], series: AuthoredBlocks) {
   const { landscapeId, goals } = landscape
   const { review, material, tasks } = series
   const read = reader(root)
@@ -175,10 +185,10 @@ export function checkAuthoredBlocks(root: string, landscape: SkillLandscape, blo
   })
   assert.equal(new Set(practice.map(e => e.goalId)).size, practice.length)
   assert.deepEqual(JSON.parse(read(material)), { schemaVersion: 1, landscapeId, exercises: practice })
-  assert.deepEqual(JSON.parse(read(review + 'assessments.actual.json')), rows.map(r => r.receipt))
-  assert.deepEqual(JSON.parse(read(review + 'review-bindings.actual.json')), {
-    assessments: Object.fromEntries(rows.map(r => [r.receipt.goalId, r.binding])),
-  })
+  return {
+    receipts: rows.map(r => r.receipt),
+    bindings: { assessments: Object.fromEntries(rows.map(r => [r.receipt.goalId, r.binding])) },
+  }
 }
 
 /** The replay pins the complete raw edition, including the exact parts and passing mark. */

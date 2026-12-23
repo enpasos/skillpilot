@@ -34,17 +34,19 @@ Die Lernkarte bietet bei gemeinsamer Auswahl beider Schulstufen eine zusätzlich
 
 Entscheidend für die nächste Aufgabe ist die Trennung von Rechnung und Urteil. Die [Bewertung in NRW c(2), S. 55–57](https://media.frag-den-staat.de/files/docs/46/b7/dd/46b7dd41eaa9489ab737d9b7185b9dff/m_20_c_g_ht_gg.pdf#page=55) vergibt eigene Punkte dafür, die Fehlentscheidung unter einem geänderten Anteil zu erklären.
 
-## 4c5ee925 · [Vom Zufallsergebnis zur Gewinnverteilung](../../../assessments/mathematik/harbour-raffle-20261218-v5/author-assessment.json)
+**Nachlesung vom 22. Dezember.** Unabhängige KI-Leser lösten alle fünf Aufgaben allein mit den neuen Lerntexten auf Deutsch und Englisch und prüften die Bewertung. Danach wurden Raster präzisiert, in denen eine Leistung zu umgehen oder ungefragt verlangt war. Eine zweite Lesung bestätigte die Korrekturen. Im [Vergleich mit Aufgaben des gemeinsamen Pools](../../building-blocks/mathematik/) auf grundlegendem Niveau trugen vier Aufgaben. Bei der Gewinnverteilung fehlte eine Verteilung über zwei Stufen. Die Losaufgabe erhielt deshalb eine neue Fassung mit eigener ID. Die [frühere Fassung](../../../assessments/mathematik/harbour-raffle-20261218-v5/author-assessment.json) und ihre Ergebnisse bleiben erhalten.
+
+## 4c5ee925 · [Vom Zufallsergebnis zur Gewinnverteilung](../../../assessments/mathematik/harbour-raffle-20261222-v6/author-assessment.json)
 
 Bestanden ab 17 von 20 Punkten.
 
 **Rückwärtsfrage und Deutung** · Aus zwei Wahrscheinlichkeiten die Loszahlen erschließen. Die vier Modellwahrscheinlichkeiten in C beschreiben einen einzelnen Zug. Mias Liste enthält fünf Beobachtungen. Sie liefert keine Anleitung zum Zusammenfassen der Lose in A.
 
-**Unabhängige Rechnung** · Vom Einsatz aus gerechnet sind die Gewinne −2, 0 und 5 Marken mit den Chancen 2/8, 5/8 und 1/8. Die Chance auf mindestens den Einsatz ist 3/4. Von 64 geordneten Paaren verliert nur eines zweimal. Ein Mond und drei Leuchttürme lassen für Boot und Fisch die drei Aufteilungen (1, 3), (2, 2) und (3, 1) zu. Bei jedem Zug wird neu gemischt. Mias Folge ist mit Wahrscheinlichkeit 0,00096 möglich.
+**Unabhängige Rechnung** · Vom Einsatz aus gerechnet sind die Gewinne −2, 0 und 5 Marken mit den Chancen 2/8, 5/8 und 1/8. Nach zwei Runden sind es −4, −2, 0, 3, 5 und 10 Marken mit 4, 20, 25, 4, 10 und 1 von 64 Lospaaren. Die Chance auf mindestens so viele Marken wie vorher ist 40/64. Von 64 geordneten Paaren verliert nur eines zweimal. Ein Mond und drei Leuchttürme lassen für Boot und Fisch die drei Aufteilungen (1, 3), (2, 2) und (3, 1) zu. Bei jedem Zug wird neu gemischt. Mias Folge ist mit Wahrscheinlichkeit 0,00096 möglich.
 
-**Kleiner Fehler** · Wer die sechs günstigen Lose richtig zählt und 6/8 falsch kürzt, verliert einmal einen halben Punkt.
+**Kleiner Fehler** · Wer die 40 günstigen Paare richtig zählt und 40/64 falsch kürzt, verliert einmal einen halben Punkt.
 
-**Fehlende Leistung** · Wer Boot und Fisch je zwei Lose zuteilt und ihre Gleichverteilung voraussetzt, übersieht zwei mögliche Aufteilungen und verfehlt B. Die Unterscheidung zwischen Modell und Beobachtung und die Multiplikation entlang eines Pfades sind Vorwissen. Die Aufgabe belegt nur die drei Ziele zur Verteilung.
+**Fehlende Leistung** · Wer bei zwei verschiedenen Veränderungen nur eine Reihenfolge zählt, verfehlt A2. Wer Boot und Fisch je zwei Lose zuteilt und ihre Gleichverteilung voraussetzt, übersieht zwei mögliche Aufteilungen und verfehlt B. Die Unterscheidung zwischen Modell und Beobachtung und die Multiplikation entlang eines Pfades sind Vorwissen. Die Aufgabe belegt nur die drei Ziele zur Verteilung.
 
 ## daa79c05 · [Erwartungswert und Streuung beim Spielen](../../../assessments/mathematik/game-spread-20261218-v9/author-assessment.json)
 
@@ -56,7 +58,7 @@ Bestanden ab 17 von 20 Punkten.
 
 **Kleiner Fehler** · F nähert die Wurzel aus 2 mit 1,31 an. Der Fehler kostet auch bei Wiederholung nur einmal einen halben Punkt. Es bleiben 19,5.
 
-**Fehlende Leistung** · W rechnet mit dem Verschiebungssatz richtig, erklärt aber an keinem Spiel, was die Varianz mittelt. A2 fehlt. Eine in eigenen Worten erläuterte Rechnung genügt. J behauptet einen sicheren Gewinn in der nächsten Runde und verfehlt A3. Beide erhalten 16 Punkte.
+**Fehlende Leistung** · W rechnet mit dem Verschiebungssatz richtig, erklärt aber an keinem Spiel, was die Varianz mittelt. A2 fehlt. Eine in eigenen Worten erläuterte Rechnung genügt. J behauptet einen sicheren Gewinn in der nächsten Runde und verfehlt A3. Es genügt, dass die nächste Runde offen bleibt. Beide erhalten 16 Punkte.
 
 ## 46414402 · [Von Trefferfolgen zur Binomialformel](../../../assessments/mathematik/colour-patterns-20261218-v5/author-assessment.json)
 

@@ -71,6 +71,13 @@ public record FrontierGoal(
                                 studyGuidance, null, null);
         }
 
+        /** The same goal with other description texts, for example with its lesson. */
+        public FrontierGoal withDescriptions(String text, String englishText) {
+                return new FrontierGoal(id, title, text, type, nodeKind, semanticKind, reason, tags, resourceLinks,
+                                sourceRef, sourceLicense, sourceLicenseUrl, examData, examReadyForSelection,
+                                selectionGoalIds, studyGuidance, titleEn, englishText, preparationTarget);
+        }
+
         /** The same goal with its authored English title and description. */
         public FrontierGoal withEnglishText(String englishTitle, String englishDescription) {
                 return new FrontierGoal(id, title, description, type, nodeKind, semanticKind, reason, tags, resourceLinks,

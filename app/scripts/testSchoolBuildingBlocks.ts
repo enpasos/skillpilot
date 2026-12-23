@@ -21,6 +21,7 @@ const fixture = () => ({
   catalog: { landscapeId: 'math', goals: [goal('before'), goal('a', { requires: ['before'] }), goal('b', { requires: ['a'] }),
     exam('task', ['a', 'b']), exam('part', ['a'])] } as unknown as SkillLandscape,
   decks: [{ file: 'deck.de.json', cards: [{ id: 'card', front: 'Frage', originGoalIds: ['a'] }] }],
+  lessons: [{ goalId: 'a', de: 'Erklärung', en: 'Explanation' }, { goalId: 'b', de: 'Erklärung', en: 'Explanation' }],
   exercises: [{ goalId: 'a', de: { prompt: 'Übung' } }, { goalId: 'b', de: { prompt: 'Übung' } }],
   performances: { schemaVersion: 1 as const, landscapeId: 'math', assessments: { task: { shortKey: 'task', performances: [
     { id: 'p1', goalIds: ['a'], label: 'A', labelEn: 'A', steps: ['A'], partialPoints: 0 },
@@ -61,6 +62,7 @@ const changes: Record<string, (data: Data) => void> = {
   goal: data => { goalOf(data, 'a').description += ' Neu.' },
   task: data => { goalOf(data, 'task').description += ' Neu.' },
   card: data => { data.decks[0].cards[0].front = 'Andere Frage' },
+  lesson: data => { data.lessons[0].en = 'Another explanation' },
   exercise: data => { data.exercises[0].de.prompt = 'Andere Übung' },
   question: data => { data.course.blocks[0].question = 'Weshalb?' },
 }
@@ -84,7 +86,8 @@ assert.equal(evaluate(unrelated).awardedM9, true)
 // What is missing is named.
 const missing = (change: (data: Data) => void) => { const data = registered(); change(data); return evaluate(data) }
 assert.deepEqual(missing(data => { data.exercises.pop() }).missing, ['exercise'])
-assert.deepEqual(missing(data => { data.course.blocks[0].goalIds.push('planned') }).missing, ['goal', 'closingTask', 'exercise'])
+assert.deepEqual(missing(data => { data.lessons.pop() }).missing, ['lesson'])
+assert.deepEqual(missing(data => { data.course.blocks[0].goalIds.push('planned') }).missing, ['goal', 'closingTask', 'lesson', 'exercise'])
 assert.equal(missing(data => { data.course.blocks[0].taskId = 'part' }).taskId, null, 'a named task has to cover the block')
 for (const extra of [{ examData: { ...(exam('x', ['a', 'b']) as unknown as { examData: object }).examData, reviewStatus: 'draft' } },
   { extendedData: { applicabilityProjection: 'excluded' } }]) {

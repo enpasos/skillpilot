@@ -30,6 +30,7 @@ import { GoalCard } from '../components/GoalCard'
 import { MaterialSelectionPanel } from '../components/MaterialSelectionPanel'
 import { GoalExamPassHistory } from '../components/GoalExamPassHistory'
 import { GoalExerciseMaterial } from '../components/GoalExerciseMaterial'
+import { GoalLesson } from '../components/GoalLesson'
 import { UnitIntroduction } from '../components/UnitIntroduction'
 import { requestUnitIntroductionGate, unitIntroductionForSelection } from '../utils/unitIntroduction'
 import { clearUnitStudyIntent, readUnitStudyIntent, saveUnitStudyIntent, unitStudyIntentDecision } from '../utils/unitStudyIntent'
@@ -4377,6 +4378,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                         : 'Für den gewählten Abschnitt ist die Vorbereitung zu diesem Lernziel nicht mehr erforderlich. Du kannst es freiwillig weiterlernen.')}
                   </p>
                 ) : null}
+                {!currentGoalHasOpenIntroduction && !currentGoal.contains?.length && <GoalLesson goalId={currentGoal.id} language={localizedLanguage} />}
                 {goalExercise && !currentGoalHasOpenIntroduction && <GoalExerciseMaterial
                   key={currentGoal.id} exercise={goalExercise} language={localizedLanguage} />}
                 <GoalFirstPartyComicAction

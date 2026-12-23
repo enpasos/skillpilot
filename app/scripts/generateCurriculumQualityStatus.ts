@@ -956,6 +956,7 @@ const ARCHIVED_MATH_EXAM_SHA256: ReadonlyMap<string, string> = new Map([
   ['a8525adc-fad3-53f5-953f-213bd37b09e8', '3446fc891a82e6a5e0d0d47c00d29bf234947a30528ccd99949b4e3df0d0cf8f'],
   ['99e45593-8509-5f51-832e-39ed2a9c10d9', '5d0a32bcc5ebb047cf63a4cf5781e4ce7c6eeae9efaf1f323e7de4057390bca7'],
   ['c83dc2d1-f44f-5fae-86ce-280c68c3c55e', 'b69e4d15a19869556a3ac19a91d59b859943960a5fbc66f747caf1ef2f4b986b'],
+  ['4d6094ba-128d-52c8-933a-198557bd9652', '12c68c91160e63635a94b7addbc0ebc528a6186b16f5692919ad5aea0550f8ed'],
 ])
 const CANONICAL_GYM_PHYSICS_LANDSCAPE_ID = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const CANONICAL_GYM_PHYSICS_MOTIVATION_GOAL_ID = '5c44b9ba-9b05-4774-95d5-073230d3fc4f'
@@ -1239,7 +1240,7 @@ export const routeProfileDefinitions: RouteProfile[] = [
       // The harmonic series has its own LK task outside the historical practice folders.
       '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3',
       // Path B closes each block on winnings and success counts with its own assessment.
-      '4d6094ba-128d-52c8-933a-198557bd9652',
+      'a1bafddc-2969-5211-8e2a-58f497b47f14',
       'bb6ff941-f449-560d-a15e-a5e11d0d67ee',
       '0bec15f2-3120-57c7-bc57-b92127998c35',
       'da541e89-01bf-5d65-895d-c1bb86793e1f',

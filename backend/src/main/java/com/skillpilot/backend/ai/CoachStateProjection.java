@@ -9,12 +9,15 @@ import com.skillpilot.backend.api.SessionLanguage;
 import com.skillpilot.backend.api.StateMachineInfo;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
 import com.skillpilot.backend.landscape.ExamData;
+import com.skillpilot.backend.service.UnitLearningMaterialService;
 import java.net.URI;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -46,10 +49,22 @@ public final class CoachStateProjection {
     public enum ExamImages { LEADING_PATH, INLINE }
 
     private final String assetBase;
+    private final UnitLearningMaterialService materials;
 
+    @Autowired
     public CoachStateProjection(
-            @Value("${skillpilot.public-base-url:https://skillpilot.com}") String publicBaseUrl) {
+            @Value("${skillpilot.public-base-url:https://skillpilot.com}") String publicBaseUrl,
+            ObjectProvider<UnitLearningMaterialService> materials) {
+        this(publicBaseUrl, materials.getIfAvailable(UnitLearningMaterialService::empty));
+    }
+
+    public CoachStateProjection(String publicBaseUrl) {
+        this(publicBaseUrl, UnitLearningMaterialService.empty());
+    }
+
+    public CoachStateProjection(String publicBaseUrl, UnitLearningMaterialService materials) {
         this.assetBase = publicBaseUrl.replaceAll("/+$", "") + "/ai-assets";
+        this.materials = materials;
     }
 
     public UnifiedLearnerStateResponse project(UnifiedLearnerStateResponse state) {
@@ -196,7 +211,7 @@ public final class CoachStateProjection {
     private FrontierGoal prepareActiveGoal(FrontierGoal goal, String language, ExamImages images) {
         FrontierGoal rewritten = rewriteGoal(goal, language);
         if (rewritten == null || rewritten.examData() == null) {
-            return rewritten;
+            return withLesson(rewritten, language);
         }
         ExamData released = rewritten.examData();
         if (!isExamDataReadyForHardCheck(released)) {
@@ -207,6 +222,25 @@ public final class CoachStateProjection {
             released.setTaskContentEn(inlineExamTask(goal.examData().getTaskContentEn(), released.getTaskContentEn()));
         }
         return withExamData(rewritten, taskOnlyExamData(released, language));
+    }
+
+    /**
+     * The goal being taught carries its lesson after its description. The goals on offer do not,
+     * because the coach teaches one goal at a time.
+     */
+    private FrontierGoal withLesson(FrontierGoal goal, String language) {
+        var lesson = goal == null || "exam".equals(goal.nodeKind())
+                ? null : materials.goalLesson(goal.id()).orElse(null);
+        if (lesson == null) {
+            return goal;
+        }
+        return goal.withDescriptions(
+                taught(goal.description(), lesson.in(language)), taught(goal.descriptionEn(), lesson.en()));
+    }
+
+    private String taught(String description, String lesson) {
+        String text = normalizeMathDelimitersForChat(lesson);
+        return description == null || description.isBlank() ? text : description.stripTrailing() + "\n\n" + text;
     }
 
     private String inlineExamTask(String authored, String projected) {

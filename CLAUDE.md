@@ -51,11 +51,9 @@ to the Product Owner before changing the views without a Land.
 
 After the trial consolidate the variants of `S1.06` in path A, then follow B and the remaining
 arcs. The Product Owner authorised starting the next sprint once its predecessor's
-goals are evidenced on `main`. Before building each path present its one-page
-story with two or three real published Abitur problems. The Product Owner
-approved path A and its examples on 15 December 2026. Prepare new paths
-while awaiting approval and build their blocks only after it arrives.
-Keep separate deletion approval.
+goals are evidenced on `main`. Before building each path write its one-page
+story with two or three real published Abitur problems. Since 22 December
+2026 a path needs no approval. Keep separate deletion approval.
 Follow the independent review, automated checks of every offering, chat and
 adult trial rules in [AGENTS.md](AGENTS.md). Keep [unit findings](docs/dev/merkliste.md)
 with their blocks.
@@ -66,7 +64,7 @@ procedure. Claude leads the work and may delegate to Codex. The procedure is
 Claude's [working plan](docs/dev/m9-mathematik-physik.md): a trial run on the
 five Path B blocks, then upper secondary up to GK, the LK core, lower
 secondary and the extensions. The lessons are the largest gap. A lesson with
-a worked example stands beside the exercise in
+a worked example stands beside the exercises in
 `curricula/DE/Gymnasium/materials/`, never in the goal description, because a
 changed description needs new M7 reviews. Bundle whole folders or half-years
 in one pull request and keep one reading, one approval and the chat record
@@ -74,8 +72,23 @@ per block. One continuous walk per half-year, with a pause in every block,
 serves criterion 4. The state per block is computed in
 `docs/qa-ci/status/school-building-block-quality-status.json`
 (`npm --prefix app run report:building-block-quality`), the evidence lies in
-`curricula/DE/Gymnasium/quality/building-blocks/`. The Product Owner still
-approves each path before it is built, and deletions separately.
+`curricula/DE/Gymnasium/quality/building-blocks/`.
+
+The same day the Product Owner decided that he approves no paths or stories
+in this work. He looks at samples of what is built, so every delivery ends
+with links he can open. This replaces the path approval of 15 December 2026.
+Deletions still need his approval of a concrete list. He set no usage limit
+and asked for efficient work.
+
+Lessons are built: `goalLessons` in `curricula/unit-learning-materials.json`
+names the files (`materials/<subject>/lessons/`), each lesson with `de` and
+`en`. The coach gets the lesson appended to the description of the goal being
+taught (`CoachStateProjection`), never for goals on offer or an assessment.
+The Cockpit loads it when a goal is opened (`/api/ui/goal-lessons/{goalId}`),
+so lessons never enter the application bundle. A changed lesson changes the
+digest of its block.
+`npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
+`app/` writes the packets for an independent reader.
 
 **M8 for the map, M9 for the learning (Product Owner, 17 December 2026).**
 M0 to M7 check the parts of a subject, M8 and M9 the whole. M8 is awarded to

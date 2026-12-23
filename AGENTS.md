@@ -8,7 +8,7 @@ procedure. Claude leads the work and may delegate to Codex. The procedure is
 Claude's [working plan](docs/dev/m9-mathematik-physik.md): a trial run on the
 five Path B blocks, then upper secondary up to GK, the LK core, lower
 secondary and the extensions. The lessons are the largest gap. A lesson with
-a worked example stands beside the exercise in
+a worked example stands beside the exercises in
 `curricula/DE/Gymnasium/materials/`, never in the goal description, because a
 changed description needs new M7 reviews. Bundle whole folders or half-years
 in one pull request and keep one reading, one approval and the chat record
@@ -16,8 +16,23 @@ per block. One continuous walk per half-year, with a pause in every block,
 serves criterion 4. The state per block is computed in
 `docs/qa-ci/status/school-building-block-quality-status.json`
 (`npm --prefix app run report:building-block-quality`), the evidence lies in
-`curricula/DE/Gymnasium/quality/building-blocks/`. The Product Owner still
-approves each path before it is built, and deletions separately.
+`curricula/DE/Gymnasium/quality/building-blocks/`.
+
+The same day the Product Owner decided that he approves no paths or stories
+in this work. He looks at samples of what is built, so every delivery ends
+with links he can open. This replaces the path approval of 15 December 2026.
+Deletions still need his approval of a concrete list. He set no usage limit
+and asked for efficient work.
+
+Lessons are built: `goalLessons` in `curricula/unit-learning-materials.json`
+names the files (`materials/<subject>/lessons/`), each lesson with `de` and
+`en`. The coach gets the lesson appended to the description of the goal being
+taught (`CoachStateProjection`), never for goals on offer or an assessment.
+The Cockpit loads it when a goal is opened (`/api/ui/goal-lessons/{goalId}`),
+so lessons never enter the application bundle. A changed lesson changes the
+digest of its block.
+`npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
+`app/` writes the packets for an independent reader.
 
 ## Product decision of 17 December 2026 · M8 for the map, M9 for the learning
 
@@ -185,10 +200,9 @@ For this work the Product Owner has authorised agents to derive and start the
 next sprint as soon as the current goals are evidenced on `main`. Record the
 date in the schedule. Verify the fresh main CI separately for delivery.
 The Product Owner approved path A and its three exams on 15 December 2026.
-For each new path, present its one-page story with two or three published
-Abitur problems actually set. Prepare while awaiting the Product Owner's
-approval. Build its blocks only after approval. This supersedes the earlier
-standing approval for paths. Sprint starts and deletions remain separate.
+For each new path, write its one-page story with two or three published
+Abitur problems actually set. Since 22 December 2026 it needs no approval.
+Sprint starts and deletions remain separate.
 Design a new unguided problem combining ideas. An
 independent reviewer follows the path and solves it using only what was
 taught. Check indispensable performances, fair alternatives and small errors.

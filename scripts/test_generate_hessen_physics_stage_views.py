@@ -77,18 +77,22 @@ class CircuitSourceGraphTest(unittest.TestCase):
         self.assertTrue(physics)
         harmonic = "2f4b2db0-c4e6-5229-bc51-6b6f189b21e3"
         math_config = generator.ROOT / "app/scripts/config/math-course-prerequisite-replay-20261217.json"
-        path_b = [row["goalId"] for row in json.loads(math_config.read_text())["pathB"]["assessments"]]
+        math_replay = json.loads(math_config.read_text())
+        # A revised edition stands where path B released its task. The former one moved to the end of the archive.
+        editions = {row["former"]: row["current"] for layer in math_replay["assessmentEditions"] for row in layer["editions"]}
+        path_b = [editions.get(row["goalId"], row["goalId"]) for row in math_replay["pathB"]["assessments"]]
         self.assertTrue(path_b)
         additions = {"bf980fff-b62b-4ea4-a20d-31681a7ad785": physics,
                      "c01b1ce9-a667-4a46-b251-ec33ae602b15": [harmonic, *path_b]}
         q3 = "f24096c6-6ca0-5c15-a2f5-7bdaec789a8d"
         archive = "72c22362-17b9-5b6a-804e-286819e380ef"
         replacements = list(Q3_ASSESSMENT_EDITIONS.values())
-        appended = [*physics, harmonic, *path_b, *replacements]
+        archived = [*Q3_ASSESSMENT_EDITIONS, *editions]
+        appended = [*physics, harmonic, *path_b, *replacements, *editions]
         live = generator.GOALS.copy()
         # These two appended atoms replace Q3 entries in place. Neither belongs at the subject root.
         self.assertEqual(len(replacements), 2)
-        self.assertEqual(live[archive]["contains"][-2:], list(Q3_ASSESSMENT_EDITIONS))
+        self.assertEqual(live[archive]["contains"][-len(archived):], archived)
         for old, new in Q3_ASSESSMENT_EDITIONS.items():
             self.assertNotIn(old, live[q3]["contains"])
             self.assertIn(new, live[q3]["contains"])
@@ -99,14 +103,14 @@ class CircuitSourceGraphTest(unittest.TestCase):
             for task in tasks:
                 self.assertEqual(generator.prerequisites(task), CIRCUITS.current_requires(task))
         self.assertEqual(CIRCUITS.math_requires(harmonic), CIRCUITS.current_requires(harmonic))
-        for task in [*physics, *path_b, *replacements]:
+        for task in [*physics, *path_b, *replacements, *editions]:
             with self.assertRaises(KeyError):
                 CIRCUITS.math_requires(task)
         with self.assertRaisesRegex(RuntimeError, "interrupted"):
             with CIRCUITS.source_graph(generator.GOALS, generator.prerequisites):
                 for goals in (generator.GOALS, CIRCUITS.goals, CIRCUITS.previous):
                     self.assertEqual(live.keys() - goals.keys(), set(appended))
-                    self.assertEqual(goals[archive]["contains"], live[archive]["contains"][:-2])
+                    self.assertEqual(goals[archive]["contains"], live[archive]["contains"][:-len(archived)])
                     self.assertEqual([Q3_ASSESSMENT_EDITIONS.get(key, key) for key in goals[q3]["contains"]],
                                      live[q3]["contains"])
                     for root, tasks in additions.items():

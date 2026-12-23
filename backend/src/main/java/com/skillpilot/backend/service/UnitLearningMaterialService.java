@@ -20,7 +20,7 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/** Unit introductions, activity references and exercise prompts shared by the map and the coach. */
+/** Unit introductions, activity references, exercise prompts and lessons shared by the map and the coach. */
 public final class UnitLearningMaterialService {
     private record Key(String landscape, String view, String node) {}
     public record AssessmentBinding(String landscapeId, String viewId, String compositionNodeId,
@@ -97,6 +97,7 @@ public final class UnitLearningMaterialService {
     private record GoalKey(String landscape, String goal) {}
     private record UnitExercises(String landscape, Map<String, Exercise> exercises) {}
     private final Map<GoalKey, Exercise> goalExercises;
+    private final Map<String, Lesson> goalLessons;
     private final Map<Key, Material> materials;
     private final Map<String, String> reviewedPlanningReleases;
 
@@ -104,7 +105,9 @@ public final class UnitLearningMaterialService {
     private final Map<Key, Material> placed;
 
     private UnitLearningMaterialService(Map<Key, Material> materials, Map<Key, Material> placed,
-            Map<String, String> reviewedPlanningReleases, Map<GoalKey, Exercise> goalExercises) {
+            Map<String, String> reviewedPlanningReleases, Map<GoalKey, Exercise> goalExercises,
+            Map<String, Lesson> goalLessons) {
+        this.goalLessons = Map.copyOf(goalLessons);
         this.goalExercises = Map.copyOf(goalExercises);
         this.materials = Map.copyOf(materials);
         this.placed = Map.copyOf(placed);
@@ -112,7 +115,7 @@ public final class UnitLearningMaterialService {
     }
 
     public static UnitLearningMaterialService empty() {
-        return new UnitLearningMaterialService(Map.of(), Map.of(), Map.of(), Map.of());
+        return new UnitLearningMaterialService(Map.of(), Map.of(), Map.of(), Map.of(), Map.of());
     }
 
     public static UnitLearningMaterialService fromRepository(Path directory, ObjectMapper mapper) throws IOException {
@@ -177,6 +180,7 @@ public final class UnitLearningMaterialService {
             }
         }
         Map<GoalKey, Exercise> shared = new HashMap<>();
+        Map<String, Lesson> lessons = new HashMap<>();
         Map<String, String> reviewed = new HashMap<>();
         Path catalog = directory.resolve("unit-learning-materials.json");
         if (Files.isRegularFile(catalog)) {
@@ -202,6 +206,11 @@ public final class UnitLearningMaterialService {
                     }
                 }
             }
+            if (inventory.has("goalLessons")) {
+                for (Path file : materialPaths(directory, inventory.required("goalLessons"), catalog)) {
+                    readLessons(mapper.readTree(file.toFile()), file, lessons);
+                }
+            }
             var releases = inventory.path("reviewedPlanningReleases");
             if (releases.isObject()) releases.fields().forEachRemaining(entry -> {
                 if (entry.getValue().isTextual()) reviewed.put(entry.getKey(), entry.getValue().asText());
@@ -214,7 +223,34 @@ public final class UnitLearningMaterialService {
                 throw new IOException("Overlapping merged material at " + key);
             }
         }
-        return new UnitLearningMaterialService(materials, placed, reviewed, shared);
+        return new UnitLearningMaterialService(materials, placed, reviewed, shared, lessons);
+    }
+
+    /** The explanation of one learning goal with its worked example, in both languages. */
+    public record Lesson(String de, String en) {
+        public String in(String language) {
+            return "en".equalsIgnoreCase(language) ? en : de;
+        }
+    }
+
+    /** A lesson belongs to its goal wherever the goal is taught. It never changes the goal or its assessment. */
+    private static void readLessons(JsonNode data, Path file, Map<String, Lesson> lessons) throws IOException {
+        JsonNode entries = data.path("lessons");
+        if (data.size() != 3 || !data.path("schemaVersion").isIntegralNumber() || data.path("schemaVersion").intValue() != 1
+                || !entries.isArray() || entries.isEmpty()) {
+            throw new IOException("Invalid goal lesson file " + file);
+        }
+        requiredText(data, "landscapeId", file);
+        for (JsonNode entry : entries) {
+            String goal = requiredText(entry, "goalId", file);
+            if (lessons.putIfAbsent(goal, new Lesson(requiredText(entry, "de", file), requiredText(entry, "en", file))) != null) {
+                throw new IOException("Duplicate goal lesson for " + goal);
+            }
+        }
+    }
+
+    public Optional<Lesson> goalLesson(String goalId) {
+        return goalId == null ? Optional.empty() : Optional.ofNullable(goalLessons.get(goalId));
     }
 
     /** References select exercises from already loaded units, never additional files or unit policies. */
@@ -413,7 +449,7 @@ public final class UnitLearningMaterialService {
 
     private static String requiredText(JsonNode entry, String field, Path file) {
         String value = entry.path(field).textValue();
-        if (value == null || value.isBlank()) throw new IllegalArgumentException("Missing exercise " + field + " in " + file);
+        if (value == null || value.isBlank()) throw new IllegalArgumentException("Missing " + field + " in " + file);
         return value;
     }
 

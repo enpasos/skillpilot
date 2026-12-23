@@ -135,6 +135,7 @@ try {
       if (url.pathname === `/api/ui/updates/${learner}`) return route.abort('internetdisconnected')
       const allowed = url.pathname === learnerPath || url.pathname.startsWith(`${learnerPath}/`)
         || ['/api/ui/landscapes', '/api/ui/curriculum-catalog'].includes(url.pathname)
+        || (request.method() === 'GET' && url.pathname.startsWith('/api/ui/goal-lessons/'))
       assert.ok(allowed, `Unexpected API target: ${url.pathname}`)
       if (request.method() === 'GET' && url.pathname === `${learnerPath}/state`) {
         if (abortState) return route.abort('internetdisconnected')

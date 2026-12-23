@@ -67,6 +67,7 @@ V2_ASSESSMENT_SOURCES = (
     "data/assessment-sources/harbour-raffle-20261218-v5/author-assessment.json",
     "data/assessment-sources/late-packets-20261218-v7/author-assessment.json",
     "data/assessment-sources/seedling-trays-20261218-v7/author-assessment.json",
+    "data/assessment-sources/harbour-raffle-20261222-v6/author-assessment.json",
 )
 PUBLICATION_EXTREMUM_SUCCESSIONS = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/math-extremum-p1-AM/successions.actual.json"

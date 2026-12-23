@@ -579,6 +579,8 @@ try {
     await context.route('**/*', async route => {
       const request = route.request(), url = new URL(request.url()), path = url.pathname
       const json = (body: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+      // Most goals have no lesson; reading that is no write.
+      if (request.method() === 'GET' && path.startsWith('/api/ui/goal-lessons/')) return route.fulfill({ status: 204 })
       if (url.origin !== origin) return route.abort()
       if (path.includes('de_gymnasium_physics_flashcards_mechanics_ephase.')) {
         if (checkLayout || viewFile || deckDuringSearch) await delayedDeck
