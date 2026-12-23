@@ -4274,8 +4274,10 @@ const physicsCourse = readJson<{
   practice: Array<{ profiles: string[]; taskIds: string[] }>
 }>('scripts/config/canonical-course-physik.json')
 const courseLevels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX' }
-const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, level }) =>
-  taskId && COURSE_ASSESSMENT_IDS.has(taskId) ? [{ taskId, level }] : [])
+// A task that a new edition has replaced stays with its block as an exercise.
+const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, practiceIds, level }) =>
+  [...(taskId ? [taskId] : []), ...(practiceIds ?? [])]
+    .filter(id => COURSE_ASSESSMENT_IDS.has(id)).map(id => ({ taskId: id, level })))
 assert.equal(addedCourseTasks.length, COURSE_ASSESSMENT_IDS.size)
 assert.deepEqual(new Set(addedCourseTasks.map(row => row.taskId)), COURSE_ASSESSMENT_IDS)
 const livePhysicsProfiles = new Set<string>()

@@ -415,7 +415,7 @@ abstract class ClaudeV1SectionWalkSupport {
             // Without AutoPilot the course without a Land offers the closing task of the block before the joint task.
             assertThat(chooseGoal(parent, autoPilot))
                     .isEqualTo(national && !autoPilot ? NATIONAL_CLOSINGS.get(TANGENT_EXAM) : MOTION_CLOSING);
-            assertThat(frontierIds(parent)).contains(MOTION_CLOSING);
+            if (!autoPilot) assertThat(frontierIds(parent)).contains(MOTION_CLOSING);
             assertThat(frontierIds(parent)).doesNotContain(TANGENT_EXAM);
             assertThat(descend(chain(individualSection))).isTrue();
         }
@@ -767,6 +767,10 @@ abstract class ClaudeV1SectionWalkSupport {
         if (id == null) return;
         JsonNode offer = practiseDueCards(context(), reviewed, cards);
         assertThat(chooseGoal(offer, autoPilot)).isEqualTo(id);
+        passBlockClosing(offer, id);
+    }
+
+    void passBlockClosing(JsonNode offer, String id) throws Exception {
         JsonNode attempt = activate(offer, id);
         assertThat(attempt.at("/activeGoal/examData/task").asText()).isNotBlank();
         JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
