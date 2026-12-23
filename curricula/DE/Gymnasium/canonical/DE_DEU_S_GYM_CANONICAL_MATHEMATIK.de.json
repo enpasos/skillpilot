@@ -3774,7 +3774,11 @@
         "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
         "95f88974-598e-5f34-a041-ad76b956462c",
         "bcd7746f-01b5-568a-8dc5-cf36db5d83a5",
-        "8dbb25ed-1d13-5751-a78c-0ced07778ba7"
+        "8dbb25ed-1d13-5751-a78c-0ced07778ba7",
+        "d5332cb8-5273-5a85-b0ae-e3ba3cf9a639",
+        "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+        "fcb5b090-acf6-516a-8aab-c9851bdca872",
+        "6f9236ee-4a91-53f5-9a2e-ae543d8143e4"
       ],
       "requires": [],
       "applicability": {
@@ -103691,6 +103695,484 @@
         "solutionContent": "**A.** Im selben Fenster trage ich $H$ gegen $t$ auf und ändere nur $s$, etwa durch Ersetzen der Zahl im Term. Die Höhe bei $5{,}9$ wächst von $0$ auf $0{,}03$, bei $6$ von $0{,}01$ auf $0{,}04$. Der zweite Graph liegt überall um $0{,}2^2-0{,}1^2=0{,}03$ höher. Sein höchster Punkt bleibt bei Sekunde sechs, weil dort das abgezogene Quadrat null ist. Positiv ist der Steuerwert, wenn der zeitliche Abstand von sechs kleiner als $s$ ist. An den beiden Grenzen ist das Quadrat des Abstands gleich $s^2$. Der Ton läuft von $6-s$ bis $6+s$, ausschließlich der Grenzen, also $2s$ Sekunden lang. Die Aufführung braucht $s=0{,}03$.\n\n**B.** Der Ton beginnt bei $5{,}98$ Sekunden und endet bei $6{,}02$ Sekunden. Dazwischen ist jeder Zeitpunkt von Sekunde sechs weniger als $0{,}02$ Sekunden entfernt, das abgezogene Quadrat ist also kleiner als $0{,}02^2$ und der Steuerwert positiv. Genau an den beiden Grenzen ist der Steuerwert null, der Ton ist dort aus. Der höchste Steuerwert ist $0{,}0004$ bei Sekunde sechs, weil dort nichts vom Quadrat $0{,}02^2$ abgezogen wird.\n\nProtokoll: Ich tippe `0.02^2-(x-6)^2` ein, mit Klammern um die Differenz und $x$ für die Zeit. Eine Nullstellensuche läuft von $5{,}97$ bis $5{,}99$, eine zweite von $6{,}01$ bis $6{,}03$. Eine Suche nach dem Maximum läuft von $5{,}97$ bis $6{,}03$. Ebenso möglich ist eine Tabelle von $5{,}97$ bis einschließlich $6{,}03$ in Schritten von $0{,}01$. In ihr lese ich die Zeilen mit dem Steuerwert null und die Zeile mit dem größten Steuerwert ab. Zeiten erscheinen mit zwei, Steuerwerte mit vier Nachkommastellen. Als Kontrolle steht bei $6{,}00$ der Wert $0{,}0004$. Beide Schaltzeiten liegen weniger als $0{,}05$ Sekunden von sechs entfernt. Deshalb landen ihre Marken in der Spalte um sechs, und beide Zeiten runden auf $6{,}0$. Die feinere Anzeige hält sie auseinander.\n\n**C.** Gleiche Pegel verlangen $1+5t=4-2t$, also $7t=3$ und $t=3/7$ Sekunden. Zur Gegenprobe zeichne ich beide Pegel und suche ihren Schnitt im Bereich von $0{,}4$ bis $0{,}5$. Die Anzeige nennt etwa $0{,}4286$. Die Tabellenzeilen zeigen bei $0{,}4$ noch einen Rückstand von $0{,}2$, bei $0{,}5$ schon einen Vorsprung von $0{,}5$. Die Geraden schneiden sich dazwischen. Die Suche vergleicht nur die festen Tabellenzeiten. Der genaue Zeitpunkt ist keine dieser Zeilen. Der Eintrag ist um $3/7-0{,}4=1/35$ Sekunden zu früh.",
         "taskContentEn": "**A · Choosing a setting.** A sound plays while the control value $H(t)=s^2-(t-6)^2$ is positive. Time $t$ runs from $0$ to $12$ seconds. The adjustable number $s$ is positive and less than one. Set $s=0.1$ and then $s=0.2$ for a trial or use these outputs. At $t=5.9$ and $t=6$ the first run gives $0$ and $0.01$ and the second gives $0.03$ and $0.04$. Describe how you generate and compare the graphs. Use both runs to document what changes in the graph and what stays at the same position. For a performance the sound must last exactly $0.06$ seconds. Find and justify the required setting.\n\n**B · The archive.** A separate run uses $s=0.02$. The picture shows a single mark on the time axis. The list shows $6.0$ seconds twice. Labels are rounded to tenths. The picture allocates one horizontal column per tenth of a second, centred on its labelled time. A higher-precision extract gives control values $-0.0005$, $0$, $0.0004$, $0$, $-0.0005$ at times $5.97$, $5.98$, $6.00$, $6.02$, $6.03$ respectively. When does the sound start and when does it stop, and can you hear it exactly at those two times? What is the highest control value and when does it occur? Use the formula to justify both answers.\n\nWrite a short record that lets someone else find the two switching times and the highest point and see the switching times apart. Give the entry exactly as you type it and, for each input you are looking for, the tool operation with its interval. If you prefer to use a table, give its bounds, step size and the rule by which you read the rows. Also state how many decimal places are displayed and give a check value between the switching times. Use the numbers to explain the single mark and the two identical time labels.\n\n**C · A separate sound check.** From zero to one second two signals have levels $U(t)=1+5t$ and $V(t)=4-2t$ in the same unit. A technician wants the time when the levels are equal. A table with time step $0.1$ reports that of all the rows, the difference between the levels is closest to zero at $t=0.4$. The technician records $0.4$ as the exact time. Check the entry with your own calculation. For a digital cross-check, name the tool operation and the interval you would set. Compare your calculation with this extract as well: at $t=0.4$ the levels are $3.0$ and $3.2$, and at $t=0.5$ they are $3.5$ and $3.0$. Explain the cause of the discrepancy and quantify it in seconds.",
         "solutionContentEn": "**A.** I plot $H$ against $t$ in the same window and change only $s$, for example by replacing the number in the expression. At $5.9$ the height rises from $0$ to $0.03$, and at $6$ from $0.01$ to $0.04$. The entire second graph is higher by $0.2^2-0.1^2=0.03$. Its highest point is still at six seconds, where the subtracted square is zero. The control value is positive when the time is less than $s$ away from six. At the two boundaries the squared distance equals $s^2$. The sound plays between $6-s$ and $6+s$, excluding the ends, for a duration of $2s$ seconds. The performance needs $s=0.03$.\n\n**B.** The sound starts at $5.98$ seconds and stops at $6.02$ seconds. Every time in between is less than $0.02$ seconds from six, so the subtracted square is less than $0.02^2$ and the control value is positive. Exactly at the two ends the control value is zero, so the sound is off there. The highest control value is $0.0004$ at six seconds, where nothing is subtracted from $0.02^2$.\n\nRecord: I type `0.02^2-(x-6)^2`, with brackets around the difference and $x$ for the time. One zero search runs from $5.97$ to $5.99$ and another from $6.01$ to $6.03$. A maximum search runs from $5.97$ to $6.03$. A table from $5.97$ to $6.03$ inclusive in steps of $0.01$ works as well. In it I read off the rows with control value zero and the row with the largest control value. Times are displayed to two decimal places and control values to four. At $6.00$ the check value is $0.0004$. Both switching times are less than $0.05$ seconds from six. Their marks therefore fall in the column centred on six, and both times round to $6.0$. The finer display keeps them apart.\n\n**C.** Equal levels require $1+5t=4-2t$, giving $7t=3$ and $t=3/7$ seconds. As a cross-check I plot both levels and search for their intersection between $0.4$ and $0.5$. The display gives about $0.4286$. The table shows the first signal trailing by $0.2$ at $0.4$ and leading by $0.5$ at $0.5$. The lines cross in between. The search compares only the listed times. The exact time is not a row in the table. The entry is early by $3/7-0.4=1/35$ seconds."
+      },
+      "phase": "E"
+    },
+    {
+      "id": "d5332cb8-5273-5a85-b0ae-e3ba3cf9a639",
+      "shortKey": "assess_plotter_archive",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du rekonstruierst Einstellungen eines Plotters und prüfst, welche Aussagen über ganze Polynomgraphen seine Aufzeichnungen tragen.",
+      "descriptionEn": "You recover plotter settings and decide which conclusions its records support about entire polynomial graphs.",
+      "requires": [
+        "0b47fec8-33ec-5f29-8d3e-64941a7c8ac5",
+        "283ec44e-747c-55e3-9a61-4a4cc70ebfab",
+        "6a4716bd-8038-46bb-b647-0db4a254fee7",
+        "fbcb4ad3-786d-5365-94ba-b105660694a5"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K4.2",
+          "K5.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "E",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_PLOTTER_ARCHIVE"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/plotter-archive-20261223-v1/author-assessment.json",
+      "title": "Vier Blätter aus dem Plotterarchiv",
+      "titleEn": "Four sheets from a plotter archive",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "15ce2a7e-a5dc-44f7-8a5e-6d04dd81db12",
+          "1ce8af38-082a-477b-af48-b924c92761bf",
+          "0b47fec8-33ec-5f29-8d3e-64941a7c8ac5",
+          "283ec44e-747c-55e3-9a61-4a4cc70ebfab",
+          "6a4716bd-8038-46bb-b647-0db4a254fee7",
+          "fbcb4ad3-786d-5365-94ba-b105660694a5"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Den Term in einzelne Potenzen auflösen und $k=13$ als einzige Einstellung durch den Gradwechsel und die Vorzeichen der Enden in allen Fällen begründen. Detail: Die Höhe $17$ an der senkrechten Achse angeben. Für alle Schritte gilt: Ein nachvollziehbar belegter Kern zählt $2{,}5$ Punkte, das erfragte Detail weitere $0{,}5$. Ohne den Kern gibt es für den Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Bei belegtem Kern bleiben auch mit kleinen Rechen-, Schreib- oder Einheitenfehlern mindestens $2{,}5$ Punkte. Folgefehler zählen nur dort, wo sie entstehen. Diese Fehlerregel hat Vorrang.",
+              "descriptionEn": "Essential: Expand into powers and justify $k=13$ as the only setting by the change of degree and the end signs in all cases. Detail: Give the vertical intercept height $17$. In every step award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the requested detail. Award zero for the step if the essential reasoning is absent. Accept other correct methods and equivalent evidence anywhere in the response. A demonstrated core retains at least $2.5$ marks even with minor arithmetic, notation or unit slips. Count a carried error only where it arose. This slip rule takes precedence."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Nord aus den zusätzlichen Achsentreffern und beiden Enden identifizieren. Die Dominanz durch einen verschwindenden relativen Beitrag oder einen gleichwertigen Größenvergleich erklären. Detail: Beide Grenzaussagen in Limes-Schreibweise festhalten.",
+              "descriptionEn": "Essential: Identify North from the additional intercepts and both ends. Explain dominance by a vanishing relative contribution or an equivalent bound. Detail: Record both end statements in limit notation."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Die Grenzen aus Enden, Kreuzungen und Richtungswechseln korrekt zusammenführen und die Unbestimmtheit des Grades mit zwei passenden verschieden hohen Graden und zugehörigen Termen belegen. „Gleiche Enden bestimmen den genauen Grad“ verfehlt den Kern. Detail: An beiden Termen auch Skalierung und Richtungswechsel ausdrücklich prüfen.",
+              "descriptionEn": "Essential: Combine the bounds from ends, crossings and turns and establish nonuniqueness with two suitable expressions of different degrees. Claiming that matching ends determine the exact degree misses the essential reasoning. Detail: Explicitly check the scale and the turns for both expressions."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Die Übereinstimmung an den Stützstellen nachweisen und den unzulässigen Schluss auf gleiche Enden durch die verschiedenen führenden Terme korrigieren. Detail: Eine tatsächlich unterscheidende weitere Eingabe angeben.",
+              "descriptionEn": "Essential: Establish agreement at the sample inputs and correct the inference of matching ends using the different leading terms. Detail: Give a further input that actually distinguishes the candidates."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/plotter-archive-20261223-v1/author-assessment.json",
+        "taskContent": "**A.** Auf einem Einstellblatt steht $p_k(x)=(k-13)x^8+(4x^2-11)x^3+17$. Der Stift soll links unbegrenzt tief und rechts unbegrenzt hoch laufen. Ermittle alle passenden reellen Einstellungen $k$. Schreibe die Vorschrift als Summe von Potenzen und begründe deine Entscheidung auch für die ausgeschlossenen Einstellungen. Auf welcher Höhe trifft der Stift die senkrechte Achse?\n\n**B.** Zwei der gespeicherten Graphen gehen durch den Ursprung. Auf Blatt Nord geht der Graph auf beiden Seiten unbegrenzt nach unten und trifft die waagerechte Achse auch außerhalb des Ursprungs. Auf Blatt Süd geht er auf beiden Seiten unbegrenzt nach oben und trifft die Achse sonst nirgends. Welches Blatt kann zu $q(x)=22x^2-x^6/11$ gehören? Belege beide Merkmale am Term. Begründe durch einen Größenvergleich, warum das Endverhalten dauerhaft gilt, und schreibe beide Grenzaussagen in Limes-Schreibweise.\n\n**C.** Für ein anderes Blatt sind beide Enden sicher als unbegrenzt steigend dokumentiert. Vier verschiedene Achsenkreuzungen liegen bei $-6,-2,3,7$. Dazwischen wechselt der Graph mindestens dreimal zwischen Steigen und Fallen. Die Höhe bei null ist $126$. Welcher kleinste Grad passt? Was folgt aus den Enden allein? Begründe jede Schranke und gib zwei Terme verschiedenen Grades an, die sämtliche Angaben erfüllen. Prüfe an beiden Termen auch die vorgegebene Höhe und die Richtungswechsel.\n\n**D.** Beim Digitalisieren speichert das Archiv für eine Kurve nur die Höhen bei $-8,0,8$. Zu prüfen sind $s(x)=x^2$ und $t(x)=x^2+x(x^2-64)/10000$. Im Bericht steht: „Alle drei Höhen passen zu beiden. Der kleine Zusatz darf deshalb für die Endrichtungen entfallen.“ Prüfe die Messbehauptung und die Folgerung getrennt. Korrigiere den Archivvermerk und nenne eine weitere Eingabe, die die Terme unterscheidet.\n\nJeder Teil zählt $3$ Punkte. Zum Bestehen brauchst du $10$ von $12$ Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben.",
+        "solutionContent": "**A.** Ausmultipliziert ergibt sich $(k-13)x^8+4x^5-11x^3+17$. Bei $k>13$ gehen beide Enden nach oben, bei $k<13$ beide nach unten, denn die höchste Potenz ist gerade. Nur $k=13$ entfernt sie. Dann führt $4x^5$, links negativ und rechts positiv mit unbegrenzt wachsendem Betrag. Bei null ist die Höhe $17$.\n\n**B.** Es passt Nord. Die Form $x^2(22-x^4/11)$ liefert außer null weitere Nullstellen, denn $x^4=242$ hat eine positive und eine negative Lösung, nämlich $\\pm\\sqrt{\\sqrt{242}}$. Für $x\\ne0$ gilt $q(x)=-(x^6/11)(1-242/x^4)$. Der Quotient $242/x^4$ wird auf beiden Seiten beliebig klein, die Klammer nähert sich $1$. Der negative führende Term wächst im Betrag unbegrenzt. Also $\\lim_{x\\to-\\infty}q(x)=\\lim_{x\\to+\\infty}q(x)=-\\infty$.\n\n**C.** Die Enden erzwingen geraden Grad und positiven führenden Koeffizienten. Vier verschiedene Nullstellen brauchen mindestens vier Grade. Drei Richtungswechsel brauchen ebenfalls mindestens Grad $4$. Die Schranken werden nicht addiert. Ein passender Term ist $u(x)=(x+6)(x+2)(x-3)(x-7)/2$, denn bei null ergibt das $252/2=126$. Der Term $v(x)=(1+x^2)u(x)$ hat Grad $6$ und bei null denselben Wert. Er behält alle Kreuzungen und Endrichtungen. Zwischen zwei aufeinanderfolgenden Kreuzungen läuft jeder Graph von null auf eine Seite der Achse und wieder zu null, kehrt also jeweils mindestens einmal um. Der genaue Grad bleibt offen.\n\n**D.** Der Zusatz verschwindet an allen drei gespeicherten Stellen. Beide Listen sind $64,0,64$. Bei $s$ steigen beide Enden. Bei $t$ führt nach Ausmultiplizieren $x^3/10000$, also liegt das linke Ende unten und das rechte oben. Der Archivvermerk muss die Zuordnung offenlassen. Beispielsweise unterscheiden sich bei $x=4$ die Höhen um $4(16-64)/10000=-192/10000$, wenn man $t-s$ bildet.",
+        "taskContentEn": "**A.** A settings sheet reads $p_k(x)=(k-13)x^8+(4x^2-11)x^3+17$. The pen must run unboundedly low on the left and high on the right. Find all suitable real settings $k$. Write the rule as a sum of powers and justify your decision for the rejected settings as well. At what height does the pen meet the vertical axis?\n\n**B.** Two of the recorded graphs pass through the origin. On sheet North the graph goes down without bound on both sides and also meets the horizontal axis away from the origin. On sheet South it goes up without bound on both sides and never meets the axis again. Which sheet fits $q(x)=22x^2-x^6/11$? Establish both features from the expression. Use a comparison of sizes to explain why the end behavior persists and state both limits in limit notation.\n\n**C.** On another sheet both ends are known to rise without bound. Four distinct axis crossings occur at $-6,-2,3,7$. Between them the graph turns at least three times between rising and falling. Its height at zero is $126$. What is the least possible degree? What follows from the ends alone? Justify each bound and give two expressions of different degrees meeting all the conditions. For both expressions check the stated height and the turns.\n\n**D.** When a curve is digitised, the archive stores only the heights at $-8,0,8$. The candidates are $s(x)=x^2$ and $t(x)=x^2+x(x^2-64)/10000$. A report says: “All three heights fit both. The small correction can therefore be dropped when finding the end directions.” Test the claim about the readings and the inference separately. Correct the archive note and give another input that distinguishes the expressions.\n\nEach part is worth $3$ marks. You need $10$ out of $12$ to pass. Give reasons for your answers. You may submit everything as text.",
+        "solutionContentEn": "**A.** Expanding gives $(k-13)x^8+4x^5-11x^3+17$. For $k>13$ both ends go up, for $k<13$ both go down since the highest power is even. Only $k=13$ removes it. Then $4x^5$ leads, negative on the left and positive on the right with unbounded magnitude. The height at zero is $17$.\n\n**B.** North fits. The form $x^2(22-x^4/11)$ gives zeros besides zero because $x^4=242$ has a positive and a negative solution, $\\pm\\sqrt{\\sqrt{242}}$. For $x\\ne0$ we have $q(x)=-(x^6/11)(1-242/x^4)$. The ratio $242/x^4$ becomes arbitrarily small on either side, so the bracket approaches $1$. The negative leading term grows without bound in magnitude. Hence $\\lim_{x\\to-\\infty}q(x)=\\lim_{x\\to+\\infty}q(x)=-\\infty$.\n\n**C.** The ends force even degree and a positive leading coefficient. Four distinct zeros require at least four degrees. Three turns also require at least degree $4$. The bounds do not add. One suitable expression is $u(x)=(x+6)(x+2)(x-3)(x-7)/2$, giving $252/2=126$ at zero. The expression $v(x)=(1+x^2)u(x)$ has degree $6$ and the same value at zero. It preserves all crossings and end directions. Between consecutive crossings each graph leaves zero on one side of the axis and returns to zero, so it turns at least once in each gap. The exact degree remains open.\n\n**D.** The correction vanishes at all three recorded inputs. Both lists are $64,0,64$. Both ends of $s$ rise. In expanded $t$ the leading term is $x^3/10000$, so the left end goes down and the right goes up. The archive note must leave the match open. For example, at $x=4$ the heights differ by $4(16-64)/10000=-192/10000$ when taking $t-s$."
+      },
+      "phase": "E"
+    },
+    {
+      "id": "3707ec9b-2ad7-5c6a-95d6-3e4253284614",
+      "shortKey": "assess_mirror_stencil",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du prüfst die Symmetrieregeln für gezeichnete Schablonen, rekonstruierst eine Einstellung und korrigierst zwei logische Schlüsse.",
+      "descriptionEn": "You check symmetry rules for plotted stencils, recover a setting and correct two lines of reasoning.",
+      "requires": [
+        "d8c9eb57-1614-4c1d-829a-618134def352",
+        "0190e463-51a7-4860-9b35-d875530a85ba",
+        "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+        "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+        "2b497114-66ce-5f38-9b4d-dd17a2f4088f"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K4.2",
+          "K5.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "E",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_MIRROR_STENCIL"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/mirror-stencil-20261223-v1/author-assessment.json",
+      "title": "Die Freigabe für eine Spiegelschablone",
+      "titleEn": "Approving a mirror stencil",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "d8c9eb57-1614-4c1d-829a-618134def352",
+          "0190e463-51a7-4860-9b35-d875530a85ba",
+          "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+          "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+          "e2bf726a-126c-5c66-9fbb-6e04c129bb0f",
+          "2b497114-66ce-5f38-9b4d-dd17a2f4088f"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Den maximalen Zuschnitt aus Partnern der Definitionsmenge begründen, beim Original beide Symmetrien ausschließen und beim Zuschnitt die Drehung allgemein nachweisen sowie die Spiegelung widerlegen. Detail: Ein konkretes Drehpaar mit beiden Höhen angeben. Für alle Schritte gilt: Ein nachvollziehbar belegter Kern zählt $2{,}5$ Punkte, das erfragte Detail weitere $0{,}5$. Ohne den Kern gibt es für den Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Bei belegtem Kern bleiben auch mit kleinen Rechen-, Schreib- oder Einheitenfehlern mindestens $2{,}5$ Punkte. Folgefehler zählen nur dort, wo sie entstehen. Diese Fehlerregel hat Vorrang.",
+              "descriptionEn": "Essential: Justify the maximal trim from domain pairs, rule out both symmetries for the original, prove rotation symmetry throughout the trim and refute reflection symmetry. Detail: Give a specific rotation pair including both heights. In every step award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the requested detail. Award zero for the step if the essential reasoning is absent. Accept other correct methods and equivalent evidence anywhere in the response. A demonstrated core retains at least $2.5$ marks even with minor arithmetic, notation or unit slips. Count a carried error only where it arose. This slip rule takes precedence."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die Einstellung in beiden Richtungen belegen und die Allaussage korrekt durch eine Existenz mit verletzter Gleichheit verneinen. Der Schluss vom passenden Testpaar auf den ganzen Graphen verfehlt den Kern. Detail: Zeigen, warum gerade das getestete Paar für jede Einstellung passt.",
+              "descriptionEn": "Essential: Establish the setting in both directions and negate the universal statement by an existential statement with failed equality. Inferring symmetry of the whole graph from the successful pair misses the essential reasoning. Detail: Show why this particular pair agrees at every setting."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Ausgangsaussage und Kontraposition richtig begründen, die Umkehrung als eigene Richtung formulieren und mit einem belegten Gegenbeispiel die Äquivalenz widerlegen. Geraden Grad allein als Symmetriebeweis anzunehmen verfehlt den Kern. Detail: Den Fall der von null verschiedenen Konstanten vom Grad $0$ einordnen.",
+              "descriptionEn": "Essential: Justify the original implication and its contrapositive, formulate the converse as a separate implication and refute the equivalence with a checked counterexample. Accepting even degree alone as proof of reflection symmetry misses the essential reasoning. Detail: Include the case of nonzero constants of degree $0$."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Die Ausgangsgleichung erklären, die Nullfälle des Divisors zurückholen und vollständige Drehung von einzelnen Drehpaaren trennen. Aus dem Fehlen einer der Symmetrien auf das Vorliegen der anderen zu schließen verfehlt den Kern. Die Spiegelung eigenständig prüfen. Detail: Eine konkrete Eingabe nennen, an der die Spiegelbedingung scheitert.",
+              "descriptionEn": "Essential: Explain the starting equation, recover the zero cases of the divisor and distinguish whole-stencil rotation from individual pairs. Inferring one symmetry from the failure of the other misses the essential reasoning. Test reflection independently. Detail: Give a specific input that violates the reflection condition."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/mirror-stencil-20261223-v1/author-assessment.json",
+        "taskContent": "**A.** Eine Schablone enthält genau die Punkte mit Höhe $f(x)=x^3(x^2-25)$ für $-9\\le x\\le7$. Die Werkstatt kann an beiden Enden Material abschneiden. Ermittle das größte zusammenhängende Eingabeintervall, auf dem die vollständigen Punktpaare für eine halbe Drehung um den Ursprung erhalten bleiben. Prüfe für Original und Zuschnitt sowohl diese Drehung als auch die Spiegelung an der $y$-Achse. Nenne ein Paar zur Kontrolle.\n\n**B.** Eine zweite Schablone ist für alle reellen Eingaben vorgesehen. Ihre Höhe ist $p_k(x)=2x^6+(k-11)(x^3-49x)+17$. Bei $7$ und $-7$ sind die Höhen gleich. Welche Einstellungen $k$ erlauben eine Spiegelung der ganzen Schablone an der $y$-Achse? Begründe Notwendigkeit und Hinreichen. Schreibe die allgemeine Spiegelbedingung und ihre Verneinung in Quantorenschreibweise auf. Erkläre, was das getestete Paar entscheidet.\n\n**C.** Das Register enthält nur von null verschiedene Polynome auf allen reellen Zahlen. Die Werkstatt behauptet: „Ein Graph ist genau dann zur $y$-Achse symmetrisch, wenn sein Polynom geraden Grad hat.“ Beginne mit der Richtung von der Symmetrie zum Grad. Formuliere ihre Umkehrung und ihre Kontraposition in Worten. Entscheide alle drei Aussagen und die behauptete Äquivalenz. Ordne dabei auch die von null verschiedenen konstanten Polynome ein. Begründe die gültige Richtung am Term und die ungültige an einem selbst gewählten Beispiel.\n\n**D.** Auf einer dritten Schablone steht $h_b(x)=x^5+(b+6)(x^2-36)$ für alle reellen $x$. Eine Notiz prüft Drehpaare mit entgegengesetzten Höhen: „Die Bedingung ergibt $2(b+6)(x^2-36)=0$. Nach Division durch $x^2-36$ bleibt $b=-6$. Für andere Einstellungen gibt es kein einziges Drehpaar.“ Prüfe die Ausgangsgleichung, finde alle verlorenen Fälle und entscheide, wann wirklich die ganze Schablone drehbar ist. Erkläre, warum bei den anderen Einstellungen auch die Spiegelung an der $y$-Achse scheitert, und nenne dafür eine konkrete Eingabe.\n\nJeder Teil zählt $3$ Punkte. Zum Bestehen brauchst du $10$ von $12$ Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben.",
+        "solutionContent": "**A.** Im Original hat etwa $-9$ keinen Partner $9$. Damit scheitern dort beide Symmetrien. Der größtmögliche Zuschnitt ist $[-7,7]$, denn jeder weiter links liegenden Eingabe fehlt die Gegenzahl rechts. Hier gilt $f(-x)=(-x)^3(x^2-25)=-f(x)$ überall. Die halbe Drehung bildet die Schablone auf sich ab. Bei $x=2$ ergibt sich $-168$, bei $-2$ dagegen $168$. Das bestätigt das Drehpaar und widerlegt die Spiegelung.\n\n**B.** Die Bedingung ist $\\forall x\\in\\mathbb R:\\ p_k(-x)=p_k(x)$, die Verneinung $\\exists x\\in\\mathbb R:\\ p_k(-x)\\ne p_k(x)$. Bei $\\pm7$ verschwindet $x^3-49x$ für jedes $k$. Das Paar schränkt $k$ also gar nicht ein. Die Differenz $p_k(x)-p_k(-x)=2(k-11)(x^3-49x)$ muss überall verschwinden. Bei $x=1$ ergibt das $-96(k-11)$, also ist $k=11$ nötig. Dann bleiben nur gerade Potenzen und das konstante Glied, die Bedingung gilt überall.\n\n**C.** Bei Achsensymmetrie können nach dem Zusammenfassen nur gerade Potenzen übrig sein. In der Differenz der Partnerhöhen blieben sonst die ungeraden Potenzen verdoppelt, und die höchste davon könnte für große positive Eingaben nicht von den kleineren aufgehoben werden. Also ist auch der höchste Exponent gerade. Das umfasst von null verschiedene Konstanten vom Grad $0$. Die Kontraposition ist wahr: Ein Polynom ungeraden Grades hat keinen zur $y$-Achse symmetrischen Graphen. Die Umkehrung „Gerader Grad erzwingt Achsensymmetrie“ scheitert etwa an $x^8+3x$ mit Höhen $4$ und $-2$ bei $1$ und $-1$. Damit scheitert die Äquivalenz.\n\n**D.** Für entgegengesetzte Höhen muss $h_b(x)+h_b(-x)=0$ sein. Die fünften Potenzen heben sich auf, die Notiz beginnt richtig. Bei $x=\\pm6$ ist die Division unzulässig. Dort gibt es bei jedem $b$ ein Drehpaar. Für $b=-6$ passen alle Eingaben, sonst genau $\\pm6$. Nur $b=-6$ erlaubt also die ganze Drehung. Spiegelung scheitert unabhängig davon, denn $h_b(x)-h_b(-x)=2x^5$ verschwindet etwa bei $x=1$ nicht.",
+        "taskContentEn": "**A.** A stencil contains exactly the points of height $f(x)=x^3(x^2-25)$ for $-9\\le x\\le7$. The workshop can trim material at either end. Find the largest continuous input interval that keeps complete point pairs for a half-turn about the origin. Test the original and the trimmed stencil for both that rotation and reflection in the $y$-axis. Give a pair as a check.\n\n**B.** A second stencil is specified for all real inputs. Its height is $p_k(x)=2x^6+(k-11)(x^3-49x)+17$. The heights at $7$ and $-7$ agree. Which settings $k$ allow the whole stencil to reflect onto itself in the $y$-axis? Prove necessity and sufficiency. Write the general reflection condition and its negation using quantifiers. Explain what the tested pair decides.\n\n**C.** The register contains only nonzero polynomials on all real numbers. The workshop claims: “A graph is symmetric about the $y$-axis if and only if its polynomial has even degree.” Start with the direction from symmetry to degree. State its converse and contrapositive in words. Decide all three statements and the proposed equivalence, including the case of nonzero constant polynomials. Justify the valid direction from the expression and give an example of your own for the invalid one.\n\n**D.** On a third stencil $h_b(x)=x^5+(b+6)(x^2-36)$ for all real $x$. A note tests rotation pairs with opposite heights: “The condition gives $2(b+6)(x^2-36)=0$. Dividing by $x^2-36$ leaves $b=-6$. There is not a single rotation pair for any other setting.” Check the initial equation, recover every lost case and decide when the whole stencil really has rotation symmetry. Explain why reflection in the $y$-axis also fails at the other settings and give a specific input witnessing this.\n\nEach part is worth $3$ marks. You need $10$ out of $12$ to pass. Give reasons for your answers. You may submit everything as text.",
+        "solutionContentEn": "**A.** On the original, for example, $-9$ has no partner $9$, so both symmetries fail. The largest trimmed interval is $[-7,7]$ because every input farther left lacks its opposite on the right. Throughout this interval $f(-x)=(-x)^3(x^2-25)=-f(x)$, so the half-turn maps the stencil onto itself. The height is $-168$ at $x=2$ and $168$ at $-2$. This confirms the rotation pair and disproves reflection.\n\n**B.** The condition is $\\forall x\\in\\mathbb R:\\ p_k(-x)=p_k(x)$ and its negation is $\\exists x\\in\\mathbb R:\\ p_k(-x)\\ne p_k(x)$. At $\\pm7$ the term $x^3-49x$ vanishes for every $k$, so this pair places no restriction on the setting. The difference $p_k(x)-p_k(-x)=2(k-11)(x^3-49x)$ must vanish everywhere. At $x=1$ it gives $-96(k-11)$, forcing $k=11$. Then only even powers and the constant term remain, so the condition holds everywhere.\n\n**C.** Reflection symmetry leaves only even powers after terms are collected. Otherwise the difference of partner heights would retain doubled odd powers and the highest one could not be cancelled by the lower ones at large positive inputs. The highest exponent is therefore even. This includes nonzero constants of degree $0$. The contrapositive is true: an odd-degree polynomial has no graph symmetric about the $y$-axis. The converse “even degree forces reflection symmetry” fails, for example for $x^8+3x$, with heights $4$ and $-2$ at $1$ and $-1$. The equivalence fails.\n\n**D.** Opposite heights require $h_b(x)+h_b(-x)=0$. The fifth powers cancel, so the note starts correctly. Division is invalid at $x=\\pm6$. These inputs form a rotation pair for every $b$. All inputs work if $b=-6$, otherwise exactly $\\pm6$ work. Only $b=-6$ allows the whole rotation. Reflection fails independently since $h_b(x)-h_b(-x)=2x^5$ is nonzero, for example at $x=1$."
+      },
+      "phase": "E"
+    },
+    {
+      "id": "fcb5b090-acf6-516a-8aab-c9851bdca872",
+      "shortKey": "assess_hillside_target_strip",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du bestimmst den ersten Bodenkontakt eines Balls, planst einen anderen Hang für einen vorgegebenen Treffer und beurteilst eine Vorhersage im Gelände.",
+      "descriptionEn": "You find a ball's first ground contact, design a second slope for a specified landing point and assess a prediction in the field.",
+      "requires": [
+        "c8698478-4662-5b52-a3e5-7994604ff0de",
+        "1b70498a-62a0-5a84-99dd-476b8af68da6",
+        "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K3.2",
+          "K4.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "E",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_HILLSIDE_TARGET_STRIP"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/hillside-target-strip-20261223-v1/author-assessment.json",
+      "title": "Wo beginnt der Zielstreifen am Hang?",
+      "titleEn": "Where does the target strip begin on the hillside?",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "0b23413e-a334-5dd3-98e5-de067208819e",
+          "c8698478-4662-5b52-a3e5-7994604ff0de",
+          "1b70498a-62a0-5a84-99dd-476b8af68da6",
+          "dd582580-5cd3-55b3-b05e-e1c102533737",
+          "e03eca28-9a57-5b24-877c-2e63fecee986",
+          "5836c821-d43b-5c02-9ee5-e86bb87bb054",
+          "fb4dcd2a-a6a9-5371-a2fc-95348ee130e0"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Die beiden Ortsmodelle aus Bezugspunkt, Hangmessung und Bahnpunkt herleiten. Den Öffnungsfaktor durch Einsetzen gewinnen. Eine Zeitbahn passt nicht zu den Daten. Detail: Beide senkrechten Achsenschnittpunkte am Abwurf deuten. Für alle Schritte gilt: Ein nachvollziehbar belegter Kern zählt $2{,}5$ Punkte, das erfragte Detail weitere $0{,}5$. Ohne den Kern gibt es für den Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Bei belegtem Kern bleiben auch mit kleinen Rechen-, Schreib- oder Einheitenfehlern mindestens $2{,}5$ Punkte. Folgefehler zählen nur dort, wo sie entstehen. Diese Fehlerregel hat Vorrang.",
+              "descriptionEn": "Essential: Derive both spatial models from the reference point, ground survey and flight point. Obtain the opening factor by substitution. A time graph does not fit the data. Detail: Interpret both vertical intercepts at launch. In every step award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the requested detail. Award zero for the step if the essential reasoning is absent. Accept other correct methods and equivalent evidence anywhere in the response. A demonstrated core retains at least $2.5$ marks even with minor arithmetic, notation or unit slips. Count a carried error only where it arose. This slip rule takes precedence."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Beide Schnittpunkte berechnen, den hinteren als mathematisch gültig einordnen und den ersten erreichbaren Treffer mit positiver vorheriger Bodenfreiheit und richtigen Ortsbezügen begründen. Beide Lösungen als Landungen zu zählen oder die Entfernung als Zeit zu lesen verfehlt den Kern. Detail: Die Höhe mit dem vermessenen Hangpunkt unabhängig gegenprüfen.",
+              "descriptionEn": "Essential: Calculate both intersections, recognise the rear one as mathematically valid and justify the first reachable contact from positive prior clearance and the spatial reference. Counting both solutions as landings or reading distance as time misses the essential reasoning. Detail: Independently check the height using the surveyed ground point."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Den Hang rückwärts aus dem gewünschten Auftreffort bestimmen und die Erreichbarkeit prüfen. Einen eigenständigen zweiten Weg mit seinem Genauigkeitsunterschied erklären. Detail: Die Steigung als Höhenzuwachs je waagerechtem Meter deuten.",
+              "descriptionEn": "Essential: Work backwards from the required landing position to the ground model and check reachability. Explain a distinct second method and its difference in precision. Detail: Interpret the slope as rise per horizontal metre."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Den Punktmodellfehler erklären, die positive vertikale Kontaktschwelle für die Mitte einsetzen und den früheren ersten Kontakt begründen. „Die alte Marke bleibt trotz Ballgröße exakt“ oder eine ungerichtete Verbesserung verfehlt den Kern. Detail: Eine weitere konkrete Modellannahme mit einer dazu passenden Beobachtung prüfen.",
+              "descriptionEn": "Essential: Explain the point-model error, apply the positive vertical contact threshold for the centre and justify earlier first contact. Treating the old mark as exact despite ball size or leaving the direction unexplained misses the essential reasoning. Detail: Match a further concrete model assumption to an observation that tests it."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/hillside-target-strip-20261223-v1/author-assessment.json",
+        "taskContent": "**A.** Für einen Wurfplatz misst $x$ waagerecht nach vorn ab Abwurf und $y$ senkrecht nach oben ab der Bodenhöhe am Abwurf. Beide Koordinaten sind Maßzahlen in Metern. Die Flugbahn bezeichnet die Bahn eines Punktes. Der Hang ist gerade und liegt bei $x=16$ in der Höhe $2$. Für die Flugparabel ist $y(x)=2+25x/24+ax^2$ vorgegeben. Ein vermessener Bahnpunkt liegt bei $(8\\mid23/3)$. Gib die Höhengleichungen für Hang und Bahn an und leite ihre Parameter aus den Angaben her. Erkläre, was ihre Schnittpunkte mit der senkrechten Achse am Platz bedeuten.\n\n**B.** Der Zielstreifen soll am tatsächlichen ersten Bodenkontakt des Modells beginnen. Ermittle sämtliche Schnittpunkte der fortgesetzten Kurven. Begründe, welchen du für die Markierung verwendest und warum der Ball ihn ohne früheren Bodenkontakt erreicht. Beschreibe dem Platzwart Ort und Höhe der Marke mit Bezug und Einheit. Prüfe die Höhe zusätzlich anhand des vermessenen Hangpunkts.\n\n**C.** Ein zweiter gerader Hang soll durch denselben Bodenpunkt am Abwurf gehen. Bei unveränderter Flugbahn soll der Ball diesmal genau $21\\,\\mathrm m$ waagerecht voraus aufkommen. Wie steil muss der Hang sein? Deute die Steigung als Höhenzuwachs je waagerechtem Meter. Begründe, dass der neue Hang vorher frei überflogen wird. Skizziere für die Planung eine zweite Lösungsstrategie in Worten und vergleiche ihre Genauigkeit mit der deines ersten Wegs.\n\n**D.** Zurück am ersten Hang schlägt jemand vor, für einen echten Ball einfach den Kontakt seiner Mitte mit der Hanggeraden als ersten Bodenkontakt zu protokollieren. Für den letzten Flugabschnitt liefert eine Vermessung folgende genauere Beschreibung: Wenn die Oberfläche des Balls den geraden Hang zum ersten Mal berührt, liegt seine Mitte senkrecht gemessen $0{,}11\\,\\mathrm m$ über der Hanggeraden. Zu Beginn des Abschnitts ist der Abstand größer. Die bisherige Parabel beschreibe hier die Mitte. Beurteile den Vorschlag. Formuliere eine verbesserte Treffbedingung, begründe die Richtung der Änderung gegenüber der alten Marke und nenne eine weitere Annahme mit einer konkreten Kontrolle im Gelände.\n\nJeder Teil zählt $3$ Punkte. Zum Bestehen brauchst du $10$ von $12$ Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben.",
+        "solutionContent": "**A.** Die Gerade geht durch $(0\\mid0)$ und $(16\\mid2)$, also gilt $g(x)=x/8$. Die Gleichung $23/3=2+25/3+64a$ ergibt $64a=-8/3$, also $a=-1/24$. Damit ist $y(x)=2+25x/24-x^2/24$. Bei $x=0$ liegt der Boden auf Bezugshöhe, der Ball startet $2\\,\\mathrm m$ darüber.\n\n**B.** Für gleiche Höhen gilt $24(y-g)=48+22x-x^2=(24-x)(x+2)=0$. Die Schnittpunkte sind $(-2\\mid-1/4)$ und $(24\\mid3)$. Der erste liegt hinter dem Abwurf. Ab $x=0$ bis unmittelbar vor $24$ sind beide Faktoren positiv. Der Ball landet also $24\\,\\mathrm m$ waagerecht vor dem Abwurf bei $3\\,\\mathrm m$ über dem Boden am Start. Die Weite ist das Anderthalbfache der vermessenen $16\\,\\mathrm m$. Auf der Geraden durch den Ursprung muss auch die Höhe das Anderthalbfache von $2\\,\\mathrm m$ betragen. Das bestätigt die $3\\,\\mathrm m$.\n\n**C.** Bei $x=21$ hat die Bahn die Höhe $2+21(25-21)/24=11/2$. Die Gerade vom Boden am Abwurf dorthin hat daher die Steigung $(11/2)/21=11/42$ Meter Höhe je Meter waagerechter Strecke. Die Differenz zur neuen Geraden ist $(21-x)(x+16/7)/24$. Bis unmittelbar vor $21$ sind beide Faktoren für $x\\ge0$ positiv. Alternativ zeichnet man die Flugparabel maßstäblich, liest bei $21$ die Höhe ab und legt eine Gerade vom Bodenpunkt am Start durch diesen Punkt. Zeichnen oder Ablesen liefert wegen Strichbreite und Maßstab nur eine Näherung. Die Rechnung gibt die Steigung exakt.\n\n**D.** Der Vorschlag behandelt den Ball als Punkt. Er lässt die Mitte bis auf den Hang sinken, obwohl die Oberfläche dann längst Kontakt hätte. Gesucht ist der erste vorwärts erreichte Ort mit $y(x)-g(x)=0{,}11$. Die Differenz ist zu Beginn des letzten Abschnitts größer und an der alten Marke null. Da sie ohne Sprung verläuft, erreicht sie die positive Schwelle schon vor der alten Marke. Eine weitere Annahme ist etwa der geradlinige Hang. Zusätzliche Höhenmessungen zwischen Start und Landestelle prüfen sie. Auch die Flugparabel lässt sich durch weitere gemessene Positionen der Mitte prüfen, etwa bei Wind.",
+        "taskContentEn": "**A.** At a throwing field $x$ measures horizontal displacement forwards from launch and $y$ measures height vertically upwards from ground level at launch. Both coordinates are numerical measurements in metres. The flight path tracks a point. The hillside is straight and has height $2$ at $x=16$. The flight parabola is specified as $y(x)=2+25x/24+ax^2$. A surveyed point on the path is $(8,23/3)$. Give the height equations for ground and path and derive their parameters from the data. Explain the meaning in the field of their vertical intercepts.\n\n**B.** The target strip is to begin at the model's actual first ground contact. Find all intersections of the extended curves. Justify which one to mark and why the ball reaches it without touching the ground earlier. Describe the marker's position and height to the groundskeeper with reference levels and units. Check its height independently against the surveyed hillside point.\n\n**C.** A second straight slope is to pass through the same ground point at launch. With the path unchanged, the ball must now land exactly $21\\,\\mathrm m$ horizontally ahead. How steep must the slope be? Interpret the slope as rise per horizontal metre. Show that the ball clears the new ground beforehand. Outline a second planning strategy in words and compare its precision with your first approach.\n\n**D.** Back on the first slope, someone proposes recording the moment when the centre of a real ball meets the hillside line as its first ground contact. A survey gives a closer description of the final stretch: when the surface of the ball first touches the straight slope, its centre is vertically $0.11\\,\\mathrm m$ above the hillside line. At the start of this stretch the clearance is greater. Take the original parabola to describe the centre here. Assess the proposal. State an improved contact condition, justify the direction of change from the old marker and name a further assumption with a concrete field check.\n\nEach part is worth $3$ marks. You need $10$ out of $12$ to pass. Give reasons for your answers. You may submit everything as text.",
+        "solutionContentEn": "**A.** The line passes through $(0,0)$ and $(16,2)$, so $g(x)=x/8$. The equation $23/3=2+25/3+64a$ gives $64a=-8/3$, hence $a=-1/24$. Thus $y(x)=2+25x/24-x^2/24$. At $x=0$ the ground is at reference level and the ball starts $2\\,\\mathrm m$ above it.\n\n**B.** For equal heights we need $24(y-g)=48+22x-x^2=(24-x)(x+2)=0$. The intersections are $(-2,-1/4)$ and $(24,3)$. The first lies behind launch. From $x=0$ until just before $24$ both factors are positive. The ball lands $24\\,\\mathrm m$ horizontally ahead of launch at $3\\,\\mathrm m$ above ground level at the start. The range is one and a half times the surveyed $16\\,\\mathrm m$. On the line through the origin the height must likewise be one and a half times $2\\,\\mathrm m$, confirming $3\\,\\mathrm m$.\n\n**C.** At $x=21$ the path has height $2+21(25-21)/24=11/2$. The line from the ground at launch to that point has slope $(11/2)/21=11/42$ metres of rise per horizontal metre. Clearance over the new slope is $(21-x)(x+16/7)/24$. For $x\\ge0$ until just before $21$ both factors are positive. Alternatively draw the flight parabola to scale, read its height at $21$ and draw the line from ground level at launch through this point. Line width and scale limit the precision of drawing or reading. The algebra gives the exact slope.\n\n**D.** The proposal treats the ball as a point. It lets the centre reach the ground although the surface would already have touched it. Find the first forward position with $y(x)-g(x)=0.11$. The difference is greater at the start of the final stretch and zero at the old marker. Since it varies without jumps, it reaches the positive threshold before the old marker. Another assumption is the straight slope. Further height measurements between launch and landing test it. Measured positions of the centre could also test the parabolic path, for instance in wind."
+      },
+      "phase": "E"
+    },
+    {
+      "id": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+      "shortKey": "assess_contact_recorder",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du prüfst die Kontakte einer Schreibspur mit einer Bezugslinie, rekonstruierst einen Eingriff am Gerät und beurteilst zwei Suchausgaben.",
+      "descriptionEn": "You investigate contacts between a pen trace and a reference line, recover an adjustment and assess two search outputs.",
+      "requires": [
+        "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+        "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+        "c97a33d9-d5e4-56c5-ae4c-822bc4f54898"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K4.2",
+          "K5.2"
+        ],
+        "guidingIdeas": [
+          "L4"
+        ],
+        "phase": "E",
+        "area": "Analysis",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_CONTACT_RECORDER"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/contact-recorder-20261223-v1/author-assessment.json",
+      "title": "Die fehlende Marke im Kontaktprotokoll",
+      "titleEn": "The missing mark in a contact record",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+          "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+          "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+          "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+          "93fc4fbb-72f6-549b-b97a-a48aecb1534d",
+          "c97a33d9-d5e4-56c5-ae4c-822bc4f54898"
+        ],
+        "coveredStrands": [
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Aus der Abweichung den durch den bekannten Kontakt bestimmten Faktor abtrennen, den Quotienten nachvollziehbar gewinnen und zerlegen. Die vollständige Identität und damit die vollständige reelle Kontaktliste sichern. Gleichwertige Koeffizientenrechnung zählt voll. Detail: Den Unterschied zwischen einer Stellenprobe und der Prüfung der gesamten Zerlegung benennen. Für alle Schritte gilt: Ein nachvollziehbar belegter Kern zählt $2{,}5$ Punkte, das erfragte Detail weitere $0{,}5$. Ohne den Kern gibt es für den Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Bei belegtem Kern bleiben auch mit kleinen Rechen-, Schreib- oder Einheitenfehlern mindestens $2{,}5$ Punkte. Folgefehler zählen nur dort, wo sie entstehen. Diese Fehlerregel hat Vorrang.",
+              "descriptionEn": "Essential: Remove the factor determined by the known contact from the deviation, derive and factor the quotient. Establish the full identity and hence the complete real contact list. Equivalent coefficient calculations earn full credit. Detail: Explain how testing an input differs from checking the entire factorisation. In every step award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the requested detail. Award zero for the step if the essential reasoning is absent. Accept other correct methods and equivalent evidence anywhere in the response. A demonstrated core retains at least $2.5$ marks even with minor arithmetic, notation or unit slips. Count a carried error only where it arose. This slip rule takes precedence."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die Suchausgabe mit dem vollständigen Vorzeichenverlauf und beiden Vielfachheiten abgleichen. Wer aus „kein weiterer Vorzeichenwechsel“ auf „kein weiterer Kontakt“ schließt oder eine doppelte Nullstelle kreuzen lässt, verfehlt den Kern. Detail: Den exakten Zusatztest am übersehenen Kontakt angeben.",
+              "descriptionEn": "Essential: Reconcile the search output with the full sign pattern and both multiplicities. Inferring no further contact from no further sign change, or making a double zero cross, misses the essential reasoning. Detail: Give the exact additional check at the missed contact."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Vom geforderten neuen Kontakt auf $h$ zurückschließen, die geänderte Abweichung vollständig zerlegen und den Übergang von einer Berührung zu zwei Kreuzungen erklären. Detail: Die für jede Einstellung erhaltene Kontaktstelle am gemeinsamen Faktor begründen.",
+              "descriptionEn": "Essential: Recover $h$ from the required new contact, fully factor the changed deviation and explain the transition from one touch to two crossings. Detail: Justify the contact preserved under every setting from the common factor."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Zwei verschiedene einfache Nullstellen exakt belegen, die Lage zwischen ihnen durch Vorzeichen erklären und die gleiche Anzeige auf Rundung der Positionen zurückführen. Zwei gleiche Anzeigezeilen als Beweis einer doppelten Nullstelle zu lesen verfehlt den Kern. Detail: Eine hier ausreichende Zahl von Nachkommastellen nennen.",
+              "descriptionEn": "Essential: Establish two distinct simple zeros exactly, explain the behavior between them from signs and attribute the matching display to rounding the positions. Reading two identical rows as proof of a double zero misses the essential reasoning. Detail: Give a number of decimal places sufficient to distinguish the positions here."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/contact-recorder-20261223-v1/author-assessment.json",
+        "taskContent": "**A.** Bei einem Kalibrierlauf soll eine Schreibspur die Bezugslinie der Höhe $40$ treffen. Die Stifthöhe ist $H(x)=4x^3+8x^2-115x+215$. Das Protokoll nennt einen exakten Kontakt bei $-7$. Leite aus dem bestätigten Kontakt sämtliche Kontaktstellen her. Zeige deinen Rechenweg und prüfe, ob deine Darstellung der Höhenabweichung für jede Eingabe stimmt. Erkläre, was das bloße Einsetzen der gefundenen Stellen offenließe.\n\n**B.** Die Gerätesuche untersucht in diesem Lauf nur gerade ganzzahlige Eingaben von $-10$ bis $10$. Sie markiert ein Intervall genau dann, wenn die Abweichungen an seinen Enden verschiedene Vorzeichen haben. Ihre einzige Meldung lautet „zwischen $-8$ und $-6$“. Entscheide mit einer Handrechnung, ob die Meldung zur Suchregel passt und ob sie alle Kontakte erfasst. Beschreibe an jeder Kontaktstelle die Vielfachheit. Erkläre für wachsendes $x$, ob die Spur unmittelbar vor und nach der Stelle über oder unter der Bezugslinie liegt. Gib einen exakten Einzeltest außerhalb des Rasters an, mit dem sich dein Urteil überprüfen lässt.\n\n**C.** Der Stift wird neu eingestellt. Von seiner bisherigen Höhe wird jetzt $hx+7h$ abgezogen, wobei $h$ eine feste Zahl ist. Die Bezugslinie bleibt auf Höhe $40$. Ein neuer Kontakt liegt bei $9/2$. Rekonstruiere die Einstellung und finde alle Kontakte des neuen Laufs. Erkläre am ursprünglichen und am neuen Term, was aus der früheren Berührstelle geworden ist. Welche Kontaktstelle bleibt bei jeder Einstellung erhalten?\n\n**D.** Ein Ersatzgerät sucht bei einem anderen Lauf alle Kontakte und rundet erst die gefundenen Positionen auf Hundertstel. Die interne Höhenabweichung lautet $V(x)=(x-13)^2-1/250000$. Im Ausdruck stehen zweimal dieselben Ziffern: $13{,}00$ und $13{,}00$. Jemand deutet das als Nachweis einer doppelten Nullstelle. Prüfe den Eintrag anhand des exakten Verlaufs zwischen den gemeldeten Kontakten. Erkläre, wie die beiden Zeilen zustande kommen und wie viele Nachkommastellen hier zur Unterscheidung ausreichen.\n\nJeder Teil zählt $3$ Punkte. Zum Bestehen brauchst du $10$ von $12$ Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben.",
+        "solutionContent": "**A.** Die Abweichung ist $P(x)=H(x)-40=4x^3+8x^2-115x+175$. Beim Teilen durch $x+7$ ergibt Abziehen von $4x^2(x+7)$ zunächst $-20x^2-115x+175$. Abziehen von $-20x(x+7)$ lässt $25x+175$, zuletzt bleibt nach $25(x+7)$ null. Der Quotient ist $4x^2-20x+25=(2x-5)^2$. Das Produkt $(x+7)(4x^2-20x+25)$ ergibt $4x^3+(28-20)x^2+(25-140)x+175=P(x)$. Also liegen alle Kontakte bei $-7$ und $5/2$. Einzelne Einsetzproben prüfen weder den Maßstab noch die Vollständigkeit des Produkts.\n\n**B.** In $(x+7)(2x-5)^2$ wechselt bei $-7$ nur der einfache Faktor sein Vorzeichen, von negativ zu positiv. Die Spur kreuzt von unten nach oben. Der Suchtreffer passt. Bei $5/2$ ist die Nullstelle doppelt. Der erste Faktor bleibt positiv, das Quadrat ist auf beiden Seiten positiv. Die Spur berührt die Bezugslinie von oben. Kein anderes Rasterintervall hat verschiedene Vorzeichen an seinen Enden. Bei direkter Prüfung ergibt sich $H(5/2)=40$. So bestätigt die Rechnung auch den Kontakt zwischen den Rasterstellen $2$ und $4$.\n\n**C.** Die neue Abweichung ist $(x+7)((2x-5)^2-h)$. Bei $9/2$ ist der erste Faktor nicht null. Daher ist $h=(9-5)^2=16$. Die Differenz von Quadraten liefert $(x+7)(2x-9)(2x-1)$. Die neue Liste lautet $-7,1/2,9/2$. Der vorher doppelte Faktor hat sich in zwei verschiedene einfache Faktoren getrennt. An der alten Berührstelle ist die neue Abweichung negativ, und bei den beiden neuen Stellen kreuzt die Spur. Wegen des gemeinsamen Faktors bleibt $-7$ stets erhalten.\n\n**D.** Wegen $1/250000=(1/500)^2$ lauten die Faktoren $x-13-1/500$ und $x-13+1/500$. Die Stellen $13-1/500=12{,}998$ und $13+1/500=13{,}002$ sind verschieden und einfach. Dazwischen haben die Faktoren verschiedene Vorzeichen, außerhalb gleiche. Die Spur kreuzt zweimal und liegt dazwischen unter der Bezugslinie. Bei $13$ beträgt die Abweichung $-1/250000$, der Mittelpunkt ist also kein Kontakt. Beide Positionen runden auf Hundertstel zu $13{,}00$. Drei Nachkommastellen trennen sie.",
+        "taskContentEn": "**A.** During calibration a pen trace is tested against the reference line of height $40$. The pen height is $H(x)=4x^3+8x^2-115x+215$. The record lists an exact contact at $-7$. Starting from the confirmed contact, derive every contact position. Show your calculation and check that your representation of the height difference is correct for every input. Explain what substituting the reported positions alone would leave open.\n\n**B.** In this run the instrument checks only the even integers from $-10$ to $10$. It flags an interval exactly when the deviations at its two ends have opposite signs. Its only message reads “between $-8$ and $-6$”. Use a hand calculation to decide whether the message fits the search rule and whether it covers all contacts. At each contact give the multiplicity and say which side of the reference line the trace occupies immediately before and after it as $x$ increases. Give one exact test outside the grid that could check your verdict.\n\n**C.** The pen is adjusted. Its previous height is reduced by $hx+7h$, where $h$ is a fixed number. The reference line remains at height $40$. A new contact occurs at $9/2$. Recover the setting and find every contact in the new run. Use the old and new expressions to explain what happened to the earlier touch. Which position remains a contact for every setting?\n\n**D.** A spare instrument finds all contacts in another run and rounds only the resulting positions to the nearest hundredth. Its internal height deviation is $V(x)=(x-13)^2-1/250000$. The printout gives the same digits twice: $13.00$ and $13.00$. Someone interprets this as proof of a double zero. Test the entry using the exact behavior between the reported contacts. Explain the two rows and say how many decimal places suffice to distinguish them here.\n\nEach part is worth $3$ marks. You need $10$ out of $12$ to pass. Give reasons for your answers. You may submit everything as text.",
+        "solutionContentEn": "**A.** The deviation is $P(x)=H(x)-40=4x^3+8x^2-115x+175$. Dividing by $x+7$, subtract $4x^2(x+7)$ to leave $-20x^2-115x+175$. Subtract $-20x(x+7)$ to leave $25x+175$, then subtract $25(x+7)$ for remainder zero. The quotient is $4x^2-20x+25=(2x-5)^2$. The product $(x+7)(4x^2-20x+25)$ expands to $4x^3+(28-20)x^2+(25-140)x+175=P(x)$. All contacts are therefore at $-7$ and $5/2$. Substitution at individual inputs checks neither the scale nor the completeness of the product.\n\n**B.** In $(x+7)(2x-5)^2$ only the simple factor changes sign at $-7$, from negative to positive. The trace crosses from below to above, which fits the flagged interval. The zero at $5/2$ is double. The first factor stays positive and the square is positive on either side. The trace touches the reference line from above. No other grid interval has opposite signs at its ends. A direct check gives $H(5/2)=40$, confirming the contact between grid inputs $2$ and $4$.\n\n**C.** The new deviation is $(x+7)((2x-5)^2-h)$. At $9/2$ the first factor is nonzero, giving $h=(9-5)^2=16$. A difference of squares yields $(x+7)(2x-9)(2x-1)$. The new list is $-7,1/2,9/2$. The former repeated factor has split into two distinct simple factors. At the old touch the new deviation is negative, and the trace crosses at both new positions. The common factor preserves $-7$ at every setting.\n\n**D.** Since $1/250000=(1/500)^2$, the factors are $x-13-1/500$ and $x-13+1/500$. The positions $13-1/500=12.998$ and $13+1/500=13.002$ are distinct and simple. Between them the factors have opposite signs, outside they have matching signs. The trace crosses twice and lies below the reference in between. At $13$ the deviation is $-1/250000$, so the midpoint is not a contact. Both positions round to $13.00$ to the nearest hundredth. Three decimal places distinguish them."
       },
       "phase": "E"
     }
