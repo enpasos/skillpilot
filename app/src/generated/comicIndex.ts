@@ -1614,6 +1614,150 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/linear-algebra/u12/u12-06-ellipse.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ähnliche Matrizen $B = M^{-1}AM$: Was bleibt bei einem Basiswechsel gleich – und wie verbindet man $A$ und $B$?",
+        "path": "/comics/linear-algebra/u13/similar-matrices",
+        "pdfPath": "/comics/linear-algebra/u13/u13-01-similar-matrices.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u13/u13-01-similar-matrices.de.thumb.webp"
+      },
+      "en": {
+        "title": "Similar Matrices $B = M^{-1}AM$: What Stays Invariant Under a Change of Basis — and How Do You Connect $A$ and $B$?",
+        "path": "/comics/linear-algebra/u13/similar-matrices/en",
+        "pdfPath": "/comics/linear-algebra/u13/u13-01-similar-matrices.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u13/u13-01-similar-matrices.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Jordansche Normalform $J = M^{-1}AM$: Woher kommt die $1$ über der Diagonalen, wenn Eigenvektoren fehlen?",
+        "path": "/comics/linear-algebra/u13/jordan-form",
+        "pdfPath": "/comics/linear-algebra/u13/u13-02-jordan-form.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u13/u13-02-jordan-form.de.thumb.webp"
+      },
+      "en": {
+        "title": "Jordan Form $J = M^{-1}AM$: Where Does the $1$ Above the Diagonal Come From When Eigenvectors Are Missing?",
+        "path": "/comics/linear-algebra/u13/jordan-form/en",
+        "pdfPath": "/comics/linear-algebra/u13/u13-02-jordan-form.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u13/u13-02-jordan-form.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Singulärwerte $\\sigma_i$ & Zerlegung $A = U\\Sigma V^{\\mathrm T}$: Wie schickt jede Matrix senkrechte Richtungen auf senkrechte Richtungen?",
+        "path": "/comics/linear-algebra/u13/singular-values",
+        "pdfPath": "/comics/linear-algebra/u13/u13-03-singular-values.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u13/u13-03-singular-values.de.thumb.webp"
+      },
+      "en": {
+        "title": "Singular Values $\\sigma_i$ & Factorization $A = U\\Sigma V^{\\mathrm T}$: How Does Every Matrix Map $90^\\circ$ Directions to $90^\\circ$ Directions?",
+        "path": "/comics/linear-algebra/u13/singular-values/en",
+        "pdfPath": "/comics/linear-algebra/u13/u13-03-singular-values.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u13/u13-03-singular-values.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vollständige SVD & die vier Unterräume: Wie bündelt $A = U\\Sigma V^{\\mathrm T}$ alle vier Orthonormalbasen in einer Zerlegung?",
+        "path": "/comics/linear-algebra/u13/svd-four-subspaces",
+        "pdfPath": "/comics/linear-algebra/u13/u13-04-svd-four-subspaces.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u13/u13-04-svd-four-subspaces.de.thumb.webp"
+      },
+      "en": {
+        "title": "Full SVD & the Four Subspaces: How Does $A = U\\Sigma V^{\\mathrm T}$ Pack Orthonormal Bases of All Four Subspaces Into One Factorization?",
+        "path": "/comics/linear-algebra/u13/svd-four-subspaces/en",
+        "pdfPath": "/comics/linear-algebra/u13/u13-04-svd-four-subspaces.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u13/u13-04-svd-four-subspaces.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Lineare Abbildungen $T(c\\mathbf{v} + d\\mathbf{w}) = cT(\\mathbf{v}) + dT(\\mathbf{w})$: Wie legt eine Basis die Abbildung überall fest?",
+        "path": "/comics/linear-algebra/u14/linear-transformations",
+        "pdfPath": "/comics/linear-algebra/u14/u14-01-linear-transformations.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-01-linear-transformations.de.thumb.webp"
+      },
+      "en": {
+        "title": "Linear Transformations $T(c\\mathbf{v} + d\\mathbf{w}) = cT(\\mathbf{v}) + dT(\\mathbf{w})$: How Does One Basis Lock In $T$ Everywhere?",
+        "path": "/comics/linear-algebra/u14/linear-transformations/en",
+        "pdfPath": "/comics/linear-algebra/u14/u14-01-linear-transformations.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-01-linear-transformations.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Darstellungsmatrix & Basiswechsel: Wie wird jede lineare Abbildung zur Koordinatenmatrix $A$, $W^{-1}AW$ oder $Z^{-1}AW$?",
+        "path": "/comics/linear-algebra/u14/transformation-matrix",
+        "pdfPath": "/comics/linear-algebra/u14/u14-02-transformation-matrix.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-02-transformation-matrix.de.thumb.webp"
+      },
+      "en": {
+        "title": "Matrix of a Transformation & Basis Change: How Does Every Linear Map Become $A$, $W^{-1}AW$, or $Z^{-1}AW$?",
+        "path": "/comics/linear-algebra/u14/transformation-matrix/en",
+        "pdfPath": "/comics/linear-algebra/u14/u14-02-transformation-matrix.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-02-transformation-matrix.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Signalkompression $\\hat{\\mathbf{x}} = \\sum c_i\\mathbf{w}_i$: Warum zählt die Anteil-Energie $c_i^2\\lVert\\mathbf{w}_i\\rVert^2$ – und was ändert eine schiefe Basis?",
+        "path": "/comics/linear-algebra/u14/signal-compression",
+        "pdfPath": "/comics/linear-algebra/u14/u14-03-signal-compression.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-03-signal-compression.de.thumb.webp"
+      },
+      "en": {
+        "title": "Signal Compression $\\hat{\\mathbf{x}} = \\sum c_i\\mathbf{w}_i$: Why Does Piece Energy $c_i^2\\lVert\\mathbf{w}_i\\rVert^2$ Decide — and What Changes in a Tilted Basis?",
+        "path": "/comics/linear-algebra/u14/signal-compression/en",
+        "pdfPath": "/comics/linear-algebra/u14/u14-03-signal-compression.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-03-signal-compression.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Einseitige Inverse & Pseudoinverse $A^+ = V\\Sigma^+U^{\\mathrm T}$: Wie kehrt man jede Matrix zwischen Zeilen- und Spaltenraum um?",
+        "path": "/comics/linear-algebra/u14/pseudoinverse",
+        "pdfPath": "/comics/linear-algebra/u14/u14-04-pseudoinverse.de.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-04-pseudoinverse.de.thumb.webp"
+      },
+      "en": {
+        "title": "One-Sided Inverses & Pseudoinverse $A^+ = V\\Sigma^+U^{\\mathrm T}$: How Do You Invert Any Matrix Between Row and Column Space?",
+        "path": "/comics/linear-algebra/u14/pseudoinverse/en",
+        "pdfPath": "/comics/linear-algebra/u14/u14-04-pseudoinverse.en.oer.pdf",
+        "thumbPath": "/comics/linear-algebra/u14/u14-04-pseudoinverse.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -1794,6 +1938,34 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u12",
       "en": "/comics/linear-algebra/u12/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "37a275b6-7e31-5396-9e53-fe45ab88edc7",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 4,
+    "paths": {
+      "de": "/comics/linear-algebra/u13",
+      "en": "/comics/linear-algebra/u13/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "e55e49e3-f9de-5fe1-8461-81012eaeb083",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 4,
+    "paths": {
+      "de": "/comics/linear-algebra/u14",
+      "en": "/comics/linear-algebra/u14/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
