@@ -43,6 +43,7 @@ const PHYSICS_DECK_FILES = [
   'de_gymnasium_physics_flashcards_fields_q1.de.json',
   'de_gymnasium_physics_flashcards_fields_q1.en.json',
   'de_gymnasium_physics_flashcards_waves_q2.de.json',
+  'de_gymnasium_physics_flashcards_waves_q2.en.json',
   'de_gymnasium_physics_flashcards_quantum_q3.de.json',
   'de_gymnasium_physics_flashcards_structure_q4.de.json',
   'de_gymnasium_physics_flashcards_entanglement_mv.de.json',
