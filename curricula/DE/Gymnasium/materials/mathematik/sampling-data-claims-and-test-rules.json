@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+      "de": {
+        "title": "Zwei Farben im Fundbüro",
+        "prompt": "Im Fundbüro liegen auf einem Tablett sieben schwarze und vier grüne Einzelhandschuhe. Für ein Foto werden zwei zufällig ohne Zurücklegen gewählt. Wie wahrscheinlich sind verschiedene Farben? Begründe deine Zählung und prüfe das Ergebnis über die Reihenfolge.",
+        "hint": "Welche Paare kannst du mit einem bestimmten grünen Handschuh bilden?",
+        "solution": "Jedes Paar ist gleich wahrscheinlich, weil jedes in zwei gleich wahrscheinlichen Reihenfolgen gezogen werden kann. Unter $\\binom{11}{2}=55$ Paaren haben $7\\cdot4=28$ verschiedene Farben. Die Chance ist $28/55$. Schwarz zuerst oder Grün zuerst ergibt $(7/11)(4/10)+(4/11)(7/10)=28/55$.",
+        "evidenceCriteria": [
+          "Begründe die Gleichwahrscheinlichkeit und zähle vollständige Paare.",
+          "Prüfe die Chance mit beiden möglichen Farbreihenfolgen."
+        ]
+      },
+      "en": {
+        "title": "Two colours at lost property",
+        "prompt": "A tray in lost property holds seven black and four green single gloves. Two are chosen at random without replacement for a photo. How likely are different colours? Justify your count and check it using the draw order.",
+        "hint": "Which pairs could you make with one particular green glove?",
+        "solution": "Each pair is equally likely because each can be drawn in two equally likely orders. Of $\\binom{11}{2}=55$ pairs, $7\\cdot4=28$ contain different colours. The chance is $28/55$. Black first or green first gives $(7/11)(4/10)+(4/11)(7/10)=28/55$.",
+        "evidenceCriteria": [
+          "Justify equal likelihood and count complete pairs.",
+          "Check the probability using both possible colour orders."
+        ]
+      }
+    },
+    {
+      "goalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+      "de": {
+        "title": "Ein Teller mit Obst",
+        "prompt": "Auf einem Teller liegen neun Aprikosen und sechs Pflaumen. Zwei Früchte werden zufällig ohne Zurücklegen genommen. Jemand sagt für mindestens eine Pflaume dieselbe Chance voraus wie bei Ziehen mit Zurücklegen und Mischen. Berechne beide Chancen. Genügt die Näherung für eine Vorhersage auf einen Prozentpunkt genau? Begründe.",
+        "hint": "Wann liegt unter den beiden Früchten keine Pflaume?",
+        "solution": "Ohne Zurücklegen gilt $1-(9/15)(8/14)=23/35$. Mit Zurücklegen gilt $1-(9/15)^2=16/25$. Die Differenz ist $3/175$, also rund $1{,}71$ Prozentpunkte. Das überschreitet die Grenze. Ohne Zurücklegen macht eine erste Aprikose eine weitere weniger wahrscheinlich.",
+        "evidenceCriteria": [
+          "Berechne beide Chancen für dasselbe Ereignis.",
+          "Beurteile die Näherung mit der Differenz in Prozentpunkten."
+        ]
+      },
+      "en": {
+        "title": "A plate of fruit",
+        "prompt": "A plate holds nine apricots and six plums. Two fruits are picked at random without replacement. Someone predicts the chance of at least one plum as if each fruit were replaced and mixed back in. Find both probabilities. Is the approximation within one percentage point? Give your reasoning.",
+        "hint": "When would neither fruit be a plum?",
+        "solution": "Without replacement the chance is $1-(9/15)(8/14)=23/35$. With replacement it is $1-(9/15)^2=16/25$. The difference is $3/175$, or about $1.71$ percentage points. This exceeds the limit. Without replacement, picking an apricot first makes a second apricot less likely.",
+        "evidenceCriteria": [
+          "Calculate both probabilities for the same event.",
+          "Assess the approximation using the difference in percentage points."
+        ]
+      }
+    },
+    {
+      "goalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+      "de": {
+        "title": "Zwei Ausgaben in der Mensa",
+        "prompt": "An der linken Ausgabe warten bei kurzen Bestellungen $2$ von $40$ Gästen lange, bei großen $12$ von $30$. Rechts sind es $4$ von $80$ und $4$ von $10$. „Die linke Ausgabe macht langsam“, heißt es nach dieser einen Mittagspause. Prüfe die Aussage anhand der Teilquoten und Gesamtquoten. Welche Beobachtung fehlt für ein Urteil über die ganze Woche?",
+        "hint": "Welchen Anteil haben die großen Bestellungen an jeder Ausgabe?",
+        "solution": "Bei kurzen Bestellungen gilt $2/40=4/80=5\\,\\%$, bei großen $12/30=4/10=40\\,\\%$. Insgesamt warten links $14/70=20\\,\\%$, rechts $8/90\\approx8{,}9\\,\\%$ lange. Links haben große Bestellungen mehr Gewicht. Daraus folgt keine Wirkung der Ausgabe selbst. Für die Woche fehlen Beobachtungen zu anderen Zeiten und an anderen Tagen.",
+        "evidenceCriteria": [
+          "Vergleiche die bedingten und die gesamten Quoten mit den richtigen Bezugsgruppen.",
+          "Erkläre die Gesamtquote durch die Zusammensetzung und begrenze den Schluss aus einer Mittagspause."
+        ]
+      },
+      "en": {
+        "title": "Two school lunch counters",
+        "prompt": "At the left counter, $2$ of $40$ customers with small orders wait a long time, as do $12$ of $30$ with large orders. On the right the counts are $4$ of $80$ and $4$ of $10$. After that single lunch break someone says, “The left counter slows people down.” Assess the claim using group and overall rates. What observations are missing for a judgement about the whole week?",
+        "hint": "What share of orders at each counter are large?",
+        "solution": "For small orders $2/40=4/80=5\\,\\%$, and for large orders $12/30=4/10=40\\,\\%$. Overall, $14/70=20\\,\\%$ wait a long time on the left and $8/90\\approx8.9\\,\\%$ on the right. Large orders carry more weight on the left. The figures do not establish an effect of the counter itself. Other times and days are missing from the weekly picture.",
+        "evidenceCriteria": [
+          "Compare conditional and overall rates using the relevant groups.",
+          "Explain the overall rate through the mix and limit the conclusion from one lunch break."
+        ]
+      }
+    },
+    {
+      "goalId": "84069c5e-5526-57c1-9417-a886ccfd3f66",
+      "de": {
+        "title": "Radlampen paarweise prüfen",
+        "prompt": "Bei $75$ Fahrrädern wird festgehalten, wie viele der beiden Lampen leuchten. Bei keiner, einer oder beiden leuchtenden Lampen sind die Anzahlen der Räder $15$, $20$ und $40$. Schätze die Chance einer leuchtenden Lampe. Vergleiche die drei Balkenhöhen mit denen bei unabhängigen Lampen gleicher Chance. Beurteile anhand des Musters, wie gut das Modell die Paare beschreibt.",
+        "hint": "Ein Rad mit zwei leuchtenden Lampen trägt zwei Treffer zur Schätzung bei.",
+        "solution": "Von $150$ Lampen leuchten $20+2\\cdot40=100$, also schätzen wir $p=2/3$. Die Klassenwahrscheinlichkeiten sind $1/9,4/9,4/9$. Erwartet sind rund $8{,}33$, $33{,}33$, $33{,}33$ Räder. Beide Ränder liegen über, die Mitte unter der Erwartung. Ein gemeinsamer Stromanschluss könnte die Lampen koppeln. Die Daten lassen die Unabhängigkeit zweifelhaft erscheinen, weisen aber keinen bestimmten Grund nach.",
+        "evidenceCriteria": [
+          "Schätze die Einzelchance aus allen Lampen und leite die erwarteten Balkenhöhen her.",
+          "Vergleiche beide Ränder und die Mitte und begründe ein vorsichtiges Modellurteil."
+        ]
+      },
+      "en": {
+        "title": "Checking bicycle lights in pairs",
+        "prompt": "For $75$ bicycles someone records how many of the two lights work. The numbers of bikes with neither, one or both lights working are $15$, $20$ and $40$. Estimate the probability that a light works. Compare the three bar heights with those for independent lights with a common probability. Use the pattern to judge how well the model describes the pairs.",
+        "hint": "A bike with two working lights contributes two hits to the estimate.",
+        "solution": "Of $150$ lights, $20+2\\cdot40=100$ work, giving the estimate $p=2/3$. The class probabilities are $1/9,4/9,4/9$. The expected counts are about $8.33$, $33.33$, $33.33$ bikes. Both ends are above expectation and the middle is below. A shared power supply might link the lights. The data cast doubt on independence without establishing a particular cause.",
+        "evidenceCriteria": [
+          "Estimate the single-light probability from all lights and derive the expected bar heights.",
+          "Compare both ends and the middle and justify a cautious judgement about the model."
+        ]
+      }
+    },
+    {
+      "goalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+      "de": {
+        "title": "Ein Schließfach für den Schultag",
+        "prompt": "Die Schule will wissen, in welchen Jahrgangsstufen Tagesfächer gebraucht werden. Entwirf eine kurze Erhebung. Begründe die Merkmale und beschreibe Auswahl, Umfang, Schutz der Antworten und den Protokolleintrag für einen ausgegebenen, aber leeren Bogen.",
+        "hint": "Wie unterscheidest du „kein Bedarf“ von „kein Kreuz“?",
+        "solution": "Die Grundgesamtheit sind alle Lernenden. Je Stufe lose ich ein Viertel aus der vollständigen Liste aus, damit auch Personen ohne bisheriges Fach erreicht werden. „Hättest du letzte Woche ein Tagesfach genutzt?“ hat die Antworten Ja und Nein. Das misst den Bedarf für einen festen Zeitraum. Die Stufe erlaubt den gewünschten Vergleich. Die Schule lädt getrennt von den anonymen Antworten ein. Im Protokoll stehen Wortlaut, Zeitraum, Auswahl und je Stufe die Zahlen eingeladen, Ja, Nein, fehlend. Ein leerer Bogen erhöht nur die letzte Antwortkategorie. Nur ausreichend große Gruppen werden veröffentlicht.",
+        "evidenceCriteria": [
+          "Plane eine zur Frage passende Auswahl samt Umfang und begründe Bedarf und Stufe als Merkmale.",
+          "Zeige, wie die Erhebung dokumentiert, eine fehlende Antwort gezählt und die Person geschützt wird."
+        ]
+      },
+      "en": {
+        "title": "A locker for the school day",
+        "prompt": "The school wants to know which year groups need day lockers. Design a short survey. Justify the variables and describe selection, sample size, privacy and the log entry for a form returned blank.",
+        "hint": "How would you distinguish “no need” from “no box ticked”?",
+        "solution": "The population is all students. In each year I draw a quarter at random from the full list so people without a locker can be reached too. “Would you have used a day locker last week?” takes yes or no answers and measures need over a fixed period. Year group allows the requested comparison. The school handles invitations separately from anonymous answers. The log gives wording, dates, selection and counts per year for invited, yes, no and missing. A blank form adds only to the last response category. Only sufficiently large groups are published.",
+        "evidenceCriteria": [
+          "Plan a suitable selection and sample size and justify need and year group as variables.",
+          "Show how the survey is documented, a missing answer is counted and privacy is protected."
+        ]
+      }
+    },
+    {
+      "goalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+      "de": {
+        "title": "Wer liest die Schülerzeitung?",
+        "prompt": "Eine Schule mit $540$ Lernenden zählt $360$ freiwillige Antworten auf ihrer Zeitungsseite. Jede Person konnte nur einmal antworten. Davon lesen $225$ die Zeitung. Ein Bericht spricht von einer Mehrheit an der Schule. Prüfe, wie weit die Leserschaft in der Schule nach diesen Zahlen reichen kann. Wie viele zusätzliche Leserinnen und Leser wären für eine strikte Mehrheit nötig? Beurteile die Auswahl.",
+        "hint": "Wie viele Personen sind in keiner der beiden Antwortzahlen enthalten?",
+        "solution": "Es fehlen $180$ Antworten. Die Gesamtzahl der Lesenden liegt zwischen $225$ und $405$, ihr Anteil also zwischen $225/540$ und $405/540$. Für mehr als die Hälfte braucht es $271-225=46$ weitere. Die Umfrage auf der Zeitungsseite erreicht Lesende besonders leicht. Eine Mehrheit unter den Antwortenden belegt keine Schulmehrheit.",
+        "evidenceCriteria": [
+          "Leite beide Grenzen und die Mindestzahl für eine strikte Mehrheit her.",
+          "Erkläre, wie der Zugang über die Zeitungsseite die Aussage begrenzt."
+        ]
+      },
+      "en": {
+        "title": "Who reads the student newspaper?",
+        "prompt": "A school of $540$ students receives $360$ voluntary replies on its newspaper website. Each person could answer only once. Of those replying, $225$ read the paper. A report claims a majority of the school. Determine the possible range of readership across the school. How many additional readers would it take for a strict majority? Assess the selection.",
+        "hint": "How many people appear in neither response count?",
+        "solution": "There are $180$ missing responses. Total readership lies between $225$ and $405$, so its share lies between $225/540$ and $405/540$. More than half requires $271-225=46$ additional readers. The newspaper website is particularly likely to reach readers. A majority of respondents does not establish a school majority.",
+        "evidenceCriteria": [
+          "Derive both bounds and the minimum additional count for a strict majority.",
+          "Explain how recruiting through the newspaper website limits the claim."
+        ]
+      }
+    },
+    {
+      "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "de": {
+        "title": "Eine verdeckte Hörprobe",
+        "prompt": "Bei $16$ unabhängigen Hörproben soll Tia jeweils erkennen, welche von zwei Stimmen sie gerade gehört hat. Unter der Annahme reinen Ratens sind beide Antworten gleich wahrscheinlich. Vorher ist festgelegt: Ab zwölf richtigen Antworten verwerfen wir diese Annahme. Der Summenwert für höchstens elf richtige beträgt $0{,}9616$. Tia hat zwölf richtig. Begründe die Entscheidung und erkläre die Irrtumswahrscheinlichkeit für diese Regel. Was würde ein Ergebnis von elf richtigen Antworten aussagen?",
+        "hint": "Für welche Annahme gilt der angegebene Summenwert?",
+        "solution": "Zwölf liegt im kritischen Bereich. Wir verwerfen reines Raten. Bei reinem Raten verwirft die Regel mit Wahrscheinlichkeit rund $1-0{,}9616=0{,}0384$. Dies ist keine Wahrscheinlichkeit dafür, dass Tia geraten hat. Elf liegt außerhalb. Dann behalten wir die Annahme bei, ohne Raten bewiesen zu haben.",
+        "evidenceCriteria": [
+          "Entscheide für beide Ergebnisse nach der festgelegten Grenze und beschreibe die begrenzte Aussage.",
+          "Berechne das Risiko und beziehe es ausdrücklich auf Serien unter reinem Raten."
+        ]
+      },
+      "en": {
+        "title": "A blind listening trial",
+        "prompt": "In $16$ independent listening trials Tia tries to identify which of two voices she has just heard. Under pure guessing, both answers are equally likely. The rule is fixed in advance: reject guessing at twelve or more correct answers. The cumulative probability of at most eleven correct is $0.9616$. Tia gets twelve right. Justify the decision and explain the error probability for this rule. What would eleven correct answers tell you?",
+        "hint": "Under which assumption does the cumulative probability apply?",
+        "solution": "Twelve lies in the critical region. We reject pure guessing. Under pure guessing the rule rejects with probability about $1-0.9616=0.0384$. This is not the probability that Tia guessed. Eleven is outside the region. We would retain guessing without having proved it.",
+        "evidenceCriteria": [
+          "Decide for both counts using the fixed cutoff and describe what each decision establishes.",
+          "Calculate the risk and relate it explicitly to series under pure guessing."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+      "de": {
+        "title": "Ein Anteil für die nächste Zählung",
+        "prompt": "Bei einer Vogelzählung ist unter gleichbleibenden Bedingungen jeder unabhängig erfasste Vogel mit der bekannten Wahrscheinlichkeit $p=3/16$ ein Spatz. Für $256$ Vögel gilt $c=2$. Bestimme das Prognoseintervall für den Spatzenanteil und begründe, ob die Sigma-Näherung hier sinnvoll ist. Du darfst $\\sqrt{39}\\approx6{,}2450$ verwenden.",
+        "hint": "Was streut in Vögeln, was streut in Anteilen?",
+        "solution": "Für die Anzahl gilt $\\sigma=\\sqrt{39}>3$. Unabhängigkeit und konstante Trefferchance sind gegeben. Der Standardfehler ist $\\sqrt{39}/256$. Das Intervall hat die Grenzen $3/16\\pm2\\sqrt{39}/256$, also ungefähr $[0{,}1387;0{,}2363]$.",
+        "evidenceCriteria": [
+          "Leite die beiden Grenzen für den Anteil aus der Streuung her.",
+          "Prüfe die Modellbedingungen und die Streuung der Anzahl."
+        ]
+      },
+      "en": {
+        "title": "A proportion for the next count",
+        "prompt": "Under stable conditions each bird recorded independently has a known probability $p=3/16$ of being a sparrow. Use $256$ birds and $c=2$. Find the prediction interval for the proportion of sparrows and explain whether the sigma approximation is reasonable. You may use $\\sqrt{39}\\approx6.2450$.",
+        "hint": "Which spread is in birds and which is in proportions?",
+        "solution": "For the count, $\\sigma=\\sqrt{39}>3$. Independence and a constant chance are given. The standard error is $\\sqrt{39}/256$. The endpoints are $3/16\\pm2\\sqrt{39}/256$, giving approximately $[0.1387,\\,0.2363]$.",
+        "evidenceCriteria": [
+          "Derive both endpoints for the proportion from its spread.",
+          "Check the model assumptions and the spread of the count."
+        ]
+      }
+    },
+    {
+      "goalId": "4d906967-9f4b-5dc8-af7a-d403b95d61f5",
+      "de": {
+        "title": "Die dritte Gruppe",
+        "prompt": "Bei einer Fahrgastzählung gilt für alle Gruppen dasselbe Prognoseintervall für den Anteil mit Monatskarte. Alle Fahrgäste werden unabhängig mit bekannter, gleichbleibender Trefferchance ausgewählt, jede Gruppe ist gleich groß. Die ersten beiden Gruppen liegen außerhalb. „Zum Ausgleich muss die dritte Gruppe im Intervall liegen“, meint ein Fahrgast. Korrigiere die Aussage und erkläre, was das Intervall für den ersten Fahrgast der dritten Gruppe bedeutet.",
+        "hint": "Welche Information aus den ersten Gruppen verändert das Modell für die nächste?",
+        "solution": "Die früheren Ergebnisse ändern bei unabhängiger Auswahl die Verteilung für die dritte Gruppe nicht. Ihr Anteil kann wieder außerhalb liegen. Der erste Fahrgast hat eine Monatskarte oder hat keine. Das Intervall beschreibt den künftigen Gruppenanteil und gibt keine Grenzen für seine persönliche, bereits bekannte Trefferchance an.",
+        "evidenceCriteria": [
+          "Widerlege den geforderten Ausgleich mit der Unabhängigkeit der neuen Gruppe.",
+          "Unterscheide Gruppenanteil und einzelnen Fahrgast."
+        ]
+      },
+      "en": {
+        "title": "The third group",
+        "prompt": "A passenger survey uses the same prediction interval for the proportion with a monthly pass in every group. All passengers are chosen independently with the same known success probability, and all groups are the same size. The first two groups fall outside. “The third group must land inside to balance things out,” says a passenger. Correct the statement and explain what the interval says about the first passenger in the third group.",
+        "hint": "Does anything observed in the first two groups change the model for the next one?",
+        "solution": "With independent sampling the earlier results do not change the distribution for the third group. Its proportion can fall outside again. The first passenger either has a pass or does not. The interval predicts the future group proportion and gives no bounds for the already known individual probability.",
+        "evidenceCriteria": [
+          "Use independence of the new group to refute the claim that it must balance the earlier results.",
+          "Distinguish the group proportion from the individual outcome."
+        ]
+      }
+    },
+    {
+      "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "de": {
+        "title": "Welcher Bereich passt zu den Antworten?",
+        "prompt": "In einer unabhängigen Zufallsstichprobe lesen $24$ von $96$ Befragten täglich. Berechne durch Umkehren der Prognose das Konfidenzintervall zum Niveau von ungefähr $95{,}45\\,\\%$. Begründe, welche Seite der beiden Grenzen die passenden Werte enthält. Rechenhilfe: $\\sqrt{304}\\approx17{,}4356$.",
+        "hint": "Welche Trefferchance würde genau einen der beiden Ränder auf den gemessenen Anteil legen?",
+        "solution": "Es gilt $c=2$ und $h_n=1/4$. Quadrieren liefert $96(1/4-p)^2\\le4p(1-p)$ oder $100p^2-52p+6\\le0$. Die Nullstellen sind $(52\\pm\\sqrt{304})/200$. Die Parabel öffnet sich nach oben und der Testwert $1/4$ passt. Das Intervall reicht gerundet von $0{,}1728$ bis $0{,}3472$.",
+        "evidenceCriteria": [
+          "Wähle den Faktor und gewinne die Grenzen aus der Abstandsbedingung.",
+          "Begründe die Auswahl des Bereichs zwischen den Grenzen."
+        ]
+      },
+      "en": {
+        "title": "Which range fits the responses?",
+        "prompt": "In an independent random sample, $24$ of $96$ respondents read daily. Invert the prediction interval to find a confidence interval at a level of about $95.45\\,\\%$. Explain which side of the boundaries contains the compatible values. You may use $\\sqrt{304}\\approx17.4356$.",
+        "hint": "Which chance would put an endpoint exactly at the observed proportion?",
+        "solution": "Use $c=2$ and $h_n=1/4$. Squaring gives $96(1/4-p)^2\\le4p(1-p)$, or $100p^2-52p+6\\le0$. The roots are $(52\\pm\\sqrt{304})/200$. The parabola opens upwards and the test value $1/4$ fits. The rounded endpoints are $0.1728$ and $0.3472$.",
+        "evidenceCriteria": [
+          "Choose the factor and derive the endpoints from the distance condition.",
+          "Justify using the region between the roots."
+        ]
+      }
+    },
+    {
+      "goalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+      "de": {
+        "title": "Ein Intervall für jede Gruppe",
+        "prompt": "In einem Modell ist der Anteil der Mitglieder mit Gästekarte bekannt. Von $240$ unabhängigen Zufallsgruppen berechnet jede ein Intervall zum Niveau $95\\,\\%$. Nur $224$ der Intervalle enthalten den bekannten Anteil. Widerspricht das dem Niveau? Begründe und beschreibe, wie ein höheres Niveau die Intervalle aus denselben Daten verändert.",
+        "hint": "Was würde sich ändern, wenn alle Gruppen neu gezogen würden?",
+        "solution": "Als Richtwert erwartet man $240\\cdot0{,}95=228$ überdeckende Intervalle. Die beobachteten $224$ sind kein Widerspruch: Neue Stichproben ergeben neue Grenzen und eine schwankende Anzahl von Treffern. Ein höheres Niveau vergrößert den Faktor und damit die Breite jedes Intervalls.",
+        "evidenceCriteria": [
+          "Unterscheide erwartete von beobachteter Überdeckung.",
+          "Beschreibe die Wirkung des höheren Niveaus auf die Breite."
+        ]
+      },
+      "en": {
+        "title": "One interval per group",
+        "prompt": "In a model the proportion of members with a guest pass is known. Each of $240$ independent random groups calculates an interval at the $95\\,\\%$ level. Only $224$ of the intervals cover the known proportion. Does that contradict the level? Explain and describe how a higher level would change the intervals for the same data.",
+        "hint": "What would change if every group were sampled again?",
+        "solution": "The approximate expected number covering the proportion is $240\\cdot0.95=228$. The observed $224$ do not contradict that: new samples give new endpoints and the count that cover varies. A higher level increases the factor and widens each interval.",
+        "evidenceCriteria": [
+          "Distinguish expected from observed coverage.",
+          "Describe how the higher level changes the width."
+        ]
+      }
+    },
+    {
+      "goalId": "5c9ac68c-3928-518c-bbe0-e044667035a6",
+      "de": {
+        "title": "Für wen gilt der Schätzbereich?",
+        "prompt": "Ein Verein befragt nur zufällig ausgewählte Mitglieder seiner Jugendgruppe. Alle antworten. Für den Anteil, der längere Öffnungszeiten wünscht, erhält er das Intervall $[0{,}54;0{,}66]$. Beurteile die Aussage „Mehr als die Hälfte wünscht längere Öffnungszeiten“ für die Jugendgruppe und für alle Mitglieder.",
+        "hint": "Aus welcher Liste stammen die Antworten?",
+        "solution": "Der gesamte Schätzbereich liegt über $0{,}5$. Auf diesem Niveau sprechen die Daten für eine Mehrheit in der Jugendgruppe. Andere Mitglieder konnten nicht gezogen werden. Für den Gesamtverein folgt daraus kein Mehrheitsurteil.",
+        "evidenceCriteria": [
+          "Begründe das Urteil für die Jugendgruppe mit der Intervallgrenze.",
+          "Begründe die Reichweite anhand der Auswahl."
+        ]
+      },
+      "en": {
+        "title": "Who does the estimate describe?",
+        "prompt": "A club surveys a random sample drawn only from its youth group. Everyone responds. Its interval for the proportion wanting longer opening hours is $[0.54,\\,0.66]$. Assess the claim that more than half want longer opening hours, for the youth group and for the entire club.",
+        "hint": "Which list did the responses come from?",
+        "solution": "The whole interval lies above $0.5$. At this level the data support a majority in the youth group. Other members could not be selected, so the survey does not establish a majority for the club as a whole.",
+        "evidenceCriteria": [
+          "Use the interval boundary to justify the verdict for the youth group.",
+          "Use the sampling frame to explain the scope of the conclusion."
+        ]
+      }
+    },
+    {
+      "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+      "de": {
+        "title": "Eine Höhe, zwei Senkrechte",
+        "prompt": "In einem Konfidenzdiagramm stehen $p$ waagerecht und $h$ senkrecht. Für $n=144$ und $c=1{,}96$ reicht der senkrechte Abschnitt bei $p=0{,}24$ von $0{,}1702$ bis $0{,}3098$, bei $p=0{,}50$ von $0{,}4183$ bis $0{,}5817$. Von $144$ unabhängig ausgewählten Fahrgästen haben $44$ eine Monatskarte. Welcher der beiden Anteile ist mit der Zählung verträglich? Erkläre, wie du liest und ob die Angaben für beide Grenzen des Konfidenzintervalls reichen.",
+        "hint": "Welche Koordinate steht nach der Zählung fest?",
+        "solution": "Die Höhe ist $h_n=44/144\\approx0{,}3056$. Die Waagerechte trifft bei $p=0{,}24$ den Bereich, bei $p=0{,}50$ verläuft sie darunter. Nur der erste Wert passt. Die zwei Senkrechten geben keine Schnittpunkte dieser Waagerechten mit dem Rand an.",
+        "evidenceCriteria": [
+          "Prüfe beide Kandidaten bei festgehaltener Höhe.",
+          "Erkläre, welche Information über die Grenzen fehlt."
+        ]
+      },
+      "en": {
+        "title": "One height, two vertical slices",
+        "prompt": "A confidence diagram has $p$ on its horizontal and $h$ on its vertical axis. For $n=144$ and $c=1.96$ the vertical slice at $p=0.24$ runs from $0.1702$ to $0.3098$, and at $p=0.50$ it runs from $0.4183$ to $0.5817$. Of $144$ passengers sampled independently, $44$ have a monthly pass. Which of the two proposed proportions fits the count? Explain how you read the diagram and whether the data give both endpoints of the confidence interval.",
+        "hint": "Which coordinate is fixed after the count?",
+        "solution": "The height is $h_n=44/144\\approx0.3056$. The horizontal line passes through the region at $p=0.24$ but below it at $p=0.50$. Only the first value fits. The two vertical slices do not locate the endpoints of this horizontal slice.",
+        "evidenceCriteria": [
+          "Check both proposed values at the observed height.",
+          "Explain what information about the endpoints is missing."
+        ]
+      }
+    },
+    {
+      "goalId": "410221ed-540c-5daf-8c42-d8dd12e9100a",
+      "de": {
+        "title": "Wie viele Antworten fehlen noch?",
+        "prompt": "Eine unabhängige Zufallsbefragung mit Zurücklegen hat schon $318$ Antworten. Über den Anteil im Verein ist vorab nichts bekannt. Beim Faktor $1{,}96$ soll die volle Breite der symmetrischen Näherung höchstens $0{,}074$ betragen. Wie viele zusätzliche Antworten braucht der Verein mindestens? Begründe den Ansatz und das Minimum.",
+        "hint": "Welche Entfernung von der Mitte ist erlaubt?",
+        "solution": "Die halbe Breite ist $0{,}037$. Wegen $p(1-p)=1/4-(p-1/2)^2\\le1/4$ verlangt die Mitte den größten Umfang. Aus $n\\ge1{,}96^2/(4\\cdot0{,}037^2)\\approx701{,}5340$ folgt die erste zulässige ganze Zahl $702$. Es fehlen $702-318=384$ Antworten.",
+        "evidenceCriteria": [
+          "Leite den erforderlichen Gesamtumfang aus Breite und ungünstigstem Anteil her.",
+          "Begründe das Aufrunden und rechne die vorhandenen Antworten an."
+        ]
+      },
+      "en": {
+        "title": "How many more responses are needed?",
+        "prompt": "An independent random survey with replacement already has $318$ responses. Nothing is known in advance about the club proportion. At a factor of $1.96$ the full width of the symmetric approximation must be at most $0.074$. What is the smallest number of additional responses needed? Justify your plan and the minimum.",
+        "hint": "What distance from the centre is allowed?",
+        "solution": "The margin is $0.037$. Since $p(1-p)=1/4-(p-1/2)^2\\le1/4$, the centre requires the largest sample. From $n\\ge1.96^2/(4\\cdot0.037^2)\\approx701.5340$ the first admissible integer is $702$. A further $702-318=384$ responses are needed.",
+        "evidenceCriteria": [
+          "Derive the required total from the width and the worst-case proportion.",
+          "Justify rounding up and account for the existing responses."
+        ]
+      }
+    }
+  ]
+}

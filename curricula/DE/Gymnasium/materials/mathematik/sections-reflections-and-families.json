@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+      "de": {
+        "title": "Schatten auf der geneigten Fläche",
+        "prompt": "Bei einer Sonnenuhr endet der Zeiger in $P(9\\mid 7\\mid 18)$. Sonnenlicht fällt in Richtung $\\begin{pmatrix}-2\\\\1\\\\-4\\end{pmatrix}$. Die unbegrenzt gedachte Fläche hat die Gleichung $y+z=16$. Stelle ein Modell für den Lichtweg auf und bestimme, wo der Schatten der Spitze liegt. Begründe, ob das Licht diesen Punkt erreicht.",
+        "hint": "Was unterscheidet den Lichtstrahl von der ganzen Geraden?",
+        "solution": "Der Strahl ist $\\vec x=\\begin{pmatrix}9\\\\7\\\\18\\end{pmatrix}+t\\begin{pmatrix}-2\\\\1\\\\-4\\end{pmatrix}$ mit $t\\ge0$. Aus $7+t+18-4t=16$ folgt $t=3$. Damit liegt der Schatten bei $S(3\\mid 10\\mid 6)$. Der positive Parameter beschreibt die vorgegebene Lichtrichtung.",
+        "evidenceCriteria": [
+          "Beschreibe den Strahl ab der Spitze mit seiner Richtung.",
+          "Bestimme den Schnittpunkt und deute den Parameter für den Lichtweg."
+        ]
+      },
+      "en": {
+        "title": "Shadow on a sloping surface",
+        "prompt": "A sundial has its tip at $P(9\\mid 7\\mid 18)$. Sunlight travels in direction $\\begin{pmatrix}-2\\\\1\\\\-4\\end{pmatrix}$. The receiving surface is modelled by the unlimited plane $y+z=16$. Model the light path and find the shadow of the tip. Explain whether the light reaches this point.",
+        "hint": "How does the ray differ from the whole line?",
+        "solution": "The ray is $\\vec x=\\begin{pmatrix}9\\\\7\\\\18\\end{pmatrix}+t\\begin{pmatrix}-2\\\\1\\\\-4\\end{pmatrix}$ with $t\\ge0$. Solving $7+t+18-4t=16$ gives $t=3$. The shadow is therefore at $S(3\\mid 10\\mid 6)$. The positive parameter puts it in the direction in which light travels.",
+        "evidenceCriteria": [
+          "Describe the ray from the tip with its direction.",
+          "Find the intersection and interpret the parameter for the light path."
+        ]
+      }
+    },
+    {
+      "goalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+      "de": {
+        "title": "Zwei Ebenen einer Gaube",
+        "prompt": "Eine Dachgaube hat eine Fläche in der Ebene mit Punkten $P(s\\mid 2+t\\mid 9+s-t)$, die zweite liegt in $x+y+z=17$. Begründe, warum eine Schnittgerade entsteht. Gib sie in Parameterform an und prüfe Stützpunkt und Richtung.",
+        "hint": "Welche Beziehung zwischen den Ebenenparametern folgt aus der zweiten Gleichung?",
+        "solution": "Einsetzen ergibt $2s+11=17$, also $s=3$. Der zweite Parameter bleibt frei und beschreibt genau die Schnittgerade $g:\\ \\vec x=\\begin{pmatrix}3\\\\2\\\\12\\end{pmatrix}+t\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}$. Der Stützpunkt entsteht bei $s=3,t=0$ und hat Koordinatensumme $17$. Die Richtung gehört zum freien Parameter der ersten Ebene und hat mit der Normalen der zweiten das Skalarprodukt $0+1-1=0$.",
+        "evidenceCriteria": [
+          "Leite die vollständige Schnittgerade mit einem freien Parameter her.",
+          "Prüfe einen Punkt und die Richtung in beiden Ebenen."
+        ]
+      },
+      "en": {
+        "title": "Two planes of a dormer",
+        "prompt": "One face of a dormer lies in the plane with points $P(s\\mid 2+t\\mid 9+s-t)$ and the other lies in $x+y+z=17$. Explain why the intersection is a line. Give its parametric equation and check the base point and direction.",
+        "hint": "What relation between the plane parameters follows from the second equation?",
+        "solution": "Substitution gives $2s+11=17$, hence $s=3$. The other parameter remains free and describes precisely the line $g:\\ \\vec x=\\begin{pmatrix}3\\\\2\\\\12\\end{pmatrix}+t\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}$. The base point comes from $s=3,t=0$ and its coordinates sum to $17$. The direction belongs to the free parameter in the first plane and its dot product with the second normal is $0+1-1=0$.",
+        "evidenceCriteria": [
+          "Derive the entire intersection line with one free parameter.",
+          "Check a point and the direction in both planes."
+        ]
+      }
+    },
+    {
+      "goalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+      "de": {
+        "title": "Schnitt durch ein dreieckiges Prisma",
+        "prompt": "Ein Modell einer Dachgaube ist ein gerades Prisma mit Bodenpunkten $A(0\\mid 0\\mid 0)$, $B(8\\mid 0\\mid 0)$ und $C(0\\mid 6\\mid 0)$. Der Deckel liegt bei $z=9$ senkrecht über dem Boden. Bestimme für $x+2y+z=15$ alle Ecken der Schnittfigur in Randreihenfolge und begründe die Form.",
+        "hint": "Welche Höhen wären auf den drei senkrechten Kantengeraden nötig?",
+        "solution": "Über $A,B,C$ wären die Höhen $15,7,3$ nötig. Nur $P(8\\mid 0\\mid 7)$ und $Q(0\\mid 6\\mid 3)$ liegen auf den Kanten. Unten erreicht $x+2y$ höchstens $12$. Oben gilt $x+2y=6$, das liefert $R(0\\mid 3\\mid 9)$ und $S(6\\mid 0\\mid 9)$. Auf der dritten Deckelkante liegen die Endwerte beide über $6$. Der Rand läuft über $P,Q,R,S$ zurück: erst auf der schräg zum Achsenkreuz stehenden Seitenfläche, dann auf $x=0$, auf dem Deckel und auf $y=0$. Vier verschiedene Randstrecken bilden ein Viereck.",
+        "evidenceCriteria": [
+          "Bestimme alle Eckpunkte innerhalb der Kanten.",
+          "Ordne die Ecken über gemeinsame Flächen und benenne die Figur."
+        ]
+      },
+      "en": {
+        "title": "A section through a triangular prism",
+        "prompt": "A model dormer is a right prism with base vertices $A(0\\mid 0\\mid 0)$, $B(8\\mid 0\\mid 0)$ and $C(0\\mid 6\\mid 0)$. Its top is at $z=9$ directly above the base. For $x+2y+z=15$ find all section vertices in boundary order and justify the shape.",
+        "hint": "Which heights would be needed on the three vertical edge lines?",
+        "solution": "Above $A,B,C$ the required heights would be $15,7,3$. Only $P(8\\mid 0\\mid 7)$ and $Q(0\\mid 6\\mid 3)$ lie on the edges. At the base $x+2y$ reaches at most $12$. At the top $x+2y=6$ gives $R(0\\mid 3\\mid 9)$ and $S(6\\mid 0\\mid 9)$. Both endpoint values on the third top edge exceed $6$. Follow $P,Q,R,S$ and return to the start: first along the side face oblique to the horizontal axes, then on $x=0$, on the top and on $y=0$. Four distinct boundary segments form a quadrilateral.",
+        "evidenceCriteria": [
+          "Find all vertices on the finite edges.",
+          "Order the vertices using common faces and name the shape."
+        ]
+      }
+    },
+    {
+      "goalId": "976def9e-c81c-5875-9d87-a1024318ce48",
+      "de": {
+        "title": "Rückweg zum Original",
+        "prompt": "Im Tanzsaal sind nur die Bildpositionen $R^{\\prime}(14\\mid 3\\mid 5)$ und $S^{\\prime}(8\\mid 7\\mid 11)$ einer Geraden und das Zentrum $Z(9\\mid 8\\mid 7)$ bekannt. Rekonstruiere die ursprüngliche Gerade und prüfe die Zuordnung für beide Positionen.",
+        "hint": "Welche Regel bringt einen Bildpunkt an seinen Ausgangsort zurück?",
+        "solution": "Zweimal der Ortsvektor des Zentrums minus der Bildvektor ergibt $R(4\\mid 13\\mid 9)$ und $S(10\\mid 9\\mid 3)$. Somit ist $g:\\ \\vec x=\\begin{pmatrix}4\\\\13\\\\9\\end{pmatrix}+t\\begin{pmatrix}6\\\\-4\\\\-6\\end{pmatrix}$. Beide Paare haben die Koordinatensummen $\\begin{pmatrix}18\\\\16\\\\14\\end{pmatrix}$, also beide den Mittelpunkt $Z$.",
+        "evidenceCriteria": [
+          "Rekonstruiere die Gerade aus den beiden Urbildern.",
+          "Prüfe beide Mittelpunkte."
+        ]
+      },
+      "en": {
+        "title": "Back to the original",
+        "prompt": "In a dance studio only the image positions $R^{\\prime}(14\\mid 3\\mid 5)$ and $S^{\\prime}(8\\mid 7\\mid 11)$ of a line and the centre $Z(9\\mid 8\\mid 7)$ are known. Reconstruct the original line and check the correspondence for both positions.",
+        "hint": "Which rule takes an image point back to its original position?",
+        "solution": "Twice the position vector of the centre minus each image position vector gives $R(4\\mid 13\\mid 9)$ and $S(10\\mid 9\\mid 3)$. Thus $g:\\ \\vec x=\\begin{pmatrix}4\\\\13\\\\9\\end{pmatrix}+t\\begin{pmatrix}6\\\\-4\\\\-6\\end{pmatrix}$. The coordinate sums of both pairs are $\\begin{pmatrix}18\\\\16\\\\14\\end{pmatrix}$, so both have midpoint $Z$.",
+        "evidenceCriteria": [
+          "Recover the line from both original points.",
+          "Check both midpoints."
+        ]
+      }
+    },
+    {
+      "goalId": "fcd1d180-ddce-5408-8c5d-70e417b179e7",
+      "de": {
+        "title": "Der Abstand zur Achse",
+        "prompt": "Ein Drachen macht im Modell eine Halbdrehung um die Achse durch $H(2\\mid 7\\mid 6)$ mit Richtung $\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}$. Wohin gelangt die Spitze $P(10\\mid 11\\mid 5)$? Begründe und prüfe den verwendeten Mittelpunkt.",
+        "hint": "Wie erkennst du unter den Achsenpunkten den Lotfußpunkt?",
+        "solution": "Für $F(2+2t\\mid 7\\mid 6+t)$ muss $2(8-2t)+(-1-t)=0$ gelten. So folgt $t=3$, also $F(8\\mid 7\\mid 9)$ und $P'(6\\mid 3\\mid 13)$. Die halbe Summe der beiden Ortsvektoren ergibt den Achsenpunkt $F$, und $2\\cdot2-4=0$ bestätigt das Lot.",
+        "evidenceCriteria": [
+          "Leite den Lotfuß auf der Achse her und bestimme das Bild.",
+          "Prüfe Mittelpunkt und senkrechte Verbindung."
+        ]
+      },
+      "en": {
+        "title": "The distance to the axis",
+        "prompt": "A model kite makes a half-turn about the axis through $H(2\\mid 7\\mid 6)$ in direction $\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}$. Where does its tip $P(10\\mid 11\\mid 5)$ go? Justify and check the midpoint you use.",
+        "hint": "How can you identify the perpendicular foot among the points on the axis?",
+        "solution": "For $F(2+2t\\mid 7\\mid 6+t)$ we need $2(8-2t)+(-1-t)=0$. This gives $t=3$, hence $F(8\\mid 7\\mid 9)$ and $P'(6\\mid 3\\mid 13)$. Half the sum of the two position vectors gives the axis point $F$, and $2\\cdot2-4=0$ checks perpendicularity.",
+        "evidenceCriteria": [
+          "Derive the foot on the axis and find the image.",
+          "Check the midpoint and perpendicular displacement."
+        ]
+      }
+    },
+    {
+      "goalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
+      "de": {
+        "title": "Die gespiegelte Sichtlinie",
+        "prompt": "Eine Sichtlinie im Tanzsaal geht durch $A(3\\mid 6\\mid 7)$ und $B(7\\mid 2\\mid 9)$. Die Spiegelwand liegt in $x+y=12$. Bestimme die Bildgerade und prüfe ihre Zuordnung zu den beiden Punkten.",
+        "hint": "Welche Richtung haben die Verbindungen von den Punkten zu ihren Bildern?",
+        "solution": "Bei beiden Punkten ist die Summe der ersten beiden Koordinaten $9$. Bis zur Wand fehlen $3$, also ändert sich längs der Normalen jede der ersten beiden Koordinaten um $3/2$ bis zum Lotfuß und um $3$ bis zum Bild. So folgen $A'(6\\mid 9\\mid 7)$ und $B'(10\\mid 5\\mid 9)$ sowie $g':\\ \\vec x=\\begin{pmatrix}6\\\\9\\\\7\\end{pmatrix}+t\\begin{pmatrix}4\\\\-4\\\\2\\end{pmatrix}$. Die Mittelpunkte haben jeweils die Koordinatensumme $12$ in den ersten beiden Einträgen. Beide Verbindungen verlaufen normal zur Wand. Hier bleibt die Richtung erhalten, weil die Sichtlinie parallel zur Wand liegt.",
+        "evidenceCriteria": [
+          "Bestimme die Bildgerade aus zwei zugeordneten Punkten.",
+          "Prüfe für beide Paare die Symmetrie zur Wand."
+        ]
+      },
+      "en": {
+        "title": "The reflected line of sight",
+        "prompt": "A line of sight in a dance studio passes through $A(3\\mid 6\\mid 7)$ and $B(7\\mid 2\\mid 9)$. The mirror wall lies in $x+y=12$. Find the image line and verify its correspondence to the two points.",
+        "hint": "In which direction do the segments from the points to their images run?",
+        "solution": "For both points the first two coordinates add to $9$. The shortfall to the wall is $3$, so moving along the normal changes each of the first two coordinates by $3/2$ to the foot and by $3$ to the image. This gives $A'(6\\mid 9\\mid 7)$ and $B'(10\\mid 5\\mid 9)$ and hence $g':\\ \\vec x=\\begin{pmatrix}6\\\\9\\\\7\\end{pmatrix}+t\\begin{pmatrix}4\\\\-4\\\\2\\end{pmatrix}$. At each midpoint the first two coordinates sum to $12$. Both segments are normal to the wall. The direction happens to be preserved because the line of sight is parallel to the wall.",
+        "evidenceCriteria": [
+          "Determine the image line from two corresponding points.",
+          "Check symmetry about the wall for both pairs."
+        ]
+      }
+    },
+    {
+      "goalId": "985d5529-a586-50eb-bd7f-2db2be8906d1",
+      "de": {
+        "title": "Die Rückseite der Vitrine",
+        "prompt": "Im Edelsteinmuseum liegt die Rückseite einer Vitrine in $2x+z=19$. Eine Spiegelwand steht in $y-x=4$. Bestimme die Ebene des Spiegelbilds und kontrolliere sie mit dem Bild eines weiteren Punkts.",
+        "hint": "Was geschieht mit der Höhe bei dieser senkrechten Wand?",
+        "solution": "Für $P(x\\mid y\\mid z)$ ist $P'(y-4\\mid x+4\\mid z)$ das Bild: Der Mittelpunkt liegt auf der Wand, der Verbindungsvektor ist ein Vielfaches von $\\begin{pmatrix}-1\\\\1\\\\0\\end{pmatrix}$. Die Punkte $A(7\\mid 10\\mid 5)$, $B(7\\mid 12\\mid 5)$ und $C(8\\mid 10\\mid 3)$ werden zu $A'(6\\mid 11\\mid 5)$, $B'(8\\mid 11\\mid 5)$ und $C'(6\\mid 12\\mid 3)$. Sie liegen nicht auf einer Geraden und erfüllen $2y+z=27$. Das ist die Bildebene. Für $D(9\\mid 15\\mid 1)$ ergibt die Spiegelregel unabhängig $D'(11\\mid 13\\mid 1)$. Die Probe ergibt $2\\cdot13+1=27$.",
+        "evidenceCriteria": [
+          "Leite die Bildebene aus der Spiegelung her.",
+          "Kontrolliere sie mit einem weiteren Punkt-Bildpunkt-Paar."
+        ]
+      },
+      "en": {
+        "title": "The back of the display case",
+        "prompt": "In a gemstone museum the back of a display case lies in $2x+z=19$. A mirror wall lies in $y-x=4$. Determine the plane of the reflected back and check it with the image of another point.",
+        "hint": "What happens to height at this vertical wall?",
+        "solution": "For $P(x\\mid y\\mid z)$ the image is $P'(y-4\\mid x+4\\mid z)$: the midpoint lies on the wall and the displacement is a multiple of $\\begin{pmatrix}-1\\\\1\\\\0\\end{pmatrix}$. The points $A(7\\mid 10\\mid 5)$, $B(7\\mid 12\\mid 5)$ and $C(8\\mid 10\\mid 3)$ become $A'(6\\mid 11\\mid 5)$, $B'(8\\mid 11\\mid 5)$ and $C'(6\\mid 12\\mid 3)$. They are not collinear and satisfy $2y+z=27$. This is the image plane. For $D(9\\mid 15\\mid 1)$ the reflection rule independently gives $D'(11\\mid 13\\mid 1)$. The check gives $2\\cdot13+1=27$.",
+        "evidenceCriteria": [
+          "Derive the image plane from the reflection.",
+          "Check it with another original and image pair."
+        ]
+      }
+    },
+    {
+      "goalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+      "de": {
+        "title": "In welcher Höhe schneiden sich die Geraden?",
+        "prompt": "Eine Geradenschar ist durch $g_a:\\ \\vec x=\\begin{pmatrix}6\\\\1\\\\a\\end{pmatrix}+t\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$ gegeben. Eine feste Gerade hat die Gleichung $h:\\ \\vec x=\\begin{pmatrix}4\\\\9\\\\11\\end{pmatrix}+s\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}$. Finde die Einstellung für einen Schnitt und ordne die Lage bei allen anderen Einstellungen ein.",
+        "hint": "Welche Koordinaten hängen nicht von der Einstellung ab?",
+        "solution": "Aus $1+2t=9$ folgt $t=4$. Dann gilt $6+4=4+2s$, also $s=3$. Die Höhen stimmen überein bei $a-4=11+3$, also $a=18$. Beide Geraden liefern $P(10\\mid 9\\mid 14)$. Sonst unterscheiden sich dort die Höhen. Die Richtungsvektoren sind keine Vielfachen, also sind die Geraden dann windschief.",
+        "evidenceCriteria": [
+          "Bestimme die Einstellung aus der Gleichheit aller Koordinaten und prüfe den Schnitt.",
+          "Begründe die Lage in den übrigen Fällen."
+        ]
+      },
+      "en": {
+        "title": "At what height do the lines meet?",
+        "prompt": "A family of lines is given by $g_a:\\ \\vec x=\\begin{pmatrix}6\\\\1\\\\a\\end{pmatrix}+t\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$. A fixed line has equation $h:\\ \\vec x=\\begin{pmatrix}4\\\\9\\\\11\\end{pmatrix}+s\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}$. Find the setting for an intersection and classify the relative position at all other settings.",
+        "hint": "Which coordinates are independent of the setting?",
+        "solution": "From $1+2t=9$ we get $t=4$. Now $6+4=4+2s$ gives $s=3$. The heights agree when $a-4=11+3$, giving $a=18$. Both lines yield $P(10\\mid 9\\mid 14)$. Otherwise the heights there differ. The directions are not multiples, so the lines are then skew.",
+        "evidenceCriteria": [
+          "Find the setting by matching all coordinates and verify the intersection.",
+          "Justify the relative position in the remaining cases."
+        ]
+      }
+    },
+    {
+      "goalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+      "de": {
+        "title": "Eine Ebene durch zwei Marken",
+        "prompt": "Bei einer Sonnenuhr liegen die möglichen Stellungen einer Fläche in den Ebenen $E_a:\\ 2y+z-18+a(x-y+2)=0$. Welche Ebenen enthalten $P(5\\mid 7\\mid 4)$? Welche davon enthalten auch $Q(9\\mid 5\\mid 2)$? Deute den Unterschied.",
+        "hint": "Welche Bedingung hinterlässt jede Marke für die Einstellung?",
+        "solution": "Bei $P$ verschwinden die beiden Teile: $14+4-18=0$ und $5-7+2=0$. Deshalb liegt die Marke in jeder Ebene. Für $Q$ folgt $-6+6a=0$, also $a=1$. Nur diese Ebene enthält beide Marken. Die erste Marke liegt auf der gemeinsamen Geraden, die zweite legt eine einzelne Stellung fest.",
+        "evidenceCriteria": [
+          "Bestimme und begründe für beide Marken die möglichen Einstellungen.",
+          "Erkläre den geometrischen Unterschied."
+        ]
+      },
+      "en": {
+        "title": "One plane through two marks",
+        "prompt": "The planes of a sundial model are $E_a:\\ 2y+z-18+a(x-y+2)=0$. Which planes contain $P(5\\mid 7\\mid 4)$? Which of those also contain $Q(9\\mid 5\\mid 2)$? Interpret the difference.",
+        "hint": "What condition does each mark impose on the setting?",
+        "solution": "At $P$ both parts vanish: $14+4-18=0$ and $5-7+2=0$. This mark therefore belongs to every plane. For $Q$ we get $-6+6a=0$, hence $a=1$. Only this plane contains both marks. The first mark lies on the common line, whereas the second fixes a single setting.",
+        "evidenceCriteria": [
+          "Determine and justify the possible settings for each mark.",
+          "Explain the geometric difference."
+        ]
+      }
+    },
+    {
+      "goalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+      "de": {
+        "title": "Winkel zwischen zwei Dachebenen",
+        "prompt": "Die Ebenen einer verstellbaren Dachgaube haben die Gleichungen $E_a:\\ ax+6z=21$ und $H:\\ z=8$. Gesucht sind alle reellen Einstellungen, bei denen der kleinere Winkel zwischen ihnen $60^\\circ$ beträgt. Prüfe und deute die Ergebnisse.",
+        "hint": "Welche beiden Richtungen bestimmen den Winkel zwischen den Ebenen?",
+        "solution": "Die Normalen sind $\\begin{pmatrix}a\\\\0\\\\6\\end{pmatrix}$ und $\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$. Der Kosinus des kleineren Winkels ist $6/\\sqrt{a^2+36}=1/2$. Quadrieren ergibt $a^2+36=144$, also $a=\\pm6\\sqrt3$. Beide Werte liefern $6/12=1/2$. Die Ebenen steigen in entgegengesetzten horizontalen Richtungen an und bilden denselben Winkel zur waagerechten Ebene.",
+        "evidenceCriteria": [
+          "Leite sämtliche Einstellungen aus der Winkelbedingung her und prüfe sie.",
+          "Erkläre die beiden Lagen im Raum."
+        ]
+      },
+      "en": {
+        "title": "Angle between two roof planes",
+        "prompt": "Two planes of an adjustable dormer have equations $E_a:\\ ax+6z=21$ and $H:\\ z=8$. Find all real settings for which the smaller angle between them is $60^\\circ$. Check and interpret the results.",
+        "hint": "Which two directions determine the angle between the planes?",
+        "solution": "The normals are $\\begin{pmatrix}a\\\\0\\\\6\\end{pmatrix}$ and $\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$. The cosine of the smaller angle is $6/\\sqrt{a^2+36}=1/2$. Squaring gives $a^2+36=144$, hence $a=\\pm6\\sqrt3$. Both values give $6/12=1/2$. The planes rise in opposite horizontal directions and make the same angle with the horizontal plane.",
+        "evidenceCriteria": [
+          "Derive all settings from the angle condition and check them.",
+          "Explain the two orientations in space."
+        ]
+      }
+    }
+  ]
+}
