@@ -26,6 +26,7 @@ import {
   type TaskUnitTreeOptions,
 } from '../src/utils/taskUnitPlacement'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
+import { blockHoldsTask } from './lib/courseBlockTasks'
 import { UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import {
@@ -481,7 +482,7 @@ function checkPublishedPhysics(pathAMath: UnitGraphLandscape) {
 
 checkCurveInputs(catalog)
 const physicsBlocks = read('scripts/config/canonical-course-physik.json').blocks as
-  { id: string; level: 'I' | 'E' | 'G' | 'L' | 'X'; taskId?: string }[]
+  { id: string; level: 'I' | 'E' | 'G' | 'L' | 'X'; taskId?: string; practiceIds?: string[] }[]
 for (const [suffix, levels] of [
   ['seki-physics', 'I'], ['sekii-physics-gk', 'EG'], ['sekii-physics-lk', 'EGLX'],
   ['physics-gk', 'IEG'], ['physics-lk', 'IEGLX'],
@@ -530,7 +531,7 @@ for (const [suffix, levels] of [
     assert(!learner.units.some(unit => unit.preparationGoalIds.includes(centripetal)))
   }
   for (const { goalId } of physicsHistory.assessments) {
-    const matches = physicsBlocks.filter(block => block.taskId === goalId)
+    const matches = physicsBlocks.filter(block => blockHoldsTask(block, goalId))
     assert.equal(matches.length, 1, goalId)
     check(goalId, matches[0].level, matches[0].id, 'stays')
   }
