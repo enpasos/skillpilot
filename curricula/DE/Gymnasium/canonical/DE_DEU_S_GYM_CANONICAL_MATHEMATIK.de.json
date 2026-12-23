@@ -3817,7 +3817,10 @@
         "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
         "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
         "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
-        "f2fd0dc1-7e7c-56ad-aadc-856a61c01756"
+        "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+        "9fa41c90-055d-5ca9-9b31-876b18e274db",
+        "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+        "5c3af33f-c7e6-5292-9967-8f38ec599663"
       ],
       "requires": [],
       "applicability": {
@@ -108754,6 +108757,373 @@
         "solutionContent": "**A.** Im endgültigen Plan ist $b_{21}=38$ in Zeile zwei, Spalte eins die Zahl der abends buchbaren Plätze im Holzkurs. Dasselbe Angebot steht im alten Plan in Zeile eins, Spalte zwei bei $a_{12}=34$.\n\n**B.** Erst beide Pläne nach Holz, Ton, Metall sowie morgens, abends ordnen. In dieser Reihenfolge heißen der alte Plan $A$ und der endgültige $B$. Ein Plus soll zusätzliche Plätze bedeuten, daher:\n\n$$\nB-A=\\begin{pmatrix}34&38\\\\32&28\\\\24&54\\end{pmatrix}-\\begin{pmatrix}26&34\\\\38&22\\\\28&46\\end{pmatrix}=\\begin{pmatrix}8&4\\\\-6&6\\\\-4&8\\end{pmatrix}\n$$\n\nNur Holz gewinnt morgens Plätze. Die negativen Zahlen stehen für weggefallene Plätze.\n\n**C.** Mit beiden Plänen in der gemeinsamen Reihenfolge gilt $A+2X=B$. Daher gilt für die Änderung einer Überarbeitung\n\n$$\nX=\\tfrac12(B-A)=\\begin{pmatrix}4&2\\\\-3&3\\\\-2&4\\end{pmatrix}.\n$$\n\nZum Beispiel verlor Ton morgens bei jeder Überarbeitung drei Plätze.\n\n**D.** Für je einen Tag beider Pläne ergibt sich\n\n$$\nA+B=\\begin{pmatrix}60&72\\\\70&50\\\\52&100\\end{pmatrix}.\n$$\n\nDie Holzzeile zählt $60+72=132$ Plätze. Zwei alte Tage ergeben $2(26+34)=120$. Der Entwurf überschätzt den Zuwachs: Bezogen auf zwei alte Tage sind es $(132-120)/120=0{,}10$, also $10\\,\\%$.",
         "taskContentEn": "An open workshop lists the bookable places per course and time slot for one day under its old schedule and one day under its final schedule.\n\n**A.** Entries are called $a_{ij}$ in the old schedule and $b_{ij}$ in the final schedule. Which course and time slot does $b_{21}$ describe? Give the row, column and number of places for that offer in each schedule.\n\n**Old schedule**\n\n| Course | Morning | Evening |\n| --- | ---: | ---: |\n| Wood | $26$ | $34$ |\n| Clay | $38$ | $22$ |\n| Metal | $28$ | $46$ |\n\n**Final schedule**\n\n| Course | Evening | Morning |\n| --- | ---: | ---: |\n| Metal | $54$ | $24$ |\n| Wood | $38$ | $34$ |\n| Clay | $28$ | $32$ |\n\n**B.** The noticeboard needs the change since the old schedule for every cell. Give the complete change matrix in the order of the old schedule and justify the signs. Which course gains places in the morning?\n\n**C.** There were two revisions between the old and final schedules. For each offer, the change in places in the second revision was the same as in the first. Write a matrix equation with unknown change $X$ for one revision. Solve it and interpret a negative entry of $X$.\n\n**D.** A combined schedule is needed for one day under the old schedule and one day under the final one. Give the combined matrix in the order of the old schedule. A draft notice says, “Over these two days wood has $20\\,\\%$ more places than on two days under the old schedule.” Decide by calculation whether the notice is accurate and give the actual percentage change.\n\nYou may submit everything as text. Each part is worth $3$ marks. The pass mark is $10$ out of $12$.",
         "solutionContentEn": "**A.** In the final schedule, $b_{21}=38$ in row two, column one counts evening places on the wood course. The same offer appears in row one, column two in the old schedule at $a_{12}=34$.\n\n**B.** Align both schedules by wood, clay, metal and by morning, evening. In this order call the old schedule $A$ and the final one $B$. A plus sign should mean extra places, giving\n\n$$\nB-A=\\begin{pmatrix}34&38\\\\32&28\\\\24&54\\end{pmatrix}-\\begin{pmatrix}26&34\\\\38&22\\\\28&46\\end{pmatrix}=\\begin{pmatrix}8&4\\\\-6&6\\\\-4&8\\end{pmatrix}\n$$\n\nOnly wood gains morning places. Negative entries are places removed.\n\n**C.** With both schedules in the same order, $A+2X=B$. The change in one revision is therefore\n\n$$\nX=\\tfrac12(B-A)=\\begin{pmatrix}4&2\\\\-3&3\\\\-2&4\\end{pmatrix}.\n$$\n\nFor example, the morning clay course lost three places at each revision.\n\n**D.** One day under each schedule gives\n\n$$\nA+B=\\begin{pmatrix}60&72\\\\70&50\\\\52&100\\end{pmatrix}.\n$$\n\nThe wood row counts $60+72=132$ places. Two days under the old schedule give $2(26+34)=120$. The draft overstates the increase: relative to two old days it is $(132-120)/120=0.10$, or $10\\,\\%$."
+      },
+      "phase": "Q1"
+    },
+    {
+      "id": "9fa41c90-055d-5ca9-9b31-876b18e274db",
+      "shortKey": "assess_community_centre_chairs",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du rekonstruierst, wie Stühle zwischen Saal und Hof verteilt werden, und prüfst, wann die beobachteten Anteile für die nächste Runde taugen.",
+      "descriptionEn": "You reconstruct how chairs move between a hall and a courtyard and judge when observed fractions can be used for the next round.",
+      "requires": [
+        "6aa593a3-6690-581d-9b7d-37cac78187a1"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K2.2",
+          "K3.2",
+          "K4.2"
+        ],
+        "guidingIdeas": [
+          "L1",
+          "L2",
+          "L4"
+        ],
+        "phase": "Q1",
+        "area": "LinearAlgebra",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_COMMUNITY_CENTRE_CHAIRS"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/community-centre-chairs-20261223-v1/author-assessment.json",
+      "title": "Stühle für Saal und Hof",
+      "titleEn": "Chairs for the hall and the courtyard",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "5e893892-393e-5df0-b705-fb3b3458122f",
+          "03685f87-7570-5bb3-b1c7-134124abb317",
+          "6f09c97e-779b-500b-8092-3fb9696aa5bb",
+          "9bf67cce-4c8f-5497-8e64-825b83c6aa40",
+          "6aa593a3-6690-581d-9b7d-37cac78187a1"
+        ],
+        "coveredStrands": [
+          "L1",
+          "L2",
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 15,
+          "passingPoints": 12.5,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Den Gegenstrom aus dem unveränderten Bestand herleiten und den Vorgang als vollständigen gerichteten Graphen mit beiden Bleibeschleifen und herkunftsbezogenen Anteilen darstellen. Nur Wechselpfeile oder gleiche Anteile allein wegen gleicher Wechselzahlen verfehlen den Kern. Detail: Eine Schleife in Worten deuten. Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Ohne Kern erhält der Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen- oder Schreibfehler lassen einen erkennbar richtigen Kern bestehen. Folgefehler zählen nur dort, wo sie entstehen.",
+              "descriptionEn": "Essential: Infer the return flow from the unchanged count and represent the move as a full directed graph with both loops and source-based fractions. Omitting the loops or assuming equal switching fractions solely because the flows are equal misses the core. Detail: Interpret one loop in words. Award $2.5$ marks for demonstrated core reasoning and a further $0.5$ for the detail. Without the core the step earns zero. Accept equivalent evidence anywhere in the response and all valid methods. Minor arithmetic or notation slips preserve a clearly demonstrated core. Count a carried error only where it arose."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Den Wechsel in der neuen Reihenfolge als Übergangsmatrix mit zugehörigem Anfangsvektor darstellen und die Einträge durch Herkunft und Ziel beziehungsweise Ort erklären. Eine Verwechslung von Herkunft und Ziel verfehlt den Kern. Detail: Die Aufteilung des neuen Gesamtbestands durch Summe und Unterschied nachvollziehbar machen.",
+              "descriptionEn": "Essential: Represent the moves in the new order as a transition matrix with its matching initial vector and explain the entries by source and destination or by location. Confusing source and destination misses the core. Detail: Explain the new starting counts using the total and the difference."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Beide neuen Bestände als Summe der tatsächlichen Zuflüsse berechnen und so das Urteil über den Ausgleich belegen. Ein Viertel des Gesamtbestands oder ein behaupteter Ausgleich wegen gleicher Prozente verfehlt den Kern. Detail: Die Summe der neuen Bestände mit dem Anfang vergleichen.",
+              "descriptionEn": "Essential: Calculate both new counts by combining the actual contributions and use them to judge the claim of balance. Taking a quarter of the entire stock or assuming balance just because the percentages match misses the core. Detail: Compare the new total with the initial total."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Den Vorschlag anhand von Zustandsraum, quadratischer Form, Nichtnegativität und Verteilung je Herkunft begründet prüfen. Wer die passenden Zeilensummen zur Freigabe nutzt, verfehlt den Kern. Detail: Eine der abweichenden Summen als Überverteilung oder fehlenden Anteil deuten.",
+              "descriptionEn": "Essential: Check the proposal by reasoning about the state space, square shape, nonnegativity and full allocation per source. Approving it on the basis of its row sums misses the core. Detail: Interpret one wrong sum as overallocation or an unaccounted fraction."
+            },
+            {
+              "id": "E",
+              "points": 3,
+              "description": "Kern: Aus Bestandsänderung und Transportverhältnis die Wechselanteile beider Herkünfte rekonstruieren, damit die Modellmatrix begründen und ihre Eignung an der neuen Auswahlregel messen. Bloße Bestandsdifferenzen sind keine Wechselanteile. Detail: Die rekonstruierte Hofspalte in Worten deuten.",
+              "descriptionEn": "Essential: Recover both source-specific switching fractions from the change in stock and the ratio of flows, justify the model matrix and assess it against the new selection rule. A difference of stock counts alone is not a switching fraction. Detail: Interpret the reconstructed courtyard column in words."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/community-centre-chairs-20261223-v1/author-assessment.json",
+        "taskContent": "In einem Bürgerhaus werden dieselben Stühle vor jeder Veranstaltung zwischen Saal und Hof verteilt. Zustände sind Spaltenvektoren. Bei einer Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an, jede Spalte ergibt $1$.\n\n**A.** Wie sieht der vollständige Übergangsgraph der beobachteten Runde aus? Vor dem Umstellen stehen $132$ Stühle im Saal und $88$ im Hof. Danach ist die Verteilung gleich. Genau $33$ Stühle wurden aus dem Saal in den Hof getragen. Gib eine Pfeilliste mit Anteilen an. Wofür steht eine seiner Schleifen?\n\n**B.** Das Formular führt den Hof zuerst. Trage die Matrix der beobachteten Runde und den Anfangsvektor für den nächsten Aufbau ein. Dann sind vor dem Umstellen von insgesamt $272$ Stühlen genau $64$ mehr im Saal als im Hof. Zeige, wie sich die Anfangszahlen ergeben, und erkläre dem Hausdienst die Bedeutung aller Einträge.\n\n**C.** Für diesen neuen Aufbau wird die Regel geändert: An beiden Orten wechselt jetzt genau der Anteil, der in der beobachteten Runde vom Saal in den Hof ging. „Dann bleibt die Besetzung gleich“, meint ein Helfer. Beurteile das mit einer Rechnung für die vollständige neue Verteilung, in der die Zuflüsse zu jedem Ort erkennbar sind. Kontrolliere die Summe.\n\n**D.** Ein anderer Vorschlag für Saal und Hof trägt an beiden Rändern dieselben Ortsnamen in derselben Reihenfolge:\n\n$$\nN=\\begin{pmatrix}11/16&5/16\\\\7/16&9/16\\end{pmatrix}\n$$\n\nJemand hat die Summe jeder Zeile markiert und den Vorschlag als stochastische Übergangsmatrix freigegeben. Prüfe die Freigabe mit der Konvention des Formulars. Begründe alle Bedingungen aus der Sache und deute eine auffällige Summe.\n\n**E.** Nach einem Umbau stehen anfangs $154$ Stühle im Saal und $91$ im Hof. Danach stehen genau $147$ Stühle im Saal. Die Helfer haben in Gruppen getragen: Für je fünf Stühle, die hineinkamen, gingen sechs hinaus. Entwickle aus der Zählung ein Modell für den heutigen Wechsel und deute die rekonstruierte Hofspalte. Morgen müssen frisch gepolsterte Stühle unabhängig von ihrem Standort in den Saal. Reicht das heutige Modell für eine Vorhersage? Begründe.\n\nBegründe deine Antworten. Du kannst alles als Text abgeben. Jeder Teil zählt $3$ Punkte. Bestanden ab $12{,}5$ von $15$ Punkten.",
+        "solutionContent": "**A.** Weil die Saalzahl gleich bleibt, müssen auch $33$ Stühle aus dem Hof in den Saal gekommen sein. Mit $S$ für Saal und $H$ für Hof lautet die Liste $S\\to H:33/132=1/4$, $S\\to S:99/132=3/4$, $H\\to S:33/88=3/8$, $H\\to H:55/88=5/8$. Die Saalschleife erfasst die Stühle, die im Saal bleiben.\n\n**B.** Die Reihenfolge ist Hof, Saal. Der kleinere Bestand ist $(272-64)/2=104$, der größere $168$. Deshalb lauten Matrix und neuer Start\n\n$$\nM=\\begin{pmatrix}5/8&1/4\\\\3/8&3/4\\end{pmatrix},\\qquad \\vec v=\\begin{pmatrix}104\\\\168\\end{pmatrix}\n$$\n\nVom Hof bleiben fünf Achtel dort und drei Achtel gehen hinein. Vom Saal geht ein Viertel hinaus und drei Viertel bleiben drinnen. Oben im Vektor steht die Hofzahl vor dem neuen Aufbau, unten die Saalzahl.\n\n**C.** In der Reihenfolge Hof, Saal ergibt sich\n\n$$\n\\begin{pmatrix}3/4&1/4\\\\1/4&3/4\\end{pmatrix}\\begin{pmatrix}104\\\\168\\end{pmatrix}=\\begin{pmatrix}78+42\\\\26+126\\end{pmatrix}=\\begin{pmatrix}120\\\\152\\end{pmatrix}\n$$\n\nAus dem Saal kommen $42$ Stühle in den Hof, aus dem Hof gehen $26$ in den Saal. Gleiche Prozente verschiedener Bestände ergeben hier verschiedene Wechselzahlen. Insgesamt sind es $120+152=272$.\n\n**D.** Die Matrix ist quadratisch, weil dieselben beiden Orte vorher und nachher vorkommen. Negative Einträge wären negative Stuhlanteile, hier sind alle nichtnegativ. Jeder Ausgangsbestand muss vollständig und genau einmal verteilt werden. Daher zählt die Spaltensumme. Die Zeilensummen sind zwar jeweils $1$, die Spaltensummen aber $18/16$ und $14/16$. Aus der ersten Gruppe würde mehr verteilt, als vorhanden ist. Die Freigabe ist falsch.\n\n**E.** Pro Gruppe verliert der Saal einen Stuhl. Der Rückgang um $154-147=7$ Stühle bedeutet sieben Gruppen. Also kamen $35$ herein und $42$ gingen hinaus. Für den Hof ist der Wechselanteil $35/91=5/13$, für den Saal $42/154=3/11$. In der Reihenfolge Hof, Saal ist das Modell\n\n$$\nP=\\begin{pmatrix}8/13&3/11\\\\5/13&8/11\\end{pmatrix}\n$$\n\nVon den Hofstühlen bleiben acht Dreizehntel draußen und fünf Dreizehntel gehen hinein. Die Gruppe ist geschlossen. Für eine Vorhersage mit derselben Matrix müssten die Anteile weiter gelten und nur vom jetzigen Ort abhängen. Morgen hängt die Entscheidung auch vom Polstern ab. Die genaue heutige Zählung belegt weder feste künftige Anteile noch die Verteilung der frisch gepolsterten Stühle auf beide Orte.",
+        "taskContentEn": "A community centre moves the same chairs between its hall and courtyard before each event. States are column vectors. In a transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$, and each column sums to $1$.\n\n**A.** What is the full transition graph for the observed move? Before the move there are $132$ chairs in the hall and $88$ in the courtyard. The distribution is the same afterwards. Exactly $33$ chairs went from the hall to the courtyard. Give an arrow list with fractions. What does one of its loops represent?\n\n**B.** The form puts the courtyard first. Enter the matrix of the observed move and the starting vector for the next setup. Before that move, of $272$ chairs in total there are exactly $64$ more in the hall than in the courtyard. Show how you obtain the starting counts and explain all entries to the staff.\n\n**C.** For this new setup the rule changes: at both locations the fraction switching is now the fraction that went from the hall to the courtyard in the observed round. A helper says, “Then the counts stay the same.” Judge this by calculating the full new distribution, showing the contributions to each location. Check the total.\n\n**D.** Another proposal for the hall and courtyard carries both location labels in the same order along both edges:\n\n$$\nN=\\begin{pmatrix}11/16&5/16\\\\7/16&9/16\\end{pmatrix}\n$$\n\nSomeone has marked each row sum and approved the proposal as a stochastic transition matrix. Check the approval under the convention used on the form. Justify each condition in context and interpret one sum that stands out.\n\n**E.** After refurbishment there are initially $154$ chairs in the hall and $91$ in the courtyard. Afterwards exactly $147$ chairs are in the hall. The helpers moved them in batches: for every five chairs carried in, six were carried out. Build a model of today's move from the tally and interpret the reconstructed courtyard column. Tomorrow every newly upholstered chair must go into the hall regardless of where it is. Is today's model sufficient for a prediction? Explain.\n\nExplain your answers. You may submit everything as text. Each part is worth $3$ marks. The pass mark is $12.5$ out of $15$.",
+        "solutionContentEn": "**A.** The unchanged hall count requires $33$ chairs to have come in from the courtyard. With $S$ for the hall and $H$ for the courtyard the list is $S\\to H:33/132=1/4$, $S\\to S:99/132=3/4$, $H\\to S:33/88=3/8$, $H\\to H:55/88=5/8$. The hall loop accounts for chairs staying in the hall.\n\n**B.** The order is courtyard, hall. The smaller count is $(272-64)/2=104$ and the larger is $168$. The matrix and new starting vector are therefore\n\n$$\nM=\\begin{pmatrix}5/8&1/4\\\\3/8&3/4\\end{pmatrix},\\qquad \\vec v=\\begin{pmatrix}104\\\\168\\end{pmatrix}\n$$\n\nOf the courtyard chairs, five eighths stay outside and three eighths go inside. Of the hall chairs, one quarter go outside and three quarters stay inside. The vector gives the courtyard count at the top and the hall count below, both before the new setup.\n\n**C.** In the order courtyard, hall, the result is\n\n$$\n\\begin{pmatrix}3/4&1/4\\\\1/4&3/4\\end{pmatrix}\\begin{pmatrix}104\\\\168\\end{pmatrix}=\\begin{pmatrix}78+42\\\\26+126\\end{pmatrix}=\\begin{pmatrix}120\\\\152\\end{pmatrix}\n$$\n\nFrom the hall $42$ chairs go outside, while $26$ go from the courtyard to the hall. Equal percentages of different stocks give different flows here. The total is $120+152=272$.\n\n**D.** The matrix is square because the same two places occur before and after the move. Negative entries would mean negative fractions of chairs, and every entry here is nonnegative. Each source stock must be allocated in full exactly once, so the column sums matter. Both row sums are $1$, but the columns give $18/16$ and $14/16$. The first group would distribute more chairs than it contains. The approval is wrong.\n\n**E.** Each batch reduces the hall count by one chair. A fall of $154-147=7$ chairs means seven batches. Thus $35$ came in and $42$ went out. The courtyard switching fraction is $35/91=5/13$ and the hall switching fraction is $42/154=3/11$. In the order courtyard, hall, the model is\n\n$$\nP=\\begin{pmatrix}8/13&3/11\\\\5/13&8/11\\end{pmatrix}\n$$\n\nOf the courtyard chairs eight thirteenths stay outside and five thirteenths go inside. The group is closed. To predict with the same matrix the fractions would have to remain stable and depend only on present location. Tomorrow the decision also depends on upholstery. Today's exact tally establishes neither fixed future fractions nor how newly upholstered chairs are split between locations."
+      },
+      "phase": "Q1"
+    },
+    {
+      "id": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+      "shortKey": "assess_audio_programme_order",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du prüfst die Programmfolge einer Hör-App, rekonstruierst die Reihenfolge zweier Regeln und zeigst, über welche Zwischenzustände ein Beitrag ausgewählt wird.",
+      "descriptionEn": "You check an audio app's programme sequence, reconstruct the order of two rules and show which intermediate states can lead to a selection.",
+      "requires": [
+        "10a33d93-dc20-5edd-ae3b-32338d05407c",
+        "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+        "c23c4364-b5ea-513a-9d78-76bf7f113d1b"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K2.2",
+          "K4.2",
+          "K5.2"
+        ],
+        "guidingIdeas": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "phase": "Q1",
+        "area": "LinearAlgebra",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_AUDIO_PROGRAMME_ORDER"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/audio-programme-order-20261223-v1/author-assessment.json",
+      "title": "Welche Regel lief zuletzt in der Hör-App?",
+      "titleEn": "Which rule ran last in the audio app?",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "10a33d93-dc20-5edd-ae3b-32338d05407c",
+          "304111dd-426b-520b-a275-3fa37da1b0e0",
+          "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+          "c23c4364-b5ea-513a-9d78-76bf7f113d1b"
+        ],
+        "coveredStrands": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Die Verteilung am dritten Platz aus der am zweiten entwickeln und beide zur Entscheidung über den ersten Platz mit Wortmehrheit nutzen. Ein erneuter Start mit der Anfangsverteilung verfehlt den Kern. Detail: Beide Summen prüfen. Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Ohne Kern erhält der Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen- oder Schreibfehler lassen einen erkennbar richtigen Kern bestehen. Folgefehler zählen nur dort, wo sie entstehen.",
+              "descriptionEn": "Essential: Develop the third-slot distribution from the second-slot distribution and use both to find the first slot in which speech is more likely. Restarting from the initial distribution misses the core. Detail: Check both totals. Award $2.5$ marks for demonstrated core reasoning and a further $0.5$ for the detail. Without the core the step earns zero. Accept equivalent evidence anywhere in the response and all valid methods. Minor arithmetic or notation slips preserve a clearly demonstrated core. Count a carried error only where it arose."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Beim Bilden der direkten Matrix jede Zielzeile der ersten Regel mit der passenden Herkunftsspalte der zweiten verbinden. Die drei übereinstimmenden Zwischenzustände begründen die Dimensionsbedingung. Die vollständige Matrix und der erklärte Eintrag Musik nach Wort belegen das Produkt. Eintragsweises Multiplizieren verfehlt den Kern. Detail: Das Format des Ergebnisses mit zwei Zielzeilen und zwei Herkunftsspalten angeben.",
+              "descriptionEn": "Essential: Build the direct matrix by matching each destination row of the first rule with the corresponding source column of the second. The three matching intermediate states justify the dimension condition. Demonstrate the product with the complete matrix and the explained music-to-speech entry. Multiplying entries in matching positions misses the core. Detail: State the result has two destination rows and two source columns."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Aus der erreichbaren Wortwahrscheinlichkeit die tatsächliche Reihenfolge und den unbekannten Anteil begründet rekonstruieren und als passend geordnetes Produkt darstellen. Ein zuerst wirkender linker Faktor oder die Behauptung, beide Folgen seien austauschbar, verfehlt den Kern. Detail: Die Wirkung der umgekehrten Reihenfolge am Endwert erläutern.",
+              "descriptionEn": "Essential: Justify the actual order and the unknown fraction from the range of possible speech probabilities and represent the sequence by the correctly ordered product. Putting the first operation on the left or claiming that the sequences are interchangeable misses the core. Detail: Explain the effect of reversing the rules using the final probability."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Eine eigene lesbare Darstellung entwerfen und die Wahl damit begründen, dass man darin die Beiträge der drei Zwischenzustände zur Rückkehr nach Musik vergleichen und den häufigsten Weg ablesen kann. Eine bloße Endverteilung oder nur der Name eines Diagramms verfehlt den Kern. Jede Darstellung mit dieser Zuordnung und nachvollziehbarer Wahl zählt. Detail: Die fehlende Information in einer reinen Bestandsdarstellung benennen.",
+              "descriptionEn": "Essential: Design a readable representation and justify the choice by showing how it lets the reader compare the contributions from all three intermediate states and identify the most common route back to music. A final distribution alone or just the name of a chart misses the core. Accept any reasoned display conveying these links. Detail: Identify the information missing from a display of stocks alone."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/audio-programme-order-20261223-v1/author-assessment.json",
+        "taskContent": "Eine Hör-App wählt für jeden Platz im Programm einen Wort- oder Musikbeitrag. Verteilungen sind Spaltenvektoren in der Reihenfolge Wort, Musik. Bei jeder Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an, jede Spalte ergibt $1$.\n\n**A.** Auf welchem der nächsten beiden Plätze im Nachtprogramm ist Wort erstmals wahrscheinlicher als Musik? Der erste Platz hat mit Wahrscheinlichkeit $3/16$ einen Wortbeitrag. Für jeden Wechsel zum nächsten Platz gilt\n\n$$\nP=\\frac18\\begin{pmatrix}7&3\\\\1&5\\end{pmatrix}\n$$\n\nBelege dein Urteil mit beiden Verteilungen und prüfe ihre Summen.\n\n**B.** Im Tagesprogramm nimmt die App einen Umweg. Die erste Regel $U$ wählt als Zwischenzustand Lesung, Gespräch oder Lied, in dieser Reihenfolge. Die zweite Regel $V$ wählt daraus den endgültigen Wort- oder Musikbeitrag.\n\n$$\nU=\\frac1{16}\\begin{pmatrix}9&3\\\\5&7\\\\2&6\\end{pmatrix},\\qquad V=\\frac18\\begin{pmatrix}7&3&1\\\\1&5&7\\end{pmatrix}\n$$\n\nGib die vollständige Matrix für den direkten Wechsel an. Zeige an ihrem Eintrag von Musik nach Wort, wie alle Zwischenzustände beitragen. Begründe, warum die Regeln in dieser Reihenfolge zusammenpassen, und gib das Format des Ergebnisses an.\n\n**C.** Für ein Sonderprogramm liefen die Regeln $A$ und $B$ je einmal. Bei $A$ kommt Wort nach Wort mit Wahrscheinlichkeit $5/7$, nach Musik mit $2/7$. Bei $B$ ist die Wortwahrscheinlichkeit für beide Herkünfte dieselbe unbekannte Zahl $p$. Das Protokoll nennt als exakte Wortwahrscheinlichkeit am Ende $13/16$. Rekonstruiere Reihenfolge und fehlende Wahrscheinlichkeit. Gib den Ablauf als Matrixprodukt am Startvektor $\\vec v$ an. Erkläre, ob ein Tausch das Ergebnis ändern würde.\n\n**D.** Zurück zum Tagesprogramm: Die Redaktion will für einen Start mit Musik sehen, über welche Zwischenzustände Musik am Ende wiederkehrt und welcher Weg am häufigsten ist. Entwirf dafür eine beschriftete Darstellung im Chat. Begründe deine Wahl. Ein Redakteur schlägt vor, nur die Bestände am Anfang und am Ende als Säulen zu zeigen. Was bliebe für seine Frage offen?\n\nBegründe deine Antworten. Du kannst alles als Text abgeben. Jeder Teil zählt $3$ Punkte. Bestanden ab $10$ von $12$ Punkten.",
+        "solutionContent": "**A.** Der Start hat die Verteilung\n\n$$\n\\begin{pmatrix}3/16\\\\13/16\\end{pmatrix}\n$$\n\nFür den zweiten und dritten Platz ergibt sich\n\n$$\n\\vec v_2=P\\begin{pmatrix}3/16\\\\13/16\\end{pmatrix}=\\begin{pmatrix}15/32\\\\17/32\\end{pmatrix},\\qquad \\vec v_3=P\\vec v_2=\\begin{pmatrix}39/64\\\\25/64\\end{pmatrix}\n$$\n\nErst auf dem dritten Platz ist Wort wahrscheinlicher. Die Summen sind $32/32$ und $64/64$.\n\n**B.** Die einzelnen Regeln verbinden verschiedene Zustandsräume und sind deshalb rechteckig. Die drei Zwischenzustände passen im Produkt zusammen. Es bleiben zwei Zielzeilen und zwei Herkunftsspalten. Das Produkt ist\n\n$$\nVU=\\frac1{128}\\begin{pmatrix}63+15+2&21+21+6\\\\9+25+14&3+35+42\\end{pmatrix}=\\begin{pmatrix}5/8&3/8\\\\3/8&5/8\\end{pmatrix}\n$$\n\nVon Musik nach Wort kommen über Lesung, Gespräch und Lied die Beiträge $21/128$, $21/128$ und $6/128$. Die Anteile einer Route werden multipliziert, die getrennten Routen addiert.\n\n**C.** Wäre $A$ zuletzt gelaufen, läge die Wortwahrscheinlichkeit zwischen $2/7$ und $5/7$. Denn der neue Wortanteil ist ein gewichtetes Mittel dieser beiden Werte: Die Gewichte sind die vorherigen Wort- und Musikanteile und ergeben zusammen eins. Der Protokollwert ist größer. Also lief zuerst $A$, zuletzt $B$, mit $p=13/16$. Der Ablauf ist $BA\\vec v$. Umgekehrt stellt $B$ zuerst die Wortwahrscheinlichkeit $13/16$ ein, worauf $A$ den Wert $(5/7)(13/16)+(2/7)(3/16)=71/112$ liefert. Die letzte Regel trifft in den beiden Folgen auf verschiedene Zwischenverteilungen und behandelt sie unterschiedlich.\n\n**D.** Ein Flussbild führt von links nach rechts vom Start Musik über Lesung, Gespräch oder Lied zum Ende Musik. Beschrifte die drei durchgehenden Wege mit ihren Anteilen an allen Starts mit Musik: über Lesung $(3/16)(1/8)=3/128$, über Gespräch $(7/16)(5/8)=35/128$, über Lied $(6/16)(7/8)=42/128$. Der Weg über das Lied ist am häufigsten. Jede Beschriftung gehört zu einer bestimmten Route. Die Endverteilung allein fasst die Routen zusammen und zeigt ihre Beiträge nicht.",
+        "taskContentEn": "An audio app picks speech or music for each slot in its programme. Distributions are column vectors in the order speech, music. In each transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$, and every column sums to $1$.\n\n**A.** At which of the next two slots does speech first become more likely than music in the night programme? The first slot has probability $3/16$ of speech. At each change to the next slot the rule is\n\n$$\nP=\\frac18\\begin{pmatrix}7&3\\\\1&5\\end{pmatrix}\n$$\n\nUse both distributions to support your decision and check their totals.\n\n**B.** In the daytime programme the app takes an indirect route. Its first rule $U$ picks a reading, a conversation or a song as an intermediate state, in that order. Its second rule $V$ then picks the final speech or music item.\n\n$$\nU=\\frac1{16}\\begin{pmatrix}9&3\\\\5&7\\\\2&6\\end{pmatrix},\\qquad V=\\frac18\\begin{pmatrix}7&3&1\\\\1&5&7\\end{pmatrix}\n$$\n\nGive the complete matrix for the direct transition. Use its music-to-speech entry to show how all intermediate states contribute. Explain why the rules fit together in this order and state the dimensions of the result.\n\n**C.** In a special programme the two rules $A$ and $B$ each ran once. Under $A$, speech follows speech with probability $5/7$ and follows music with probability $2/7$. Under $B$, the probability of speech is the same unknown number $p$ for both sources. The log gives an exact final speech probability of $13/16$. Reconstruct the order and the missing probability. Express the sequence as a matrix product acting on the initial vector $\\vec v$. Explain whether swapping the rules would change the outcome.\n\n**D.** Return to the daytime programme. For a music start, the editors want to see the intermediate states through which music returns at the end and which route is most common. Design a labelled representation in the chat. Justify your choice. An editor proposes displaying just the initial and final totals as bars. What part of the question would that leave unanswered?\n\nExplain your answers. You may submit everything as text. Each part is worth $3$ marks. The pass mark is $10$ out of $12$.",
+        "solutionContentEn": "**A.** The initial distribution is\n\n$$\n\\begin{pmatrix}3/16\\\\13/16\\end{pmatrix}\n$$\n\nFor slots two and three you get\n\n$$\n\\vec v_2=P\\begin{pmatrix}3/16\\\\13/16\\end{pmatrix}=\\begin{pmatrix}15/32\\\\17/32\\end{pmatrix},\\qquad \\vec v_3=P\\vec v_2=\\begin{pmatrix}39/64\\\\25/64\\end{pmatrix}\n$$\n\nSpeech first becomes more likely in the third slot. The sums are $32/32$ and $64/64$.\n\n**B.** The separate rules connect different state spaces, which here gives rectangular matrices. The three intermediate states match in the product. Two destination rows and two source columns remain. The product is\n\n$$\nVU=\\frac1{128}\\begin{pmatrix}63+15+2&21+21+6\\\\9+25+14&3+35+42\\end{pmatrix}=\\begin{pmatrix}5/8&3/8\\\\3/8&5/8\\end{pmatrix}\n$$\n\nFrom music to speech the contributions via reading, conversation and song are $21/128$, $21/128$ and $6/128$. Multiply along each route and add the separate routes.\n\n**C.** If $A$ ran last, the speech probability would lie between $2/7$ and $5/7$: the two probabilities are weighted by the source shares, which sum to one. The logged value is higher. So $A$ ran first and $B$ last, with $p=13/16$. The sequence is $BA\\vec v$. In reverse order $B$ first sets the speech probability to $13/16$, after which $A$ gives $(5/7)(13/16)+(2/7)(3/16)=71/112$. The final rules in the two sequences act differently on their intermediate distributions.\n\n**D.** A flow diagram runs from left to right, from music through a reading, a conversation or a song and back to music. Label the three full routes as fractions of all music starts: via a reading $(3/16)(1/8)=3/128$, via a conversation $(7/16)(5/8)=35/128$ and via a song $(6/16)(7/8)=42/128$. The song route is most common. Each label belongs to a specific route. The final distribution pools the routes and hides their individual contributions."
+      },
+      "phase": "Q1"
+    },
+    {
+      "id": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+      "shortKey": "assess_compost_weighing_log",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du prüfst, welche Massen vor dem Umschichten auf zwei Kompostplätzen liegen konnten, und entwickelst Rückrechnungen für das Wiegeprotokoll.",
+      "descriptionEn": "You check what masses could have been on two compost plots before a transfer and develop ways to reconstruct them from the weighing log.",
+      "requires": [
+        "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+        "ce198bc9-b014-52ba-814f-25cc3e020668"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K1.2",
+          "K2.2",
+          "K5.2"
+        ],
+        "guidingIdeas": [
+          "L1",
+          "L2"
+        ],
+        "phase": "Q1",
+        "area": "LinearAlgebra",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_COMPOST_WEIGHING_LOG"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/compost-weighing-log-20261223-v1/author-assessment.json",
+      "title": "Das Wiegeprotokoll der Kompostplätze",
+      "titleEn": "The compost weighing log",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 23 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+          "ce198bc9-b014-52ba-814f-25cc3e020668"
+        ],
+        "coveredStrands": [
+          "L1",
+          "L2"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Die kleinstmögliche Berichtigung aus dem erreichbaren Bereich begründen und den ursprünglichen Eintrag durch den eindeutig erzwungenen, aber unzulässigen Vorgänger ausschließen. „Eindeutig, also möglich“ oder die Summe allein verfehlt den Kern. Detail: Beide erzwungenen Massen ihren Plätzen zuordnen und in Kilogramm angeben. Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Ohne Kern erhält der Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen- oder Schreibfehler lassen einen erkennbar richtigen Kern bestehen. Folgefehler zählen nur dort, wo sie entstehen.",
+              "descriptionEn": "Essential: Justify the smallest possible correction using the reachable range and rule out the original entry by showing that its unique predecessor is infeasible. “Unique, therefore possible” or checking only the total misses the core. Detail: Assign both implied masses to their plots and give them in kilograms. Award $2.5$ marks for demonstrated core reasoning and a further $0.5$ for the detail. Without the core the step earns zero. Accept equivalent evidence anywhere in the response and all valid methods. Minor arithmetic or notation slips preserve a clearly demonstrated core. Count a carried error only where it arose."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die für beliebige Endmassen gültige inverse Matrix bestimmen und durch ein Produkt mit der Ausgangsmatrix als Inverse prüfen. Eintragsweise Kehrwerte oder die Deutung negativer Koeffizienten als Übergangsanteile widersprechen dem belegten Rückweg und verfehlen den Kern. Detail: Den Zusatz anhand eines bestimmten Eintrags der eigenen Rückmatrix beurteilen.",
+              "descriptionEn": "Essential: Determine the inverse matrix valid for arbitrary final masses and verify it by multiplying by the original matrix. Entrywise reciprocals or interpreting negative coefficients as transition fractions contradict the verified reverse operation and miss the core. Detail: Judge the note using a specific entry of the reverse matrix."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Die vollständige Familie zulässiger Vorgänger aus dem Verlust der Herkunftsinformation begründen und mit der unabhängigen früheren Wägung auf einen Vorgänger einschränken. Aus der fehlenden Inversen auf überhaupt keinen Vorgänger zu schließen verfehlt den Kern. Detail: Die verbleibende Aufteilung mit beiden Ortsnamen angeben.",
+              "descriptionEn": "Essential: Justify the full family of feasible predecessors from the loss of source information and use the independent earlier weighing to restrict it to one predecessor. Interpreting the missing inverse as meaning no predecessor exists misses the core. Detail: Give the remaining split with both plot names."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Aus den Kalibrierdaten die getrennten Skalierungen gewinnen, die inverse Diagonalmatrix aufstellen und sie durch Multiplikation prüfen. Ein gemeinsamer Kehrwert oder Kehrwerte auch für die Nullen führen nicht zurück zu beiden Beständen. Detail: Die Frage nach dem gemeinsamen Faktor anhand der verschiedenen Probenanteile beantworten.",
+              "descriptionEn": "Essential: Infer the separate scalings from the calibration data, form the inverse diagonal matrix and verify it by multiplication. One common reciprocal or reciprocals for zero entries would fail to recover both stocks. Detail: Answer the question about a common factor using the different sampling fractions."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/compost-weighing-log-20261223-v1/author-assessment.json",
+        "taskContent": "Beim Umschichten zwischen Nord- und Südplatz geht im Modell keine Masse verloren. Die Spaltenvektoren geben Kilogramm in der Reihenfolge Nord, Süd an. Bei einer Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an, jede Spalte ergibt $1$.\n\n**A.** Welche Nordmassen kann die Maschine aus insgesamt $242$ Kilogramm erzeugen? Beim ersten Verfahren verteilt sie beliebig teilbare Massen genau nach\n\n$$\nM=\\frac1{11}\\begin{pmatrix}8&2\\\\3&9\\end{pmatrix}\n$$\n\nPrüfe den Eintrag „danach $188$ Kilogramm im Norden“: Was erzwingt er für beide früheren Massen, und könnte er stimmen? Wie viele Kilogramm müssten im Endprotokoll gegebenenfalls mindestens von Nord nach Süd umgebucht werden, damit ein früherer Bestand möglich wird?\n\n**B.** Für beliebige Gesamtmassen soll das Wiegeblatt aus den beiden Endmassen wieder die beiden Anfangsmassen des ersten Verfahrens berechnen. Bestimme seine Rückmatrix und belege mit einem Matrixprodukt, dass sie den Schritt rückgängig macht. Auf dem Blatt steht „auch als stochastische Übergangsmatrix verwendbar“. Beurteile diesen Zusatz.\n\n**C.** Bei einer zweiten Methode kommt von jedem Platz derselbe Anteil $4/11$ in den Norden. Nach dem Umschichten liegen genau $88$ Kilogramm im Norden und $154$ im Süden. Welche früheren Aufteilungen passen dazu? Welche bleibt übrig, wenn eine zusätzliche Wägung vor dem Umschichten im Süden genau $22$ Kilogramm mehr als im Norden belegt? Begründe, welche Information die Maschine verloren hat.\n\n**D.** Für Proben wird an jedem Platz ein fester Anteil der dortigen Masse getrennt gewogen. Bei der Kalibrierung lieferten $91$ Kilogramm im Norden eine Probe von $21$ Kilogramm und $119$ Kilogramm im Süden eine Probe von $35$ Kilogramm. Entwickle eine Rückmatrix, die aus den beiden Probenmassen die Bestände beider Plätze vor der Probenahme liefert. Prüfe sie durch ein Matrixprodukt. Würde ein einziger gemeinsamer Rückrechnungsfaktor für beide Waagen ausreichen?\n\nBegründe deine Antworten. Du kannst alles als Text abgeben. Jeder Teil zählt $3$ Punkte. Bestanden ab $10$ von $12$ Punkten.",
+        "solutionContent": "**A.** Lagen vorher $x$ Kilogramm im Norden, so liegen dort danach $y=(8x+2(242-x))/11=44+6x/11$. Für $0\\le x\\le242$ nimmt diese Größe jeden Wert von $44$ bis $176$ Kilogramm an, weil sie gleichmäßig ansteigt. Der Zettel erzwingt $x=(188-44)11/6=264$, also $242-264=-22$ Kilogramm im Süden. Der von null verschiedene Faktor legt den Vorgänger eindeutig fest. Eine negative Masse ist unmöglich. Die kleinste Umbuchung ist $188-176=12$ Kilogramm. Dann wird genau die erreichbare Obergrenze getroffen.\n\n**B.** Nenne die Endmassen $u,v$ und die Anfangsmassen $x,y$. Es gilt $8x+2y=11u$ und $3x+9y=11v$. Das Neunfache der ersten Gleichung minus das Doppelte der zweiten ergibt $66x=99u-22v$. Entsprechend liefert das Achtfache der zweiten minus das Dreifache der ersten $66y=-33u+88v$. Die Rückmatrix und ihre Probe sind\n\n$$\nM^{-1}=\\frac16\\begin{pmatrix}9&-2\\\\-3&8\\end{pmatrix},\\qquad M^{-1}M=\\frac1{66}\\begin{pmatrix}72-6&18-18\\\\-24+24&-6+72\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nDer Zusatz ist falsch: Etwa der Eintrag $-2/6$ in der ersten Zeile zieht beim Rückrechnen einen Beitrag der Südmasse ab. Die negativen Einträge trennen die gemischten Massen rechnerisch. Sie können keine Übergangsanteile sein.\n\n**C.** Beide Herkunftsspalten stimmen überein. Für jede Aufteilung der Gesamtmasse $242$ ergeben sich im Norden $4\\cdot242/11=88$ und im Süden $154$ Kilogramm. Alle früheren Aufteilungen\n\n$$\n\\begin{pmatrix}x\\\\242-x\\end{pmatrix}\n$$\n\nmit $0\\le x\\le242$ passen. Die Maschine bewahrt die Summe, verliert aber den Unterschied der früheren Massen. Deshalb hat sie keine Inverse. Die zusätzliche Wägung gibt $242-x=x+22$ vor. Sie legt eindeutig $110$ Kilogramm im Norden und $132$ im Süden fest.\n\n**D.** Die Probenanteile sind $21/91=3/13$ und $35/119=5/17$. Die Waagen mischen keine Massen, daher ist die Hinmatrix diagonal. Teile jede Probenmasse durch ihren Probenanteil, um die ursprüngliche Masse zu erhalten. So ergeben sich die beiden Matrizen\n\n$$\nD=\\begin{pmatrix}3/13&0\\\\0&5/17\\end{pmatrix},\\qquad D^{-1}=\\begin{pmatrix}13/3&0\\\\0&17/5\\end{pmatrix}\n$$\n\nDie Probe ist\n\n$$\nDD^{-1}=\\begin{pmatrix}(3/13)(13/3)&0\\\\0&(5/17)(17/5)\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nEin gemeinsamer Faktor reicht nicht, da die beiden Probenanteile verschieden sind.",
+        "taskContentEn": "In the model no mass is lost when compost is transferred between the north and south plots. Column vectors give kilograms in the order north, south. In a transition matrix, row $i$, column $j$ gives the fraction moving from state $j$ to state $i$, and every column sums to $1$.\n\n**A.** Which masses can the machine leave in the north if it starts with $242$ kilograms in total? Under the first procedure it distributes continuously divisible masses exactly according to\n\n$$\nM=\\frac1{11}\\begin{pmatrix}8&2\\\\3&9\\end{pmatrix}\n$$\n\nCheck the entry “$188$ kilograms in the north afterwards”: what does it imply for both earlier masses, and could it be correct? What is the smallest mass that would have to be reassigned from north to south in the final log, if necessary, to make a past distribution possible?\n\n**B.** For arbitrary totals the weighing sheet must turn the two final masses back into the initial masses under the first procedure. Find its reverse matrix and use a matrix product to verify that it undoes the transfer. The sheet says “also suitable as a stochastic transition matrix”. Judge that note.\n\n**C.** A second procedure sends the same fraction $4/11$ north from either plot. After the transfer there are exactly $88$ kilograms in the north and $154$ in the south. Which earlier splits fit this result? Which one remains if a separate weighing before the transfer establishes that the south held exactly $22$ kilograms more than the north? Explain what information the machine lost.\n\n**D.** At each plot staff weigh a fixed fraction of its mass as a separate sample. During calibration $91$ kilograms in the north yielded a sample of $21$ kilograms, and $119$ kilograms in the south yielded a sample of $35$ kilograms. Develop a reverse matrix that recovers the stock on each plot before sampling from the two sample masses. Check it by a matrix product. Would a single common reverse factor work for both scales?\n\nExplain your answers. You may submit everything as text. Each part is worth $3$ marks. The pass mark is $10$ out of $12$.",
+        "solutionContentEn": "**A.** If the north held $x$ kilograms beforehand, afterwards it holds $y=(8x+2(242-x))/11=44+6x/11$. For $0\\le x\\le242$ this takes every value from $44$ to $176$ kilograms because it increases at a constant rate. The entry forces $x=(188-44)11/6=264$ and therefore $242-264=-22$ kilograms in the south. The nonzero coefficient fixes a unique predecessor. A negative mass is impossible. The smallest reassignment is $188-176=12$ kilograms, which brings the reading exactly to the reachable upper bound.\n\n**B.** Write $u,v$ for the final masses and $x,y$ for the initial masses. Then $8x+2y=11u$ and $3x+9y=11v$. Nine times the first equation minus twice the second gives $66x=99u-22v$. Similarly, eight times the second minus three times the first gives $66y=-33u+88v$. The reverse matrix and its check are\n\n$$\nM^{-1}=\\frac16\\begin{pmatrix}9&-2\\\\-3&8\\end{pmatrix},\\qquad M^{-1}M=\\frac1{66}\\begin{pmatrix}72-6&18-18\\\\-24+24&-6+72\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nThe note is wrong: for instance, the entry $-2/6$ in the first row subtracts a contribution from the southern mass. The negative entries mathematically separate the mixed masses. They cannot be transition fractions.\n\n**C.** The source columns are identical. Every split of the total mass $242$ gives $4\\cdot242/11=88$ kilograms in the north and $154$ in the south. All previous splits\n\n$$\n\\begin{pmatrix}x\\\\242-x\\end{pmatrix}\n$$\n\nwith $0\\le x\\le242$ fit. The machine retains the total but loses the previous difference between the masses and therefore has no inverse. The separate weighing requires $242-x=x+22$. It uniquely fixes $110$ kilograms in the north and $132$ in the south.\n\n**D.** The sampling fractions are $21/91=3/13$ and $35/119=5/17$. The scales do not mix the masses, so the forward matrix is diagonal. Divide each sample mass by its own sampling fraction to recover the original mass. The two matrices are\n\n$$\nD=\\begin{pmatrix}3/13&0\\\\0&5/17\\end{pmatrix},\\qquad D^{-1}=\\begin{pmatrix}13/3&0\\\\0&17/5\\end{pmatrix}\n$$\n\nThe check is\n\n$$\nDD^{-1}=\\begin{pmatrix}(3/13)(13/3)&0\\\\0&(5/17)(17/5)\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}\n$$\n\nA common factor would not work because the sampling fractions differ."
       },
       "phase": "Q1"
     }
