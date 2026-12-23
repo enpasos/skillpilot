@@ -47,7 +47,7 @@ export function schoolPackets(prefixes: string[], language: Language) {
         `Course: ${course.subject === 'mathematik' ? 'Mathematics' : 'Physics'}, German Gymnasium, canonical course without a Land.`,
         `Place: ${block.term}, level ${block.level} (I grades 5 to 10, E introductory phase, G basic course, L advanced course, X extension).`,
         `Unit: ${block.id}. contentSha256 ${result.contentSha256}. priorKnowledgeSha256 ${priorKnowledgeSha256}.`, '',
-        '## Big question of the block', '', block.question, '', '## Learning goals in learning order', '',
+        '## Big question of the block', '', text({ ...block }, 'question'), '', '## Learning goals in learning order', '',
         'Each text is what the coach teaches from and what the learner can open at the goal.']
       for (const [position, id] of block.goalIds.entries()) {
         const goal = known(id)

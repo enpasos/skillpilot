@@ -1,0 +1,18 @@
+Verdict: confirmed (at or above)
+Edition: sha256:220de203e43e6abc1e8413ffa896dd4ea0b8fbadbfc5df426d48599f0b41da6d
+Real tasks compared:
+- Saxony-Anhalt Abitur, basic level (gAN; the paper prints no expectations), 2024, G 1 no. 2.2 (3 BE, p. 3): derive q/m = v/(rB) for ions on circular paths. https://www.bildung-lsa.de/files/7b813937649657c8710d2f97f06bb735/2024_Phy_gAN_Aufgaben_V_.pdf. Near.
+- IQB pool 2025, basic, NFEmg4, task 4b (2 BE, p. 2): justify that the radius is proportional to the mass. https://www.iqb.hu-berlin.de/media/exercise_files/Abituraufgaben_PHYSIK/2025gNFEmg4_Aufgabe.pdf. Near.
+- IQB pool 2026, basic, NFEmg2, task 2a (4 BE, p. 2): state force directions and their effects on speed, direction and radius. https://www.iqb.hu-berlin.de/media/exercise_files/Abituraufgaben_PHYSIK/2026GNFEmg2_Aufgabe.pdf. Near.
+- Hamburg sample task (not a sat paper), basic level, Gravitation d), second half (p. 7): gravity supplies the centripetal force; find the Sun's mass. https://li.hamburg.de/resource/blob/654296/eb69b94989f6f0347b633f1b9208ccde/2017-03-04-physik-abitur-data.pdf. Near.
+
+Comparison:
+The closing task far exceeds these in independence and depth: reconstruct the radius from arc and angle (A), derive v²/r from the motion and explain a misleading zero reading (B), choose the outermost admissible mount (C, reverse), and judge a proportionality claim and a fictitious outward force (D). No method is given. 12 points, pass 10. Proportional reasoning with radius is covered by C and D.
+
+What real tasks demand beyond this:
+- Recognising which physical interaction supplies the centripetal force (gravity, Lorentz force) and equating it with mv²/r to find an unknown. In the closing task it is always the holder. Gravity: block 7cbe2a0a (its goal is qualitative). Magnetic field: the quantitative radius goal sits in advanced block 500ede8f; the basic-course block 8855532c is qualitative only, although basic-level papers ask for it. That is a finding for the course, not for this block.
+
+Must fix: none.
+
+Should improve:
+- One item where the force is a familiar one (for example static friction on a turntable) and must be set equal to mv²/r.

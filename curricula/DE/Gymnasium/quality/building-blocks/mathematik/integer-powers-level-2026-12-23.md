@@ -1,0 +1,7 @@
+Verdict: confirmed (at or above)
+Edition: sha256:0d1d57ae303fef67f09d45e9981a4fcc88171a0b581bc76739ecc618e94892a0
+Real tasks compared: 2018 grundlegend, hilfsmittelfrei (part A), Analysis 1_1 a; 2024 grundlegend, part A, Analysis 1_2 a; 2023 grundlegend, part A, Analysis 1_2 a.
+Comparison: The real parts are single steps: sketch a reciprocal-square-type graph on IR∖{0}; justify origin symmetry of a cubic polynomial from its term; use y-axis symmetry to transfer a tangent (derivative part later). The closing task demands more on the same properties: recover both exponents from one value and argue uniqueness (A, reverse question), order x⁴ and x⁻⁴ on the whole domain including negatives (B), refute a given "must cross the axis" argument, state domain and range, solve a height window backwards and describe behaviour far out (C; now only the half-point detail of C2). No method is given. Amount (12 points) is far above one real part. Level is at most slightly above basic level, appropriate as transfer.
+What real tasks demand beyond this: symmetry justified formally through f(−x) for a general term (this block for powers, later for polynomials); tangents and areas under 1/x² (derivative and integral blocks).
+Must fix: none.
+Should improve: (1) Ask explicitly to name and justify the symmetry of at least one curve with f(−x). (2) A passing script may now omit the behaviour far left and right; real basic-level work asks for it (2025 part B MMS, Analysis MMS_2 a, on an exponential). Keep it visible, or secure it in a later closing task.
