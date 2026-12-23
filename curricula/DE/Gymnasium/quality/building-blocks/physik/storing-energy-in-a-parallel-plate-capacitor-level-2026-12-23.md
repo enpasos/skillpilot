@@ -1,5 +1,6 @@
 Verdict: confirmed (at or above)
-Edition: sha256:0985c8679120beaebd009778562bf9d2645d2c07f329dd476aa189c1fb15dea8
+Edition: sha256:9793e2b4898436b151b56c726f66c82c9bc562cea29debafef6581859c131887
+Changed since the last reading: in the English task, part A, the separator inside the three number pairs is now a comma instead of a semicolon; the German edition is unchanged.
 
 Real tasks compared: IQB Physics, basic level: 2025 DRAM capacitors (mg1) 1b, 2b, 3; 2025 acceleration sensor (mg3) 2a, 2d; 2026 grain moisture (fp1) 3a.
 
