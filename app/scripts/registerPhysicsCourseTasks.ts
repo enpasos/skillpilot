@@ -15,6 +15,7 @@ import { buildCurrentArrowWarningSuccessor } from '../../scripts/physics_arrow_a
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 import { fingerprintDirectedQuantityArrowContract, validateDirectedQuantityArrowEvidence } from './lib/directedQuantityArrows'
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Json = Record<string, any>
 const root = resolve(import.meta.dirname, '../..')
 const { values } = parseArgs({ options: { folder: { type: 'string' } } })

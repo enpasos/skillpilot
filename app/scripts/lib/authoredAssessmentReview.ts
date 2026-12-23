@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { convertLearningGoal } from '../../src/goalTypes'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
@@ -13,21 +13,18 @@ import { w1Digest as sha } from './w1GoalScopedIndex'
 
 type ReviewBlock = { id: string; title: string; titleEn: string; goalIds: string[]; taskId?: string }
 type Marking = { steps: [string, number][]; passingPoints: number }
-type ReviewedEdition = {
-  goalId: string
-  parentId: string
-  source: string
-  review: string
-  material: string
-} & ({ block: ReviewBlock } | ({ skillId: string } & Marking))
+type Edition = { goalId: string; parentId: string; source: string }
+  & ({ block: ReviewBlock } | ({ skillId: string } & Marking))
+type ReviewedEdition = Edition & { review: string; material: string }
 
 const base = 'curricula/DE/Gymnasium/'
 const reader = (root: string) => (file: string) => readFileSync(resolve(root, base, file), 'utf8')
 const digest = (g: LearningGoal) => sha(JSON.stringify(g, null, 2) + '\n')
 
-function replayEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: SkillLandscape, graph: UnitGraph,
-  expected: ReviewedEdition, section: string, preparations: string[] = []) {
-  const { goalId: id, parentId, source, review } = expected
+/** The released task equals its source, examines the goals of its block and passes only with every part. */
+function checkEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: SkillLandscape, graph: UnitGraph,
+  expected: Edition, preparations: string[] = []) {
+  const { goalId: id, parentId, source } = expected
   const goal = goals.find(g => g.id === id)
   assert(goal?.examData && 'titleEn' in goal && typeof goal.titleEn === 'string', id)
   const exam = goal.examData
@@ -81,10 +78,17 @@ function replayEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: 
   assert(steps.every(s => s.descriptionEn?.trim() && maxPoints - s.points < passingPoints),
     id + ' / missing a required part must prevent passing')
   assert(maxPoints - steps.length * 0.5 >= passingPoints, id + ' / one small slip per part')
+  return { goal, exam, key, receipt, coverage, passingPoints, maxPoints, titleEn: goal.titleEn }
+}
 
+function replayEdition(read: ReturnType<typeof reader>, landscape: SkillLandscape, graph: UnitGraph,
+  expected: ReviewedEdition, section: string, preparations: string[] = []) {
+  const { goalId: id, source, review } = expected
+  const { goal, exam, key, receipt, coverage, passingPoints, maxPoints, titleEn } =
+    checkEdition(read, landscape, graph, expected, preparations)
   if ('block' in expected) {
     assert.equal(goal.title, expected.block.title, id)
-    assert.equal(goal.titleEn, expected.block.titleEn, id)
+    assert.equal(titleEn, expected.block.titleEn, id)
   }
   assert(exam.reviewNote?.includes(base + review + 'assessment.md'), id + ' / review reference')
   if ('block' in expected) assert(section.startsWith(expected.block.id.slice(0, 8) + ' · '), id)
@@ -98,7 +102,7 @@ function replayEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: 
     binding: { ...assessmentReviewRevisions(graph.goal(key)), reportSha256: sha(section) },
     blindTaskSha256: {
       de: sha('# ' + goal.title + '\n\n' + exam.taskContent + '\n'),
-      en: sha('# ' + goal.titleEn + '\n\n' + exam.taskContentEn + '\n'),
+      en: sha('# ' + titleEn + '\n\n' + exam.taskContentEn + '\n'),
     },
   }
 }
@@ -191,9 +195,17 @@ export function authoredBlockBindings(root: string, landscape: SkillLandscape, b
   }
 }
 
-/** The replay pins the complete raw edition, including the exact parts and passing mark. */
+type BlockRecord = { unitId: string; criterion: string; result: string; file: string }
+const blockEvidence = 'quality/building-blocks/physik/'
+export const physicsBlockRecords = (root: string): BlockRecord[] =>
+  JSON.parse(reader(root)(blockEvidence + 'review.json')).records
+
+/**
+ * The replay pins the complete raw edition, including the exact parts and passing mark. A task has its review in a
+ * folder of its own or, since 22 December 2026, in the readings of its building block.
+ */
 export function checkPhysicsAssessmentReleases(root: string, physics: SkillLandscape, graph: UnitGraph,
-  blocks: ReviewBlock[], releases: { goalId: string; releasedSha256: string }[]) {
+  blocks: ReviewBlock[], releases: { goalId: string; releasedSha256: string }[], records = physicsBlockRecords(root)) {
   assert(releases.length && new Set(releases.map(row => row.goalId)).size === releases.length)
   const tasks = physics.goals.slice(-releases.length)
   assert.deepEqual(tasks.map(g => ({ goalId: g.id, releasedSha256: digest(g) })), releases)
@@ -208,11 +220,20 @@ export function checkPhysicsAssessmentReleases(root: string, physics: SkillLands
       .exec(task.sourceRef ?? '')
     assert(source, task.id)
     const [, folder, name] = source
-    checkAuthoredAssessment(root, physics, {
+    const edition = {
       goalId: task.id, block, parentId: 'bf980fff-b62b-4ea4-a20d-31681a7ad785',
       source: 'assessments/physik/' + folder + '/author-assessment.json',
-      review: 'quality/learning-units/physics-' + folder + '/',
-      material: 'materials/physics/' + name + '.json',
-    }, graph, exercises)
+    }
+    const review = 'quality/learning-units/physics-' + folder + '/'
+    if (existsSync(resolve(root, base, review, 'assessment.md'))) {
+      checkAuthoredAssessment(root, physics,
+        { ...edition, review, material: 'materials/physics/' + name + '.json' }, graph, exercises)
+      continue
+    }
+    const { exam } = checkEdition(reader(root), physics, graph, edition)
+    assert(exam.reviewNote?.includes(base + blockEvidence + 'review.json'), task.id + ' / review reference')
+    const accepted = records.filter(row => row.unitId === block.id && row.criterion === 'acceptance' && row.result === 'confirmed')
+    assert(accepted.length, task.id + ' / its building block was not accepted by an independent reader')
+    for (const row of accepted) assert(existsSync(resolve(root, base, blockEvidence, row.file)), row.file)
   }
 }

@@ -2629,16 +2629,18 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
   // Undo the course additions on this local copy before replaying Path A.
   assert(registry.goalExercises)
-  // Lessons grow with every block. They are teaching texts and touch no planning release or exercise.
+  // Lessons and the exercises beside them grow with every block. They are teaching texts and touch no planning release.
   assert(registry.goalLessons?.every(path => /^DE\/Gymnasium\/materials\/(?:mathematik|physics)\/lessons\/[a-z0-9-]+\.json$/u.test(path)))
+  const besideLessons = new Set(registry.goalLessons.map(path => path.replace('/lessons/', '/')))
+  besideLessons.delete('DE/Gymnasium/materials/mathematik/winnings-and-success-counts.json')
+  registry.goalExercises = registry.goalExercises.filter(path => !besideLessons.has(path))
   delete registry.goalLessons
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
     '132fc747820ff674c927678925137f7657ad7ff9ee19ba093984c4f32e705428')
   assert.equal(registry.goalExercises.pop(), 'DE/Gymnasium/materials/mathematik/winnings-and-success-counts.json')
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
     '96f96c63e6f948f630dbc538a02447d492613bce29cd55166cec3133700b9ebb')
-  const courseExercises = registry.goalExercises.splice(-physicsHistory.assessments.length)
-  assert.equal(courseExercises.length, 33)
+  const courseExercises = registry.goalExercises.splice(-33)
   assert(courseExercises.every(path => path.startsWith('DE/Gymnasium/materials/physics/')))
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
     'b87237f33dca2e309255735dae1183483e6108a3b6b8ce79dda53d3d615fe4b7')

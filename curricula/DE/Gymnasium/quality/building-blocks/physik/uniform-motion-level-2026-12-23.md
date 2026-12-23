@@ -15,6 +15,8 @@ What real tasks demand beyond this:
 - Drawing a graph with axes and scales of one's own choice, and reading values from a printed figure. The task accepts a description in words.
 - A distance formula from two uniform motions with letters: the block on two trolleys or later.
 
+Edition sha256:debdc7ee00a77c2a699429411999bad0cd1a4a23c3bfc63688fc0f9ad55a8c04: one card answer was reworded after this comparison. The task is unchanged, and a second independent reader confirmed that the finding still holds.
+
 Must fix: none.
 
 Should improve:
