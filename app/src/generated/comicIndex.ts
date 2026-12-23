@@ -1656,13 +1656,13 @@ export const COMICS: readonly ComicIndexEntry[] = [
     "firstLanguage": "de",
     "pages": {
       "de": {
-        "title": "Singulärwerte $\\sigma_i$ & Zerlegung $A = U\\Sigma V^{\\mathrm T}$: Wie schickt jede Matrix senkrechte Richtungen auf senkrechte Richtungen?",
+        "title": "Singulärwerte $\\sigma_i$ & Zerlegung $A = U\\Sigma V^{\\mathrm T}$: Welche senkrechten Richtungen bleiben unter $A$ senkrecht?",
         "path": "/comics/linear-algebra/u13/singular-values",
         "pdfPath": "/comics/linear-algebra/u13/u13-03-singular-values.de.oer.pdf",
         "thumbPath": "/comics/linear-algebra/u13/u13-03-singular-values.de.thumb.webp"
       },
       "en": {
-        "title": "Singular Values $\\sigma_i$ & Factorization $A = U\\Sigma V^{\\mathrm T}$: How Does Every Matrix Map $90^\\circ$ Directions to $90^\\circ$ Directions?",
+        "title": "Singular Values $\\sigma_i$ & Factorization $A = U\\Sigma V^{\\mathrm T}$: Which $90^\\circ$ Directions Stay at $90^\\circ$ Under $A$?",
         "path": "/comics/linear-algebra/u13/singular-values/en",
         "pdfPath": "/comics/linear-algebra/u13/u13-03-singular-values.en.oer.pdf",
         "thumbPath": "/comics/linear-algebra/u13/u13-03-singular-values.en.thumb.webp"
