@@ -8,12 +8,14 @@ Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt Aufbau und Kursgrenzen f
 
 Der Zuschnitt ist da: 283 Bausteine in Mathematik, 215 in Physik. Keiner hat M9. Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
 
-| Etappe | Bausteine | Lernziele | mit eigener Abschlussaufgabe |
+Das lokale Dashboard zeigt auf der Startseite, was bis M9 fehlt, woran wir gerade arbeiten und wann ein Ziel bei gleichbleibendem Tempo erreicht wäre. Gestartet wird es mit `python3 scripts/progress_dashboard.py`. Die Reihenfolge der Pakete steht in `scripts/config/school-m9-packages.json`. Ein Datum erscheint erst, wenn mindestens fünf Bausteine an mindestens drei Tagen geprüft sind. Es reicht höchstens zehnmal so weit wie das bisher Geschaffte.
+
+| Kursteil | Bausteine | Lernziele | mit eigener Abschlussaufgabe |
 | --- | ---: | ---: | ---: |
-| 1 · Sek II bis zum Grundkurs (E und GK) | 148 | 430 | 22 |
-| 2 · Leistungskurs-Kern | 62 | 129 | 10 |
-| 3 · Sek I | 182 | 450 | 27 |
-| 4 · Erweiterungen | 106 | 317 | 36 |
+| Sek II bis zum Grundkurs (E und GK) | 148 | 430 | 22 |
+| Leistungskurs-Kern | 62 | 129 | 10 |
+| Sek I | 182 | 450 | 27 |
+| Erweiterungen | 106 | 317 | 36 |
 | **Summe** | **498** | **1.326** | **95** |
 
 **Der größte Abstand liegt in den Lerntexten.** In der Linearen Algebra erklärt jedes Ziel seinen Stoff an einem durchgerechneten Beispiel, im Mittel mit 3.075 Zeichen. In Mathematik sind es 189 Zeichen, in Physik 232. Dort steht meist nur, was man können soll. Der Coach erklärt aus eigenem Wissen, und niemand kann prüfen, ob der Weg gangbar ist.
@@ -58,11 +60,21 @@ Höchstens fünf Bausteine sind zugleich in Arbeit. Schwere Läufe übernimmt di
 ## 5. Reihenfolge
 
 1. **Probelauf mit den fünf Bausteinen aus Weg B** (Q2, Gewinne und Trefferzahlen). Sie haben Aufgabe und Übungen. Es fehlen Lektionen, Lesung und Durchlauf. Danach kennen wir Aufwand und Tempo je Baustein.
-2. **Etappe 1.** Sie führt zum ersten vollständigen Abiturkurs und hilft allen in der Oberstufe, auch im Leistungskurs. Beginn mit Weg A und dem Rest von Weg B, dann Bogen für Bogen. Jede Lieferung endet mit Links zum Ansehen.
-3. **Etappe 2** vervollständigt den Leistungskurs, **Etappe 3** die Sek I. Fehlt in Etappe 1 eine Grundlage aus der Sek I, bauen wir diesen Baustein sofort mit.
-4. **Etappe 4** zuletzt. GK und LK-Kern sind ohne Erweiterungen abschließbar.
+2. **Die Oberstufe Halbjahr für Halbjahr, Mathematik und Physik nebeneinander** (Product Owner, 23. Dezember 2026). Die Pakete der beiden Fächer wechseln sich ab.
 
-Am Ende jeder Etappe stehen eine unabhängige Lesung des Kurses für M8 und vollständige Abituraufgaben, in der Sek I der Abschluss der Klasse 10. Die Auswertung von M8 und M9 für einen ganzen Schulkurs bauen wir bis zum Ende von Etappe 1.
+   | Halbjahr | Mathematik | Physik | zusammen |
+   | --- | ---: | ---: | ---: |
+   | E1 | 18 | 15 | 33 |
+   | E2 | 17 | 14 | 31 |
+   | Q1 | 32 | 17 | 49 |
+   | Q2 | 31 | 18 | 49 |
+   | Q3 | 28 | 20 | 48 |
+
+   So liegt die Mathematik bereit, wenn die Physik sie braucht, etwa die Ableitung zur Momentangeschwindigkeit. Jedes Halbjahr endet mit dem durchgehenden Lernweg im Chat. In der Qualifikationsphase bauen wir zuerst den Grundkurs, dann den Leistungskurs desselben Halbjahrs. Fehlt eine Grundlage aus der Sek I, bauen wir diesen Baustein sofort mit.
+3. **Die Klassen 5 bis 10.**
+4. **Die Erweiterungen** zuletzt. GK und LK-Kern sind ohne sie abschließbar.
+
+Jede Lieferung endet mit Links zum Ansehen. Nach Q3 und nach der Klasse 10 folgen eine unabhängige Lesung des Kurses für M8 und vollständige Prüfungsaufgaben, in der Oberstufe auf Abiturniveau. Die Auswertung von M8 und M9 für einen ganzen Schulkurs bauen wir bis zum Ende von Q3.
 
 **Nach dem Probelauf entscheiden wir neu.** Braucht ein Baustein mehr als das Doppelte des geschätzten Aufwands, ändern wir das Verfahren, bevor wir es auf 498 Bausteine anwenden. Ein Datum nennen wir erst mit gemessenem Tempo.
 
