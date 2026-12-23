@@ -2624,12 +2624,16 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   assert.deepEqual(q43.allowedDelta.appended, ['DE/Gymnasium/materials/mathematik/he-q4-complex-numbers.json'])
   const raw = readFileSync(resolve(repoRoot, q43.after.path), 'utf8')
   const registry = JSON.parse(raw) as {
-    materials: string[]; goalExercises?: string[]; sharedUnitExercises?: unknown; reviewedPlanningReleases: Record<string, string>
+    materials: string[]; goalExercises?: string[]; goalLessons?: string[]; sharedUnitExercises?: unknown; reviewedPlanningReleases: Record<string, string>
   }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
   // Undo the course additions on this local copy before replaying Path A.
   assert(registry.goalExercises)
-  assert.equal(sha256(raw), '132fc747820ff674c927678925137f7657ad7ff9ee19ba093984c4f32e705428')
+  // Lessons grow with every block. They are teaching texts and touch no planning release or exercise.
+  assert(registry.goalLessons?.every(path => /^DE\/Gymnasium\/materials\/(?:mathematik|physics)\/lessons\/[a-z0-9-]+\.json$/u.test(path)))
+  delete registry.goalLessons
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    '132fc747820ff674c927678925137f7657ad7ff9ee19ba093984c4f32e705428')
   assert.equal(registry.goalExercises.pop(), 'DE/Gymnasium/materials/mathematik/winnings-and-success-counts.json')
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
     '96f96c63e6f948f630dbc538a02447d492613bce29cd55166cec3133700b9ebb')
