@@ -22,6 +22,10 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
     private static final List<String> LESSONS = List.of(CART_OPENING, MEASURE, UNIFORM, AREA, TANGENT);
     private static final Set<String> SINGLES = Set.of("cd182a3c-be23-5f5a-87f6-0898ea16cb74",
             "74cc92a7-129c-5ba0-a4cc-96d89b68b458", "092df3f3-a556-547b-a9cc-3c50e9bbedc2", TANGENT_EXAM);
+    /** The closing tasks of the three blocks in learning order. */
+    private static final List<String> BLOCK_CLOSINGS = List.of(
+            NATIONAL_CLOSINGS.get("74cc92a7-129c-5ba0-a4cc-96d89b68b458"),
+            NATIONAL_CLOSINGS.get("092df3f3-a556-547b-a9cc-3c50e9bbedc2"), NATIONAL_CLOSINGS.get(TANGENT_EXAM));
     private static final Set<String> CARDS = Set.of(DIAGRAM_CARD, "physics_e_cov_008", "physics_motion_signed_area",
             "physics_motion_velocity_triangle", TANGENT_CARD);
 
@@ -71,6 +75,7 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
         var cards = new LinkedHashSet<String>();
         for (String id : LESSONS) {
             var offer = passBlockClosings(autoPilot, cards);
+            assertClosedBlocks(id.equals(AREA) ? 1 : id.equals(TANGENT) ? 2 : 0);
             assertThat(frontierIds(offer)).doesNotContain(CLOSING);
             var active = start(offer, autoPilot, id);
             if (id.equals(CART_OPENING)) {
@@ -108,7 +113,9 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
         checkCards(ready, CARDS, 0);
         motionTrace.add(Map.of("step", "cards", "checked", cards.stream().sorted().toList()));
         newChat();
-        var attempt = start(passBlockClosings(autoPilot, cards), autoPilot, CLOSING);
+        var closable = passBlockClosings(autoPilot, cards);
+        assertClosedBlocks(3);
+        var attempt = start(closable, autoPilot, CLOSING);
         assertNoAnswers(attempt);
         assertThat(attempt.at("/activeGoal/examData/task").asText()).contains("eigenes unverändertes Protokoll",
                 "gleichförmige Fahrt", "Tachoanzeige", "Wo muss sie starten?", "was Pia zählt")
@@ -168,6 +175,13 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
             if (next == null || !NATIONAL_CLOSINGS.containsValue(next)) return offer;
             passBlockClosing(offer, next);
         }
+    }
+
+    /** A block is closed before the next one starts, with AutoPilot as well as by the first offer. */
+    private void assertClosedBlocks(int count) {
+        var earned = learnerService.getMastery(learnerId);
+        var closed = BLOCK_CLOSINGS.stream().filter(id -> earned.getOrDefault(id, 0.0) == 1.0).toList();
+        assertThat(closed).as("closed blocks").isEqualTo(BLOCK_CLOSINGS.subList(0, count));
     }
 
     private JsonNode start(JsonNode offer, boolean autoPilot, String expected) throws Exception {

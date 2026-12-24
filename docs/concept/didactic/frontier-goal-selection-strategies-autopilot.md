@@ -27,7 +27,7 @@ The Cockpit shuffles the individual goals on display. This gives learners who li
 
 #### Strategy 2: Sequential (*Schritt für Schritt*)
 
-The Cockpit preserves the order of the offered goals. After completion during free study, AutoPilot first looks for a suitable next step near the previous goal. Recommended preparation can take priority. If the branch offers no suitable next step, the first eligible goal on the ordered frontier is a candidate. Voluntary work starts only on request.
+The Cockpit preserves the order of the offered goals. After completion during free study, AutoPilot first stays in the same section of the learning tree. The closing task of a block therefore comes before the next block begins. If the goals of the section still need prior knowledge, that knowledge comes next. After a preparation and between exam tasks it picks the goal of the section that is closest in subject matter. Recommended preparation can take priority. Once the section is finished, AutoPilot continues in the next larger section. After that, the first eligible goal on the ordered frontier is a candidate. Voluntary work starts only on request.
 
 #### Strategy 3: Unit by Unit (*Einheit für Einheit* — target default; `F13` pending)
 

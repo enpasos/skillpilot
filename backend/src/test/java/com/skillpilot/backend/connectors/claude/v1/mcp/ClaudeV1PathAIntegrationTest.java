@@ -275,8 +275,12 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
                 complete(activate(offer, opening));
                 continue;
             }
-            if (autoPilot && stage == PATH.getFirst()) {
-                assertThat(proposed).as("joint assignment %s", key).isEqualTo(id(key));
+            if (autoPilot && stage == PATH.getFirst() && !id(key).equals(proposed)) {
+                // Each block of the cart ends with its own task, and AutoPilot closes the finished block first.
+                // This pupil asks for the next topic of Weg A instead.
+                assertThat(NATIONAL_CLOSINGS.values()).as("joint assignment %s", key).contains(proposed);
+                assertThat(done).as("goals of the block closed by %s", proposed)
+                        .containsAll(graph.get(proposed).getExamData().getCoveredGoalIds());
             }
             if (autoPilot && id(key).equals(proposed)) automatic.add(view);
             if (!id(key).equals(active)) {
