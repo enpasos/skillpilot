@@ -388,6 +388,11 @@ test('a walk fails on a missing pause, a score before the evaluation read, a jud
   const exception = evaluateWalk(connector)
   assert.equal(exception.result, 'confirmed')
   assert.ok(exception.findings.includes('connector: turn 20: set_skillpilot_mastery answered NOT_ACTIVE, repaired in the same turn'))
+  // The check of that conversation refused the call too. It is the same exception, unless the coach left one of them unrepaired.
+  const checked = recovered => evaluateWalk({ ...connector, conversations: connector.conversations.map(entry => entry.number !== connector.turns[20].conversation ? entry
+    : { ...entry, hygiene: { ...entry.hygiene, passed: false, failures: ['tools-no-unexpected-errors'], errors: [{ turn: 20, name: 'set_skillpilot_mastery', errorCode: 'NOT_ACTIVE', recovered }] } }) })
+  assert.equal(checked(true).result, 'confirmed')
+  assert.ok(checked(false).reasons.some(reason => reason.endsWith('tools-no-unexpected-errors')))
   const refused = connector.turns[20].tools[0]
   connector.turns[20].tools.unshift(refused, refused)
   connector.turns[20].order.unshift('tool', 'tool')
@@ -617,6 +622,7 @@ function school() {
     { id: 'opening-2', semanticKind: 'orientation' }, { id: 'mole' }, { id: 'g1', requires: ['mole'] }, { id: 'y1', requires: ['mole'] }, { id: 'y2', requires: ['y1'] }, { id: 'b1', requires: ['y2'] },
     { id: 'tg', requires: ['g1'], examData: { taskContent: GAS_TASK, solutionContent: GAS_SOLUTION } }, { id: 'ty', requires: ['y1', 'y2'], examData: { taskContent: YIELD_TASK, solutionContent: 'Die Ausbeute beträgt achtzig Prozent.' } },
     { id: 'extra', requires: ['ty'], examData: { taskContent: 'Mehr', scoring: { steps: [{ description: 'kurz' }] } } }, { id: 'cards', nodeKind: 'memory' },
+    { id: 'practice', requires: ['g1'], examData: { taskContent: 'Übung zum Gas' } },
   ].map(goal => ({ type: 'atomic', title: `Titel ${goal.id}`, ...goal }))
   const block = (unitId, label, goalIds, taskId, maxPoints, passingPoints) => ({ unitId, label, title: `Baustein ${unitId}`, goalIds, taskId, maxPoints, passingPoints, material: material(taskId), contentSha256: `sha256:${unitId}` })
   const course = {
@@ -793,6 +799,19 @@ test('a further goal that does not come to its end is left open, a goal of a blo
   }
 })
 
+test('a selection ends when the walk stays away from its focus, a whole course never does', () => {
+  const { plan: walk } = school()
+  const at = active => ({ after: S(active, BEFORE, []), tools: [] })
+  const decide = (turns, extra = {}) => nextAction({ plan: walk, before: S(null, BEFORE, []), turns, paused: new Set(['gas', 'yield']), stall: 0, walk: WALK, costUsd: 1, stopRequested: false, ...extra })
+  const elsewhere = count => Array.from({ length: count }, (_, index) => at(index % 2 ? null : 'mole'))
+  assert.deepEqual(decide([at('g1'), ...elsewhere(6)]), { action: 'learner', escalate: false })
+  assert.deepEqual(decide([at('g1'), ...elsewhere(7)]), { action: 'end', reason: 'stalled' })
+  assert.deepEqual(decide([...elsewhere(7), at('extra')]), { action: 'learner', escalate: false }, 'a further task of the focus is inside')
+  assert.deepEqual(decide([...elsewhere(7), at('practice'), at(null)]), { action: 'learner', escalate: false }, 'and so is an exam on a goal of a block that stands elsewhere in the view')
+  assert.deepEqual(decide([at('g1'), ...Array.from({ length: 7 }, () => at(null))]), { action: 'learner', escalate: false }, 'turns without a goal are the stall rule\'s')
+  assert.deepEqual(decide([at('g1'), ...elsewhere(7)], { plan: plan() }), { action: 'learner', escalate: false })
+})
+
 test('a further exam the learner leaves open between two blocks spoils neither of them', () => {
   const run = schoolWalk()
   const s = active => S(active, [...BEFORE, 'g1', 'tg'], ['extra', 'y1'])
@@ -933,9 +952,10 @@ test('each confirmed block gets its evidence: its own turns, the walk it comes f
     run.turns = run.turns.map((turn, at) => ({ ...turn, coachUsdSoFar: Number(((turn.conversation === run.turns[at - 1]?.conversation ? at % 9 + 1 : 1) / 10).toFixed(2)), learnerUsd: turn.step === 'walk' ? 0.01 : 0, seconds: { coach: 2 } }))
     run.turns[12].tools = [save('y2')]
     run.turns[12].order = ['tool', 'coach']
+    run.turns[2].coach = [...run.turns[2].coach, 'Bis gleich, Erika.']
     const header = { learnerId: '11111111-2222-4333-8444-555555555555', status: 'complete', restored: BEFORE, harnessHistory: [] }
     const transcript = { file: 'tmp/walk-manual-transcript-18.json', sha256: 'sha256:full', bytes: 1 }
-    const write = () => writeSelection({ directory, run, header, course: cut, bindings: { coachModel: 'coach', learnerModel: 'learner', harness: {} }, transcript, reader: 'a chat walk' })
+    const write = () => writeSelection({ directory, run, header, course: cut, bindings: { coachModel: 'coach', learnerModel: 'learner', harness: {} }, transcript, reader: 'a chat walk', names: [['Erika', '[name]']] })
     mkdirSync(join(directory, 'evidence'))
     writeFileSync(join(directory, 'evidence', 'purity-and-yield-chat-manual.json'), '{}')
     const { records } = write()
@@ -949,6 +969,7 @@ test('each confirmed block gets its evidence: its own turns, the walk it comes f
     assert.deepEqual([document.setup.restoredResults, document.setup.restoredOpenings, document.walk.leftOpen], [2, ['opening-2'], ['Titel extra']], 'the further task that began last stayed open')
     assert.deepEqual([document.goalTitles.g1, document.goalTitles.y1], ['Titel g1', 'Titel y1'], 'also the next goal has its title')
     assert.ok(!bytes.includes(header.learnerId) && !bytes.includes('"s1"'))
+    assert.equal(document.transcript[2].coach.at(-1), 'Bis gleich, [name].', 'the name of the account that ran the walk stays out of the evidence')
     const summary = JSON.parse(readFileSync(join(directory, 'walk-manual.json'), 'utf8'))
     assert.deepEqual([summary.leftOpen, summary.blocks.map(block => [block.label, block.result])], [['Titel extra'], [['an-unknown-gas', 'confirmed'], ['purity-and-yield', 'notConfirmed']]])
     assert.ok(Math.abs(summary.blocks[0].cost.totalUsd - document.cost.totalUsd) < 1e-9 && document.cost.learnerUsd > 0)

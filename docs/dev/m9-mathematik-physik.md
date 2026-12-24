@@ -41,7 +41,7 @@ Die letzten fünf Bausteine von Weg B brachten einen Pull Request mit 488 Dateie
 | Jedes Land einzeln | Zuerst der Kurs ohne Land. Die Länder folgen gesammelt und automatisch geprüft |
 | Fehler fallen im Chat auf | Erst die kostenlosen Rechenprüfungen, dann die Lesung, zuletzt der Chat |
 
-**Der durchgehende Lernweg spart am meisten.** In der Linearen Algebra kosteten beide Durchläufe des ganzen Kurses zusammen rund 113 US-Dollar Listenpreis für 157 Ziele, ein einzelner Baustein-Chat rund 3,50. Hochgerechnet auf beide Fächer sind das etwa 1.300 statt 3.500 US-Dollar. Die ersten fünf Schulbausteine bestätigen das: 13 Ziele kosteten mit und ohne AutoPilot zusammen 13,35 US-Dollar, mit Sonnet 5.6 als Coach. Mit Opus 5.5 kostete schon ein Durchlauf 13,77 US-Dollar. Der Coach läuft deshalb weiter mit Sonnet 5.6 (`--model claude-sonnet-5-6`). Bei der Linearen Algebra entsprachen 28 US-Dollar etwa einem Prozentpunkt des Wochenlimits. Dieselben Durchläufe belegen dann den Baustein und den Weg.
+**Der durchgehende Lernweg spart am meisten.** In der Linearen Algebra kosteten beide Durchläufe des ganzen Kurses zusammen rund 113 US-Dollar Listenpreis für 157 Ziele, ein einzelner Baustein-Chat rund 3,50. Hochgerechnet auf beide Fächer sind das etwa 1.300 statt 3.500 US-Dollar. Die ersten fünf Bausteine der Physik bestätigen das: 13 Ziele kosteten mit und ohne AutoPilot zusammen 13,35 US-Dollar, mit Sonnet 5.6 als Coach. Mit Opus 5.5 kostete schon ein Durchlauf 13,77 US-Dollar. Der Coach läuft deshalb weiter mit Sonnet 5.6 (`--model claude-sonnet-5-6`). Bei der Linearen Algebra entsprachen 28 US-Dollar etwa einem Prozentpunkt des Wochenlimits. Dieselben Durchläufe belegen dann den Baustein und den Weg.
 
 **Jeder prüft einmal.** Eine Lesung je Fassung, eine Korrekturrunde, danach eine gezielte Rückfrage. Eine kleine Textkorrektur löst keine neue Lesereihe aus.
 
@@ -96,7 +96,9 @@ Lektionen, Übungen, Aufgaben, unverzichtbare Leistungen und die große Frage in
 | `scripts/generate_curriculum_package_v13_contracts.py` und `…_v15_contracts.py` | bei geänderten Karten das gültige Kartenprotokoll (`voraussetzungen/physik/recall-and-atomicity/M.current.config.json`) |
 | `scripts/renew_math_package_digest.sh` | `app/scripts/testMotionLearningFlow.ts --write` |
 
-Danach folgen für beide Fächer `reportGoalSourceRationaleCoverage.ts`, `reportGoalVisualizationRolloutStatus.ts` (Physik mit `--subject=physik`), die Zielzahl in `docs/legal/ai-transparency-inventory.json`, `generateSchoolBuildingBlockStatus.ts --write` und zuletzt `generateCurriculumQualityStatus.ts`.
+Danach folgen für beide Fächer `reportGoalSourceRationaleCoverage.ts`, `reportGoalVisualizationRolloutStatus.ts` (Physik mit `--subject=physik`), die Zielzahl in `docs/legal/ai-transparency-inventory.json`, `generateLearningUnitQualityStatus.ts --write`, danach `generateBuildingBlockQualityStatus.ts --write` und `generateSchoolBuildingBlockStatus.ts --write`, zuletzt `generateCurriculumQualityStatus.ts`.
+
+**Ersetzt ein Paket Bilder der Mathematik**, kommen zwei Nachweise dazu: das Weitergabeprotokoll mit `scripts/generate_curriculum_package_redistribution_review.py --generate` und, falls sich das Publikationsprofil v1.3 ändert, die Quellenprüfung mit `scripts/generate_curriculum_source_verification_review.py --publication-candidate-v13 --update`. Der komplette Paketlauf `scripts/run_curriculum_release_model_conformance.sh` zeigt, ob beide stimmen.
 
 **Die Abnahme des Bausteins ist die unabhängige Prüfung seiner Aufgabe.** Eine neue Physikaufgabe braucht deshalb keinen eigenen Prüfordner mehr. Ohne bestätigte Abnahme weist `testPhysicsAssessmentProjection.ts` sie zurück. Derselbe Test verlangt in beiden Sprachen dieselben Formeln, auch dieselben Formelzeichen.
 

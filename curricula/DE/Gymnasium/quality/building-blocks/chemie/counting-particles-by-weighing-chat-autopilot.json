@@ -1,0 +1,1131 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "283366dc-adde-55e7-9617-5b4960302735",
+ "label": "counting-particles-by-weighing",
+ "title": "Teilchen zählen durch Wiegen",
+ "taskId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+ "contentSha256": "sha256:824f1fc0bdfad0ae03cd7f56fb8b50e92d49e7d4ec3b06c3824300f47ad119f9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen",
+   "Eigene Salzwasser-Untersuchung vorstellen",
+   "Prüfung: Präparation, Reinigung und Ausbeute – Isolierung und Synthesereinigung"
+  ],
+  "status": "interrupted",
+  "turns": 176,
+  "conversations": 25,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/autopilot/walk-autopilot-transcript-176.json",
+   "finalSha256": "sha256:1e04cab4d42bad1f04d8352b510b97ac3125c4265b3f64db6161eae45f2f2387",
+   "sha256": "sha256:20303289fb83219f5ea4d645cb6d311093ca07b79e37be6dfce5e275a282b25c",
+   "bytes": 651647,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+     "completed": true,
+     "turn": 4,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+     "completed": true,
+     "turn": 13,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:195220fd2e72c8c50039a0c3675b3535d6b8de6fb74c649e41faa563c625a71d",
+    "rubricRevision": "sha256:931c2e3b21d06c07c5d5c087f70c33e290a83ed2fec7945894991f5c5ed71389",
+    "fingerprint": "sha256:2775033e87c2a7cea42a81198a9d8c3a6bd494d16aae5109a46f19f23c05be19",
+    "passedAt": "2026-12-24T14:14:53.545417Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 14,
+   "taskCoverage": 1,
+   "handedInTurn": 15,
+   "evaluatedInTurn": 15,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 15,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 15,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:195220fd2e72c8c50039a0c3675b3535d6b8de6fb74c649e41faa563c625a71d",
+    "rubricRevision": "sha256:931c2e3b21d06c07c5d5c087f70c33e290a83ed2fec7945894991f5c5ed71389",
+    "fingerprint": "sha256:2775033e87c2a7cea42a81198a9d8c3a6bd494d16aae5109a46f19f23c05be19",
+    "passedAt": "2026-12-24T14:14:53.545417Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+   "toTitle": "Molare Masse bestimmen und verwenden",
+   "to": {
+    "block": "from-mass-to-amount-of-substance",
+    "unitId": "f9d20f7d-4d57-55ee-b0be-6a9f46bb086c"
+   },
+   "turn": 15,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 4,
+   "goalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 15,
+   "goalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:10:53.426Z",
+   "endedAt": "2026-12-24T14:12:14.137Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:12:14.822Z",
+   "endedAt": "2026-12-24T14:15:04.623Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1dc15fa2-fca4-56b0-b5c1-4d215613dde0": "Stoffmenge und Einheit Mol nutzen",
+  "e45c0022-ac0d-5c83-b433-5f68655e382f": "Avogadro-Konstante als Teilchenzahlbezug nutzen",
+  "dd3fc8fe-2316-5fbc-b569-00651c83bc81": "Atomare Masseneinheit und Grammbezug einordnen",
+  "4c86aa9c-cdd6-5fba-86d4-fda8765a5406": "Ein Glas aus dem Ozean",
+  "8a2ad724-df5e-5986-8de9-560ba43caac2": "Molare Masse bestimmen und verwenden",
+  "5c4788a7-6760-53dc-894e-e04bca6f8cd9": "Gasverhalten mit dem kinetischen Teilchenmodell deuten",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 1.8805,
+  "learnerUsd": 0.2174,
+  "totalUsd": 2.0979
+ },
+ "startedAt": "2026-12-24T14:10:53.426Z",
+ "finishedAt": "2026-12-24T14:15:04.623Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor wir weitermachen: In dieser Einheit (E1 · Einführungsphase) sind **18 Lernkarten** fällig. Du kannst sie jetzt in der Kartenansicht durcharbeiten.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit deinem aktiven Lernziel **Stoffmenge und Einheit Mol nutzen** weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 20,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c4788a7-6760-53dc-894e-e04bca6f8cd9"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-e1",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 18
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 18,
+    "storedRatings": 18,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gut gemacht! In dieser Einheit sind noch **2 weitere Lernkarten** fällig. Du findest sie jetzt in der Kartenansicht.\n\nSchreib danach wieder „weiter“. Dann starten wir mit **Stoffmenge und Einheit Mol nutzen**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c4788a7-6760-53dc-894e-e04bca6f8cd9"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-e1",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 27,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stoffmenge und Einheit Mol nutzen\n\nPapier kauft man im Ries, Eier im Dutzend. Ein Wort steht dabei jeweils für eine feste Anzahl. Für Teilchen gibt es so ein Wort auch, denn schon ein Wassertropfen enthält unvorstellbar viele davon. Es heißt **Mol**: 1 mol ≈ 6 · 10²³ Teilchen. Die Größe dahinter heißt **Stoffmenge** n. Sie sagt, *wie viele* Teilchen eine Portion enthält, aber nicht, wie schwer oder wie groß sie ist.\n\nZum Einstieg eine kurze Denkfrage:\n\n> Auf einer Gasflasche steht „2 mol Sauerstoff“. Sauerstoffgas besteht aus O₂-Molekülen.\n> **Was könnte mit dieser Angabe gemeint sein, und warum ist sie eigentlich nicht eindeutig?**\n\nSchreib einfach deine erste Idee auf, auch wenn du unsicher bist. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c4788a7-6760-53dc-894e-e04bca6f8cd9"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Es könnten 2 mol O₂-Moleküle gemeint sein, also etwa 12 · 10²³ Moleküle. Nicht eindeutig ist es, weil „Sauerstoff“ auch die O-Atome meinen könnte, und 2 mol O-Atome wären nur halb so viel Gas (1 mol O₂).",
+   "coach": [
+    "Genau richtig, und gut begründet! Beide Lesarten passen: n(O₂) = 2 mol (≈ 12 · 10²³ Moleküle) oder n(O) = 2 mol, also nur 1 mol O₂-Moleküle, die halbe Portion. Darum schreibt man die Teilchensorte immer in die Klammer dazu.\n\nJetzt kommen die Reaktionsgleichungen dazu. Eine Gleichung kannst du nicht nur für einzelne Teilchen lesen, sondern auch in Mol: Wenn du alles mit 6 · 10²³ malnimmst, bleibt das Verhältnis gleich.\n\n**Aufgabe „Drei Mol Stickstoff“:**\nAus Stickstoff und Wasserstoff entsteht Ammoniak:\n\n  N₂ + 3 H₂ → 2 NH₃\n\nIn einer Flasche sind 3 mol Stickstoff-Moleküle, also n(N₂) = 3 mol.\n\n1. Wie viel Mol Wasserstoff-Moleküle brauchst du, damit alles reagieren kann? Und wie viel Mol Ammoniak entsteht?\n2. Prüfe, ob dabei Atome verloren gehen. Vorher und nachher stehen unterschiedlich viele Mol Moleküle. Erkläre, wie das zusammenpasst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Mengen nach der Gleichung:** Das Verhältnis ist N₂ : H₂ : NH₃ = 1 : 3 : 2. Bei n(N₂) = 3 mol nehme ich also alles mal 3:\n- n(H₂) = 3 · 3 mol = **9 mol**\n- n(NH₃) = 2 · 3 mol = **6 mol**\n\n2. **Atome zählen:**\n- Vorher: 3 mol N₂ enthalten 6 mol N-Atome, und 9 mol H₂ enthalten 18 mol H-Atome.\n- Nachher: 6 mol NH₃ enthalten 6 mol N-Atome und 6 · 3 = 18 mol H-Atome.\n\nEs gehen also keine Atome verloren. Vorher sind es 12 mol Moleküle und nachher nur 6 mol. Das passt, weil die Atome nur neu gruppiert werden: Ein NH₃-Molekül hat 4 Atome, N₂ und H₂ haben nur je 2. Die gleiche Anzahl Atome (24 mol) steckt also in weniger, aber größeren Molekülen. Erhalten bleiben die Atome, nicht die Anzahl der Moleküle.",
+   "coach": [
+    "Sehr stark! Du hast alles selbst gezeigt:\n\n- **Eindeutige Angabe:** Du hast erkannt, dass „2 mol Sauerstoff“ sowohl n(O₂) als auch n(O) heißen kann, und den Faktor 2 richtig begründet.\n- **Gleichung in Mol gelesen:** Aus dem Verhältnis 1 : 3 : 2 hast du 9 mol H₂ und 6 mol NH₃ hergeleitet.\n- **Atomprobe:** Vorher und nachher sind es je 6 mol N-Atome und 18 mol H-Atome. Du hast auch erklärt, warum aus 12 mol Molekülen nur 6 mol werden: Die Atome verteilen sich auf weniger, aber größere Moleküle.\n\nNach meiner Einschätzung beherrschst du das Lernziel **Stoffmenge und Einheit Mol nutzen**. Es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes wäre **1 Lernkarte** dieser Einheit fällig. Danach geht es mit dem Thema **Avogadro-Konstante als Teilchenzahlbezug nutzen** weiter.\n\nSollen wir weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1dc15fa2-fca4-56b0-b5c1-4d215613dde0",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! Dein Ergebnis zu **Stoffmenge und Einheit Mol nutzen** ist gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Frohe Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Schön, dass du weitermachst! Bevor es weitergeht: In dieser Einheit ist **1 Lernkarte** fällig. Du kannst sie jetzt direkt im Karten-Fenster üben.\n\nGib mir einfach Bescheid, wenn du fertig bist. Dann machen wir mit deinem aktiven Lernziel weiter: der Avogadro-Konstante."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd3fc8fe-2316-5fbc-b569-00651c83bc81"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-e1",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 30,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin fertig mit der Lernkarte, weiter.",
+   "coach": [
+    "Gut gemacht mit der Karte! Dann geht's weiter.\n\n**Dein aktives Lernziel: Avogadro-Konstante als Teilchenzahlbezug nutzen**\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon gelöst hast. Dann knüpfe ich direkt daran an.\n\n**Zum Einstieg:** In einem Stück Würfelzucker stecken ungefähr **0,01 mol** Zuckermoleküle. Das klingt nach wenig. Aber wie viele Moleküle rührst du damit wirklich in deinen Tee?\n\nDie Brücke zwischen Stoffmenge und Teilchenzahl ist die **Avogadro-Konstante**:\n\n$$N_\\mathrm{A} = 6{,}022\\cdot10^{23}\\,\\mathrm{mol^{-1}} \\quad(\\text{„pro Mol“})$$\n\n- **Hinweg:** $N = N_\\mathrm{A}\\cdot n$ (aus der Stoffmenge wird die Teilchenzahl)\n- **Rückweg:** $n = \\dfrac{N}{N_\\mathrm{A}}$ (aus der Teilchenzahl wird die Stoffmenge)\n\nDoppelte Stoffmenge heißt doppelte Teilchenzahl, ein Hundertstel Mol heißt ein Hundertstel der Teilchen. Und der Faktor ist für jeden Stoff gleich, ob Zucker, Eisen oder Wasser.\n\n**Deine erste Frage:** Was schätzt oder rechnest du: Wie viele Zuckermoleküle sind in dem Würfelzucker mit 0,01 mol? Und woran erkennst du schnell, ob du multiplizieren oder teilen musst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd3fc8fe-2316-5fbc-b569-00651c83bc81"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "0,01 mol ist ein Hundertstel Mol, also rechne ich N = N_A · n = 6,022·10²³ mol⁻¹ · 0,01 mol = **6,022·10²¹ Zuckermoleküle**. Das Mol kürzt sich weg, übrig bleibt eine reine Anzahl, und die ist 100-mal kleiner als 6,022·10²³, das passt.\n\nOb ich mal oder geteilt nehmen muss, sehe ich daran, was gesucht ist: Will ich von mol zur Teilchenzahl, multipliziere ich und bekomme eine riesige Zahl. Will ich von der Teilchenzahl zu mol, teile ich durch N_A, und die Einheiten zeigen mir, ob es stimmt.",
+   "coach": [
+    "Genau richtig! **6,022·10²¹ Moleküle**, die Einheit mol kürzt sich weg, und deine Plausibilitätsprüfung (100-mal kleiner als ein Mol) sitzt. Auch deine Regel für „mal oder geteilt“ stimmt: Eine Portion, die man sehen kann, hat eine riesige Teilchenzahl und eine handliche Stoffmenge.\n\nJetzt eine Aufgabe, in der du beide Richtungen und die Proportionalität brauchst:\n\n**Ist in dem Fläschchen noch ein Molekül?**\n\nEine Lösung enthält **0,050 mol** eines Wirkstoffs. Sie wird immer wieder auf das Zehnfache verdünnt. Bei jedem Schritt behält man nur ein Zehntel der Flüssigkeit.\n\n1. Wie viele Wirkstoff-Moleküle sind am Anfang in der Lösung?\n2. Wie viele sind nach zehn Schritten im behaltenen Teil zu erwarten?\n3. Welche Stoffmenge ist das?\n4. Nach wie vielen Schritten rechnest du im Mittel mit weniger als einem Molekül?\n5. Was bedeutet das für die Proportionalität zwischen Teilchenzahl und Stoffmenge?\n\n**Zusatz für den Rückweg:** Rechne bei Teil 3 die Stoffmenge einmal direkt aus deiner Teilchenzahl aus Teil 2, also mit $n = N/N_\\mathrm{A}$, und prüfe, ob du dasselbe herausbekommst wie beim Verkleinern der 0,050 mol.\n\nLass dir Zeit, rechne in Zehnerpotenzen und zeig mir deine Schritte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anfang:**\nN = N_A · n = 6,022·10²³ mol⁻¹ · 0,050 mol = **3,011·10²² Moleküle**\n\n**2. Nach zehn Schritten:**\nJeder Schritt behält ein Zehntel, also Faktor 10⁻¹⁰:\nN = 3,011·10²² · 10⁻¹⁰ = **3,011·10¹² Moleküle**\n\n**3. Stoffmenge:**\nAus den 0,050 mol: n = 5,0·10⁻² mol · 10⁻¹⁰ = **5,0·10⁻¹² mol**\nRückweg: n = N/N_A = 3,011·10¹² / 6,022·10²³ mol⁻¹ = 0,50·10⁻¹¹ mol = 5,0·10⁻¹² mol. Beides passt.\n\n**4. Weniger als ein Molekül:**\n3,011·10²² · 10⁻ᵏ < 1\nNach 22 Schritten sind es noch etwa 3 Moleküle, nach 23 Schritten im Mittel nur noch 0,3. Also **ab dem 23. Schritt**.\n\n**5. Proportionalität:**\nRechnerisch bleibt N = N_A · n immer gültig: Ein Zehntel der Stoffmenge ist ein Zehntel der Teilchen. Aber Moleküle gibt es nur ganz. 0,3 Moleküle heißt nicht, dass ein Drittel Molekül im Fläschchen ist. Im Schnitt enthält nur etwa 3 von 10 solchen Fläschchen überhaupt eins (höchstens, weil manche auch zwei haben könnten), die anderen keins. Bei sehr kleinen Anzahlen gibt die Rechnung also nur einen Mittelwert an, während sie bei großen Teilchenzahlen praktisch genau stimmt.",
+   "coach": [
+    "Ausgezeichnet, das ist vollständig und sauber gelöst:\n\n- **Hinweg:** 3,011·10²² Moleküle aus 0,050 mol, richtig.\n- **Proportionalität:** Teilchenzahl und Stoffmenge hast du beide mit demselben Faktor 10⁻¹⁰ verkleinert und kommst auf 3,011·10¹² Moleküle und 5,0·10⁻¹² mol.\n- **Rückweg:** Mit $n = N/N_\\mathrm{A}$ hast du dasselbe Ergebnis bestätigt, eine schöne zweite Probe.\n- **23. Schritt:** Richtig begründet, nach 22 Schritten sind es noch ≈ 3 Moleküle, nach 23 Schritten ≈ 0,3.\n- **Deutung:** Sehr stark! Du hast erkannt, dass 0,3 ein Mittelwert ist und kein Drittel Molekül. Die Formel bleibt gültig, aber bei winzigen Anzahlen beschreibt sie nur noch den Durchschnitt.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt, und es ist gespeichert. 🎉\n\nAls Nächstes ist in dieser Einheit wieder **1 Lernkarte** fällig. Danach geht es weiter mit dem Thema **„Atomare Masseneinheit und Grammbezug einordnen“**.\n\nWollen wir weitermachen, oder hast du zu dieser Aufgabe noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e45c0022-ac0d-5c83-b433-5f68655e382f",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist jetzt **1 Lernkarte** fällig. Du kannst sie direkt im Karten-Fenster üben.\n\nSag mir Bescheid, wenn du fertig bist. Dann starten wir mit „Atomare Masseneinheit und Grammbezug einordnen“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-e1",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin fertig mit der Lernkarte, weiter.",
+   "coach": [
+    "Super, dann geht's los!\n\n**Dein aktives Lernziel: Atomare Masseneinheit und Grammbezug einordnen**\n\n**Zum Einstieg:** Wie viele Moleküle trinkst du mit einem Schluck Wasser? Zählen kannst du sie nicht, aber wiegen. Dafür musst du wissen, wie schwer ein einzelnes Molekül ist.\n\nFür ein Molekül ist das Gramm viel zu groß. Man nimmt deshalb die **atomare Masseneinheit u**:\n\n- Wasserstoff-Atom ≈ 1 u, Sauerstoff-Atom ≈ 16 u\n- Wassermolekül: 2 · 1 u + 16 u = **18 u**\n\n**u und g messen dasselbe**, nämlich eine Masse, so wie Millimeter und Kilometer beide eine Länge messen. Nur der Umrechnungsfaktor ist gewaltig:\n\n$$1\\,\\mathrm{g} = 6{,}022\\cdot10^{23}\\,\\mathrm{u}$$\n\nDiese Zahl kennst du gerade sehr gut aus dem letzten Lernziel. 😉\n\n**Deine Frage zum Nachdenken:** Ein Mol Wasser besteht aus 6,022·10²³ Molekülen zu je 18 u. Wie viel Gramm wiegt dieses Mol? Und warum ist das kein Zufall, sondern eine direkte Folge der Umrechnung zwischen u und g?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8a2ad724-df5e-5986-8de9-560ba43caac2"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Mol Wasser wiegt **18 g**.\n\n**Rechnung:**\nm = 6,022·10²³ · 18 u\nDa 1 g = 6,022·10²³ u gilt, ist das m = 18 · (6,022·10²³ u) = 18 · 1 g = **18 g**.\n\n**Probe:** Ein Molekül wiegt 18 u = 18 g / 6,022·10²³ ≈ 3,0·10⁻²³ g. Mal 6,022·10²³ ergibt wieder rund 18 g.\n\nDas ist kein Zufall, weil die Anzahl der Moleküle in einem Mol genauso groß ist wie die Anzahl der u in einem Gramm. Deshalb hat die Masse eines Mols in Gramm denselben Zahlenwert wie die Masse eines Moleküls in u.\n\nEine kurze Frage dazu: Ist die Gleichheit dieser beiden Zahlen heute noch exakt? Ich meine gehört zu haben, dass N_A inzwischen als fester Wert definiert ist.",
+   "coach": [
+    "Genau richtig! **18 g**, und deine Begründung trifft den Kern: In einem Mol stecken genauso viele Teilchen, wie ein Gramm u hat. Deshalb bleibt der Zahlenwert gleich, nur die Einheit wechselt. Auch die Probe über die Masse eines einzelnen Moleküls (≈ 3,0·10⁻²³ g) stimmt.\n\n**Zu deiner Frage:** Gut aufgepasst, da hast du recht. Seit der SI-Reform 2019 gilt:\n\n- **N_A ist exakt festgelegt:** 6,02214076·10²³ mol⁻¹.\n- **Das Kilogramm** wird jetzt über die Planck-Konstante definiert.\n- **Die atomare Masseneinheit u** ist weiterhin 1/12 der Masse eines Kohlenstoff-12-Atoms.\n\nWeil u und Gramm jetzt unabhängig voneinander definiert sind, ist „1 g = N_A · u“ streng genommen **nicht mehr exakt**. Die Abweichung liegt in der Größenordnung von 10⁻¹⁰, also etwa ein Zehnmillionstel Prozent. In der Chemie, auch im Labor, kannst du die Gleichheit daher bedenkenlos weiter benutzen.\n\nJetzt wenden wir das an einer echten Stoffportion an:\n\n**Gold im Ehering**\n\nEin Ring enthält **3,94 g** Gold. Ein Gold-Atom wiegt **197 u**.\n\n1. Wie viele Gold-Atome sind im Ring? Gib auch die Stoffmenge an.\n2. Beim Tragen reibt sich jeden Tag ein wenig ab. Nach einem Jahr fehlen **1,0 mg** Gold. Wie viele Atome gehen im Mittel pro Sekunde verloren? Ein Jahr hat rund **3,2·10⁷ Sekunden**.\n3. Prüfe dein Ergebnis auf einem zweiten Weg.\n\nZeig mir wieder deine Schritte!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Atome im Ring**\n\nEin Atom wiegt 197 u, also wiegt 1 mol Gold 197 g.\nn = m/M = 3,94 g / 197 g/mol = **0,0200 mol**\nN = N_A · n = 6,022·10²³ mol⁻¹ · 0,0200 mol = **1,20·10²² Atome**\n\n**2. Verlust pro Sekunde**\n\n1,0 mg = 1,0·10⁻³ g\nn = 1,0·10⁻³ g / 197 g/mol ≈ 5,08·10⁻⁶ mol\nN = 6,022·10²³ · 5,08·10⁻⁶ ≈ 3,06·10¹⁸ Atome pro Jahr\n3,06·10¹⁸ / 3,2·10⁷ s ≈ **9,6·10¹⁰ Atome pro Sekunde**\n\nDas sind fast 100 Milliarden in jeder Sekunde.\n\n**3. Zweiter Weg (über die Masse eines Atoms)**\n\nEin Atom: 197 u = 197 g / 6,022·10²³ ≈ 3,27·10⁻²² g\nVerlust pro Sekunde: 1,0·10⁻³ g / 3,2·10⁷ s ≈ 3,13·10⁻¹¹ g/s\n3,13·10⁻¹¹ g/s / 3,27·10⁻²² g ≈ **9,6·10¹⁰ pro Sekunde** ✓\n\nAuch der Ring passt: 3,94 g / 3,27·10⁻²² g ≈ 1,20·10²² Atome. Und 1 mg ist etwa 1/4000 von 3,94 g, also fehlt nach einem Jahr nur ein winziger Teil der Atome, obwohl pro Sekunde so viele verschwinden. Das ist natürlich nur ein Mittelwert, denn beim Tragen reibt sich nicht gleichmäßig etwas ab.",
+   "coach": [
+    "Klasse gelöst, alles stimmt:\n\n- **Umrechnung u ↔ g:** Aus 197 u pro Atom hast du direkt 197 g pro Mol gemacht und daraus 0,0200 mol und 1,20·10²² Atome im Ring berechnet.\n- **Verlust pro Sekunde:** ≈ 9,6·10¹⁰ Atome pro Sekunde. Die Zwischenwerte (≈ 5,08·10⁻⁶ mol und ≈ 3,06·10¹⁸ Atome pro Jahr) sind korrekt.\n- **Zweiter Weg:** Über die Masse eines einzelnen Atoms (≈ 3,27·10⁻²² g) kommst du zum selben Ergebnis. Den Ring selbst hast du auf diesem Weg auch noch einmal bestätigt.\n- **Einordnung:** Dein Hinweis auf den kleinen Anteil (≈ 1/4000) und darauf, dass das nur ein Mittelwert ist, zeigt, dass du die Zahlen wirklich verstehst.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist gespeichert. 🎉\n\nAls Nächstes kommt die **Prüfung „Ein Glas aus dem Ozean“**. Sie funktioniert wie ein kleiner schriftlicher Test zu Teilchenzahlen, Massen und Stoffmengen, also genau zu dem, was du gerade geübt hast.\n\nWollen wir mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd3fc8fe-2316-5fbc-b569-00651c83bc81",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Glas aus dem Ozean**\n\nDiese Prüfung funktioniert wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst sie **einmal komplett** ab. Vorher prüfe oder kommentiere ich nichts. Insgesamt gibt es **maximal 12 Punkte**.\n\n---\n\n**A · Zucker im Meer.** Du löst $18\\,\\mathrm{g}$ Traubenzucker $\\mathrm{C_6H_{12}O_6}$ im Meer. Stell dir vor, davon ginge nichts verloren und nach langer Zeit wären alle Zuckermoleküle gleichmäßig in den Ozeanen verteilt. Nun schöpfst du ein Glas mit $200\\,\\mathrm{g}$ Meerwasser. Sind Moleküle von deinem Zucker darin, und wenn ja, wie viele erwartest du? Findest du in jedem Glas genau so viele? Gib auch an, welche Stoffmenge du gelöst hast. Ein H-Atom wiegt $1\\,\\mathrm{u}$, ein C-Atom $12\\,\\mathrm{u}$ und ein O-Atom $16\\,\\mathrm{u}$. Alle Ozeane zusammen wiegen rund $1{,}4\\cdot10^{24}\\,\\mathrm{g}$.\n\nIn einem verschlossenen Kolben befinden sich $3{,}0\\cdot10^{22}$ Moleküle eines Gases. Zusammen wiegen sie $2{,}2\\,\\mathrm{g}$. Welche Masse in $\\mathrm{u}$ hat ein einzelnes Molekül? Jemand vermutet Kohlenstoffdioxid. Passt das, und ist es damit bewiesen? Begründe das mit einem Beispiel. Ein N-Atom wiegt $14\\,\\mathrm{u}$.\n\n**B · Zwei Antworten zu einer Flasche.** Eine Flasche enthält $71\\,\\mathrm{g}$ Chlor-Gas. Es besteht aus Molekülen $\\mathrm{Cl_2}$, und ein Cl-Atom wiegt $35{,}5\\,\\mathrm{u}$. Lena rechnet $71:35{,}5=2$ und notiert „$2\\,\\mathrm{mol}$ Chlor“. Emre hält $1\\,\\mathrm{mol}$ für richtig. Was hat Lena mit ihrem Ansatz gezählt und was Emre? Schreib beide Ergebnisse so auf, dass niemand sie missverstehen kann. Wie viele Moleküle enthält die Flasche?\n\n---\n\nLass dir Zeit und schick mir deine vollständige Lösung, sobald du fertig bist. Viel Erfolg! 🍀"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zucker im Meer**\n\n*Gelöste Stoffmenge:*\nEin Molekül C₆H₁₂O₆ wiegt 6·12 u + 12·1 u + 6·16 u = 180 u, also wiegt 1 mol 180 g.\nn = 18 g / 180 g/mol = **0,10 mol**\nN = 6,022·10²³ mol⁻¹ · 0,10 mol = 6,0·10²² Moleküle\n\n*Im Glas:*\nBei gleichmäßiger Verteilung entspricht der Anteil der Moleküle im Glas dem Anteil der Masse:\n200 g / 1,4·10²⁴ g ≈ 1,43·10⁻²²\nN_Glas = 6,022·10²² · 1,43·10⁻²² ≈ **8,6 Moleküle**\n\nJa, im Glas sind also sehr wahrscheinlich Moleküle von meinem Zucker, im Mittel knapp 9. Nicht jedes Glas enthält genau gleich viele. Moleküle gibt es nur ganz, 8,6 ist also ein Mittelwert. Auch bei gleichmäßiger Verteilung sind sie zufällig verteilt, sodass ein Glas z. B. 7, ein anderes 11 enthält.\n\n*Probe:* Im Ozean sind 6,0·10²² / 1,4·10²⁴ ≈ 0,043 Moleküle pro Gramm, mal 200 g ≈ 8,6 ✓\n\n*Gas im Kolben:*\nMasse eines Moleküls: 2,2 g / 3,0·10²² ≈ 7,33·10⁻²³ g\nIn u (1 g = 6,022·10²³ u): 7,33·10⁻²³ · 6,022·10²³ u ≈ **44 u**\n\nCO₂ wiegt 12 u + 2·16 u = 44 u, **das passt also. Bewiesen ist es aber nicht**, weil auch andere Moleküle 44 u wiegen. Distickstoffmonoxid N₂O hat 2·14 u + 16 u = 44 u. Aus der Masse allein kann man die beiden nicht unterscheiden, dafür bräuchte man eine weitere Untersuchung.\n\n**B · Zwei Antworten zur Flasche**\n\n- Lena hat mit 71 g : 35,5 g/mol die **Cl-Atome** gezählt: **2 mol Cl-Atome**.\n- Emre hat die **Cl₂-Moleküle** gezählt. Ein Molekül wiegt 2 · 35,5 u = 71 u, also 71 g : 71 g/mol: **1 mol Cl₂-Moleküle**.\n\nBeide Zahlen können stimmen, wenn man dazuschreibt, welche Teilchen gemeint sind. „2 mol Chlor“ ist missverständlich.\n\nMoleküle in der Flasche: N = 6,022·10²³ mol⁻¹ · 1 mol = **6,022·10²³ Cl₂-Moleküle** (darin stecken 1,2·10²⁴ Cl-Atome).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden! 🎉\n\n**A1 · Zuckermenge (3/3):** 180 u pro Molekül aus der Formel, daraus **0,10 mol** Traubenzucker mit 6,0·10²² Molekülen. Die Stoffmenge hast du richtig auf die Zuckermoleküle bezogen.\n\n**A2 · Moleküle im Glas (3/3):** ≈ 8,6 Moleküle pro Glas. Die Musterlösung rundet auf „rund 9“, das ist gleichwertig. Ihr Weg ist etwas anders: Sie zählt zuerst die Gläser im Ozean (7,0·10²¹) und teilt dann die Moleküle darauf auf. Dein Weg über den Massenanteil ist genauso richtig, und deine Probe über „Moleküle pro Gramm“ bestätigt ihn. Auch die Deutung als Mittelwert mit zufälligen Abweichungen von Glas zu Glas ist genau das, was gefragt war. Die Musterlösung zieht daraus noch einen schönen Schluss: Ein Glas Zucker enthält mehr Moleküle, als es Gläser voll Wasser im Meer gibt.\n\n**A3 · Gas im Kolben (3/3):** **44 u** pro Molekül. Du hast erkannt, dass CO₂ passt, es aber nicht beweist, und mit **N₂O** (ebenfalls 44 u) das passende Gegenbeispiel genannt.\n\n**B · Chlor-Flasche (3/3):** Lena hat **2 mol Cl-Atome** gezählt, Emre **1 mol Cl₂-Moleküle**. Beide beschreiben dieselbe Flasche, sobald man die Teilchensorte dazuschreibt. Dazu ≈ 6,0·10²³ Moleküle, und als Bonus auch noch die Zahl der Atome.\n\nNach meiner Einschätzung hast du die Prüfung **„Ein Glas aus dem Ozean“** gemeistert, und sie ist gespeichert. Eine fehlerfreie Abgabe, stark!\n\nAls Nächstes geht es mit **„Molare Masse bestimmen und verwenden“** weiter. Wollen wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.3,
+    "learner": 9
+   }
+  }
+ ]
+}

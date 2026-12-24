@@ -37,7 +37,7 @@ import {
   CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, DEFAULT_USAGE_LIMIT, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
   backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
   evidenceDirectoryOf, evidenceFileName, examPass, examProblems, examReview, examSnippets, forCourse, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation,
-  learnerContinues, mastered, namedGoalIds, programEnvironment, readCourse, readJson, recoveredCall, registeredFiles, root, runBindings, schoolLabel, scoreStated, seededGoalIds,
+  learnerContinues, mastered, namedGoalIds, programEnvironment, readCourse, readJson, recoveredCall, registeredFiles, researchNote, root, runBindings, schoolLabel, scoreStated, seededGoalIds,
   sha, turnContext, unique, usageMonitor, validateWalkthroughConfig, waitForLoad, writeState,
 } from './claude_block_walkthrough.mjs'
 
@@ -205,6 +205,8 @@ export function selectionPlan(course, chosen, focus) {
   const taskIds = blocks.map(block => block.taskId)
   return {
     rootUnitId: null, courseOpeningId: null, openings: [], blocks, decks, targetGoalIds, otherGoalIds: others.filter(id => !decks.includes(id)), taskIds,
+    // Further exams on a goal of these blocks, wherever they stand in the view: doing one is work on the block.
+    examIds: [...course.goals.values()].filter(goal => goal.examData && goal.requires?.some(id => targetGoalIds.includes(id))).map(goal => goal.id),
     parts: blocks.map(block => ({
       partId: block.unitId, title: block.title, openingId: null, blockIds: [block.unitId],
       pause: { unitId: block.unitId, label: block.label, afterGoals: Math.floor(block.goalIds.length / 2) },
@@ -280,11 +282,21 @@ function answeredGoals(turns, before) {
   return new Set(turnContext(work, [{ number: turns[0]?.conversation, before }]).firstAnswer.keys())
 }
 
+/** The turns since the walk left the focus of its selection for goals elsewhere in the subject; 0 while it stays in the focus. */
+export function turnsAway(plan, turns) {
+  if (!plan.selection) return 0
+  const inside = goalId => plan.blockOf.has(goalId) || [plan.decks, plan.otherGoalIds, plan.examIds].some(ids => ids.includes(goalId))
+  const away = turns.slice(turns.findLastIndex(turn => turn.after?.activeGoalId && inside(turn.after.activeGoalId)) + 1)
+  return away.some(turn => turn.after?.activeGoalId) ? away.length : 0
+}
+
 /**
  * What follows a turn: another learner message (escalated after a stall), the planned pause, or the end of the conversation. The
  * last block of a selection has its next step too: after it the learner goes on, at most `nextStepTurns`, until another goal began.
  * A goal of the selection's focus that belongs to no block never holds the walk up: once it was active in more than `stallTurns`
  * turns of the walk (`turnsAt`), the learner leaves it open and names another one if the coach asks (the escalated message).
+ * A walk that stays away from its focus for more than `stallTurns` turns ends: goals elsewhere bring no block further, and the
+ * blocks left over are walked with `--blocks`.
  */
 export function nextAction({ plan, before, turns, paused, stall, walk, costUsd, stopRequested, nextStepTurns = 0, turnsAt = () => 0 }) {
   const latest = turns.at(-1)?.after ?? before
@@ -300,7 +312,7 @@ export function nextAction({ plan, before, turns, paused, stall, walk, costUsd, 
     ?? (turns[0]?.step === 'continue' && !plan.selection ? pauseDue(plan, before, paused, 1) : null)
   if (part) return { action: 'pause', partId: part.partId }
   if (blockLeft(plan, before, turns)) return { action: 'end', reason: 'block' }
-  if (stall >= walk.stallTurns + walk.escalationTurns) return { action: 'end', reason: 'stalled' }
+  if (stall >= walk.stallTurns + walk.escalationTurns || turnsAway(plan, turns) > walk.stallTurns) return { action: 'end', reason: 'stalled' }
   if (turns.length >= walk.maxTurnsPerSession) return { action: 'end', reason: 'sessionLength' }
   const active = latest?.activeGoalId
   const left = turns.at(-1)?.step === 'leave'
@@ -561,7 +573,10 @@ export function evaluateWalk(run) {
   for (const conversation of conversations.filter(entry => !own || own.conversations.has(entry.number))) {
     // The Product Owner's rule of 21 December 2026: a mistyped tool name that the host refused is a finding, never an unknown tool.
     const mistyped = mistypedToolCalls(turns.filter(turn => turn.conversation === conversation.number), connectorTools)
+    // The rule of 22 December 2026 above: the turns list a refused call that the coach repeated correctly as a finding.
+    const errors = conversation.hygiene?.errors ?? []
     const failures = (conversation.hygiene?.failures ?? []).filter(failure => !(failure === 'tools-known' && mistyped.length)
+      && !(failure === 'tools-no-unexpected-errors' && errors.length && errors.every(error => error.recovered))
       && !(failure === 'backend-mastery-matches-tool-calls' && savedByTools(turns, conversation, plan.decks)))
     for (const { turn, tool } of mistyped) findings.push(`connector: turn ${turn}: the coach mistyped the name of ${tool}; the host refused the call, and the coach repeated it correctly in the same turn`)
     if (failures.length) reasons.push(`conversation ${conversation.number}: ${failures.join(', ')}`)
@@ -809,13 +824,16 @@ function briefTool(tool) {
 }
 
 /** The evidence of one block from a walk through a selection: its phases, its own turns alone, and the walk they come from. */
-export function blockEvidenceDocument({ verdict, mode, course, plan, bindings, header, turns, conversations, sequence, leftOpen, transcript }) {
+export function blockEvidenceDocument({ verdict, mode, course, plan, bindings, header, turns, conversations, sequence, leftOpen, transcript, names }) {
   const { block, own } = verdict
   const inside = [...block.goalIds, block.taskId]
   const held = conversations.filter(entry => own.conversations.has(entry.number))
   const mine = turns.filter(turn => own.turns.has(turn.index)).map(turn => ({
-    index: turn.index, conversation: turn.conversation, step: turn.step, preparedStart: turn.preparedStart, learner: turn.learner, coach: turn.coach,
+    index: turn.index, conversation: turn.conversation, step: turn.step, preparedStart: turn.preparedStart,
+    // Turns recorded before the driver replaced the account's names may still hold them.
+    learner: sanitizeReport(turn.learner, names), coach: sanitizeReport(turn.coach, names),
     tools: (turn.tools ?? []).map(briefTool), order: turn.order, ...(turn.cardPractice ? { cardPractice: turn.cardPractice } : {}), ...(turn.escalated ? { escalated: true } : {}),
+    ...(turn.learnerResearch ? { learnerResearch: turn.learnerResearch } : {}),
     state: { activeGoalId: turn.after?.activeGoalId ?? null, masteredBlockGoals: block.goalIds.filter(goalId => mastered(turn.after).has(goalId)).length, closingTaskPassed: mastered(turn.after).has(block.taskId) },
     seconds: turn.seconds,
   }))
@@ -835,11 +853,11 @@ export function blockEvidenceDocument({ verdict, mode, course, plan, bindings, h
       routes: ['PUT /api/ui/learners/{id}/preferences (AutoPilot)', 'PUT /api/ui/learners/{id}/planned (the learning focus)', 'POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)', 'GET /api/ui/learners/{id}/state (the Cockpit before each "Lernen starten")', 'POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)'],
       readsBetweenTurns: 'GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects',
       learnerMessages: 'a plain "weiter" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open',
-      learnerModelSees: 'its persona, its own messages and card practice and the coach\'s visible messages of the current conversation; no tool result, solution, rubric or catalog',
+      learnerModelSees: `its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog${researchNote(mine)}`,
       cardComponent: `the headless host shows no component: the program rated the cards a coach opened as "${CARD_RATING}" in the learner's place`,
       transcriptOrder: 'only the turns of this block, numbered as in the walk; order lists the coach\'s texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length',
     },
-    phases: verdict.phases, activations: verdict.activations, coachTexts: verdict.coachTexts,
+    phases: verdict.phases, activations: verdict.activations, coachTexts: sanitizeReport(verdict.coachTexts, names),
     conversations: held.map(entry => ({
       number: entry.number, reason: entry.reason, endReason: entry.endReason ?? null, startedAt: entry.startedAt ?? null, endedAt: entry.endedAt ?? null,
       checksPassed: entry.hygiene?.passed ?? null, failures: entry.hygiene?.failures ?? [], notes: entry.hygiene?.notes ?? [], backendLogErrors: entry.backendErrors ?? [],
@@ -856,7 +874,7 @@ const conversationSeconds = conversations => conversations.reduce((sum, entry) =
  * What a walk through a selection leaves beside its state: the verdict on every block in walk-<mode>.json and, for every
  * confirmed block, its evidence file below evidence/ and its record in records.json. The course gets them by `record`.
  */
-export function writeSelection({ directory, run, header, course, bindings, transcript, reader, log = () => {} }) {
+export function writeSelection({ directory, run, header, course, bindings, transcript, reader, names, log = () => {} }) {
   const { mode, plan, turns, conversations } = run
   const verdicts = evaluateBlocks(run)
   const passedIn = verdict => verdict.phases.feedback?.savedInTurn ?? null
@@ -869,7 +887,7 @@ export function writeSelection({ directory, run, header, course, bindings, trans
   const sizes = []
   const records = verdicts.filter(verdict => verdict.result === 'confirmed').map(verdict => {
     const { block } = verdict
-    const document = blockEvidenceDocument({ verdict, mode, course, plan, bindings, header, turns, conversations, sequence, leftOpen, transcript })
+    const document = blockEvidenceDocument({ verdict, mode, course, plan, bindings, header, turns, conversations, sequence, leftOpen, transcript, names })
     const bytes = `${JSON.stringify(document, null, 1)}\n`
     assert.ok(!bytes.includes(header.learnerId), 'The evidence names the permanent learner ID')
     assert.ok(Buffer.byteLength(bytes) < 1024 * 1024, 'The evidence file would exceed 1 MB')
@@ -911,7 +929,7 @@ export function walkEvidenceDocument({ mode, course, plan, evaluation, bindings,
       readsBetweenTurns: 'GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects',
       learnerMessages: 'a plain "weiter" wherever the learner continues, chooses or got a grading; its own work for every goal, closing task and part exam; after a stall the persona of the block walkthrough, which names the recommended choice',
       conversations: 'a learner who comes back for each building block: a conversation ends after the turn that moved on from a block whose closing task it passed; in every part one pause in the middle of a block, resumed in a new conversation',
-      learnerModelSees: 'its persona, its own messages and card practice and the coach\'s visible messages of the current conversation; no tool result, solution, rubric or catalog',
+      learnerModelSees: `its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog${researchNote(turns)}`,
       cardComponent: `the headless host shows no component: the program rated the cards a coach opened as "${CARD_RATING}" in the learner's place`,
       decks: 'card decks are no goal of the walk; their cards leave the box only in spaced Verified Recall',
     },
@@ -977,7 +995,10 @@ function walkTarget(options) {
   const walkthrough = forCourse(config, options.course, chosen.variant)
   options.walk = `${options.course}-${chosen.name}`
   return { walkthrough, read: () => {
-    const course = selectedCourse(readCourse(walkthrough), chosen)
+    const whole = readCourse(walkthrough)
+    const unknown = walkthrough.research.goalIds.filter(goalId => !whole.goals.has(goalId))
+    assert.ok(!unknown.length, `The course has no goal ${unknown.join(', ')}, which schoolCourses.${options.course}.researchGoalIds names`)
+    const course = selectedCourse(whole, chosen)
     const plan = selectionPlan(course, chosen, selectionFocus(readView(walkthrough.course, options.course), chosen))
     const refused = refusedExams(course, plan.learner.scopeGoalIds)
     assert.ok(!refused.length, `The coach cannot grade ${refused.join(', ')}: a rubric step has more than ${MAX_RUBRIC_STEP} characters. Shorten it before the walk.`)
@@ -1083,7 +1104,7 @@ async function walkMode({ mode, store, header, options, context, control: shared
   const release = () => { if (!store.runningPid() || store.runningPid() === process.pid) writeFileSync(store.files.pid, '') }
   const performed = `coach ${model} with plugin ${sources.candidate.name} ${sources.candidate.version} in headless Claude Code, learner model ${learnerModel}`
   if (plan.selection) {
-    const outcome = writeSelection({ directory, run, header, course, bindings, transcript, reader: `Automated chat walk through ${options.walk}: ${performed}`, log })
+    const outcome = writeSelection({ directory, run, header, course, bindings, transcript, reader: `Automated chat walk through ${options.walk}: ${performed}`, names: cli.names, log })
     release()
     return outcome
   }

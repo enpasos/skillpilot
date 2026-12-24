@@ -1,0 +1,818 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2c5e4144-6993-53e6-9741-694951f468ec",
+ "label": "one-number-for-the-equilibrium",
+ "title": "Eine Zahl für das Gleichgewicht",
+ "taskId": "5a405272-2177-567c-be15-6735f8751314",
+ "contentSha256": "sha256:13de52c78374902d5b6a40a2535e179d58203415e37eef25f8e4a7aa794e04f3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment one-number-for-the-equilibrium: 2 learner message(s) before the hand-in",
+  "pause Eine Zahl für das Gleichgewicht: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:791c62e19b6c41b724bf0be2dc7c53ca78675d883d5c8cc45245f1c0a76f6bcc"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4251c061",
+  "focus": "Ammoniak für die Welt",
+  "blocks": 5,
+  "sequence": [
+   "a-standstill-that-goes-both-ways",
+   "one-number-for-the-equilibrium",
+   "shifting-equilibria"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 42,
+  "conversations": 9,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4251c061/autopilot/walk-autopilot-transcript-42.json",
+   "finalSha256": "sha256:6d40a90cf7a80522c2f627279a741cb67b1023ecb0fb24490252772ca3d3abe9",
+   "sha256": "sha256:262acbe6e145ebf1076aaba5329311d198fe93497d1cf2834e31d5659ae8ed4c",
+   "bytes": 190009,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 5,
+   "firstGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+   "chosenBy": "backend",
+   "startedInTurn": 4
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+     "completed": true,
+     "turn": 6,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 9,
+   "conversation": 3,
+   "stoppedAtGoalId": "5a405272-2177-567c-be15-6735f8751314",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 10,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5a405272-2177-567c-be15-6735f8751314",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5a405272-2177-567c-be15-6735f8751314",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:55fc551687e71826f4dbbdb41c23ffda1783022b12336f5ee2316c41ae090a81",
+    "rubricRevision": "sha256:62a21b1398a3e26b01662ddbca81e60d141020b22883f709018afcf4835c02f8",
+    "fingerprint": "sha256:bc9b2a80d3c29ddfcc58422fd4ac141d1ce09e68a034fb754ec1fdb2ce75f246",
+    "passedAt": "2026-12-24T15:50:06.375229Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:55fc551687e71826f4dbbdb41c23ffda1783022b12336f5ee2316c41ae090a81",
+    "rubricRevision": "sha256:62a21b1398a3e26b01662ddbca81e60d141020b22883f709018afcf4835c02f8",
+    "fingerprint": "sha256:bc9b2a80d3c29ddfcc58422fd4ac141d1ce09e68a034fb754ec1fdb2ce75f246",
+    "passedAt": "2026-12-24T15:50:06.375229Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+   "toTitle": "Le-Chatelier-Prinzip nutzen",
+   "to": {
+    "block": "shifting-equilibria",
+    "unitId": "c73008ef-abd7-580c-befb-207eedbcae91"
+   },
+   "turn": 11,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 4,
+   "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "5a405272-2177-567c-be15-6735f8751314",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 11,
+   "goalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:48:04.768Z",
+   "endedAt": "2026-12-24T15:49:17.786Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:49:18.867Z",
+   "endedAt": "2026-12-24T15:50:13.649Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "20f92ba0-f7f4-5407-bb96-07e30da9002f": "Massenwirkungsgesetz anwenden",
+  "5a405272-2177-567c-be15-6735f8751314": "Luft im Lichtbogen",
+  "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c": "Le-Chatelier-Prinzip nutzen",
+  "8fa45405-ff70-5ce6-9e5c-336075f2c426": "Traubenzucker in zwei Formen",
+  "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1": "Wissenschaftliche Gültigkeitskriterien anwenden",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie"
+ },
+ "cost": {
+  "coachUsd": 0.7708,
+  "learnerUsd": 0.1475,
+  "totalUsd": 0.9183
+ },
+ "startedAt": "2026-12-24T15:48:04.768Z",
+ "finishedAt": "2026-12-24T15:50:13.649Z",
+ "transcript": [
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Traubenzucker in zwei Formen**\n\n**A1**\nGlas 1 enthält reine α-Glucose, denn der α-Anteil sinkt von 67 % (30 min) auf 36 %. Glas 2 enthält reine β-Glucose, denn der α-Anteil steigt von 19 % auf 36 %. Der α-Anteil sinkt also in Glas 1 und steigt in Glas 2. Folglich läuft α → β und β → α ab, die Reaktion ist umkehrbar:\n\nα-Glucose ⇌ β-Glucose\n\nBeide Gläser enden bei 36 %, egal von welcher Seite sie starten.\n\nMit einem Gleichgewicht vereinbar sind beide Anzeigen ab 240 min. Bei 120 min sind die Werte noch verschieden (39 % und 34 %) und ändern sich noch. Bei 240 min sind beide 36 %, und bei 360 min sind sie unverändert 36 %. Streng beweisen kann die Tabelle das nicht, weil die Werte gerundet sind und es nur zwei Messpunkte gibt, die gleich bleiben.\n\n**A2**\nDer α-Anteil ist von Anfang an 36 %, also sind 36 % der Moleküle α.\n- α: 0,36 · 12,5 g = 4,5 g\n- β: 12,5 g − 4,5 g = 8,0 g\n\nAus Molekülanteilen darf ich auf Gramm schließen, weil α und β Isomere mit derselben Formel C₆H₁₂O₆ sind. Sie haben dieselbe molare Masse (ca. 180 g/mol), also ist jedes Molekül gleich schwer. Der Massenanteil ist damit gleich dem Teilchenanteil.\n\n**A3**\nDas zweite Gerät zeigt nach sechs Stunden etwa 36 %.\n\nBegründung auf der Teilchenebene: Die markierten Moleküle sind genau die, die anfangs α waren. Sie verhalten sich wie die Moleküle in Glas 1. Jedes wandelt sich immer wieder um, und nach sechs Stunden sind sie gleichmäßig auf beide Formen verteilt, mit demselben Anteil wie alle Moleküle.\n\nAuf der Stoffebene ändert sich in Glas 3 nichts, der α-Anteil bleibt bei 36 %. Auf der Teilchenebene wandeln sich aber ständig einzelne Moleküle um, nur gleich viele in beide Richtungen. Deshalb mischen sich die markierten Moleküle unter die anderen.\n\nEin klarer Widerspruch wäre ein Wert nahe 100 % (die Markierten bleiben α, also keine Umwandlung) oder 64 % bzw. ein Wert, der deutlich von 36 % abweicht.\n\n**B**\nGut trifft Nele, dass anfangs alles auf einer Seite liegt und sich nach und nach verteilt. Außerdem ändert sich von außen nichts mehr, wenn der Endzustand erreicht ist.\n\nFalsch ist: Gleichgewicht heißt nicht gleich viele auf beiden Seiten. Hier sind es 36 : 64. Falsch ist auch, dass sich keine Kugel mehr bewegt. Es wechseln weiter Kugeln, nur in beide Richtungen gleich viele, sodass die Anzahl gleich bleibt.\n\nMein Modell mit 100 Kugeln: nach sechs Stunden liegen 36 Kugeln bei α und 64 bei β. In jeder Runde wechseln in beide Richtungen gleich viele, zum Beispiel je etwa 4. Das ist nur ein Beispiel. Die Zahl hängt von der Geschwindigkeit ab, und die kenne ich nicht. Es können höchstens 36 von α und 64 von β wechseln, aber im Gleichgewicht sind beide Zahlen gleich. Pro Kugel wechselt eine α-Kugel häufiger als eine β-Kugel, nämlich etwa 64/36 ≈ 1,8-mal so oft. Es sind nur weniger α-Kugeln da, deshalb kommt in der Summe dieselbe Zahl heraus.\n\n**C: Mein Rohprotokoll**\nIch habe den Versuch zu Hause gemacht, mit Rotkohlsaft aus fein geschnittenem Rohkohl und lauwarmem Wasser und mit 5-%-Tafelessig. Jedes Glas bekam einen Teelöffel Rotkohlsaft.\n\n| Glas | Ansatz | sofort | nach 10 min |\n| --- | --- | --- | --- |\n| W | 30 mL Wasser | violett, kein Geruch | violett, kein Geruch |\n| E | 30 mL Essig | rot, deutlicher Essiggeruch | rot, Geruch etwas schwächer, aber noch klar |\n| N | 30 mL Essig + Natron | blauviolett, kein Geruch | blauviolett, kein Geruch |\n| Z | 30 mL Wasser + 1 TL Zitronensaft | rosa, kein Essiggeruch (nur leicht zitronig) | rosa, etwas heller |\n\nZu N: Ich habe etwa 2 g Natron in kleinen Prisen zugegeben. Es schäumte stark, und beim ersten Mal lief der Schaum fast über, weil meine Prise zu groß war. Das Glas stand deshalb in der Spüle. Das Gas konnte ich nicht messen. Meine Menge passt grob zu den angegebenen 0,6 L. Ich habe aufgehört, als eine frische Prise keine Bläschen mehr erzeugte. Was schiefging: Beim Zählen der Prisen habe ich den Überblick verloren, die 2 g sind also geschätzt. Der Farbton von Z hängt stark vom Zitronensaft ab und ist nicht genau reproduzierbar.\n\nAuswertung: Glas E zeigt neben Wasser zugleich Essigsäure (den zweiten Ausgangsstoff) und H₃O⁺ (ein Produkt).\n- Der Essiggeruch zeigt Essigsäure-Moleküle, die in die Luft gelangt sind. W riecht nicht. N riecht nach dem Natron nicht mehr, weil dort die Essigsäure zu Acetat umgesetzt wurde.\n- Die rote Farbe zeigt viele H₃O⁺-Ionen. Im Vergleich zu W (violett) und N (blauviolett) ist E deutlich rot.\n\nNur bei E gilt beides zugleich.\n\nZ verhindert den Fehlschluss, dass Rotfärbung oder Rosa allein beweist, dass Essigsäure vorliegt. Auch Zitronensaft macht den Saft rosa, aber ohne Essiggeruch. Die Farbe zeigt nur H₃O⁺, nicht, aus welchem Stoff sie stammen. Erst der Geruch zusammen mit der Farbe passt zu Essigsäure.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch: Du hast **20 von 20 Punkten** erreicht und die Prüfung bestanden. Das Lernziel „Traubenzucker in zwei Formen\" ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (4/4):** Du hast aus dem fallenden α-Anteil in Glas 1 und dem steigenden in Glas 2 richtig auf die Umkehrbarkeit geschlossen. Dazu kommen der Doppelpfeil und die Begründung ab 240 min mit den Nachbarwerten. Dass die Tabelle wegen der Rundung nichts streng beweist, hast du zusätzlich angemerkt.\n- **A2 (4/4):** Mit 4,5 g α und 8,0 g β stimmen die Einwaagen. Du hast den Schluss von Molekülen auf Gramm richtig begründet: gleiche Formel, gleiche molare Masse.\n- **A3 (4/4):** Du hast rund 36 % vorhergesagt. Die Unterscheidung von Stoffebene und Teilchenebene war sauber. Du hast außerdem Werte genannt, die deiner Vorhersage klar widersprächen.\n- **B (4/4):** Du hast Neles Stärke genannt und ihr Bild korrigiert: 36 zu 64 Kugeln, und es wechseln weiter gleich viele in beide Richtungen. Dein Zahlenbeispiel passt. Dass pro Kugel eine α-Kugel häufiger wechselt, war eine schöne Zusatzüberlegung.\n- **C (4/4):** Dein eigenes Rohprotokoll mit Ansätzen und Beobachtungen zu beiden Zeiten war ehrlich und gut dokumentiert, auch mit den Unsicherheiten bei der Natronmenge. Du hast Glas E mit Geruch und Farbe im Vergleich zu W und N begründet. Z erklärt, warum die Farbe allein keine Essigsäure nachweist.\n\n**Zur Musterlösung:** Deine Lösung deckt sich mit ihr. Die Musterlösung ergänzt in C nur, dass der Versuch das Hin und Zurück selbst nicht zeigt und keine Anteile liefert. Eine Abschätzung ergibt dort nur etwa fünf Acetat-Ionen je 1000 Essigsäure-Moleküle.\n\nMöchtest du mit dem nächsten Thema „Massenwirkungsgesetz anwenden\" weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8fa45405-ff70-5ce6-9e5c-336075f2c426",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 32.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Massenwirkungsgesetz anwenden\n\nKurz zur Idee: Im Gleichgewicht ist der Quotient aus den Produktkonzentrationen und den Eduktkonzentrationen bei fester Temperatur konstant. Dieser Quotient ist \\(K_c\\). Die Koeffizienten der Gleichung werden dabei zu Exponenten. Für \\(\\mathrm{H_2+I_2\\rightleftharpoons2\\,HI}\\) gilt also \\(K_c=\\frac{c(\\mathrm{HI})^2}{c(\\mathrm{H_2})\\cdot c(\\mathrm{I_2})}\\).\n\n**Aufgabe „Iod im Reaktor“**\n\nIn einem Reaktor mit \\(100\\,\\mathrm{L}\\) reagieren Wasserstoff und Ioddampf bei rund \\(477\\,\\mathrm{^\\circ C}\\) zu Iodwasserstoff. Alle drei Stoffe sind Gase:\n\n\\[\n\\mathrm{H_2+I_2\\rightleftharpoons2\\,HI}\n\\]\n\n**Teil 1:** Im Gleichgewicht enthält der Reaktor \\(0{,}20\\,\\mathrm{mol}\\) \\(\\mathrm{H_2}\\), \\(0{,}20\\,\\mathrm{mol}\\) \\(\\mathrm{I_2}\\) und \\(1{,}40\\,\\mathrm{mol}\\) \\(\\mathrm{HI}\\).\n- Stelle das Massenwirkungsgesetz auf und berechne \\(K_c\\) aus den Konzentrationen.\n- Auf welcher Seite liegt das Gleichgewicht?\n- Ist auch \\(K_c\\)-mal so viel \\(\\mathrm{HI}\\) da wie \\(\\mathrm{H_2}\\)?\n\n**Teil 2:** Ein zweiter, gleich großer Reaktor wird bei derselben Temperatur mit je \\(1{,}00\\,\\mathrm{mol}\\) \\(\\mathrm{H_2}\\) und \\(\\mathrm{I_2}\\) gefüllt. Zu einem bestimmten Zeitpunkt sind \\(0{,}80\\,\\mathrm{mol}\\) \\(\\mathrm{HI}\\) entstanden.\n- Berechne den Quotienten auch für diese Mischung.\n- Ist das Gleichgewicht erreicht?\n- Kannst du an \\(K_c\\) ablesen, wie lange es noch dauert?\n\n**Teil 3:** Wie viel \\(\\mathrm{HI}\\) enthält der zweite Reaktor, wenn das Gleichgewicht erreicht ist?\n\nProbier es gern selbst. Wenn du an einer Stelle nicht weiterkommst, sag mir, wo es hakt, dann erkläre ich es dir an der Stelle."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nDas Volumen beträgt 100 L, also gilt:\nc(H₂) = 0,20 mol / 100 L = 0,0020 mol/L\nc(I₂) = 0,0020 mol/L\nc(HI) = 1,40 mol / 100 L = 0,014 mol/L\n\nMWG: K_c = c(HI)² / (c(H₂)·c(I₂))\n\nK_c = (0,014)² / (0,0020 · 0,0020) = 1,96·10⁻⁴ / 4,0·10⁻⁶ = **49**\n\nProbe mit Stoffmengen: 1,40² / (0,20·0,20) = 1,96 / 0,04 = 49. Das passt, weil sich das Volumen hier kürzt.\n\nDas Gleichgewicht liegt auf der Produktseite, denn K_c > 1. Es ist deutlich mehr HI als H₂ und I₂ da.\n\nEs ist nicht K_c-mal so viel HI da wie H₂. Es sind 1,40 mol zu 0,20 mol, also nur das 7-Fache und nicht das 49-Fache. Das liegt am Exponenten 2: Der Quotient c(HI)/c(H₂) ist hier 7, und 7² = 49. K_c ist also kein einfaches Mengenverhältnis.\n\n**Teil 2**\n\nWenn 0,80 mol HI entstanden sind, sind 0,40 mol H₂ und 0,40 mol I₂ verbraucht worden.\nn(H₂) = n(I₂) = 1,00 − 0,40 = 0,60 mol\nc(H₂) = c(I₂) = 0,0060 mol/L\nc(HI) = 0,80 mol / 100 L = 0,0080 mol/L\n\nQ = (0,0080)² / (0,0060 · 0,0060) = 6,4·10⁻⁵ / 3,6·10⁻⁵ ≈ **1,78**\n\nDas Gleichgewicht ist noch nicht erreicht, denn Q ≈ 1,78 ist kleiner als K_c = 49. Es muss noch HI entstehen, die Reaktion läuft also nach rechts weiter.\n\nWie lange das dauert, kann ich an K_c nicht ablesen. K_c sagt nur etwas über die Lage des Gleichgewichts, nicht über die Geschwindigkeit.\n\n**Teil 3**\n\nSei x die Stoffmenge H₂ (in mol), die bis zum Gleichgewicht reagiert hat. Dann gilt:\nn(H₂) = n(I₂) = 1,00 − x\nn(HI) = 2x\n\nDa bei dieser Reaktion die Gesamtstoffmenge gleich bleibt (2 mol Edukte, 2 mol Produkt), kürzt sich das Volumen heraus:\n\n49 = (2x)² / (1,00 − x)²\n\nWurzel ziehen: 7 = 2x / (1,00 − x)\n7 − 7x = 2x\n7 = 9x\nx = 7/9 ≈ 0,778 mol\n\nn(HI) = 2x ≈ **1,56 mol**\nn(H₂) = n(I₂) ≈ 0,222 mol\n\nProbe: (1,556 / 0,222)² = 7² = 49 ✓\n\nIm zweiten Reaktor sind im Gleichgewicht also etwa 1,56 mol HI enthalten.",
+   "coach": [
+    "Das ist sauber gelöst, und das Lernziel „Massenwirkungsgesetz anwenden“ ist damit gemeistert und gespeichert.\n\n- **Teil 1:** Du hast das MWG mit \\(c(\\mathrm{HI})^2\\) richtig aufgestellt und über die Konzentrationen \\(K_c = 49\\) berechnet. Die Probe mit Stoffmengen passt, weil sich das Volumen kürzt. Du hast außerdem erkannt, dass das Gleichgewicht auf der HI-Seite liegt. Es ist aber nur siebenmal so viel HI wie H₂ da, weil der Exponent 2 ins Spiel kommt. \\(K_c\\) ist also kein einfaches Mengenverhältnis.\n- **Teil 2:** Der Quotient \\(Q \\approx 1{,}8\\) liegt unter \\(K_c\\). Das Gleichgewicht ist also noch nicht erreicht. Aus \\(K_c\\) lässt sich keine Dauer ablesen, denn es beschreibt nur die Lage und nicht die Geschwindigkeit.\n- **Teil 3:** Mit dem Ansatz \\(7 = \\frac{2x}{1{,}00-x}\\) kommst du auf \\(1{,}56\\,\\mathrm{mol}\\) HI. Die Probe hast du auch gemacht.\n\nBevor es mit einem neuen Ziel weitergeht, sind in dieser Einheit noch Lernkarten fällig. Eine Karte wartet auf dich. Möchtest du damit weitermachen, oder bleibst du lieber noch kurz beim Massenwirkungsgesetz für Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "20f92ba0-f7f4-5407-bb96-07e30da9002f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5a405272-2177-567c-be15-6735f8751314"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Karten-Ansicht bearbeiten. Gib mir danach Bescheid, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "4b6f0725-41d7-5b9b-8c34-6a4561f458a3",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Wir können mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Autopilot wählt den Autopilot-Eintrag „Luft im Lichtbogen“ (eine Prüfung). Ich aktiviere ihn.",
+    "Dein aktives Lernziel: Luft im Lichtbogen\n\nDas ist eine Prüfung. Du arbeitest alleine und gibst am Ende alles auf einmal ab. Vorher kommentiere oder prüfe ich nichts und gebe auch keine Hinweise. Du kannst maximal **12 Punkte** erreichen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen.\n\n---\n\nUm 1905 erprobte man in Norwegen ein Verfahren zur Düngerherstellung. Ein elektrischer Lichtbogen sollte Luft so stark erhitzen, dass Stickstoffmonooxid entsteht:\n\n\\[\n\\mathrm{N_2+O_2\\rightleftharpoons2\\,NO}\n\\]\n\nBetrachte in allen Rechenbeispielen nur diese eine Reaktion in einem geschlossenen Gasgemisch. Die Temperaturen und die zugehörigen Gleichgewichtskonstanten sind gerundet. Rechne mit den Tabellenwerten.\n\n| Temperatur | \\(K_c\\) |\n| --- | --- |\n| \\(25\\,\\mathrm{^\\circ C}\\) | \\(5\\cdot10^{-31}\\) |\n| \\(1230\\,\\mathrm{^\\circ C}\\) | \\(1{,}1\\cdot10^{-5}\\) |\n| \\(1730\\,\\mathrm{^\\circ C}\\) | \\(4{,}0\\cdot10^{-4}\\) |\n| \\(2230\\,\\mathrm{^\\circ C}\\) | \\(3{,}5\\cdot10^{-3}\\) |\n| \\(2730\\,\\mathrm{^\\circ C}\\) | \\(1{,}5\\cdot10^{-2}\\) |\n\n**A · Im heißen Gas.**\nLuft hat bei \\(1730\\,\\mathrm{^\\circ C}\\) das Gleichgewicht erreicht. Sie enthält jetzt \\(4{,}0\\cdot10^{-3}\\,\\mathrm{mol/L}\\) \\(\\mathrm{N_2}\\) und \\(1{,}0\\cdot10^{-3}\\,\\mathrm{mol/L}\\) \\(\\mathrm{O_2}\\). Stell das Massenwirkungsgesetz auf und berechne \\(c(\\mathrm{NO})\\). Wie viele \\(\\mathrm{NO}\\)-Moleküle kommen auf \\(25\\,000\\) \\(\\mathrm{N_2}\\)-Moleküle?\n\nDenk dir nun einen Reaktor, der jede Temperatur der Tabelle aushält. Er wird nur mit \\(5{,}00\\,\\mathrm{mol}\\) \\(\\mathrm{NO}\\) gefüllt. Im Gleichgewicht sind davon noch \\(0{,}144\\,\\mathrm{mol}\\) übrig. Berechne \\(K_c\\) für die Gleichung der Tabelle. Welche Temperatur passt dazu? Warum brauchst du das Volumen des Reaktors nicht?\n\nEin erfundener Buchauszug nennt für \\(1230\\,\\mathrm{^\\circ C}\\): „\\(K_c\\approx9{,}1\\cdot10^4\\). Das Gleichgewicht liegt rechts.“ Für welche Reaktionsgleichung passt die Angabe? Prüfe rechnerisch, ob beide Angaben vereinbar sind. Welche Gase überwiegen dann im Gleichgewicht, wenn du mit reinem \\(\\mathrm{NO}\\) startest?\n\n**B · Dünger aus Luft?**\nJonas liest die erste Zeile der Tabelle und sagt: „Bei \\(25\\,\\mathrm{^\\circ C}\\) ist \\(K_c\\) winzig. Sobald das heiße Gas abkühlt, ist das \\(\\mathrm{NO}\\) also sofort wieder weg. Das Verfahren kann nie funktioniert haben.“\n\nNach dem Erhitzen kühlte man das Gas sehr schnell ab. Ein vereinfachtes Rechenbeispiel: Direkt danach enthält es bei \\(25\\,\\mathrm{^\\circ C}\\) noch \\(0{,}031\\,\\mathrm{mol/L}\\) \\(\\mathrm{N_2}\\), \\(0{,}0080\\,\\mathrm{mol/L}\\) \\(\\mathrm{O_2}\\) und \\(8{,}0\\cdot10^{-4}\\,\\mathrm{mol/L}\\) \\(\\mathrm{NO}\\). Die weitere Reaktion von \\(\\mathrm{NO}\\) mit Sauerstoff bleibt hier unberücksichtigt.\n\nBerechne den Quotienten und vergleiche ihn mit dem Tabellenwert. Ist das Gas im Gleichgewicht? Was stimmt an Jonas' Gedanken zur Gleichgewichtslage und wo schließt er falsch?\n\n---\n\nGib deine Lösung ab, sobald du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "5a405272-2177-567c-be15-6735f8751314",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5a405272-2177-567c-be15-6735f8751314"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "5a405272-2177-567c-be15-6735f8751314",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5a405272-2177-567c-be15-6735f8751314"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5a405272-2177-567c-be15-6735f8751314",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a405272-2177-567c-be15-6735f8751314",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a405272-2177-567c-be15-6735f8751314",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Prüfung „Luft im Lichtbogen“ bleibt offen. Es wurde nichts bewertet und nichts gespeichert, und dein Fortschritt bleibt unverändert. Du kannst sie später in Ruhe angehen.\n\nDas Massenwirkungsgesetz ist bereits gemeistert und gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a405272-2177-567c-be15-6735f8751314",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Luft im Lichtbogen**. Es ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keine Teilaufgabe prüfen, bestätigen oder mit Hinweisen unterstützen. Die Höchstpunktzahl beträgt **12 Punkte**.\n\n---\n\nUm 1905 erprobte man in Norwegen ein Verfahren zur Düngerherstellung. Ein elektrischer Lichtbogen sollte Luft so stark erhitzen, dass Stickstoffmonooxid entsteht:\n\n\\[\n\\mathrm{N_2+O_2\\rightleftharpoons2\\,NO}\n\\]\n\nBetrachte in allen Rechenbeispielen nur diese eine Reaktion in einem geschlossenen Gasgemisch. Die Temperaturen und die zugehörigen Gleichgewichtskonstanten sind gerundet. Rechne mit den Tabellenwerten.\n\n| Temperatur | \\(K_c\\) |\n| --- | --- |\n| \\(25\\,^\\circ\\mathrm{C}\\) | \\(5\\cdot10^{-31}\\) |\n| \\(1230\\,^\\circ\\mathrm{C}\\) | \\(1{,}1\\cdot10^{-5}\\) |\n| \\(1730\\,^\\circ\\mathrm{C}\\) | \\(4{,}0\\cdot10^{-4}\\) |\n| \\(2230\\,^\\circ\\mathrm{C}\\) | \\(3{,}5\\cdot10^{-3}\\) |\n| \\(2730\\,^\\circ\\mathrm{C}\\) | \\(1{,}5\\cdot10^{-2}\\) |\n\n**A · Im heißen Gas.**\nLuft hat bei \\(1730\\,^\\circ\\mathrm{C}\\) das Gleichgewicht erreicht. Sie enthält jetzt \\(4{,}0\\cdot10^{-3}\\,\\mathrm{mol/L}\\) \\(\\mathrm{N_2}\\) und \\(1{,}0\\cdot10^{-3}\\,\\mathrm{mol/L}\\) \\(\\mathrm{O_2}\\). Stell das Massenwirkungsgesetz auf und berechne \\(c(\\mathrm{NO})\\). Wie viele \\(\\mathrm{NO}\\)-Moleküle kommen auf \\(25\\,000\\) \\(\\mathrm{N_2}\\)-Moleküle?\n\nDenk dir nun einen Reaktor, der jede Temperatur der Tabelle aushält. Er wird nur mit \\(5{,}00\\,\\mathrm{mol}\\) \\(\\mathrm{NO}\\) gefüllt. Im Gleichgewicht sind davon noch \\(0{,}144\\,\\mathrm{mol}\\) übrig. Berechne \\(K_c\\) für die Gleichung der Tabelle. Welche Temperatur passt dazu? Warum brauchst du das Volumen des Reaktors nicht?\n\nEin erfundener Buchauszug nennt für \\(1230\\,^\\circ\\mathrm{C}\\): „\\(K_c\\approx9{,}1\\cdot10^4\\). Das Gleichgewicht liegt rechts.\" Für welche Reaktionsgleichung passt die Angabe? Prüfe rechnerisch, ob beide Angaben vereinbar sind. Welche Gase überwiegen dann im Gleichgewicht, wenn du mit reinem \\(\\mathrm{NO}\\) startest?\n\n**B · Dünger aus Luft?**\nJonas liest die erste Zeile der Tabelle und sagt: „Bei \\(25\\,^\\circ\\mathrm{C}\\) ist \\(K_c\\) winzig. Sobald das heiße Gas abkühlt, ist das \\(\\mathrm{NO}\\) also sofort wieder weg. Das Verfahren kann nie funktioniert haben.\"\nNach dem Erhitzen kühlte man das Gas sehr schnell ab. Ein vereinfachtes Rechenbeispiel: Direkt danach enthält es bei \\(25\\,^\\circ\\mathrm{C}\\) noch \\(0{,}031\\,\\mathrm{mol/L}\\) \\(\\mathrm{N_2}\\), \\(0{,}0080\\,\\mathrm{mol/L}\\) \\(\\mathrm{O_2}\\) und \\(8{,}0\\cdot10^{-4}\\,\\mathrm{mol/L}\\) \\(\\mathrm{NO}\\). Die weitere Reaktion von \\(\\mathrm{NO}\\) mit Sauerstoff bleibt hier unberücksichtigt.\nBerechne den Quotienten und vergleiche ihn mit dem Tabellenwert. Ist das Gas im Gleichgewicht? Was stimmt an Jonas' Gedanken zur Gleichgewichtslage und wo schließt er falsch?\n\n---\n\nSchick mir deine vollständige Lösung gern schriftlich. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang. Danach frage ich dich, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a405272-2177-567c-be15-6735f8751314",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a405272-2177-567c-be15-6735f8751314",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a405272-2177-567c-be15-6735f8751314",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung Prüfung „Luft im Lichtbogen\"**\n\n**A · Im heißen Gas**\n\n*Teil 1: Gleichgewicht bei 1730 °C*\n\nMWG: K_c = c²(NO) / (c(N₂) · c(O₂)) = 4,0·10⁻⁴\n\nc²(NO) = K_c · c(N₂) · c(O₂) = 4,0·10⁻⁴ · 4,0·10⁻³ · 1,0·10⁻³ = 1,6·10⁻⁹ mol²/L²\n\nc(NO) = √(1,6·10⁻⁹) = 4,0·10⁻⁵ mol/L\n\nVerhältnis NO : N₂ = 4,0·10⁻⁵ : 4,0·10⁻³ = 1 : 100.\nBei 25 000 N₂-Molekülen sind das 25 000 / 100 = **250 NO-Moleküle**.\n\nProbe: (4,0·10⁻⁵)² / (4,0·10⁻³ · 1,0·10⁻³) = 1,6·10⁻⁹ / 4,0·10⁻⁶ = 4,0·10⁻⁴ ✓\n\n*Teil 2: Reaktor mit reinem NO*\n\nStart: 5,00 mol NO. Im Gleichgewicht sind noch 0,144 mol NO da.\nUmgesetzt: 5,00 − 0,144 = 4,856 mol NO.\nAus 2 NO entsteht je 1 N₂ und 1 O₂, also n(N₂) = n(O₂) = 4,856 / 2 = 2,428 mol.\n\nK_c = (n(NO)/V)² / ((n(N₂)/V) · (n(O₂)/V)) = n²(NO) / (n(N₂) · n(O₂))\n= 0,144² / (2,428 · 2,428) = 0,020736 / 5,895 = 3,5·10⁻³\n\nDas passt zu **2230 °C**.\n\nDas Volumen wird nicht gebraucht, weil auf beiden Seiten der Gleichung gleich viele Gasteilchen stehen (2 → 1 + 1). Im Bruch steht oben V⁻² und unten V⁻² (V⁻¹ · V⁻¹). V kürzt sich also heraus, und man kann direkt mit den Stoffmengen rechnen.\n\n*Teil 3: Buchauszug*\n\nK_c ≈ 9,1·10⁴ passt zur **Rückreaktion** 2 NO ⇌ N₂ + O₂.\nDafür gilt K' = c(N₂) · c(O₂) / c²(NO) = 1/K_c.\n\nPrüfung: 1 / (1,1·10⁻⁵) = 9,09·10⁴ ≈ 9,1·10⁴ ✓\n\nBeide Angaben sind also vereinbar. Es sind dieselbe Gleichgewichtslage und dieselbe Temperatur, nur ist die Gleichung umgekehrt aufgeschrieben. „Das Gleichgewicht liegt rechts\" stimmt für diese umgekehrte Gleichung. Für N₂ + O₂ ⇌ 2 NO liegt es links.\n\nStartet man mit reinem NO, zerfällt es fast vollständig zu **N₂ und O₂**. Beide entstehen in gleicher Menge und überwiegen. NO bleibt nur ein kleiner Rest: n(NO)/n(N₂) = √(1,1·10⁻⁵) ≈ 3,3·10⁻³, also etwa 0,3 % der Teilchen.\n\n**B · Dünger aus Luft?**\n\nQuotient: Q = c²(NO) / (c(N₂) · c(O₂)) = (8,0·10⁻⁴)² / (0,031 · 0,0080) = 6,4·10⁻⁷ / 2,48·10⁻⁴ ≈ 2,6·10⁻³\n\nVergleich: K_c(25 °C) = 5·10⁻³¹. Es gilt Q ≫ K_c, nämlich etwa 10²⁷-mal größer. Das Gas ist **nicht im Gleichgewicht**. Rein rechnerisch wäre viel zu viel NO vorhanden, und das System „möchte\" NO zu N₂ und O₂ zersetzen. (Q liegt übrigens nahe an K_c bei 2230 °C. Das NO-Verhältnis aus der Hitze ist beim Abkühlen quasi eingefroren.)\n\n**Was stimmt an Jonas' Gedanken:** Bei 25 °C liegt die Gleichgewichtslage extrem weit links. Im Gleichgewicht gäbe es praktisch kein NO.\n\n**Wo er falsch schließt:** K_c sagt nur etwas über die Lage des Gleichgewichts, nichts über die Geschwindigkeit. Bei 25 °C verläuft der NO-Zerfall extrem langsam, weil die Aktivierungsenergie hoch ist und kaum Teilchen sie aufbringen. Das NO ist also nicht „sofort\" weg. Durch das schnelle Abkühlen bleibt es lange erhalten und kann weiterverwendet werden, z. B. zu NO₂ und weiter zu Salpetersäure und Dünger. Deshalb kann das Verfahren funktioniert haben. Die Ausbeute ist allerdings gering, weil K_c selbst bei hohen Temperaturen klein bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung „Luft im Lichtbogen\" ist gespeichert.\n\n**A · Im heißen Gas (9 Punkte)**\n- **MWG und c(NO), 3/3:** Du hast \\(c(\\mathrm{NO})\\) richtig ins Quadrat gesetzt und \\(c(\\mathrm{NO}) = 4{,}0\\cdot10^{-5}\\,\\mathrm{mol/L}\\) berechnet. Daraus ergeben sich 250 NO-Moleküle auf 25 000 N₂-Moleküle. Deine Probe war sauber.\n- **Reaktor, 3/3:** Du hast die Gleichgewichtsmengen eingesetzt, also 0,144 mol NO und je 2,428 mol N₂ und O₂. Das ergibt \\(K_c \\approx 3{,}5\\cdot10^{-3}\\), also 2230 °C. Dass sich das Volumen kürzt, weil auf beiden Seiten gleich viele Gasteilchen stehen, hast du richtig begründet.\n- **Buchauszug, 3/3:** Die Angabe passt zur umgekehrten Gleichung 2 NO ⇌ N₂ + O₂. Du hast den Kehrwert \\(1/(1{,}1\\cdot10^{-5}) \\approx 9{,}1\\cdot10^4\\) berechnet. Beim Start mit reinem NO überwiegen N₂ und O₂. Der Rest von etwa 0,3 % NO war ein schöner Zusatz.\n\n**B · Dünger aus Luft? (3/3)**\n- Du hast \\(Q \\approx 2{,}6\\cdot10^{-3}\\) berechnet und mit \\(5\\cdot10^{-31}\\) verglichen. Das Gas ist weit vom Gleichgewicht entfernt.\n- Du hast erkannt, dass Jonas bei der Lage des Gleichgewichts recht hat: Bei 25 °C läge es praktisch ganz links.\n- Sein Fehler ist das „sofort\". \\(K_c\\) sagt etwas über die Lage und nichts über die Geschwindigkeit. Das schnelle Abkühlen friert das NO ein.\n- Den Hinweis auf die weitere Umsetzung zu NO₂ und Salpetersäure und auf die geringe Ausbeute fand ich besonders gelungen.\n\nEin Vergleich mit der Musterlösung zeigt keine Abweichung. Deine Rechenwege und Begründungen stimmen mit ihr überein.\n\nAls Nächstes ist das Lernziel **„Le-Chatelier-Prinzip nutzen\"** dran. Es passt gut zu dem, was du gerade gezeigt hast. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5a405272-2177-567c-be15-6735f8751314",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a405272-2177-567c-be15-6735f8751314",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a405272-2177-567c-be15-6735f8751314",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 18.1
+   }
+  }
+ ]
+}

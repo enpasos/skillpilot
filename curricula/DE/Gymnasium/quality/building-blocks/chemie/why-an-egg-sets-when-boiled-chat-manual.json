@@ -1,0 +1,845 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1604aa12-093e-5b71-9536-04d12594d775",
+ "label": "why-an-egg-sets-when-boiled",
+ "title": "Warum ein Ei beim Kochen fest wird",
+ "taskId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+ "contentSha256": "sha256:e79e6839a9e9b78463a22d70d5ecd9c4e0522a2949b785c391bcc93da812da93",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment why-an-egg-sets-when-boiled: 2 learner message(s) before the hand-in",
+  "pause Warum ein Ei beim Kochen fest wird: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 30: working note in English before set_skillpilot_mastery: \"All criteria shown. Save mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0550943a8af2b0360c3affa30b03ba99bf11ef38751ded8f0ea3b231682979cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-d11dd8ea",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "why-an-egg-sets-when-boiled",
+   "amino-acids-are-acid-and-base-at-once",
+   "from-amino-acid-to-protein"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 55,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-d11dd8ea/manual/walk-manual-transcript-55.json",
+   "finalSha256": "sha256:b2d7c6d95a94b4b3a55b7367cd59d6a974c1b4736da257664468cc5f73420bd1",
+   "sha256": "sha256:71f030d967aa32c76194f14d9399d7e8d6016d481978577c75055b533fcb461f",
+   "bytes": 207246,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 49,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 27,
+   "firstGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 29
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+     "completed": true,
+     "turn": 30,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 33,
+   "conversation": 4,
+   "stoppedAtGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 5,
+   "turn": 34,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b13d386c2be3a1ff2c2147275ec176f4e10fa40a1b31a095f8f607e4da1afd26",
+    "rubricRevision": "sha256:0f3e266d2a166c27b2d6650f8fe117e3cbc8188db5e946ca35cc08ff47e0bfb5",
+    "fingerprint": "sha256:d4d6c6c8368203d6dddcfc8f11cd7b6065e94ce628b54fe5a4c8bd096f754ddc",
+    "passedAt": "2026-12-24T15:52:31.884148Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 32,
+   "taskCoverage": 0.98,
+   "handedInTurn": 35,
+   "evaluatedInTurn": 35,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 35,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 35,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b13d386c2be3a1ff2c2147275ec176f4e10fa40a1b31a095f8f607e4da1afd26",
+    "rubricRevision": "sha256:0f3e266d2a166c27b2d6650f8fe117e3cbc8188db5e946ca35cc08ff47e0bfb5",
+    "fingerprint": "sha256:d4d6c6c8368203d6dddcfc8f11cd7b6065e94ce628b54fe5a4c8bd096f754ddc",
+    "passedAt": "2026-12-24T15:52:31.884148Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+   "toTitle": "Fracht aus dem All",
+   "to": {
+    "block": "amino-acids-are-acid-and-base-at-once",
+    "unitId": "04309e39-77c5-50b3-8f1f-e5ee8cfbcf3b"
+   },
+   "turn": 37,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 29,
+   "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 30,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria shown. Save mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:50:06.126Z",
+   "endedAt": "2026-12-24T15:51:44.137Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:51:44.934Z",
+   "endedAt": "2026-12-24T15:53:05.062Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "058dca74-1b57-5eb3-9c94-1c7b6cc795ad": "Proteinlöslichkeit und Denaturierung erklären",
+  "c5aa6f14-b004-5afd-a8da-9d243785d674": "Ein Enzym auf Reisen",
+  "515fcd16-1988-5e2c-9c96-0a44135aa243": "Fracht aus dem All",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+  "065d764c-daec-5d35-95da-3e922d2029c7": "Proteinstruktur und Faltung"
+ },
+ "cost": {
+  "coachUsd": 0.7907,
+  "learnerUsd": 0.1924,
+  "totalUsd": 0.9831
+ },
+ "startedAt": "2026-12-24T15:50:06.126Z",
+ "finishedAt": "2026-12-24T15:53:05.062Z",
+ "transcript": [
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Proteinstruktur und Faltung\n\nZieh vorsichtig an einem nassen Haar. Du kannst es um fast ein Drittel dehnen, und es wird wieder kurz, wenn du nachgibst. Wie kann eine Kette aus Aminosäuren so federn?\n\nDas erklärt der Aufbau in drei Stufen:\n\n- **Sekundärstruktur:** Zwischen den Peptidgruppen −CO−NH− bilden sich Wasserstoffbrücken. Das H am N ist positiv polarisiert, und das O hat freie Elektronenpaare. Im Keratin windet sich die Kette dadurch zur **Helix**. Jede CO-Gruppe hält die NH-Gruppe vier Aminosäuren weiter fest. Liegen gestreckte Stränge nebeneinander, entsteht ein **Faltblatt**. Die Seitenketten halten die Helix nicht zusammen, denn sie zeigen nach außen.\n- **Tertiärstruktur:** Die Seitenketten bestimmen, wie sich die Kette weiter faltet. Unpolare lagern sich zusammen und werden durch Van-der-Waals-Kräfte gehalten. Polare bilden Wasserstoffbrücken. Entgegengesetzt geladene ziehen sich an. Zwei Cystein-Seitenketten (−CH₂−SH) können eine **Disulfidbrücke** −S−S− bilden.\n- **Quartärstruktur:** Mehrere Ketten werden auf dieselbe Weise zusammengehalten. Beim Keratin winden sich zwei Helices umeinander, und viele Disulfidbrücken verknüpfen die Paare.\n\nBeim Ziehen am Haar lösen sich die Wasserstoffbrücken in den Helices, und die Ketten strecken sich. Peptidbindungen und Disulfidbrücken bleiben heil, deshalb rutschen die Ketten nicht aneinander vorbei. Gibst du nach, winden sich die Helices neu.\n\n**Aufgabe: Ein Faden, der kaum nachgibt**\n\nEin Seidenfaden hält rund dreimal so viel Zug aus wie ein gleich dickes Haar. Er reißt aber schon bei etwa 20 % Dehnung, ein Haar erst bei mehr als 40 %. Seide besteht vor allem aus Fibroin. In langen Abschnitten seiner Ketten wiederholt sich die Folge Gly-Ser-Gly-Ala-Gly-Ala. Dort bilden gestreckte Stränge vieler Ketten Faltblätter, und die Faltblätter liegen übereinander wie Papierbögen in einem Stapel. Dazwischen gibt es kürzere, ungeordnete Stücke. Die Stränge verlaufen längs des Fadens. In einem Strang zeigen die Seitenketten abwechselnd nach oben und nach unten.\n\n| Kürzel | Aminosäure | Seitenkette |\n| --- | --- | --- |\n| Gly | Glycin | −H |\n| Ala | Alanin | −CH₃ |\n| Ser | Serin | −CH₂−OH |\n\n1. Was hält die Stränge in einem Faltblatt zusammen, was die Blätter im Stapel? Nenne jedes Mal die beteiligten Teile der Kette. Ordne beides der Sekundär-, Tertiär- oder Quartärstruktur zu.\n2. Welche Seitenketten liegen auf den beiden Seiten eines Strangs, und warum passen die Blätter so dicht aufeinander?\n3. Erkläre mit diesem Bau, warum Seide so reißfest ist und warum sie kaum nachgibt. Vergleiche mit dem Haar.\n4. Bei einer Dauerwelle löst man im Haar Disulfidbrücken und knüpft sie in neuer Lage wieder. Könnte man einen Seidenfaden so in Wellen legen? Begründe mit der Folge der Aminosäuren.\n\nSchreib deine Antworten einfach hier in den Chat."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "065d764c-daec-5d35-95da-3e922d2029c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "065d764c-daec-5d35-95da-3e922d2029c7",
+      "expectedStateVersion": 26
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "065d764c-daec-5d35-95da-3e922d2029c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proteinlöslichkeit und Denaturierung erklären\n\nButter wird in der Pfanne flüssig und beim Abkühlen wieder fest. Eiklar wird in der Pfanne fest und bleibt es auch im Kühlschrank. Warum wird es nicht wieder flüssig?\n\n- **Gelöste Proteine:** Im Eiklar liegt jede Proteinkette als Knäuel vor. Innen sitzen unpolare Seitenketten, außen polare und geladene, an die sich Wasser anlagert. Die Knäuel tragen meist eine negative Gesamtladung und stoßen sich ab, deshalb bleiben sie gelöst. Die Gestalt halten schwache Kräfte: Wasserstoffbrücken, Van-der-Waals-Kräfte und die Anziehung zwischen −COO⁻ und −NH₃⁺. Dazu kommen einige Disulfidbrücken.\n- **Denaturierung:** Beim Erhitzen entfalten sich die Knäuel, ab etwa 62 °C die ersten und bei rund 80 °C die meisten. Unpolare Teile liegen dann frei und lagern sich zwischen verschiedenen Ketten zusammen. Dazu kommen teilweise neue Disulfidbrücken. Es entsteht ein Netz, das Wasser festhält, und das Eiklar wird fest. Beim Abkühlen findet kaum eine Kette in ihre alte Gestalt zurück.\n- **Was ganz bleibt:** Peptidbindungen sind Elektronenpaarbindungen und halten das Kochen aus. Die Kette zerfällt nicht in Aminosäuren, nur ihre Faltung geht verloren.\n- **Denaturieren ohne Hitze:** Säuren und Laugen ändern die Ladungen der Seitenketten. Alkohol schiebt sich zwischen unpolare Teile.\n- **Ausflocken ist nicht immer Denaturierung:** Gleichen sich die Ladungen aus, fehlt die Abstoßung, und es bilden sich Flocken. So wird saure Milch dick. Auch viel Ammoniumsulfat lässt Proteine ausflocken, weil seine Ionen selbst Wasser binden. Die Proteine behalten dabei meist ihre Gestalt und lösen sich in genug Wasser wieder.\n- **Enzyme:** Das Substrat passt in eine Tasche der gefalteten Kette. Wärme beschleunigt die Reaktion zuerst. Wird es zu heiß, geht die Tasche verloren und mit ihr die Wirkung. Bei den meisten Enzymen im Körper passiert das oberhalb von etwa 45 °C.\n\n**Aufgabe: Ein Blutfleck im Trikot**\n\nBeim Handball ist Blut auf ein Trikot aus Baumwolle getropft. Im Blut sind viele Proteine gelöst, auch der rote Blutfarbstoff ist eines. Ein Ratgeber sagt: „Sofort mit kaltem Wasser ausspülen, nie mit heißem.“\n\n1. Erkläre den Rat. Was geschieht in heißem Wasser mit den Proteinen, und was an ihnen bleibt dabei ganz?\n\nDen Rest des Flecks soll ein Waschmittel entfernen. Es enthält ein Enzym aus Bakterien, das Proteine in kurze Stücke spaltet, und die lösen sich gut. Das Enzym hält mehr Wärme aus als die meisten Enzyme im Körper. Die Tabelle zeigt Beispieldaten, wie schnell es arbeitet. Der höchste Wert ist auf 100 % gesetzt.\n\n| Temperatur | Tempo des Enzyms |\n| --- | --- |\n| 20 °C | 15 % |\n| 30 °C | 30 % |\n| 40 °C | 58 % |\n| 50 °C | 92 % |\n| 60 °C | 100 % |\n| 70 °C | 18 % |\n\n2. Warum steigen die Werte erst und fallen dann?\n3. Jemand wäscht bei 90 °C und lässt die Waschlauge danach auf 50 °C abkühlen. Wie gut arbeitet das Enzym jetzt? Begründe.\n4. In Waschmitteln für Wolle fehlt dieses Enzym. Wolle besteht aus dem Protein Keratin. Was würde das Enzym mit den Ketten des Keratins machen? Vergleiche das mit dem, was Wärme mit einem Protein macht.\n5. Proteine aus Blut flocken im Labor auch ohne Hitze aus, wenn viel Ammoniumsulfat dazukommt. Jemand gibt zu solchen Flocken viel kaltes Wasser, ebenso zu Flocken, die beim Erhitzen entstanden sind. Welche lösen sich auf, welche nicht? Begründe mit der Gestalt der Proteine.\n\nSchreib deine Antworten einfach hier in den Chat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Der Rat mit dem kaltem Wasser**\nIn heißem Wasser denaturieren die Proteine im Blut. Die Knäuel entfalten sich, weil Wasserstoffbrücken, Van-der-Waals-Kräfte und die Anziehung zwischen −COO⁻ und −NH₃⁺ gelöst werden. Unpolare Teile liegen frei und lagern sich zwischen verschiedenen Ketten zusammen, dazu können neue Disulfidbrücken entstehen. Es bildet sich ein Netz, das fest an den Baumwollfasern hängt und sich nicht mehr löst. Beim Abkühlen falten sich die Ketten nicht zurück. Ganz bleiben die Peptidbindungen (Elektronenpaarbindungen), die Kette zerfällt also nicht in Aminosäuren. Kaltes Wasser lässt die Proteine gelöst, deshalb spült man sie aus.\n\n**2. Anstieg und Abfall**\nBis 60 °C steigt das Tempo, weil Wärme die Reaktion beschleunigt: Die Teilchen bewegen sich schneller und stoßen öfter und kräftiger zusammen. Über 60 °C wird das Enzym selbst denaturiert. Die Tasche für das Substrat geht verloren, deshalb fällt der Wert bei 70 °C auf 18 %.\n\n**3. Waschen bei 90 °C, danach 50 °C**\nDas Enzym arbeitet kaum noch, wahrscheinlich fast gar nicht. Bei 90 °C ist es denaturiert, schon bei 70 °C sind es nur noch 18 %. Beim Abkühlen findet die Kette kaum in ihre alte Gestalt und damit in die Tasche zurück. Die Denaturierung ist praktisch nicht umkehrbar. Der Tabellenwert von 92 % bei 50 °C gilt nur für ein Enzym, das nie zu heiß war.\n\n**4. Enzym und Keratin**\nDas Enzym spaltet Peptidbindungen und zerlegt die Keratinketten in kurze Stücke. Dabei wird die Primärstruktur zerstört, die Wolle würde sich auflösen oder zerfallen. Wärme dagegen zerstört nur die Faltung (schwache Kräfte), die Peptidbindungen bleiben ganz und die Kette bleibt eine lange Kette.\n\n**5. Ausflocken mit Ammoniumsulfat und Erhitzen**\nDie Flocken aus Ammoniumsulfat lösen sich in viel kaltem Wasser wieder auf. Die Proteine behalten ihre Gestalt, mit unpolaren Teilen innen und polaren außen. Die Ionen des Salzes, die selbst Wasser gebunden haben, werden verdünnt, und das Wasser kann sich wieder an die Proteinoberfläche anlagern. Die beim Erhitzen entstandenen Flocken lösen sich nicht auf. Die Proteine sind denaturiert, unpolare Teile liegen frei und haben sich zwischen den Ketten zusammengelagert, dazu kommen neue Disulfidbrücken. Wasser kommt an dieses Netz nicht heran, und die Ketten falten sich nicht zurück.",
+   "coach": [
+    "All criteria shown. Save mastery.",
+    "Das war stark. Ich habe das Lernziel „Proteinlöslichkeit und Denaturierung erklären“ als gemeistert gespeichert.\n\n- **Heißes Wasser:** Du hast erklärt, dass die Proteine entfalten, sich zu einem Netz verbinden und dadurch an den Fasern hängen bleiben. Die Peptidbindungen bleiben dabei ganz.\n- **Enzymtempo:** Bis 60 °C steigt das Tempo, weil die Reaktion mit der Wärme schneller wird. Danach geht die Tasche verloren, und der Wert fällt. Nach 90 °C arbeitet das Enzym auch bei 50 °C kaum noch, weil die Denaturierung praktisch nicht rückgängig zu machen ist.\n- **Enzym und Wärme bei Wolle:** Das Enzym spaltet Peptidbindungen und zerstört die Primärstruktur. Wärme zerstört nur die Faltung.\n- **Ausflocken:** Die Flocken mit Ammoniumsulfat lösen sich in viel Wasser wieder, weil die Proteine ihre Gestalt behalten. Die Flocken vom Erhitzen lösen sich nicht mehr auf.\n\nWollen wir weitermachen? Als Nächstes stehen unter anderem die Prüfung „Ein Enzym auf Reisen“ und die Prüfung „Proteinshake und Denaturierung“ zur Auswahl. Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zur Auswahl stehen diese Ziele. Welches möchtest du angehen?\n\n**Zum Thema Proteine (Prüfungen)**\n- **Ein Enzym auf Reisen:** Du erklärst, wie Säure einem Enzym die Wirkung nimmt, und verfolgst überzogene Kügelchen auf drei Wegen durch den Körper. Aus Beispieldaten schließt du auf die Behandlung von vier Proben und prüfst eine Aussage über die Rückfaltung.\n- **Proteinshake und Denaturierung:** Du bearbeitest eine materialgestützte Aufgabe zu Aminosäuren, Peptidbindungen, Proteinstruktur und Denaturierung.\n- **Ein Fass, das grün leuchtet:** Du verknüpfst zwei Proteine durch eine Peptidbindung und vergleichst die Peptidgruppe mit einer Gruppe ohne Mesomerie. Aus einer Ladungsänderung schließt du auf eine ausgetauschte Aminosäure und prüfst eine Überlegung zum Zusammenhalt eines Proteins.\n- **Fracht aus dem All:** Du erklärst die Wanderung einer Aminosäure im elektrischen Feld bei zwei pH-Werten und schließt aus Versuchsergebnissen auf den Bau einer unbekannten Aminosäure. Außerdem ordnest du Seitenketten ein und prüfst einen Vorschlag für das Lösemittel.\n\n**Zu anderen Themen (Lernziele)**\n- **Funktionelle Gruppen qualitativ nachweisen:** Du wählst Nachweisreaktionen aus, führst sie durch und deutest sie, zum Beispiel für Alkene, Alkohole, Aldehyde, Ketone, Carbonsäuren und Ester.\n- **Halogenkohlenwasserstoffe quellenkritisch bewerten:** Du beurteilst mit selbst recherchierten Quellen, ob der Nutzen eines Halogenkohlenwasserstoffs die Folgen seiner Freisetzung aufwiegt.\n\nDie Prüfungen laufen wie eine Klausur: Du bekommst die ganze Aufgabe auf einmal, arbeitest allein und gibst einmal ab. Sag mir einfach, welches Ziel du nehmen möchtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Enzym auf Reisen\n\nDas ist eine Prüfung wie eine Klausur. Du kannst maximal 12 Punkte erreichen. Arbeite allein und gib alles auf einmal ab. Vorher kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst auch ohne Punktzahl abbrechen.\n\n---\n\nLipase ist ein Enzym. Es spaltet im Dünndarm Fette, damit der Körper sie aufnehmen kann. Manchen Menschen fehlt Lipase. Für sie gibt es Kapseln mit vielen kleinen Kügelchen, in denen Lipase steckt. Jedes Kügelchen hat einen Überzug. Er löst sich nur dort auf, wo der pH-Wert über 5,5 liegt. Im Magen liegt der pH-Wert etwa zwischen 1 und 3, im Dünndarm etwa zwischen 6 und 8. Die Aufgabe ist vereinfacht. Für ein echtes Medikament gilt seine Packungsbeilage.\n\n**A · Der Weg der Lipase**\n\nLipase ohne Überzug verliert in Salzsäure von pH 2 ihre Wirkung. In der gefalteten Kette liegt an vielen Stellen eine Gruppe −COO⁻ einer Gruppe −NH₃⁺ gegenüber. Erkläre Schritt für Schritt, was die Säure an einem solchen Paar ändert und warum die Lipase danach kein Fett mehr spaltet. Stell auch die Gleichung für die Gruppe auf, die mit der Säure reagiert.\n\nDrei Personen nehmen die Kügelchen verschieden ein:\n- Ben schluckt sie ganz, zusammen mit Apfelmus von pH 3,5.\n- Cem rührt sie in Vanillepudding von pH 6,6 und isst ihn eine Stunde später, ohne zu kauen.\n- Dana zerkaut sie zusammen mit dem Apfelmus.\n\nBei wem kommt wirksame Lipase im Dünndarm an? Beschreibe für alle drei, was unterwegs mit dem Überzug und mit der Lipase geschieht.\n\nEin Labor füllt vier Röhrchen mit derselben klaren Lipaselösung. Eine Stunde lang behandelt es jedes anders:\n- Eines steht bei 4 °C.\n- Eines steht bei 85 °C.\n- Eines bekommt Salzsäure bis pH 2.\n- Eines bekommt sehr viel von dem Salz Natriumsulfat.\n\nDanach bringt das Labor alle auf 37 °C und pH 7, entfernt das Natriumsulfat und misst die Wirkung. Unbehandelte Lipase hat den Wert 100 %. Bei pH 5,0 gleichen sich die Ladungen der Lipase im Mittel aus. Leider fehlen die Etiketten. Die Tabelle zeigt Beispieldaten.\n\n| Röhrchen | während der Behandlung | Wirkung danach |\n| --- | --- | --- |\n| 1 | klar | 3 % |\n| 2 | Flocken | 95 % |\n| 3 | klar | 98 % |\n| 4 | Flocken | 1 % |\n\nWelches Röhrchen wurde wie behandelt? Begründe jede Zuordnung mit dem Aussehen und der Wirkung. In einem Röhrchen wirkt die Lipase nicht mehr, und trotzdem entstehen keine Flocken. Erkläre, warum.\n\n**B · Von selbst zurück?**\n\nTim sagt: „Salzsäure ändert die Reihenfolge der Aminosäuren in der Lipase nicht. Im Dünndarm passt der pH-Wert wieder. Also faltet sich die Lipase dort von selbst richtig zusammen und wirkt wieder. Der Überzug ist überflüssig.“\n\nWas stimmt daran, was nicht? Begründe mit einem Wert aus der Tabelle und damit, was mit den Ketten der Lipase geschieht. Im Magen arbeitet außerdem Pepsin, ein Enzym, das Peptidbindungen spaltet. Was bedeutet das für Tims ersten Satz?\n\n---\n\nSchreib deine Lösung in den Chat. Gib sie ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Die Prüfung „Ein Enzym auf Reisen“ ist noch nicht abgegeben und bleibt offen. Bei deinem nächsten Mal kannst du sie neu beginnen oder ein anderes Ziel wählen. Gespeichert sind „Proteinstruktur und Faltung“ und „Proteinlöslichkeit und Denaturierung erklären“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein Enzym auf Reisen\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher gibt es von mir keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Erreichbar sind maximal **12 Punkte**.\n\n---\n\n**Lipase** ist ein Enzym. Es spaltet im Dünndarm Fette, damit der Körper sie aufnehmen kann. Manchen Menschen fehlt Lipase. Für sie gibt es Kapseln mit vielen kleinen Kügelchen, in denen Lipase steckt. Jedes Kügelchen hat einen Überzug. Er löst sich nur dort auf, wo der pH-Wert über 5,5 liegt. Im Magen liegt der pH-Wert etwa zwischen 1 und 3, im Dünndarm etwa zwischen 6 und 8. Die Aufgabe ist vereinfacht. Für ein echtes Medikament gilt seine Packungsbeilage.\n\n**A · Der Weg der Lipase**\n\n**1.** Lipase ohne Überzug verliert in Salzsäure von pH 2 ihre Wirkung. In der gefalteten Kette liegt an vielen Stellen eine Gruppe –COO⁻ einer Gruppe –NH₃⁺ gegenüber. Erkläre Schritt für Schritt, was die Säure an einem solchen Paar ändert und warum die Lipase danach kein Fett mehr spaltet. Stell auch die Gleichung für die Gruppe auf, die mit der Säure reagiert.\n\n**2.** Drei Personen nehmen die Kügelchen verschieden ein:\n- Ben schluckt sie ganz, zusammen mit Apfelmus von pH 3,5.\n- Cem rührt sie in Vanillepudding von pH 6,6 und isst ihn eine Stunde später, ohne zu kauen.\n- Dana zerkaut sie zusammen mit dem Apfelmus.\n\nBei wem kommt wirksame Lipase im Dünndarm an? Beschreibe für alle drei, was unterwegs mit dem Überzug und mit der Lipase geschieht.\n\n**3.** Ein Labor füllt vier Röhrchen mit derselben klaren Lipaselösung. Eine Stunde lang behandelt es jedes anders:\n- Eines steht bei 4 °C.\n- Eines steht bei 85 °C.\n- Eines bekommt Salzsäure bis pH 2.\n- Eines bekommt sehr viel von dem Salz Natriumsulfat.\n\nDanach bringt das Labor alle auf 37 °C und pH 7, entfernt das Natriumsulfat und misst die Wirkung. Unbehandelte Lipase hat den Wert 100 %. Bei pH 5,0 gleichen sich die Ladungen der Lipase im Mittel aus. Leider fehlen die Etiketten. Die Tabelle zeigt Beispieldaten.\n\n| Röhrchen | während der Behandlung | Wirkung danach |\n| --- | --- | --- |\n| 1 | klar | 3 % |\n| 2 | Flocken | 95 % |\n| 3 | klar | 98 % |\n| 4 | Flocken | 1 % |\n\nWelches Röhrchen wurde wie behandelt? Begründe jede Zuordnung mit dem Aussehen und der Wirkung. In einem Röhrchen wirkt die Lipase nicht mehr, und trotzdem entstehen keine Flocken. Erkläre, warum.\n\n**B · Von selbst zurück?**\n\nTim sagt: „Salzsäure ändert die Reihenfolge der Aminosäuren in der Lipase nicht. Im Dünndarm passt der pH-Wert wieder. Also faltet sich die Lipase dort von selbst richtig zusammen und wirkt wieder. Der Überzug ist überflüssig.“\n\nWas stimmt daran, was nicht? Begründe mit einem Wert aus der Tabelle und damit, was mit den Ketten der Lipase geschieht. Im Magen arbeitet außerdem Pepsin, ein Enzym, das Peptidbindungen spaltet. Was bedeutet das für Tims ersten Satz?\n\n---\n\nDu kannst schriftlich antworten. Schick am Ende alles zusammen ab."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Enzym auf Reisen**\n\n**A1 Salzsäure an einem Salzbrücken-Paar**\n\n1. Bei pH 2 gibt es sehr viele H₃O⁺-Ionen. Die Carboxylatgruppe –COO⁻ nimmt ein H⁺ auf.\n2. Gleichung: R–COO⁻ + H₃O⁺ → R–COOH + H₂O\n3. Die Gruppe –COOH ist ungeladen. Die Anziehung zur Gruppe –NH₃⁺ (Ionenbindung/Salzbrücke) fällt weg. Die –NH₃⁺-Gruppe bleibt bei pH 2 geladen.\n4. Das passiert an vielen Stellen der Kette. Die Kette verliert dadurch ihre Faltung (Tertiärstruktur), sie denaturiert.\n5. Damit ändert sich auch die Form des aktiven Zentrums. Das Fett passt nicht mehr hinein (Schlüssel-Schloss-Prinzip), also wird es nicht mehr gespalten.\n\n**A2 Die drei Personen**\n\n- **Ben:** Der Überzug bleibt im Apfelmus (pH 3,5) und im Magen (pH 1–3) heil, weil der pH-Wert unter 5,5 liegt. Die Lipase ist geschützt. Im Dünndarm (pH 6–8) löst sich der Überzug auf und die Lipase wird frei und wirkt. **Bei Ben kommt wirksame Lipase an.**\n- **Cem:** Im Pudding (pH 6,6) liegt der pH-Wert über 5,5. Der Überzug löst sich dort während der Stunde auf. Die freie Lipase gelangt dann in den Magen und wird durch die Säure denaturiert. Im Dünndarm kommt keine wirksame Lipase an.\n- **Dana:** Das Kauen zerstört den Überzug mechanisch. Die Lipase liegt frei vor und wird im Magen denaturiert. Auch bei Dana kommt keine wirksame Lipase an.\n\n**A3 Die Röhrchen**\n\n- **Röhrchen 3 = 4 °C:** Es ist klar und wirkt danach zu 98 %. Kälte verlangsamt nur, sie zerstört die Faltung nicht. Nach dem Erwärmen auf 37 °C arbeitet das Enzym normal.\n- **Röhrchen 2 = Natriumsulfat:** Es bilden sich Flocken, aber die Wirkung beträgt danach 95 %. Das Salz entzieht der Lipase die Wasserhülle (Aussalzen), und die Moleküle lagern sich aneinander. Die Faltung bleibt aber erhalten. Nach dem Entfernen des Salzes löst sich alles wieder, die Lipase wirkt weiter. Das ist reversibel.\n- **Röhrchen 4 = 85 °C:** Es bilden sich Flocken, und die Wirkung beträgt nur 1 %. Hitze zerstört die Faltung, die Ketten verklumpen und bleiben es auch nach dem Abkühlen. Das ist irreversibel.\n- **Röhrchen 1 = Salzsäure pH 2:** Es ist klar, die Wirkung beträgt nur 3 %. Die Lipase ist denaturiert, aber es entstehen keine Flocken. Bei pH 2 ist die ganze Kette positiv geladen. Der Ausgleich der Ladungen liegt bei pH 5,0, und pH 2 ist weit davon entfernt. Die Ketten stoßen sich gegenseitig ab und bleiben gelöst, obwohl sie nicht mehr wirken.\n\n**B Tims Aussage**\n\n- **Richtig:** Salzsäure ändert die Aminosäurereihenfolge (Primärstruktur) nicht. Auch der pH-Wert im Dünndarm passt wieder.\n- **Falsch:** Die Lipase faltet sich nicht von selbst richtig zurück. Röhrchen 1 hat nach der Rückkehr auf 37 °C und pH 7 nur 3 % Wirkung. Die entfaltete Kette bildet beim Zurückstellen vermutlich falsche Kontakte und Salzbrücken und findet die ursprüngliche Faltung nicht wieder. Der Überzug ist deshalb nicht überflüssig, er schützt vor der Denaturierung.\n- **Pepsin:** Im Magen spaltet Pepsin Peptidbindungen. Die Kette wird in Bruchstücke zerlegt, und die Aminosäurereihenfolge geht verloren. Damit stimmt Tims erster Satz im Magen nicht mehr. Aus Bruchstücken kann sich keine funktionierende Lipase mehr falten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, **12 von 12 Punkten**. Bestanden war ab 10. Nach meiner Bewertung hast du „Ein Enzym auf Reisen“ gemeistert, und das ist gespeichert.\n\n**Kriterium für Kriterium**\n\n- **A1 (3/3):** Du hast die Protonierung von –COO⁻ mit der richtigen Gleichung gezeigt. Dann hast du erklärt, dass die Salzbrücke wegfällt, die Kette sich entfaltet und das aktive Zentrum seine Form verliert. Daran scheitert die Fettspaltung.\n- **A2 (3/3):** Du hast richtig erkannt, dass nur bei Ben wirksame Lipase im Dünndarm ankommt. Bei Cem löst sich der Überzug schon im Pudding auf, bei Dana wird er durch das Kauen zerstört. In beiden Fällen entfaltet die Magensäure die freie Lipase. Bei Ben löst sich der Überzug erst im Dünndarm über pH 5,5.\n- **A3 (3/3):** Alle vier Zuordnungen stimmen und sind begründet: 1 Salzsäure, 2 Natriumsulfat, 3 Kälte, 4 Hitze. Auch das klare Röhrchen 1 hast du richtig erklärt. Bei pH 2 sind alle Ketten positiv geladen und stoßen sich ab, deshalb bilden sie keine Flocken.\n- **B (3/3):** Du hast Tims Schluss mit den 3 % aus Röhrchen 1 widerlegt und einen tragfähigen Grund genannt. Außerdem hast du gezeigt, dass sein erster Satz für Salzsäure allein stimmt. Mit Pepsin im Magen stimmt er nicht mehr, weil die Kette zerschnitten wird.\n\n**Zur Musterlösung:** Dein Gedankengang deckt sich weitgehend mit ihr. Beim Grund für das Nicht-Zurückfalten gibt die Musterlösung eine genauere Ursache an. Auf dem Weg von pH 2 zu pH 7 passiert die Lösung pH 5,0, wo sich die Ladungen ausgleichen und die Abstoßung wegfällt. Dann lagern sich freiliegende unpolare Teile verschiedener Ketten zusammen, und die Ketten finden nicht mehr in ihre Faltung zurück. Deine Erklärung mit falschen Kontakten geht in dieselbe Richtung und zählte voll.\n\nAls Nächstes kommen laut Kontext drei Prüfungen in Frage, nämlich „Fracht aus dem All“, „Proteinshake und Denaturierung“ und „Ein Fass, das grün leuchtet“. Dazu kommen zwei Lernziele, „Halogenkohlenwasserstoffe quellenkritisch bewerten“ und „Funktionelle Gruppen qualitativ nachweisen“. Möchtest du mit einem davon weitermachen, oder hast du erst noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 19.6
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Du hast gerade eine Prüfung bestanden. Welches Ziel möchtest du als Nächstes?\n\n**Prüfungen** (zum Thema Proteine)\n1. **Fracht aus dem All:** Aminosäuren aus einem Meteoriten, ihre Wanderung im elektrischen Feld und der Bau einer unbekannten Aminosäure.\n2. **Proteinshake und Denaturierung:** Aminosäuren, Peptidbindungen, Proteinstruktur und Denaturierung.\n3. **Ein Fass, das grün leuchtet:** Peptidbindung, Mesomerie der Peptidgruppe und der Zusammenhalt eines Proteins.\n\n**Lernziele**\n4. **Funktionelle Gruppen qualitativ nachweisen**\n5. **Halogenkohlenwasserstoffe quellenkritisch bewerten**\n\nDie Prüfungen 1 bis 3 passen thematisch direkt zu „Ein Enzym auf Reisen“, weil du dort Salzbrücken, Entfaltung und Peptidbindungen schon gebraucht hast. Nenn mir einfach die Nummer oder den Titel, dann starte ich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Coach bietet mir Ziele zur Wahl an, also antworte ich nur mit dem einen Wort:\n\nweiter",
+   "coach": [
+    "Dein aktives Lernziel: Fracht aus dem All\n\nDu hast keine Auswahl getroffen. Deshalb habe ich die Prüfung gestartet, die thematisch direkt an „Ein Enzym auf Reisen“ anschließt. Wenn du lieber eine andere möchtest, sag es einfach. Auch das ist eine Prüfung: Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher gibt es von mir keine Hinweise. Maximal erreichbar sind **12 Punkte**.\n\n---\n\nIm Jahr 1969 ging bei Murchison in Australien ein Meteorit nieder. In seinem Gestein fand man mehr als achtzig verschiedene Aminosäuren. Ein Labor untersucht vier davon mit gekauften, reinen Proben. Es nennt sie W, X, Y und Z. Von jeder Lösung kommt ein Tropfen auf feuchtes Papier, einmal bei pH 1 und einmal bei pH 5. An den Enden des Papiers liegt eine Spannung an. Danach macht ein Sprühmittel die farblosen Stoffe sichtbar. Die Tabelle zeigt Beispieldaten.\n\n| Probe | Halbstrukturformel ohne Ladungen | bei pH 1 | bei pH 5 |\n| --- | --- | --- | --- |\n| W | CH₃–C(NH₂)(COOH)–CH₃ | wandert zum Minuspol | bleibt liegen |\n| X | HOOC–CH(NH₂)–(CH₂)₃–COOH | wandert zum Minuspol | wandert zum Pluspol |\n| Y | HOOC–CH(NH₂)–CH₂–CH₂–OH | wandert zum Minuspol | bleibt liegen |\n| Z | noch unbekannt | wandert zum Minuspol | wandert zum Minuspol |\n\n**A · Vier Proben**\n\n**1.** Gib W, X und Y ihren systematischen Namen. Im Meteoriten gibt es noch eine Aminosäure mit derselben Summenformel wie W. Auch bei ihr sitzt die Gruppe –NH₂ an Kohlenstoffatom 2. Stell ihre Halbstrukturformel auf und benenne sie.\n\n**2.** X wandert bei pH 1 in die andere Richtung als bei pH 5. Erkläre das. Schreib dafür zu jedem der beiden pH-Werte das Teilchen auf, das überwiegt, und gib seine Gesamtladung an. Stell auch die Gleichung auf, nach der in saurer Lösung aus dem einen Teilchen das andere wird. Nenne darin Donator und Akzeptor.\n\n**3.** Z ist eine 2-Aminocarbonsäure mit nur drei Kohlenstoffatomen. An Kohlenstoffatom 2 sitzt bei ihr auch ein Wasserstoffatom. Als funktionelle Gruppen hat sie nur Amino- und Carboxygruppen. Das Labor löst Z in viel Salzsäure und tropft Natronlauge dazu, bis die Lösung stark basisch ist. Dabei verbraucht jedes Teilchen von Z drei OH⁻-Ionen. Leite daraus und aus der Tabelle die Halbstrukturformel von Z ab, ohne Ladungen.\n\n**4.** Ordne zum Schluss die Seitenketten von W, X, Y und Z ein: unpolar, polar, sauer oder basisch.\n\n**B · Das passende Lösemittel?**\n\nJonas will W aus gemahlenem Meteoritengestein herauslösen. Er sagt: „W bleibt bei pH 5 liegen. Also sind die Teilchen insgesamt neutral. Neutrale Teilchen haben keine geladenen Gruppen. Darum nehme ich Hexan, C₆H₁₄, und kein Wasser.“\n\nWelche seiner Schlüsse stimmen, welche nicht? Schreib dazu das Teilchen von W auf, das bei pH 5 überwiegt. Welches der beiden Lösemittel passt? Begründe mit den Kräften zwischen den Teilchen.\n\n---\n\nDu kannst schriftlich antworten. Schick am Ende alles zusammen ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 1.9
+   }
+  }
+ ]
+}

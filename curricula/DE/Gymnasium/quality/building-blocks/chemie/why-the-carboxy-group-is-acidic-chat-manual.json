@@ -1,0 +1,1080 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f2592577-f2a2-5add-a43a-912f71c5f8ad",
+ "label": "why-the-carboxy-group-is-acidic",
+ "title": "Warum die Carboxygruppe sauer reagiert",
+ "taskId": "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f",
+ "contentSha256": "sha256:75f694411fda90d0b906ab815fe1b70c05f47f80e70d09148a4b22e3573d0b24",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2ae85b00a1d4374424ddf76181fdfefba20c6476d0fb3d16ec7292d41b39f8c8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 15,
+  "sequence": [
+   "when-one-formula-is-not-enough",
+   "bromine-at-the-double-bond",
+   "why-the-carboxy-group-is-acidic",
+   "forming-and-splitting-esters",
+   "recognising-types-of-reaction"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 95,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q1-gk/manual/walk-manual-transcript-95.json",
+   "finalSha256": "sha256:969f7248d176cc18d53699c3be8ce97c13ef60cfaac7ca20e65739b391cc9c0d",
+   "sha256": "sha256:75d936b1f657f8ad0bcbbaba1b2a12425832357fbba2475e4d4d350540746eb3",
+   "bytes": 407920,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 50,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "a3788e40-b540-5bed-be37-b33053528422",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 57
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a3788e40-b540-5bed-be37-b33053528422",
+     "completed": true,
+     "turn": 58,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+     "completed": true,
+     "turn": 62,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ca216bc6-5205-5b46-abbd-fd5628e4ca5b",
+     "completed": true,
+     "turn": 64,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 60,
+   "conversation": 8,
+   "stoppedAtGoalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 9,
+   "turn": 61,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:03eb1bf5ddb44fbd2029bc4575168eec21d2d178c682a86d626087f74057523d",
+    "rubricRevision": "sha256:682166c5ff59acfef76a9778340674db5d9b4ab1a5b17fe407931b9ef98821c0",
+    "fingerprint": "sha256:4fbb2a84b874dcd533e3581420958d58c361661a3139475337b07ced227cebe2",
+    "passedAt": "2026-12-24T15:29:43.035763Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 65,
+   "taskCoverage": 1,
+   "handedInTurn": 66,
+   "evaluatedInTurn": 66,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 66,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 66,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:03eb1bf5ddb44fbd2029bc4575168eec21d2d178c682a86d626087f74057523d",
+    "rubricRevision": "sha256:682166c5ff59acfef76a9778340674db5d9b4ab1a5b17fe407931b9ef98821c0",
+    "fingerprint": "sha256:4fbb2a84b874dcd533e3581420958d58c361661a3139475337b07ced227cebe2",
+    "passedAt": "2026-12-24T15:29:43.035763Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "70b34ae7-4481-590c-9a02-516464750832",
+   "toTitle": "Esterbildung aus Beobachtungen ableiten",
+   "to": {
+    "block": "forming-and-splitting-esters",
+    "unitId": "b7649e7d-e841-5ac4-a66e-a43fa337ad69"
+   },
+   "turn": 67,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 57,
+   "goalId": "a3788e40-b540-5bed-be37-b33053528422",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 63,
+   "goalId": "ca216bc6-5205-5b46-abbd-fd5628e4ca5b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "70b34ae7-4481-590c-9a02-516464750832",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:23:33.509Z",
+   "endedAt": "2026-12-24T15:27:07.818Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 9,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:27:08.569Z",
+   "endedAt": "2026-12-24T15:30:25.934Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a3788e40-b540-5bed-be37-b33053528422": "Carbonsäurestrukturen und homologe Reihen darstellen",
+  "dc146a38-994d-58ec-b6a0-5210118b93ae": "Sauren Carbonsäurecharakter an Beobachtungen belegen",
+  "ca216bc6-5205-5b46-abbd-fd5628e4ca5b": "Acidität begründen",
+  "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f": "Was in der Creme steckt",
+  "70b34ae7-4481-590c-9a02-516464750832": "Esterbildung aus Beobachtungen ableiten",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+  "2652caef-b557-58b9-9b28-70db62625ce5": "Eigenschaftsprofile von Polymeren"
+ },
+ "cost": {
+  "coachUsd": 2.2172,
+  "learnerUsd": 0.3487,
+  "totalUsd": 2.5659
+ },
+ "startedAt": "2026-12-24T15:23:33.509Z",
+ "finishedAt": "2026-12-24T15:30:25.934Z",
+ "transcript": [
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaftsprofile von Polymeren\n\nFalls du hier schon angefangen hast: Sag mir kurz, was du schon gelöst hast. Dann machen wir genau dort weiter.\n\n**Worum es geht:** Ein Fensterrahmen ist hart, eine Kabelhülle ist biegsam. Beide können aus PVC sein. Nach vielen Jahren wird aber auch die Kabelhülle hart und bekommt Risse. Warum?\n\n- **Die Kette:** PVC entsteht aus Chlorethen, CH₂=CHCl. Bei der Polymerisation wird die Doppelbindung zur Verknüpfung genutzt. So entsteht die Kette –CH₂–CHCl–CH₂–CHCl–…\n- **Warum PVC hart ist:** Das Chloratom zieht Elektronen an sich (δ⁻), das C-Atom daneben wird δ⁺. Zwischen den Ketten wirken deshalb Dipolkräfte und halten sie fest. Erst bei etwa 80 °C werden Kettenabschnitte beweglich. Diese Temperatur heißt Glasübergang. Bei Zimmertemperatur ist PVC also hart. Für ein Fenster ist das ideal.\n- **Weichmacher:** Diese kleinen Moleküle schieben sich zwischen die Ketten und halten sie auf Abstand. Die Ketten ziehen sich schwächer an, und der Glasübergang sinkt unter 0 °C. Das PVC wird biegsam.\n- **Der Haken:** Der Weichmacher ist **nicht** Teil der Kette. Ihn halten nur Kräfte zwischen den Molekülen. Deshalb wandert er mit der Zeit an die Oberfläche und verdunstet. Die Ketten rücken wieder zusammen, und die Hülle wird spröde. Außerdem schaden manche Weichmacher der Gesundheit.\n\n**Wenn du selbst einen Kunststoff auswählst:** Frag zuerst, was das Teil aushalten muss. Wähl dann eine passende Kette. Was ihr noch fehlt, liefert ein Zusatz:\n\n| Zusatz | Nutzen | Nachteil |\n| --- | --- | --- |\n| Farbpigment | färbt, hält Licht ab | dunkle Teile werden in der Sonne heiß |\n| Füllstoff (z. B. Glasfasern) | macht steif | macht schwer |\n| Flammschutzmittel | bremst das Brennen | manche sind giftig |\n| Antistatikum | leitet Ladung ab | wirkt in trockener Luft schlecht |\n\n---\n\n### Aufgabe: Eine Rutsche für den Spielplatz\n\nEine Rutsche steht das ganze Jahr im Freien. Sie soll bei −15 °C einen Stoß aushalten und in der Sommersonne bei 60 °C ihre Form behalten. Außerdem soll sie nicht ausbleichen und Kindern keine elektrischen Schläge versetzen. Zwei Kunststoffe stehen zur Wahl. Die Werte sind Modellangaben.\n\n| Kunststoff | Monomer | Glasübergang | Schmelzbereich |\n| --- | --- | --- | --- |\n| 1 | CH₂=CH₂ | unter −70 °C | um 130 °C |\n| 2 | CH₂=CH–CH₃ | etwa −10 °C | um 160 °C |\n\n1. Schreib von jeder Kette einen Ausschnitt aus drei Monomeren auf. Welcher Kunststoff passt besser? Begründe mit den Werten und erkläre mit dem Bau der Ketten, warum sich die Glasübergänge unterscheiden.\n2. Vier Zusätze liegen bereit: ein Farbpigment, ein Weichmacher, Glasfasern und ein Antistatikum. Welche nimmst du, welche lässt du weg? Nenn für jeden gewählten Zusatz Nutzen und Nachteil.\n3. Das Antistatikum sammelt sich an der Oberfläche und zieht dort Feuchtigkeit aus der Luft an. Über diesen feuchten Film fließt die Ladung ab. Nach drei Jahren im Regen knistert es auf der Rutsche wieder. Erkläre das und vergleiche mit der spröden Hülle eines alten Kabels aus weichem PVC. Was könnte man bei der nächsten Rutsche anders machen?\n\nDu kannst die Teile nacheinander oder alle auf einmal beantworten. Wenn du irgendwo hängst, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.3
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Carbonsäurestrukturen und homologe Reihen darstellen\n\nIch habe das erste Thema aus der Liste genommen. Wenn du lieber ein anderes möchtest, sag Bescheid. Falls du hier schon angefangen hast, sag mir kurz, was du bereits gelöst hast.\n\n**Der Einstieg:** Waldameisen verspritzen Methansäure, in Essig steckt Ethansäure, und Butansäure lässt alte Butter ranzig riechen. Die drei gehören zu einer Familie. Woran erkennst du das?\n\nH–COOH  CH₃–COOH  CH₃–CH₂–CH₂–COOH\n\n- **Die Carboxygruppe –COOH:** An **einem** Kohlenstoffatom sitzen ein doppelt gebundenes O und eine OH-Gruppe. Sitzen die beiden an verschiedenen C-Atomen, ist es keine Carboxygruppe.\n- **Homologe Reihe:** Zwischen Ethansäure und Butansäure fehlt noch Propansäure, CH₃–CH₂–COOH. Von Glied zu Glied kommt eine CH₂-Gruppe dazu.\n- **Benennung:** Der Name kommt vom Alkan mit gleich vielen C-Atomen. Das C-Atom der Carboxygruppe zählt mit. Butansäure hat also 4 C-Atome, nicht 3.\n- **Skelettformel lesen:** Jedes Ende und jede Ecke einer Zickzacklinie ist ein C-Atom. Butansäure ist eine Linie aus 3 Strichen, also 4 C-Atome. Am rechten Ende hängen ein Doppelstrich zu O und ein Strich zu OH. Am freien Ende ergänzt du CH₃, an jeder Ecke CH₂.\n- **Allgemeine Formel:** Geh vom Alkan CₙH₂ₙ₊₂ aus. Am letzten C-Atom ersetzen =O und –OH drei H-Atome, und mit dem OH kommt ein H zurück. So erhältst du **CₙH₂ₙO₂**. Probe mit Butansäure: C₄H₈O₂ ✓\n- **Weitere Reihen:**\n  - **Dicarbonsäuren** haben an beiden Enden eine Carboxygruppe: HOOC–COOH (Ethandisäure, aus Rhabarber), dann HOOC–CH₂–COOH (Propandisäure).\n  - **Ungesättigte Carbonsäuren** haben eine C=C-Doppelbindung in der Kette, die erste ist CH₂=CH–COOH (Propensäure).\n  - In jeder Reihe bleibt die Zahl der Carboxygruppen und der Doppelbindungen gleich. Nur die CH₂-Gruppen werden mehr.\n\n---\n\n### Aufgabe: Ziege, Bernstein, Haarspray und Butter\n\nVon vier Stoffen kennst du nur die Skelettformel, hier in Worten:\n\n| Stoff | Skelettformel |\n| --- | --- |\n| Capronsäure, riecht nach Ziege | Zickzacklinie aus fünf Strichen, am rechten Ende ein Doppelstrich zu O und ein Strich zu OH |\n| Bernsteinsäure, kommt in Bernstein vor | Zickzacklinie aus drei Strichen, an beiden Enden ein Doppelstrich zu O und ein Strich zu OH |\n| Crotonsäure, Baustein in Haarspray | Zickzacklinie aus drei Strichen, der mittlere doppelt, am rechten Ende ein Doppelstrich zu O und ein Strich zu OH |\n| Acetoin, riecht nach Butter | Zickzacklinie aus drei Strichen, an der linken Ecke ein Strich zu OH, an der rechten ein Doppelstrich zu O |\n\n1. Schreib die vier Halbstrukturformeln auf. Zu welcher homologen Reihe gehört jede Säure, und wie sieht dort das nächste Glied aus? Lange Ketten darfst du abkürzen: (CH₂)₄ steht für vier CH₂-Gruppen hintereinander.\n2. Acetoin hat dieselbe Summenformel wie Butansäure. Zeig das. Warum ist es trotzdem keine Carbonsäure?\n3. Leite eine allgemeine Formel für die Dicarbonsäuren her. Kann ein Stoff mit der Summenformel C₇H₁₂O₄ in diese Reihe gehören?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a3788e40-b540-5bed-be37-b33053528422",
+      "expectedStateVersion": 38,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3788e40-b540-5bed-be37-b33053528422",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a3788e40-b540-5bed-be37-b33053528422",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3788e40-b540-5bed-be37-b33053528422",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Halbstrukturformeln**\n\nIch zähle Striche + 1 = Zahl der C-Atome.\n\n- **Capronsäure** (5 Striche, 6 C): CH₃–(CH₂)₄–COOH\n  - Reihe: gesättigte Monocarbonsäuren (Alkansäuren)\n  - Nächstes Glied: CH₃–(CH₂)₅–COOH (Heptansäure)\n- **Bernsteinsäure** (3 Striche, 4 C): HOOC–CH₂–CH₂–COOH\n  - Reihe: Dicarbonsäuren\n  - Nächstes Glied: HOOC–(CH₂)₃–COOH (Pentandisäure)\n- **Crotonsäure** (3 Striche, 4 C): CH₃–CH=CH–COOH\n  - Reihe: ungesättigte Carbonsäuren mit einer C=C\n  - Nächstes Glied: CH₃–CH₂–CH=CH–COOH (Pentensäure, die Doppelbindung bleibt neben der Carboxygruppe)\n- **Acetoin** (3 Striche, 4 C): CH₃–CH(OH)–CO–CH₃\n\n**2. Acetoin und Butansäure**\n\n- Acetoin: C: 4; H: 3 + 1 + 1 (im OH) + 3 = 8; O: 2. Also C₄H₈O₂.\n- Butansäure, CH₃–CH₂–CH₂–COOH: ebenfalls C₄H₈O₂.\n\nAcetoin ist trotzdem keine Carbonsäure, weil die OH-Gruppe und das doppelt gebundene O an **verschiedenen** C-Atomen sitzen. Es gibt also keine Carboxygruppe. Es hat eine Alkohol- und eine Ketogruppe.\n\n**3. Allgemeine Formel der Dicarbonsäuren**\n\nIch gehe vom Alkan CₙH₂ₙ₊₂ aus. An **beiden** Enden werden drei H durch =O und –OH ersetzt, und je ein H kommt mit dem OH zurück. Pro Ende fehlen also 2 H, dazu kommen 2 O. Das ergibt **CₙH₂ₙ₋₂O₄**.\n\nProbe: Ethandisäure C₂H₂O₄ ✓, Bernsteinsäure C₄H₆O₄ ✓\n\nFür C₇H₁₂O₄ ist n = 7 und 2 · 7 − 2 = 12. Das passt, der Stoff **kann** dazugehören, nämlich als Heptandisäure HOOC–(CH₂)₅–COOH. Sicher ist es aber nicht, denn wie beim Acetoin kann hinter derselben Summenformel auch ein Stoff mit anderen Gruppen stecken. Dafür müsste man die Struktur kennen.",
+   "coach": [
+    "Das war fehlerfrei und sauber begründet.\n\n- **Skelettformeln übersetzen:** Alle vier Halbstrukturformeln stimmen, auch bei der Zahl der C-Atome. Die Regel „Striche + 1“ ist ein guter Trick. Bei Crotonsäure sitzt die Doppelbindung richtig, und bei Acetoin hast du OH und =O den richtigen Ecken zugeordnet.\n- **Homologe Reihen:** Alle drei Säuren hast du richtig eingeordnet, und jedes nächste Glied stimmt. Bei der ungesättigten Reihe bleibt eine C=C-Doppelbindung, und eine CH₂-Gruppe kommt dazu. Genau so funktioniert es.\n- **Acetoin:** Die Summenformel hast du sauber nachgezählt. Den Ausschluss begründest du genau richtig: OH und =O sitzen an verschiedenen C-Atomen, also gibt es keine Carboxygruppe.\n- **Dicarbonsäuren:** Du hast CₙH₂ₙ₋₂O₄ eigenständig hergeleitet, mit zwei Beispielen geprüft und richtig auf C₇H₁₂O₄ angewendet. Dein Zusatz, dass die Summenformel allein keine Struktur beweist, ist besonders stark. Du hast den Gedanken aus der Acetoin-Aufgabe selbst übertragen.\n\nNach meiner Einschätzung beherrschst du damit **dieses Lernziel „Carbonsäurestrukturen und homologe Reihen darstellen“**, und es ist jetzt als gemeistert gespeichert.\n\nAls nächstes Thema passt gut **„Sauren Carbonsäurecharakter an Beobachtungen belegen“**. Es baut direkt auf der Carboxygruppe auf und ist gerade neu verfügbar geworden.\n\nWollen wir damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a3788e40-b540-5bed-be37-b33053528422",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a3788e40-b540-5bed-be37-b33053528422",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sauren Carbonsäurecharakter an Beobachtungen belegen\n\nFalls du hier schon angefangen hast, sag mir kurz, was du bereits gelöst hast.\n\n**Der Einstieg:** Tropft man Essig auf Natron, schäumt es. „Also ist da eine Carbonsäure drin“, sagen viele. Darfst du das so schließen?\n\nIm Fachraum wurden drei klare Flüssigkeiten verglichen. Die ersten beiden sind Lösungen in Wasser mit gleich vielen gelösten Molekülen je Liter:\n\n| Probe | Universalindikator | mit Magnesium | mit Natron |\n| --- | --- | --- | --- |\n| Ethansäure, CH₃–COOH | rot | Gasblasen | schäumt |\n| Ethanol, CH₃–CH₂–OH | grün | nichts | nichts |\n| nur Wasser | grün | nichts | nichts |\n\n- **Was die Beobachtungen zeigen:** Die Ethansäurelösung enthält viel mehr Oxonium-Ionen (H₃O⁺) als Wasser. Diese Ionen erklären auch das Gas:\n  Mg + 2 H₃O⁺ → Mg²⁺ + H₂ + 2 H₂O\n  HCO₃⁻ + H₃O⁺ → CO₂ + 2 H₂O\n- **Wozu die Vergleichsproben?**\n  - *Wasser:* Allein passiert nichts, am Lösungsmittel liegt es also nicht.\n  - *Ethanol:* Es hat ebenfalls zwei C-Atome und eine OH-Gruppe, trotzdem passiert nichts. Kette und Hydroxygruppe allein machen also nicht sauer.\n  - Eine gute Vergleichsprobe unterscheidet sich **möglichst nur in dem Punkt, um den es geht**. Hier ist das die Carboxygruppe. Weil die Struktur der Ethansäure bekannt ist, darfst du schließen: Ihre Carboxygruppe gibt Protonen an Wasser ab.\n- **Die Aussagegrenze:** Stell dir eine klare Lösung ohne Aufschrift vor, die rot färbt, mit Magnesium Blasen bildet und mit Natron schäumt. Das würde zu Ethansäure passen, aber genauso zu Salzsäure, die kein einziges C-Atom enthält. Die Versuche zeigen nur, dass viele Oxonium-Ionen da sind. Woher deren Protonen stammen, zeigen sie nicht. Aus dem Schäumen folgt also nur: *Es ist eine Säure da.* Die Struktur bleibt offen.\n\nBeim Essig stimmt der Satz trotzdem. Das weißt du aber nicht vom Schäumen, sondern weil die Struktur der Ethansäure bekannt ist.\n\n---\n\n### Aufgabe: Was die Brause prickeln lässt\n\nBrausepulver prickelt auf der Zunge. Es enthält Weinsäure und Natron, beides trocken. Im Fachraum hat man vier klare Flüssigkeiten geprüft:\n\n| Gelöst in Wasser | Formel | Universalindikator | mit Natron |\n| --- | --- | --- | --- |\n| Weinsäure | HOOC–CH(OH)–CH(OH)–COOH | rot | schäumt |\n| Erythrit, ein Zuckerersatz | HO–CH₂–CH(OH)–CH(OH)–CH₂–OH | grün | nichts |\n| Chlorwasserstoff, das ergibt Salzsäure | HCl | rot | schäumt |\n| nichts | | grün | nichts |\n\n1. Belege mit diesen Beobachtungen, dass Weinsäure wegen ihrer Carboxygruppen sauer reagiert. Welche Proben brauchst du dafür zum Vergleich, und was zeigt jede?\n2. In einer Dose liegt ein weißes Pulver ohne Aufschrift. Seine Lösung färbt den Indikator rot und schäumt mit Natron. Jemand sagt: „Das ist Weinsäure.“ Was ist damit gezeigt, was nicht? Welche Probe aus der Tabelle hilft dir bei der Begründung?\n3. Trockenes Brausepulver liegt ruhig in der Tüte, obwohl sich Weinsäure und Natron darin berühren. Erst auf der feuchten Zunge schäumt es. Erkläre das mit den Teilchen, die beim Schäumen reagieren, und stell die Gleichung dazu auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 8,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Zwei Lernziele hast du gemeistert und gespeichert: „Eigenschaftsprofile von Polymeren“ und „Carbonsäurestrukturen und homologe Reihen darstellen“. Die Brause-Aufgabe hast du noch nicht bearbeitet, „Sauren Carbonsäurecharakter an Beobachtungen belegen“ ist also weiter dein aktives Lernziel. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 9,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sauren Carbonsäurecharakter an Beobachtungen belegen\n\nWir machen bei diesem Ziel weiter. Die Ausgangsfrage: Essig schäumt auf Natron. Darfst du daraus schließen, dass eine Carbonsäure drin ist?\n\n**Kurz zur Wiederholung:**\n- Rotfärbung des Indikators, Gasblasen mit Magnesium und Schäumen mit Natron zeigen nur eines: In der Lösung sind viele Oxonium-Ionen (H₃O⁺).\n- Mit **Vergleichsproben** findest du heraus, woher diese Ionen kommen. Eine gute Vergleichsprobe unterscheidet sich möglichst nur in dem Punkt, um den es geht.\n- Ohne bekannte Strukturformel zeigt der Versuch nur „das ist eine Säure“. Welche Struktur die Säure hat, beweist er nicht.\n\nHast du in einer früheren Sitzung schon Aufgaben zu diesem Ziel gelöst? Sag mir gern kurz, was. Sonst fang direkt mit dieser Aufgabe an:\n\n---\n\n**Was die Brause prickeln lässt**\n\nBrausepulver prickelt auf der Zunge. Es enthält Weinsäure und Natron, beides trocken. Im Fachraum hat man vier klare Flüssigkeiten geprüft:\n\n| Gelöst in Wasser | Formel | Universalindikator | mit Natron |\n| --- | --- | --- | --- |\n| Weinsäure | HOOC–CH(OH)–CH(OH)–COOH | rot | schäumt |\n| Erythrit, ein Zuckerersatz | HO–CH₂–CH(OH)–CH(OH)–CH₂–OH | grün | nichts |\n| Chlorwasserstoff, das ergibt Salzsäure | HCl | rot | schäumt |\n| nichts | | grün | nichts |\n\n1. Belege mit diesen Beobachtungen, dass Weinsäure wegen ihrer Carboxygruppen sauer reagiert. Welche Proben brauchst du dafür zum Vergleich, und was zeigt jede?\n\n2. In einer Dose liegt ein weißes Pulver ohne Aufschrift. Seine Lösung färbt den Indikator rot und schäumt mit Natron. Jemand sagt: „Das ist Weinsäure.“ Was ist damit gezeigt, was nicht? Welche Probe aus der Tabelle hilft dir bei der Begründung?\n\n3. Trockenes Brausepulver liegt ruhig in der Tüte, obwohl sich Weinsäure und Natron darin berühren. Erst auf der feuchten Zunge schäumt es. Erkläre das mit den Teilchen, die beim Schäumen reagieren, und stell die Gleichung dazu auf.\n\n---\n\nAntworte in deinen eigenen Worten. Du kannst auch erst einen Teil schicken. Wenn du irgendwo nicht weiterkommst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich hatte das noch nicht, also fange ich direkt an.\n\n**1.** Ich vergleiche Weinsäure mit **Erythrit**. Beide haben eine Kette aus vier C-Atomen und OH-Gruppen in der Mitte. Der Unterschied ist, dass Weinsäure an den Enden COOH hat und Erythrit CH₂OH.\n- Weinsäure: rot und schäumt. Erythrit: grün, nichts. Also liegt es nicht an den OH-Gruppen oder am C-Gerüst, sondern an den Carboxygruppen.\n- **Wasser** ist die Blindprobe: Ohne gelösten Stoff wird nichts rot und nichts schäumt. Das Ergebnis kommt also nicht vom Wasser selbst.\n- **Salzsäure** zeigt, dass Rotfärbung und Schäumen auch ohne COOH auftreten. Die Tests weisen nur H₃O⁺ nach. Erst der Vergleich mit Erythrit zeigt, woher die Ionen bei der Weinsäure kommen.\n\n**2.** Gezeigt ist nur, dass das Pulver sauer reagiert, also in Lösung H₃O⁺ bildet. Nicht gezeigt ist, dass es Weinsäure oder überhaupt eine Carbonsäure ist. Salzsäure macht dieselben Beobachtungen, ganz ohne Carboxygruppe. Sie selbst kann das weiße Pulver zwar nicht sein, aber es könnte z. B. auch Zitronensäure oder ein anderer saurer Feststoff sein.\n\n**3.** Beim Schäumen reagieren H₃O⁺ und Hydrogencarbonat-Ionen (aus dem Natron):\n\nH₃O⁺ + HCO₃⁻ → CO₂ + 2 H₂O\n\nTrocken gibt es noch keine H₃O⁺, weil die Weinsäure ohne Wasser kein Proton abgeben kann, um sie zu bilden. Außerdem sitzen die Teilchen in den Feststoffen fest und kommen kaum zusammen. Mit dem Speichel löst sich beides:\n\nHOOC–CH(OH)–CH(OH)–COOH + 2 H₂O ⇌ ⁻OOC–CH(OH)–CH(OH)–COO⁻ + 2 H₃O⁺\n\nInsgesamt:\n\nC₄H₆O₆ + 2 NaHCO₃ → Na₂C₄H₄O₆ + 2 CO₂ + 2 H₂O\n\nProbe: links und rechts je 6 C, 8 H, 12 O und 2 Na.",
+   "coach": [
+    "Sehr stark! Alle drei Teile sind sauber begründet:\n\n- **Vergleichsproben:** Du hast Erythrit als Vergleich gewählt, weil es sich nur in der Endgruppe unterscheidet (CH₂OH statt COOH). Damit hast du die Carboxygruppen als Ursache belegt. Wasser hast du richtig als Blindprobe eingeordnet.\n- **Aussagegrenze:** Am Beispiel Salzsäure hast du gezeigt, dass die Tests nur H₃O⁺ nachweisen und keine Struktur. Gut ist auch dein Gedanke, dass Salzsäure selbst kein weißes Pulver sein kann, ein anderer saurer Feststoff aber schon.\n- **Brausepulver:** Du nennst die richtigen Teilchen (H₃O⁺ + HCO₃⁻ → CO₂ + 2 H₂O) und erklärst, warum ohne Wasser nichts passiert. Deine Gesamtgleichung ist korrekt ausgeglichen.\n\nEine kleine Ergänzung: Die zweite Carboxygruppe der Weinsäure gibt ihr Proton deutlich schwerer ab als die erste. Dein Gleichgewichtspfeil ⇌ passt deshalb gut.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel jetzt, und es ist gespeichert. 🎉\n\nAls Nächstes würde gut passen: **„Acidität begründen“**. Dort geht es darum, *warum* die Carboxygruppe sauer ist und eine Alkoholgruppe nicht. Möchtest du damit weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc146a38-994d-58ec-b6a0-5210118b93ae",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Acidität begründen\n\nDie Frage dazu: Ethansäure färbt den Indikator rot, Ethanol nicht, obwohl beide eine OH-Gruppe haben. Warum gibt nur die Säure ihr Proton an Wasser ab?\n\nCH₃–COOH + H₂O ⇌ CH₃–COO⁻ + H₃O⁺\n\nEine Säure ist umso stärker, je leichter das Proton geht und je schlechter das übrig bleibende Ion es zurücknimmt. Dafür gibt es drei Gründe:\n\n1. **Polare Bindung:** Die O–H-Bindung ist polar. In der Carboxygruppe zieht das doppelt gebundene O-Atom zusätzlich Elektronen ab. Die O–H-Bindung wird dadurch noch polarer, und das Proton geht leichter.\n2. **Mesomerie des Ions:** Beim Ethanolat-Ion (CH₃–CH₂–O⁻) sitzt die ganze Ladung an *einem* O-Atom. Es holt sich das Proton sofort zurück. Das Carboxylat-Ion hat zwei gleichwertige Grenzstrukturen:\n   CH₃–C(=O)–O⁻ ↔ CH₃–C(–O⁻)=O\n   Die Ladung verteilt sich auf zwei O-Atome, im Mittel −½ für jedes. Dieses Ion ist stabiler, man nennt es mesomer stabilisiert.\n3. **Induktiver Effekt:** Nachbaratome können ziehen oder schieben. In Chlorethansäure (Cl–CH₂–COOH) zieht das elektronegative Cl Elektronen ab, über die Bindungen hinweg und mit jeder Bindung schwächer. Das Ion wird dadurch noch stabiler, und die Säure ist stärker. Bei gleicher Konzentration (0,10 mol/L) enthält ihre Lösung etwa achtmal so viele H₃O⁺ wie die der Essigsäure.\n\nEntscheidend ist also nicht die OH-Gruppe allein, sondern ob das Ion seine Ladung verteilen kann.\n\n---\n\n**Aufgabe: Ein Kohlenstoffatom mehr**\n\nIn jeder dieser Lösungen sind gleich viele Moleküle gelöst, 0,10 mol in einem Liter:\n\n| Stoff | Halbstrukturformel | pH-Wert |\n| --- | --- | --- |\n| Methanol | CH₃–OH | wie reines Wasser |\n| Methansäure | H–COOH | 2,4 |\n| Ethansäure | CH₃–COOH | 2,9 |\n| Propansäure | CH₃–CH₂–COOH | 2,9 |\n\n1. Stell die Gleichung für Methansäure mit Wasser auf. Warum macht Methanol das Wasser nicht sauer? Vergleiche die Bindung zwischen Sauerstoff und Wasserstoff und die Ionen, die ohne das Proton übrig bleiben.\n2. Eine Methylgruppe (CH₃) hält Elektronen weniger fest als ein Wasserstoffatom. Sie schiebt einen Teil davon zum Nachbaratom. Erkläre damit, warum Ethansäure eine schwächere Säure ist als Methansäure.\n3. Propansäure hat noch ein Kohlenstoffatom mehr. Warum ändert das den pH-Wert kaum noch?\n\nWenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ca216bc6-5205-5b46-abbd-fd5628e4ca5b",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ca216bc6-5205-5b46-abbd-fd5628e4ca5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ca216bc6-5205-5b46-abbd-fd5628e4ca5b",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca216bc6-5205-5b46-abbd-fd5628e4ca5b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** HCOOH + H₂O ⇌ HCOO⁻ + H₃O⁺\n\n- **Bindung:** Bei der Methansäure sitzt neben der OH-Gruppe ein doppelt gebundenes O-Atom am selben C. Es zieht zusätzlich Elektronen ab, dadurch ist die O–H-Bindung stärker polar und das Proton geht leichter ab. Bei Methanol fehlt dieser Zug.\n- **Ionen:** Beim Methanolat (CH₃–O⁻) sitzt die ganze Ladung auf *einem* O-Atom, deshalb holt es sich das Proton sofort zurück. Beim Methanoat verteilt sich die Ladung durch Mesomerie auf zwei O-Atome: H–C(=O)–O⁻ ↔ H–C(–O⁻)=O. Das Ion ist stabiler. Methanol gibt daher praktisch kein Proton an Wasser ab, und der pH bleibt wie bei reinem Wasser.\n\n**2.** Die CH₃-Gruppe schiebt Elektronen zur Carboxygruppe (+I-Effekt), anders als das H-Atom bei der Methansäure.\n- Im Ethanoat-Ion kommt so noch mehr Elektronendichte an eine Gruppe, die schon negativ geladen ist. Das Ion ist weniger stabil und nimmt das Proton eher zurück.\n- In der Säure wird die O–H-Bindung außerdem etwas weniger polar.\n\nAlso liegen weniger H₃O⁺ vor, und der pH ist höher. Probe mit den Zahlen: 2,9 − 2,4 = 0,5 und 10^0,5 ≈ 3. Die Methansäurelösung enthält also etwa dreimal so viele H₃O⁺ wie die Ethansäurelösung.\n\n**3.** Bei der Propansäure hängt das zusätzliche C-Atom eine Bindung weiter weg von der Carboxygruppe. Der induktive Effekt wird mit jeder Bindung schwächer. Außerdem ist der Unterschied zwischen einer Ethylgruppe und einer Methylgruppe beim Schieben nur klein, verglichen mit dem Schritt von H zu CH₃. Deshalb bleibt der pH bei etwa 2,9.",
+   "coach": [
+    "Ausgezeichnet, das sitzt! Was du gezeigt hast:\n\n- **Alkohol vs. Carbonsäure:** Deine Gleichung stimmt. Du vergleichst schlüssig an zwei Stellen: an der Polarität der O–H-Bindung und an den Ionen (Methanolat mit der Ladung an einem O-Atom gegenüber Methanoat mit Mesomerie über zwei O-Atome).\n- **Induktiver Effekt:** Du begründest den +I-Effekt der Methylgruppe sauber über das weniger stabile Ion. Deine Rechnung zum Unterschied von 0,5 pH (etwa dreimal so viele H₃O⁺) ist ein starker Zusatz.\n- **Abstand:** Du erklärst richtig, warum das zusätzliche C-Atom der Propansäure kaum noch wirkt.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel jetzt, und es ist gespeichert. 🎉\n\nAls Nächstes ist die Abschlussprüfung dieser Einheit freigeschaltet: **„Was in der Creme steckt“**. Darin geht es um Carbonsäuren und homologe Reihen, um Vergleichsproben, um pH-Werte und den Platz eines Chloratoms. Dazu passt alles, was du heute gemacht hast. Willst du die Prüfung angehen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ca216bc6-5205-5b46-abbd-fd5628e4ca5b",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ca216bc6-5205-5b46-abbd-fd5628e4ca5b",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was in der Creme steckt\n\nDas ist eine **Prüfung**. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst einmal ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Maximal gibt es **20 Punkte**.\n\n---\n\nAuf Cremes und Salben stehen lange Listen mit Inhaltsstoffen. Ein paar davon siehst du dir hier genauer an. In den Formeln steht (CH₂)₅ für fünf CH₂-Gruppen hintereinander. So darfst du lange Ketten auch selbst abkürzen.\n\n**A · Inhaltsstoffe und Verwandte.** Über den Bau von vier Stoffen weißt du nur das:\n\n| Stoff | Was bekannt ist |\n| --- | --- |\n| 1, hilft gegen Pickel | Skelettformel: Zickzacklinie aus acht Strichen, an beiden Enden ein Doppelstrich zu O und ein Strich zu OH |\n| 2, hilft gegen Fußpilz | Summenformel C₁₁H₂₀O₂, unverzweigte Kette, an einem Ende eine Carboxygruppe, am anderen eine CH₂-Gruppe |\n| 3, färbt die Haut braun | Skelettformel: zwei Striche mit einer Ecke, an beiden Enden ein Strich zu OH, an der Ecke ein Doppelstrich zu O |\n| 4, gewinnt man aus Kokosfett | Skelettformel: Zickzacklinie aus sieben Strichen, am rechten Ende ein Doppelstrich zu O und ein Strich zu OH |\n\nSchreib die vier Halbstrukturformeln auf. Begründe bei Stoff 2, wie du darauf kommst. Welche Stoffe sind Carbonsäuren, welche nicht? Begründe. Ordne jede Säure einer homologen Reihe zu. Welche allgemeine Formel hat die Reihe von Stoff 2?\n\nStearinsäure, CH₃–(CH₂)₁₆–COOH, macht Cremes fester. Für manche Cremes lässt man sie mit Soda reagieren. Soda enthält Carbonat-Ionen, CO₃²⁻. Nimmt ein solches Ion zwei Protonen auf, entsteht Kohlenstoffdioxid. Im Fachraum wurden vier Proben verglichen (Beispieldaten). Stoff 5 ist ein weiterer Inhaltsstoff. Seine Formel ist nicht bekannt.\n\n| Zugabe | zu Wasser mit Universalindikator | zu heißer Sodalösung |\n| --- | --- | --- |\n| Stearinsäure | schwimmt oben, Wasser bleibt grün | Gasblasen, Stearinsäure löst sich langsam |\n| Stearylalkohol, CH₃–(CH₂)₁₆–CH₂–OH | schwimmt oben, Wasser bleibt grün | schwimmt oben, kein Gas |\n| Stoff 5 | löst sich, Wasser wird rot | Gasblasen |\n| nichts | Wasser bleibt grün | kein Gas |\n\nJemand schreibt dazu auf: „Stoff 5 ist eine Carbonsäure, denn er reagiert in beiden Versuchen. Die Carboxygruppe der Stearinsäure gibt keine Protonen ab, denn das Wasser bleibt grün.“ Prüfe jeden der beiden Sätze mit den Beobachtungen. Sag jedes Mal, welche Proben du miteinander vergleichst und was der Vergleich zeigt. Erkläre auch, warum das Wasser bei Stearinsäure grün bleibt.\n\nIm Labor kann man Säuren gezielt stärker machen. X, Y und Z sind Carbonsäuren mit unverzweigter Kette und der Summenformel C₄H₇ClO₂. Sie unterscheiden sich nur im Platz des Chloratoms. In jeder Lösung sind 0,10 mol in einem Liter gelöst.\n\n| Säure | Butansäure | X | Y | Z |\n| --- | --- | --- | --- | --- |\n| pH-Wert | 2,9 | 2,8 | 2,0 | 2,5 |\n\nWelche Halbstrukturformel gehört zu X, welche zu Y, welche zu Z? Begründe mit der Bindung des Chloratoms und mit dem Ion, das ohne das Proton übrig bleibt. Zwischen welchen Werten erwartest du unter gleichen Bedingungen den pH-Wert von Cl–(CH₂)₄–COOH?\n\n**B · Zwei OH-Gruppen.** Auch Glycolsäure, HO–CH₂–COOH, steckt in Hautcremes. Ihre Lösung hat einen kleineren pH-Wert als eine gleich konzentrierte Lösung von Butansäure. Theo erklärt das so: „Carbonsäuren geben das Proton einer OH-Gruppe ab. Butansäure hat eine OH-Gruppe, Glycolsäure zwei. Also gibt ein Molekül Glycolsäure zwei Protonen ab, und die Lösung ist saurer.“ Was stimmt daran, was nicht? Vergleiche dazu die Ionen, die entstünden, wenn die eine oder die andere OH-Gruppe ihr Proton abgibt. Warum ist der pH-Wert wirklich kleiner?\n\n---\n\nSchick mir deine vollständige Bearbeitung, wenn du fertig bist. Viel Erfolg! 🍀"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Inhaltsstoffe und Verwandte**\n\n**Halbstrukturformeln**\n\nJeder Strich der Zickzacklinie ist eine C–C-Bindung, also gibt es ein C-Atom mehr als Striche.\n\n- **Stoff 1** (8 Striche, 9 C-Atome): HOOC–(CH₂)₇–COOH\n- **Stoff 2:** CH₂=CH–(CH₂)₈–COOH\n- **Stoff 3:** HO–CH₂–CO–CH₂–OH\n- **Stoff 4** (7 Striche, 8 C-Atome): CH₃–(CH₂)₆–COOH\n\n**Begründung zu Stoff 2:** Eine gesättigte unverzweigte Carbonsäure mit 11 C-Atomen wäre C₁₁H₂₂O₂. Es fehlen zwei H-Atome, also gibt es eine C=C-Doppelbindung. Am Ende gegenüber der COOH-Gruppe steht eine CH₂-Gruppe und keine CH₃-Gruppe, also liegt die Doppelbindung dort. Probe: C₁₁H₂₀O₂ passt.\n\n**Carbonsäuren und homologe Reihen**\n\nStoffe 1, 2 und 4 sind Carbonsäuren, weil sie eine Carboxygruppe (C=O und OH am selben C-Atom) haben.\n\n- Stoff 1: Reihe der unverzweigten Alkandisäuren (zwei COOH-Gruppen)\n- Stoff 2: Reihe der Alkensäuren mit endständiger Doppelbindung, allgemeine Formel CₙH₂ₙ₋₂O₂\n- Stoff 4: Reihe der Alkansäuren\n\nStoff 3 ist keine Carbonsäure. Das doppelt gebundene O sitzt am mittleren C und die OH-Gruppen an anderen C-Atomen. Es ist ein Keton mit zwei alkoholischen OH-Gruppen.\n\n**Satz 1: „Stoff 5 ist eine Carbonsäure“**\n\n- Stoff 5 gegen „nichts“: Nur mit Stoff 5 wird das Wasser rot und entsteht Gas. Das liegt also am Stoff, er ist eine Säure.\n- Stearinsäure gegen Stearylalkohol: Die COOH-Gruppe kann für solches Gas verantwortlich sein.\n\nDass Stoff 5 eine Carbonsäure ist, ist damit **nicht belegt**. Die Versuche zeigen nur, dass er sauer reagiert. Das würde z. B. Salzsäure auch tun, und die Formel von Stoff 5 ist unbekannt.\n\n**Satz 2: „Die Carboxygruppe der Stearinsäure gibt keine Protonen ab“**\n\nDas ist **falsch**.\n\n- In heißer Sodalösung entsteht mit Stearinsäure Gas, mit Stearylalkohol nicht. Beide haben 18 C-Atome und unterscheiden sich am Ende (COOH statt CH₂OH). Also gibt die Carboxygruppe Protonen an die Carbonat-Ionen ab.\n- Die Probe „nichts“ zeigt, dass die Sodalösung allein kein Gas bildet.\n\n2 CH₃–(CH₂)₁₆–COOH + CO₃²⁻ → 2 CH₃–(CH₂)₁₆–COO⁻ + CO₂ + H₂O\n\nDas Wasser bleibt grün, weil sich Stearinsäure wegen der langen unpolaren Kette praktisch nicht löst. Sie schwimmt oben, also entstehen kaum H₃O⁺. In der Sodalösung löst sie sich langsam, weil dabei das geladene Stearat-Ion entsteht.\n\n**Die chlorierten Säuren**\n\n- **X** (pH 2,8): Cl–CH₂–CH₂–CH₂–COOH\n- **Y** (pH 2,0): CH₃–CH₂–CHCl–COOH\n- **Z** (pH 2,5): CH₃–CHCl–CH₂–COOH\n\nDie C–Cl-Bindung ist polar, Chlor zieht Elektronen zu sich (−I-Effekt). Dadurch wird im Carboxylat-Ion die negative Ladung besser verteilt, das Ion ist stabiler und die Säure stärker. Der Effekt wird mit jeder Bindung schwächer. Je näher das Cl an der COOH-Gruppe sitzt, desto kleiner ist also der pH: Y vor Z vor X.\n\n**Cl–(CH₂)₄–COOH:** Hier ist das Cl noch eine Bindung weiter weg als bei X. Ich erwarte einen pH **zwischen 2,8 und 2,9**, weil die längere Kette allein kaum etwas ändert.\n\n**B · Zwei OH-Gruppen**\n\n**Richtig** ist, dass das Proton der Carboxygruppe aus ihrer OH-Gruppe stammt und dass Glycolsäure zwei OH-Gruppen hat.\n\n**Falsch** ist, dass deshalb beide ein Proton abgeben.\n\n- Gibt die OH-Gruppe der COOH-Gruppe ab, entsteht HO–CH₂–COO⁻. Die Ladung verteilt sich durch Mesomerie auf zwei O-Atome, das Ion ist stabil.\n- Gäbe die andere OH-Gruppe ab, entstünde ⁻O–CH₂–COOH. Die Ladung säße an einem O-Atom, ohne Mesomerie. Dieses Ion holt sich das Proton sofort zurück. Die alkoholische OH-Gruppe gibt in Wasser also praktisch kein Proton ab.\n\n**Wirklicher Grund für den kleineren pH:** Das O-Atom der zusätzlichen OH-Gruppe ist elektronegativ und zieht Elektronen ab (−I-Effekt). Es sitzt direkt am Nachbar-C der Carboxygruppe. Dadurch ist das Carboxylat-Ion stabiler und die O–H-Bindung der COOH-Gruppe polarer. Es geben mehr Moleküle ihr eines Proton ab, und so entstehen mehr H₃O⁺. Bei Butansäure schiebt die Alkylgruppe dagegen Elektronen zur Carboxygruppe (+I-Effekt).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Was in der Creme steckt“ mit 20 von 20 Punkten bestanden**. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert. 🎉\n\n**Bewertung nach Aufgabenteilen** (je 4 Punkte):\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A · Formeln und Reihen | 4/4 | Alle vier Formeln sind richtig. Bei Stoff 2 leitest du die Doppelbindung sauber aus den fehlenden zwei H-Atomen ab, mit Probe. Die Formel CₙH₂ₙ₋₂O₂ stimmt. Stoff 3 hast du richtig als Keton mit zwei OH-Gruppen erkannt. |\n| A · Satz zu Stoff 5 | 4/4 | Richtig eingeschränkt: Die Versuche zeigen eine Säure, keine Carboxygruppe. Du vergleichst mit der Probe „nichts“ und nennst Salzsäure als Gegenbeispiel. |\n| A · Satz zur Stearinsäure | 4/4 | Die Aussage ist widerlegt: Der Vergleich mit Stearylalkohol (gleiche Kette, aber CH₂OH statt COOH) und mit der Sodalösung allein zeigt, dass die Protonen aus der Carboxygruppe kommen. Das grüne Wasser erklärst du mit der Unlöslichkeit. Deine Gleichung mit Carbonat ist ein schöner Zusatz. |\n| A · X, Y, Z | 4/4 | Die Zuordnung Y → Z → X stimmt, begründet mit der polaren C–Cl-Bindung, dem stabileren Ion und dem Effekt, der mit dem Abstand abnimmt. Deine Vorhersage von pH 2,8 bis 2,9 trifft genau. |\n| B · Glycolsäure | 4/4 | Du vergleichst beide denkbaren Ionen (mesomer stabilisiert gegenüber einer Ladung an einem O-Atom) und gibst die richtige Ursache an: den −I-Effekt des O-Atoms der zweiten OH-Gruppe. |\n\n**Abgleich mit der Musterlösung:** Deine Abgabe deckt sich inhaltlich in allen Punkten mit ihr. Zwei Stellen gehen sogar darüber hinaus: deine Reaktionsgleichung für Stearinsäure mit Carbonat und der Hinweis, dass sich die Stearinsäure in der Sodalösung löst, weil das geladene Stearat-Ion entsteht. Die Musterlösung betont an einer Stelle noch eine Kleinigkeit: Bei ⁻O–CH₂–COOH gibt es keine zweite Grenzstruktur, weil das benachbarte C-Atom nur Einfachbindungen hat. Dein Argument „ohne Mesomerie“ meint genau das.\n\nDamit hast du die Einheit zu Carbonsäuren und ihrer Acidität abgeschlossen. Als Nächstes würde gut anschließen: **„Esterbildung aus Beobachtungen ableiten“**. Dort reagieren Carbonsäuren mit Alkoholen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f",
+      "expectedStateVersion": 45,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "efbb6bfc-7540-5fa6-8e4e-f0a368743c3f",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 28.8,
+    "learner": 23
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Esterbildung aus Beobachtungen ableiten\n\n**Die Ausgangsfrage:** Im Fachraum wird der Inhalt eines warmen Reagenzglases auf Wasser gegossen, und es riecht nach Banane. Im Glas waren nur Ethansäure (riecht nach Essig), der stechend riechende Alkohol 3-Methylbutan-1-ol und ein paar Tropfen Schwefelsäure. Woher kommt der Bananengeruch?\n\n**So findet man es heraus:**\n\n1. **Kontrollen:** In einem Glas fehlt der Alkohol, im anderen die Ethansäure, sonst ist alles gleich. Keines riecht nach Banane. Der Geruch entsteht also nur, wenn Säure *und* Alkohol zusammenkommen. Das spricht für einen neuen Stoff.\n2. **Masse:** Der neue Stoff wird abgetrennt, seine Moleküle wiegen 130 u (mit H ≈ 1 u, C = 12 u, O = 16 u). Ethansäure wiegt 60 u und der Alkohol HO–C₅H₁₁ 88 u, zusammen 148 u. Es fehlen 18 u, genau ein Wassermolekül.\n\nCH₃–COOH + HO–C₅H₁₁ → CH₃–COO–C₅H₁₁ + H₂O\n\n- Das ist eine **Kondensation**: Zwei Moleküle verbinden sich, und ein kleines Molekül (hier Wasser) wird frei.\n- –COO– ist die **Estergruppe**. Ihr C-Atom trägt ein doppelt gebundenes O-Atom. Ein zweites O-Atom verbindet es mit dem Rest des Alkohols. Der Name nennt erst die Säure, dann den Alkoholrest: *Ethansäure-3-methylbutylester*.\n- Die **Schwefelsäure** steht nicht in der Gleichung. Sie beschleunigt die Reaktion und ist am Ende noch da, sie ist also ein **Katalysator**.\n\n**Zwei typische Fallen:**\n- Beide Formeln einfach aneinanderhängen: Dann hätte der Ester drei O-Atome und 148 u, und die Messung widerspricht.\n- Eine Schicht auf dem Wasser allein beweist nichts, denn schon dieser Alkohol löst sich schlecht in Wasser. Erst Kontrollen und Masse zusammen zeigen, was entstanden ist.\n\n---\n\n**Aufgabe: Vier Gläser, ein neuer Geruch**\n\nButansäure, CH₃–CH₂–CH₂–COOH, riecht nach ranziger Butter. Im Fachraum erwärmt man vier Reagenzgläser gleich lange und gießt den Inhalt dann auf Wasser. Butansäure und Ethanol, HO–CH₂–CH₃, mischen sich beide in jedem Verhältnis mit Wasser.\n\n| Glas | Inhalt | Beobachtung (Beispieldaten) |\n| --- | --- | --- |\n| 1 | Butansäure, Ethanol, Schwefelsäure | riecht vor allem nach Ananas, oben schwimmt eine dünne Schicht |\n| 2 | Butansäure, Schwefelsäure | riecht ranzig, keine Schicht |\n| 3 | Ethanol, Schwefelsäure | riecht nach Ethanol, keine Schicht |\n| 4 | Butansäure, Ethanol | riecht ranzig, keine Schicht |\n\nButansäure schäumt mit Natron. Die Schicht aus Glas 1 wird abgetrennt und gereinigt. Sie schäumt nicht mit Natron.\n\n1. Woran erkennst du, dass aus Butansäure und Ethanol zusammen ein neuer Stoff entstanden ist? Nutze die Gerüche, die Schicht und die Natronprobe. Was verrät Glas 4 über die Schwefelsäure?\n2. Stell die Gleichung mit Halbstrukturformeln auf. Prüfe sie, indem du auf beiden Seiten alle Atome zählst.\n3. Ein anderer Ester der Butansäure hat die Summenformel C₇H₁₄O₂. Aus welchem Alkohol ist er entstanden? Es gibt zwei Möglichkeiten. Finde beide.\n\nWenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "70b34ae7-4481-590c-9a02-516464750832",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70b34ae7-4481-590c-9a02-516464750832",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70b34ae7-4481-590c-9a02-516464750832",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70b34ae7-4481-590c-9a02-516464750832",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 27.4,
+    "learner": 2.3
+   }
+  }
+ ]
+}

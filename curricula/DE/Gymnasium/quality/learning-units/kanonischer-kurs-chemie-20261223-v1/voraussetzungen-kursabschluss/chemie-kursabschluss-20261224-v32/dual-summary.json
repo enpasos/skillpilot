@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:abfb9543d672ceb1b012fc159b3395ac1bb54eb73031e067249e92b82f2fde42",
+  "reviewInputFingerprint": "sha256:db89b62d913b21e9ddca0c1128d15ae4f3f75ebfeeef828a4014ea61516fb6ba",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "chemie-kursabschluss-20261224-v32-a",
+      "roundId": "chemie-kursabschluss-20261224-v32-first-pass-a",
+      "independenceGroupId": "chemie-kursabschluss-20261224-v32-independent-a",
+      "runIds": [
+        "chemie-kursabschluss-20261224-v32-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "chemie-kursabschluss-20261224-v32-b",
+      "roundId": "chemie-kursabschluss-20261224-v32-first-pass-b",
+      "independenceGroupId": "chemie-kursabschluss-20261224-v32-independent-b",
+      "runIds": [
+        "chemie-kursabschluss-20261224-v32-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6.3 Astra (gpt-6.3-astra)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "f4f7f028-10db-53f9-bdae-456e0c6d0896",
+      "firstRecordId": "chemie-kursabschluss-20261224-v32-first-pass-a.batch-001-claude-f4f7f028-10db-53f9-bdae-456e0c6d0896",
+      "secondRecordId": "chemie-kursabschluss-20261224-v32-first-pass-b.batch-001-codex-f4f7f028-10db-53f9-bdae-456e0c6d0896",
+      "firstRunId": "chemie-kursabschluss-20261224-v32-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-kursabschluss-20261224-v32-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

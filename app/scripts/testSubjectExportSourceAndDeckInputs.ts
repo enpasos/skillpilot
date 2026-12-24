@@ -65,7 +65,7 @@ try {
     assert(sourceIndex.sourceGoalReferenceCount > new Set(sourceIndex.sources.flatMap((source) => source.sourceGoals.map((goal) => goal.sourceGoalId))).size,
       'real overlapping source versions remain separate records instead of being deduplicated by bare ID')
     const decks = selectCardDeckFiles(landscape, subjectErrors)
-    assert.equal(decks.length, name === 'BIOLOGIE' ? 6 : 8,
+    assert.equal(decks.length, name === 'BIOLOGIE' ? 6 : 14,
       'all actually referenced bilingual reviewed decks are included without renaming their source files')
     const sanitized = JSON.stringify(sanitizeJsonForPackage(landscape, 'canonical-landscape'))
     assert(!sanitized.includes('"vocabularySource":"curricula/'))

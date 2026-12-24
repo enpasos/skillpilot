@@ -10,6 +10,8 @@ Die [Prüfung zu sieben Anschlüssen](math-kurs-anschluesse-20261217-v1/synthesi
 
 In der [Prüfung von acht Zielen der Sekundarstufe I](math-kurs-sek-i-20261217-v1/synthesis-authoring.json) blieb ein Text offen. Die [Folgeprüfung](math-kurs-haeufigkeiten-20261217-v1/synthesis-authoring.json) bestätigt den präzisierten Text. Die relative Häufigkeit eines Ereignisses liefert einen Schätzwert für seine Wahrscheinlichkeit.
 
+Am 24. Dezember 2026 kam eine Prüfung hinzu. Sie gilt den Texten von [sechs Zielen im räumlichen Koordinatensystem](math-kurs-schraegbilder-20261224-v1/synthesis-authoring.json) mit den neu berechneten Zeichnungen. Ihre Anwendungsfälle stehen in der [laufenden Belegdatei der Oberstufe](../../../../goal-evidence/2026-12-23/m9-bilder-20261223-mathematik-v1/current.review.jsonl).
+
 ## Nachweise
 
 Die [Anwendungsfälle](positive-evidence/) berücksichtigen den jeweiligen Lernort. Eine Aufgabe, die den jeweiligen Lernstand prüfen soll, darf keine erst später eingeführte Methode verlangen. Die [Bildprüfung](visual/README.md) behandelt die drei präzisierten Beschreibungen. Der [Lernkartenbericht](recall-and-atomicity/M.current.report.md) nennt die geprüften Sichten, Karten und Ursprünge.

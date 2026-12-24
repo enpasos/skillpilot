@@ -1,0 +1,823 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d9538780-8833-5347-a91e-e6c2477f2474",
+ "label": "how-much-acid-is-in-vinegar",
+ "title": "Wie viel Säure steckt im Essig?",
+ "taskId": "bf18fd07-b41a-5694-8026-1520bd64d1ee",
+ "contentSha256": "sha256:ea0f1fd3c8def00b4cf2be6c895d18e9b9915d3c7744f1b8be02cc02bac8ab54",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 12 the backend offered bf18fd07-b41a-5694-8026-1520bd64d1ee with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "order how-much-acid-is-in-vinegar: goals outside the block became active before its closing task: 7fece532-d052-5633-b24e-ca5595fd76d0"
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c3760f39284f7c78aad8fe08ca532eb5ccedb4c6f5d752870ddd778a396f156a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-653b1bbf",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-much-acid-is-in-vinegar"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten"
+  ],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 3,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-653b1bbf/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:1bc25a9faa63b21470932319a80a244ea9d481f5194bda3572f81d49c11a9523",
+   "sha256": "sha256:4419af64ef4e6a1330522cd5d761b02c868e8947373b228fe217212dd4508956",
+   "bytes": 55876,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 21,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+     "completed": true,
+     "turn": 8,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "7fece532-d052-5633-b24e-ca5595fd76d0"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 2,
+   "stoppedAtGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 3,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bf18fd07-b41a-5694-8026-1520bd64d1ee",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:bfcc69ed545fe9b49b76f97fa8b8bb1f8797b0ea51111f3b3c4f32a9acbb32ea",
+    "rubricRevision": "sha256:52e8e471eea57637b6d5020ea49ca6e9b5b9c27a3cae5d1ba5c528632fedb50f",
+    "fingerprint": "sha256:2f7d3a1d54f9f99969357d93936c0cc2be8473e46dbb829382453e6005ddda35",
+    "passedAt": "2026-12-24T14:05:36.438284Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 12,
+   "taskCoverage": 1,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:bfcc69ed545fe9b49b76f97fa8b8bb1f8797b0ea51111f3b3c4f32a9acbb32ea",
+    "rubricRevision": "sha256:52e8e471eea57637b6d5020ea49ca6e9b5b9c27a3cae5d1ba5c528632fedb50f",
+    "fingerprint": "sha256:2f7d3a1d54f9f99969357d93936c0cc2be8473e46dbb829382453e6005ddda35",
+    "passedAt": "2026-12-24T14:05:36.438284Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7fece532-d052-5633-b24e-ca5595fd76d0",
+   "toTitle": "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 8,
+   "goalId": "7fece532-d052-5633-b24e-ca5595fd76d0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "bf18fd07-b41a-5694-8026-1520bd64d1ee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "7fece532-d052-5633-b24e-ca5595fd76d0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "interrupted",
+   "startedAt": "2026-12-24T13:48:55.259Z",
+   "endedAt": "2026-12-24T13:49:12.549Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:00:44.839Z",
+   "endedAt": "2026-12-24T14:01:50.656Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 3,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T14:01:51.438Z",
+   "endedAt": "2026-12-24T14:05:49.424Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "02634fdd-c8ba-591a-b240-77129b1bebb8": "Konzentrationen durch Säure-Base-Titration bestimmen",
+  "bf18fd07-b41a-5694-8026-1520bd64d1ee": "Wie sauer ist der Saft?",
+  "7fece532-d052-5633-b24e-ca5595fd76d0": "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 1.62,
+  "learnerUsd": 0.2817,
+  "totalUsd": 1.9017
+ },
+ "startedAt": "2026-12-24T13:48:55.259Z",
+ "finishedAt": "2026-12-24T14:05:49.424Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konzentrationen durch Säure-Base-Titration bestimmen\n\nSchön, dass du weitermachst! Dieses Ziel war schon aktiv. Was wir vorher besprochen haben, kann ich nicht sehen. Deshalb kurz vorweg: **Was hast du hier schon geschafft?** Hast du z. B. schon eine Titration geplant, einen Indikator begründet oder eine Konzentration ausgerechnet?\n\nHier nochmal die Leitfrage: Auf einer Essigflasche steht „5 % Säure“, also 5 g Essigsäure in 100 mL. Stimmt das? Die Essigsäure kannst du nicht herausholen und wiegen. Du kannst aber zählen, wie viele Hydroxid-Ionen nötig sind, um ihr die Protonen abzunehmen:\n\n$$\\mathrm{CH_3COOH + OH^- \\rightarrow CH_3COO^- + H_2O}$$\n\nPro Säuremolekül wird genau ein Hydroxid-Ion verbraucht. Kennst du die eine Stoffmenge, kennst du auch die andere. Das ist die Idee der Titration.\n\n**Zum Einstieg eine Frage an dich:** Du titrierst Essigsäure mit Natronlauge. Welchen Indikator nimmst du, **Phenolphthalein** (Umschlag bei pH 8,2–10) oder **Methylorange** (Umschlag um pH 4)? Begründe kurz, welchen pH-Wert die Lösung am Äquivalenzpunkt hat und warum.\n\nWenn du unsicher bist, sag einfach Bescheid. Dann erkläre ich dir den Ablauf an einem konkreten Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 2,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konzentrationen durch Säure-Base-Titration bestimmen\n\nEs geht um die Frage **„Wie viel Säure steckt im Essig?“** Auf der Flasche steht „5 % Säure“, also 5 g Essigsäure in 100 mL. Stimmt das? Die Essigsäure kannst du nicht herausholen und wiegen. Du kannst aber **zählen**, wie viele Basenteilchen nötig sind, um ihr die Protonen abzunehmen.\n\n**Die Idee in Kürze:**\n- **Reaktion:** CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O. Das Verhältnis ist **1 : 1**, ein Säuremolekül braucht also genau ein Hydroxid-Ion.\n- **Rechnung:** n(Base) = c(Maßlösung) · V(Verbrauch), daraus folgt n(Säure). Dann gilt c(Säure) = n / V(Probe).\n- **Ende der Titration:** Wenn alle Essigsäure reagiert hat, liegt Acetat vor. Acetat ist eine schwache Base, die Lösung ist am Ende also **leicht basisch** (pH etwas über 7). Der Indikator muss genau dort umschlagen.\n- **Saubere Durchführung:** zuerst ein Vorversuch, danach mehrere Durchgänge, bis die Werte dicht beieinander liegen.\n\nMit Brønsted und der Stoffmenge kennst du dich schon aus. Darauf baut alles auf.\n\n---\n\n**Aufgabe: Stimmt die Angabe auf der Essigflasche?**\n\nTitriere hellen Haushaltsessig (5 % Säure, keine Essigessenz) mit einer Natron-Lösung, c = 0,50 mol/L. Du hast sie noch vom letzten Baustein, oder du löst 21 g Natron in Wasser und füllst auf 500 mL auf. Eine Küchenwaage ersetzt die Bürette, 1 g Lösung sind hier ungefähr 1 mL. Als Indikator dient Rotkohlsaft.\n\nHydrogencarbonat nimmt der Säure ein Proton ab, dabei entsteht CO₂:\nCH₃COOH + HCO₃⁻ → CH₃COO⁻ + H₂O + CO₂\nBleibt das Gas gelöst, hält es die Lösung sauer und verschiebt den Umschlag. Darum lässt du sie leise sieden.\n\nWiege 20 g Essig in einen kleinen Topf und stell einen Becher mit Natron-Lösung auf die Waage. Gib daraus langsam 28 g zum Essig, es schäumt stark. Erhitze, bis es leise siedet, und gib etwas Rotkohlsaft dazu. Ab jetzt kommt jedes Mal nur noch etwa 1 g Lösung dazu. Rühre, warte eine halbe Minute und setz einen Tropfen auf einen weißen Teller. Sobald er nicht mehr violett, sondern blau bis blaugrün ist, bist du fertig. Der Massenverlust des Bechers ist dein Verbrauch. Mach mindestens zwei Durchgänge und schreib alles auf, denn du brauchst dein Protokoll noch. ⚠️ Vorsicht, Topf und Lösung sind heiß.\n\n1. Berechne aus deinen Werten die Konzentration des Essigs und vergleiche sie mit der Angabe auf der Flasche. Rechne mit M = 60 g/mol.\n2. Warum ist Blau und nicht Violett das richtige Ende?\n\n*Falls du gerade nicht experimentieren kannst, nimm diese Werte:* 20 g Essig, Verbrauch 38 g im Vorversuch, dann 33 g und 34 g.\n\nSchreib mir dein Protokoll oder deine Rechnung. Nenn dabei auch, wo du die größte Unsicherheit siehst. Wenn du vorher eine Frage hast oder irgendwo hängst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Protokoll** (20 g Essig, Natron-Lösung 0,50 mol/L, selbst angesetzt mit 21 g auf 500 mL)\n\n| Durchgang | Becher vorher | Becher nachher | Verbrauch |\n|---|---|---|---|\n| Vorversuch | 312 g | 276 g | 36 g |\n| 1 | 276 g | 242 g | 34 g |\n| 2 | 242 g | 209 g | 33 g |\n\n**Was schiefging:** Im Vorversuch ist mir beim ersten Zugießen der Schaum fast über den Rand gelaufen, und ein paar Spritzer gingen daneben. Außerdem war ich unsicher, ab wann es wirklich blau ist, und habe wahrscheinlich übertitriert. Deshalb lasse ich den Vorversuch weg. Bei 1 und 2 habe ich langsamer gegossen und einen größeren Topf genommen.\n\n**1. Rechnung**\n- Mittelwert: (34 g + 33 g) / 2 = 33,5 g ≈ 33,5 mL\n- n(Natron) = 0,50 mol/L · 0,0335 L = 0,01675 mol\n- Verhältnis 1 : 1, also n(Essigsäure) = 0,01675 mol\n- c(Essigsäure) = 0,01675 mol / 0,020 L ≈ 0,84 mol/L (mit 20 g Essig ≈ 20 mL)\n- m = 0,01675 mol · 60 g/mol ≈ 1,0 g in 20 mL, also etwa 5,0 g pro 100 mL\n\nProbe: 5 g/100 mL wären 0,83 mol/L. Das passt, die Angabe auf der Flasche stimmt.\n\n**2. Warum Blau?**\nWenn die ganze Essigsäure reagiert hat, sind Acetat-Ionen in der Lösung. Das ist eine schwache Base (CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻), also ist der pH am Äquivalenzpunkt über 7. Violett zeigt Rotkohl ungefähr im neutralen Bereich. Da wäre noch ein kleiner Rest Essigsäure übrig, und ich würde zu früh aufhören.\n\n**Größte Unsicherheit:** der Endpunkt. Ich gebe in 1-g-Schritten zu und beurteile die Farbe nach Augenmaß. 1 g von 33,5 g sind etwa 3 %, also könnte der Essig auch 4,85 bis 5,15 % haben. Dazu kommen kleinere Fehler durch die Annahme 1 g = 1 mL und durch das Abwiegen des Natrons.",
+   "coach": [
+    "Starke Arbeit. **Diese Aufgabe** hast du sauber gelöst:\n\n- **Protokoll:** Das Protokoll ist vollständig, und den Vorversuch hast du nachvollziehbar weggelassen. Spritzer und Übertitrieren sind genau die richtigen Gründe dafür.\n- **Rechnung:** Die Rechnung stimmt: 0,01675 mol, ≈ 0,84 mol/L, ≈ 5,0 g pro 100 mL. Dass du mit 5 g/100 mL ≙ 0,83 mol/L gegengeprüft hast, ist eine gute Gewohnheit.\n- **Endpunkt:** Der Endpunkt ist fachlich richtig begründet: Acetat ist eine schwache Base, deshalb liegt der pH über 7. Bei Violett wäre noch Säure übrig.\n- **Unsicherheit:** Die Schätzung ist realistisch, ±1 g von 33,5 g sind etwa 3 %.\n\nFür **dieses Lernziel** fehlen noch zwei Dinge, die du bisher nicht selbst zeigen musstest. Die Planung war dir vorgegeben (Konzentration der Maßlösung, Probenmenge, Indikator). Und bisher hattest du nur Säuren, die **ein** Proton abgeben. Beides steckt in dieser Aufgabe:\n\n---\n\n**Aufgabe: Wie konzentriert ist die Schwefelsäure?**\n\nIm Labor steht eine Flasche verdünnte Schwefelsäure, H₂SO₄. Das Etikett ist verblasst, man kann nur noch „ca. 0,5 mol/L“ lesen. Dir stehen zur Verfügung: Natronlauge mit c = 0,100 mol/L, eine 25-mL-Bürette, Vollpipetten (10,0 mL und 20,0 mL), ein 100-mL-Messkolben und drei Indikatoren:\n\n| Indikator | Umschlagbereich |\n|---|---|\n| Methylorange | pH 3,1 – 4,4 |\n| Bromthymolblau | pH 6,0 – 7,6 |\n| Phenolphthalein | pH 8,2 – 10 |\n\n**a) Plan:** Stell die Reaktionsgleichung für die vollständige Neutralisation auf. Schätze ab, wie viel Lauge du für eine unverdünnte 20-mL-Probe bräuchtest. Plane dann, wie du die Probe vorbereitest (Verdünnung, Pipette), damit der Verbrauch gut in die Bürette passt. Begründe deine Zahlen.\n\n**b) Indikator:** Welchen der drei Indikatoren wählst du, und warum? Denk daran, welche Teilchen am Äquivalenzpunkt in der Lösung sind.\n\n**c) Auswertung:** Unabhängig von deinem Plan hat jemand 10,0 mL der Säure auf 100 mL verdünnt und davon jeweils 20,0 mL titriert. Die Messwerte: Vorversuch 20,3 mL, dann 19,4 mL und 19,6 mL. Berechne die Konzentration der Schwefelsäure in der Flasche. Stimmt „ca. 0,5 mol/L“?\n\nLeg los, wann du willst. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.7,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! Dein Lernziel zur Titration bleibt offen. Beim nächsten Mal machst du einfach mit einer Aufgabe weiter, in der du selbst eine Titration planst und eine Säure auswertest, die zwei Protonen abgibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 3,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konzentrationen durch Säure-Base-Titration bestimmen\n\nEs geht um die Frage aus dem Abschnitt „Wie viel Säure steckt im Essig?“: Auf der Flasche steht „5 % Säure“, also 5 g Essigsäure in 100 mL. Stimmt das? Die Essigsäure kannst du nicht herausholen und wiegen. Du kannst aber zählen, wie viele Hydroxid-Ionen nötig sind, um ihr die Protonen abzunehmen:\n\n$$\\mathrm{CH_3COOH + OH^- \\rightarrow CH_3COO^- + H_2O}$$\n\nEin Säuremolekül braucht genau ein Hydroxid-Ion. Wenn du also die zugegebene Lauge zählst, kennst du auch die Menge der Säure. Das ist die Idee der Titration.\n\nDas Thema war vielleicht schon einmal dran. Frühere Gespräche kann ich nicht sehen. Deshalb eine kurze Frage zum Einstieg:\n\n**Was hast du hier schon gemacht?** Zum Beispiel einen Versuch geplant, einen Indikator ausgewählt oder aus dem Laugenverbrauch die Konzentration berechnet. Wenn du neu einsteigst oder es lieber noch einmal von vorn hören willst, sag Bescheid. Dann erkläre ich dir den Ablauf Schritt für Schritt an einem Beispiel, von der Planung bis zur Rechnung."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe Titration in der Schule schon mal kurz gesehen, aber selbst noch keine durchgerechnet. Erklär mir bitte den Ablauf noch einmal von vorn an einem Beispiel, von der Planung bis zur Rechnung.",
+   "coach": [
+    "Gern. Wir gehen den Ablauf einmal vollständig am Essig durch.\n\n## 1. Die Idee: zählen statt wiegen\n\n$$\\mathrm{CH_3COOH + OH^- \\rightarrow CH_3COO^- + H_2O}$$\n\nPro Säuremolekül wird **genau ein** Hydroxid-Ion verbraucht (Verhältnis 1 : 1). Du gibst Natronlauge mit bekannter Konzentration zu, bis alle Säure umgesetzt ist. Die verbrauchte Laugenmenge sagt dir dann, wie viel Säure in der Probe war.\n\nGesucht ist die Konzentration $c = \\frac{n}{V}$, also die Stoffmenge pro Liter Lösung.\n\n## 2. Planung: passt die Menge?\n\n- **Maßlösung:** Natronlauge, $c = 0{,}100\\,\\mathrm{mol/L}$\n- **Bürette:** fasst $25\\,\\mathrm{mL}$\n- **Erwartung aus dem Etikett:** $5\\,\\mathrm{g}$ Essigsäure mit $M = 60\\,\\mathrm{g/mol}$ ergeben\n  $n = \\frac{5\\,\\mathrm{g}}{60\\,\\mathrm{g/mol}} \\approx 0{,}083\\,\\mathrm{mol}$ in $0{,}100\\,\\mathrm{L}$, also $\\approx 0{,}83\\,\\mathrm{mol/L}$.\n\nFür eine Probe von $20\\,\\mathrm{mL}$ unverdünntem Essig bräuchtest du über $160\\,\\mathrm{mL}$ Lauge. Das ist viel mehr, als die Bürette fasst. Deshalb **verdünnst du den Essig auf ein Zehntel**. Dann erwartest du knapp $17\\,\\mathrm{mL}$ Verbrauch, und das passt gut.\n\n👉 Die Planung soll also vor allem klären, ob der erwartete Verbrauch in die Bürette passt.\n\n## 3. Indikator: Woran erkennst du das Ende?\n\nAm Ende ist aus der ganzen Essigsäure **Acetat** geworden. Acetat-Ionen nehmen einigen Wassermolekülen ein Proton ab. Dadurch ist die Lösung am Äquivalenzpunkt **schwach basisch** (pH etwas über 7).\n\n- **Phenolphthalein** schlägt bei pH 8,2–10 von farblos nach rosa um. Das passt.\n- **Methylorange** schlägt schon bei etwa pH 4 um. Damit würdest du **zu früh** aufhören.\n\n👉 Wähle den Indikator so, dass er im pH-Bereich des Äquivalenzpunkts umschlägt.\n\n## 4. Durchführung\n\n1. Setz eine Schutzbrille auf, denn Natronlauge ist ätzend.\n2. Spül die Bürette mit etwas Maßlösung aus und füll sie ohne Luftblasen.\n3. Miss mit der Pipette **20,0 mL** verdünnten Essig ab und gib einige Tropfen Indikator dazu.\n4. Tropf Lauge zu. Zum Ende hin gibst du sie **ganz langsam** zu und schwenkst dabei.\n5. Sobald das erste blasse Rosa bestehen bleibt, liest du ab: in Augenhöhe, am unteren Rand der gewölbten Flüssigkeitsoberfläche.\n6. Der erste Durchgang ist ein **Vorversuch**. Danach wiederholst du, bis die Werte dicht beieinanderliegen, z. B. bei **16,7 mL**.\n\n## 5. Rechnung\n\n**a) Stoffmenge der Lauge:**\n$$n(\\mathrm{OH^-}) = 0{,}100\\,\\tfrac{\\mathrm{mol}}{\\mathrm{L}} \\cdot 0{,}0167\\,\\mathrm{L} = 0{,}00167\\,\\mathrm{mol}$$\n\n**b) Verhältnis 1 : 1:** In der Probe waren also $0{,}00167\\,\\mathrm{mol}$ Essigsäure.\n\n**c) Konzentration in der verdünnten Probe:**\n$$c = \\frac{0{,}00167\\,\\mathrm{mol}}{0{,}0200\\,\\mathrm{L}} = 0{,}0835\\,\\mathrm{mol/L}$$\n\n**d) Verdünnung zurückrechnen (× 10):** $0{,}835\\,\\mathrm{mol/L}$ im unverdünnten Essig.\n\n**e) Umrechnen in Gramm:** $0{,}835\\,\\mathrm{mol/L} \\cdot 60\\,\\mathrm{g/mol} \\approx 50\\,\\mathrm{g/L}$, also **5 g in 100 mL**. Die Angabe auf der Flasche stimmt.\n\n**Sonderfall:** Eine Säure, die **zwei** Protonen abgibt (z. B. Schwefelsäure), braucht doppelt so viele Hydroxid-Ionen. Dann teilst du $n(\\mathrm{OH^-})$ durch 2, um die Stoffmenge der Säure zu bekommen.\n\n---\n\n**Jetzt bist du dran, zum Aufwärmen.** Angenommen, du titrierst **10,0 mL** einer unbekannten Salzsäure (HCl, gibt ein Proton ab) mit Natronlauge, $c = 0{,}100\\,\\mathrm{mol/L}$. Deine Werte nach dem Vorversuch sind **12,4 mL** und **12,6 mL**.\n\n1. Welche Konzentration hat die Salzsäure?\n2. Was würde sich an der Rechnung ändern, wenn die Probe stattdessen Schwefelsäure ($\\mathrm{H_2SO_4}$) mit demselben Verbrauch wäre?\n\nSchreib deinen Rechenweg dazu. Wenn etwas an der Erklärung unklar ist, frag gern vorher nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mittelwert aus den beiden Werten: (12,4 mL + 12,6 mL) / 2 = 12,5 mL = 0,0125 L\n\n**1. Salzsäure**\n- n(OH⁻) = 0,100 mol/L · 0,0125 L = 0,00125 mol\n- HCl + OH⁻ → Cl⁻ + H₂O, also 1 : 1. Damit ist n(HCl) = 0,00125 mol.\n- c(HCl) = 0,00125 mol / 0,0100 L = **0,125 mol/L**\n\nProbe: Ich habe etwas mehr Lauge gebraucht (12,5 mL), als ich Säure hatte (10 mL), also muss die Säure etwas konzentrierter sein als die Lauge. Das passt.\n\n**2. Schwefelsäure**\nH₂SO₄ + 2 OH⁻ → SO₄²⁻ + 2 H₂O, also 1 : 2.\nDer Laugenverbrauch bleibt gleich, aber ich muss n(OH⁻) durch 2 teilen: n(H₂SO₄) = 0,000625 mol.\nc(H₂SO₄) = 0,000625 mol / 0,0100 L = **0,0625 mol/L**, also halb so groß wie bei HCl.",
+   "coach": [
+    "Diese Aufgabe hast du komplett richtig gelöst. 👍\n\n- **Mittelwert** aus den beiden Messwerten gebildet: genau so macht man es.\n- **Rechenweg** sauber: zuerst $n(\\mathrm{OH^-})$, dann über das Stoffmengenverhältnis $n$(Säure), dann $c = n/V$, mit Einheiten.\n- **Plausibilitätsprobe:** Deine Überlegung „mehr Lauge als Säurevolumen, also ist die Säure konzentrierter als die Lauge“ ist ein starker Kontrollgedanke. Gilt allerdings nur bei 1 : 1.\n- **Schwefelsäure:** Gleichung mit 2 OH⁻ aufgestellt, durch 2 geteilt, Ergebnis 0,0625 mol/L. Korrekt.\n\nDamit sitzen die **Rechnung** und der **Fall mit zwei Protonen**. Für das ganze Lernziel fehlt noch, dass du selbst **begründest, wann die Titration zu Ende ist**, und die **größte Unsicherheit** bei einem echten Versuch erkennst. Darum geht es in der nächsten Aufgabe. Es ist die Übungsaufgabe zu diesem Lernziel.\n\n---\n\n### Stimmt die Angabe auf der Essigflasche?\n\nTitriere hellen Haushaltsessig ($5\\,\\%$ Säure, keine Essigessenz) mit einer Natron-Lösung, $c = 0{,}50\\,\\mathrm{mol/L}$. Du hast sie noch vom letzten Baustein oder löst $21\\,\\mathrm{g}$ Natron in Wasser und füllst auf $500\\,\\mathrm{mL}$ auf. Eine Küchenwaage ersetzt die Bürette, $1\\,\\mathrm{g}$ Lösung sind hier ungefähr $1\\,\\mathrm{mL}$. Der Indikator ist Rotkohlsaft.\n\nHydrogencarbonat nimmt der Säure ein Proton ab, dabei entsteht $\\mathrm{CO_2}$:\n$$\\mathrm{CH_3COOH + HCO_3^- \\rightarrow CH_3COO^- + H_2O + CO_2}$$\nBleibt das Gas gelöst, hält es die Lösung sauer und verschiebt den Umschlag. Darum lässt du sie leise sieden.\n\nWiege $20\\,\\mathrm{g}$ Essig in einen kleinen Topf und stell einen Becher mit Natron-Lösung auf die Waage. Gib daraus langsam $28\\,\\mathrm{g}$ zum Essig, es schäumt stark. Erhitze, bis es leise siedet, und gib etwas Rotkohlsaft dazu. Ab jetzt kommt jedes Mal nur noch etwa $1\\,\\mathrm{g}$ Lösung dazu. Rühre, warte eine halbe Minute und setz einen Tropfen auf einen weißen Teller. Sobald er nicht mehr violett, sondern blau bis blaugrün ist, bist du fertig. Der Massenverlust des Bechers ist dein Verbrauch. Mach mindestens zwei Durchgänge und schreib alles auf, denn du brauchst dein Protokoll noch. Vorsicht, Topf und Lösung sind heiß.\n\n**Berechne aus deinen Werten die Konzentration des Essigs und vergleiche mit der Flasche.** Rechne mit $M = 60\\,\\mathrm{g/mol}$. **Warum ist Blau und nicht Violett das richtige Ende?**\n\n*Falls du gerade nicht experimentieren kannst, nimm diese Werte:* $20\\,\\mathrm{g}$ Essig, Verbrauch $38\\,\\mathrm{g}$ im Vorversuch, dann $33\\,\\mathrm{g}$ und $34\\,\\mathrm{g}$.\n\n---\n\nNenn bitte auch, was du für die **größte Unsicherheit** bei diesem Küchenversuch hältst. Du kannst die Aufgabe mit eigenen Messwerten oder mit den angegebenen Werten lösen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 3,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe den Versuch zu Hause in der Küche gemacht. Die Natron-Lösung habe ich frisch angesetzt (21 g auf 500 mL).\n\n**Protokoll** (jeweils 20 g Essig, erst 28 g Lösung, dann in Schritten von etwa 1 g)\n\n| Durchgang | Verbrauch | Bemerkung |\n|---|---|---|\n| Vorversuch | 37 g | Ich habe die 28 g zu schnell reingekippt, es ist übergeschäumt und etwas ging daneben. Am Ende war es schon deutlich blaugrün. Den Wert nehme ich nicht. |\n| 1 | 34 g | blau |\n| 2 | 33 g | blau; beim vorletzten Tropfen war ich unsicher, ob er noch violett oder schon blau ist |\n\n**Rechnung**\n- Mittelwert: (34 g + 33 g) / 2 = 33,5 g ≈ 33,5 mL = 0,0335 L\n- n(HCO₃⁻) = 0,50 mol/L · 0,0335 L = 0,01675 mol\n- Verhältnis 1 : 1, also n(Essigsäure) = 0,01675 mol\n- c = 0,01675 mol / 0,020 L ≈ **0,84 mol/L** (20 g Essig habe ich als 20 mL genommen)\n- 0,84 mol/L · 60 g/mol ≈ 50 g/L, also **etwa 5,0 g pro 100 mL**\n\nDas passt zur Angabe „5 %“ auf der Flasche.\n\n**Warum Blau und nicht Violett?**\nAm Äquivalenzpunkt ist die ganze Essigsäure zu Acetat geworden. Acetat ist eine schwache Base und nimmt Wasser Protonen ab (CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻). Deshalb ist die Lösung dort schwach basisch. Rotkohlsaft ist ungefähr im Neutralen violett und wird erst im leicht Basischen blau. Wenn ich bei Violett aufhöre, wäre ich wahrscheinlich zu früh dran und hätte zu wenig Säure berechnet.\n\n**Größte Unsicherheit**\nIch denke, das ist das Erkennen des Endpunkts, weil der Farbwechsel fließend ist und ich nur in 1-g-Schritten zugegeben habe. 1 g von 33,5 g sind etwa 3 %, also ungefähr ±0,15 g Säure pro 100 mL. Die Waage, die nur ganze Gramm anzeigt, kommt noch dazu. Ob der Essig 4,9 % oder 5,1 % hat, kann ich damit also nicht unterscheiden.",
+   "coach": [
+    "Ein sehr starkes Protokoll. Diese Aufgabe hast du vollständig und richtig gelöst.\n\n- **Fachgerecht durchgeführt:** Den übergeschäumten Vorversuch begründet zu verwerfen, war genau richtig. Zwei Durchgänge, die nur 1 g auseinanderliegen, sind eine gute Übereinstimmung.\n- **Rechnung:** Mittelwert, 1 : 1 über die Reaktionsgleichung, $c \\approx 0{,}84\\,\\mathrm{mol/L}$, umgerechnet auf $\\approx 5{,}0\\,\\mathrm{g}$ pro 100 mL. Alles korrekt, auch die Annahme 20 g ≈ 20 mL hast du offen benannt.\n- **Endpunkt:** Deine Begründung über Acetat als schwache Base mit Gleichung ist fachlich sauber. Die Folge „zu früh aufhören, also zu wenig Säure berechnet“ hast du richtig abgeleitet.\n- **Unsicherheit:** Endpunkt plus 1-g-Schritte, grob abgeschätzt auf etwa 3 %, mit einer ehrlichen Schlussfolgerung. Sehr gut.\n\nDamit sind Durchführung, Auswertung, Indikatorbegründung und der Fall mit zwei Protonen gezeigt. Für das ganze Lernziel fehlt nur noch ein Teil: **den Versuch selbst planen.** Bisher waren die Mengen immer vorgegeben. Darum eine kurze letzte Aufgabe:\n\n---\n\n### Planungsaufgabe: Essigessenz\n\nDu willst den Gehalt von **Essigessenz** prüfen. Auf dem Etikett steht „25 % Säure“, also 25 g Essigsäure in 100 mL ($M = 60\\,\\mathrm{g/mol}$).\n\nIm Labor hast du:\n- Natronlauge, $c = 0{,}100\\,\\mathrm{mol/L}$\n- eine Bürette, die **25 mL** fasst\n- eine Vollpipette für **10,0 mL** Probe\n- Messkolben mit 100 mL, 250 mL und 500 mL\n- die Indikatoren **Methylorange** (Umschlag um pH 3–4,5), **Bromthymolblau** (pH 6–7,6) und **Phenolphthalein** (pH 8,2–10)\n\n1. Welchen Verbrauch erwartest du, wenn du 10,0 mL **unverdünnte** Essigessenz titrierst? Ist das machbar?\n2. Wie verdünnst du die Essigessenz mit den vorhandenen Geräten, damit der erwartete Verbrauch gut in die Bürette passt? Rechne den erwarteten Verbrauch aus.\n3. Welchen der drei Indikatoren wählst du, und warum nicht die anderen beiden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 3,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Unverdünnte Essenz**\n- 25 g in 100 mL sind 250 g/L. c = 250 g/L : 60 g/mol ≈ 4,17 mol/L.\n- n in 10,0 mL = 4,17 mol/L · 0,0100 L = 0,0417 mol\n- Wegen 1 : 1 ist n(NaOH) = 0,0417 mol, also V = 0,0417 mol : 0,100 mol/L = 0,417 L ≈ **417 mL**.\n\nDas ist nicht sinnvoll machbar, weil die Bürette nur 25 mL fasst. Ich müsste sie etwa 17-mal füllen.\n\n**2. Verdünnen**\nMit der Vollpipette gebe ich 10,0 mL Essenz in den **250-mL-Messkolben**, fülle mit Wasser bis zur Marke auf und schüttle gut durch. Das ist eine Verdünnung um den Faktor 25. Davon pipettiere ich wieder 10,0 mL zum Titrieren (mit gespülter Pipette).\n\n- c = 4,17 mol/L : 25 ≈ 0,167 mol/L\n- n = 0,167 mol/L · 0,0100 L = 0,00167 mol\n- V(NaOH) = 0,00167 mol : 0,100 mol/L ≈ **16,7 mL**\n\nDas passt gut in die Bürette, auch wenn die Essenz etwas mehr als 25 % enthält.\n\nDie anderen Kolben passen schlechter: Bei 100 mL (Faktor 10) bräuchte ich 41,7 mL, das ist zu viel. Bei 500 mL (Faktor 50) wären es nur 8,3 mL, dann fällt derselbe Ablesefehler prozentual doppelt so stark ins Gewicht.\n\n**3. Indikator: Phenolphthalein**\nAm Äquivalenzpunkt liegt Acetat vor, eine schwache Base. Die Lösung ist deshalb schwach basisch, und der Umschlag bei pH 8,2–10 passt dazu.\n- **Methylorange** (pH 3–4,5) schlägt viel zu früh um, da ist noch ein großer Teil der Essigsäure nicht umgesetzt. Ich würde deutlich zu wenig Säure berechnen.\n- **Bromthymolblau** (pH 6–7,6) liegt viel näher dran, ist aber auch schon vor dem Äquivalenzpunkt umgeschlagen. Der Fehler wäre kleiner, der Gehalt käme aber trotzdem etwas zu niedrig heraus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut. Damit ist das Lernziel komplett.\n\n**Was diese Planung zeigt:**\n- **Erwarteter Verbrauch:** von der Etikettangabe über $c \\approx 4{,}17\\,\\mathrm{mol/L}$ auf rund 417 mL. Damit hast du richtig erkannt, dass das so nicht geht.\n- **Verdünnung:** Der 250-mL-Kolben (Faktor 25) ergibt einen erwarteten Verbrauch von etwa 16,7 mL. Du hast außerdem begründet, warum 100 mL zu wenig und 500 mL ungünstig sind, weil dann der Ablesefehler relativ größer wird. Auch an den Spielraum für eine etwas stärkere Essenz hast du gedacht. Das ist echte Versuchsplanung.\n- **Indikator:** Phenolphthalein hast du mit dem schwach basischen Äquivalenzpunkt begründet. Dass Bromthymolblau den Fehler zwar verkleinert, aber nicht beseitigt, ist eine feine und richtige Unterscheidung.\n\nInsgesamt hast du alle Teile selbstständig gezeigt: einen Versuch mit passender Maßlösung und Verdünnung planen, den Indikator begründen, fachgerecht durchführen und protokollieren, aus Verbrauch, Konzentration und Reaktionsgleichung rechnen, auch für den Fall mit zwei Protonen, und die Unsicherheit einschätzen.\n\n✅ **Nach meiner Einschätzung beherrschst du das Lernziel „Konzentrationen durch Säure-Base-Titration bestimmen“. Es ist gespeichert.**\n\nAls Nächstes kommt die praktische Prüfung **„Eine Säure-Base-Titration praktisch planen, durchführen und auswerten“**. Sollen wir weitermachen, oder hast du vorher noch Fragen zur Titration?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fece532-d052-5633-b24e-ca5595fd76d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "7fece532-d052-5633-b24e-ca5595fd76d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie sauer ist der Saft?\n\nDas ist wieder eine **Prüfung**, die wie ein schriftlicher Test funktioniert. Hier sind alle Teile auf einmal. Du bearbeitest sie allein und gibst einmal komplett ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Für Teil C ist **kein Fachraum** nötig, du kannst eine Titration verwenden, die du selbst durchgeführt hast. Maximal gibt es **20 Punkte**.\n\n---\n\nEin Labor prüft hellen Traubensaft. Seine Säure wird als Weinsäure angegeben, $\\mathrm{C_4H_6O_6}$ mit $M = 150\\,\\mathrm{g/mol}$. Jedes Molekül gibt zwei Protonen ab:\n\n$$\\mathrm{C_4H_6O_6 + 2\\,OH^- \\rightarrow C_4H_4O_6^{2-} + 2\\,H_2O}$$\n\nErwartet werden $5$ bis $8\\,\\mathrm{g}$ in einem Liter. Bereit stehen eine Pipette für $20{,}0\\,\\mathrm{mL}$, eine Bürette mit $25\\,\\mathrm{mL}$, Natronlauge mit $0{,}100\\,\\mathrm{mol/L}$ und mit $1{,}00\\,\\mathrm{mol/L}$ sowie zwei Indikatoren. Methylorange schlägt zwischen pH $3{,}1$ und $4{,}4$ um, Phenolphthalein zwischen $8{,}2$ und $10{,}0$.\n\n**A · Vom Plan zum Gehalt.**\nWelche Natronlauge und welchen Indikator nimmst du für $20{,}0\\,\\mathrm{mL}$ Saft? Begründe beide Entscheidungen. Beschreib, worauf du beim Titrieren achtest.\n\nDas Protokoll nennt $17{,}4\\,\\mathrm{mL}$ im Vorversuch, danach $16{,}0\\,\\mathrm{mL}$, $15{,}9\\,\\mathrm{mL}$ und $16{,}1\\,\\mathrm{mL}$ Natronlauge mit $0{,}100\\,\\mathrm{mol/L}$. Berechne den Gehalt an Weinsäure in Gramm je Liter. Sag, welche Werte du dafür verwendest und warum.\n\nEin Hersteller verlangt mindestens $7{,}5\\,\\mathrm{g/L}$. Welchen Verbrauch muss ein Saft bei diesem Verfahren mindestens haben? Zeig deinen Rechenweg.\n\n**B · Zwei Einwände.**\nBen sagt: „Vor dem Titrieren kamen noch $50\\,\\mathrm{mL}$ Wasser in den Kolben. Der Saft war also verdünnt, das muss ich am Ende zurückrechnen. Und neutral heißt pH $7$. Ich höre deshalb auf, wenn ein Messgerät pH $7$ zeigt.“ Prüfe beide Aussagen. Wie würde sich jeder der beiden Schritte auf sein Ergebnis auswirken?\n\n**C · Deine eigene Titration.**\nLeg das Protokoll einer Titration mit mindestens zwei Durchgängen vor, die du selbst durchgeführt hast, zum Beispiel die mit Essig und Natron-Lösung. Nenne Probe, Maßlösung, Indikator, alle Verbräuche und die Farbe am Ende. Berechne daraus die Konzentration deiner Probe. Was macht dein Ergebnis am stärksten unsicher, und wie könntest du es verbessern?\n\n---\n\nWenn du fertig bist, schick mir alle Teile A, B und C zusammen als eine Abgabe. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bf18fd07-b41a-5694-8026-1520bd64d1ee",
+      "expectedStateVersion": 9,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf18fd07-b41a-5694-8026-1520bd64d1ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf18fd07-b41a-5694-8026-1520bd64d1ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A · Vom Plan zum Gehalt\n\n**Lauge: 0,100 mol/L**\n\nErwartet werden 5 bis 8 g/L Weinsäure.\n- c = 5/150 bis 8/150 = 0,0333 bis 0,0533 mol/L\n- n(Säure) in 20,0 mL: 0,00067 bis 0,00107 mol\n- n(OH⁻) ist doppelt so groß: 0,00133 bis 0,00213 mol\n- V mit 0,100 mol/L: **13,3 bis 21,3 mL**. Das passt in die 25-mL-Bürette.\n\nMit 1,00 mol/L wären es nur 1,3 bis 2,1 mL. Dann würde schon ein kleiner Ablesefehler sehr stark ins Gewicht fallen.\n\n**Indikator: Phenolphthalein**\n\nAm Äquivalenzpunkt liegen Tartrat-Ionen vor. Sie sind eine schwache Base, die Lösung ist also schwach basisch. Methylorange (pH 3,1 bis 4,4) würde viel zu früh umschlagen. Bei hellem Saft erkennt man das Rosa auch gut.\n\n**Beim Titrieren achte ich auf:**\n- Schutzbrille tragen\n- Bürette mit Lauge vorspülen, Pipette mit Saft\n- keine Luftblase in der Bürettenspitze\n- beim Zugeben schwenken, gegen Ende nur tropfenweise\n- aufhören, wenn das blasse Rosa etwa 30 s bleibt\n- Meniskus in Augenhöhe ablesen\n- erst ein Vorversuch, dann mehrere genaue Durchgänge\n\n**Gehalt**\n\nDen Vorversuch (17,4 mL) lasse ich weg. Er dient nur zur Orientierung, und der Endpunkt ist dort wahrscheinlich überschritten worden. Die anderen drei Werte liegen nur 0,2 mL auseinander.\n- Mittelwert: (16,0 + 15,9 + 16,1) / 3 = 16,0 mL\n- n(OH⁻) = 0,100 mol/L · 0,0160 L = 0,00160 mol\n- n(Weinsäure) = 0,00160 / 2 = 0,000800 mol\n- c = 0,000800 mol / 0,0200 L = 0,0400 mol/L\n- **Gehalt = 0,0400 mol/L · 150 g/mol = 6,0 g/L**\n\n**Mindestverbrauch für 7,5 g/L**\n- c = 7,5 / 150 = 0,0500 mol/L\n- n(Säure) = 0,0500 · 0,0200 = 0,00100 mol\n- n(OH⁻) = 0,00200 mol\n- **V = 0,00200 / 0,100 = 0,0200 L = 20,0 mL**\n\nDer Saft aus dem Protokoll (16,0 mL) erfüllt die Forderung also nicht.\n\n## B · Zwei Einwände\n\n**Wasser:** Das Wasser verdünnt zwar die Lösung im Kolben, ändert aber die Stoffmenge der Säure nicht. Gesucht ist die Konzentration im Saft, deshalb teilt man durch die 20,0 mL Saft und muss nichts zurückrechnen. Wenn Ben mit 20 mL rechnet und dann noch mit 70/20 = 3,5 malnimmt, bekommt er 21 g/L, also viel zu viel. (Nur wenn er vorher durch 70 mL geteilt hätte, wäre der Faktor richtig.)\n\n**pH 7:** Neutral heißt bei 25 °C zwar pH 7, der Äquivalenzpunkt ist hier aber nicht neutral, sondern schwach basisch wegen der Tartrat-Ionen. Bei pH 7 ist noch nicht die ganze Säure umgesetzt. Ben hört also zu früh auf, verbraucht zu wenig Lauge und berechnet einen **zu niedrigen** Gehalt. Der Fehler ist vermutlich klein, weil der pH dort schnell steigt, er geht aber immer in dieselbe Richtung.\n\n## C · Meine eigene Titration (Essig, zu Hause)\n\n- **Probe:** 20 g heller Haushaltsessig (5 %), ungefähr 20 mL\n- **Maßlösung:** Natron-Lösung, 0,50 mol/L (21 g auf 500 mL)\n- **Indikator:** Rotkohlsaft\n- **Ablauf:** erst 28 g Lösung zugegeben, bis zum leisen Sieden erhitzt, dann in Schritten von etwa 1 g weiter\n\n| Durchgang | Verbrauch | Farbe am Ende |\n|---|---|---|\n| Vorversuch (übergeschäumt, verworfen) | 37 g | deutlich blaugrün |\n| 1 | 34 g | blau |\n| 2 | 33 g | blau (beim vorletzten Tropfen unsicher) |\n\n**Rechnung** (CH₃COOH + HCO₃⁻, also 1 : 1)\n- Mittelwert: 33,5 g ≈ 33,5 mL\n- n = 0,50 mol/L · 0,0335 L = 0,01675 mol\n- c = 0,01675 mol / 0,020 L ≈ **0,84 mol/L** (etwa 50 g/L)\n\n**Größte Unsicherheit:** der Endpunkt, weil der Farbwechsel fließend ist und ich nur in 1-g-Schritten zugegeben habe. Das sind etwa 3 %.\n\n**Verbessern:**\n- am Ende nur einzelne Tropfen zugeben\n- eine Waage mit 0,1-g-Anzeige nehmen\n- die Farbe mit einer Vergleichsprobe vergleichen, die sicher schon blau ist\n- einen dritten Durchgang machen\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 20 von 20 Punkten, bestanden 🎉\n\n**A1 · Plan (4/4):** Du hast den Verbrauch für beide Laugen abgeschätzt (13,3–21,3 mL gegenüber 1,3–2,1 mL) und damit die Wahl von 0,100 mol/L begründet. Phenolphthalein hast du über die schwach basischen Tartrat-Ionen begründet. Auch das Detail ist da: tropfenweise zugeben, bis das Rosa bleibt.\n\n**A2 · Gehalt (4/4):** Den Vorversuch hast du begründet weggelassen. Mittelwert 16,0 mL, Verhältnis 1 : 2, 0,0400 mol/L und 6,0 g/L: alles richtig.\n\n**A3 · Rückwärtsrechnung (4/4):** Von 7,5 g/L über 1,00 mmol Säure und 2,00 mmol OH⁻ auf mindestens 20,0 mL, mit vollständigem Rechenweg. Dazu die passende Schlussfolgerung, dass der Saft aus dem Protokoll die Forderung nicht erfüllt.\n\n**B · Einwände (4/4):** Beide Aussagen hast du richtig widerlegt und die Auswirkungen benannt: ein Ergebnis 3,5-mal zu groß (21 g/L) und ein etwas zu niedriger Gehalt bei pH 7. Deine Ergänzung, dass der Fehler wegen des steilen pH-Anstiegs klein ist, aber immer in dieselbe Richtung geht, entspricht genau der Musterlösung. Dort heißt es, dass es nur um wenige hundertstel Milliliter geht. Falsch bleibt Bens Behauptung, dass eine Titration grundsätzlich bei pH 7 endet.\n\n**C · Eigene Titration (4/4):** Dein eigenes Küchenprotokoll hat zwei auswertbare Durchgänge, Endfarbe, eine nachvollziehbare Begründung für den verworfenen Vorversuch und die Rechnung bis 0,84 mol/L. Die Unsicherheit ist richtig benannt, und deine Verbesserungsvorschläge sind konkret. Die Musterlösung schlägt zusätzlich vor, nach jeder Zugabe länger sieden zu lassen, damit das CO₂ sicher entweicht.\n\n✅ **Nach meiner Einschätzung hast du die Prüfung „Wie sauer ist der Saft?“ bestanden. Sie ist gespeichert.**\n\n---\n\nIn diesem Abschnitt ist jetzt nur noch die **praktische Fachraum-Prüfung** offen, die du gerade nicht machen kannst. Wie möchtest du weitermachen? Du kannst noch Fragen zu dieser Prüfung stellen, oder wir erweitern deinen Lernbereich, z. B. auf **E1 · Einführungsphase**, damit du mit einem neuen Lernziel weitermachen kannst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bf18fd07-b41a-5694-8026-1520bd64d1ee",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bf18fd07-b41a-5694-8026-1520bd64d1ee",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bf18fd07-b41a-5694-8026-1520bd64d1ee",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fece532-d052-5633-b24e-ca5595fd76d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fece532-d052-5633-b24e-ca5595fd76d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.3,
+    "learner": 19.5
+   }
+  }
+ ]
+}

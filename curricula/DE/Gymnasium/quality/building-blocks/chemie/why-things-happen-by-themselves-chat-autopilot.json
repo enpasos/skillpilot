@@ -1,0 +1,795 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "86f6c1cc-befb-59b1-8ed2-8fd98d7b4007",
+ "label": "why-things-happen-by-themselves",
+ "title": "Warum Vorgänge von selbst ablaufen",
+ "taskId": "b8e0570f-9004-51de-8ce0-14299b64834e",
+ "contentSha256": "sha256:d6b940dd357355f64ce0ab671c531e809689036356c0bec2ef15d92cc7c27f74",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendBuild": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a37b6eed068468d97a5f849129c1af7a8c3a214f6a25ca26ca6ae539aeb3b3de"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:a44ddd14e56c3ee67da588c93913104351a111f9086d7a4652db6deb2003e55e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-58c7bf9c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "why-things-happen-by-themselves"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-58c7bf9c/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:ffe40dd537fdf4007801d57b60640d4de69ad523661a4fe2bf2b10391e78784c",
+   "sha256": "sha256:d8d86e441273fe2972c9181da73c1ed9d25a2f26b603973a63843ae2c567c662",
+   "bytes": 38491,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 18,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b8e0570f-9004-51de-8ce0-14299b64834e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f15f5126224cee1177b793c2e94888a5fb6fddb6a06591606b7597348469b780",
+    "rubricRevision": "sha256:b606829475572e10068c5b907617c842dddd2d6cbcf46de81a6032e3e4c1b8f7",
+    "fingerprint": "sha256:98cbc05ba8278e509b4114b3ed7b81d6a7cbb088f2c6d010f2ebd50c6bc086ae",
+    "passedAt": "2026-12-24T15:37:59.348250Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f15f5126224cee1177b793c2e94888a5fb6fddb6a06591606b7597348469b780",
+    "rubricRevision": "sha256:b606829475572e10068c5b907617c842dddd2d6cbcf46de81a6032e3e4c1b8f7",
+    "fingerprint": "sha256:98cbc05ba8278e509b4114b3ed7b81d6a7cbb088f2c6d010f2ebd50c6bc086ae",
+    "passedAt": "2026-12-24T15:37:59.348250Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+   "toTitle": "Gibbs-Helmholtz-Gleichung qualitativ anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "b8e0570f-9004-51de-8ce0-14299b64834e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:35:26.453Z",
+   "endedAt": "2026-12-24T15:36:16.700Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T15:36:17.876Z",
+   "endedAt": "2026-12-24T15:38:38.428Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b": "Grenzen der Umwandlung von Wärme in Arbeit erklären",
+  "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17": "Entropieänderungen aus Energie- und Teilchenverteilung abschätzen",
+  "b8e0570f-9004-51de-8ce0-14299b64834e": "Das Schiff, das vom warmen Meer lebt",
+  "f7a335a7-265e-5d22-b2ba-08ee9a0326c6": "Gibbs-Helmholtz-Gleichung qualitativ anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.694,
+  "learnerUsd": 0.2213,
+  "totalUsd": 0.9153
+ },
+ "startedAt": "2026-12-24T15:35:26.453Z",
+ "finishedAt": "2026-12-24T15:38:38.428Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grenzen der Umwandlung von Wärme in Arbeit erklären\n\nÜber manchen Kraftwerken steht eine weiße Wolke aus dem Kühlturm. Ein großer Teil der Wärme aus der Verbrennung geht dort an die Umgebung, statt zu Strom zu werden. **Hat da jemand schlecht gebaut?**\n\nStell dir dazu ein Gas in einem Zylinder mit Kolben vor:\n\n1. Du erhitzt das Gas, sein Druck steigt.\n2. Es schiebt den Kolben hinaus und verrichtet dabei Arbeit.\n3. Für die nächste Runde muss der Kolben wieder zurück.\n\n**Was meinst du:** Was passiert, wenn du den Kolben einfach so zurückschiebst, während das Gas noch genauso heiß ist? Und was müsste man ändern, damit nach einer ganzen Runde Arbeit übrig bleibt?\n\nEine Vermutung reicht völlig. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Und falls du hier schon einmal etwas gelöst hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, wenn man den Kolben bei gleich heißem Gas zurückschiebt, muss man genau so viel Arbeit hineinstecken, wie das Gas vorher abgegeben hat, also bleibt nichts übrig. Man müsste das Gas vor dem Zurückschieben abkühlen, dann ist der Druck niedriger und das Zurückschieben kostet weniger Arbeit als man vorher bekommen hat.",
+   "coach": [
+    "**Genau richtig.** Auf demselben Weg bei gleicher Temperatur zurück kostet alles, was du gewonnen hast. Ist das Gas beim Zurückschieben kälter, drückt es schwächer, und unterm Strich bleibt Arbeit übrig. Gebaut hat da also nicht unbedingt jemand schlecht. Warum das eine Grenze setzt, kannst du jetzt selbst weiterdenken.\n\nDafür brauchst du noch eine Formel. Der **Wirkungsgrad** η ist der Anteil der zugeführten Wärme, der zu Arbeit wird. Selbst ohne Reibung ist er bei einer im Kreis arbeitenden Maschine höchstens\n\n$$\\eta_\\mathrm{max}=1-\\frac{T_2}{T_1}$$\n\nDabei ist T₁ die Temperatur der heißen und T₂ die der kalten Seite, beide in Kelvin (°C + 273).\n\n### Strom aus heißem Gestein\n\nTief unter der Erde ist das Gestein heiß. Ein kleines Kraftwerk holt dort Wasser unter Druck mit 160 °C herauf. Dessen Wärme treibt eine Maschine an, die im Kreis arbeitet und einen Generator dreht. Gekühlt wird mit Luft. Sie hat im Winter 10 °C und im Sommer 35 °C. Vernachlässige Verluste im Generator und rechne so, als nähme die Maschine alle Wärme bei 160 °C auf.\n\n1. Wie viel Arbeit gewinnt sie aus 2 000 kJ Wärme höchstens, im Winter und im Sommer? Könnte man sich die Kühlung sparen? Erkläre es am Gas in der Maschine.\n2. In einer erfundenen Meldung steht: „Das Kraftwerk verliert den größten Teil seiner Energie, und die Stadt verbraucht den Rest.“ Schreib den Satz so um, dass er fachlich stimmt, und begründe deine Änderungen.\n3. Die Stadt möchte mit der Wärme, die beim Kühlen anfällt, Häuser heizen. Dann gibt die Maschine sie nicht mehr an kalte Luft ab, sondern an Heizungswasser von 70 °C. Berechne die maximal mögliche Arbeit erneut. Was hat die Stadt davon?\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten, und bei Fragen helfe ich dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nT₁ = 160 + 273 = 433 K.\n\nWinter: T₂ = 10 + 273 = 283 K\nη_max = 1 − 283/433 = 150/433 ≈ 0,346\nW = 0,346 · 2000 kJ ≈ 693 kJ\n\nSommer: T₂ = 35 + 273 = 308 K\nη_max = 1 − 308/433 = 125/433 ≈ 0,289\nW = 0,289 · 2000 kJ ≈ 577 kJ\n\nCheck: Im Sommer ist die kalte Seite wärmer, also muss der Wirkungsgrad kleiner sein. Das stimmt.\n\nDie Kühlung kann man sich nicht sparen. Ohne Kühlung wäre T₂ = T₁ und η = 1 − 433/433 = 0. Das Gas wäre beim Zurückschieben genauso heiß und drückt genauso stark wie vorher. Das Zurückschieben kostet dann genau so viel Arbeit, wie das Gas vorher abgegeben hat, und es bleibt nichts übrig. Erst durch das Abkühlen ist der Druck beim Zurückschieben niedriger. Die dabei abgegebene Wärme (mindestens 2000 − 693 = 1307 kJ im Winter) gehört also notwendig zum Prozess.\n\n**Teil 2**\n\nUmformuliert: „Das Kraftwerk kann nur einen Teil der zugeführten Wärme in Strom umwandeln. Der Rest wird als Wärme an die kalte Umgebung abgegeben. Die Stadt nutzt den Strom, aber auch er wird am Ende zu Wärme in der Umgebung.“\n\nBegründung: Energie geht nach der Energieerhaltung nicht verloren, sie wird nur umgewandelt oder verteilt. Der Rest ist kein „Verlust“ durch schlechtes Bauen, sondern die Wärme, die abgegeben werden muss. Sie ist bei niedriger Temperatur kaum noch als Arbeit nutzbar. Und die Stadt „verbraucht“ keine Energie, sie wandelt Strom in andere Energieformen um, meist in Wärme.\n\n**Teil 3**\n\nT₂ = 70 + 273 = 343 K\nη_max = 1 − 343/433 = 90/433 ≈ 0,208\nW = 0,208 · 2000 kJ ≈ 416 kJ\n\nCheck: T₂ ist höher als im Sommer, also ist η kleiner (0,208 < 0,289). Das passt.\n\nDie Maschine gibt dann mindestens 2000 − 416 = 1584 kJ Wärme bei 70 °C ab, und die kann das Heizungswasser nutzen. Die Stadt bekommt also weniger Strom (416 kJ statt 577 bis 693 kJ), dafür aber nutzbare Heizwärme. Die Wärme, die sonst ungenutzt in die Luft ginge, heizt jetzt Häuser. Das sind Höchstwerte, echte Maschinen liegen darunter.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Ich habe das Lernziel „Grenzen der Umwandlung von Wärme in Arbeit erklären“ als gemeistert gespeichert.**\n\n- **Rechnungen:** Die 693 kJ, 577 kJ und 416 kJ stimmen, ebenso die Umrechnung in Kelvin. Gut, dass du geprüft hast, ob die Richtung plausibel ist.\n- **Kühlung:** Du hast gezeigt, warum ohne Temperaturunterschied keine Arbeit übrig bleibt. Die Wärmeabgabe gehört also zum Kreisprozess und ist kein Baufehler.\n- **Sprache:** Deine Umformulierung trennt sauber: Die Energie bleibt erhalten, sie ist nur bei niedriger Temperatur kaum noch für Arbeit nutzbar.\n- **Heizen:** Du hast beide Seiten abgewogen, nämlich weniger Strom gegen nutzbare Heizwärme.\n\nAls Nächstes käme **„Entropieänderungen aus Energie- und Teilchenverteilung abschätzen“**. Dort geht es darum, was die Richtung von Vorgängen vorgibt, zum Beispiel warum Kaffee von selbst abkühlt, sich aber nie von selbst wieder erwärmt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Wärmekraftmaschinen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc5173e8-6e63-58d3-a79b-bd74ef3cb98b",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 13
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Ergebnis zu den Wärmekraftmaschinen ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden.\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Entropieänderungen aus Energie- und Teilchenverteilung abschätzen**\n\nEin Becher Kaffee mit 80 °C steht im Zimmer. Ein paar Stunden später ist er so warm wie die Luft. Von selbst wird er nie wieder heiß, obwohl auch dabei die Energie erhalten bliebe. **Was gibt also die Richtung vor?**\n\n**Die Idee an einem kleinen Modell**\n\nVier Gasteilchen fliegen in einer Schachtel umher. Jedes ist unabhängig von den anderen mit gleicher Wahrscheinlichkeit links oder rechts. Das ergibt 2⁴ = 16 gleich wahrscheinliche Verteilungen:\n\n- Alle vier links: nur **1** Möglichkeit\n- Zwei links, zwei rechts: **6** Möglichkeiten\n\nDie gleichmäßige Verteilung kommt häufiger vor, einfach weil es mehr Wege gibt, sie zu verwirklichen. Die **Entropie S** ist ein Maß dafür: Je mehr Möglichkeiten es gibt, Teilchen **und Energie** zu verteilen, desto größer ist S.\n\n**Jetzt du, ganz ohne Druck**\n\nNimm die Reaktion, bei der Silberoxid beim Erhitzen zerfällt:\n\n2 Ag₂O(s) → 4 Ag(s) + O₂(g)\n\n(s = fest, g = gasförmig)\n\nNimmt die Entropie der **Stoffe** dabei eher zu oder ab? Begründe es damit, wie sich die Teilchen verteilen können.\n\nEine Vermutung genügt. Wenn du lieber erst mehr erklärt haben möchtest, etwa was mit der Energie beim Kaffee passiert, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Entropie nimmt zu. Links habe ich nur feste Stoffe, deren Teilchen auf festen Plätzen im Gitter sitzen. Rechts entsteht zusätzlich ein Gas, dessen O₂-Moleküle frei durch das ganze Volumen fliegen können, also gibt es viel mehr Möglichkeiten, Teilchen und Energie zu verteilen.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** Aus 0 mol Gas wird 1 mol Gas. Die O₂-Moleküle haben viel mehr Möglichkeiten, sich zu verteilen, deshalb nimmt die Entropie der Stoffe zu (ΔᵣS > 0).\n\nJetzt eine Aufgabe, bei der auch die **Energie** eine Rolle spielt:\n\n**Winterabend im Ferienhaus: der Handwärmer**\n\nIm Handschuh steckt ein Handwärmer mit feinem Eisenpulver. Der Beutel wird warm. Nimm vereinfacht an, dass mit dem Sauerstoff der Luft nur festes Eisenoxid entsteht, Fe₂O₃.\n\n1. Stell die Reaktionsgleichung auf.\n2. Wie viel Mol Gas verschwinden je Mol Eisenoxid?\n3. Nimmt die Entropie der Stoffe zu oder ab?\n4. Warum läuft die Reaktion trotzdem bzw. überhaupt von selbst ab?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reaktionsgleichung:**\n4 Fe(s) + 3 O₂(g) → 2 Fe₂O₃(s)\nKontrolle: Fe 4 = 2·2, O 6 = 2·3. Passt.\n\n**2. Verschwindendes Gas:**\nEs verschwinden 3 mol O₂ je 2 mol Fe₂O₃. Das sind 3/2 = **1,5 mol Gas je mol Eisenoxid**.\n\n**3. Entropie der Stoffe:**\nSie **nimmt ab** (ΔᵣS < 0). Links gibt es freie Gasmoleküle, die sich im ganzen Volumen verteilen können. Rechts sitzen alle Teilchen fest im Gitter. Damit gibt es weniger Möglichkeiten, Teilchen und Energie zu verteilen.\n\n**4. Warum läuft sie trotzdem ab?**\nDie Reaktion ist stark exotherm (ΔᵣH < 0), denn der Beutel wird warm. Die frei werdende Wärme geht an die Umgebung, also an den Handschuh und die Luft. Dort können sich die Energiequanten auf viel mehr Teilchen verteilen, deshalb steigt die Entropie der Umgebung. Dieser Anstieg ist größer als die Abnahme bei den Stoffen. Die Gesamtentropie nimmt also zu (ΔS_ges = ΔS_Stoffe + ΔS_Umgebung > 0). Damit ist die Reaktion freiwillig, was gleichbedeutend mit ΔG < 0 ist. Ich vermute, dass das bei tiefen Temperaturen besonders gut klappt, weil ΔS_Umgebung = −ΔH/T dann größer ist. Stimmt das?",
+   "coach": [
+    "**Sehr stark gelöst. Das Lernziel hast du damit gemeistert, und es ist gespeichert.**\n\n- **Gleichung und Gasbilanz:** Beides stimmt, 1,5 mol Gas je mol Fe₂O₃.\n- **Entropie der Stoffe:** Du hast die Abnahme richtig mit dem Verschwinden des Gases begründet.\n- **Freiwilligkeit:** Du hast Stoffe und Umgebung zusammen betrachtet. Die Umgebung gewinnt mehr Entropie, als die Stoffe verlieren. ΔG < 0 passt dazu, bei konstanter Temperatur und konstantem Druck.\n\n**Zu deiner Frage nach tiefen Temperaturen: Ja, thermodynamisch stimmt das.** Bei einer exothermen Reaktion ist ΔS_Umgebung = −ΔH/T bei kleinerem T größer. Dieselbe Wärme zählt in einer kalten Umgebung also mehr. Wenn ΔH und ΔS der Stoffe sich mit der Temperatur kaum ändern, wird ΔS_ges dadurch größer.\n\n„Klappt besonders gut“ heißt aber nicht „läuft besonders schnell“. Bei Kälte reagiert Eisen meist **langsamer**. Die Entropie sagt, ob ein Vorgang von selbst ablaufen *kann*, aber nichts über sein Tempo. Deshalb ist im Handwärmer das Pulver so fein: Die große Oberfläche beschleunigt die Reaktion.\n\nIst es für dich in Ordnung, zum nächsten Thema weiterzugehen, oder möchtest du noch bei Fragen hierzu bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a5a49f2-8e8a-5edb-b6ca-3f8636957a17",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8e0570f-9004-51de-8ce0-14299b64834e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8e0570f-9004-51de-8ce0-14299b64834e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Das Schiff, das vom warmen Meer lebt**\n\nDas ist eine **Prüfung mit maximal 20 Punkten**. Sie läuft wie eine Klassenarbeit: Bearbeite alle Teile selbstständig und gib alles **einmal gesammelt** ab. Vor der Abgabe gebe ich keine Hinweise und bestätige oder bespreche nichts.\n\n---\n\nIn den Tropen ist das Meer an der Oberfläche das ganze Jahr warm und in der Tiefe kalt. Daraus lässt sich Strom gewinnen, kleine Versuchsanlagen haben das gezeigt. Das Schiff in dieser Aufgabe und alle Zitate sind erfunden.\n\nDas Schiff pumpt Oberflächenwasser von 27 °C an Bord. Dieses Wasser heizt eine Maschine, die im Kreis arbeitet und einen Generator dreht. Durch ein langes Rohr kommt Wasser von 5 °C aus einem Kilometer Tiefe und kühlt sie. Schiff und Luft sind so warm wie die Oberfläche. Rechne mit den Eintrittstemperaturen als äußersten Grenzen. Im Betrieb mit dem Rohr gelangt die gesamte Abwärme der Maschine ins Tiefenwasser. Der Generator wandelt die Arbeit vollständig in Strom um. Den Strom für Pumpen lässt du außer Betracht.\n\n## A · Strom aus lauwarmem Wasser\n\nHeute macht die Maschine 3 % der Wärme, die sie aufnimmt, zu Arbeit. Das Ziel sind 10 %. Zwei Firmen bieten Hilfe an. Firma 1 baut eine neue Maschine, die ganz ohne Reibung und Wärmelecks läuft, bei denselben Temperaturen. Firma 2 lässt die alte Maschine stehen und heizt das Oberflächenwasser vorher in Sonnenkollektoren auf 60 °C. Welches Angebot kann das Ziel nie erreichen? Was kannst du über das andere sicher sagen, was nicht? Rechne und begründe.\n\nHeute treibt der gesamte Strom die Kühlgeräte an, die ihre Wärme an die Luft abgeben. Ein Schild meldet „Energieverlust der Maschine 97 %“. Mira sagt: „Am Abend haben wir den Strom verbraucht. Dann ist alle Energie weg.“ Jan meint: „Sie bleibt erhalten. Aus der Abwärme im Tiefenwasser, das jetzt 8 °C hat, holen wir mit einer zweiten Maschine noch einmal genauso viel Strom.“ Deute „Verlust“ und „Verbrauch“, indem du die Energie für beide Anteile verfolgst. Prüfe Jans Vorschlag rechnerisch mit frischem Tiefenwasser zur Kühlung.\n\n## Wasserstoff an Bord\n\nDas Schiff soll künftig gasförmiges Methan, CH₄, in festen Kohlenstoff und gasförmigen Wasserstoff zerlegen. Stell die Gleichung mit den Zuständen auf und schätze die Entropieänderung der Stoffe ab. Die Zerlegung ist endotherm. Angenommen, die Wärme käme allein aus der Umgebung bei Raumtemperatur. Vergleiche die Entropieänderungen der Stoffe und der Umgebung. Unter welcher Bedingung sinkt die Gesamtentropie? Was folgt dann aus dem zweiten Hauptsatz?\n\nDer Wasserstoff reagiert danach bei hoher Temperatur mit Kohlenstoffdioxid. Betrachte drei mögliche Reaktionen ohne Nebenprodukte. Es entstehen Wasserdampf und genau ein weiteres Gas: Ethen, C₂H₄, Methanoldampf, CH₃OH, oder Kohlenstoffmonooxid, CO. Bei einem Vergleich unter gleichen Bedingungen nimmt die Entropie der Stoffe leicht zu. Welches Gas passt dazu am besten? Begründe deine Einschätzung mit den drei Gleichungen. Was erwartest du für die Entropieänderung, wenn du stattdessen mit flüssigem Wasser als Produkt rechnest?\n\n## B · Das Rohr sparen\n\nBetrachte wieder den Betrieb ohne Sonnenkollektoren. Das lange Rohr ist teuer und bricht leicht im Sturm. Eine Ingenieurin schlägt vor: „Die Maschine braucht nur etwas Kaltes, egal woher. Also kühlen wir an Bord einen Wassertank mit einer Kältemaschine auf 5 °C und halten ihn so kalt. Sie arbeitet wie ein Kühlschrank und gibt ihre Wärme an das Oberflächenwasser ab. Den Strom dafür liefert unsere eigene Maschine, und was übrig bleibt, verkaufen wir.“ Was ist an dem Gedanken richtig? Bleibt Strom übrig? Betrachte beide Maschinen zusammen und begründe.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto schicken. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8e0570f-9004-51de-8ce0-14299b64834e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe der Prüfung**\n\nIch rechne mit T_w = 27 °C = 300 K und T_k = 5 °C = 278 K. Das ist leicht gerundet.\n\n## A · Strom aus lauwarmem Wasser\n\n**Grenze für den Wirkungsgrad:** η_max = 1 − T_k/T_w\n\n**Firma 1** (ideale Maschine, gleiche Temperaturen):\nη_max = 1 − 278/300 = 22/300 ≈ 7,3 %.\nDas liegt unter 10 %. Selbst eine völlig verlustfreie Maschine kann das Ziel nie erreichen, **Firma 1 scheidet aus**.\n\n**Firma 2** (Oberflächenwasser auf 60 °C = 333 K):\nη_max = 1 − 278/333 = 55/333 ≈ 16,5 %.\nDer zweite Hauptsatz verbietet 10 % also nicht. **Sicher gesagt werden kann nur, dass das Ziel möglich ist.** Dass die alte Maschine es erreicht, ist nicht sicher. Heute erreicht sie 3 % von 7,3 %, also etwa 41 % des Grenzwerts. Bei gleicher Güte käme sie auf 0,41 · 16,5 % ≈ 6,8 %. Für 10 % bräuchte sie 10/16,5 ≈ 61 % des Grenzwerts.\n\n**Mira und Jan** (100 Einheiten aufgenommene Wärme):\n- 3 Einheiten werden Arbeit, also Strom. 97 Einheiten gehen als Abwärme ins Tiefenwasser.\n- Der Strom treibt die Kühlgeräte an, die ihn als Wärme an die Luft abgeben. Am Ende sind alle 100 Einheiten als Wärme in der Umgebung.\n- „Verlust“ heißt deshalb nicht, dass Energie verschwindet. Die 97 % sind Abwärme bei niedriger Temperatur, die kaum noch Arbeit leisten kann (entwertete Energie).\n- „Verbrauch“ heißt, dass der Strom in Wärme bei Umgebungstemperatur überging. Die Energie bleibt erhalten, ist aber so verteilt, dass sie nicht mehr nutzbar ist.\n- Mira hat damit unrecht, die Energie ist nicht weg. Jan hat recht, dass sie erhalten bleibt.\n\n**Jans Vorschlag:**\nDie Abwärme liegt bei 8 °C = 281 K, das frische Kühlwasser bei 278 K.\nη_max = 1 − 278/281 = 3/281 ≈ 1,07 %.\nMaximale Arbeit: 0,0107 · 97 ≈ 1,0 Einheiten, nicht 3. Es wäre also höchstens etwa ein Drittel des Stroms zu holen, mit der realen Maschine noch weniger. Jan irrt, die Energie bleibt zwar erhalten, aber ihre Nutzbarkeit sinkt.\n\n## Wasserstoff an Bord\n\n**Zerlegung:** CH₄(g) → C(s) + 2 H₂(g)\nAus 1 mol Gas werden 2 mol Gas, also **ΔS_Stoffe > 0**. Der Tabellenwert liegt bei etwa +80 J/(mol·K).\n\n**Umgebung:** Die Reaktion ist endotherm, ΔH ≈ +75 kJ/mol. Bei 298 K gilt\nΔS_Umg = −ΔH/T ≈ −75 000/298 ≈ −250 J/(mol·K).\n\n**Vergleich:** Die Stoffe gewinnen etwa 80 J/(mol·K), die Umgebung verliert etwa 250 J/(mol·K). Die Gesamtentropie **sinkt**.\nAllgemein sinkt sie, wenn ΔS_Stoffe < ΔH/T ist. Das ist gleichbedeutend mit ΔG = ΔH − TΔS > 0.\n\n**Folge:** Nach dem zweiten Hauptsatz nimmt die Gesamtentropie bei freiwilligen Vorgängen nicht ab. Bei Raumtemperatur läuft die Zerlegung mit Wärme allein aus der Umgebung daher nicht von selbst ab. Sie läuft erst bei hoher Temperatur, etwa T > ΔH/ΔS ≈ 75 000/80 ≈ 900 K. Alternativ braucht sie zugeführte Arbeit oder Energie, zum Beispiel Strom.\n\n**Reaktionen mit CO₂ und H₂** (Wasser gasförmig):\n- Ethen: 2 CO₂ + 6 H₂ → C₂H₄ + 4 H₂O(g). Aus 8 mol Gas werden 5 mol, die Entropie sinkt deutlich.\n- Methanol: CO₂ + 3 H₂ → CH₃OH(g) + H₂O(g). Aus 4 mol Gas werden 2 mol, die Entropie sinkt deutlich.\n- CO: CO₂ + H₂ → CO + H₂O(g). Aus 2 mol Gas werden 2 mol, die Gasmenge bleibt gleich. Nur die Molekülsorten und ihre Bewegungsmöglichkeiten ändern sich etwas, daher ist eine leichte Zunahme plausibel.\n\n**Passend ist Kohlenstoffmonooxid, CO.**\n\n**Mit flüssigem Wasser:** CO₂ + H₂ → CO + H₂O(l). Aus 2 mol Gas wird 1 mol Gas, und Flüssigkeit hat viel weniger Entropie als Dampf. ΔS_Stoffe wird daher **deutlich negativ**.\n\n## B · Das Rohr sparen\n\n**Was richtig ist:** Die Maschine braucht nur ein kaltes Reservoir, egal woher. Eine Kältemaschine kann mit Arbeit Wärme von kalt (5 °C) nach warm (27 °C) pumpen.\n\n**Rechnung mit idealen Maschinen** (100 Einheiten Wärme aufgenommen):\n- Die Abwärme der Maschine ist Q_k = Q_w · T_k/T_w = 100 · 278/300 ≈ 92,7 Einheiten. Mit dem Wirkungsgrad aus A, 7,3 %, ergibt das W = 7,3 Einheiten.\n- Die ideale Kältemaschine muss diese Q_k bei 5 °C aus dem Tank holen und braucht dafür mindestens W_min = Q_k · (T_w − T_k)/T_k = 92,7 · 22/278 ≈ 7,3 Einheiten.\n- Die ideale Maschine liefert also genau so viel Arbeit, wie die ideale Kältemaschine braucht. **Es bleibt nichts übrig.**\n\n**Mit der realen Maschine** (3 %):\n- Sie liefert nur 3 Einheiten. Die Abwärme beträgt dann 97 Einheiten.\n- Die Kältemaschine braucht mindestens 97 · 22/278 ≈ 7,7 Einheiten, selbst als ideale Kältemaschine.\n- Es fehlen also mindestens 4,7 Einheiten. Strom zum Verkaufen bleibt nicht übrig, es entsteht ein Defizit.\n\n**Beide Maschinen zusammen:** Sie nehmen nur Wärme aus dem 27 °C warmen Wasser auf und geben sie an dasselbe 27 °C warme Wasser zurück, ohne ein weiteres Reservoir. Netto Arbeit daraus zu gewinnen, wäre ein Perpetuum mobile zweiter Art. Das verbietet der zweite Hauptsatz. Das lange Rohr liefert den tatsächlichen Temperaturunterschied, ohne es gibt es keinen Strom.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 20 von 20 Punkten, bestanden 🎉\n\nZum Bestehen waren 17 Punkte nötig. **Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Die zwei Angebote | 4/4 | Firma 1 scheitert selbst ohne Reibung an der Grenze von etwa 7,3 %. Bei Firma 2 (etwa 16,5 %) sind 10 % möglich, aber nicht sicher. |\n| **A2** „Verlust“, „Verbrauch“, Jan | 4/4 | Du hast beide Energieanteile verfolgt, Erhaltung und Nutzbarkeit getrennt und Jan mit etwa 1 statt 3 Einheiten widerlegt. |\n| **A3** Methanzerlegung | 4/4 | Gleichung mit Zuständen, Stoffe und Umgebung verglichen und die Bedingung für sinkende Gesamtentropie richtig angegeben. |\n| **A4** Welches Gas? | 4/4 | CO mit den Gasteilchenzahlen aller drei Gleichungen begründet, mit flüssigem Wasser eine Abnahme vorhergesagt. |\n| **B** Rohr sparen | 4/4 | Du hast beide Maschinen zusammen betrachtet und gezeigt, dass kein Strom übrig bleibt. |\n\n**Im Vergleich mit der Musterlösung**\n- **Mira:** Mit „Strom verbraucht“ hat sie durchaus recht. Falsch ist nur „alle Energie ist weg“. Deine Erklärung zu „Verbrauch“ trifft das.\n- **Firma 2:** Die Musterlösung sagt, dass selbst die Hälfte der neuen Grenze (etwa 8 %) noch unter dem Ziel läge. Deine Abschätzung mit gleicher Güte (etwa 6,8 %) führt zum selben Schluss.\n- **CO:** Die Gasteilchenregel lässt hier das Vorzeichen offen. CO passt am besten, bewiesen ist es damit aber nicht. Du hast passend von „plausibel“ gesprochen.\n- **Teil B:** Die Energieerhaltung allein würde den Plan nicht verbieten, erst der zweite Hauptsatz tut das. Deine Rechnung zum Defizit bei der realen Maschine ging über das Verlangte hinaus.\n\nDamit hast du in deinem aktuellen Lernbereich **alle 3 von 3 Zielen geschafft**. Als Nächstes kannst du einen neuen Schwerpunkt wählen.\n\nSoll ich dir die verfügbaren Themen zeigen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b8e0570f-9004-51de-8ce0-14299b64834e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8e0570f-9004-51de-8ce0-14299b64834e",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8e0570f-9004-51de-8ce0-14299b64834e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.7,
+    "learner": 35.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung, das hilft mir sehr. Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren Themen, dann suche ich mir den nächsten Schwerpunkt aus.",
+   "coach": [
+    "Diese Schwerpunkte stehen gerade zur Wahl, vom engsten zum breitesten:\n\n1. **Was von selbst abläuft** (9 Lernziele): Das ist der Bereich, zu dem dein eben abgeschlossenes Thema gehört. Er enthält auch die Prüfungen „Gehirn und Titanwerk“ und „Nickel im Gasstrom“.\n2. **Halbjahr Q2** (81 Lernziele): das ganze Halbjahr.\n3. **Sekundarstufe II** (736 Lernziele): die gesamte Oberstufe im Leistungskurs.\n4. **Chemie** (736 Lernziele): dein ganzes Fach, derzeit gleich groß wie die Sekundarstufe II.\n\nDie Zahlen nennen den Gesamtumfang, also auch schon Geschafftes.\n\n**Meine Empfehlung ist Nummer 1.** Du bist gerade gut in Entropie und freiwilligen Vorgängen drin und kannst direkt daran anknüpfen.\n\nWelchen Schwerpunkt möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung: **Was von selbst abläuft**. Da kann ich direkt an Entropie und Freiwilligkeit anknüpfen. Womit sollte ich als Nächstes anfangen?",
+   "coach": [
+    "**Dein aktives Lernziel: Gibbs-Helmholtz-Gleichung qualitativ anwenden**\n\nDamit fängst du am besten an, weil es direkt an dein ΔG < 0 aus dem Handwärmer anschließt.\n\n**Der Einstieg:** Löst du Kaliumchlorid in Wasser, wird das Wasser kälter. Der Vorgang *braucht* Wärme und läuft trotzdem von selbst ab. Wie beides zusammenpasst, zeigt diese Gleichung:\n\n**ΔᵣG = ΔᵣH − T · ΔᵣS**\n\nIst ΔᵣG < 0 (exergonisch), kann die Reaktion bei konstanter Temperatur und konstantem Druck freiwillig ablaufen. ΔᵣH < 0 bedeutet exotherm, ΔᵣH > 0 endotherm. T steht in Kelvin und bestimmt, wie stark die Entropie zählt.\n\n## Drei Reaktionen rund ums Auto\n\nVerwende die Standardzustände und behandle die Werte für Enthalpie und Entropie als konstant.\n\n| Nr. | Reaktion | Wärme |\n|---|---|---|\n| 1 | 2 NaN₃(s) → 2 Na(s) + 3 N₂(g) | exotherm |\n| 2 | 2 NO(g) + O₂(g) → 2 NO₂(g) | exotherm |\n| 3 | 3 O₂(g) → 2 O₃(g) | endotherm |\n\nReaktion 1 beschreibt vereinfacht, wie in manchen älteren Autos das Gas für den Airbag entsteht. Reaktion 2 macht aus farblosem Stickstoffmonooxid braunes Stickstoffdioxid. Reaktion 3 fasst die Bildung von Ozon aus Sauerstoff zusammen.\n\n**a)** Welches Vorzeichen hat ΔᵣS⁰ jeweils? Ist die Reaktion immer, nie, nur bei niedriger oder nur bei hoher Temperatur exergonisch? Begründe mit der Gibbs-Helmholtz-Gleichung, ohne zu rechnen.\n\n**b)** Ein Airbag liegt jahrelang unverändert im Lenkrad. Widerspricht das deiner Vorhersage für Reaktion 1?\n\n**c)** Unter den Stickstoffoxiden aus dem heißen Motor überwiegt Stickstoffmonooxid. In kühler Luft kann daraus Stickstoffdioxid entstehen. An sonnigen Tagen bildet sich bodennah besonders viel Ozon. Wie passen diese Beobachtungen zu deinen Vorhersagen?\n\nDu kannst auch mit a) beginnen. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:6528c95a-1e46-5f50-859a-a30f2a1fbfed"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "f7a335a7-265e-5d22-b2ba-08ee9a0326c6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2.2
+   }
+  }
+ ]
+}

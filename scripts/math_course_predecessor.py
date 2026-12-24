@@ -35,7 +35,9 @@ VISUALIZATION_FIELDS = ('provider', 'description', 'altText', 'license')
 # What a reviewed edit may change in a goal. An exam gets a new edition with its own ID instead.
 EDITED_TEXTS = {'title', 'titleEn', 'description', 'descriptionEn'}
 EDITED_LISTS = {'requires', 'tags'}
-EDITED_PICTURE_FIELDS = {'title', 'url', 'provider', 'altText', 'license', 'reviewStatus'}
+# Most pictures got their English texts after the calendar. null says that the picture had none.
+ENGLISH_PICTURE_TEXTS = {'titleEn', 'descriptionEn', 'altTextEn'}
+EDITED_PICTURE_FIELDS = {'title', 'url', 'provider', 'description', 'altText', 'license', 'reviewStatus'} | ENGLISH_PICTURE_TEXTS
 
 
 def _sha256(value):
@@ -195,9 +197,14 @@ def _restore_goal_editions(catalog, layer):
             links = [link for link in goal.get('resourceLinks') or [] if link.get('type') == 'goal-visualization']
             picture = previous['picture']
             if (len(links) != 1 or not isinstance(picture, dict) or not picture or set(picture) - EDITED_PICTURE_FIELDS
-                    or any(not former_text(old, links[0].get(key)) for key, old in picture.items())):
+                    or any(not (former_text(old, links[0].get(key)) or old is None and key in ENGLISH_PICTURE_TEXTS
+                                and isinstance(links[0].get(key), str)) for key, old in picture.items())):
                 raise ValueError('Invalid Mathematics goal edition: ' + goal_id)
-            links[0].update(picture)
+            for key, old in picture.items():
+                if old is None:
+                    del links[0][key]
+                else:
+                    links[0][key] = old
         goal.update(deepcopy({key: value for key, value in previous.items() if key != 'picture'}))
     if _sha256(project_out_learning_units(catalog)) != layer['previousCatalogSha256WithoutLearningUnits']:
         raise ValueError('Mathematics goal editions do not restore the previous catalog')

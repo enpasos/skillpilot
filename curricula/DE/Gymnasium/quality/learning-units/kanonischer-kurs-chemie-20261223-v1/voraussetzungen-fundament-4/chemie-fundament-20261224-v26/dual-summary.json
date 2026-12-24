@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:47ae82bbce0d30cdf1b24ab1e7c26d0607c6ee013d10d4d4f3fabfa646837cae",
+  "reviewInputFingerprint": "sha256:2cb0ac4d97900cdae492de4c811d6eb499ee2e5f2fe6c5cdc9bbe8bec9d23429",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "chemie-fundament-20261224-v26-a",
+      "roundId": "chemie-fundament-20261224-v26-first-pass-a",
+      "independenceGroupId": "chemie-fundament-20261224-v26-independent-a",
+      "runIds": [
+        "chemie-fundament-20261224-v26-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "chemie-fundament-20261224-v26-b",
+      "roundId": "chemie-fundament-20261224-v26-first-pass-b",
+      "independenceGroupId": "chemie-fundament-20261224-v26-independent-b",
+      "runIds": [
+        "chemie-fundament-20261224-v26-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6.3 Astra (gpt-6.3-astra)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+      "firstRecordId": "chemie-fundament-20261224-v26-first-pass-a.batch-001-claude-e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+      "secondRecordId": "chemie-fundament-20261224-v26-first-pass-b.batch-001-codex-e8ec00a8-48d4-5fa3-9f0e-2ae365328a2e",
+      "firstRunId": "chemie-fundament-20261224-v26-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-fundament-20261224-v26-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}
