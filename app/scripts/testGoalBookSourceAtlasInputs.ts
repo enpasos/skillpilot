@@ -146,6 +146,27 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
     write('mapping.json', { ...mapping, decisions: [] })
     assert.throws(() => buildGoalBookSourceAtlasInputs(config, fixtureRoot), /Incomplete source decision coverage/)
     write('mapping.json', mapping)
+    // A later split adds a goal: a supplement decides its rows again beside the complete file.
+    const splitGoal = { ...goal, id: '00000000-0000-4000-8000-000000000003', title: 'Split fixture' }
+    write('landscape.json', { ...landscape, goals: [goal, splitGoal] })
+    write('ledger.json', { sourceLandscapeId: landscape.landscapeId, decisions: [goal, splitGoal].map(g => ({ goalId: g.id, semanticKind: 'curricularAtomic', decisionStatus: 'authoritative', sourceFingerprint: fingerprintSemanticKindSourceGoal(g) })) })
+    write('source.json', { ...source, sourceGoals: [source.sourceGoals[0], { ...source.sourceGoals[0], id: 'second-goal' }] })
+    write('mapping.json', { ...mapping, decisions: [mapping.decisions[0], { ...mapping.decisions[0], sourceGoalId: 'second-goal' }] })
+    write('mapping.supplement.json', { ...mapping, decisions: [{ ...mapping.decisions[0], canonicalGoalIds: [splitGoal.id] }] })
+    const splitConfig = { ...config, expectedCurricularAtomicGoalCount: 2, mappingPaths: ['mapping.json', 'mapping.supplement.json'] }
+    assert.deepEqual(buildGoalBookSourceAtlasInputs(splitConfig, fixtureRoot).receipt.scopes.map(s => s.goalIds), [[goal.id, splitGoal.id]])
+    assert.throws(() => buildGoalBookSourceAtlasInputs({ ...splitConfig, mappingPaths: ['mapping.supplement.json'] }, fixtureRoot), /Incomplete source decision coverage/, 'A supplement never replaces the complete file')
+    // The second row contradicts its document's stage. Its open scope counts once, not once per file.
+    write('source.json', { ...source, sourceGoals: [source.sourceGoals[0], { ...source.sourceGoals[0], id: 'second-goal', stage: 'SekII' }] })
+    write('mapping.supplement.json', { ...mapping, decisions: [{ ...mapping.decisions[0], sourceGoalId: 'second-goal', canonicalGoalIds: [splitGoal.id] }] })
+    assert.deepEqual(buildGoalBookSourceAtlasInputs({ ...splitConfig, expectedCurricularAtomicGoalCount: 1, expectedUnresolvedScopeDecisionCount: 1 }, fixtureRoot).receipt.omittedGoals, [{ goalId: splitGoal.id, reason: 'unresolved-source-scope' }])
+    write('source.json', { ...source, sourceGoals: [source.sourceGoals[0], { ...source.sourceGoals[0], id: 'second-goal' }] })
+    write('mapping.supplement.json', { ...mapping, decisions: [mapping.decisions[0]] })
+    assert.throws(() => buildGoalBookSourceAtlasInputs(splitConfig, fixtureRoot), /Source row mapped to one goal by two files/)
+    write('landscape.json', landscape)
+    write('ledger.json', { sourceLandscapeId: landscape.landscapeId, decisions: [{ goalId: goal.id, semanticKind: 'curricularAtomic', decisionStatus: 'authoritative', sourceFingerprint: fingerprintSemanticKindSourceGoal(goal) }] })
+    write('source.json', source)
+    write('mapping.json', mapping)
     assert.throws(() => buildGoalBookSourceAtlasInputs({ ...config, navigationViewPath: 'curricula/global.view.json' }, fixtureRoot), /must remain book-local/)
     assert.throws(() => buildGoalBookSourceAtlasInputs({ ...config, navigationViewPath: 'app/scripts/config/goal-books/../../outside.view.json' }, fixtureRoot), /must remain book-local/)
     assert.throws(() => buildGoalBookSourceAtlasInputs({ ...config, subject: 'Chemie' }, fixtureRoot), /Canonical landscape subject mismatch/)
@@ -386,7 +407,8 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   // source additions and the narrow ST Q-method correction. Current455 adds
   // the ester property atom and preserves its reviewed source components;
   // 32 goals remain omitted and all504 source-scope HOLDs remain.
-  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 455, publishedCurricularAtomicGoals: 423, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 32 })
+  // The resonance goal split from the valence-line formulas adds one published goal (23 December 2026).
+  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 456, publishedCurricularAtomicGoals: 424, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 32 })
   const stEnergyGoalId = '87d8cc68-fe82-5273-9e43-c18b566ecb6c'
   const stMathematicalMethodsSourceId = 'st-chemistry-sekii-process-standard-q-e-mathematical-methods'
   assert.deepEqual(chemistry.receipt.scopes.filter(scope => scope.jurisdiction === 'DE-ST')
@@ -597,7 +619,7 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   assert.ok(!chemistry.receipt.scopes.find(s => s.key === 'DE-HE/SekII/GK')!.goalIds.includes(quantitativeGibbsGoalId),
     'The reviewed LK calculation must not widen the HE GK scope')
   assert.deepEqual(chemistry.receipt.scopes.filter(s => s.jurisdiction === 'DE-BY' || (s.jurisdiction === 'DE-HE' && s.stage === 'SekII')).map(s => [s.key, s.goalIds.length]), [
-    ['DE-BY/SekI/', 101], ['DE-BY/SekII/GK', 118], ['DE-BY/SekII/LK', 149], ['DE-HE/SekII/GK', 149], ['DE-HE/SekII/LK', 177],
+    ['DE-BY/SekI/', 102], ['DE-BY/SekII/GK', 119], ['DE-BY/SekII/LK', 150], ['DE-HE/SekII/GK', 150], ['DE-HE/SekII/LK', 178],
   ], 'Reviewed Chemistry routes must retain their exact BY/HE source scopes')
   assert.deepEqual([...new Set(chemistry.receipt.scopes.flatMap(s => s.witnesses.filter(w => w.profileBasis === 'authored-view').map(() => s.jurisdiction)))].sort(), ['DE-BB', 'DE-BE'])
   // Every grouped witness expands back to the exact original provenance record.
