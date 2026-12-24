@@ -849,9 +849,10 @@ abstract class ClaudeV1SectionWalkSupport {
         return retry;
     }
 
+    /** With AutoPilot the goal the backend chose, without it the one the backend suggests to the learner. */
     static String chooseGoal(JsonNode offer, boolean autoPilot) {
         if (!activeId(offer).isBlank()) return activeId(offer);
-        return autoPilot ? autopilotChoice(offer) : learnable(offer).getFirst();
+        return autoPilot ? autopilotChoice(offer) : suggested(offer);
     }
 
     JsonNode practiseDueCards(JsonNode offer, Set<String> reviewed, Set<String> allowed) throws Exception {
@@ -1038,8 +1039,8 @@ abstract class ClaudeV1SectionWalkSupport {
         return context;
     }
 
-    void complete(JsonNode context) throws Exception {
-        write(ClaudeV1Contract.TOOL_SET_MASTERY, context, Map.of("goalId", activeId(context)));
+    JsonNode complete(JsonNode context) throws Exception {
+        return write(ClaudeV1Contract.TOOL_SET_MASTERY, context, Map.of("goalId", activeId(context)));
     }
 
     JsonNode context() throws Exception {
@@ -1082,6 +1083,14 @@ abstract class ClaudeV1SectionWalkSupport {
         return StreamSupport.stream(context.path("frontier").spliterator(), false)
                 .filter(entry -> entry.path("autopilotChoice").asBoolean()).map(entry -> entry.path("id").asText())
                 .findFirst().orElse(null);
+    }
+
+    /** The frontier goal the backend suggests while the learner chooses, or null. */
+    static String suggested(JsonNode context) {
+        List<String> marked = StreamSupport.stream(context.path("frontier").spliterator(), false)
+                .filter(entry -> entry.path("suggested").asBoolean()).map(entry -> entry.path("id").asText()).toList();
+        assertThat(marked).as("suggested goals").hasSizeLessThanOrEqualTo(1);
+        return marked.isEmpty() ? null : marked.getFirst();
     }
 
     static List<String> learnable(JsonNode context) {

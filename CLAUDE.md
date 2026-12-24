@@ -185,7 +185,10 @@ learner lock; anything else is a conflict before a write. Material-bound units
 AutoPilot off the learner chooses in chat on every path (plan's next goal
 first, as resume starts it; plain "weiter" chooses it; a named subject leaves
 the goal open; no handoff after a passed goal and no automatic reconciliation
-start, also in the Cockpit). With AutoPilot on, another
+start, also in the Cockpit). Without AutoPilot and without a followed plan
+the Claude context marks one entry `suggested=true` (24 December 2026): the
+goal that carries on the current unit up to its closing task. The coach names
+it first, a plain "weiter" chooses it and the learner still decides. With AutoPilot on, another
 reachable goal stays selectable on request. The context a saved result
 returns leaves `frontier` empty beside the automatic successor; each
 instruction of such a result must send the coach to a fresh context when the

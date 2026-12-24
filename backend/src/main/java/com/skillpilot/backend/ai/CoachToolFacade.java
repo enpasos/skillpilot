@@ -325,6 +325,12 @@ public class CoachToolFacade {
         return Boolean.TRUE.equals(learnerService.getLearner(skillpilotId).getAutoPilot());
     }
 
+    /** The offered goal to propose first while the learner chooses, or null when the backend or a plan chooses. */
+    public String suggestedCoachGoalId(String skillpilotId, List<FrontierGoal> offered) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return learnerService.suggestedCoachGoalId(skillpilotId, offered);
+    }
+
     public UnifiedLearnerStateResponse selectManualCoachPlanGoal(String skillpilotId, String goalId) {
         learnerService.assertWritableLearningSession(skillpilotId);
         requireOrdinaryNavigation(skillpilotId);

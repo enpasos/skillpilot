@@ -219,7 +219,9 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
 
     private String step(boolean autoPilot, Set<String> allowed) throws Exception {
         JsonNode offer = context();
-        String id = chooseGoal(offer, autoPilot);
+        // The reviewed manual trace follows a learner who takes the first offered goal and passes over the suggestion.
+        boolean ownChoice = !autoPilot && activeId(offer).isBlank();
+        String id = ownChoice ? learnable(offer).getFirst() : chooseGoal(offer, autoPilot);
         assertThat(id).as("focus %s, frontier %s", focusIds(), frontierIds(offer)).isIn(allowed);
         JsonNode active = activate(offer, id);
         if (PASS.containsKey(id)) {
