@@ -170,7 +170,7 @@ test('both Physics profiles retain the reviewed positions and cover all subject 
   const selected = new Set<string>()
   for (const [scope, count, digest] of [
     ['canonical-physics-sek1', 135, '0afc5ef9867c282311f5d5ad14d3c333ccd0c84ed0f965208ca12c5340285e19'],
-    ['canonical-physics-sek2', 399, '718e266d5d6edad0c95c3b9616a5d8a5e671a2de5b1435560c5f02f15a82e2b1'],
+    ['canonical-physics-sek2', 405, '86269288654546aa875305d233b7002bf630d5c443773761d5b3d43e15d3023b'],
   ] as const) {
     const profile = createRouteProfiles(root).find(item => item.profileId === scope)!
     const ids = physics.goals.filter(profile.goalSelector).map(goal => goal.id).sort()
@@ -181,6 +181,6 @@ test('both Physics profiles retain the reviewed positions and cover all subject 
       selected.add(id)
     }
   }
-  assert.equal(ordinary.length, 503)
+  assert.equal(ordinary.length, 509)
   assert.deepEqual([...selected].sort(), ordinary)
 })

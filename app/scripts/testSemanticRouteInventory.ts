@@ -116,7 +116,7 @@ test('the actual audit validates current ledgers and records pending routes with
   assert.deepEqual(report.scopes.filter(scope => scope.outcome === 'fail').map(scope => [scope.scopeId, scope.findings!.length]), [
     ['canonical-chemistry-sek2', 1],
   ])
-  for (const [scopeId, count] of [['canonical-physics-sek1', 135], ['canonical-physics-sek2', 399]] as const) {
+  for (const [scopeId, count] of [['canonical-physics-sek1', 135], ['canonical-physics-sek2', 405]] as const) {
     const scope = report.scopes.find(scope => scope.scopeId === scopeId)!
     assert.equal(scope.selectedCurricularGoals, count)
     assert.deepEqual(scope.findings, [])
