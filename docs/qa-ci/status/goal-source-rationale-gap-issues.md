@@ -8,7 +8,7 @@
 > Source of truth: `docs/qa-ci/status/goal-source-rationales-math-all-relevant.json`
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 
-Generated: 2026-12-24T09:02:56.587Z
+Generated: 2026-12-24T19:30:09.293Z
 
 Diese Review-Liste verdichtet die klassischen Quellen-Gaps aus dem All-Relevant-Mathematikreport zu bearbeitbaren Issues. Sie ist kein Runtime-Gate; sie priorisiert die naechsten Source-Extraction- und Mapping-Arbeiten.
 
@@ -16,9 +16,9 @@ Diese Review-Liste verdichtet die klassischen Quellen-Gaps aus dem All-Relevant-
 
 | Metric | Value |
 | --- | --- |
-| Classic-source gap issues | 55 |
+| Classic-source gap issues | 56 |
 | Mit belegten Geschwisterzielen | 23 |
-| Ohne belegten Elternkontext | 32 |
+| Ohne belegten Elternkontext | 33 |
 | Phasen mit Gaps | 5 |
 | Bereiche mit Gaps | 4 |
 
@@ -33,8 +33,8 @@ Diese Review-Liste verdichtet die klassischen Quellen-Gaps aus dem All-Relevant-
 | --- | --- | --- | --- |
 | Q4 | 39 | 15 | 24 |
 | E | 8 | 0 | 8 |
+| Q3 | 4 | 3 | 1 |
 | J9 | 3 | 3 | 0 |
-| Q3 | 3 | 3 | 0 |
 | Q2 | 2 | 2 | 0 |
 
 ## By Area
@@ -44,7 +44,7 @@ Diese Review-Liste verdichtet die klassischen Quellen-Gaps aus dem All-Relevant-
 | unknown | 47 | 18 | 29 |
 | Analysis | 5 | 2 | 3 |
 | Mathematik | 2 | 2 | 0 |
-| Stochastics | 1 | 1 | 0 |
+| Stochastics | 2 | 1 | 1 |
 
 ## Issue Queue
 
@@ -102,6 +102,7 @@ Diese Review-Liste verdichtet die klassischen Quellen-Gaps aus dem All-Relevant-
 | GSR-GAP-DC12F281 | Geschwister-Mapping pruefen | Q4 | Analysis | Differentialrechnung in Sachzusammenhängen auswählen und anwenden (canonical_math_sek2_q4_diff_integral_methods_context_validate_by_differential_context) | 2 | Integralrechnung in Sachzusammenhängen auswählen und anwenden (DE-BY \| LehrplanPLUS Bayern Gymnasium Mathematik, M13.4 \| 9371884f-3c08-5f6f-b963-163f2ccc9cb3) | Mathematik > Integralrechnung und Differenzialgleichungen > Integralbegriffe, Rekonstruktion und Kontextdeutung (Sek II) > Anwendungen der Integralrechnung > Differential- und Integralrechnung in Sachzusammenhängen reflektiert anwenden > Differentialrechnung in Sachzusammenhängen auswählen und anwenden |
 | GSR-GAP-6C26A00A | Geschwister-Mapping pruefen | J9 | Analysis | Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten (canonical_math_sek1_j9_read_quadratic_axes_and_signs) | 1 | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen (DE-BW \| Bildungsplan BW Mathematik Gymnasium 2016, 3.2.4, Kompetenz 2, S. 28. \| bw-math-seki-bp2016-3-2-4-02-7a39c971) | Mathematik > Jahrgangsstufe 9 > Quadratische Funktionen beschreiben und anwenden > Quadratische Funktionen und Gleichungen grundlegend untersuchen > Quadratische Funktionen in Darstellungen deuten > Quadratische Funktionen in Graphen, Darstellungen und Parametern deuten > Eigenschaften quadratischer Funktionen aus Graphen ablesen > Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten |
 | GSR-GAP-18293A33 | Geschwister-Mapping pruefen | Q3 | Stochastics | Statistische Erhebungen exemplarisch planen und dokumentieren | 1 | Daten tabellarisch und grafisch aufbereiten (DE-BB \| RLP BE/BB Mathematik 1-10, Kap. 2.2, [L5] Daten und Zufall - Niveaustufen E-H, Niveaustufe E, S. 34. \| bb-math-seki-rlp-1-10-2-2-l5-daten-zufall-e-02-7d847ca1) | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Statistik und weitere Wahrscheinlichkeitsverteilungen > Q3.5 Statistik: Datenanalyse und Modellvergleich > Zufallsexperimente statistisch auswerten > Statistische Erhebungen planen, auswerten und kritisch beurteilen > Statistische Erhebungen planen und Daten aufbereiten > Statistische Erhebungen exemplarisch planen und dokumentieren |
+| GSR-GAP-E712D450 | Quellenbeleg suchen | Q3 | Stochastics | Einen unbekannten Anteil aus einer Stichprobe schätzen (canonical_math_estimate_population_proportion) | 0 | - | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Stichprobenkennwerte, Bernoulli-Modelle und Binomialverteilungen > Einen unbekannten Anteil aus einer Stichprobe schätzen |
 | GSR-GAP-CE2EB0A8 | Geschwister-Mapping pruefen | Q3 | unknown | Empirische und theoretische Wahrscheinlichkeit unterscheiden (canonical_math_q3_distinguish_empirical_and_theoretical_probability) | 2 | Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen (DE-BY \| LehrplanPLUS Bayern Gymnasium Mathematik, M8.5 \| 40b2829a-35fd-5e6e-96ba-20ec6928940d) | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Wahrscheinlichkeiten und Verteilungen (Sek II) > Grundlegende Begriffe und Methoden der Stochastik > Statistischen Wahrscheinlichkeitsbegriff anwenden > Empirische und theoretische Wahrscheinlichkeit unterscheiden |
 | GSR-GAP-5B54F272 | Geschwister-Mapping pruefen | Q3 | unknown | Relative Streuung binomialverteilter Zufallsgrößen berechnen (LK) | 10 | Wahrscheinlichkeiten in Bernoulli-Ketten berechnen (DE-SH \| Fachanforderungen Mathematik Sekundarstufe, Schleswig-Holstein 2024, S. 71 \| de-sh-mathematik-sekii-fachanforderungen-2024-sh-sekii-l5-daten-und-zufall-T047-10aa2ff6c6) | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Wahrscheinlichkeiten und Verteilungen (Sek II) > Wahrscheinlichkeitsverteilungen (Überblick) > Relative Streuung binomialverteilter Zufallsgrößen berechnen (LK) |
 | GSR-GAP-B954088F | Geschwister-Mapping pruefen | J9 | Mathematik | Zwischen Komponenten und Richtungswinkel umrechnen (planar_vector_direction_angle) | 2 | Mit Vektoren in der Ebene rechnen (DE-HH \| Bildungsplan Studienstufe Mathematik, Hamburg 2022, S. 32 \| hh-math-sekii-2022-hh-sekii-m3-09-1f04cce529) | Mathematik > Zwischen Komponenten und Richtungswinkel umrechnen |
@@ -110,5 +111,5 @@ Diese Review-Liste verdichtet die klassischen Quellen-Gaps aus dem All-Relevant-
 
 - Landscape: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 - All-relevant report: `docs/qa-ci/status/goal-source-rationales-math-all-relevant.json`
-- All-relevant generated: 2026-12-24T09:02:49.485Z
+- All-relevant generated: 2026-12-24T15:07:03.127Z
 

@@ -105,11 +105,13 @@ assert.deepEqual(parent.contains,[...originalParent.contains,...expected.map(([,
 assert.equal(parent.weight,13)
 const semantic=read<{ counts: { curricularAtomic: number }; decisions: { goalId: string; semanticKind: string }[] }>('curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json')
 // The 812 curricular atoms through the December extremum revision gain two separate
-// goals for reading coordinates and interpreting translations in the complex plane.
+// goals for reading coordinates and interpreting translations in the complex plane
+// and one for estimating an unknown proportion from a sample.
 const complexGoals = ['b2fab23f-4b80-5f94-97a8-4e821a1bb642', 'f198e1c7-2c58-4c41-a444-7b3b4040b07e']
-for (const id of complexGoals) {
+const proportionGoal = 'e712d450-9fd7-5f99-8148-4ae27f4f777e'
+for (const id of [...complexGoals, proportionGoal]) {
   assert.equal(semantic.decisions.find(row => row.goalId === id)?.semanticKind, 'curricularAtomic')
 }
-assert.equal(semantic.counts.curricularAtomic, 812 + complexGoals.length, 'Unexpected number of curricular Mathematics goals')
+assert.equal(semantic.counts.curricularAtomic, 812 + complexGoals.length + 1, 'Unexpected number of curricular Mathematics goals')
 for(const [,id] of expected)assert.equal(semantic.decisions.find(d=>d.goalId===id)?.semanticKind,'practiceAssessment')
 console.log('Math diagram assessment release guards passed: exact approved content/assets, essential scoring, task/solution separation and narrow Task5 correction.')
