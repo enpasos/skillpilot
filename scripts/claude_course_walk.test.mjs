@@ -7,7 +7,7 @@ import { PHASES, courseFrom, examSnippets, mathSnippets, root, seededGoalIds, sh
 import {
   WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls, refusalPatterns, savedByTools,
   runWalkModes, walkEvidenceFileName, walkPlan,
-  chooseBlocks, evaluateBlocks, refusedExams, selectedCourse, selectionFocus, selectionPlan, turnsCost, walkedRecords, writeSelection,
+  MAX_RUBRIC_STEP, chooseBlocks, evaluateBlocks, refusedExams, selectedCourse, selectionFocus, selectionPlan, turnsCost, walkedRecords, writeSelection,
 } from './claude_course_walk.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
@@ -738,8 +738,11 @@ test('the plan of a selection pauses once in every block and starts from what th
 test('an exam the connector cannot grade is named before the walk', () => {
   const { course } = school()
   const steps = length => ({ ...course, goals: new Map([...course.goals, ['extra', { ...course.goals.get('extra'), examData: { scoring: { steps: [{ description: 'x'.repeat(length) }] } } }]]) })
-  assert.deepEqual(refusedExams(steps(2000), ['g1', 'tg', 'extra', 'unknown']), [])
-  assert.deepEqual(refusedExams(steps(2001), ['g1', 'tg', 'extra']), ['Titel extra (extra)'])
+  assert.deepEqual(refusedExams(steps(MAX_RUBRIC_STEP), ['g1', 'tg', 'extra', 'unknown']), [])
+  assert.deepEqual(refusedExams(steps(MAX_RUBRIC_STEP + 1), ['g1', 'tg', 'extra']), ['Titel extra (extra)'])
+  // The limit is the connector's own.
+  const server = readFileSync(new URL('../backend/src/main/java/com/skillpilot/backend/ai/CoachToolFacade.java', import.meta.url), 'utf8')
+  assert.equal(Number(server.match(/MAX_DESCRIPTION_LENGTH = (\d+);/u)?.[1]), MAX_RUBRIC_STEP)
 })
 
 test('a block with one goal pauses after a real answer on it, every block at the latest at its closing task', () => {

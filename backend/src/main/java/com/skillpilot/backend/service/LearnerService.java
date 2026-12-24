@@ -12741,6 +12741,27 @@ public class LearnerService {
         }
     }
 
+    /**
+     * The offered goal a coach proposes first while the learner chooses, without AutoPilot and without a followed plan.
+     * It is the goal AutoPilot would start after the learner's latest completion in the current focus. So a unit ends
+     * with its closing task before the next one begins. The learner still decides, and nothing is stored. A card deck is
+     * proposed only when nothing else is offered, because the card step brings the cards.
+     */
+    @Transactional(readOnly = true)
+    public String suggestedCoachGoalId(String skillpilotId, List<FrontierGoal> offered) {
+        Learner learner = getLearner(skillpilotId);
+        if (offered == null || Boolean.TRUE.equals(learner.getAutoPilot()) || effectivePlanFollowing(learner)) return null;
+        List<FrontierGoal> goals = offered.stream().filter(goal -> !isMemoryFrontierGoal(goal)).toList();
+        if (goals.isEmpty()) goals = offered;
+        GoalProjection projection = getGoalProjection(learner);
+        LearnerGoalCompletion latest = latestGoalCompletion(learner);
+        String anchor = latest != null && projectedAtomicTargetIds(resolveEffectiveProjectedFocusIds(learner, projection),
+                projection).contains(latest.getGoalId()) ? latest.getGoalId() : null;
+        FrontierGoal choice = chooseAutopilotFrontierGoal(learner, goals, goals, anchor, projection.structuralGoals(),
+                projection);
+        return choice == null ? null : choice.id();
+    }
+
     /** The card box of the choice, read in its own read-only transaction and kept for the card step of the read. */
     private UnitCardBox coachChoiceCardBox(Learner learner, GoalProjection projection, CoachAutopilotChoiceRequest request) {
         ChoiceCardSnapshot snapshot = coachChoiceTransaction.execute(status -> {

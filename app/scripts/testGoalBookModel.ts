@@ -1337,6 +1337,8 @@ const MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS = [
   'b954088f-edef-5009-b82e-02a2f05d3bc8',
 ]
 const [complexPlane, vectorLength, vectorAngle] = MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS
+// No Land teaches this step yet. It belongs to the upper secondary courses without a Land only.
+const MATH_NATIONAL_COURSE_ONLY_GOAL_IDS = ['e712d450-9fd7-5f99-8148-4ae27f4f777e']
 const courseTargets = new Map<string, string[]>([
   ['de-de-gym-seki-math', [vectorLength, vectorAngle]],
   ['de-de-gym-sekii-math-gk', []],
@@ -1361,8 +1363,14 @@ for (const file of mathViewFiles.filter(name => name.endsWith('.view.json'))) {
   if (targets) {
     assert.ok(!mathAtlasSources.has(path), `${view.viewId} cannot supply Land applicability`)
     assert.deepEqual(MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS.filter(id => targetGoalIds.has(id)), targets)
+    for (const id of MATH_NATIONAL_COURSE_ONLY_GOAL_IDS) {
+      assert.equal(targetGoalIds.has(id), view.viewId !== 'de-de-gym-seki-math', `${id} in ${view.viewId}`)
+    }
     courseTargets.delete(view.viewId)
     continue
+  }
+  for (const id of MATH_NATIONAL_COURSE_ONLY_GOAL_IDS) {
+    assert.ok(!targetGoalIds.has(id) && !prerequisiteOnlyGoalIds.has(id), `${id} is now in ${view.viewId}; it belongs in the atlas`)
   }
   for (const id of MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS) {
     assert.ok(!targetGoalIds.has(id), `${id} is now a target of ${view.viewId}; review the atlas exception`)
@@ -1383,8 +1391,9 @@ assert.equal(mathAtlasPageIds.length, nationalAtlas.book.pageCount)
 assert.equal(new Set(mathAtlasPageIds).size, mathAtlasPageIds.length)
 assert.deepEqual(
   mathAtlasPageIds.sort(),
-  [...curricularAtomicGoalIds].filter(id => !MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS.includes(id)).sort(),
-  'Every curricularAtomic goal outside the three named preparations has exactly one atlas page',
+  [...curricularAtomicGoalIds].filter(id => !MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS.includes(id)
+    && !MATH_NATIONAL_COURSE_ONLY_GOAL_IDS.includes(id)).sort(),
+  'Every curricularAtomic goal outside the three named preparations and the national course has exactly one atlas page',
 )
 const retiredSpecialPositionsId = '6b2a1c04-8c28-51ff-905b-9c9492a26cc3'
 const retiredSpecialPositions = canonicalGoalById.get(retiredSpecialPositionsId)
