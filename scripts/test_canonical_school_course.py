@@ -2,12 +2,15 @@
 # SPDX-License-Identifier: Apache-2.0
 """Contracts shared by the national course projections and their source blocks."""
 import unittest
-from unittest.mock import patch
+from collections import Counter
 from copy import deepcopy
+from pathlib import Path
+from unittest.mock import patch
 
-from canonical_school_course import CATALOG, CONFIG, LOWER, UPPER, Course, card_origins, course, deck_container, ordered, project, read
+from canonical_school_course import (CATALOG, CONFIG, LOWER, UPPER, Course, card_origins, course, deck_container, ordered, project,
+                                     read, selected_cards)
 
-SUBJECTS = ('mathematik', 'physik')
+SUBJECTS = ('mathematik', 'physik', 'chemie')
 
 
 def leaves(node, path=()):
@@ -84,7 +87,7 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
 
         # A regular maths goal may appear only as preparation in physics.
         # Compare both placements, including mixed profiles and the common lower stage.
-        maths, physics = map(views, SUBJECTS)
+        maths, physics = map(views, ('mathematik', 'physik'))
         for (stage, a), math_view in maths.items():
             first = terms(math_view)
             for (other_stage, b), physics_view in physics.items():
@@ -108,7 +111,7 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                     row, path = entries[goal]
                     data = source.goals[goal]['extendedData']
                     cards = read(CATALOG.parent / 'memory-decks' / data['vocabularySource'].rsplit('/', 1)[-1])['cards']
-                    origins = {g for card in cards for g in card['originGoalIds']}
+                    origins = {g for card in selected_cards(source.goals[goal], cards) for g in card['originGoalIds']}
                     with self.subTest(view=view['viewId'], deck=goal):
                         # A missing origin can belong to a different profile.
                         # A shared deck spanning stages keeps its original stage.
@@ -173,21 +176,37 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'jurisdiction'):
                 project({**view, 'scope': {**view['scope'], 'jurisdiction': 'state'}})
 
-    def test_chemistry_cut_gives_every_goal_one_place(self):
-        """The views without a Land follow this cut once the wrong prerequisites named in docs/dev/m9-chemie.md are gone."""
-        data = read(CONFIG / 'canonical-course-chemie.json')
+    def test_chemistry_course_places_every_goal_and_closes_each_folder(self):
+        """The views show every goal of the course, so a goal forgotten in the cut would silently leave the subject."""
+        source = course('chemie')
         ledger = read(CATALOG.parent / 'quality/goal-book-publication/chemie.semantic-kinds.json')
-        goals = {g['id']: {**g, 'requires': []} for g in read(CATALOG / 'DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json')['goals']}
-        source = Course(data, goals)
-        self.assertEqual({g for b in data['blocks'] for g in b['goalIds']}, {
+        self.assertEqual({g for b in source.blocks.values() for g in b['goalIds']}, {
             row['goalId'] for row in ledger['decisions'] if row['semanticKind'] == 'curricularAtomic'
-            and goals[row['goalId']].get('extendedData', {}).get('applicabilityProjection') != 'excluded'})
-        for name, folders in data['folders'].items():
+            and source.goals[row['goalId']].get('extendedData', {}).get('applicabilityProjection') != 'excluded'})
+        for name, folders in source.data['folders'].items():
             for folder in folders:
                 with self.subTest(profile=name, folder=folder['title']):
                     self.assertIn(folder['closingBlockId'], folder['children'])
                     self.assertGreaterEqual(len(folder['children']), 2)
-                    self.assertTrue(set(folder['children']) <= source.blocks.keys() | {f['id'] for f in folders})
+
+    def test_every_chemistry_card_of_a_course_is_in_exactly_one_of_its_decks(self):
+        """Several full decks leave cards out by their tags, so only the selected cards count."""
+        goals = course('chemie').goals
+        decks = [g for g in goals.values() if g.get('extendedData', {}).get('vocabularySource')]
+        folder = CATALOG.parent / 'memory-decks'
+        for path in sorted((CATALOG.parent / 'composition-views/chemie').glob('de-de-*.view.json')):
+            regular = {n['goalId'] for root in read(path)['rootNodes'] for n, _ in leaves(root)
+                       if n.get('projectionRole') != 'prerequisiteOnly'}
+            shown, wanted = Counter(), set()
+            for deck in decks:
+                source = Path(deck['extendedData']['vocabularySource']).name
+                cards = read(folder / source)['cards']
+                wanted |= {(source, c['id']) for c in cards if regular & set(c['originGoalIds'])}
+                if deck['id'] in regular:
+                    shown.update((source, c['id']) for c in selected_cards(deck, cards))
+            with self.subTest(view=path.name):
+                self.assertFalse(wanted - shown.keys())
+                self.assertEqual({k for k, n in shown.items() if n > 1}, set())
 
     def test_no_artificial_chain(self):
         self.assertEqual(ordered(['a', 'b', 'c'], {'c': {'a'}}, 'lesson')[1], [('c', 'a')])

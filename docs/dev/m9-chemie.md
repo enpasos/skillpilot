@@ -62,8 +62,8 @@ Chemie beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind 
 
 ## 3. Reihenfolge
 
-1. **Zuschnitt und Bericht.** Das ist dieser Stand. Er ändert für Lernende noch nichts.
-2. **Der Kurs ohne Land nach dem Zuschnitt.** Die fünf Chemie-Ansichten ohne Land entstehen aus den Bausteinen, wie bei Mathematik und Physik. Vorher fallen sieben falsche Voraussetzungen weg (Abschnitt 5). Gespeicherte Pläne und Lernstände bleiben gültig.
+1. **Zuschnitt und Bericht.** Fertig.
+2. **Der Kurs ohne Land nach dem Zuschnitt.** Fertig seit dem 23. Dezember 2026. Die fünf Chemie-Ansichten ohne Land entstehen aus den Bausteinen, wie bei Mathematik und Physik. Gespeicherte Pläne und Lernstände bleiben gültig. 15 Länder hatten für eine einzelne Stufe keine eigene Chemie-Ansicht und lasen die ohne Land. Jetzt hat jedes Land für jede Stufe eine eigene. Dabei fiel auf, dass 46 Lernziele in einzelnen Ländern Pflicht waren, obwohl der Lehrplan sie dort nicht nennt, zusammen 117 Fälle. Sie sind dort jetzt Vorbereitung und werden gelernt, wo der Kurs sie braucht. Wer ein solches Ziel schon im Plan hat, behält es. Die [Überwachung der Chemie-Belege](canonical-gymnasium-chemistry-evidence-watch-status.md) führt diesen Stand als neue Ausgangslage. Zuvor fielen [15 falsche Voraussetzungen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen/README.md) weg.
 3. **Die Oberstufe Halbjahr für Halbjahr**, von E1 bis Q3. In der Qualifikationsphase kommt der Grundkurs vor dem Leistungskurs.
 4. **Die Klassen 8 bis 10.** Fehlt der Oberstufe eine Grundlage, bauen wir sie sofort mit.
 5. **Die Erweiterungen.**
@@ -85,7 +85,8 @@ Für die Klassen 8 bis 10 fehlt ein solcher Maßstab noch, wie in Mathematik und
 
 ## 5. Befunde im Bestand
 
-- **Sieben falsche Voraussetzungen.** Sie stammen aus der mechanischen Auflösung alter Sammelkanten. So verlangt „Leitfähigkeit von Stoffen vergleichen“ (Klasse 9) Redoxgleichungen aus Klasse 10, „Peptidbindungen erklären“ (Grundkurs) die Stereochemie des Leistungskurses, und vier Kanten machen Kartenstapel zur Voraussetzung. Betroffen sind vier Fachziele und drei Aufgaben. Die vier Fachziele brauchen danach neue M7-Prüfungen.
-- **Zehn weitere Kanten** an „Halogenide, Sulfate, Nitrate und Carbonate einordnen“ sind fachlich zweifelhaft, etwa Mesomerie und Gitterenergie. Sie werden bei derselben Prüfung geklärt.
-- **Acht Abiturvorschläge und drei Abschlussaufgaben** hängen an Zielen, die sie nicht prüfen. Der Grundkurs hat deshalb in Q4 noch keine Abituraufgabe. Die Kanten werden wie in Mathematik auf die geprüften Ziele gekürzt, bevor Q4 gebaut wird.
+- **Valenzstrichformeln und Mesomerie gehören getrennt.** Das Lernziel steht in Klasse 10, gebraucht wird die Mesomerie erst in Q1. Zwei unabhängige Prüfungen verlangen die Teilung. Sie kommt mit den Inhalten von Q1. Danach wird das neue Lernziel Voraussetzung für Peptidbindung, Säurestärke der Carbonsäuren und Aromaten.
+- **Viele Voraussetzungen fehlen noch.** „Molekülgeometrien mit dem EPA-Modell erklären“ verlangt zum Beispiel gar nichts. Jede Änderung braucht neue Prüfungen, deshalb sammeln wir die fehlenden Kanten je Halbjahr und ergänzen sie zusammen.
+- **Acht Abiturvorschläge und drei Abschlussaufgaben** hängen an Zielen, die sie nicht prüfen. Fünf Aufgaben des Grundkurses stehen deshalb in keiner Ansicht ohne Land, und in Q4 hat er noch keine Abituraufgabe. Die Kanten werden wie in Mathematik auf die geprüften Ziele gekürzt, bevor Q4 gebaut wird.
+- **Zwei Bilder sind fachlich falsch oder unvollständig.** Bei „Ionen als Ladungsträger erklären“ wechseln die Ionen die Farbe, und die Wassermoleküle am Chlorid-Ion sind falsch gedreht. Bei „Peptidbindungen erklären“ stehen Sauerstoff und Wasserstoff auf derselben Seite. Beide Bilder brauchen eine neue Fassung, bevor ihr Baustein M9 bekommt.
 - **Der Durchlauf im Chat** (Kriterium 4) braucht ein lokales Backend mit Java und PostgreSQL. Bis es bereitsteht, erreichen fertige Bausteine höchstens vier von fünf Kriterien.

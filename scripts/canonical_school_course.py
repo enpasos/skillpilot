@@ -50,13 +50,24 @@ def deck_container(sections, origins):
     return None
 
 
+DECK_TAGS_WITHOUT_SELECTION = {'structure', 'root', 'module', 'lesson', 'vocabulary', 'grammar', 'practice',
+                               'memorization', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'}
+
+
+def selected_cards(deck, cards):
+    """The cards a deck shows, by the rule of the app (srsTags.ts) and the backend (getSrsFilterTags)."""
+    tags = {t for t in deck['tags'] if t.startswith('select:')} or {
+        t for t in deck['tags'] if not t.startswith('srs-deck') and t not in DECK_TAGS_WITHOUT_SELECTION}
+    return [card for card in cards if tags & set(card.get('tags', []))] if tags else cards
+
+
 def card_origins(deck):
     source = deck['extendedData']['vocabularySource']
     data = read(CATALOG.parent / 'memory-decks' / Path(source).name)
     if 'srs-deck:' + data['deckId'] not in deck['tags']:
         raise ValueError(f"{deck['id']}: wrong deck source {source}")
     origins = set()
-    for card in data['cards']:
+    for card in selected_cards(deck, data['cards']):
         if not card.get('originGoalIds'):
             return set()
         origins.update(card['originGoalIds'])

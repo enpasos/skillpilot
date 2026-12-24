@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:d6644e63e40a0ac5608f6388056f04a8263777b89d52ca5933fb11d53dd9988d",
+  "reviewInputFingerprint": "sha256:b35b4a6c1a145590d9b3351ee4b12c12c847b04766932ad2dc54c7d00487847b",
+  "goalCount": 3,
+  "rounds": {
+    "first": {
+      "campaignId": "chemie-kurs-20261223-v3-a",
+      "roundId": "chemie-kurs-20261223-v3-first-pass-a",
+      "independenceGroupId": "chemie-kurs-20261223-v3-independent-a",
+      "runIds": [
+        "chemie-kurs-20261223-v3-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "chemie-kurs-20261223-v3-b",
+      "roundId": "chemie-kurs-20261223-v3-first-pass-b",
+      "independenceGroupId": "chemie-kurs-20261223-v3-independent-b",
+      "runIds": [
+        "chemie-kurs-20261223-v3-first-pass-b.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "Anthropic Claude"
+    ],
+    "sharedModelIdentities": [
+      "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 3,
+    "unavailable": 0,
+    "requiresSynthesis": 3
+  },
+  "goals": [
+    {
+      "goalId": "23533087-89ea-5f29-8ec1-9f2e01197bb6",
+      "firstRecordId": "chemie-kurs-20261223-v3-first-pass-a.batch-001-claude-23533087-89ea-5f29-8ec1-9f2e01197bb6",
+      "secondRecordId": "chemie-kurs-20261223-v3-first-pass-b.batch-001-claude-23533087-89ea-5f29-8ec1-9f2e01197bb6",
+      "firstRunId": "chemie-kurs-20261223-v3-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-kurs-20261223-v3-first-pass-b.batch-001-claude",
+      "firstDecision": "split_review",
+      "secondDecision": "split_review",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "c441d9e8-d9d9-5e55-a189-a37345541321",
+      "firstRecordId": "chemie-kurs-20261223-v3-first-pass-a.batch-001-claude-c441d9e8-d9d9-5e55-a189-a37345541321",
+      "secondRecordId": "chemie-kurs-20261223-v3-first-pass-b.batch-001-claude-c441d9e8-d9d9-5e55-a189-a37345541321",
+      "firstRunId": "chemie-kurs-20261223-v3-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-kurs-20261223-v3-first-pass-b.batch-001-claude",
+      "firstDecision": "revise",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "fcaf8c9b-bd81-552e-9d91-43649895471e",
+      "firstRecordId": "chemie-kurs-20261223-v3-first-pass-a.batch-001-claude-fcaf8c9b-bd81-552e-9d91-43649895471e",
+      "secondRecordId": "chemie-kurs-20261223-v3-first-pass-b.batch-001-claude-fcaf8c9b-bd81-552e-9d91-43649895471e",
+      "firstRunId": "chemie-kurs-20261223-v3-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-kurs-20261223-v3-first-pass-b.batch-001-claude",
+      "firstDecision": "revise",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}
