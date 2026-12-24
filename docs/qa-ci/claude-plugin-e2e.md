@@ -354,7 +354,9 @@ Every evidence file states that layer and
   open and asks for planning, prediction or evaluation is worked on in full.
   An experiment that the task allows at home, with food, household goods,
   felt-tip pens or the phone as a light meter, is done there and reported with
-  its readings, also when it is part of an exam. After a passed closing task
+  its readings, also when it is part of an exam. The same holds for a free
+  program such as a molecular modeller in the browser. The learner model
+  imagines these readings; the evidence shows its words. After a passed closing task
   the learner asks for a new topic when the coach offers only repetition.
   `--model` and `--learner-model` choose the
   models of a walk. A host may answer single messages with another model than
