@@ -9,7 +9,7 @@ from generate_physics_partial_orders import partial_order
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'scripts/config'
 CATALOG = ROOT / 'curricula/DE/Gymnasium/canonical'
-SUBJECTS = {'mathematik': 'math', 'physik': 'physics'}
+SUBJECTS = {'mathematik': 'math', 'physik': 'physics', 'chemie': 'chemistry'}
 LOWER = ('5', '6', '7', '8', '9', '10')
 UPPER = ('E1', 'E2', 'Q1', 'Q2', 'Q3', 'Q4', 'frei')
 
@@ -146,7 +146,8 @@ class Course:
         levels = {'seki': 'I', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX', 'gk': 'IEG', 'lk': 'IEGLX'}[profile]
         if scope.get('jurisdiction') or not view['viewId'].startswith('de-de-'):
             raise ValueError('National course requires a view without a jurisdiction')
-        root, = (n for n in view['rootNodes'] if n['kind'] == 'structure')
+        # The subject comes first. Further sections of an earlier national view are compiled into the course.
+        root = next(n for n in view['rootNodes'] if n['kind'] == 'structure')
         blocks = {k: b for k, b in self.blocks.items() if b['level'] in levels}
         present = {g for g, bid in self.owner.items() if bid in blocks and g in self.goals}
         missing = (self.demand(present) & self.owner.keys()) - present
@@ -280,6 +281,8 @@ class Course:
                 if set(folder['children']) - folders.keys() - self.blocks.keys():
                     raise ValueError(f'{key}: unknown folder member')
             times = [semester(t, folders) for t in terms if t != 'frei' or track == 'lk']
+            # Chemistry starts in year 8. A term without content gets no section.
+            times = [t for t in times if t['children']]
             timed = [t['id'] for t in times if not t['id'].endswith('-extensions')]
             children = []
             opening = self.data['openingIds'][name]
@@ -307,11 +310,12 @@ class Course:
             if self.subject == 'math':
                 key = 'sek1' if lower else ('sek2-' + track if stage == 'CrossStage' else 'sek-ii')
             else:
-                key = 'physics-seki' if lower else 'physics-sekii-' + track
+                key = self.subject + ('-seki' if lower else '-sekii-' + track)
             stages.append(section(key, 'Sekundarstufe I' if lower else 'Sekundarstufe II',
                                   'Lower secondary' if lower else 'Upper secondary',
                                   children, zip(timed[1:], timed)))
-        top = section(root['id'], root['label'], root.get('labelEn', 'Mathematics' if self.subject == 'math' else 'Physics'),
+        english = {'math': 'Mathematics', 'physics': 'Physics', 'chemistry': 'Chemistry'}[self.subject]
+        top = section(root['id'], root['label'], root.get('labelEn', english),
                       stages, [(stages[1]['id'], stages[0]['id'])] if len(stages) == 2 else [])
         regular = list(members(top))
         if len(set(regular)) != len(regular):
@@ -364,10 +368,10 @@ class Course:
         return {**view, 'rootNodes': [top]}
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=3)
 def course(subject):
     src = read(CONFIG / f'canonical-course-{subject}.json')
-    goals = {g['id']: g for code in (*SUBJECTS, "chemie")
+    goals = {g['id']: g for code in SUBJECTS
              for g in read(CATALOG / f'DE_DEU_S_GYM_CANONICAL_{code.upper()}.de.json')['goals']}
     return Course(src, goals)
 

@@ -92,6 +92,13 @@ digest of its block.
 `npx tsx scripts/schoolBuildingBlockPacket.ts --out <dir> --block <id>` in
 `app/` writes the packets for an independent reader.
 
+**Chemistry up to M9 (23 December 2026).** Chemistry takes the same way, side by side with
+Mathematics and Physics and led by its own [working plan](docs/dev/m9-chemie.md). The canonical
+course is cut in `scripts/config/canonical-course-chemie.json` (245 blocks, 454 goals). The basic
+level of the KMK standards decides the GK, the elevated level the LK core, everything else is an
+extension: the Land counts for the Chemistry GK are known to be too high. The views without a Land
+follow once seven wrong prerequisites are gone.
+
 **M8 for the map, M9 for the learning (Product Owner, 17 December 2026).**
 M0 to M7 check the parts of a subject, M8 and M9 the whole. M8 is awarded to
 one course: cut completely into blocks with their own closing tasks, a

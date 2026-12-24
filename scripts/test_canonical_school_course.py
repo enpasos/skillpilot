@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 from copy import deepcopy
 
-from canonical_school_course import CATALOG, LOWER, UPPER, Course, card_origins, course, deck_container, ordered, project, read
+from canonical_school_course import CATALOG, CONFIG, LOWER, UPPER, Course, card_origins, course, deck_container, ordered, project, read
 
 SUBJECTS = ('mathematik', 'physik')
 
@@ -172,6 +172,22 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
             view = views(subject)['CrossStage', 'GK']
             with self.assertRaisesRegex(ValueError, 'jurisdiction'):
                 project({**view, 'scope': {**view['scope'], 'jurisdiction': 'state'}})
+
+    def test_chemistry_cut_gives_every_goal_one_place(self):
+        """The views without a Land follow this cut once the wrong prerequisites named in docs/dev/m9-chemie.md are gone."""
+        data = read(CONFIG / 'canonical-course-chemie.json')
+        ledger = read(CATALOG.parent / 'quality/goal-book-publication/chemie.semantic-kinds.json')
+        goals = {g['id']: {**g, 'requires': []} for g in read(CATALOG / 'DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json')['goals']}
+        source = Course(data, goals)
+        self.assertEqual({g for b in data['blocks'] for g in b['goalIds']}, {
+            row['goalId'] for row in ledger['decisions'] if row['semanticKind'] == 'curricularAtomic'
+            and goals[row['goalId']].get('extendedData', {}).get('applicabilityProjection') != 'excluded'})
+        for name, folders in data['folders'].items():
+            for folder in folders:
+                with self.subTest(profile=name, folder=folder['title']):
+                    self.assertIn(folder['closingBlockId'], folder['children'])
+                    self.assertGreaterEqual(len(folder['children']), 2)
+                    self.assertTrue(set(folder['children']) <= source.blocks.keys() | {f['id'] for f in folders})
 
     def test_no_artificial_chain(self):
         self.assertEqual(ordered(['a', 'b', 'c'], {'c': {'a'}}, 'lesson')[1], [('c', 'a')])
