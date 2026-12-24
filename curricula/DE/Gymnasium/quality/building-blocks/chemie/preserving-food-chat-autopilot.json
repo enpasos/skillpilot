@@ -1,0 +1,1028 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d86c5224-612a-55ef-b20e-abd1395e3590",
+ "label": "preserving-food",
+ "title": "Lebensmittel haltbar machen",
+ "taskId": "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3",
+ "contentSha256": "sha256:cd58c0871e65c33b93e05c18029c74e217e3c5e5865623e1a4db34dd37c10720",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order preserving-food: goals outside the block became active before its closing task: 4cb74d76-99f1-5264-b1e3-448cda47b005",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"I typed the tool name wrongly, so I'm retrying with the registered name.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2e113934351fc5c53adddecd5dfba2346ea0f4b9220a4c75d6ace443021c6449"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c56f266d",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "preserving-food"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 15,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-c56f266d/autopilot/walk-autopilot-transcript-15.json",
+   "finalSha256": "sha256:337410961ec417274f7a7e0e3402b8dc2fc2e90e80efc7ecf84af9d781e7f827",
+   "sha256": "sha256:14e66ba497992c93b074221af25451ecc62f7aa188e392a3cb130504f5b01a4b",
+   "bytes": 68671,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 36,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0d59b62e-d3f9-5969-b961-0c5e26316c04",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "4cb74d76-99f1-5264-b1e3-448cda47b005"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:efd9471bd7f567b8df890e44b3acd9a41a1360507edb1d928a85319fb094b79a",
+    "rubricRevision": "sha256:e7c85c2d8d5d31687cf05e275d60fa67e5c7f2383815ef005e19bc323a3f135b",
+    "fingerprint": "sha256:4e22947b3dbedb545edb3a9256cab22a8941305b3cc62829d322a155cb265a43",
+    "passedAt": "2026-12-24T20:12:32.098087Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 11,
+   "taskCoverage": 1,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:efd9471bd7f567b8df890e44b3acd9a41a1360507edb1d928a85319fb094b79a",
+    "rubricRevision": "sha256:e7c85c2d8d5d31687cf05e275d60fa67e5c7f2383815ef005e19bc323a3f135b",
+    "fingerprint": "sha256:4e22947b3dbedb545edb3a9256cab22a8941305b3cc62829d322a155cb265a43",
+    "passedAt": "2026-12-24T20:12:32.098087Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+   "toTitle": "Lebensmittelzusammensetzung recherchieren und kategorisieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 14,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "0d59b62e-d3f9-5969-b961-0c5e26316c04",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "4cb74d76-99f1-5264-b1e3-448cda47b005",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the tool name wrongly, so I'm retrying with the registered name."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:08:30.794Z",
+   "endedAt": "2026-12-24T20:09:29.213Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:09:30.648Z",
+   "endedAt": "2026-12-24T20:13:18.419Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "33e845cc-1a7b-50d5-99b3-8079575c4e6a": "Konservierungsmethoden vergleichen",
+  "d76b80a2-5156-54f4-b3a1-546beddf0e14": "Einsatz von Sorbinsäure bewerten",
+  "0d59b62e-d3f9-5969-b961-0c5e26316c04": "Verwendung von Parabenen beurteilen (LK)",
+  "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3": "Salbei für die Polenta",
+  "4cb74d76-99f1-5264-b1e3-448cda47b005": "Parabenrezeptur anhand eines datierten Fallblatts bewerten (LK)",
+  "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f": "Lebensmittelzusammensetzung recherchieren und kategorisieren",
+  "4aeced1e-15cd-58df-83f7-68e2531c2d32": "Massenanteile berechnen und deuten"
+ },
+ "cost": {
+  "coachUsd": 1.0002,
+  "learnerUsd": 0.509,
+  "totalUsd": 1.5092
+ },
+ "startedAt": "2026-12-24T20:08:30.794Z",
+ "finishedAt": "2026-12-24T20:13:18.419Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the tool name wrongly, so I'm retrying with the registered name.",
+    "Dein aktives Lernziel: Konservierungsmethoden vergleichen\n\nDu streichst Marmelade aufs Brot. Die Marmelade glänzt feucht, das Brot fühlt sich viel trockener an. Trotzdem schimmelt die Marmelade oft viel langsamer als das Brot. Woran liegt das?\n\nEin Hinweis zum Einstieg: Keime brauchen zum Wachsen verfügbares Wasser. Ein Maß dafür ist die **Wasseraktivität** (reines Wasser = 1). Weiches Brot hat etwa 0,95. Zuckerreiche Marmelade hat etwa 0,80. Die meisten Bakterien wachsen erst oberhalb von etwa 0,91, die meisten Schimmelpilze oberhalb von etwa 0,80.\n\n**Deine Startfrage:** Was vermutest du, warum der Zucker die Wasseraktivität senkt und was das für die Zelle eines Schimmelpilzes bedeutet? Schreib einfach deine Idee auf. Wenn du unsicher bist, erkläre ich es dir gern an einem Beispiel.\n\nDanach geht es um eine Praxisaufgabe: **Zwei Wege für Weißkohl**. Dabei vergleichst du Säuern und Pasteurisieren."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sich der Zucker mit seinen vielen OH-Gruppen Wasserstoffbrücken zu den Wassermolekülen bildet und das Wasser dadurch gebunden und kaum noch frei verfügbar ist. Außerdem ist die Zuckerlösung außen viel konzentrierter als in der Zelle, also strömt per Osmose Wasser aus der Schimmelpilzzelle hinaus, sie trocknet aus und kann nicht mehr wachsen.",
+   "coach": [
+    "Das stimmt, und es ist genau der Kern.\n\n- **Wasserstoffbrücken:** Die vielen Hydroxygruppen des Zuckers binden Wasser. Dadurch sinkt die Wasseraktivität.\n- **Osmose:** Außen ist die Wasseraktivität niedriger als innen. Das Wasser wandert durch die Zellmembran aus der Zelle hinaus, und der Zelle fehlt Wasser zum Wachsen.\n\nZwei Ergänzungen:\n- Die Marmelade liegt mit 0,80 für viele Schimmelpilze nur an der Grenze. Sie wachsen dort oft nur langsamer, sie hören nicht sofort auf. Manche Arten kommen sogar mit noch weniger Wasser aus.\n- Die Fruchtsäure kommt dazu. Der niedrige pH-Wert hemmt vor allem Bakterien.\n\nJetzt kommt die Praxisaufgabe. Bitte bearbeite sie allein und schreib deine Antworten auf.\n\n**Zwei Wege für Weißkohl**\n\nAus Weißkohl entsteht auf traditionelle Weise Sauerkraut. Milchsäurebakterien wandeln dabei Zucker in Milchsäure um. Ein Betrieb pasteurisiert einen Teil des fertigen Krauts zusätzlich und verpackt ihn anschließend so, dass keine neuen Keime hineingelangen.\n\nDie folgenden Daten sind erfunden. Ein bestimmtes Bakterium, das Kohl verderben kann, wächst unter den Testbedingungen erst oberhalb von pH = 4,8. Vor dem Säuern hat der Kohl pH = 6,2, danach haben beide Portionen pH = 3,7. In gleich großen Proben findet das Labor nach dem Säuern noch 860 lebende Zellen dieses Bakteriums, nach dem zusätzlichen Erhitzen noch 14.\n\n1. Vergleiche die Wirkung des Säuerns mit der des Pasteurisierens. Wie passen die 860 lebenden Zellen zur pH-Grenze?\n2. In einer weiteren Probe steigt der pH-Wert nach dem Mischen mit frischem Kohl auf pH = 5,1. Welche Gefahr besteht dann selbst für das zuvor pasteurisierte Kraut? Welche Angabe fehlt, um die Zeit bis zum Verderb vorherzusagen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich Säuern und Pasteurisieren**\n\nSäuern: Der pH sinkt von 6,2 auf 3,7. Das liegt deutlich unter der Wachstumsgrenze von 4,8. Das Bakterium kann sich also nicht mehr vermehren. Das Säuern hemmt das Wachstum, tötet aber nicht unbedingt alle Zellen ab.\n\nPasteurisieren: Das Erhitzen denaturiert Proteine und Enzyme der Zellen und tötet den Großteil der Keime ab. Es senkt die Keimzahl von 860 auf 14. Das sind 14/860 ≈ 0,016, also etwa 1,6 % Überlebende. Rechnerisch ist die Keimzahl um etwa 98,4 % gesunken, das sind rund 1,8 Zehnerpotenzen (lg(860/14) ≈ lg 61,4 ≈ 1,79).\n\nDie 860 lebenden Zellen passen zur pH-Grenze so: Der pH-Wert 3,7 liegt unter 4,8, deshalb wachsen die Zellen nicht. Sie sind aber nicht automatisch tot. Die pH-Grenze sagt nur etwas über Wachstum, nicht über Überleben. Die Zellen sind vorhanden, aber gehemmt.\n\nKurz: Säuern hemmt (bakteriostatisch), Pasteurisieren reduziert die Keimzahl (abtötend, aber nicht vollständig, es bleiben 14 Zellen).\n\n**2. pH = 5,1**\n\nDer pH-Wert 5,1 liegt über der Grenze von 4,8. Dann können die Bakterien wieder wachsen, auch im pasteurisierten Kraut. Die 14 überlebenden Zellen (oder neu eingetragene Keime) können sich vermehren, und das Kraut kann verderben. Pasteurisieren schützt nicht dauerhaft, wenn der pH-Wert wieder über die Wachstumsgrenze steigt.\n\nWas fehlt für die Vorhersage der Zeit bis zum Verderb: die Wachstumsgeschwindigkeit des Bakteriums bei pH 5,1, also z. B. die Generationszeit (Verdopplungszeit) bei dieser Temperatur und diesem pH. Außerdem braucht man die Keimzahl, ab der das Kraut als verdorben gilt. Mit Startkeimzahl, Generationszeit und Grenzkeimzahl könnte man die Zeit berechnen (N = N0 · 2^(t/g)).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Abgabe ist überwiegend richtig.\n\n- **Säuern und Pasteurisieren unterscheiden:** Du trennst sauber zwischen Hemmen und Abtöten. Die 860 lebenden Zellen unter der pH-Grenze erklärst du richtig: Die Grenze betrifft das Wachstum, nicht das Überleben.\n- **Zellzahlen:** Du liest die Wirkung der Hitze richtig ab (860 → 14, etwa 98 % weniger). Du siehst auch, dass sie nicht vollständig ist.\n- **pH 5,1:** Du erkennst, dass das Wachstum dann wieder möglich ist. Als fehlende Angabe nennst du die Generationszeit und die Grenzkeimzahl. Das passt.\n- **Eine Kleinigkeit:** Beim Säuern fehlt noch, wodurch der pH sinkt. Das sind die Milchsäurebakterien, die Zucker in Milchsäure umwandeln.\n\nDas Ziel verlangt aber mehr als diese Aufgabe. Du sollst historische und moderne Verfahren anhand ihrer Wirkprinzipien vergleichen und bedingungsabhängige Risiken benennen. Bisher hast du Säuern und Pasteurisieren gezeigt. Kälte und Hitze mit Sporen sind noch offen. Deshalb speichere ich das Ziel noch nicht, und es folgt eine zweite Aufgabe.\n\n**Aufgabe: Drei Vorräte, drei Risiken**\n\nDrei Vorräte werden auf verschiedene Weise haltbar gemacht:\n\n- **A:** Getrocknete Apfelringe (Dörren) lagern in einer Dose. Im feuchten Keller ziehen sie Wasser aus der Luft.\n- **B:** Fleisch war monatelang in der Tiefkühltruhe und taut nun auf der Arbeitsplatte auf.\n- **C:** Grüne Bohnen werden im Glas eingekocht, also 30 Minuten bei 100 °C erhitzt. Das Glas wird luftdicht verschlossen und bei Zimmertemperatur gelagert. Die Bohnen sind kaum sauer.\n\n1. Erkläre für A, B und C jeweils das Wirkprinzip (Wasseraktivität, Kälte oder Hitze). Sage dazu, ob die Keime gehemmt oder abgetötet werden.\n2. Nenne für jeden Vorrat eine Bedingung, unter der er trotzdem verdirbt oder gefährlich wird, und begründe sie.\n3. Nenne ein zweites Verfahren, das wie A die Wasseraktivität senkt, und sage, wie es das tut."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wirkprinzipien**\n\n**A (getrocknete Apfelringe):** Beim Dörren wird Wasser entzogen, dadurch sinkt die Wasseraktivität. Den Keimen fehlt verfügbares Wasser. Sie werden gehemmt, nicht abgetötet. Sie können als ruhende Zellen oder Sporen überleben.\n\n**B (Tiefkühlfleisch):** Bei Kälte laufen Stoffwechsel und Enzymreaktionen sehr langsam ab. Zusätzlich liegt das Wasser als Eis vor und ist kaum verfügbar. Die Keime werden gehemmt, die meisten überleben aber. Einige Zellen sterben durch Eiskristalle ab, aber nicht alle.\n\n**C (eingekochte Bohnen):** Hitze denaturiert Proteine und Enzyme und tötet die vegetativen Zellen ab. Der Luftabschluss verhindert, dass neue Keime hineingelangen. Die Keime werden also größtenteils abgetötet. Bakteriensporen überstehen 100 °C aber oft.\n\n**2. Bedingungen für Verderb oder Gefahr**\n\n**A:** Im feuchten Keller nehmen die Apfelringe Wasser auf. Die Wasseraktivität steigt wieder über etwa 0,80, und Schimmelpilze können wachsen. Die Dose schützt nur, wenn sie wirklich dicht ist.\n\n**B:** Beim Auftauen auf der Arbeitsplatte steigen Temperatur und verfügbares Wasser wieder. Die überlebenden Keime vermehren sich, vor allem an der Oberfläche, die zuerst warm wird. Das Fleisch verdirbt schnell. Salmonellen können gefährlich werden. Besser taut man im Kühlschrank auf.\n\n**C:** Die Bohnen sind kaum sauer, der pH-Wert liegt also über der Wachstumsgrenze vieler Bakterien. 100 °C töten Sporen nicht sicher ab. Im luftdichten Glas bei Zimmertemperatur keimen Sporen von *Clostridium botulinum* aus und vermehren sich ohne Sauerstoff. Sie bilden das Botulinumtoxin. Das ist gefährlich, auch wenn das Glas unauffällig aussieht. Sicher wäre Erhitzen auf über 100 °C im Druckkochtopf (Autoklav) oder Ansäuern.\n\n**3. Zweites Verfahren zur Senkung der Wasseraktivität**\n\nDas Pökeln oder Salzen, zum Beispiel bei Schinken. Salz löst sich im Wasser des Lebensmittels und bindet Wasser über Ionen-Dipol-Wechselwirkungen (Hydratation). Dadurch sinkt die Wasseraktivität. Außen ist die Konzentration höher, also strömt per Osmose Wasser aus den Keimzellen hinaus. Auch das Zuckern, wie bei Marmelade, wirkt so.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Konservierungsmethoden vergleichen“ gilt nach meiner Einschätzung als gemeistert, und es ist gespeichert.\n\nDu hast beide Aufgaben allein gelöst:\n- **Wirkprinzipien:** Du trennst klar zwischen Hemmen (Wasseraktivität, Kälte, Säure) und Abtöten (Hitze). Das gilt auch dort, wo nur ein Teil der Keime stirbt.\n- **Risiken:** Du nennst für jedes Verfahren die passende Bedingung. Die Apfelringe nehmen im feuchten Keller wieder Wasser auf. Das Fleisch vermehrt Keime, wenn es auftaut. Eingekochte Bohnen sind bei Zimmertemperatur ein Botulinum-Risiko, weil Sporen 100 °C überstehen und die Bohnen kaum sauer sind.\n- **Weiteres Verfahren:** Das Pökeln und Zuckern senkt die Wasseraktivität über Hydratation und Osmose.\n\nDas nächste Lernziel wäre „Einsatz von Sorbinsäure bewerten“. Dabei geht es um Protonenübertragung, Wirkung in der Zelle und rechtliche Höchstmengen.\n\nPasst es für dich, direkt weiterzumachen? Oder möchtest du vorher noch Fragen zu den Konservierungsmethoden stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "33e845cc-1a7b-50d5-99b3-8079575c4e6a",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Mitarbeit heute. Das Ziel „Konservierungsmethoden vergleichen“ ist gespeichert. Beim nächsten Mal machen wir mit „Einsatz von Sorbinsäure bewerten“ weiter. Bis bald und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einsatz von Sorbinsäure bewerten\n\nStell dir eine Packung Toast mit der Aufschrift „Konservierungsstoff Kaliumsorbat“ vor. Was hat das Salz mit einer Säure zu tun? Und warum sagt dir die Menge allein noch wenig über den Schutz vor Schimmel?\n\nKaliumsorbat liefert in Wasser Sorbat-Ionen (A⁻). Diese können von Oxonium-Ionen ein Proton aufnehmen. Dann entsteht ungeladene Sorbinsäure (HA):\n\nHA + H₂O ⇌ H₃O⁺ + A⁻\n\nJe saurer die Lösung ist, desto größer ist der Anteil der ungeladenen Säure. Diese Moleküle kommen leichter durch die Zellmembran als die Ionen. In der Zelle können sie Protonen abgeben und dabei unter anderem die Energiegewinnung stören.\n\nJetzt bist du dran. Hier ist eine Aufgabe, die du allein lösen kannst:\n\n**Ein zweiter Zusatz für die Limonade**\n\nEin Labor vergleicht zwei Modelllimonaden mit je 270 mg/L gelöster Sorbinsäure als einzigem Konservierungsstoff. Bei pH 3,8 sind rund 90 % ungeladen, bei pH 5,8 rund 8 %. Im erfundenen Test vermehrt sich eine Hefe in der saureren Limonade kaum, in der anderen stark. Ohne Sorbinsäure wächst sie in beiden gleich gut.\n\n1. Wie viel Sorbinsäure liegt jeweils ungeladen vor? Erkläre den Befund mit der Protonenübertragung und dem Weg in die Hefezelle.\n2. Beide Limonaden gehören zur Kategorie 14.1.4 (aromatisierte Getränke) und enthalten keine Milch. Nach Anhang II der Verordnung (EG) Nr. 1333/2008, Fassung vom 8. November 2026, gelten für Sorbinsäure und Kaliumsorbat zusammen, als freie Säure gerechnet, höchstens 300 mg/L. Kommt Benzoesäure oder ein Benzoat hinzu, sinkt diese Grenze auf 250 mg/L. Für Benzoesäure und Benzoate zusammen gelten höchstens 150 mg/L als Benzoesäure.\n   - Prüfe für die weniger saure Limonade die bisherige Menge.\n   - Beurteile dann einen Entwurf mit unverändertem Sorbinsäuregehalt und zusätzlich 95 mg/L Benzoesäure.\n3. Was lässt sich aus dem Hefetest über die Wirkung dieser Mischung schließen?\n\nWenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir den Schritt gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\n\nRechnung:\n- pH 3,8: 0,90 · 270 mg/L = 243 mg/L ungeladene Sorbinsäure\n- pH 5,8: 0,08 · 270 mg/L = 21,6 mg/L ungeladene Sorbinsäure\n\nKontrolle: 243 + 21,6 sind weniger als 2 · 270, das passt. Der Unterschied beträgt etwa den Faktor 11.\n\nErklärung: Das Gleichgewicht HA + H₂O ⇌ H₃O⁺ + A⁻ liegt bei hoher H₃O⁺-Konzentration (pH 3,8) weiter links. Die Sorbat-Ionen nehmen Protonen auf und bilden ungeladene HA-Moleküle. Bei pH 5,8 gibt es kaum H₃O⁺, daher bleibt die meiste Säure als A⁻ vorliegen. Nur die ungeladenen Moleküle kommen gut durch die Zellmembran der Hefe. Im Zellinneren gibt HA wieder Protonen ab, und das stört unter anderem die Energiegewinnung. Deshalb wächst die Hefe in der sauren Limonade kaum, in der weniger sauren stark. Die Gesamtmenge ist gleich, entscheidend ist der Anteil an HA.\n\n**Teilaufgabe 2**\n\n- Weniger saure Limonade: Sie enthält 270 mg/L Sorbinsäure und die Grenze ohne Benzoat liegt bei 300 mg/L. 270 mg/L < 300 mg/L, also ist die Menge zulässig. Dass dort nur 8 % ungeladen vorliegen, spielt für den Grenzwert keine Rolle. Er gilt für die Gesamtmenge als freie Säure.\n- Entwurf mit 270 mg/L Sorbinsäure und 95 mg/L Benzoesäure:\n  - Benzoesäure: 95 mg/L ≤ 150 mg/L, dieser Teil ist in Ordnung.\n  - Sorbinsäure: Sobald Benzoesäure oder ein Benzoat dabei ist, gilt für Sorbinsäure nur noch 250 mg/L. 270 mg/L > 250 mg/L, der Entwurf ist also nicht zulässig.\n  - Möglicher Ausweg: Sorbinsäure auf höchstens 250 mg/L senken, also mindestens 20 mg/L weniger. Dann wäre das Ganze nach den genannten Regeln erlaubt. Ob der Schutz dann noch reicht, muss man testen.\n\n**Teilaufgabe 3**\n\nAus dem Hefetest lässt sich über die Mischung nichts schließen. Er wurde nur mit Sorbinsäure als einzigem Konservierungsstoff gemacht und zeigt, wie stark der pH-Wert die Wirkung von Sorbinsäure beeinflusst. Ob Benzoesäure die Wirkung verstärkt, nur addiert oder gar nichts bringt, wissen wir nicht. Auch die verringerte Sorbinsäuremenge von höchstens 250 mg/L wurde nicht getestet.\n\nDafür bräuchte man einen neuen Test beim gleichen pH-Wert mit diesen Ansätzen:\n- ohne Zusatz\n- nur Sorbinsäure (≤ 250 mg/L)\n- nur Benzoesäure\n- Mischung\n\nVerglichen würde das Hefewachstum. Auch der Hefetest selbst ist nur ein erfundenes Modell und sagt nichts über andere Mikroorganismen aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gemacht. Meiner Einschätzung nach hast du das Lernziel „Einsatz von Sorbinsäure bewerten“ gemeistert, und es ist gespeichert.\n\n- **Wirkweise:** Du hast die ungeladenen Anteile richtig berechnet: 243 mg/L bei pH 3,8 und 21,6 mg/L bei pH 5,8. Du hast die Hemmung über das Gleichgewicht, den Membrandurchtritt von HA und die Störung der Energiegewinnung in der Zelle erklärt. Dass die Gesamtmenge gleich ist und der HA-Anteil entscheidet, hast du klar benannt.\n- **Rechtliche Beurteilung:** Du hast die bisherige Menge gegen 300 mg/L geprüft. Beim Entwurf mit Benzoesäure hast du erkannt, dass die Sorbinsäuregrenze auf 250 mg/L sinkt. Deshalb ist der Entwurf mit 270 mg/L nicht zulässig, obwohl die 95 mg/L Benzoesäure unter 150 mg/L liegen. Auch den Ausweg hast du gefunden.\n- **Aussagegrenzen:** Du hast gesehen, dass der Hefetest über die Mischung nichts sagt. Dein Versuchsplan mit vier Ansätzen war sauber. Außerdem hast du betont, dass der Test nur ein Modell ist.\n\nAls Nächstes ist „Verwendung von Parabenen beurteilen (LK)“ dran. Dabei geht es um die Struktur und Löslichkeit der Ester und um ihre Verwendungsbedingungen. Passt das für dich, oder möchtest du noch bei der Sorbinsäure bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d76b80a2-5156-54f4-b3a1-546beddf0e14",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d59b62e-d3f9-5969-b961-0c5e26316c04",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d59b62e-d3f9-5969-b961-0c5e26316c04",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verwendung von Parabenen beurteilen (LK)\n\nIn einem klaren Shampoo schwimmen nach dem Abkühlen kleine Kristalle. Ausgerechnet der Stoff, der Pilze besonders gut hemmt, hat sich abgeschieden. Wie kann das passieren?\n\nParabene sind Ester der p-Hydroxybenzoesäure: HO–C₆H₄–COO–R. Hydroxygruppe und Estergruppe sitzen am Benzolring einander gegenüber. Der Rest R ist bei Propylparaben –CH₂–CH₂–CH₃ und bei Butylparaben –CH₂–CH₂–CH₂–CH₃. Beide Gruppen können Wasserstoffbrücken zu Wasser bilden. Mit längerer Kette wächst aber der unpolare Teil, und die Löslichkeit in Wasser sinkt. Für die Wirkung zählt im Modell nur der gelöste Anteil. Für eine gesetzliche Höchstmenge zählt dagegen der gesamte Zusatz, auch wenn ein Teil auskristallisiert.\n\nJetzt bist du dran:\n\n**Ein Überzug für Lebkuchen**\n\nEin erfundener Betrieb prüft zwei Ester für einen wasserhaltigen Zuckerguss. Am Benzolring stehen sich die Gruppen jeweils gegenüber.\n\n- Methylparaben: HO–C₆H₄–COO–CH₃\n- Butylparaben: HO–C₆H₄–COO–CH₂–CH₂–CH₂–CH₃\n\nDer Guss enthält schon 1 270 mg/kg Sorbinsäure. Damit allein wächst der Testpilz noch. Die erfundenen Daten gelten für den fertigen Guss mit dieser Menge Sorbinsäure. Um die Stoffe zusammenzuzählen, rechnet man die Masse jedes Esters in die entsprechende Masse seiner Ausgangssäure um. In der Tabelle ist das schon geschehen.\n\n| Ester | löslich im Guss | gelöst nötig, um den Pilz zu hemmen | geplant |\n| --- | --- | --- | --- |\n| Methylparaben | 850 mg/kg | 210 mg/kg | 240 mg/kg |\n| Butylparaben | 110 mg/kg | 85 mg/kg | 105 mg/kg |\n\n1. Wie passt die Löslichkeit zum Bau der beiden Ester?\n2. Prüfe, ob die geplanten Mengen jeweils für den Test reichen.\n3. Der Guss gehört zur Kategorie 05.4 für Überzüge. Nach Anhang II der Verordnung (EG) Nr. 1333/2008, Fassung vom 8. November 2026, ist von diesen beiden Estern hier nur Methylparaben aufgeführt. Für die zugelassenen Parabene gelten höchstens 300 mg/kg. Für sie und die Sorbinsäure zusammen gelten in diesem Fall höchstens 1 500 mg/kg. Weitere Konservierungsstoffe sind nicht enthalten. Beurteile beide Entwürfe.\n4. Welcher Bereich bleibt rechnerisch für einen Ester, wenn die Wirkung im Test und alle genannten Vorgaben erfüllt sein sollen?\n5. Gilt dein Ergebnis auch für einen Guss ohne Sorbinsäure?\n\nWenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich ihn dir an einem Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d59b62e-d3f9-5969-b961-0c5e26316c04",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\n\nBeide Ester haben am Ring eine OH-Gruppe und eine Estergruppe, die Wasserstoffbrücken zu Wasser bilden können. Der Unterschied liegt im Rest R. Methylparaben hat nur –CH₃, der unpolare Teil ist klein, und die Löslichkeit ist hoch (850 mg/kg). Butylparaben hat –C₄H₉. Der unpolare Teil ist größer, und die Löslichkeit ist viel geringer (110 mg/kg). Das Verhältnis beträgt etwa 850 : 110 ≈ 7,7.\n\n**Teilaufgabe 2**\n\nFür die Wirkung zählt nur der gelöste Anteil. Gelöst ist höchstens so viel wie die Löslichkeit, und es kann nicht mehr gelöst sein, als zugesetzt wurde.\n- Methylparaben: 240 mg/kg < 850 mg/kg, also ist alles gelöst. 240 ≥ 210, es reicht.\n- Butylparaben: 105 mg/kg < 110 mg/kg, also ist ebenfalls alles gelöst. 105 ≥ 85, es reicht. Der Abstand zur Löslichkeitsgrenze ist mit 5 mg/kg aber klein. Bei Abkühlung oder anderer Zusammensetzung könnte etwas auskristallisieren. Selbst dann blieben bis 110 mg/kg gelöst, und das liegt noch über 85.\n\n**Teilaufgabe 3**\n\n- Butylparaben (105 mg/kg): In Kategorie 05.4 ist es laut Aufgabe nicht aufgeführt. Es ist daher nicht zulässig, auch wenn die Menge niedrig ist und wirkt.\n- Methylparaben (240 mg/kg): Die Einzelgrenze für Parabene beträgt 300 mg/kg, 240 ≤ 300 passt. Die Summe mit Sorbinsäure ist 1 270 + 240 = 1 510 mg/kg. Das ist mehr als 1 500, also zu viel um 10 mg/kg. Der Entwurf ist nicht zulässig.\n\nKontrolle: 1 500 − 1 270 = 230. Mehr als 230 mg/kg Methylparaben passen also nicht dazu.\n\n**Teilaufgabe 4**\n\nFür Methylparaben gilt:\n- Wirkung: ≥ 210 mg/kg gelöst. Die Löslichkeit von 850 mg/kg ist kein Problem, also ist die zugesetzte Menge ≥ 210 mg/kg.\n- Einzelgrenze: ≤ 300 mg/kg.\n- Summengrenze: ≤ 1 500 − 1 270 = 230 mg/kg.\n\nDie strengste obere Grenze ist 230. Der Bereich ist also **210 bis 230 mg/kg** Methylparaben, gerechnet als Säure. Für Butylparaben bleibt kein Bereich, weil es nicht aufgeführt ist.\n\n**Teilaufgabe 5**\n\nNicht ohne Weiteres. Die Daten gelten für den Guss mit 1 270 mg/kg Sorbinsäure. Ohne sie fehlt deren Beitrag zur Hemmung, und die nötige gelöste Menge Methylparaben könnte höher als 210 mg/kg liegen. Rechtlich entfällt zwar die Summenbegrenzung durch die Sorbinsäure, aber die Einzelgrenze von 300 mg/kg bleibt. Ob 300 mg/kg dann ausreichen, wissen wir nicht. Man müsste den Guss ohne Sorbinsäure neu testen. Die Löslichkeit von 850 mg/kg könnte sich außerdem ändern, wenn sich die Zusammensetzung ändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe. Meiner Einschätzung nach hast du das Lernziel „Verwendung von Parabenen beurteilen (LK)“ gemeistert, und es ist gespeichert.\n\n- **Struktur und Löslichkeit:** Du hast die gemeinsamen polaren Gruppen und den unterschiedlich großen unpolaren Rest sauber verbunden. Das passt zu den Löslichkeiten 850 und 110 mg/kg.\n- **Wirkung und Vorgaben:** Du hast beide Entwürfe nach Löslichkeit, Hemmung, Stoffauswahl und Höchstmengen geprüft. Butylparaben ist nicht aufgeführt, also nicht zulässig. Bei Methylparaben liegen 240 mg/kg über der Summengrenze: 1 270 + 240 = 1 510 mg/kg, erlaubt sind 1 500.\n- **Bereich und Grenzen:** Du hast 210 bis 230 mg/kg als möglichen Bereich hergeleitet. Außerdem hast du richtig gesagt, dass das nur für den getesteten Guss mit Sorbinsäure gilt.\n\nAls Nächstes folgt „Parabenrezeptur anhand eines datierten Fallblatts bewerten (LK)“. Das ist eine Prüfung. Du bekommst eine zusammenhängende Aufgabe mit 24 BE und bearbeitest sie allein. Ich gebe dabei keine Hinweise und bespreche nichts, bis du alles abgegeben hast. Ist das für dich in Ordnung, oder möchtest du vorher noch etwas zu den Parabenen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d59b62e-d3f9-5969-b961-0c5e26316c04",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d59b62e-d3f9-5969-b961-0c5e26316c04",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cb74d76-99f1-5264-b1e3-448cda47b005",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cb74d76-99f1-5264-b1e3-448cda47b005",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1 (Struktur und Löslichkeit)**\n\nGemeinsame polare Anteile:\n- Die phenolische OH-Gruppe kann Wasserstoffbrücken als Donor und als Akzeptor bilden.\n- Die Estergruppe –C(=O)–O– hat ein C=O-Sauerstoffatom, das als Akzeptor für Wasserstoffbrücken zu Wasser dient. Auch das Ester-O ist polar.\n- Beide Gruppen stehen in para-Stellung am Benzolring (Positionen 1 und 4). Der Ring selbst ist überwiegend unpolar.\n\nStrukturunterschied: Methylparaben hat als Rest R nur –CH₃. Propylparaben hat –CH₂–CH₂–CH₃. Der unpolare Kohlenwasserstoffrest ist damit größer, und das Molekül ist insgesamt hydrophober. Der polare Anteil bleibt gleich, aber der unpolare Teil lagert sich schlechter in das Wasserstoffbrücken-Netz des Wassers ein. Das passt zu Material 2: Bei 22 °C lösen sich 0,30 % Methylparaben, aber nur 0,04 % Propylparaben, ein Verhältnis von 7,5. Bei 10 °C ist es 0,25 % zu 0,02 %, also 12,5.\n\n**Teilaufgabe 2 (Keimdaten)**\n\nMittelwerte nach sieben Tagen:\n- Kontrolle: (90 000 + 100 000 + 110 000)/3 = 100 000 KBE/mL\n- M (0,15 % Methylparaben): (200 + 250 + 300)/3 = 250 KBE/mL\n- P (0,03 % Propylparaben): (40 + 50 + 60)/3 = 50 KBE/mL\n\nVergleich mit der Kontrolle:\n- M: 100 000 / 250 = Faktor 400 weniger, also etwa 99,75 % Reduktion.\n- P: 100 000 / 50 = Faktor 2 000 weniger, also etwa 99,95 % Reduktion.\n- Die Einzelwerte überlappen nicht. Alle M-Werte (200–300) und alle P-Werte (40–60) liegen weit unter der Kontrolle (≥ 90 000), und P liegt unter M.\n\nKontrolle der Rechnung: 250 · 400 = 100 000 und 50 · 2 000 = 100 000. Das passt.\n\nWas die Daten erlauben:\n- Unter den geprüften Bedingungen (22 °C, sieben Tage, ein Modellkeim, diese Grundlage, pH 5,5, diese Konzentrationen) hemmen beide Rezepturen das Wachstum stark.\n- P hat bei geringerer eingesetzter Masse die niedrigere Keimzahl. Das ist ein Hinweis auf stärkere Wirkung je Masse. Der Vergleich ist aber nicht sauber, weil Ester und Konzentration gleichzeitig verschieden sind. Es wurde nur je eine Konzentration getestet.\n\nWas die Daten nicht erlauben:\n- Aussagen über andere Temperaturen, besonders 10 °C, andere Keime, längere Lagerzeiten, Verträglichkeit oder Sicherheit.\n- Eine statistisch abgesicherte Aussage, denn es sind nur drei Parallelen.\n- Schlüsse über das Verhalten bei einem teilweise ungelösten Ester.\n\n**Teilaufgabe 3 (Entscheidung)**\n\nLöslichkeit im Bereich 10–22 °C (linear modelliert, die Grenze ist am kleinsten bei 10 °C):\n- M: 0,15 % ≤ 0,25 % (Minimum bei 10 °C), also im ganzen Bereich vollständig gelöst. ✔\n- P: 0,03 % ≤ 0,04 % bei 22 °C, aber 0,03 % > 0,02 % bei 10 °C. ✘\n- Ab welcher Temperatur reicht P? Grenze(T) = 0,02 + (T − 10)/12 · 0,02 %. Gleichsetzen mit 0,03 ergibt (T − 10)/12 = 0,5, also T = 16 °C. Unterhalb von etwa 16 °C wäre P in diesem Modell nicht vollständig gelöst. Das hängt von der Interpolationsannahme ab.\n\nInterne Höchstmenge:\n- M: 0,15 % ≤ 0,20 % ✔\n- P: 0,03 % ≤ 0,05 % ✔\n\nKeimvorgabe (alle drei Ansätze ≤ 1 000 KBE/mL bei 22 °C):\n- M: 200, 250, 300 ✔\n- P: 40, 50, 60 ✔\n\nErgebnis: M erfüllt alle drei Kriterien. P erfüllt die Höchstmenge und die Keimvorgabe, verletzt aber die Löslichkeitsvorgabe im unteren Temperaturbereich. **Rezeptur M ist als Ausgangspunkt weiterer Prüfungen geeigneter.**\n\nWarum der kleinere Keimwert allein nicht trägt:\n- Die Keimvorgabe ist eine Schwelle von 1 000 KBE/mL, und beide Rezepturen liegen weit darunter. Der noch kleinere Wert von P bringt für das Kriterium keinen zusätzlichen Vorteil.\n- Der Test lief nur bei 22 °C, wo P gerade noch vollständig gelöst ist. Dort, wo P nicht mehr vollständig gelöst ist (unter etwa 16 °C), gibt es keine Keimdaten. Der gute Wert von P lässt sich also nicht auf diesen Bereich übertragen.\n- Die Löslichkeitsbedingung ist eine eigene Vorgabe, die unabhängig von der Keimzahl erfüllt sein muss.\n- M und P unterscheiden sich in Ester und Konzentration. Der Keimwert zeigt deshalb nicht, welche Rezeptur insgesamt besser ist.\n\n**Teilaufgabe 4 (fehlende Nachweise)**\n\n1. Fehlender Nachweis: Keimhemmung bei 10 °C (und andere Keime, längere Lagerzeit).\n   Zulässig bleibt: Bei 22 °C und sieben Tagen hemmen beide Rezepturen den einen Modellkeim stark (M etwa um Faktor 400, P um Faktor 2 000). Nur für diese Bedingungen darf man das sagen.\n2. Fehlender Nachweis: Hautverträglichkeit und toxikologische Bewertung.\n   Zulässig bleibt: Rezeptur M ist nach den internen Fallkriterien (Löslichkeit, interne Höchstmenge, Keimvorgabe) eine begründete Wahl für weitere Prüfungen. Über Unbedenklichkeit, Freigabe oder Verwendung am Menschen sagt das nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 24 von 24 BE, bestanden.** Meiner Einschätzung nach ist die Prüfung bestanden und das Lernziel „Parabenrezeptur anhand eines datierten Fallblatts bewerten (LK)“ gespeichert.\n\n**Aufgabe 1 (6/6):** Du hast die gemeinsamen polaren Gruppen genannt: phenolische OH-Gruppe und Estergruppe, jeweils mit Wasserstoffbrücken. Den längeren Propylrest hast du als größeren unpolaren Anteil erklärt. Die Löslichkeitsverhältnisse hast du mit den Fallwerten belegt: 7,5 bei 22 °C und 12,5 bei 10 °C. Das entspricht der Musterlösung.\n\n**Aufgabe 2 (6/6):** Du hast die Mittelwerte richtig berechnet: 100 000, 250 und 50 KBE/mL. Alle drei Ansätze hast du mit der Kontrolle verglichen und die Aussage auf 22 °C, sieben Tage und einen Modellkeim begrenzt. Dass Ester und Konzentration gleichzeitig verschieden sind, hast du sauber abgegrenzt.\n\n**Aufgabe 3 (8/8):** Du hast M bei Löslichkeit, Höchstmenge und Keimvorgabe geprüft und alle drei erfüllt gefunden. Bei P hast du den Löslichkeitskonflikt gefunden: 0,03 % liegen über 0,02 % bei 10 °C. Dein Umschlagspunkt von etwa 16 °C unter der linearen Modellannahme war eine schöne Ergänzung. Du hast außerdem erklärt, warum der kleinere Keimwert von P die Entscheidung nicht trägt. Die Wahl von M hast du als vorläufig und ohne Freigabe eingeordnet.\n\n**Aufgabe 4 (4/4):** Du hast zwei verschiedene fehlende Nachweise genannt: Keimhemmung bei 10 °C bzw. bei anderen Keimen und längerer Lagerung sowie Verträglichkeit und Toxikologie. Zu jedem hast du eine passende, weiterhin zulässige Aussage angegeben.\n\nAls Nächstes ist die Prüfung „Salbei für die Polenta“ dran. Sie hat 20 BE und verbindet Konservierung durch Trocknen, pH-Wert und Sorbinsäure sowie Ethylparaben mit den Höchstmengen. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du zuerst noch Fragen zu dieser Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4cb74d76-99f1-5264-b1e3-448cda47b005",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4cb74d76-99f1-5264-b1e3-448cda47b005",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 24
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4cb74d76-99f1-5264-b1e3-448cda47b005",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 24.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Salbei für die Polenta\n\nDas ist wieder eine Prüfung wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst einmal ab. Vorher bespreche oder prüfe ich keinen Teil und gebe keine Hinweise. Du kannst auch nur das abgeben, was du hast. Das wird dann so bewertet, wie es ist. Maximal erreichbar sind 20 BE.\n\nEine Großküche prüft Zutaten für ein Menü. Der Fall und alle Testdaten sind erfunden. Für die Höchstmengen gilt jeweils Anhang II der Verordnung (EG) Nr. 1333/2008, Fassung vom 8. November 2026.\n\n**A · Polenta mit Salbei**\n\nFrüher hängte man Salbei in Bündeln zum Trocknen auf. Heute liefert ein Betrieb die Blätter auch tiefgefroren. Nach einem Stromausfall liegen beide Sorten in getrennten, dichten Beuteln bei Zimmertemperatur. Der gefrorene Salbei ist aufgetaut. Die Wasseraktivität beträgt bei den getrockneten Blättern 0,54, bei den aufgetauten 0,97. Ein bestimmter Pilz braucht bei dieser Temperatur mindestens 0,88.\n\nAuf welchen Blättern könnte der Pilz jetzt wachsen? Vergleiche die beiden Verfahren und erkläre den Unterschied nach dem Stromausfall mit den Messwerten. Welche Rolle spielen die dichten Beutel für den Wassergehalt?\n\nPolenta ist ein Brei aus Maisgrieß. In zwei Proben prüft ein Labor dieselbe Hefe. Ohne Zusatz wächst sie bei beiden pH-Werten gleich gut. Im Modell wächst die Hefe während der vier Testtage, wenn weniger als 92 mg/kg als ungeladene Sorbinsäure vorliegen. Ab dieser Grenze wächst sie nicht mehr. Die Säure ist vollständig gelöst.\n\n| Probe | Sorbinsäure insgesamt | Hefe nach vier Tagen |\n| --- | --- | --- |\n| R | 140 mg/kg | keine Zunahme |\n| S | 190 mg/kg | Zunahme |\n\nDie beiden pH-Etiketten sind abgefallen. Jeder Wert gehört zu genau einer Probe. Bei pH = 4,3 sind rund 74 % ungeladen, bei pH = 5,3 rund 22 %. Für die Sorbinsäure steht hier HA, für das Sorbat-Ion A⁻.\n\nHA + H₂O ⇌ H₃O⁺ + A⁻\n\nWelche Zuordnung der Etiketten erklärt das unterschiedliche Wachstum? Begründe sie rechnerisch mit der Hemmgrenze. Erkläre dazu anhand der Reaktionsgleichung, wie aus dem Sorbat-Ion die Form entsteht, die leichter durch die Zellmembran gelangt. Wozu dienen die Proben ohne Zusatz?\n\nEin anderer Entwurf sieht für 2,4 kg fertige Polenta insgesamt 348 mg Sorbinsäure und zusätzlich Kaliumsorbat vor. Das Salz entspricht bereits umgerechnet 68 mg Sorbinsäure je Kilogramm Polenta. In der Kategorie 06.7 gilt für Polenta eine gemeinsame Höchstmenge von 200 mg/kg für Sorbinsäure und Kaliumsorbat, als freie Säure gerechnet. Beurteile den Entwurf nach dieser Vorgabe. Wie groß ist der Abstand zur Grenze je Kilogramm?\n\n**B · Zum Kaffee**\n\nEin Betrieb prüft eine flüssige Tafelsüße, mit der man Getränke süßen kann. Sie enthält 82 % Wasser. Als einziger Konservierungsstoff ist Ethylparaben vorgesehen, HO–C₆H₄–COO–CH₂–CH₃. Zum Vergleich hat das Labor in einer getrennten Probe die Löslichkeit von Pentylparaben bestimmt, HO–C₆H₄–COO–CH₂–CH₂–CH₂–CH₂–CH₃. Bei beiden Estern stehen sich die Gruppen am Ring gegenüber. Alle Estermengen sind schon auf die Masse der zugehörigen freien Säure umgerechnet.\n\nBei 12 °C lösen sich in dieser Tafelsüße von einem Ester höchstens 24 mg/kg, vom anderen 460 mg/kg. Die Reihenfolge der Löslichkeiten ist dieselbe wie in Wasser.\n\nGeplant sind 540 mg/kg Ethylparaben. Was sich nicht löst, bildet Kristalle. Im Modell reichen bei dieser Temperatur 420 mg/kg gelöster Ester aus, um die Vermehrung eines Testpilzes acht Tage lang zu verhindern. Für flüssige Tafelsüße der Kategorie 11.4.1 gilt der Eintrag für Ethylparaben nur bei mehr als 75 % Wasser. Die Höchstmenge beträgt hier 500 mg/kg im fertigen Produkt.\n\nLies diesen Auszug aus dem Prüfbericht:\n\n„Trotz der Kristalle reicht der gelöste Anteil für den Test. Weil weniger als die Höchstmenge gelöst ist, erfüllt der Entwurf die EU-Vorgabe.“\n\nPrüfe die Begründung. Leite dazu aus dem Bau der beiden Moleküle ab, welcher Löslichkeitswert zum Ethylparaben gehört. Beziehe die Wirkung und beide Bedingungen des Eintrags in dein Urteil ein. Wie viel bleibt je Kilogramm ungelöst?\n\n**C · Eine gemeinsame Zusage**\n\nDie Küche plant für Polenta nach Rezeptur R und die Tafelsüße dieselbe Aufschrift:\n\n„Nach dem Öffnen zwei Wochen vor allen Pilzen geschützt.“\n\nBeurteile anhand der untersuchten Pilze und der Testdauer, wie weit die Ergebnisse diese Zusage tragen. Nenne eine zusätzliche Untersuchung, die eine der Lücken schließen würde.\n\nGib deine Bearbeitung gesammelt ab, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Polenta mit Salbei**\n\n*Salbei nach dem Stromausfall*\n- Getrocknet: a_w = 0,54 < 0,88. Der Pilz kann hier nicht wachsen.\n- Aufgetaut: a_w = 0,97 > 0,88. Hier kann der Pilz wachsen, bei Zimmertemperatur sogar gut.\n- Beim Trocknen wird den Blättern Wasser entzogen. Das wirkt dauerhaft, solange kein Wasser dazukommt. Beim Gefrieren bleibt das Wasser in den Blättern und ist nur festgefroren, die Kälte hemmt das Wachstum. Nach dem Auftauen ist das Wasser wieder verfügbar, die Hemmung ist weg.\n- Die dichten Beutel lassen weder Wasser entweichen noch eindringen. Die getrockneten Blätter bleiben trocken, die aufgetauten bleiben feucht und trocknen nicht ab. Der Unterschied bleibt also bestehen.\n\n*Zuordnung der pH-Etiketten (Hemmgrenze 92 mg/kg HA)*\n- Variante 1: R = pH 4,3 und S = pH 5,3.\n  - R: 0,74 · 140 = 103,6 mg/kg ≥ 92, keine Zunahme. ✔\n  - S: 0,22 · 190 = 41,8 mg/kg < 92, Zunahme. ✔\n- Variante 2: R = pH 5,3 und S = pH 4,3.\n  - R: 0,22 · 140 = 30,8 mg/kg < 92, es müsste Wachstum geben. ✘\n  - S: 0,74 · 190 = 140,6 mg/kg ≥ 92, es dürfte kein Wachstum geben. ✘\n\nNur Variante 1 passt: **R hat pH 4,3, S hat pH 5,3.** S enthält mehr Sorbinsäure insgesamt, aber weniger davon ungeladen. Entscheidend ist also der HA-Anteil.\n\n*Reaktionsgleichung:* Bei der Bildung von HA läuft die Rückreaktion ab: A⁻ + H₃O⁺ → HA + H₂O. Das Sorbat-Ion nimmt von einem Oxonium-Ion ein Proton auf. Bei pH 4,3 gibt es mehr H₃O⁺ als bei pH 5,3, das Gleichgewicht liegt weiter links, und es entsteht mehr ungeladenes HA. Dieses kommt leichter durch die Zellmembran als A⁻.\n\n*Proben ohne Zusatz:* Sie sind die Kontrolle. Die Hefe wächst dort bei beiden pH-Werten gleich gut. Der Unterschied in R und S geht also auf die Sorbinsäure zurück und nicht auf den pH-Wert allein.\n\n*Entwurf mit Kaliumsorbat*\n- 348 mg / 2,4 kg = 145 mg/kg Sorbinsäure\n- 145 + 68 = 213 mg/kg\n- Grenze: 200 mg/kg. 213 > 200, der Entwurf ist nicht zulässig.\n- Der Abstand beträgt 13 mg/kg (zu viel).\n\n**Teil B · Zum Kaffee**\n\n*Welcher Wert gehört zu Ethylparaben?*\nEthylparaben hat nur einen kurzen Rest (–C₂H₅), Pentylparaben einen langen (–C₅H₁₁). Die polaren Gruppen sind gleich. Der längere unpolare Rest macht Pentylparaben schlechter wasserlöslich. Zu **Ethylparaben gehören daher 460 mg/kg**, zu Pentylparaben 24 mg/kg.\n\n*Wirkung*\n- Gelöst sind höchstens 460 mg/kg. 460 ≥ 420, die Wirkung im Test reicht.\n- Ungelöst bleiben 540 − 460 = **80 mg/kg**, die als Kristalle vorliegen.\n\n*Rechtliche Bedingungen*\n- Bedingung 1: Wasseranteil mehr als 75 %. Die Tafelsüße hat 82 %, das ist erfüllt.\n- Bedingung 2: Höchstmenge 500 mg/kg im fertigen Produkt. Hier zählt die gesamte zugesetzte Menge, auch der auskristallisierte Teil. 540 > 500, das sind 40 mg/kg zu viel. **Der Entwurf ist nicht zulässig.**\n\n*Prüfung des Berichts:* Der erste Teil stimmt, der gelöste Anteil reicht für den Test. Der zweite Teil ist falsch. Dass gelöst weniger als 500 mg/kg vorliegt (460), ist für die Höchstmenge unerheblich. Maßgeblich ist die gesamte Menge von 540 mg/kg. Rechnerisch käme ein Zusatz von 420 bis 500 mg/kg infrage. Dann wäre alles gelöst, die Wirkung reicht, und die Grenze wird eingehalten.\n\n**Teil C · Gemeinsame Zusage**\n\nDie Zusage „zwei Wochen vor allen Pilzen geschützt“ wird von den Ergebnissen nicht getragen:\n- Getestet wurden nur eine Hefe bei der Polenta und ein Testpilz bei der Tafelsüße, nicht „alle Pilze“.\n- Die Testdauer betrug vier Tage bei der Polenta und acht Tage bei der Tafelsüße. Zwei Wochen sind 14 Tage und damit länger als beide Tests.\n- Die Daten gelten nur für die geprüften Bedingungen, bei der Süße etwa 12 °C. Beide Produkte sind ein anderer Fall als die Zusage „nach dem Öffnen“.\n- Die Tafelsüße-Rezeptur mit 540 mg/kg wäre außerdem nach dem Entwurf nicht zulässig.\n\nZusätzliche Untersuchung: ein Haltbarkeitstest über mindestens 14 Tage mit mehreren Pilzarten, auch Schimmelpilzen, bei den üblichen Lagerbedingungen nach dem Öffnen. Das würde die Lücken bei Dauer und Pilzauswahl schließen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 BE, bestanden.** Meiner Einschätzung nach ist die Prüfung bestanden und das Lernziel „Salbei für die Polenta“ gespeichert.\n\n**A · Salbei und Polenta (12/12)**\n- **Salbei (4/4):** Du hast Wasserentzug beim Trocknen und festgefrorenes Wasser beim Gefrieren sauber unterschieden. Mit a_w = 0,54 < 0,88 und 0,97 > 0,88 hast du erklärt, warum nur der aufgetaute Salbei das Wachstum zulässt. Die dichten Beutel, die den Unterschied erhalten, hast du richtig eingeordnet.\n- **pH-Etiketten (4/4):** Du hast beide Zuordnungen durchgerechnet. R bei pH 4,3 hat 103,6 mg/kg ungeladen (≥ 92, keine Zunahme), S bei pH 5,3 hat 41,8 mg/kg (< 92, Zunahme). Die Rückreaktion A⁻ + H₃O⁺ → HA + H₂O und die Kontrollproben hast du richtig erklärt.\n- **Kaliumsorbat-Entwurf (4/4):** 145 + 68 = 213 mg/kg liegt 13 mg/kg über der Grenze von 200 mg/kg. Du hast dabei als freie Säure gezählt.\n\n**B · Tafelsüße (4/4):** Dem kürzeren Ethylrest hast du richtig 460 mg/kg zugeordnet. Die gelösten 460 mg/kg reichen für den Test (≥ 420), und 80 mg/kg bleiben ungelöst. Den Fehler im Prüfbericht hast du klar benannt: Für die Höchstmenge zählen alle 540 mg/kg, auch die Kristalle. 540 > 500 heißt also durchgefallen. Der Wasseranteil von 82 % erfüllt die Bedingung > 75 %.\n\n**C · Zusage (4/4):** Du hast begründet, dass die Zusage nicht belegt ist. Es wurde nur je ein Pilz getestet, nicht „alle Pilze“, und die Testdauer von vier bzw. acht Tagen liegt unter den zwei Wochen. Deine Untersuchung war ein 14-Tage-Test mit mehreren Pilzarten unter üblichen Lagerbedingungen.\n\nMit diesem Ergebnis sind alle fünf Lernziele dieses Abschnitts „Lebensmittel haltbar machen“ gemeistert. Aktuell ist kein weiteres Lernziel angeboten. Weiter lernen kannst du im Cockpit auf skillpilot.com. Möchtest du jetzt eine Pause machen, oder hast du noch Fragen zu einer der Aufgaben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b7cda9eb-2261-58ee-98aa-4fa4cc00f8a3",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 23.4
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Eine Frage habe ich noch: In Teil C habe ich auch erwähnt, dass die Tafelsüße-Rezeptur mit 540 mg/kg nicht zulässig wäre. Gehört das eigentlich zur Beurteilung der Zusage, oder war das schon ein anderer Punkt?\n\nIch habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Gibt es noch etwas, das ich im Bereich Chemie angehen kann?",
+   "coach": [
+    "**Zu deiner Frage:** Der Hinweis auf die 540 mg/kg gehört zu Teil B, nicht zur Beurteilung der Zusage in Teil C. Teil C fragt, wie weit die Testergebnisse die Zusage „zwei Wochen vor allen Pilzen geschützt“ tragen. Dafür zählen die untersuchten Pilze und die Testdauer. Das hast du vollständig und richtig beantwortet. Der Satz zur Zulässigkeit war inhaltlich richtig, hat aber nicht zur Wertung von C beigetragen. Er hat dir auch nichts abgezogen. Es ist nur ein anderer Punkt: Selbst wenn die Zusage belegt wäre, ginge sie mit dieser Rezeptur nicht durch, weil sie rechtlich nicht zulässig ist.\n\n**Wie es weitergehen kann:** Im Abschnitt „Lebensmittel haltbar machen“ ist alles gemeistert. Aktuell ist bei mir kein einzelnes Lernziel direkt zum Start freigegeben. Ich habe dir aber die Lernbereiche, auf die du den Fokus legen kannst:\n\n1. **Lebensmittel** – der übergeordnete Bereich mit weiteren Themen, zum Beispiel „Ascorbinsäure in zwei kontrollierten Nachweisen praktisch untersuchen“ oder „Eine grüne Sauce im Labor“\n2. **Erweiterungen ohne festes Halbjahr** – zum Beispiel „Antazida und Verdauungshilfen chemisch unterscheiden“ oder „Das Fett in der Waffelfüllung“\n3. **Sekundarstufe II** – der gesamte Oberstufenbereich der Chemie\n4. **Chemie** – das gesamte Fach\n\nSag mir einfach, welchen Bereich du möchtest. Ich setze den Fokus dann dort und schlage dir das nächste passende Lernziel vor. Wenn du es überschaubar halten willst, passt „Lebensmittel“ am besten zu dem, was du gerade gelernt hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar: Der Hinweis gehörte zu Teil B und nicht zur Wertung von C.\n\nIch möchte gern weiterlernen und nehme den Bereich **Lebensmittel**, so wie du ihn empfiehlst. Welches Lernziel schlägst du mir dort als Nächstes vor?",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Lebensmittel“. Als Nächstes schlage ich dir dieses Lernziel vor:\n\nDein aktives Lernziel: Lebensmittelzusammensetzung recherchieren und kategorisieren\n\nDu suchst die Zusammensetzung von Lebensmitteln in geeigneten Quellen und ordnest die Lebensmittel nach selbst gewählten, chemisch begründeten Kriterien ein.\n\n**Zum Einstieg:** Du magst Haselnüsse lieber als Rosinen. Stecken in deinem Müsliriegel mehr Nüsse als Rosinen? Auf der erfundenen Packung steht: „Haferflocken (40 %), Rosinen, Haselnüsse, Honig, Sonnenblumenöl, Zucker“. Die Zutaten stehen in der EU in der Regel nach der Masse geordnet, hier ohne Ausnahme. Von den Nüssen ist also höchstens so viel drin wie von den Rosinen. Gleich viel wäre möglich. Wie viele Gramm es sind, bleibt offen.\n\n**Zucker:** „Zucker“ steht ganz hinten und meint den zugesetzten Haushaltszucker. Auch Rosinen und Honig bringen aber Zucker mit. Für die Summe brauchst du die Nährwerttabelle. Je 100 g stehen dort 55 g Kohlenhydrate, davon 29 g Zucker. Die Zucker sind schon mitgezählt. Es bleiben 55 g − 29 g = 26 g andere Kohlenhydrate, etwa Stärke. Dazu kommen 20 g Fett und 9 g Eiweiß.\n\n**Kategorisieren:** Ich vergleiche die Massen von Kohlenhydraten, Fett und Eiweiß. Der Riegel gehört zu den Lebensmitteln, bei denen Kohlenhydrate überwiegen. Suche ich Lebensmittel mit mindestens 15 g Fett je 100 g, passt er auch dort hinein. Die Grenze wähle ich selbst. Zum Fett zählen Glycerintriester und weitere fettartige Stoffe.\n\n**Quellen:** Für genau diesen Riegel zählt seine Packung. Für einzelne Zutaten kannst du in einer öffentlichen Datenbank wie dem Bundeslebensmittelschlüssel nachsehen. Notiere Quelle, Eintrag, Datum und Bezugsmenge, damit jemand den Vergleich nachprüfen kann.\n\n**Deine Aufgabe: Zwei Vorräte für den Schulgarten**\n\nFür eine Ausstellung im Schulgarten sollen zwei verschiedene trockene Lebensmittel aus Samen verglichen werden. Suche dir eines auf einer Packung mit Nährwerttabelle aus. Ein lesbares Etikett im Netz geht auch. Recherchiere ein zweites in einer öffentlichen Nährwertdatenbank, etwa im Bundeslebensmittelschlüssel oder in FoodData Central des US-Landwirtschaftsministeriums.\n\n1. Wie viel Fett und Eiweiß enthalten jeweils 100 g des essbaren Anteils? Halte Produkt, Zustand und Quelle mit Datum fest, online auch die Adresse.\n2. Begründe, warum die Angaben vergleichbar sind.\n3. Wähle zwei eigene Regeln für die Einteilung nach diesen Stoffen und begründe sie chemisch.\n4. Ordne beide Lebensmittel nach beiden Regeln ein.\n5. Warum könnte ein Schild mit nur einer Kategorie etwas Wichtiges verschweigen?\n\nIch kann selbst keine Datenbanken für dich durchsuchen, also bringst du die Fundstellen mit. Wenn du bei der Recherche oder bei den Regeln Hilfe brauchst, sag Bescheid. Dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:9d7e36c2-31f8-5679-bac5-658e463194ff"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4aeced1e-15cd-58df-83f7-68e2531c2d32"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 2.4
+   }
+  }
+ ]
+}

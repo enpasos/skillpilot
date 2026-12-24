@@ -1,0 +1,809 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "bad55913-6e29-5db4-b196-a9493378d205",
+ "label": "how-atomic-models-change",
+ "title": "Wie sich Atommodelle ändern",
+ "taskId": "db2fb3ab-1333-5e71-ab5a-df77e3983249",
+ "contentSha256": "sha256:1cc5848da9e42992e440844b20c199512693daae137386b3a15467bc87af3d98",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9753477999879ef1a05047e2201c0b06855851adf164340bb6b303ef75d30d91"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-661fc0ff",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-atomic-models-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-661fc0ff/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:2a0196eae4dec55f3beb9313758a92e282a6f16411ca82ec96b627daf96c4461",
+   "sha256": "sha256:13cdee24bb526c4f41c403213f68d6c5ba69199447cc00926a9af426163dc994",
+   "bytes": 32872,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 13,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "6c7ce93c-7675-51da-bc0c-7d0257f7ff7d",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6c7ce93c-7675-51da-bc0c-7d0257f7ff7d",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "db2fb3ab-1333-5e71-ab5a-df77e3983249",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9da9b2d04c7905f11cfdd1c6c7919a67d7a5885a32ff33f1b6bf03d9a17cca02",
+    "rubricRevision": "sha256:4aa69ba5b6192b0ac9f2d3a725f65ebc18c2871f1eb1af7f870b886ad74b2d63",
+    "fingerprint": "sha256:c5445c865e211b4c6621c2031949b891f2fa960265717ac7bf4a0a1e114b2cc4",
+    "passedAt": "2026-12-24T19:35:08.134134Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9da9b2d04c7905f11cfdd1c6c7919a67d7a5885a32ff33f1b6bf03d9a17cca02",
+    "rubricRevision": "sha256:4aa69ba5b6192b0ac9f2d3a725f65ebc18c2871f1eb1af7f870b886ad74b2d63",
+    "fingerprint": "sha256:c5445c865e211b4c6621c2031949b891f2fa960265717ac7bf4a0a1e114b2cc4",
+    "passedAt": "2026-12-24T19:35:08.134134Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "toTitle": "Chemische Symbole und Formeln sicher nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "6c7ce93c-7675-51da-bc0c-7d0257f7ff7d",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "db2fb3ab-1333-5e71-ab5a-df77e3983249",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:33:24.057Z",
+   "endedAt": "2026-12-24T19:33:54.121Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:33:54.795Z",
+   "endedAt": "2026-12-24T19:35:42.164Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6c7ce93c-7675-51da-bc0c-7d0257f7ff7d": "Chemische Modelle nutzen und kritisch vergleichen",
+  "a8800c36-d13c-5f63-962c-cf18c3795c63": "Chemische Erkenntniswege und ihre Reichweite erklären",
+  "db2fb3ab-1333-5e71-ab5a-df77e3983249": "Die Linien der Neonprobe",
+  "e7c363d4-e02d-4895-8750-ba62c2eb63fe": "Chemische Symbole und Formeln sicher nutzen",
+  "f661bdda-aa26-56a5-91e6-ae62b45538ee": "Lichtblitze am Eingang",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.5947,
+  "learnerUsd": 0.1476,
+  "totalUsd": 0.7423
+ },
+ "startedAt": "2026-12-24T19:33:24.057Z",
+ "finishedAt": "2026-12-24T19:35:42.164Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Modelle nutzen und kritisch vergleichen\n\nWillkommen zurück! Heute geht es darum, wie gut ein Modell zu einer Frage passt. Ein Beispiel: Ein Fahrrad rostet, und unter dem Rahmen liegen braune Krümel. Sind dabei Eisenatome verschwunden?\n\n- **Daltons Kugeln:** Du zählst die Atome vor und nach der Reaktion. Die Kugeln werden nur neu angeordnet, also sind alle Eisenatome noch da, im Rahmen und im Rost. Für diese Frage reicht das Modell.\n- **Streuversuch:** Fast alle Alphateilchen fliegen durch die Goldfolie, einzelne kehren um. Daltons Kugel kann nicht zeigen, wo die positive Ladung sitzt. Rutherfords Kern-Hülle-Modell erklärt es: Die Ladung sitzt im winzigen Kern, und nur dort in der Nähe ist die Abstoßung stark genug für eine Umkehr.\n- **Fazit:** Die Idee der unteilbaren Kugel musste Dalton-Modell aufgeben. Zum Atomzählen bei Reaktionen taugt es weiter. Auch Rutherfords Modell hat Grenzen. Es sagt nicht, wie sich die Elektronen in der Hülle verteilen.\n\n**Deine Aufgabe: Licht auf einer Metallplatte**\n\nEin Labor untersucht eine lichtempfindliche Metallplatte. Sie ist zunächst elektrisch neutral. Während der Beleuchtung können keine Elektronen von außen nachfließen. Die Vermutung lautet, dass Licht Elektronen aus der Platte lösen kann. Du hast zwei Modelle zur Wahl: Daltons Kugeln und ein Kern-Hülle-Modell mit abnehmbaren Elektronen.\n\n1. Wähle ein Modell und spiele damit in Worten durch, wie drei Elektronen die Platte verlassen. Welche Ladung erwartest du danach auf der Platte?\n2. Was kann das andere Modell dazu sagen?\n3. Hier sind die Beobachtungen: Bei violettem Licht wird die Platte positiv. Bei rotem Licht bleibt sie unter sonst gleichen Bedingungen neutral. Vergleiche beide Beobachtungen mit deiner Vorhersage. Was müsste ein Modell zusätzlich erklären, um auch den Unterschied zu verstehen?\n\nSchreib einfach deine Ideen auf. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c7ce93c-7675-51da-bc0c-7d0257f7ff7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a8800c36-d13c-5f63-962c-cf18c3795c63"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6c7ce93c-7675-51da-bc0c-7d0257f7ff7d",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c7ce93c-7675-51da-bc0c-7d0257f7ff7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kern-Hülle-Modell:** Ich nehme das Kern-Hülle-Modell. Die Platte ist neutral, also hat jedes Atom gleich viele positive Protonen im Kern wie Elektronen in der Hülle. Wenn das Licht drei Elektronen aus der Hülle löst und sie die Platte verlassen, bleiben die Protonen im Kern unverändert. Dann fehlen der Platte drei negative Ladungen. Rechnung: +3 (zu viel positiv) statt −3, also 0 − (−3) = +3. Die Platte wird dann um drei Elementarladungen positiv. Prüfung: Ladung vorher 0, drei negative Teilchen sind weg, also muss ein positiver Überschuss bleiben. Das passt.\n\n**2. Daltons Kugeln:** Das Modell kennt nur ungeladene, unteilbare Kugeln. Man könnte Atome nur zählen oder umordnen. Von Elektronen, die sich lösen, und von einer Ladung sagt es nichts. Es kann also nicht erklären, warum die Platte positiv wird. Es sagt nur voraus, dass alle Atome noch da sind und die Platte neutral bleibt.\n\n**3. Vergleich:** Bei violettem Licht wird die Platte positiv. Das passt zu meiner Vorhersage, dass Elektronen gelöst wurden und die Platte verlassen haben. Bei rotem Licht bleibt sie neutral. Das passt nicht zu meiner Vorhersage, denn ich hatte erwartet, dass Licht allgemein Elektronen löst. Entweder lösen sich bei Rot keine Elektronen, oder sie bleiben an der Platte.\n\nEin Modell müsste zusätzlich erklären, warum die Art des Lichts eine Rolle spielt. Es müsste sagen, dass Elektronen unterschiedlich fest gebunden sind und dass violettes Licht mehr Energie übertragen kann als rotes. Vielleicht reicht bei Rot die Energie nicht aus, um ein Elektron aus der Platte zu lösen. Genau weiß ich das aber nicht. Ist das die Richtung, die gemeint ist?",
+   "coach": [
+    "Das hast du gut gelöst, und dieses Lernziel ist aus meiner Sicht gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Modell gewählt und angewendet:** Du hast mit dem Kern-Hülle-Modell vorhergesagt, dass die Platte nach dem Verlust von drei Elektronen um drei Elementarladungen positiv wird. Dabei hast du auch die Gegenprobe gemacht: Vorher war die Ladung 0, drei negative Teilchen fehlen jetzt, also bleibt ein positiver Überschuss.\n- **Modelle verglichen:** Daltons Kugeln kennen weder Elektronen noch Ladung. Deshalb können sie nicht erklären, warum die Platte positiv wird.\n- **Vorhersage an den Beobachtungen geprüft:** Violett passt zu deiner Vorhersage. Bei Rot passt sie nicht, weil sie nicht erklärt, warum die Lichtart eine Rolle spielt.\n- **Erweiterung begründet:** Du hast richtig vermutet, dass ein Modell erklären müsste, wie fest Elektronen gebunden sind und wie viel Energie das Licht übertragen kann. Deine Vermutung, dass bei Rot die Energie nicht ausreicht, ist genau die Richtung, die gemeint war.\n\nWie die Energie des Lichts genau mit dem Lösen der Elektronen zusammenhängt, ist ein Thema für später.\n\nAls Nächstes steht das Lernziel „Chemische Erkenntniswege und ihre Reichweite erklären\" an. Dabei geht es um Fragestellung, Methode, Beobachtung und Deutung und darum, wo die Grenzen eines Versuchs liegen. Ist es für dich okay, damit weiterzumachen? Oder möchtest du noch bei den Atommodellen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c7ce93c-7675-51da-bc0c-7d0257f7ff7d",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c7ce93c-7675-51da-bc0c-7d0257f7ff7d",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert, und beim nächsten Mal machst du mit dem nächsten Lernziel weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Erkenntniswege und ihre Reichweite erklären\n\nSchön, dass du weiterlernst! Hier geht es darum, wie aus einer Frage, einer Methode, einer Beobachtung und einer Deutung ein chemischer Erkenntnisweg wird. Du erklärst auch, was dieser Weg zeigen kann und was offen bleibt.\n\n**Aufgabe: Was bleibt nach dem Spülen?**\n\nIn einem Glas war Zuckerwasser. Nach dem Spülen will eine Klasse wissen, ob noch Zucker im Glas ist. Sie schwenkt etwas Leitungswasser darin und lässt es in einer sauberen Schale verdunsten. Gelöster Zucker würde in der Schale bleiben. Zum Vergleich nimmt sie ein sauberes Glas und genauso viel Wasser aus demselben Hahn.\n\nDie Klasse wiegt beide Schalen vor dem Einfüllen und nach dem Verdunsten. Die erste Schale ist danach 4 mg schwerer, die zweite 3 mg. Das sind Beispieldaten. Jede gemessene Zunahme kann um bis zu 1 mg vom wahren Wert abweichen.\n\n1. Warum eignen sich Verdunsten und der Vergleich mit dem sauberen Glas für die Frage?\n2. Welche Zunahmen sind für jede Schale möglich?\n3. Ist sicher, dass in der ersten Schale mehr zurückblieb als in der zweiten?\n4. Angenommen, nur in der ersten Schale wäre ein weißer Fleck zu sehen. Was wüsstest du dann über den Rückstand, und was bliebe offen?\n\nSchreib einfach auf, wie du die Fragen beantwortest. Wenn du bei einem Teil unsicher bist, sag es. Dann erkläre ich dir den Teil kurz an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Beim Verdunsten verschwindet das Wasser, und gelöste Stoffe wie Zucker bleiben als Rückstand in der Schale. Den Rückstand kann man wiegen. Leitungswasser enthält aber auch selbst gelöste Stoffe, zum Beispiel Kalk. Das saubere Glas ist deshalb der Vergleich: Es zeigt, wie viel Rückstand ohnehin vom Wasser kommt.\n\n**2.** Rechnung: gemessener Wert ± 1 mg.\n- Erste Schale: 4 mg − 1 = 3 mg und 4 mg + 1 = 5 mg. Möglich sind also 3 bis 5 mg.\n- Zweite Schale: 3 mg − 1 = 2 mg und 3 mg + 1 = 4 mg. Möglich sind also 2 bis 4 mg.\n\n**3.** Nein, das ist nicht sicher. Die Bereiche überlappen sich zwischen 3 und 4 mg. Die erste Schale könnte wirklich nur 3 mg zugenommen haben und die zweite 4 mg. Dann wäre in der zweiten sogar mehr zurückgeblieben. Der Unterschied von 1 mg ist so groß wie die Messunsicherheit, deshalb zeigt er nichts Eindeutiges.\n\n**4.** Dann wüsste ich, dass in der ersten Schale ein sichtbarer fester Rückstand geblieben ist, den die zweite nicht hat. Das spricht dafür, dass etwas aus dem Glas ins Wasser gekommen ist. Offen bleibt, was der Fleck ist. Es muss nicht Zucker sein, es könnte auch Spülmittel- oder Kalkrest sein. Offen bleibt auch, wie viel es ist, denn ein Fleck sagt nichts über die Masse. Um den Stoff zu bestimmen, bräuchte man einen weiteren Test, zum Beispiel starkes Erhitzen. Zucker würde dabei braun werden und verkohlen, Kalk nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gemacht! Deine Antworten zeigen den ganzen Erkenntnisweg. Nach meiner Einschätzung ist dieses Lernziel damit gemeistert, und das habe ich gespeichert.\n\n- **Verfahren und Vergleich:** Du hast erklärt, dass beim Verdunsten gelöste Stoffe als Rückstand bleiben. Du hast auch begründet, warum das saubere Glas als Vergleichsprobe nötig ist: Leitungswasser bringt selbst Kalk mit.\n- **Messunsicherheit:** Du hast die Bereiche 3 bis 5 mg und 2 bis 4 mg richtig berechnet. Dass sie sich überlappen, hast du richtig gedeutet. Der Unterschied von 1 mg ist so groß wie die Unsicherheit und beweist darum nichts.\n- **Befund und Deutung:** Du hast den weißen Fleck als Beobachtung von der Zuordnung zum Zucker getrennt. Dazu hast du benannt, was offen bleibt: Stoff und Menge. Außerdem hast du einen weiteren Test vorgeschlagen, das Erhitzen.\n\nWie geht es weiter? Als Nächstes steht die Prüfung „Die Linien der Neonprobe“ an. Das ist eine schriftliche Prüfung mit mehreren Teilen. Du bearbeitest sie allein und gibst sie einmal ab. Möchtest du damit weitermachen, oder bleibst du noch bei diesem Thema und stellst Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a8800c36-d13c-5f63-962c-cf18c3795c63",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "db2fb3ab-1333-5e71-ab5a-df77e3983249",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db2fb3ab-1333-5e71-ab5a-df77e3983249",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Linien der Neonprobe\n\nDas ist eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie einmal vollständig ab. Vorher bespreche und korrigiere ich nichts und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\n**A · Was verrät das Gerät?**\n\nEin Labor untersucht reines Neon. Die Vermutung lautet, dass alle Atome dieser Probe gleich schwer sind. Vereinfacht gesagt sortiert das Messgerät die Atome nach ihrer Masse. Für jede Masse erscheint genau dann eine Linie, wenn der Anteil dieser Atome in der Probe groß genug ist.\n\nDu hast zwei Baukästen. Der eine enthält für jedes Element lauter gleich schwere Kugeln nach Dalton. Im anderen kannst du Kerne und Hüllen aus einzelnen Bausteinen zusammensetzen. Bei welchem Kasten ist die Vermutung schon eingebaut? Spiele die Sortierung damit in Worten durch und sage die Zahl der Linien voraus. Welches Ergebnis würde der Vermutung widersprechen?\n\nFür die Masse winziger Teilchen benutzt man die Einheit u. Das Gerät zeigt Linien bei 20 u und 22 u (gerundete Beispieldaten). Rechne für Protonen und Neutronen mit je rund 1 u. Die Masse der Elektronen kannst du hier weglassen. Jeder Neonkern enthält zehn Protonen.\n\nWie baust du mit dem anderen Kasten zu jeder Messlinie einen passenden Atomkern? Vergleiche die Ergebnisse beider Kästen mit der Messung. Welche Annahme Daltons musst du deshalb ändern?\n\nBei 21 u fehlt eine Linie. Das Gerät zeigt in diesem Beispiel ab einem Anteil von 1 % zuverlässig eine Linie an, darunter keine. Was kannst du damit über den Anteil dieser Atome in der Probe sagen? Gib zwei verschiedene Anteile an, die zum Befund passen. Mit welcher Messung könnte das Labor zwischen deinen Beispielen unterscheiden?\n\n**B · Ein Film für die Schule**\n\nIn einem erfundenen Film soll man sehen, wie sich beim Verflüssigen von Neon die Abstände zwischen den Atomen ändern. Ein Kommentar lautet: „Das Kern-Hülle-Modell zeigt mehr Einzelheiten. Also zeigt es genau, wie Atome wirklich aussehen. Die einfachen Kugeln sind für den Film wertlos.\"\n\nPrüfe den Kommentar am Zweck des Films. Beschreibe eine passende Szene und nenne eine Frage zum Atombau, die auch das einfache Kern-Hülle-Modell offenlässt.\n\n**C · Der ganze Weg**\n\nErkläre am Beispiel aus A, wie Frage, Verfahren, Beobachtung und Deutung zusammenhängen. Welche dieser Fragen kann das Labor mit dieser Messung beantworten und welche nicht? Begründe.\n\n1. Sind alle Atome der Probe gleich schwer?\n2. Soll eine Stadt Leuchtreklame mit Neonröhren verbieten?\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "db2fb3ab-1333-5e71-ab5a-df77e3983249",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n*Welcher Kasten?* Bei Dalton ist die Vermutung schon eingebaut, denn alle Kugeln eines Elements sind gleich schwer.\n\n*Sortierung mit Dalton:* Alle Neonatome haben dieselbe Masse. Das Gerät sortiert sie also in nur einen Stapel. Ich sage **1 Linie** voraus. Zwei oder mehr Linien würden der Vermutung widersprechen, weil dann verschieden schwere Atome vorkämen.\n\n*Der andere Kasten:*\n- Jeder Neonkern hat 10 Protonen. Die Elektronen lasse ich weg.\n- Linie 20 u: 20 − 10 = 10 Neutronen. Dieser Kern hat 10 Protonen und 10 Neutronen.\n- Linie 22 u: 22 − 10 = 12 Neutronen. Dieser Kern hat 10 Protonen und 12 Neutronen.\n- Probe: 10 + 10 = 20 und 10 + 12 = 22. Das passt zu beiden Linien.\n\n*Vergleich mit der Messung:* Dalton sagt 1 Linie voraus, gemessen wurden 2. Der Kern-Hülle-Kasten erklärt beide Linien. Deshalb muss ich Daltons Annahme ändern, dass alle Atome eines Elements gleich schwer sind. Atome eines Elements haben dieselbe Protonenzahl, können aber verschieden viele Neutronen haben und deshalb verschieden schwer sein.\n\n*Fehlende Linie bei 21 u:* Ein Atom mit 21 u hätte 11 Neutronen. Keine Linie heißt nur, dass der Anteil unter 1 % liegt. Er kann 0 % sein oder auch etwas darüber. Zwei passende Anteile sind 0 % und 0,3 %. Zwischen ihnen könnte das Labor mit einer empfindlicheren Messung unterscheiden, zum Beispiel mit einer größeren Probe, einer längeren Messzeit oder einem Gerät mit niedrigerer Nachweisgrenze (etwa 0,1 %). Erscheint dann bei 21 u eine Linie, waren es 0,3 %. Erscheint keine, liegt der Anteil noch niedriger. Ganz sicher 0 % kann man auch so nicht beweisen.\n\n**Teil B**\n\nDer Zweck des Films ist, zu zeigen, wie sich die Abstände zwischen den Atomen beim Verflüssigen ändern. Dafür reichen einfache Kugeln. Der Kommentar stimmt nicht aus zwei Gründen:\n- Mehr Einzelheiten bedeuten nicht, dass das Modell zeigt, wie Atome wirklich aussehen. Auch das Kern-Hülle-Modell ist nur ein vereinfachtes Modell.\n- Die einfachen Kugeln sind für diesen Zweck nicht wertlos, sondern passend. Kern und Hülle bräuchte man hier gar nicht.\n\n*Szene:* Im Gas sind die Kugeln weit auseinander und fliegen schnell durcheinander. Beim Abkühlen werden sie langsamer und rücken zusammen. In der Flüssigkeit liegen sie dicht beieinander und gleiten aneinander vorbei.\n\n*Offene Frage:* Wo genau sind die Elektronen in der Hülle und wie bewegen sie sich? Das einfache Kern-Hülle-Modell beantwortet das nicht. Offen bleibt auch, warum der Kern zusammenhält, obwohl sich Protonen abstoßen.\n\n**Teil C**\n\n*Zusammenhang am Beispiel:*\n- **Frage:** Sind alle Neonatome gleich schwer?\n- **Verfahren:** Das Gerät sortiert die Atome nach ihrer Masse. Pro Masse erscheint eine Linie, wenn der Anteil mindestens 1 % beträgt.\n- **Beobachtung:** Es gibt Linien bei 20 u und 22 u, aber keine bei 21 u.\n- **Deutung:** Es gibt mindestens zwei Sorten Neonatome mit 10 und 12 Neutronen. Die Vermutung „alle gleich schwer“ ist damit widerlegt. Die Deutung baut auf der Beobachtung auf und geht mit dem Kern-Hülle-Modell über sie hinaus.\n\n*Frage 1 (gleich schwer?):* Das kann das Labor beantworten, und zwar mit Nein. Zwei Linien reichen als Beleg. Offen bleibt nur, ob es Atome mit weniger als 1 % Anteil gibt, zum Beispiel bei 21 u.\n\n*Frage 2 (Leuchtreklame verbieten?):* Das kann das Labor mit dieser Messung nicht beantworten. Das ist eine Entscheidung, die von Werten abhängt, etwa Energieverbrauch, Kosten, Sicherheit und Stadtbild. Die Massenmessung liefert dafür keine Daten und kann höchstens eine Grundlage zum Atombau des Neons beitragen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Linien der Neonprobe“ mit **20 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert, und nach meiner Einschätzung ist dieses Lernziel gemeistert.\n\n**Auswertung nach Kriterien**\n\n- **A1, Dalton-Kasten und Vorhersage (4/4):** Du hast richtig begründet, dass bei Dalton die Vermutung eingebaut ist. Du hast eine einzige Linie vorhergesagt und eine zweite Linie als Gegenbefund genannt.\n- **A2, Kern-Hülle-Kasten (4/4):** Du hast beide Kerne richtig aufgebaut, nämlich 10 Protonen mit 10 Neutronen und 10 Protonen mit 12 Neutronen. Die Probe 10+10=20 und 10+12=22 hast du selbst gemacht. Du hast Daltons Annahme gleicher Masse korrekt widerlegt. Atome eines Elements haben dieselbe Protonenzahl und können verschieden viele Neutronen haben.\n- **A3, fehlende Linie bei 21 u (4/4):** Du hast richtig geschlossen, dass der Anteil nur unter 1 % liegt und nicht sicher 0 % ist. Deine Beispiele 0 % und 0,3 % passen, und die Messung mit größerer Probe oder niedrigerer Nachweisgrenze unterscheidet sie. Dein Hinweis, dass man 0 % auch so nie beweisen kann, ist besonders sauber gedacht.\n- **B, Film (4/4):** Du hast den Kommentar am Zweck des Films geprüft. Das Kern-Hülle-Modell ist kein genaues Abbild, und einfache Kugeln passen für Abstandsänderungen. Deine Gas-und-Flüssigkeit-Szene passt dazu. Mit der Frage nach den Elektronen in der Hülle hast du eine echte offene Frage genannt.\n- **C, der ganze Weg (4/4):** Du hast die Kette aus Frage, Verfahren, Beobachtung und Deutung klar aufgebaut. Frage 1 ist mit der Messung beantwortbar, Frage 2 nicht. Das hast du richtig begründet, denn das Verbot hängt von Werten ab.\n\nDie Musterlösung geht in dieselbe Richtung wie deine Abgabe. Sie nennt als Messung zur Unterscheidung ebenfalls ein Gerät mit Nachweisgrenze ab 0,1 %.\n\nFür jetzt ist dieser Abschnitt geschafft. Im Moment ist kein nächstes Lernziel vorgeschlagen. Wenn du weiterlernen möchtest, sag einfach Bescheid, dann schaue ich nach den nächsten Möglichkeiten. Du kannst aber auch jetzt eine Pause machen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "db2fb3ab-1333-5e71-ab5a-df77e3983249",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "db2fb3ab-1333-5e71-ab5a-df77e3983249",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "db2fb3ab-1333-5e71-ab5a-df77e3983249",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 21.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Auswertung! Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Gibt es etwas, das du mir als Nächstes empfehlen kannst?",
+   "coach": [
+    "Mit dem Neon-Thema hast du heute schon viel geschafft. Im Moment schlägt mir das System aber kein einzelnes nächstes Lernziel vor. Der Abschnitt „Wie sich Atommodelle ändern“ ist komplett erledigt, und es ist kein weiteres Ziel direkt freigegeben.\n\nDu kannst deinen Lernschwerpunkt aber auf einen dieser Bereiche setzen:\n\n1. **Klasse 9** liegt am nächsten an dem, was du gerade gemacht hast.\n2. **Sekundarstufe I** deckt die ganze Sekundarstufe I in Chemie ab.\n3. **Chemie** ist das gesamte Fach.\n\nIch empfehle **Klasse 9**. Du bist dort schon mitten drin, und Atommodelle und Messungen bauen aufeinander auf. Mit einem Schwerpunkt zeigt mir das System, welche Ziele du als Nächstes starten kannst.\n\nWelchen Bereich möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Klasse 9**, so wie du es empfiehlst. Das passt gut zu dem, was ich gerade gemacht habe.",
+   "coach": [
+    "Dein Fokus liegt jetzt auf **Klasse 9**. Bevor wir das neue Lernziel beginnen, ist in dieser Einheit **1 Lernkarte fällig**. Du kannst sie jetzt in der Kartenansicht üben. Sag mir danach Bescheid, wenn du fertig bist. Dann geht es mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f661bdda-aa26-56a5-91e6-ae62b45538ee"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e7c363d4-e02d-4895-8750-ba62c2eb63fe",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,832 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "efbb3eda-0fe3-520d-9b4e-fd38bc8bc59c",
+ "label": "why-sodium-and-chlorine-react-so-violently",
+ "title": "Warum Natrium und Chlor so heftig reagieren",
+ "taskId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+ "contentSha256": "sha256:792e87688ee87e887cca217617b2568ddb58f507dc6bd5221b19372a1402b2f3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment why-sodium-and-chlorine-react-so-violently: 2 learner message(s) before the hand-in",
+  "pause Warum Natrium und Chlor so heftig reagieren: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:590df48c69a7de8169040e63caf53183beeb0586864865aeb0e004b780faa1bd"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0c832111",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "why-sodium-and-chlorine-react-so-violently"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-0c832111/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:78ad1f0b67aa31e7dc27f9ee63fa275c69625536ff6fe4e5e7dfdcfe517b89f4",
+   "sha256": "sha256:789cf126eaace9cbcf973a44405170a9ccfab099a4cdc1b81beeee85125e3610",
+   "bytes": 31580,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "c441d9e8-d9d9-5e55-a189-a37345541321",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c441d9e8-d9d9-5e55-a189-a37345541321",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c7235590cde6dae4b4c7bfb6ae17539586ec628ea44e08be16291c78bc5ca589",
+    "rubricRevision": "sha256:cace3038a218d0c5ed322b674453caa5f42a4c370851771ae5e250bb633176e5",
+    "fingerprint": "sha256:57041610d7950514b5e4c678b78abdacdc2ce7bd0bcbcce82db26ef7d437e325",
+    "passedAt": "2026-12-24T19:38:51.152032Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 1,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c7235590cde6dae4b4c7bfb6ae17539586ec628ea44e08be16291c78bc5ca589",
+    "rubricRevision": "sha256:cace3038a218d0c5ed322b674453caa5f42a4c370851771ae5e250bb633176e5",
+    "fingerprint": "sha256:57041610d7950514b5e4c678b78abdacdc2ce7bd0bcbcce82db26ef7d437e325",
+    "passedAt": "2026-12-24T19:38:51.152032Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+   "toTitle": "Salzformeln aus Ionenladungen ableiten",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "c441d9e8-d9d9-5e55-a189-a37345541321",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:37:30.928Z",
+   "endedAt": "2026-12-24T19:38:19.973Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:38:20.620Z",
+   "endedAt": "2026-12-24T19:39:37.423Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c441d9e8-d9d9-5e55-a189-a37345541321": "Salzbildung energetisch mit Gitterenergie erklären",
+  "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9": "Die Lücke im Film",
+  "965ca297-5dbf-5e58-b5f0-6559a4433646": "Salzformeln aus Ionenladungen ableiten",
+  "3cde74ac-54ee-59cb-b314-b5b8ceecbd77": "Alarm im Lager"
+ },
+ "cost": {
+  "coachUsd": 0.6442,
+  "learnerUsd": 0.1083,
+  "totalUsd": 0.7525
+ },
+ "startedAt": "2026-12-24T19:37:30.928Z",
+ "finishedAt": "2026-12-24T19:39:37.423Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Salzbildung energetisch mit Gitterenergie erklären\n\nWillkommen zurück! Das Ziel kommt neu für dich, deshalb steigen wir mit einem Rätsel ein.\n\n**Die Frage:** Kochsalz auf deinen Pommes leuchtet nicht. Lässt man aber Natrium mit Chlor reagieren, sieht man grellgelbes Licht. (Das gehört nur in den Fachraum, nie nach Hause!) Woher kommt diese Energie?\n\n**Die Idee in Kürze:** Wir zerlegen die Reaktion in Gedanken in Schritte und führen Buch, was Energie kostet und was Energie freisetzt (pro Natriumatom, gerundete Werte):\n\n| Schritt | kostet | setzt frei |\n|---|---|---|\n| Natrium aus dem Metall lösen | 107 kJ | |\n| Chlormoleküle spalten | 121 kJ | |\n| Natrium ein Elektron entreißen | 496 kJ | |\n| Chlor nimmt das Elektron auf | | 349 kJ |\n\n- **Elektronenübergang:** Na (2|8|1) gibt ein Elektron ab. Dann hat Na⁺ die Verteilung 2|8 wie Neon. Cl (2|8|7) nimmt es auf. Dann hat Cl⁻ die Verteilung 2|8|8 wie Argon. Das ist die Edelgasregel.\n- **Bis zu den gasförmigen Ionen** kostet es insgesamt 107 + 121 + (496 − 349) = **375 kJ**.\n- **Der Gitteraufbau:** Entgegengesetzt geladene Ionen ziehen sich an und bilden das feste Gitter. Dabei werden **786 kJ** frei, die Gitterenergie.\n- **Bilanz:** 786 − 375 = **411 kJ** bleiben übrig, als Wärme und Licht. Die Reaktion ist also exotherm.\n\nDeine Aufgabe, bei der du die Ideen selbst anwendest:\n\n**Wo endet die Energiekurve?** Aus festem Kalium und flüssigem Brom entsteht Kaliumbromid. Ein Kaliumatom hat die Verteilung 2|8|8|1 und ein Bromatom 2|8|18|7. Die Edelgase Argon und Krypton haben 2|8|8 und 2|8|18|8.\n\n1. Wie entstehen aus den Atomen die Ionen? Begründe die Ladungen, indem du mit den Edelgasen vergleichst.\n2. Für 119 g Kaliumbromid gelten diese Werte:\n   - Die Elemente in einzelne gasförmige Atome zerlegen kostet 201 kJ.\n   - Die Elektronenabgabe kostet 419 kJ.\n   - Die Elektronenaufnahme setzt 325 kJ frei.\n   - Der Gitteraufbau setzt 689 kJ frei.\n\n   Stell dir eine Kurve vor, die bei Energieaufnahme steigt und bei Energieabgabe fällt. Setze die Energie der Ausgangsstoffe auf null. Wie hoch liegen dann die getrennten gasförmigen Ionen, und wo endet die Kurve beim festen Salz? Erkläre mit den Werten, ob die Reaktion exotherm ist.\n3. Im erfundenen Rechenbeispiel bleibt alles gleich. Nur der Gitteraufbau setzt gerade so viel Energie frei, dass die Kurve wieder bei null endet. Wie groß wäre diese Gitterenergie?\n\nWenn du magst, fang mit deiner eigenen Idee an. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c441d9e8-d9d9-5e55-a189-a37345541321"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c441d9e8-d9d9-5e55-a189-a37345541321",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c441d9e8-d9d9-5e55-a189-a37345541321",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c441d9e8-d9d9-5e55-a189-a37345541321",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Kalium (2|8|8|1) gibt 1 Elektron ab. Dann hat K⁺ die Verteilung 2|8|8 wie Argon, also ist es einfach positiv geladen. Brom (2|8|18|7) nimmt 1 Elektron auf. Dann hat Br⁻ die Verteilung 2|8|18|8 wie Krypton, also ist es einfach negativ geladen. Es entstehen K⁺ und Br⁻, das Salz ist KBr.\n\n**2.** Rechenweg:\n- Atome zerlegen: +201 kJ\n- Elektronenabgabe: +419 kJ, also 201 + 419 = 620 kJ\n- Elektronenaufnahme: −325 kJ, also 620 − 325 = **295 kJ**. So hoch liegen die getrennten gasförmigen Ionen.\n- Gitteraufbau: −689 kJ, also 295 − 689 = **−394 kJ**. Hier endet die Kurve beim festen Salz.\n\nDie Kurve endet 394 kJ unter der Null-Linie der Ausgangsstoffe. Das Salz hat also weniger Energie als K und Br₂ vorher, und die 394 kJ werden abgegeben. Die Reaktion ist exotherm.\n\nKontrolle: Aufgenommen wurden 201 + 419 = 620 kJ, abgegeben 325 + 689 = 1014 kJ. Es gilt 1014 − 620 = 394, das passt.\n\n**3.** Die Kurve soll bei 0 enden. Dafür muss der Gitteraufbau genau die 295 kJ freisetzen, die die Ionen über null liegen. Die Gitterenergie wäre dann **295 kJ**, und 295 − 295 = 0. Die Reaktion wäre dann weder exotherm noch endotherm. In Wirklichkeit sind es 689 kJ, deutlich mehr, deshalb ist sie exotherm.",
+   "coach": [
+    "Sehr gut gemacht! Nach meiner Einschätzung ist dieses Lernziel gemeistert, und das habe ich gespeichert.\n\n**Was du gezeigt hast:**\n- **Ionenbildung:** Du hast K⁺ (2|8|8, wie Argon) und Br⁻ (2|8|18|8, wie Krypton) sauber mit den Edelgasen begründet.\n- **Energiekurve:** Du hast die Energien richtig verfolgt. Die Ionen liegen bei +295 kJ, das Salz endet bei −394 kJ. Mit deiner Kontrollrechnung (1014 − 620 = 394) hast du dein Ergebnis selbst geprüft.\n- **Exothermer Verlauf:** Die frei werdende Gitterenergie ist größer als der Aufwand für die gasförmigen Ionen. Deshalb ist die Reaktion exotherm.\n- **Transfer:** Die Gitterenergie von 295 kJ für eine ausgeglichene Bilanz hast du aus dem Anstieg der Kurve hergeleitet.\n\nAls Nächstes steht eine Prüfung an: „Die Lücke im Film“. Dabei erklärst du die Ionenbildung bei Magnesiumfluorid und erschließt aus der abgegebenen Energie, wie viel Energie beim Gitteraufbau frei wird.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c441d9e8-d9d9-5e55-a189-a37345541321",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c441d9e8-d9d9-5e55-a189-a37345541321",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Film\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal komplett ab. Bevor du abgibst, kann ich dir zu keinem Teil Hinweise geben oder ihn bestätigen. Die Höchstpunktzahl beträgt **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Trickfilm entsteht aus festem Magnesium und Fluorgas das Salz Magnesiumfluorid. Ein Teil der Tonspur fehlt. Du sollst ihn ergänzen.\n\n**A · Vom Atom zum Kristall.**\n\nEin Magnesiumatom Mg hat die Elektronenverteilung 2|8|2, ein Fluoratom F hat 2|7. Neon hat 2|8.\n\n1. Begründe mit den Energiestufen und der Edelgasregel die Ladungen der beiden Ionen. Schreib auch ihre Formeln auf.\n2. Im Film zerfallen fünf Fluormoleküle F₂ in Atome. Wie viele Magnesiumatome braucht der Zeichner, damit alle Atome zu den passenden Ionen werden? Beschreibe den Weg der Elektronen von Atom zu Atom. Wie viele Elektronen wechseln in dieser Szene insgesamt den Platz?\n3. Für 62,3 g festes Salz gibt die Reaktion aus den Elementen insgesamt rund 1 124 kJ ab. Die Tabelle gilt für genau diese Portion. Die Werte sind gerundet.\n\n| Schritt im Rechenmodell | Energie |\n| --- | --- |\n| Beide Elemente in einzelne gasförmige Atome zerlegen | 306 kJ aufgewendet |\n| Elektronen abgeben | 2 189 kJ aufgewendet |\n| Elektronen aufnehmen | 656 kJ frei |\n| Gitter aufbauen | Ton fehlt |\n\nWie viel Energie wird beim letzten Schritt frei? Erkläre mit deiner Rechnung, warum die Reaktion exotherm ist. Gib auch an, wie viel Energie man insgesamt braucht, um aus den Elementen getrennte gasförmige Ionen zu bilden.\n\n**B · Ein anderer Anfang.**\n\nEin Vorschlag für eine Kurzfassung lautet: „Wir starten gleich mit den einzelnen gasförmigen Atomen. Dann sparen wir den ersten Schritt. Jetzt liefert schon der Elektronenübergang allein einen Überschuss.“\n\nWas stimmt daran? Prüfe den Schluss mit Zahlen und gib an, wie viel Energie von diesem neuen Start bis zum festen Salz insgesamt frei wird.\n\n---\n\nDu kannst schriftlich antworten. Schick mir alles in einer Nachricht, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch einfach abgeben, was du hast, und es wird so bewertet. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, das ist völlig in Ordnung. Du hast heute ein Lernziel gemeistert. Die Prüfung „Die Lücke im Film“ ist noch offen und lässt sich später ohne Score neu angehen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Film\n\nDas ist eine Prüfungsaufgabe, also wie eine Klassenarbeit. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Du kannst höchstens **12 Punkte** erreichen. Antworten dürfen schriftlich oder gesprochen sein.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Trickfilm entsteht aus festem Magnesium und Fluorgas das Salz Magnesiumfluorid. Ein Teil der Tonspur fehlt. Du sollst ihn ergänzen.\n\n**A · Vom Atom zum Kristall.**\n\nEin Magnesiumatom Mg hat die Elektronenverteilung 2 | 8 | 2, ein Fluoratom F hat 2 | 7. Neon hat 2 | 8.\n\n1. Begründe mit den Energiestufen und der Edelgasregel die Ladungen der beiden Ionen. Schreib auch ihre Formeln auf.\n\n2. Im Film zerfallen fünf Fluormoleküle F₂ in Atome.\n   - Wie viele Magnesiumatome braucht der Zeichner, damit alle Atome zu den passenden Ionen werden?\n   - Beschreibe den Weg der Elektronen von Atom zu Atom.\n   - Wie viele Elektronen wechseln in dieser Szene insgesamt den Platz?\n\n3. Für 62,3 g festes Salz gibt die Reaktion aus den Elementen insgesamt rund 1 124 kJ ab. Die Tabelle gilt für genau diese Portion. Die Werte sind gerundet.\n\n| Schritt im Rechenmodell | Energie |\n| --- | --- |\n| Beide Elemente in einzelne gasförmige Atome zerlegen | 306 kJ aufgewendet |\n| Elektronen abgeben | 2 189 kJ aufgewendet |\n| Elektronen aufnehmen | 656 kJ frei |\n| Gitter aufbauen | Ton fehlt |\n\n   - Wie viel Energie wird beim letzten Schritt frei?\n   - Erkläre mit deiner Rechnung, warum die Reaktion exotherm ist.\n   - Wie viel Energie braucht man insgesamt, um aus den Elementen getrennte gasförmige Ionen zu bilden?\n\n**B · Ein anderer Anfang.**\n\nEin Vorschlag für eine Kurzfassung lautet: „Wir starten gleich mit den einzelnen gasförmigen Atomen. Dann sparen wir den ersten Schritt. Jetzt liefert schon der Elektronenübergang allein einen Überschuss.\"\n\n- Was stimmt daran? Prüfe den Schluss mit Zahlen.\n- Wie viel Energie wird von diesem neuen Start bis zum festen Salz insgesamt frei?\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Lücke im Film**\n\n**A1**\nMg hat 2 | 8 | 2. Es hat zwei Elektronen auf der äußeren Energiestufe. Gibt es diese beiden ab, bleibt 2 | 8 übrig, das ist die Neon-Verteilung (Edelgasregel). Dann hat es 12 Protonen, aber nur 10 Elektronen, also ist es zweifach positiv: **Mg²⁺**.\nF hat 2 | 7. Mit einem Elektron mehr hat es 2 | 8, also Neon-Verteilung. Dann hat es 9 Protonen und 10 Elektronen, also ist es einfach negativ: **F⁻**.\n\n**A2**\n- 5 F₂ ergeben 10 F-Atome. Diese brauchen 10 Elektronen. Jedes Mg gibt 2 ab, also 10 : 2 = **5 Magnesiumatome**.\n- Jedes Mg-Atom gibt seine 2 Außenelektronen ab und wird zu Mg²⁺. Jedes dieser Elektronen geht auf ein F-Atom über, das dadurch zu F⁻ wird. Ein Mg versorgt also zwei F-Atome.\n- Insgesamt wechseln 5 · 2 = **10 Elektronen** den Platz.\n\n**A3**\nDie Portion ist 1 mol, denn M(MgF₂) = 24,3 + 2 · 19,0 = 62,3 g/mol.\n- Aufgewendet wird 306 + 2 189 = 2 495 kJ. Frei werden 656 kJ plus die Gitterenergie G. Insgesamt werden 1 124 kJ frei:\n 2 495 − 656 − G = −1 124\n G = 2 495 − 656 + 1 124 = **2 963 kJ frei** beim Gitteraufbau.\n Probe: 656 + 2 963 = 3 619 und 3 619 − 2 495 = 1 124 ✓\n- Exotherm ist die Reaktion, weil insgesamt mehr Energie frei wird (3 619 kJ) als aufgewendet wird (2 495 kJ). Der Überschuss von 1 124 kJ wird abgegeben. Der große Gewinn kommt vom Gitteraufbau.\n- Für getrennte gasförmige Ionen aus den Elementen braucht man: 306 + 2 189 − 656 = **1 839 kJ**.\n\n**B**\n- Was stimmt: Der erste Schritt (306 kJ) fällt weg, das ist richtig.\n- Was nicht stimmt: Der Elektronenübergang allein liefert keinen Überschuss. Er kostet 2 189 − 656 = 1 533 kJ, es wird also Energie aufgewendet. Der Überschuss entsteht erst durch den Gitteraufbau mit 2 963 kJ.\n- Vom neuen Start bis zum festen Salz werden insgesamt 2 963 − 1 533 = **1 430 kJ frei**. Probe: 1 124 + 306 = 1 430 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast die volle Punktzahl erreicht: **12 von 12 Punkten**. Die Prüfung liegt über der Bestehensgrenze von 10 Punkten. Nach meiner Bewertung hast du das Lernziel „Die Lücke im Film“ gemeistert, und der Erfolg ist gespeichert.\n\n**Bewertung nach Kriterium**\n\n- **A1 (3/3):** Du hast die Ladungen sauber mit den Energiestufen und dem Vergleich zu Neon begründet. Die Protonen- und Elektronenzahl als Kontrolle war eine gute Ergänzung. Mg²⁺ und F⁻ sind richtig geschrieben.\n- **A2 (3/3):** Dein Gedankengang 10 F-Atome → 10 Elektronen → 5 Mg ist richtig. Du hast außerdem beschrieben, dass jedes Mg je ein Elektron an zwei verschiedene F-Atome abgibt. Die Zahl von 10 übertragenen Elektronen stimmt.\n- **A3 (3/3):** Die Gitterenergie von 2 963 kJ ist richtig, und deine Probe dazu stimmt. Du hast auch den Aufwand von 1 839 kJ für die gasförmigen Ionen angegeben. Du hast den Überschuss von 1 124 kJ dem Gitteraufbau zugeschrieben und nicht der Elektronenabgabe. Das war der entscheidende Punkt.\n- **B (3/3):** Du hast den Schluss mit 2 189 − 656 = 1 533 kJ widerlegt, denn der Elektronenübergang allein kostet Energie. Die 1 430 kJ vom neuen Start bis zum Salz sind richtig, und deine Probe über 1 124 + 306 passt.\n\n**Zur Musterlösung:** Sie geht denselben Weg wie du. Sie berechnet zuerst die 1 839 kJ für die Ionen und addiert dann die 1 124 kJ, um auf 2 963 kJ zu kommen. Dein Ansatz mit der Bilanzgleichung führt zum gleichen Ergebnis und zählt voll.\n\nMöchtest du mit dem nächsten Thema weitermachen, oder hast du erst noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58650a4d-f1ee-5a11-ba65-bdcc1c9727d9",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Erklärung zur Musterlösung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Das aktuelle Lernziel ist abgeschlossen. Damit es weitergehen kann, musst du einen Lernbereich wählen. Zur Auswahl stehen:\n\n1. **Vom Kochsalz und seinen Ionen**: der Bereich, in dem du gerade gearbeitet hast.\n2. **Klasse 9**\n3. **Sekundarstufe I**\n4. **Chemie** (der gesamte Fachbereich)\n\nIch würde dir die erste Option empfehlen. Sie knüpft direkt an Ionenbildung und Gitterenergie an. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Vom Kochsalz und seinen Ionen“, so wie du es empfiehlst. Das passt gut zu dem, was ich gerade mit Ionenbildung und Gitterenergie gemacht habe.",
+   "coach": [
+    "Der Bereich „Vom Kochsalz und seinen Ionen“ ist jetzt dein Lernfokus.\n\n**Karteikarten:** In diesem Bereich sind 2 Karteikarten fällig. Wenn du möchtest, gehen wir sie als Erstes durch.\n\n**Nächste Lernziele:**\nZwei Ziele sind Lernthemen mit Erklärung und Übung:\n1. **Salzformeln aus Ionenladungen ableiten**: Du leitest zum Namen eines Salzes die Verhältnisformel ab, auch bei Salzen mit Molekül-Ionen. Das Zahlenverhältnis der Ionen begründest du mit dem Ladungsausgleich.\n2. **Elektrolyse einfacher Salze deuten**: Du deutest die Elektrolyse von Salzlösungen und Salzschmelzen mit Ionenwanderung, Elektrodenprozessen und Abscheidung.\n\nDrei Ziele sind Prüfungsaufgaben wie eben:\n3. **Alarm im Lager**\n4. **Die fehlenden Namen im Trickfilm**\n5. **Modelle für die Vitrine**\n\nIch empfehle **Salzformeln aus Ionenladungen ableiten**. Es baut direkt auf Mg²⁺ und F⁻ auf, die du gerade benutzt hast, und es ist eine gute Grundlage für die Prüfungsaufgaben.\n\nMöchtest du zuerst die Karteikarten machen oder gleich mit einem Ziel starten? Falls du ein Ziel wählst, sag mir bitte, welches."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:94186ec0-d42e-5455-b25f-0ef0085a5984"
+      ],
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte gern mit dem Ziel „Salzformeln aus Ionenladungen ableiten“ starten, so wie du es empfiehlst. Die Karteikarten können wir danach noch machen.",
+   "coach": [
+    "Dein aktives Lernziel: Salzformeln aus Ionenladungen ableiten\n\nDu kennst Mg²⁺ und F⁻ schon, und im Film hast du gesehen, dass ein Mg zwei F⁻ „versorgt“. Dahinter steckt dieselbe Idee wie bei Formeln: **Ein Salz ist insgesamt neutral, und die Ladungen der Ionen müssen sich ausgleichen.**\n\n**Beispiel Calciumchlorid:** Ca²⁺ bringt zwei positive Ladungen mit, Cl⁻ gleicht nur eine aus. Du brauchst also zwei Chlorid-Ionen und schreibst CaCl₂. Die kleine Zwei zählt hier einzelne Ionen. Im Salz gibt es keine Cl₂-Moleküle.\n\n**Weitere Regeln:**\n- **Verhältnisformel:** Sie gibt das kleinste Zahlenverhältnis der Ionen an. Das positive Ion steht zuerst, und eine Eins schreibst du nicht hin.\n- **Aluminiumoxid:** Al³⁺ geht in Dreierschritten, O²⁻ in Zweierschritten. Bei 6 gleichen sich die Ladungen aus, also 2 Al³⁺ und 3 O²⁻ und damit Al₂O₃. Die Probe lautet 2·(+3) + 3·(−2) = 0.\n- **Römische Zahlen:** Manche Metalle wie Kupfer bilden verschieden geladene Ionen. Die römische Zahl gibt die Ladung an. In CuCl₂ trägt Cu zwei positive Ladungen, das Salz heißt also Kupfer(II)-chlorid.\n- **Molekül-Ionen:** Das Nitrat-Ion NO₃⁻ bleibt eine feste Gruppe. Für Magnesiumnitrat brauchst du zwei davon, also Mg(NO₃)₂. Die Zwei hinter der Klammer zählt die ganze Gruppe.\n\n**Deine Aufgabe: Rotes und schwarzes Pulver**\n\n1. Ein rotes Pulver hat die Formel Cu₂O, ein schwarzes die Formel CuO. Beide enthalten Oxid-Ionen O²⁻. Innerhalb jedes Pulvers haben alle Kupfer-Ionen dieselbe Ladung. Wie heißen die beiden Stoffe? Erkläre, wie du jeweils auf die Ladung eines Kupfer-Ions kommst.\n\n2. Im Modell des schwarzen Pulvers zählst du zehn Kupfer-Ionen und zehn Oxid-Ionen. Warum steht in der Formel keine Zehn?\n\n3. Ein blaues Pulver heißt Kupfer(II)-hydroxid. Das Hydroxid-Ion hat die Formel OH⁻. Leite die Formel des Pulvers ab. Wie viele Wasserstoffatome kommen auf zehn Kupfer-Ionen?\n\nVersuch es erst einmal selbst. Wenn du an einer Stelle hängst, sag es mir, dann erkläre ich genau diesen Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "965ca297-5dbf-5e58-b5f0-6559a4433646",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2
+   }
+  }
+ ]
+}

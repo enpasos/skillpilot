@@ -1,0 +1,886 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "5b399448-553a-533a-b00e-a20f059996b9",
+ "label": "presenting-results-convincingly",
+ "title": "Ergebnisse überzeugend vorstellen",
+ "taskId": "e2741e4a-398d-5e08-8524-0bf744a02dcb",
+ "contentSha256": "sha256:345b66e149c1756444359db046c3c4b0d5639fe3225dfe4d70c7f638fd60ef94",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 4: the coach mistyped the name of set_skillpilot_mastery; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:143973f5560678c12cd15cafa4eaa6d029712cbd2e813864dc5a64df51ad72e8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-9d64731b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "presenting-results-convincingly"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-9d64731b/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:1ddb9f755a9b3e3962ec3bbbb850a1e7b33fb498f244c3de4091660c9cec70d4",
+   "sha256": "sha256:69d56e2799e1e5f7847e16349400a28bbf67a351d04fef4904ebc1a4120d2108",
+   "bytes": 40394,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 8,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "31781d00-8f20-5041-bd7f-e261b27af162",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "31781d00-8f20-5041-bd7f-e261b27af162",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e2741e4a-398d-5e08-8524-0bf744a02dcb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8a44c24a5d6318f4cc7dffec91f4b21522393307fecfaa5365b69327491c18df",
+    "rubricRevision": "sha256:27d5823b805aed6ef2363576c13eb08fe1c61fa2e9c85ad70bc6aadebf5e06dc",
+    "fingerprint": "sha256:55ef6141ee120c19d1f6472469fbe212311fbd458950a55d1ab58a20004e5179",
+    "passedAt": "2026-12-24T19:33:49.344951Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.887,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8a44c24a5d6318f4cc7dffec91f4b21522393307fecfaa5365b69327491c18df",
+    "rubricRevision": "sha256:27d5823b805aed6ef2363576c13eb08fe1c61fa2e9c85ad70bc6aadebf5e06dc",
+    "fingerprint": "sha256:55ef6141ee120c19d1f6472469fbe212311fbd458950a55d1ab58a20004e5179",
+    "passedAt": "2026-12-24T19:33:49.344951Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+   "toTitle": "pH-Werte in Alltag, Technik und Biologie erörtern",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "31781d00-8f20-5041-bd7f-e261b27af162",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "e2741e4a-398d-5e08-8524-0bf744a02dcb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:31:41.621Z",
+   "endedAt": "2026-12-24T19:32:20.073Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:32:20.717Z",
+   "endedAt": "2026-12-24T19:34:39.769Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "31781d00-8f20-5041-bd7f-e261b27af162": "Chemische Informationen in geeignete Darstellungen überführen",
+  "38e30bb9-6145-5da0-80b8-36e3c45e15d0": "Chemische Sachverhalte und Arbeitsergebnisse präsentieren",
+  "e2741e4a-398d-5e08-8524-0bf744a02dcb": "Farbe für die Bühne",
+  "0bf26276-2780-506c-ac34-35dd44a29409": "pH-Werte in Alltag, Technik und Biologie erörtern"
+ },
+ "cost": {
+  "coachUsd": 0.6859,
+  "learnerUsd": 0.2407,
+  "totalUsd": 0.9266
+ },
+ "startedAt": "2026-12-24T19:31:41.621Z",
+ "finishedAt": "2026-12-24T19:34:39.769Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben und versuche es mit dem richtigen Namen noch einmal.",
+    "Dein aktives Lernziel: Chemische Informationen in geeignete Darstellungen überführen\n\nEs geht darum, dieselbe chemische Information so darzustellen, dass sie zu Publikum und Situation passt. Du begründest dabei deine Wahl und sagst, was die Darstellung zeigt und was sie offenlässt.\n\n**Beispiel:** Eine fünfte Klasse fragt, wo das Salz im Wasser geblieben ist. Ein größeres Foto hilft nicht, denn es zeigt nur, dass man keine Körner mehr sieht. Ein Plättchenmodell passt besser. Vier blaue (Na⁺) und vier grüne (Cl⁻) Plättchen liegen im Feststoff abwechselnd wie auf einem Schachbrett. Im Wasser sind dieselben Plättchen verteilt. Das Modell zeigt, dass das Salz noch da ist. Es zeigt nicht die wirklichen Abstände der Ionen. Für Zahlen wie Gramm pro Liter passen dagegen Tabelle, Säulen oder Linien.\n\n**Deine Aufgabe: Wann verschwindet das letzte Stück Eis?**\nFür ein Plakat beim Schulfest hast du Daten aus einem Schmelzversuch. Die Gruppe hat nur zu diesen Zeitpunkten nachgesehen:\n- Beginn: 36 g Eis übrig\n- nach 4 min: 21 g\n- nach 8 min: 9 g\n- nach 12 min: kein Eis mehr\n\n1. Erstelle eine Darstellung, an der Gäste im Vorbeigehen sehen, wie sich die Eismasse mit der Zeit ändert. Nenne die Quelle. Beschreibe die Darstellung in Worten mit Beschriftung, Werten und Einheiten.\n2. Begründe deine Wahl.\n3. Ein Gast meint, er kenne jetzt die genaue Minute, in der das letzte Stück geschmolzen ist. Was kannst du ihm sicher sagen? Wie hätte man den Zeitpunkt genauer eingrenzen können?\n\nSchreib gern los, auch eine erste Idee reicht. Wenn du unsicher bist, erkläre ich dir mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31781d00-8f20-5041-bd7f-e261b27af162",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "31781d00-8f20-5041-bd7f-e261b27af162",
+      "expectedStateVersion": "7"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "31781d00-8f20-5041-bd7f-e261b27af162",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31781d00-8f20-5041-bd7f-e261b27af162",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Darstellung (Liniendiagramm für das Plakat)**\n\n- Titel groß oben: „Wie schnell schmilzt das Eis? Eismasse in 12 Minuten\"\n- x-Achse: „Zeit in min\" mit den Marken 0, 4, 8, 12\n- y-Achse: „Masse des übrigen Eises in g\", Skala von 0 bis 40 in 10er-Schritten\n- Vier deutliche Punkte: (0 min | 36 g), (4 min | 21 g), (8 min | 9 g), (12 min | 0 g). Neben jedem Punkt steht der Wert, z. B. „21 g\".\n- Die Punkte sind mit geraden Linien verbunden. Die Linie fällt von links oben nach rechts unten.\n- Zwischen 8 und 12 min ist die Linie gestrichelt und ein Pfeil beschriftet sie mit: „Irgendwo hier schmilzt das letzte Stück\".\n- Unten klein: „Quelle: Schmelzversuch unserer Gruppe (eigene Messungen, nur 4 Zeitpunkte)\"\n\n**2. Begründung**\n\nEine Tabelle würde Gäste im Vorbeigehen zum Lesen zwingen. Ein Liniendiagramm zeigt den Verlauf sofort: Die Masse sinkt, und zwar die ganze Zeit. Ein Säulendiagramm ginge auch, aber Zeit ist eine durchgehende Größe, deshalb passt eine Linie besser. Die Werte an den Punkten zeigen, dass es echte Messungen sind. Die Punkte zeigen, dass nur viermal nachgeschaut wurde.\n\nDas Diagramm zeigt, dass die Masse abnimmt und wie viel Eis zu den Messzeiten übrig war. Es zeigt nicht, was zwischen den Messpunkten genau passiert ist. Die Linie dazwischen ist nur eine Verbindung. Es zeigt auch nicht, ob das Eis gleichmäßig schmolz.\n\n**3. Der Gast**\n\nSicher kann ich sagen: Bei 8 min waren noch 9 g Eis da, bei 12 min kein Eis mehr. Das letzte Stück ist also irgendwann zwischen 8 und 12 min geschmolzen. Die genaue Minute kennen wir nicht.\n\nRechnung zur Einordnung: Von 0 bis 4 min schmolzen 15 g (ca. 3,75 g/min), von 4 bis 8 min 12 g (3 g/min). Wären die 9 g mit 3 g/min weitergeschmolzen, wären es etwa 3 min gewesen, also ca. 11 min. Das ist aber nur eine Schätzung und keine Messung.\n\nGenauer eingrenzen hätte man den Zeitpunkt mit kürzeren Abständen, z. B. alle 30 Sekunden oder jede Minute ab Minute 8 nachsehen und wiegen. Man könnte auch ab 8 min durchgehend beobachten oder filmen und die Zeit stoppen, wenn das letzte Stück weg ist.",
+   "coach": [
+    "Das Lernziel „Chemische Informationen in geeignete Darstellungen überführen“ ist gemeistert und gespeichert.\n\n**Das hast du gut gemacht:**\n- Dein Liniendiagramm hat Titel, beschriftete Achsen mit Einheiten, alle vier Messwerte und die Quelle. Dass nur vier Zeitpunkte gemessen wurden, hast du ehrlich auf dem Plakat benannt.\n- Du hast die Wahl begründet: Zeit ist eine durchgehende Größe, deshalb passt eine Linie besser als Säulen. Du hast auch gesagt, was das Diagramm offenlässt, nämlich den Verlauf zwischen den Messpunkten.\n- Beim Gast hast du sauber getrennt zwischen dem, was sicher ist (zwischen 8 und 12 min), und deiner Schätzung (etwa 11 min). Mit kürzeren Abständen oder durchgehender Beobachtung hättest du den Zeitpunkt genauer eingrenzen können. Das ist genau die Haltung, um die es bei diesem Ziel geht.\n\nAls Nächstes wäre „Chemische Sachverhalte und Arbeitsergebnisse präsentieren“ dran. Dabei trägst du ein Ergebnis mit Folie und Plakat vor. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31781d00-8f20-5041-bd7f-e261b27af162",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31781d00-8f20-5041-bd7f-e261b27af162",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für deine Mitarbeit heute. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, startest du auf skillpilot.com einfach eine neue Lernsitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Sachverhalte und Arbeitsergebnisse präsentieren\n\nBei diesem Ziel geht es darum, ein chemisches Ergebnis für ein bestimmtes Publikum zu präsentieren. Dazu gehört auch, dass du begründest, warum du Darstellung, Reihenfolge und Medium so gewählt hast.\n\nEin Beispiel: Du hast gezeigt, dass sich aus Sirup wieder Wasser gewinnen lässt. 500 mL Wasser waren im Gemisch, aufgefangen wurden 425 mL. Auf die Folie kommt nur der Weg des Wassers: verdampfen, abkühlen, auffangen, mit einem Pfeil zum erneuten Lösen. Die Rechnung (85 %) und die Quelle stehen auf einem Blatt für die Klasse. Dort können alle sie nachrechnen, und die Folie bleibt übersichtlich. Zum Schluss steht auf der Folie „Energiebedarf unbekannt“. So wird die Grenze der Daten offen benannt.\n\n**Deine Aufgabe: Welcher Filter passt an den Schulstand?**\n\nEine jüngere Klasse will beim Schulfest zeigen, wie man feinen Sand aus Wasser filtert. Die Gäste haben wenig Zeit. Die Klasse will vor allem, dass das Wasser danach klar aussieht. Das zeigen die Beispieldaten aus dem Filtertest. Jeweils 250 mL desselben gut durchgerührten Gemischs liefen durch den Filter:\n- Tuch: 18 s, das Wasser blieb trüb.\n- Papier: 54 s, das Wasser sah klar aus.\n\n1. Erstelle eine digitale Folie und ein kleines Plakat aus Papier. Halte damit einen dreiminütigen Vortrag über deine Empfehlung. Sprich vor einer Person oder nimm dich selbst auf.\n2. Begründe für die jüngere Klasse, warum du Darstellung, Reihenfolge und Medium so gewählt hast.\n3. Beantworte danach eine Rückfrage zur Grenze des Tests und verbessere eine Stelle. Wenn du allein bist, nimm die Frage „Ist das klare Wasser frei von allen anderen Stoffen?“\n\n**Abgabe:** Schick mir hier einen einzigen Text zum gehaltenen Vortrag. Beschreibe darin beide Medien mit Beschriftungen, Werten, Einheiten, Quelle, Aussage und Grenze. Nenne außerdem die Rückfrage, deine Antwort und die Änderung, die du vorgenommen hast. Nimm nur deine Stimme auf und lade nichts hoch.\n\nWenn du vorher eine Frage hast oder lieber erst eine Idee besprechen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Bericht über meinen gehaltenen Vortrag (dreiminütig, ich habe nur meine Stimme aufgenommen und nichts hochgeladen)**\n\n**1. Medien**\n\n**Digitale Folie (Titel: „Welcher Filter macht das Wasser klar?“)**\n- Links ein Balken „Tuch: 18 s“, rechts ein längerer Balken „Papier: 54 s“. Die Achse heißt „Zeit für 250 mL in s“. Beide Balken sind gleich breit, die Papier-Spalte hat einen Haken.\n- Unter jedem Balken steht ein Foto oder eine Zeichnung des Wassers. Beim Tuch steht „trüb“, beim Papier „klar“.\n- Aussage in großer Schrift: „Wir empfehlen Papier: Das Wasser wird klar. Es dauert 36 s länger (54 s − 18 s), also etwa dreimal so lang.“\n- Kleine Zeile unten: „Quelle: Filtertest unserer Klasse, je 250 mL desselben gut durchgerührten Sand-Wasser-Gemischs.“\n- Grenze, ebenfalls auf der Folie: „Getestet wurde nur das Aussehen, mit einem Durchlauf je Filter.“\n\n**Plakat aus Papier (zum Anfassen am Stand)**\n- Oben die Frage „Wie kommt der Sand aus dem Wasser?“\n- Als Bildfolge mit Pfeilen: Sand-Wasser-Gemisch → durch den Filter gießen → Sand bleibt oben hängen → Wasser läuft unten durch. Dazu je ein echter Filter zum Anfassen (Tuch und Papier).\n- Darunter eine kleine Tabelle mit den Spalten „Filter“, „Zeit für 250 mL (s)“ und „Wasser“. Tuch: 18 s, trüb. Papier: 54 s, klar.\n- Ein Satz: „Papier hält auch den ganz feinen Sand zurück.“\n- Rechnung und Quelle stehen klein am Rand: 250 mL : 54 s ≈ 4,6 mL/s beim Papier und 250 mL : 18 s ≈ 13,9 mL/s beim Tuch.\n\n**2. Begründung für die jüngere Klasse**\n- **Darstellung:** Ich habe Balken und Fotos gewählt, weil man bei Balken sofort sieht, dass Papier länger dauert. Am Foto sieht man gleich, dass das Wasser klar ist. Zahlen und Rechnung stehen nur klein, damit die Folie nicht überladen ist.\n- **Reihenfolge:** Erst die Frage, dann der Vergleich, dann die Empfehlung und am Schluss die Grenze. Die Gäste haben wenig Zeit und sollen die Antwort schnell sehen, und das Ziel der Klasse ist klares Wasser.\n- **Medium:** Die Folie zeigt den Vergleich schnell. Das Plakat steht dauerhaft am Stand. Dort können Gäste die Filter anfassen und auch ohne Vortrag verstehen, was passiert.\n\n**3. Rückfrage, Antwort und Änderung**\n- **Rückfrage:** „Ist das klare Wasser frei von allen anderen Stoffen?“\n- **Antwort:** Nein, das wissen wir nicht, und es ist sogar unwahrscheinlich. Wir haben nur mit den Augen geschaut, ob es klar aussieht. Ein Filter hält nur Feststoffe wie Sand zurück. Gelöste Stoffe, zum Beispiel Salz oder Zucker, laufen mit durch. Außerdem haben wir jeden Filter nur einmal getestet. Wir wissen also nicht, ob das Ergebnis jedes Mal gleich ausfällt.\n- **Änderung:** Ich habe auf Folie und Plakat den Satz „Das Wasser ist sauber“ gestrichen. Dafür steht dort jetzt: „Klar heißt: Der feine Sand ist draußen. Gelöste Stoffe bleiben im Wasser. Trinken sollte man es nicht.“ Außerdem steht „1 Durchlauf je Filter“ bei der Grenze. Als Verbesserungsidee nennt die Klasse, jeden Filter dreimal zu testen.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Chemische Sachverhalte und Arbeitsergebnisse präsentieren“ ist nach meiner Einschätzung gemeistert und gespeichert. Gut gemacht!\n\nDas hat überzeugt:\n- **Darstellung:** Balken, Fotos und eine kleine Tabelle passen zu den Daten und zur jüngeren Klasse. Deine Rechnungen stimmen: 54 s − 18 s = 36 s, das Papier braucht also das Dreifache der Zeit, und 250 mL : 54 s ≈ 4,6 mL/s.\n- **Begründung:** Frage, Vergleich, Empfehlung und Grenze folgen in einer sinnvollen Reihenfolge. Die Folie liefert schnell die Antwort. Das Plakat bleibt am Stand und lässt die Gäste die Filter anfassen. Die Details stehen klein am Rand, damit die Folie nicht überladen wird.\n- **Rückfrage:** Du hast die Grenze des Tests richtig benannt. „Klar“ heißt nur, dass der feine Sand draußen ist, gelöste Stoffe laufen mit durch. Außerdem gab es nur einen Durchlauf je Filter. Die Änderung ist konkret: Der Satz „Das Wasser ist sauber“ ist gestrichen. Dazu kommt der Hinweis, dass man es nicht trinken sollte, und die Idee, jeden Filter dreimal zu testen.\n\nAls Nächstes steht eine Prüfung an: „Farbe für die Bühne“. Dabei wertest du Färbedaten aus, präsentierst sie mit Folie und Papierkarte und prüfst einen Vorschlag. Sie läuft wie eine Klassenarbeit. Du bearbeitest alles allein und gibst einmal ab.\n\nMöchtest du damit weitermachen, oder bleibst du noch für Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:80631863a79c7b96]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "38e30bb9-6145-5da0-80b8-36e3c45e15d0",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2741e4a-398d-5e08-8524-0bf744a02dcb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2741e4a-398d-5e08-8524-0bf744a02dcb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung **„Farbe für die Bühne“**. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder dazu Hinweise geben. Es gibt maximal **12 Punkte**.\n\n**Aufgabe**\n\nDie Theatergruppe färbt Stoff für Kostüme. Welches Stoffstück hat den größeren Anteil des angebotenen Farbstoffs aufgenommen? Die Gruppe kennt den Versuch noch nicht. Beide Stoffstücke kamen trocken ins Bad.\n\nIm Färbeprotokoll stehen folgende Beispieldaten:\n- Stoff A: Im Farbbad waren anfangs 80 mg Farbstoff, am Ende noch 20 mg.\n- Stoff B: Im Farbbad waren es zuerst 120 mg, danach 48 mg.\n\nDer gesamte Farbstoff, der im Bad fehlt, steckt im jeweiligen Stoffstück.\n\n**A · Vor der Probe**\n\n1. Erstelle für die Gruppe eine Darstellung, die für beide Stücke die aufgenommene Masse und den Anteil in Prozent zeigt. Nenne die Quelle. Begründe deine Wahl und zeige an den Werten, warum die Masse allein für die Frage nicht reicht.\n2. Auf einem anderen Blatt steht an der waagerechten Achse „Stoff A, Stoff B“ und an der senkrechten Achse „Aufgenommener Farbstoff in Milligramm pro Gramm Stoff im Ausgangszustand“. Welche Frage passt dazu? Welche Messung fehlt dafür im Protokoll, und wie würdest du sie verwenden?\n3. Halte einen dreiminütigen Vortrag über deine Auswertung. Sprich vor einer Person oder nimm dich selbst auf. Nutze eine selbst erstellte digitale Folie und eine Papierkarte. Führe von der Frage über die Daten zur Antwort. Begründe, was deine Darstellung offenlässt. Beantworte danach eine Rückfrage und verbessere eine Stelle. Wenn du allein bist, nimm die Frage „Wissen wir jetzt, welches Kostüm beim Waschen weniger Farbe verliert?“\n\n**Abgabe für A:** Gib nur Text ab. Beschreibe:\n- Darstellung, Spalten oder Achsen, Einheiten, Werte, Aussage und Grenze,\n- wie du tatsächlich vorgetragen hast und wann du welches Medium eingesetzt hast,\n- die Rückfrage, deine Antwort und die anschließende Änderung.\n\nNimm nur deine eigene Stimme auf und lade nichts hoch.\n\n**B · Kurz vor dem Auftritt**\n\nEin erfundener Vorschlag lautet: „Die Gruppe sollte beide Ergebnisse auf einen Blick sehen. Zeig deshalb gleich am Anfang alle Zahlen einzeln mit verschiedenen Farben und Effekten. Je mehr davon, desto überzeugender. Die Papierkarte kannst du dir sparen.“\n\nWas leuchtet dir ein? Prüfe den Vorschlag. Erkläre dabei, warum du deinen Vortrag so aufgebaut hast und wozu du Folie und Karte jeweils gebraucht hast.\n\nSchick mir alle Teile zusammen in einer Abgabe. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2741e4a-398d-5e08-8524-0bf744a02dcb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Farbe für die Bühne“**\n\nIch habe den Vortrag allein gehalten und nur meine Stimme aufgenommen. Hochgeladen habe ich nichts.\n\n## A · Vor der Probe\n\n**1. Darstellung mit Rechnung**\n\nRechnung:\n- Stoff A: 80 mg − 20 mg = 60 mg aufgenommen. Anteil: 60 mg : 80 mg = 0,75, also 75 %.\n- Stoff B: 120 mg − 48 mg = 72 mg aufgenommen. Anteil: 72 mg : 120 mg = 0,60, also 60 %.\n- Probe: A hat 20 mg übrig (25 %), 75 % + 25 % = 100 %. B hat 48 mg übrig (40 %), 60 % + 40 % = 100 %.\n\nMeine Darstellung ist eine Tabelle mit kleinem Balkendiagramm:\n\n| Stoff | Farbstoff am Anfang (mg) | Am Ende im Bad (mg) | Aufgenommen (mg) | Anteil aufgenommen (%) |\n|---|---|---|---|---|\n| A | 80 | 20 | 60 | 75 |\n| B | 120 | 48 | 72 | 60 |\n\n- **Balkendiagramm:** Die senkrechte Achse heißt „Anteil des angebotenen Farbstoffs, der aufgenommen wurde, in %“ und reicht von 0 bis 100 %. Auf der waagerechten Achse stehen „Stoff A“ und „Stoff B“. Der Balken von A reicht bis 75 %, der von B bis 60 %. Die Masse steht in mg als Zahl über jedem Balken.\n- **Quelle:** „Färbeprotokoll der Theatergruppe, je ein Stoffstück, je ein Farbbad.“\n- **Begründung der Wahl:** Die Frage lautet, wer den größeren Anteil aufgenommen hat. Darum ist der Prozentwert die Hauptsache. Die Masse bleibt als Zahl daneben, damit man die Rechnung nachprüfen kann.\n- **Warum die Masse allein nicht reicht:** Stoff B hat mehr aufgenommen (72 mg gegenüber 60 mg). Er hatte aber auch mehr angeboten bekommen (120 mg gegenüber 80 mg). Bezogen auf das Angebot ist A besser (75 % gegenüber 60 %). Nach der Masse allein würde man B wählen, nach dem Anteil A. Das sind zwei verschiedene Antworten.\n\n**2. Das andere Blatt**\n\n- **Passende Frage:** Welcher Stoff nimmt pro Gramm Stoff mehr Farbstoff auf? Dabei geht es um die Aufnahme bezogen auf die Stoffmasse und nicht um den Anteil am Angebot.\n- **Fehlende Messung:** Die Masse der trockenen Stoffstücke vor dem Färben, in g. Sie steht nicht im Protokoll.\n- **Verwendung:** Ich teile die aufgenommene Masse durch die Masse des Stücks: A: 60 mg : m(A) und B: 72 mg : m(B). Das Ergebnis hat die Einheit mg/g. Zahlen dafür erfinde ich nicht, weil sie nicht gemessen wurden. Ohne diese Messung kann ich das Blatt nicht zeichnen.\n\n**3. Vortrag (drei Minuten)**\n\n- **0:00–0:30, Folie:** Titel „Welcher Stoff nimmt mehr vom angebotenen Farbstoff auf?“ Ich nenne die Frage und das Vorgehen: Wir vergleichen, wie viel Farbstoff im Bad fehlt.\n- **0:30–1:30, Karte:** Ich lege die Papierkarte neben mich und rechne daran vor: „Anfang − Ende = aufgenommen“, dann „aufgenommen : Anfang × 100 %“. Rechnung und Annahme stehen darauf. Die Annahme lautet: Der ganze fehlende Farbstoff steckt im Stoff.\n- **1:30–2:20, Folie:** Die Folie zeigt die Balken mit 75 % für A und 60 % für B und die Aussage „Stoff A hat den größeren Anteil aufgenommen.“ Ich weise darauf hin, dass B zwar mehr Milligramm aufgenommen hat, aber auch mehr angeboten bekam.\n- **2:20–3:00, Folie:** Ich nenne die Grenze auf der Folie: „Ein Färbeversuch je Stoff, Masse der Stücke nicht bekannt, Farbechtheit nicht getestet.“\n\n**Rückfrage:** „Wissen wir jetzt, welches Kostüm beim Waschen weniger Farbe verliert?“\n\n**Antwort:** Nein. Wir wissen nur, wie viel Farbstoff beim Färben aus dem Bad verschwunden ist. Ob der Farbstoff im Stoff fest gebunden ist, haben wir nicht gemessen. Ein Stoff kann viel aufnehmen und trotzdem beim Waschen viel wieder abgeben. Dafür bräuchten wir einen eigenen Waschtest. Außerdem gab es nur einen Versuch je Stoff.\n\n**Änderung:** Ich habe auf der Folie den Satz „Stoff A ist besser“ ersetzt. Jetzt steht dort: „Stoff A hat beim Färben den größeren Anteil aufgenommen (75 % gegenüber 60 %). Über das Waschen wissen wir noch nichts.“ Als nächsten Schritt nenne ich einen Waschtest mit Messung des Farbstoffs im Waschwasser.\n\n## B · Kurz vor dem Auftritt\n\n**Prüfung des Vorschlags**\n\nDer erste Gedanke leuchtet mir ein: Die Gruppe soll beide Ergebnisse schnell sehen. Das habe ich in meiner Folie mit den zwei Balken gelöst.\n\nDer Rest überzeugt mich nicht:\n- **Alle Zahlen einzeln am Anfang:** Das überlädt die Folie. Das Publikum weiß noch nicht, wozu die Zahlen gehören. Ich gehe deshalb von der Frage über die Daten zur Antwort.\n- **Verschiedene Farben und Effekte:** Sie lenken ab und können einen Unterschied vortäuschen, den es in den Daten nicht gibt. Besser sind wenige, einheitliche Farben für A und B.\n- **„Je mehr, desto überzeugender“:** Das stimmt nicht. Überzeugend ist, was zur Frage passt. Hier sind das die Prozentwerte, und die Masse dient nur zum Nachprüfen.\n- **Karte sparen:** Das würde ich nicht tun. Die Karte brauchte ich für den Rechenweg und die Annahme. So bleibt die Folie übersichtlich, und die Gruppe kann nachrechnen.\n\n**Mein Aufbau**\n\nDie Folie dient dem schnellen Vergleich und der Aussage mit Grenze. Die Papierkarte trägt Rechnung und Annahme und liegt auch nach dem Vortrag zum Nachlesen bereit. Die Reihenfolge ist Frage, Daten, Antwort und Grenze. So bleibt die Aussage auf das beschränkt, was die Daten zeigen.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Farbe für die Bühne“** mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist sie damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Masse und Anteil (3/3):** Deine Rechnung stimmt: A nahm 60 mg auf (75 %), B nahm 72 mg auf (60 %). Die Probe mit 100 % hast du gleich mitgeliefert. Du hast die Quelle genannt und gezeigt, dass B zwar mehr Masse aufnahm, A aber den größeren Anteil. Die Masse allein reicht also nicht.\n- **A2, die andere Achse (3/3):** Du hast die richtige Frage erkannt: Welcher Stoff nimmt pro Gramm Stoff mehr Farbstoff auf? Dafür fehlt die Trockenmasse vor dem Färben. Du würdest die aufgenommene Masse durch sie teilen und hast keine Zahlen erfunden.\n- **A3, Vortrag (3/3):** Du hast den Einsatz beider Medien mit Zeitangaben berichtet. Die Rückfrage hast du richtig beantwortet: Wir kennen nur die Aufnahme beim Färben, nicht den Verlust beim Waschen. Die Änderung ist konkret („beim Färben“, Waschtest als nächster Schritt).\n- **B, Prüfung des Vorschlags (3/3):** Du hast das gemeinsame Ergebnis als sinnvolles Ziel anerkannt. Den Rest hast du begründet verworfen: Zahlenflut, Effekte, „je mehr, desto besser“ und den Verzicht auf die Karte. Folie und Karte hast du jeweils sinnvoll eingesetzt.\n\n**Vergleich mit der Musterlösung**\nDein Ergebnis deckt sich mit der Musterlösung. Sie setzt Masse und Anteil ebenfalls in einer Tabelle nebeneinander. Die Karte dient dort als Material zum Nachlesen, und die Grenze „nur beim Färben gemessen“ wird auch dort benannt. Deine Variante mit Balkendiagramm ist gleichwertig. Gut gemacht hast du, dass du die Aussage auf das beschränkt hast, was die Daten zeigen.\n\nIm Moment ist kein Lernziel aktiv. Du kannst jetzt eine weitere Prüfung versuchen, zum Beispiel „Alarm an der Vitrine“, oder einen Abschnitt wählen, etwa „Ergebnisse überzeugend vorstellen“ oder „Klasse 10“. Möchtest du weitermachen, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e2741e4a-398d-5e08-8524-0bf744a02dcb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e2741e4a-398d-5e08-8524-0bf744a02dcb",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e2741e4a-398d-5e08-8524-0bf744a02dcb",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 22.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Ich nehme den Abschnitt „Ergebnisse überzeugend vorstellen“, denn er passt direkt zu dem, was wir gerade gemacht haben.",
+   "coach": [
+    "Der Abschnitt **„Ergebnisse überzeugend vorstellen“** ist schon komplett abgeschlossen. Alle drei Lernziele hast du mit eigenen Nachweisen belegt, und die Pflichtprüfung „Farbe für die Bühne“ hast du bestanden. In diesem Abschnitt gibt es nichts mehr zu lernen.\n\nDu kannst jetzt zur normalen Lernansicht zurückkehren. Von dort aus kannst du einen anderen Abschnitt wählen, zum Beispiel **„Klasse 10“**. Der gehört ebenfalls zu deinem Chemie-Curriculum und enthält viele weitere Prüfungen, etwa „Das letzte Bild im Trickfilm“ oder „Die Beete am Bach“. Alternativ kannst du direkt eine Prüfung versuchen.\n\nSoll ich dich zur normalen Lernansicht zurückbringen, damit du dort wählen kannst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Abschnitt wählen: Ergebnisse überzeugend vorstellen",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "chooseCompletionRoute",
+       "guidance": "unavailable",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte bring mich zur normalen Lernansicht zurück. Ich möchte dann den Abschnitt „Klasse 10“ wählen, weil du ihn als nächsten Schritt genannt hast, und gern weiterlernen.",
+   "coach": [
+    "Du bist jetzt im Abschnitt **„Klasse 10“**. Dort hast du bisher 3 von 59 Lernzielen mit eigenen Nachweisen belegt und 1 von 21 Pflichtprüfungen bestanden.\n\nDas kannst du als Nächstes wählen:\n\n**Lernfokus erweitern** (Themen, die du Schritt für Schritt lernst):\n- Fossilen CO2-Anstieg mit dem Kohlenstoffkreislauf begründen\n- pH-Werte in Alltag, Technik und Biologie erörtern\n- Brønsted-Konzept anwenden\n- Redox- und Säure-Base-Reaktionen unterscheiden\n\n**Unterstützung starten** (Hilfe bei Grundlagen):\n- Aggregatzustände und Übergänge deuten\n- Saure, alkalische und neutrale Lösungen unterscheiden\n\n**Prüfung direkt versuchen**, wenn du schon etwas kannst, zum Beispiel „Das letzte Bild im Trickfilm“, „Die Beete am Bach“ oder „Was bleibt von der Kette?“. Die übrigen Prüfungen und weitere Optionen stehen auf den nächsten Seiten.\n\nWenn du neu in ein Thema einsteigen willst, passt ein Lernfokus-Thema gut, zum Beispiel „pH-Werte in Alltag, Technik und Biologie erörtern“. Wenn du etwas schon sicher kannst, kannst du direkt die passende Prüfung versuchen.\n\nWas wählst du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Zur normalen Lernansicht",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Abschnitt wählen: Klasse 10",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "chooseCompletionRoute",
+       "guidance": "unavailable",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „pH-Werte in Alltag, Technik und Biologie erörtern“, weil du es als passenden Einstieg genannt hast. Ich möchte gern mit diesem Thema anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: pH-Werte in Alltag, Technik und Biologie erörtern\n\nHier geht es darum, zu erklären, warum der pH-Wert in Alltag, Technik und Körper wichtig ist. Du schätzt dabei ab, was passiert, wenn er sich ändert.\n\nZum Einstieg ein Beispiel: Zitronensaft hat etwa pH 2, reines Wasser etwa pH 7. Je tiefer der pH-Wert, desto saurer die Lösung. Zahnschmelz verliert unter etwa pH 5,5 Mineralstoffe. Wenn du Zitronenwasser zum Essen trinkst, sinkt der pH-Wert am Zahn kurz ab, und der Speichel bringt ihn wieder nach oben. Wenn du den ganzen Nachmittag daran nippst, bleibt er lange unter dieser Grenze.\n\nHöher ist aber nicht automatisch besser. Die Haut hat einen leicht sauren Schutzfilm bei etwa pH 5,5. Eine Seifenlösung mit pH 10 kann ihn vorübergehend schwächen.\n\n**Deine erste Aufgabe**\n\nDu siehst zwei Situationen:\n1. Jemand trinkt ein Glas Zitronenwasser zu einer Mahlzeit.\n2. Jemand nippt drei Stunden lang am selben Glas.\n\nErkläre in eigenen Worten:\n- In welcher Situation ist der Zahnschmelz stärker gefährdet, und warum? Nutze die Werte pH 4 und pH 6 sowie die Grenze von 5,5.\n- Warum nützt ein höherer pH-Wert nicht überall? Erkläre es an einem Beispiel mit der Haut und einer Waschlotion.\n\nSchreib einfach auf, was dir einfällt. Wenn du an einer Stelle nicht weiterkommst, sag Bescheid. Dann erkläre ich dir das Stück genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Zum Lernfokus hinzufügen: pH-Werte in Alltag, Technik und Biologie erörtern",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0bf26276-2780-506c-ac34-35dd44a29409",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 7.2
+   }
+  }
+ ]
+}

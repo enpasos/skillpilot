@@ -1,0 +1,776 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "9ec6535d-1092-549b-8732-e425b1460f40",
+ "label": "designing-and-testing-a-buffer",
+ "title": "Einen Puffer planen und prüfen",
+ "taskId": "260b21a4-d9c2-54e1-b2e6-b191f99da4f7",
+ "contentSha256": "sha256:c035c1065c29b5faa38c361f00d04b543148c47437a549397e416444155a503d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 9 the backend offered 260b21a4-d9c2-54e1-b2e6-b191f99da4f7 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "order designing-and-testing-a-buffer: goals outside the block became active before its closing task: ff44ba9f-b506-5c3d-bc5e-88878765f333, b82c892b-36e2-5d8c-a96a-6ba5e77cd755",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll call it again with the registered one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:96cd28d0be0bbf5044c7c971ec68c13ea36389bc96c3b54e9922d0aeaf9f0b9c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e9951098",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "designing-and-testing-a-buffer"
+  ],
+  "leftOpen": [
+   "Prüfung: Pufferwirkung experimentell untersuchen"
+  ],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e9951098/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:1462eaa1ad00b1779b73a2cbc994b038d9b6030b37bf46aabd87d9ca19b22072",
+   "sha256": "sha256:c70938bf67d5828034089102fb799d36d7f4b507e966b2bb9932a6f6da1675cc",
+   "bytes": 49304,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 36,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "ff44ba9f-b506-5c3d-bc5e-88878765f333",
+    "b82c892b-36e2-5d8c-a96a-6ba5e77cd755"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "260b21a4-d9c2-54e1-b2e6-b191f99da4f7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:456db28fd4abb4eef04a816f25ce68c0004f7257abad8076f2454a620b37a74b",
+    "rubricRevision": "sha256:b5c14a00c474ae0802ba563bce365efd6ae3d2febac058fcf7ec9eba677f1148",
+    "fingerprint": "sha256:13662a13a14f2cbab59899790bdc36e9e51125bdfe3b9e2a2bd685955b34918d",
+    "passedAt": "2026-12-24T20:33:41.412212Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 0.942,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:456db28fd4abb4eef04a816f25ce68c0004f7257abad8076f2454a620b37a74b",
+    "rubricRevision": "sha256:b5c14a00c474ae0802ba563bce365efd6ae3d2febac058fcf7ec9eba677f1148",
+    "fingerprint": "sha256:13662a13a14f2cbab59899790bdc36e9e51125bdfe3b9e2a2bd685955b34918d",
+    "passedAt": "2026-12-24T20:33:41.412212Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b82c892b-36e2-5d8c-a96a-6ba5e77cd755",
+   "toTitle": "Prüfung: Pufferwirkung experimentell untersuchen",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "ff44ba9f-b506-5c3d-bc5e-88878765f333",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "b82c892b-36e2-5d8c-a96a-6ba5e77cd755",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "260b21a4-d9c2-54e1-b2e6-b191f99da4f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "b82c892b-36e2-5d8c-a96a-6ba5e77cd755",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll call it again with the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:29:38.735Z",
+   "endedAt": "2026-12-24T20:31:13.230Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:31:14.536Z",
+   "endedAt": "2026-12-24T20:33:50.130Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "13877340-1370-5278-bb80-31cf382dd6f5": "Puffer gezielt designen",
+  "c61b2a7a-fb0f-5a76-92e9-771c789fa816": "Pufferwirkung experimentell untersuchen",
+  "260b21a4-d9c2-54e1-b2e6-b191f99da4f7": "Das verlorene Rezept im Färbelabor",
+  "ff44ba9f-b506-5c3d-bc5e-88878765f333": "Prüfung: Puffer gezielt designen",
+  "b82c892b-36e2-5d8c-a96a-6ba5e77cd755": "Prüfung: Pufferwirkung experimentell untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.6955,
+  "learnerUsd": 0.2313,
+  "totalUsd": 0.9268
+ },
+ "startedAt": "2026-12-24T20:29:38.735Z",
+ "finishedAt": "2026-12-24T20:33:50.130Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll call it again with the registered one.",
+    "Dein aktives Lernziel: Puffer gezielt designen\n\nDu hast die Henderson-Hasselbalch-Gleichung schon drauf. Jetzt gehst du den nächsten Schritt: Du planst einen Puffer für einen festgelegten pH-Bereich und rechnest aus, wie viel Säure oder Base er verträgt.\n\n**Aufgabe: Ein Prüfwert knapp am Rand**\n\nFür den Vergleich zweier pH-Meter soll ein Puffer bei pH 5,00 starten. In 75 mL sollen beide Partner zusammen 7,50 mmol ausmachen. Zur Wahl stehen:\n- Propansäure/Propanoat (pKₛ = 4,87)\n- Ammonium/Ammoniak (pKₛ = 9,25)\n\nJede Vorratslösung enthält 0,250 mol/L des jeweiligen Partners. Arbeite im idealen Modell und rechne intern ungerundet.\n\n1. Begründe deine Wahl des Paares. Welche Stoffmengen und Volumina brauchst du für das Rezept?\n2. Wie viele Millimol Oxonium- bzw. Hydroxid-Ionen darfst du in getrennten Ansätzen höchstens zugeben, wenn der pH-Wert zwischen 4,80 und 5,10 bleiben soll? Prüfe auch die Restmengen.\n3. Im Beispiel zeigt ein Gerät nach Zugabe von 0,42 mmol Hydroxid-Ionen pH 5,10. Beweist die Anzeige, dass die Zugabe erlaubt ist? Prüfe mit der Rechnung und erkläre die Anzeige.\n\nWenn du an einer Stelle unsicher bist, sag Bescheid. Dann erkläre ich dir den Schritt an einem Beispiel. Schreib mir gern auch deine ersten Ideen oder Zwischenergebnisse."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c61b2a7a-fb0f-5a76-92e9-771c789fa816"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wahl und Rezept**\nIch nehme Propansäure/Propanoat. Der pH soll nahe am pKₛ liegen (4,87 gegenüber 5,00, Abstand 0,13). Beim Ammonium (pKₛ 9,25) wäre das Verhältnis bei pH 5 etwa 10⁻⁴,²⁵, also praktisch nur NH₄⁺. Das ist kein Puffer.\n\nRechnung:\n- A⁻/HA = 10^(5,00−4,87) = 10^0,13 = 1,349\n- n(HA) = 7,50 / (1 + 1,349) = 3,193 mmol\n- n(A⁻) = 7,50 − 3,193 = 4,307 mmol\n- V(HA) = 3,193 mmol / 0,250 mol/L = 12,77 mL\n- V(A⁻) = 4,307 mmol / 0,250 mol/L = 17,23 mL\n- Beide Lösungen zusammen ergeben 30,0 mL. Dann auffüllen auf 75 mL (ca. 45 mL Wasser).\n\nKontrolle: 4,307/3,193 = 1,349, also pH = 4,87 + 0,13 = 5,00. ✓\n\n**2. Maximale Zugabe**\nDas Volumen kürzt sich im Verhältnis heraus, ich rechne daher mit Millimol.\n\nOxonium (pH ≥ 4,80): Das Verhältnis muss mindestens 10^(−0,07) = 0,8511 sein.\n- (4,307 − x)/(3,193 + x) = 0,8511\n- 4,307 − 0,8511·3,193 = x (1 + 0,8511)\n- 1,590 = 1,8511 x, also x ≈ 0,859 mmol H₃O⁺\n- Rest: n(A⁻) = 3,448 mmol und n(HA) = 4,052 mmol. Verhältnis 0,851 ✓. Beide Partner sind noch vorhanden.\n\nHydroxid (pH ≤ 5,10): Das Verhältnis darf höchstens 10^0,23 = 1,698 sein.\n- (4,307 + y)/(3,193 − y) = 1,698\n- 4,307 + y = 5,422 − 1,698 y\n- 2,698 y = 1,115, also y ≈ 0,413 mmol OH⁻\n- Rest: n(A⁻) = 4,720 mmol und n(HA) = 2,780 mmol. Verhältnis 1,698 ✓. HA ist noch nicht aufgebraucht.\n\n**3. Anzeige pH 5,10 bei 0,42 mmol OH⁻**\nDie Anzeige beweist nichts. 0,42 mmol liegt knapp über dem Grenzwert von 0,413 mmol.\n- n(A⁻) = 4,727 mmol und n(HA) = 2,773 mmol\n- Verhältnis = 1,705\n- pH = 4,87 + lg 1,705 = 4,87 + 0,2317 ≈ 5,102\n\nDer echte Wert liegt also etwas über 5,10 und die Grenze ist leicht überschritten. Das Gerät zeigt nur zwei Nachkommastellen und rundet 5,102 auf 5,10. Mit der Anzeige allein kann man nicht entscheiden, ob 5,10 eingehalten ist. Dazu müsste man die Rechnung mit den Stoffmengen machen oder ein genaueres Gerät benutzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Puffer gezielt designen“ ist gemeistert und gespeichert. Deine Abgabe war vollständig und richtig.\n\n- **Paarwahl und Rezept:** Du hast Propansäure/Propanoat gewählt, weil pKₛ = 4,87 nahe an pH 5,00 liegt. Beim Ammonium läge fast alles als NH₄⁺ vor, also gäbe es keinen Puffer. Das Rezept stimmt: 3,193 mmol Säure und 4,307 mmol Base, das sind 12,77 mL und 17,23 mL.\n- **Zugabegrenzen:** Du hast beide Grenzen getrennt berechnet: ca. 0,859 mmol H₃O⁺ und ca. 0,413 mmol OH⁻. Die Restmengen hast du geprüft, und beide Partner bleiben positiv.\n- **Anzeige bei 0,42 mmol OH⁻:** Mit dem ungerundeten Verhältnis 1,705 kommst du auf pH ≈ 5,102. Die Grenze ist also knapp überschritten, und die Anzeige 5,10 ist nur gerundet. Deine Schlussfolgerung stimmt.\n\nAls Nächstes steht die **Prüfung: Puffer gezielt designen** an. Sie ist wie eine schriftliche Klausur aufgebaut. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Währenddessen gibt es keine Hinweise.\n\nMöchtest du direkt mit der Prüfung weitermachen? Oder hast du vorher noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13877340-1370-5278-bb80-31cf382dd6f5",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff44ba9f-b506-5c3d-bc5e-88878765f333",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff44ba9f-b506-5c3d-bc5e-88878765f333",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\n**a) Entwurf des Puffers**\n\nIch benutze H₂PO₄⁻ als Säure HA und HPO₄²⁻ als Base B.\n\n- B/HA = 10^(7,40 − 7,21) = 10^0,19 = 1,5488\n- Gesamtmenge: n = 0,1000 mol/L · 100,0 mL = 10,00 mmol\n- n(HA) = 10,00 / 2,5488 = 3,924 mmol\n- n(B) = 10,00 − 3,924 = 6,076 mmol\n- V(H₂PO₄⁻-Stock) = 3,924 mmol / 0,2000 mol/L = 19,62 mL\n- V(HPO₄²⁻-Stock) = 6,076 mmol / 0,2000 mol/L = 30,38 mL\n- Wasser: 100,0 − 19,62 − 30,38 = 50,00 mL (additive Volumina)\n\nKontrolle: 6,076/3,924 = 1,5488, also pH = 7,21 + 0,19 = 7,40 ✓.\n\n**b) Belastung mit je 1,000 mmol**\n\nHCl: B + H₃O⁺ → HA. Es bleiben n(B) = 5,076 mmol und n(HA) = 4,924 mmol.\n- Verhältnis: 1,0311\n- pH = 7,21 + lg 1,0311 = 7,21 + 0,0133 = **7,223**\n- Das liegt über 7,20 ✓, aber nur knapp.\n\nNaOH: HA + OH⁻ → B. Es bleiben n(B) = 7,076 mmol und n(HA) = 2,924 mmol.\n- Verhältnis: 2,4204\n- pH = 7,21 + 0,3839 = **7,594**\n- Das liegt unter 7,60 ✓, aber nur knapp.\n\nBeide Belastungen sind erlaubt.\n\n**Lastgrenzen für 7,20 ≤ pH ≤ 7,60**\n\nHCl (pH 7,20): Das Verhältnis muss mindestens 10^(−0,01) = 0,9772 sein.\n- (6,076 − x)/(3,924 + x) = 0,9772\n- 6,076 − 3,834 = 1,9772 x, also **x ≈ 1,134 mmol HCl**\n\nNaOH (pH 7,60): Das Verhältnis darf höchstens 10^0,39 = 2,4547 sein.\n- (6,076 + y)/(3,924 − y) = 2,4547\n- 6,076 + y = 9,631 − 2,4547 y\n- 3,4547 y = 3,555, also **y ≈ 1,029 mmol NaOH**\n\nDie Grenze für NaOH liegt nur 0,029 mmol über der geforderten Last von 1,000 mmol. Das ist der kritische Fall. Bei beiden Grenzen sind noch beide Partner vorhanden (HA bleibt bei NaOH: 2,895 mmol).\n\n**c) Verdünnung und Verdoppelung bei gleichem V (100 mL)**\n\nVerdünnung auf 0,0500 M (5,00 mmol gesamt): n(HA) = 1,962 mmol, n(B) = 3,038 mmol.\n- 1,000 mmol HCl: Verhältnis 2,038/2,962 = 0,6882, pH = 7,048 ✗\n- 1,000 mmol NaOH: Verhältnis 4,038/0,962 = 4,199, pH = 7,833 ✗\n- Die Grenzen halbieren sich auf etwa 0,567 mmol HCl und 0,514 mmol NaOH. Der verdünnte Puffer erfüllt die Anforderung also nicht.\n\nVerdoppelung der Pufferstoffmenge (0,2000 M, 20,00 mmol): n(HA) = 7,847 mmol, n(B) = 12,153 mmol.\n- 1,000 mmol HCl: Verhältnis 11,153/8,847 = 1,2607, pH = 7,311 ✓\n- 1,000 mmol NaOH: Verhältnis 13,153/6,847 = 1,9210, pH = 7,494 ✓\n- Die Grenzen verdoppeln sich auf etwa 2,27 mmol HCl und 2,06 mmol NaOH. Das ist deutlich sicherer.\n\nVerdoppelung der Belastung (2,000 mmol) am ursprünglichen Puffer:\n- HCl: Verhältnis 4,076/5,924 = 0,6882, pH = 7,048 ✗\n- NaOH: Verhältnis 8,076/1,924 = 4,199, pH = 7,833 ✗\n- Beide Werte überschreiten die Grenzen, denn 2,000 mmol liegt über 1,134 bzw. 1,029 mmol.\n\n**d) Modellannahmen und tatsächliche Prüfgrenzen**\n\n- Der pH hängt nur vom Verhältnis n(B)/n(HA) ab, solange das Volumen konstant ist. Deshalb rechne ich mit Millimol.\n- Die Annahmen sind: ideales Verhalten (γ = 1), additive Volumina, vernachlässigbares Zusatzvolumen der Belastung, keine weiteren Phosphatstufen und keine Wasserbeiträge zwischen pH 7,2 und 7,6. Sie sind im Bereich um pH 7,4 vertretbar.\n- Reale Aktivitätskoeffizienten (Ionenstärke etwa 0,3 M) würden das effektive pKₛ verschieben. Außerdem stimmen Stocklösungen und pH-Meter nur in einer begrenzten Genauigkeit.\n- Die tatsächlichen Prüfgrenzen sind rechnerisch 1,134 mmol HCl und 1,029 mmol NaOH. Bei NaOH ist die Reserve sehr klein (nur etwa 3 %). Eine kleine Abweichung im Rezept oder im pKₛ kann die Grenze schon verletzen.\n- β ist die lokale Steigung und beschreibt nur die Empfindlichkeit an einem Punkt. Die Lasttoleranz ist dagegen eine endliche Menge bis zur Grenze. Beide sind nicht dasselbe. Die β-Ableitung habe ich nicht gemacht, weil sie freiwillig ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Puffer gezielt designen“ mit **8 von 8 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n1. **Rezept (2/2):** Dein Verhältnis r = 1,549 stimmt, ebenso 3,924 mmol Säure und 6,076 mmol Base. Auch die Volumina von 19,62 mL und 30,38 mL sind richtig. Du hast korrekt auf 100,0 mL aufgefüllt, mit 50,00 mL Wasser bei additiven Volumina.\n2. **Belastung mit je 1,000 mmol (2/2):** Du hast pH 7,223 bei HCl und pH 7,594 bei NaOH berechnet. Das deckt sich mit der Musterlösung (7,22331 und 7,59394). Die positiven Restmengen hast du geprüft und beide Fälle als knapp erlaubt eingestuft.\n3. **Lastgrenzen (2/2):** Du hast 1,134 mmol HCl und 1,029 mmol NaOH aus dem zulässigen Quotienten hergeleitet. Beide Werte stimmen mit der Musterlösung überein (1,13417 und 1,02879). Du hast außerdem gesehen, dass die NaOH-Reserve mit etwa 3 % sehr klein ist.\n4. **Verdünnung, Verdopplung und Modellgrenzen (2/2):**\n   - Du hast gezeigt, dass bei gleichem Volumen nur das Verhältnis den pH-Wert bestimmt. Halbierte Mengen halbieren die Lastgrenzen, doppelte Mengen verdoppeln sie.\n   - Du hast außerdem gezeigt, dass 2,000 mmol am ursprünglichen Puffer beide Grenzen überschreiten.\n   - Die realen Grenzen hast du benannt: Aktivitätskoeffizienten, Standardisierung und Messunsicherheit. Auch die lokale Kapazität β und die endliche Lasttoleranz hast du richtig auseinandergehalten.\n\nEin kleiner Hinweis zur Musterlösung: Sie betont, dass bei Verdünnung der Start-pH gleich bleibt und nur die Reserven schrumpfen. Das ist bei dir in den Rechnungen enthalten, aber nicht ausdrücklich so formuliert. Das hat dich keinen Punkt gekostet.\n\nAls Nächstes käme **Pufferwirkung experimentell untersuchen**. Dort planst du unter Aufsicht einen Vergleich von Puffer und Wasser bei begrenzten Säure- und Basenzugaben, dokumentierst pH-Werte und erklärst die Änderungen. Ist das in Ordnung, oder möchtest du vorher noch Fragen zur Prüfung oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ff44ba9f-b506-5c3d-bc5e-88878765f333",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ff44ba9f-b506-5c3d-bc5e-88878765f333",
+      "expectedStateVersion": 9,
+      "earnedPoints": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ff44ba9f-b506-5c3d-bc5e-88878765f333",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 23.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die konzentrierte Arbeit heute! Beide Ergebnisse sind gespeichert. Wenn du wieder einsteigen möchtest, startest du auf skillpilot.com einfach eine neue Lernsitzung. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Pufferwirkung experimentell untersuchen**\n\nBei einer Vorführung färbt ein Tropfen Säure den Indikator im Wasser sofort um. Im Phosphatpuffer bleibt die Farbe fast gleich. Heißt das, dass sich der pH-Wert im Puffer gar nicht geändert hat?\n\nHier ist deine erste Aufgabe, ein Glas für beide Zugaben:\n\nIn 60 mL Puffer stecken je 1,80 mmol Ammonium-Ionen und Ammoniak (im Modell gilt pKS = 9,25). Eine Gruppe will erst 4,0 mL Salzsäure und danach 4,0 mL Natronlauge ins gleiche Glas geben. Beide Lösungen haben 0,100 mol/L. Ammoniak, das während der Messung entweicht, vernachlässigst du in der Rechnung.\n\n| Probe | Start | nach 4,0 mL | nach insgesamt 16,0 mL |\n| --- | --- | --- | --- |\n| Puffer mit Säure | 9,25 | ? | 8,02 |\n| Puffer mit Lauge | 9,25 | ? | 10,48 |\n| Wasser mit Säure | 7,00 | 2,20 | 1,68 |\n| Wasser mit Lauge | 7,00 | 11,80 | 12,32 |\n\n1. **Versuchsplanung:** Warum erfährst du so wenig darüber, wie ein frischer Puffer auf Lauge reagiert, wenn die Säure zuerst im Glas war? Plane den Vergleich mit reinem Wasser neu, auch für eine viermal so große Gesamtzugabe. Wie würdest du messen und protokollieren?\n   Sicherheitshinweis: Arbeite nur mit Lehrkraft und Schutzbrille im Fachraum unter dem Abzug. Die Lösungen werden bereitgestellt, Reste sammelst du nach Anweisung.\n2. **Rechnung:** Berechne mit der Henderson-Hasselbalch-Gleichung die beiden fehlenden pH-Werte nach 4,0 mL. Erkläre die Änderungen gegenüber Wasser mit beiden Protonenübertragungen.\n3. **Restmengen:** Wie viel bleibt bei der größeren Zugabe vom jeweils verbrauchten Partner übrig? Was sagt das über die stärkere Änderung aus?\n\nWenn du magst, schick mir zuerst deine eigene Idee. Wenn du bei einem Teil unsicher bist, erkläre ich dir den Ansatz gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1 (Versuchsplanung):**\nWenn die Säure zuerst im Glas war und danach die gleiche Menge Lauge kommt, neutralisiert die Lauge nur die Säure. Das Glas ist dann wieder fast beim Startzustand (pH 9,25). Ich sehe also nicht, wie ein frischer Puffer auf Lauge reagiert, weil der Puffer schon \"gebraucht\" ist.\n\nMein Plan: Ich nehme vier getrennte Gläser mit je 60 mL (Puffer + Säure, Puffer + Lauge, Wasser + Säure, Wasser + Lauge). Zuerst kalibriere ich das pH-Meter mit Pufferlösungen und messe den Start-pH. Dann gebe ich die Lösung in 4,0-mL-Schritten bis insgesamt 16,0 mL zu, rühre jedes Mal und messe nach 4, 8, 12 und 16 mL. Das Glas decke ich ab, damit möglichst wenig Ammoniak entweicht. Die Messung wiederhole ich pro Ansatz einmal. Ins Protokoll kommen Volumen, Konzentrationen, Temperatur, pH-Wert, Reihenfolge und Auffälligkeiten. Im Fachraum arbeite ich mit Schutzbrille und Lehrkraft und sammle die Reste nach Anweisung.\n\n**Zu 2 (Rechnung):**\nn(HCl) = n(NaOH) = 0,100 mol/L · 0,0040 L = 0,40 mmol\n\nMit Säure läuft NH₃ + H₃O⁺ → NH₄⁺ ab. Dann ist n(NH₃) = 1,80 − 0,40 = 1,40 mmol und n(NH₄⁺) = 2,20 mmol.\npH = 9,25 + log(1,40/2,20) = 9,25 − 0,20 = **9,05**\n\nMit Lauge läuft NH₄⁺ + OH⁻ → NH₃ + H₂O ab. Dann ist n(NH₄⁺) = 1,40 mmol und n(NH₃) = 2,20 mmol.\npH = 9,25 + log(2,20/1,40) = 9,25 + 0,20 = **9,45**\n\nKontrolle für Wasser: 0,40 mmol in 64 mL ergeben 6,25·10⁻³ mol/L, also pH 2,20. Das passt zur Tabelle.\n\nIm Puffer wird die zugegebene Säure vom NH₃ als Base abgefangen, und die Lauge wird vom NH₄⁺ als Säure abgefangen. Es entsteht jeweils nur das korrespondierende Partnerteilchen. Dadurch ändert sich nur das Verhältnis c(NH₃)/c(NH₄⁺) leicht, während in Wasser die H₃O⁺- bzw. OH⁻-Konzentration direkt steigt. Der pH ändert sich also, aber nur um 0,20 statt um etwa 4,8.\n\n**Zu 3 (Restmengen):**\nBei 16,0 mL werden 1,60 mmol zugegeben.\n\nSäure: n(NH₃) = 1,80 − 1,60 = **0,20 mmol** bleiben, n(NH₄⁺) = 3,40 mmol.\npH = 9,25 + log(0,20/3,40) = 9,25 − 1,23 = 8,02 ✓\n\nLauge: n(NH₄⁺) = **0,20 mmol** bleiben, n(NH₃) = 3,40 mmol.\npH = 9,25 + 1,23 = 10,48 ✓\n\nVon dem verbrauchten Partner sind nur noch etwa 11 % übrig. Das Verhältnis liegt bei 1:17, also weit weg von 1:1. Deshalb ändert sich der pH in diesem Bereich pro mL viel stärker als am Anfang. Von 4 mL auf 16 mL fällt der pH um 1,03, während die ersten 4 mL nur 0,20 gebracht haben. Der Puffer nähert sich also der Grenze seiner Kapazität. Wasser puffert gar nicht, deshalb ist dort schon die erste Zugabe so wirksam.",
+   "coach": [
+    "Das Lernziel „Pufferwirkung experimentell untersuchen“ ist gemeistert und gespeichert. 🎉\n\n**Warum das reicht:**\n- **Versuchsplanung:** Du hast erkannt, dass die Lauge im gleichen Glas nur die Säure neutralisiert. Der Puffer ist dann „verbraucht“ und das Glas liegt fast wieder beim Startwert. Deshalb hast du vier getrennte Ansätze geplant. Dazu gehören Kalibrierung, feste Zugabeschritte, Abdecken wegen des Ammoniaks, Wiederholungsmessung, ein vollständiges Protokoll und Sicherheitsvorkehrungen.\n- **Rechnung:** Die pH-Werte 9,05 und 9,45 stimmen. Du hast auch Wasser als Kontrolle nachgerechnet.\n- **Deutung:** Du hast beide Protonenübertragungen mit den korrespondierenden Paaren NH₃/NH₄⁺ erklärt. Du hast außerdem gezeigt, dass sich nur das Verhältnis der Partner ändert.\n- **Endliche Reserve:** Du hast die Restmengen von 0,20 mmol richtig bestimmt und gesehen, dass nur noch rund 11 % des verbrauchten Partners übrig sind. Das Verhältnis von etwa 1:17 erklärt die stärkere pH-Änderung bei der großen Zugabe.\n\nAls Nächstes steht die **Prüfung: Pufferwirkung experimentell untersuchen** an. Sie verlangt, dass du die Messreihen im Fachraum unter Aufsicht selbst durchführst und eigene Rohdaten sowie ein Aufsichtsprotokoll abgibst.\n\nMöchtest du direkt dorthin weitergehen, oder hast du vorher noch Fragen zum Puffer?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c61b2a7a-fb0f-5a76-92e9-771c789fa816",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b82c892b-36e2-5d8c-a96a-6ba5e77cd755",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b82c892b-36e2-5d8c-a96a-6ba5e77cd755",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 18.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Das verlorene Rezept im Färbelabor**\n\nDie Prüfung läuft wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Die Höchstpunktzahl beträgt **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Färbelabor testet eine Gruppe zunächst das Bad ohne Farbstoff. Es enthält die Base Tris, kurz T. Nimmt sie ein Proton auf, wird sie zur Säure TH⁺. Für das Paar gilt pKS = 8,06. Rechne bei 25 °C mit der Henderson-Hasselbalch-Gleichung im idealen Modell. Andere Stoffe puffern nicht mit.\n\n**A · Eine Seite aus dem Laborbuch**\n\nDas Rezept für 250 mL fehlt. Der Anfangswert war genau pH = 8,06 + lg 2. Nach Zugabe von 1,20 mmol Oxonium-Ionen zum ganzen Ansatz war der pH-Wert genau 8,06.\n\n1. Wie viel von beiden Partnern war anfangs darin? Rekonstruiere das Rezept mit den Volumina der beiden Vorratslösungen und beschreibe, wie du die Lösung im Messkolben fertigstellst. Die Lösung von T enthält 0,240 mol/L, die des Salzes von TH⁺ enthält 0,160 mol/L.\n2. Beim Färben wäre nur pH 8,16 bis 8,46 erlaubt. Wie viele Millimol Oxonium- bzw. Hydroxid-Ionen verträgt jeweils ein frischer ganzer Ansatz? Leite beide Grenzen aus den zulässigen Verhältnissen und den positiven Restmengen ab. Die Zugaben lassen sich nur in Schritten von 0,01 mmol einstellen. Gib jeweils auch die größte erlaubte Einstellung an.\n3. Plane für den Fachraum einen fairen Vergleich des Bads mit ungepuffertem Wasser in beiden Richtungen. Verfügbar sind verdünnte Salpetersäure und Kalilauge mit je 0,150 mol/L. Sie liefern pro Mol je ein Mol Oxonium- bzw. Hydroxid-Ionen.\n   - Wähle eine Zugabe und zeige rechnerisch, dass sie in beiden Richtungen zulässig ist.\n   - Sage begründet vorher, wie sich die pH-Werte ändern.\n   - Jede pH-Messung kann um bis zu 0,01 abweichen. Prüfe rechnerisch, ob die Änderungen im Puffer dann sicher erkennbar sind.\n   - Wie misst du und was schreibst du sofort auf?\n   - Die Durchführung bleibt offen. Sie gehört unter Aufsicht der Lehrkraft mit Schutzbrille in den Fachraum. Sammle Reste dort nach Anweisung.\n\n**B · Zwei andere Bäder**\n\nX und Y enthalten dasselbe Paar wie in A und haben vor der Zugabe genau denselben pH-Wert. Hier sind gerechnete Beispieldaten für frische Proben von je 120 mL. Jede Zugabe von 3,00 mL liefert 0,45 mmol der jeweiligen Ionen.\n\n| Probe | pH vorher | pH nach Säure | pH nach Lauge |\n| --- | --- | --- | --- |\n| X | 8,24 | 8,06 | 8,43 |\n| Y | 8,24 | 7,88 | 8,66 |\n| Wasser | 7,00 | 2,44 | 11,56 |\n\nEine Schülerin meint im erfundenen Protokoll: „X und Y puffern beide. Weil sie beim selben pH-Wert starten, vertragen beide genau dieselbe Höchstzugabe.“\n\n4. Prüfe das für eine erlaubte Änderung um höchstens 0,27 in jede Richtung.\n5. Vergleiche die Änderungen auch mit Wasser.\n6. Erkläre den Befund mit beiden Protonenübertragungen und den verfügbaren Stoffmengen.\n7. Was verrät der Test ohne weitere Rechnung über die genaue Höchstzugabe?\n\n---\n\nGib deine Bearbeitung am Stück ab. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "260b21a4-d9c2-54e1-b2e6-b191f99da4f7",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "redirect": true
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "260b21a4-d9c2-54e1-b2e6-b191f99da4f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b82c892b-36e2-5d8c-a96a-6ba5e77cd755"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "260b21a4-d9c2-54e1-b2e6-b191f99da4f7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Rezept**\nAnfangs gilt pH = 8,06 + lg 2, also n(T) : n(TH⁺) = 2 : 1. Nach 1,20 mmol H₃O⁺ gilt pH = 8,06, also lg = 0 und n(T) = n(TH⁺).\nDie Säure reagiert mit T zu TH⁺: T + H₃O⁺ → TH⁺ + H₂O.\nEs sei n(TH⁺) = a. Dann ist n(T) = 2a, und es muss gelten 2a − 1,20 = a + 1,20. Daraus folgt a = 2,40 mmol und n(T) = 4,80 mmol.\nVolumina der Vorratslösungen:\n- T: V = 4,80 mmol / 0,240 mol/L = **20,0 mL**\n- TH⁺-Salz: V = 2,40 mmol / 0,160 mol/L = **15,0 mL**\n\nHerstellung: Ich gebe 20,0 mL T-Lösung und 15,0 mL Salzlösung mit Vollpipetten in einen 250-mL-Messkolben. Dann fülle ich mit Wasser bis kurz unter die Marke auf, mische und fülle bei 25 °C genau bis zur Marke auf. Zuletzt schüttle ich den Kolben noch einmal.\nKontrolle: Es ergeben sich c(T) = 19,2 mmol/L und c(TH⁺) = 9,6 mmol/L. Der pH-Wert ist 8,06 + lg 2 = 8,36.\n\n**2. Grenzen für pH 8,16 bis 8,46**\nDas zulässige Verhältnis n(T)/n(TH⁺) liegt zwischen 10^0,10 = 1,259 und 10^0,40 = 2,512.\n\nSäure (x mmol H₃O⁺): (4,80 − x)/(2,40 + x) ≥ 1,259\n- 4,80 − x ≥ 3,021 + 1,259x\n- x ≤ 1,779/2,259 = 0,787 mmol\n- Grenze: **≈ 0,787 mmol H₃O⁺**. Größte Einstellung in 0,01-mmol-Schritten: **0,78 mmol**. Kontrolle: 4,02/3,18 = 1,264, also pH 8,162. Bei 0,79 mmol ergibt sich 1,2571, also pH 8,1599 und damit zu tief.\n\nLauge (y mmol OH⁻): (4,80 + y)/(2,40 − y) ≤ 2,512\n- 4,80 + y ≤ 6,029 − 2,512y\n- y ≤ 1,229/3,512 = 0,350 mmol\n- Grenze: **≈ 0,3498 mmol OH⁻**. Größte Einstellung: **0,34 mmol**. Kontrolle: 5,14/2,06 = 2,495, also pH 8,459. Bei 0,35 mmol ergibt sich 2,5122, also pH 8,46004 und damit knapp zu hoch.\n\nDie Restmengen bleiben positiv, denn n(TH⁺) − y > 0 und n(T) − x > 0.\n\n**3. Vergleich mit Wasser**\n- Zugabe: 0,30 mmol, das sind 2,00 mL der 0,150-mol/L-Lösung. Sie liegt unter beiden Grenzen (0,78 und 0,34 mmol).\n- Säure: n(T) = 4,50 mmol und n(TH⁺) = 2,70 mmol. Das Verhältnis ist 1,667, also pH = 8,06 + 0,222 = **8,28**. Das ist zulässig.\n- Lauge: n(T) = 5,10 mmol und n(TH⁺) = 2,10 mmol. Das Verhältnis ist 2,429, also pH = 8,06 + 0,385 = **8,45**. Das ist zulässig, aber nahe an der Grenze.\n- Vorhersage Puffer: Beide Reaktionen fangen die Zugabe ab. Der pH sinkt um etwa 0,08 (8,36 → 8,28) bzw. steigt um etwa 0,08 (8,36 → 8,45).\n- Vorhersage Wasser: 0,30 mmol in 252 mL ergeben 1,19·10⁻³ mol/L. Das gibt pH ≈ 2,92 bei Säure und pH ≈ 11,08 bei Lauge. Die Änderung ist also etwa 4 pH-Einheiten, dazu kommt die Abweichung des Startwerts. Der Puffer ändert sich nur um rund 2 % davon.\n- Messfehler: Eine Änderung ist die Differenz zweier Messungen, der Fehler kann also bis 0,02 betragen. Die Änderungen von ≈ 0,079 und ≈ 0,084 liegen weit darüber, selbst im ungünstigsten Fall bleiben ≈ 0,06. Sie sind sicher erkennbar, auch mit richtigem Vorzeichen.\n- Messen: Ich kalibriere das pH-Meter mit zwei Kalibrierpuffern bei Raumtemperatur. Ich setze vier getrennte frische Ansätze mit je 250 mL an (Puffer + Säure, Puffer + Lauge, Wasser + Säure, Wasser + Lauge). Ich rühre, warte auf einen stabilen Wert und messe jeweils vor und nach der Zugabe. Die Zugabe erfolgt mit einer Bürette, 2,00 mL.\n- Sofort notieren: Datum, Kalibrierung, Temperatur, Ansatzvolumen, Etiketten der Lösungen (Konzentration), Startwert, Zugabevolumen, Endwert nach Stabilität und Auffälligkeiten (zum Beispiel Drift im Wasser durch CO₂). Die Durchführung bleibt offen, sie gehört mit Schutzbrille und Lehrkraft in den Fachraum, Reste werden nach Anweisung gesammelt.\n\n**Teil B**\n\n**4. Prüfung der Aussage**\nEs gilt ΔpH = pH nach − pH vorher.\n- X: Säure −0,18, Lauge +0,19. Beide Änderungen liegen innerhalb ±0,27.\n- Y: Säure −0,36, Lauge +0,42. Beide liegen außerhalb ±0,27.\n\nDie Aussage ist **falsch**. X und Y puffern beide, aber bei 0,45 mmol vertragen sie nicht dieselbe Zugabe. Gleicher Start-pH bedeutet nur gleiches Verhältnis T/TH⁺.\n\n**5. Vergleich mit Wasser**\nWasser ändert sich um −4,56 bzw. +4,56. Das ist etwa 25-mal so viel wie bei X und etwa 11- bis 13-mal so viel wie bei Y. Beide Bäder puffern also klar, Y aber deutlich schwächer.\n\n**6. Erklärung**\n- Säure wird von T abgefangen: T + H₃O⁺ → TH⁺ + H₂O.\n- Lauge wird von TH⁺ abgefangen: TH⁺ + OH⁻ → T + H₂O.\n- Nur das Verhältnis T/TH⁺ ändert sich, nicht die Oxonium- oder Hydroxid-Konzentration direkt.\n- Beim gleichen Verhältnis (hier ≈ 1,51, gleicher pH-Wert) hängt die Änderung von den absoluten Stoffmengen ab. Eine gleiche Zugabe verschiebt das Verhältnis bei kleinen Mengen stärker.\n- Aus den Daten schätze ich (Modell, gerundete pH-Werte) für X etwa 2,65 mmol T und 1,75 mmol TH⁺ (zusammen ≈ 4,4 mmol) und für Y etwa 1,33 mmol T und 0,88 mmol TH⁺ (zusammen ≈ 2,2 mmol). Y hat also etwa die halbe Reserve.\n\n**7. Was der Test über die Höchstzugabe verrät**\nOhne weitere Rechnung ist nur eine Eingrenzung möglich. Die Höchstzugabe von X liegt über 0,45 mmol, die von Y unter 0,45 mmol. Y verträgt in beide Richtungen weniger als X. Die genauen Werte folgen nicht aus dem Test, denn dazu braucht man die Stoffmengen der Partner. Dafür rechnet man mit den Grenzverhältnissen. Meine Schätzungen für 0,27: X ≈ 0,68 mmol (Säure) und ≈ 0,60 mmol (Lauge), Y ≈ 0,34 mmol (Säure) und ≈ 0,30 mmol (Lauge). Sie hängen von den gerundeten pH-Werten ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten.** Die Prüfung „Das verlorene Rezept im Färbelabor“ ist bestanden. Nach meiner Bewertung ist sie gemeistert und gespeichert. 🎉\n\n**Auswertung nach Kriterien**\n\n- **A1, Rezept (3/3):**\n  - Du hast aus 2a − 1,20 = a + 1,20 die Mengen 4,80 mmol T und 2,40 mmol TH⁺ bestimmt.\n  - Daraus folgen 20,0 mL und 15,0 mL der Vorratslösungen.\n  - Das Auffüllen im Messkolben hast du sauber beschrieben.\n- **A2, Zugabegrenzen (3/3):**\n  - Du hast die Grenzen aus den zulässigen Verhältnissen 1,259 und 2,512 mit positiven Restmengen abgeleitet. Das ergibt 0,787 mmol H₃O⁺ und 0,350 mmol OH⁻.\n  - Die größten Einstellungen in 0,01-mmol-Schritten sind 0,78 und 0,34 mmol. Deine Kontrollrechnung für 0,79 und 0,35 mmol, die beide knapp über der Grenze liegen, war besonders sauber.\n- **A3, fairer Vergleich (3/3):**\n  - Du hast mit 0,30 mmol (2,00 mL) eine in beiden Richtungen zulässige Zugabe gewählt und die pH-Werte 8,28 und 8,45 begründet vorhergesagt.\n  - Du hast die Wasserwerte (etwa 2,92 und 11,08) berechnet und die Messbarkeit mit der möglichen Abweichung von 0,02 geprüft.\n  - Das Messprotokoll war vollständig.\n- **B, Bäder X und Y (3/3):**\n  - Du hast die Aussage der Schülerin widerlegt. X liegt mit −0,18 und +0,19 innerhalb von ±0,27, Y mit −0,36 und +0,42 nicht.\n  - Mit beiden Protonenübertragungen hast du erklärt, dass gleicher Start-pH nur gleiches Verhältnis bedeutet und nicht gleiche Vorräte.\n  - Du hast die Höchstzugabe richtig eingegrenzt: über 0,45 mmol bei X, darunter bei Y.\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt mit der Musterlösung überein. Deine zusätzlichen Schätzungen der Höchstzugaben (X etwa 0,68 und 0,60 mmol, Y etwa 0,34 und 0,30 mmol) habe ich nachgerechnet, sie sind korrekt. Die Musterlösung sagt, dass der einzelne Test die genauen Grenzen nicht liefert. Du hast das genauso gesehen und die Schätzungen ausdrücklich als vom Modell und den gerundeten Werten abhängig gekennzeichnet.\n\nDie Praxisprüfung „Pufferwirkung experimentell untersuchen“ bleibt offen, bis du Zugang zu Fachraum und Aufsicht hast.\n\nAls Nächstes bleibt in diesem Bereich nur diese Praxisprüfung. Weitere Aufgaben sind im Moment nicht freigeschaltet. Möchtest du hier abschließen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "260b21a4-d9c2-54e1-b2e6-b191f99da4f7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "260b21a4-d9c2-54e1-b2e6-b191f99da4f7",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "260b21a4-d9c2-54e1-b2e6-b191f99da4f7",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b82c892b-36e2-5d8c-a96a-6ba5e77cd755",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b82c892b-36e2-5d8c-a96a-6ba5e77cd755",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.6,
+    "learner": 43.3
+   }
+  }
+ ]
+}

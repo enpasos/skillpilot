@@ -1,0 +1,1028 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "6c3bdfb3-6d0b-553b-bb8b-94027482cd8f",
+ "label": "identifying-molecules-from-their-spectra",
+ "title": "Moleküle an ihren Spektren erkennen",
+ "taskId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+ "contentSha256": "sha256:aa1389b94e2131e53ae101de3a3c09f8b72261e82e93cf4956daedc1a2610dda",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment identifying-molecules-from-their-spectra: 2 learner message(s) before the hand-in",
+  "order identifying-molecules-from-their-spectra: goals outside the block became active before its closing task: 532c57fe-18bf-53a7-bba1-1f0672a57a89",
+  "pause Moleküle an ihren Spektren erkennen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 9: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 3: working note before get_skillpilot_coach_context: \"Karten changed state; reload context first.\"",
+  "turn 11: working note in English before render_skillpilot_goal_visualization: \"Render required as the next SkillPilot tool.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0f7a447bb5aecf0ab0122d39b658112fe6772cfc2ac412ccf3086ed01e23c242"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-a93841a4",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "identifying-molecules-from-their-spectra"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-a93841a4/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:2d74338ba7938adc6490bb382b33054c2813b7a4e6b9c6941d03d5cc179d1016",
+   "sha256": "sha256:0d890ddbc0032454c15e13521a349cd9c99b05e249d77807430b913c04dd89f4",
+   "bytes": 51432,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "466bd2e9-39a5-5221-b620-945934adce00",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "466bd2e9-39a5-5221-b620-945934adce00",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "532c57fe-18bf-53a7-bba1-1f0672a57a89"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd53b20a6f910d6de23bac1b2bb76d56a57adc94cb4f152d906603e41d570e96",
+    "rubricRevision": "sha256:7e536faec84c6cdab537ddd048fcf489c0c63d4a82eb343cb45863e6c4474b2d",
+    "fingerprint": "sha256:4a9ac33be9ff0321693045ed0c0898687153f8269ce70a4cb98f219fee8e31f0",
+    "passedAt": "2026-12-24T20:18:57.195747Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.897,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd53b20a6f910d6de23bac1b2bb76d56a57adc94cb4f152d906603e41d570e96",
+    "rubricRevision": "sha256:7e536faec84c6cdab537ddd048fcf489c0c63d4a82eb343cb45863e6c4474b2d",
+    "fingerprint": "sha256:4a9ac33be9ff0321693045ed0c0898687153f8269ce70a4cb98f219fee8e31f0",
+    "passedAt": "2026-12-24T20:18:57.195747Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+   "toTitle": "Alkalische Esterhydrolyse mechanistisch vertiefen (LK)",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "466bd2e9-39a5-5221-b620-945934adce00",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "532c57fe-18bf-53a7-bba1-1f0672a57a89",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Karten changed state; reload context first."
+  },
+  {
+   "turn": 11,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Render required as the next SkillPilot tool."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:16:17.550Z",
+   "endedAt": "2026-12-24T20:18:14.294Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:18:15.648Z",
+   "endedAt": "2026-12-24T20:20:02.284Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "466bd2e9-39a5-5221-b620-945934adce00": "Grundlagen Spektroskopie",
+  "4bb5f8c2-d5aa-5c90-9509-921379faa634": "Drei Proben, ein abgerissenes Etikett",
+  "532c57fe-18bf-53a7-bba1-1f0672a57a89": "Prüfung: Grundlagen Spektroskopie",
+  "4da0839d-ab6d-53c1-ac21-c9872555ae16": "Alkalische Esterhydrolyse mechanistisch vertiefen (LK)",
+  "e3e8582a-976b-5f0f-b31b-3cf59a4fff24": "Lernkarten - Organische Stoffklassen",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen"
+ },
+ "cost": {
+  "coachUsd": 0.8981,
+  "learnerUsd": 0.1865,
+  "totalUsd": 1.0846
+ },
+ "startedAt": "2026-12-24T20:16:17.550Z",
+ "finishedAt": "2026-12-24T20:20:02.284Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundlagen Spektroskopie\n\n**Die Ausgangsfrage:** Ethanol (CH₃–CH₂–OH) und Dimethylether (CH₃–O–CH₃) haben beide die Formel C₂H₆O. Wie unterscheidet ein Labor sie, ohne eine Reaktion durchzuführen? Dafür nutzt man zwei Spektren.\n\n**1. IR-Spektrum: Welche Bindungen gibt es?**\n- Ethanol hat eine O–H-Gruppe. Sie zeigt eine breite Bande bei 3200 bis 3600 cm⁻¹.\n- Dimethylether hat keine O–H-Gruppe. Diese Bande fehlt.\n- Eine C=O-Doppelbindung zeigt eine Bande bei 1700 bis 1750 cm⁻¹.\n\n**2. ¹H-NMR-Spektrum: Welche Wasserstoffatome gibt es, und wie sind sie angeordnet?**\n- Gleichartige Wasserstoffatome ergeben zusammen ein Signal. Die Signalfläche entspricht ihrer Anzahl.\n- Die Lage (ppm) hängt von der Umgebung ab. Ein Sauerstoffatom in der Nähe verschiebt das Signal zu größeren Werten.\n- Die Aufspaltung folgt der Regel *n+1*. Bei n gleichwertigen Nachbar-H zeigt das Signal n+1 Linien.\n\n| Stoff | Signale |\n| --- | --- |\n| Ethanol | CH₃ bei 1,2 ppm als Triplett, CH₂ bei 3,7 ppm als Quartett, Flächen 3:2. Dazu kommt ein eigenes OH-Signal. |\n| Dimethylether | Ein einziges Signal bei etwa 3,2 ppm für alle 6 H. |\n\n**Deine Aufgabe: Keton oder Aldehyd?**\nIn einer Probe ist entweder Pentan-3-on CH₃–CH₂–CO–CH₂–CH₃ oder der verzweigte Aldehyd (CH₃)₃C–CHO. Die Klammer fasst drei gleiche Gruppen am selben Kohlenstoffatom zusammen.\n\na) Das IR-Spektrum zeigt eine starke Bande bei 1725 cm⁻¹. Was sagt sie über die beiden Möglichkeiten?\n\nb) Das vereinfachte NMR-Spektrum hat Signale bei 1,08 ppm und 9,48 ppm. Die Flächen verhalten sich wie 18:2. Welcher Stoff liegt vor? Ordne beide Signale nach Lage und Fläche zu. Wasserstoff in einer Aldehydgruppe findest du bei 9 bis 10 ppm.\n\nc) In welchem Verhältnis stehen beim Keton die Signalflächen der Methylgruppen zu denen der CH₂-Gruppen? Gib die kleinsten ganzen Zahlen an. Leite die Aufspaltung beider Signale mit der Regel *n+1* her.\n\nProbier es zuerst selbst. Wenn dir etwas unklar ist, erkläre ich es gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "466bd2e9-39a5-5221-b620-945934adce00"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "466bd2e9-39a5-5221-b620-945934adce00",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "466bd2e9-39a5-5221-b620-945934adce00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "466bd2e9-39a5-5221-b620-945934adce00",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "466bd2e9-39a5-5221-b620-945934adce00",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Bande bei 1725 cm⁻¹ liegt im Bereich der C=O-Doppelbindung (1700 bis 1750 cm⁻¹). Beide Stoffe haben eine C=O-Gruppe, also kann ich damit nicht zwischen Keton und Aldehyd unterscheiden. Sie zeigt nur, dass es eine Carbonylverbindung ist und kein Alkohol oder Ether.\n\n**b)** Es liegt der Aldehyd (CH₃)₃C–CHO vor.\n- Signal bei 1,08 ppm: die drei CH₃-Gruppen am quartären C, also 9 H. Weit weg vom Sauerstoff, daher kleine ppm-Werte.\n- Signal bei 9,48 ppm: das H der CHO-Gruppe, 1 H. Das passt zu 9 bis 10 ppm.\n- Verhältnis 9 : 1 = 18 : 2, das stimmt mit den Flächen überein.\n- Beim Keton gäbe es kein Signal bei 9,48 ppm, und das Flächenverhältnis wäre ein anderes (siehe c).\n\n**c)** Pentan-3-on: CH₃–CH₂–CO–CH₂–CH₃\n- Es gibt 2 CH₃-Gruppen = 6 H und 2 CH₂-Gruppen = 4 H.\n- Flächenverhältnis CH₃ : CH₂ = 6 : 4 = 3 : 2.\n- Aufspaltung CH₃: Nachbar ist CH₂ mit n = 2, also 2+1 = 3 Linien, ein Triplett.\n- Aufspaltung CH₂: Nachbar ist CH₃ mit n = 3, also 3+1 = 4 Linien, ein Quartett.\n- Die CH₂-Gruppen liegen neben der C=O-Gruppe, daher bei größeren ppm-Werten als die CH₃-Gruppen.\n\nKurzer Check: Das Keton hätte 10 H (6+4), der Aldehyd 10 H (9+1), beide passen zu C₅H₁₀O.",
+   "coach": [
+    "Das war eine sehr saubere Lösung. Ich habe **„Grundlagen Spektroskopie“ als gemeistert gespeichert.**\n\n**Das hast du gezeigt:**\n- **a)** Du hast die Bande bei 1725 cm⁻¹ der C=O-Doppelbindung zugeordnet. Du hast auch gesehen, dass sie Keton und Aldehyd nicht unterscheidet, weil beide diese Gruppe haben. Das ist ein wichtiger Punkt.\n- **b)** Du hast den Aldehyd über beide NMR-Signale begründet. Das Signal bei 9,48 ppm gehört zum CHO-Wasserstoff, das bei 1,08 ppm zu den neun H der drei CH₃-Gruppen. Das Flächenverhältnis 9:1 entspricht 18:2.\n- **c)** Beim Pentan-3-on hast du das Flächenverhältnis 3:2 aus 6 H zu 4 H abgeleitet. Mit der Regel *n+1* hast du Triplett (CH₃) und Quartett (CH₂) hergeleitet. Auch die Lage der CH₂-Gruppen neben dem C=O-Kohlenstoff hast du richtig eingeordnet.\n\nZum Weiterlernen: In dieser Einheit ist **1 Lernkarte fällig**. Wir können mit ihr starten. Danach stehen als Nächstes zwei Prüfungen zur Wahl: „Prüfung: Grundlagen Spektroskopie“ und „Drei Proben, ein abgerissenes Etikett“.\n\nPasst es für dich, so weiterzumachen? Oder möchtest du noch bei der Spektroskopie bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "466bd2e9-39a5-5221-b620-945934adce00",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "466bd2e9-39a5-5221-b620-945934adce00",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "532c57fe-18bf-53a7-bba1-1f0672a57a89"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Du kannst sie jetzt im Kartenfenster durcharbeiten.\n\nSag mir danach einfach Bescheid, dann geht es weiter. Als Nächstes stehen zwei Prüfungen zur Wahl:\n- „Prüfung: Grundlagen Spektroskopie“\n- „Drei Proben, ein abgerissenes Etikett“"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "e3e8582a-976b-5f0f-b31b-3cf59a4fff24",
+      "practiceScopeId": "6c3bdfb3-6d0b-553b-bb8b-94027482cd8f",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Lernkarte ist durch. Ich möchte als Nächstes die „Prüfung: Grundlagen Spektroskopie“ machen.",
+   "coach": [
+    "Karten changed state; reload context first.",
+    "Dein aktives Lernziel: Prüfung: Grundlagen Spektroskopie\n\nDie Prüfung läuft wie eine Klausur. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher kommentiere oder prüfe ich nichts und gebe keine Hinweise. Schreibst du nur einen Teil, bestätige ich nur den Eingang. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird dann so bewertet. Du kannst auch ohne Wertung abbrechen.\n\n**Maximale Punktzahl: 8**\n\nAlle Zahlen und Diagramme sind Unterrichtsmodelle.\n\n---\n\n## Teil 1\n\n**Daten und Bedingungen:**\n- Kandidaten mit vollständigen Kondensformeln: Ethylethanoat CH₃COOCH₂CH₃ und Methylpropanoat CH₃CH₂COOCH₃.\n- Gegebene charakteristische IR-Bereiche: Ester-C=O etwa 1740 cm⁻¹; O–H breit 3200–3600 cm⁻¹.\n- Synthetisch: starke Bande bei 1740, kein O–H.\n- ¹H-NMR: δ 1,25 ppm Triplett, Fläche 3; δ 4,10 ppm Quartett, Fläche 2; δ 2,05 ppm Singulett, Fläche 3.\n- Vereinfachte Regel *n+1* für benachbarte gleichartige H. Kopplung über O/Carbonyl wird hier nicht aufgelöst.\n- Methylpropanoat würde ein OCH₃-Singulett nahe 3,7 und ein CH₂-Quartett nahe 2,3 zeigen.\n\n**Aufgaben:**\n1. Ordne die IR-Befunde zu und entscheide, ob IR allein die beiden Kandidaten trennt.\n2. Ordne alle drei NMR-Signale mit Integration und Nachbar-H-Zahl der passenden Struktur zu.\n3. Begründe die gemeinsame Strukturentscheidung und nenne einen konkreten Widerspruch für Methylpropanoat.\n\n---\n\n## Teil 2\n\n**Daten und Bedingungen:**\n- Kandidaten: Propanal CH₃CH₂CHO und Propanon CH₃COCH₃.\n- Synthetisches IR: C=O bei 1715 cm⁻¹; zusätzliche schwache Aldehyd-C–H-Banden bei 2720/2820 cm⁻¹.\n- NMR: drei Umgebungen mit Flächen 3:2:1; terminales CH₃-Triplett bei 1,0 ppm, CH₂-Multiplett bei 2,4 ppm, Signal bei 9,8 ppm mit Fläche 1.\n- Referenzregel: Aldehyd-H etwa 9–10 ppm. Symmetrisches Propanon zeigt ein 6H-Singulett nahe 2,1 ppm und kein Aldehyd-H.\n- Die exakte Feinstruktur des CH₂-Multipletts wird nicht verlangt.\n\n**Aufgaben:**\n1. Ordne C=O- und zusätzliche C–H-Banden zu und erkläre die höhere Trennleistung des vollständigen IR-Befunds.\n2. Ordne drei NMR-Umgebungen und ihre Flächen zu. Erkläre das erwartete Propanon-Signal.\n3. Treffe die kombinierte Strukturentscheidung und erkläre, was bei allein gegebenem C=O-Peak offenbliebe.\n\n---\n\nAlle Antworten sind schriftlich oder gesprochen möglich. Zeichnungen sind nicht verlangt. Schick mir deine Lösung gesammelt, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "532c57fe-18bf-53a7-bba1-1f0672a57a89"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "532c57fe-18bf-53a7-bba1-1f0672a57a89",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "532c57fe-18bf-53a7-bba1-1f0672a57a89",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4bb5f8c2-d5aa-5c90-9509-921379faa634"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "532c57fe-18bf-53a7-bba1-1f0672a57a89",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Proben, ein abgerissenes Etikett\n\nAuch diese Prüfung läuft wie eine Klausur. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher prüfe oder kommentiere ich nichts und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird dann so bewertet. Du kannst auch ohne Wertung abbrechen.\n\n**Maximale Punktzahl: 12**\n\n---\n\nDrei reine Stoffe haben die Summenformel C₃H₆O₂. Zwei Etiketten liegen lose im Karton. Darauf stehen Propansäure CH₃–CH₂–COOH und Ameisensäureethylester HCOO–CH₂–CH₃. Auf dem dritten Etikett ist nur noch die Stoffklasse „Ester“ lesbar. Alle drei Stoffe sind verschieden.\n\nHier sind vereinfachte Beispieldaten. Die IR-Spalte zeigt nur den Befund für C=O und O–H. Im ¹H-NMR sind alle Signale erfasst. Die Flächen stehen in derselben Reihenfolge wie die Signale. Jede Zeile hat ihren eigenen Maßstab.\n\n| Probe | IR | NMR in ppm | Flächen |\n| --- | --- | --- | --- |\n| P | stark bei 1712 cm⁻¹, dazu sehr breit von 2550 bis 3290 cm⁻¹ | 1,15 / 2,36 / 11,7 | 9:6:3 |\n| Q | stark bei 1745 cm⁻¹, keine breite Bande | 2,08 / 3,68 | 7:7 |\n| R | stark bei 1735 cm⁻¹, keine breite Bande | 1,29 / 4,22 / 8,05 | 15:10:5 |\n\n**IR-Richtwerte für diese Proben:**\n- Carbonylgruppe: 1700 bis 1750 cm⁻¹\n- Hydroxygruppe einer Carbonsäure: sehr breite Bande etwa zwischen 2500 und 3300 cm⁻¹\n\n**NMR-Richtwerte für diese drei Stoffe:**\n\n| Stelle des Wasserstoffatoms | Verschiebung in ppm |\n| --- | --- |\n| in CH₃ neben einer CH₂-Gruppe | 0,9 bis 1,3 |\n| an einem Kohlenstoffatom neben C=O | 2,0 bis 2,5 |\n| in CH₂ oder CH₃ direkt an Sauerstoff | 3,3 bis 4,3 |\n| in HCOO– | um 8 |\n| in –COOH | 10 bis 13 |\n\n---\n\n## A · Die losen Etiketten\n\n1. Welche Zuordnung gelingt schon mit IR? Begründe sie mit den Bindungen. Erkläre auch, welche Entscheidung mit diesen IR-Angaben offenbleibt.\n2. Vergleiche P und R. Wie weit kommst du allein mit den Flächen? Ordne dann bei beiden Proben jedes NMR-Signal anhand seiner Lage und Fläche einer Stelle in der Formel zu. Besonders wichtig ist das Wasserstoffatom mit dem jeweils größten ppm-Wert. Woran ist es gebunden?\n3. Rekonstruiere die Halbstrukturformel von Q aus beiden Signalen und der Summenformel. Erkläre, wie du die Gruppen miteinander verknüpfst. Nenne für den Stoff mit dem beschädigten Etikett eine mögliche Ausgangssäure und den zugehörigen Alkohol.\n\n## B · Ein Eintrag im Laborheft\n\nZu CH₃–O–CO–CH₂–CH₂–CH₂–CO–O–CH₃ steht in einem erfundenen Heft der Satz: „Ich sehe drei NMR-Signale, also hat das Molekül drei Wasserstoffatome.“\n\nPrüfe beide Teile am Bau des Moleküls. Gib das kleinste ganzzahlige Flächenverhältnis an. Gehe dabei von der Mitte des Moleküls nach außen.\n\n---\n\nSchick mir deine Lösung gesammelt, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Die Prüfung „Drei Proben, ein abgerissenes Etikett“ bleibt offen, und es wurde dafür nichts gewertet. Gespeichert sind das Lernziel „Grundlagen Spektroskopie“ und die Prüfung „Prüfung: Grundlagen Spektroskopie“ (8 von 8 Punkten).\n\nWenn du weitermachst, starte auf skillpilot.com über „Lernen starten“ eine neue Lernsitzung. Bis dahin hast du Zeit, das Thema in Ruhe zu wiederholen. Schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Drei Proben, ein abgerissenes Etikett**\n\nDas ist eine Prüfung, also wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal alles ab. Vorher bespreche ich keine Teilaufgabe und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nDrei reine Stoffe haben die Summenformel C₃H₆O₂. Zwei Etiketten liegen lose im Karton. Darauf stehen Propansäure (CH₃–CH₂–COOH) und Ameisensäureethylester (HCOO–CH₂–CH₃). Auf dem dritten ist nur noch die Stoffklasse „Ester“ lesbar. Alle drei Stoffe sind verschieden.\n\nHier sind vereinfachte Beispieldaten. Die IR-Spalte zeigt nur den Befund für C=O und O–H. Im ¹H-NMR sind alle Signale erfasst. Die Flächen stehen in derselben Reihenfolge wie die Signale. Jede Zeile hat ihren eigenen Maßstab.\n\n| Probe | IR | NMR in ppm | Flächen |\n| --- | --- | --- | --- |\n| P | stark bei 1712 cm⁻¹, dazu sehr breit von 2550 bis 3290 cm⁻¹ | 1,15 / 2,36 / 11,7 | 9:6:3 |\n| Q | stark bei 1745 cm⁻¹, keine breite Bande | 2,08 / 3,68 | 7:7 |\n| R | stark bei 1735 cm⁻¹, keine breite Bande | 1,29 / 4,22 / 8,05 | 15:10:5 |\n\nAls IR-Richtwerte für diese Proben dienen 1700 bis 1750 cm⁻¹ für die Carbonylgruppe und eine sehr breite Bande etwa zwischen 2500 und 3300 cm⁻¹ für die Hydroxygruppe einer Carbonsäure. Für die NMR-Signale dieser drei Stoffe gelten diese Richtwerte:\n\n| Stelle des Wasserstoffatoms | Verschiebung in ppm |\n| --- | --- |\n| in CH₃ neben einer CH₂-Gruppe | 0,9 bis 1,3 |\n| an einem Kohlenstoffatom neben C=O | 2,0 bis 2,5 |\n| in CH₂ oder CH₃ direkt an Sauerstoff | 3,3 bis 4,3 |\n| in HCOO– | um 8 |\n| in –COOH | 10 bis 13 |\n\n**A · Die losen Etiketten.**\n\n1. Welche Zuordnung gelingt schon mit IR? Begründe sie mit den Bindungen. Erkläre auch, welche Entscheidung mit diesen IR-Angaben offenbleibt.\n2. Vergleiche P und R. Wie weit kommst du allein mit den Flächen? Ordne dann bei beiden Proben jedes NMR-Signal anhand seiner Lage und Fläche einer Stelle in der Formel zu. Besonders wichtig ist das Wasserstoffatom mit dem jeweils größten ppm-Wert. Woran ist es gebunden?\n3. Rekonstruiere die Halbstrukturformel von Q aus beiden Signalen und der Summenformel. Erkläre, wie du die Gruppen miteinander verknüpfst. Nenne für den Stoff mit dem beschädigten Etikett eine mögliche Ausgangssäure und den zugehörigen Alkohol.\n\n**B · Ein Eintrag im Laborheft.**\n\nZu CH₃–O–CO–CH₂–CH₂–CH₂–CO–O–CH₃ steht in einem erfundenen Heft der Satz „Ich sehe drei NMR-Signale, also hat das Molekül drei Wasserstoffatome.“\n\n1. Prüfe beide Teile am Bau des Moleküls.\n2. Gib das kleinste ganzzahlige Flächenverhältnis an. Gehe dabei von der Mitte des Moleküls nach außen.\n\n---\n\nSchick mir deine vollständige Lösung in einer Nachricht, geschrieben oder gesprochen. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung Teil A**\n\n**A1 (IR)**\n- P hat eine starke Bande bei 1712 cm⁻¹ (C=O) und eine sehr breite Bande von 2550 bis 3290 cm⁻¹ (O–H einer Carbonsäure, durch Wasserstoffbrücken verbreitert). P ist also die Propansäure.\n- Q (1745 cm⁻¹) und R (1735 cm⁻¹) haben C=O, aber keine breite O–H-Bande. Beide sind deshalb Ester.\n- Offen bleibt, welcher der beiden Ester der Ameisensäureethylester ist und welcher der Ester mit dem beschädigten Etikett. Die C=O-Banden liegen beide im Richtbereich 1700–1750 cm⁻¹ und unterscheiden sich zu wenig.\n\n**A2 (P und R)**\n- P hat die Flächen 9:6:3 = 3:2:1, R hat 15:10:5 = 3:2:1. Insgesamt sind es bei beiden 6 H (3 + 2 + 1). Mit den Flächen allein kann ich P und R nicht unterscheiden.\n- Die Lage der Signale entscheidet.\n- **P (Propansäure):**\n  - 1,15 ppm (3 H): CH₃ neben CH₂.\n  - 2,36 ppm (2 H): CH₂ neben C=O.\n  - 11,7 ppm (1 H): H der –COOH-Gruppe, gebunden an das Sauerstoffatom.\n- **R (Ameisensäureethylester):**\n  - 1,29 ppm (3 H): CH₃ neben CH₂.\n  - 4,22 ppm (2 H): O–CH₂ direkt am Sauerstoff.\n  - 8,05 ppm (1 H): H in HCOO–. Es ist direkt an das Carbonyl-Kohlenstoffatom gebunden, nicht an Sauerstoff.\n\n**A3 (Q)**\n- Flächen 7:7 = 1:1. Die Summenformel hat 6 H, also sind es 3 H und 3 H, zwei CH₃-Gruppen.\n- 2,08 ppm: CH₃ neben C=O. 3,68 ppm: CH₃ direkt an Sauerstoff.\n- Von C₃H₆O₂ bleiben nach den zwei CH₃ noch 1 C und 2 O übrig. Das sind C=O und –O–.\n- Die CH₃-Gruppe mit 2,08 ppm sitzt am Carbonyl-C. Die CH₃-Gruppe mit 3,68 ppm sitzt am Ester-O.\n- Halbstrukturformel: **CH₃–CO–O–CH₃** (Essigsäuremethylester).\n- Die Etiketten Propansäure und Ameisensäureethylester sind schon vergeben (P und R). Q ist daher der Ester mit dem beschädigten Etikett.\n- Mögliche Ausgangsstoffe: Essigsäure (Ethansäure) und Methanol.\n\n**Lösung Teil B**\n\n**B1**\n- **Drei Signale heißt drei Wasserstoffatome:** Das ist falsch. Drei Signale bedeuten drei Sorten chemisch gleichwertiger H-Atome.\n- **Zählung am Molekül CH₃–O–CO–CH₂–CH₂–CH₂–CO–O–CH₃:**\n  - 2 CH₃ mit je 3 H = 6 H.\n  - 3 CH₂ mit je 2 H = 6 H.\n  - Zusammen sind es 12 H.\n- **Drei Signale, weil das Molekül symmetrisch ist:**\n  - Die zwei OCH₃-Gruppen sind gleichwertig.\n  - Die zwei CH₂-Gruppen neben C=O sind gleichwertig.\n  - Die mittlere CH₂-Gruppe ist ein eigenes Signal.\n- Der Satz ist also in beiden Teilen falsch bzw. falsch geschlossen.\n\n**B2**\nVon der Mitte nach außen gilt:\n- mittleres CH₂: 2 H\n- CH₂ neben C=O (zwei Gruppen): 4 H\n- OCH₃ (zwei Gruppen): 6 H\n\nDas ergibt 2:4:6, gekürzt **1:2:3**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast die Prüfung mit **12 von 12 Punkten** bestanden. Das Lernziel „Drei Proben, ein abgerissenes Etikett“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, IR (3/3):** Du hast P über die sehr breite O–H-Bande zusammen mit der C=O-Bande als Carbonsäure erkannt. Du hast auch begründet, warum bei Q und R offenbleibt, welcher Ester welcher ist: Beide C=O-Banden liegen im selben Richtbereich.\n- **A2, P und R (3/3):** Du hast alle Signale nach Lage und Fläche zugeordnet. Das Signal mit dem größten ppm-Wert hast du bei P richtig dem Säure-H am Sauerstoff zugeordnet (11,7 ppm). Bei R hast du es richtig dem H am Carbonyl-Kohlenstoff von HCOO– zugeordnet (8,05 ppm). Dass beide Proben die Flächen 3:2:1 haben und die Flächen allein deshalb nicht reichen, hast du ebenfalls genannt.\n- **A3, Q (3/3):** Aus 7:7 und der Summenformel hast du zwei CH₃-Gruppen abgeleitet, eine am C=O (2,08 ppm) und eine am Sauerstoff (3,68 ppm). Daraus folgt CH₃–COO–CH₃. Als Ausgangsstoffe hast du Essigsäure und Methanol genannt.\n- **B (3/3):** Du hast gezeigt, dass drei Signale drei Umgebungen bedeuten und nicht drei H-Atome. Das Molekül hat zwölf H-Atome, verteilt auf 2, 4 und 6. Das Verhältnis von der Mitte nach außen ist 1:2:3.\n\nDein Lösungsweg stimmt mit der Musterlösung überein. Es gab keine Abzüge.\n\n**Wie es weitergeht:** Im Moment ist kein nächstes Lernziel zur Auswahl veröffentlicht, und es ist kein Lernplan aktiv. Wenn du magst, schauen wir gemeinsam nach weiteren Möglichkeiten, zum Beispiel einem anderen Fokus. Oder du machst jetzt Pause. Was möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4bb5f8c2-d5aa-5c90-9509-921379faa634",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 18.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage hätte ich noch dazu: Bei A1 habe ich gesagt, dass die IR-Daten allein nicht entscheiden, welcher der beiden Ester welcher ist. Ist das der Grund, warum man dafür unbedingt das NMR braucht, oder gäbe es auch im IR-Spektrum noch andere Hinweise, zum Beispiel im Fingerprint-Bereich?\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen. Schauen wir gern gemeinsam nach weiteren Möglichkeiten.",
+   "coach": [
+    "**Zu deiner Frage:** Ja, die Aufgabe ist so gebaut, dass die IR-Angaben hier nicht reichen. Das liegt an den vereinfachten Daten. Im echten IR-Spektrum gibt es durchaus weitere Hinweise.\n\n- **C=O-Lage:** Die Wellenzahl hängt etwas vom Rest des Moleküls ab. Formiate (HCOO–R) liegen oft etwas tiefer, etwa bei 1720 bis 1730 cm⁻¹. Acetate (CH₃COO–R) liegen meist bei etwa 1740 cm⁻¹. In deinen Daten passen 1735 und 1745 cm⁻¹ grob dazu. Der Unterschied ist aber klein und hängt vom Gerät und von der Probenform ab. Ein Beleg ist er allein nicht.\n- **Fingerprint-Bereich (grob 1500 bis 600 cm⁻¹):** Hier liegen bei Estern die C–O-Valenzschwingungen, ungefähr bei 1000 bis 1300 cm⁻¹. Ihr Muster ist für jeden Stoff etwas anders. Du kannst es aber nicht Bande für Bande einer Gruppe zuordnen. Es taugt nur zum **Vergleich mit einem Referenzspektrum** desselben Stoffs. Ohne Referenz sagt es dir nicht, welcher Ester welcher ist.\n- **Zusätzliche Banden:** Beim Formiat ist die C–H-Bindung am Carbonyl-C eine eigene Stelle. Sie kann sich im C–H-Bereich bemerkbar machen, ist aber schwach und leicht zu übersehen.\n\n**Fazit:** IR sagt dir, welche funktionellen Gruppen da sind. Hier ist das C=O, und die Hydroxygruppe fehlt oder ist vorhanden. Wie die Gruppen verknüpft sind und wie viele H-Atome in welcher Umgebung sitzen, zeigt das NMR direkt. Deshalb ist es hier das stärkere Werkzeug. In der Praxis kombiniert man die Methoden und prüft das Ergebnis gegen Referenzdaten.\n\n---\n\n**Weiterlernen:** Im Moment ist kein einzelnes nächstes Lernziel direkt vorgeschlagen. Du kannst dir aber einen Lernbereich als Fokus wählen. Diese Bereiche stehen zur Auswahl:\n\n1. **Erweiterungen ohne festes Halbjahr**\n2. **Sekundarstufe II**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nWelchen möchtest du? Dann setze ich den Fokus und wir schauen, welches Thema als Nächstes drankommt."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Erklärung, das hilft mir sehr. Dass das Fingerprint-Muster nur im Vergleich mit einem Referenzspektrum etwas sagt, merke ich mir.\n\nDer Coach hat keinen Bereich empfohlen, also nehme ich den zuerst genannten: **Erweiterungen ohne festes Halbjahr**. Damit können wir gern weitermachen und schauen, welches Thema als Nächstes drankommt.",
+   "coach": [
+    "Dein Fokus **Erweiterungen ohne festes Halbjahr** ist gesetzt. Damit stehen diese Themen zur Auswahl. Die Reihenfolge ist keine Empfehlung:\n\n1. Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n2. Organische Moleküle mit Molecular Modelling darstellen\n3. Seifen herstellen\n4. Micellenbildung deuten\n5. Green-Chemistry-Metriken\n6. Fette über Struktur und Eigenschaften erklären\n7. Transesterifizierung planen\n8. BTL-Kraftstoffe über Fischer–Tropsch erklären\n9. Wirkungsgrade vergleichen\n10. Life-Cycle-Assessment anwenden\n11. Carbonylreaktivität bewerten\n12. Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n13. Di- und Tricarbonsäuren strukturell beschreiben (LK)\n14. Gegebene Aldosen im formalen Zuckerstammbaum ordnen\n15. Industrielle Zuckergewinnung prozessbezogen bewerten\n16. Optische Aktivität und Polarimetrie auswerten\n17. Biokunststoffe erläutern\n18. Biobasierte PLA-Proben kontrolliert untersuchen\n19. Copolymere verstehen\n20. Synthetischen Kautschuk und Vulkanisation erklären\n\nWeil du gerade mit Estern und IR/NMR gearbeitet hast, passen zum Beispiel **„Alkalische Esterhydrolyse mechanistisch vertiefen (LK)“**, **„Fette über Struktur und Eigenschaften erklären“** oder **„Seifen herstellen“** thematisch gut. Das ist nur ein Vorschlag. Du kannst jedes der Themen wählen.\n\nWelches möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme das Thema, das du als passend vorgeschlagen hast und das direkt an Ester anknüpft: **Alkalische Esterhydrolyse mechanistisch vertiefen (LK)**. Damit können wir gern anfangen.",
+   "coach": [
+    "Render required as the next SkillPilot tool.",
+    "Dein aktives Lernziel: Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n\nDu kennst die Bilanz schon: Pro Estergruppe wird ein Hydroxid-Ion verbraucht. Heute verfolgen wir die **Elektronenpaare** Schritt für Schritt. Dabei geht es auch um die Frage, wo das Sauerstoffatom des Hydroxid-Ions am Ende bleibt.\n\n**Beispiel:** Cetylpalmitat ist ein Wachs und ein Ester aus Palmitinsäure und Cetylalkohol. Seine Formel ist R–C(=O)–O–R′. R und R′ stehen für lange Kohlenwasserstoffketten.\n\n**Schritt 1: Angriff.** Ein freies Elektronenpaar des OH⁻ bildet eine Bindung zum positiv polarisierten Carbonyl-Kohlenstoff. Gleichzeitig wandert ein Paar der C=O-Doppelbindung zum Carbonyl-Sauerstoff:\n\nR–C(=O)–O–R′ + OH⁻ → R–C(O⁻)(OH)–O–R′\n\nDas C-Atom trägt jetzt R und drei Sauerstoffatome, alle über Einfachbindungen. Es ist ein **Tetraeder**. Diese kurzlebige Zwischenstufe kann das OH⁻ auch wieder abgeben. Dann entsteht der Ester zurück.\n\n**Schritt 2: Austritt.** Ein freies Paar am O⁻ bildet die Doppelbindung zurück. Dabei löst sich die Bindung zur rechten Gruppe, und deren Sauerstoffatom nimmt das Bindungspaar mit:\n\nR–C(O⁻)(OH)–O–R′ → R–COOH + R′–O⁻\n\nRechts steht jetzt ein **Alkoholat-Ion**. So heißt das Ion eines Alkohols, dem das Proton der OH-Gruppe fehlt.\n\n**Schritt 3: Protonenübertragung.** Das Alkoholat nimmt das Proton der Säure auf. Das Bindungspaar der O–H-Bindung bleibt am Säuresauerstoff:\n\nR–COOH + R′–O⁻ → R–COO⁻ + R′–OH\n\nDie Säure gibt ihr Proton viel leichter ab als der Alkohol. Das Carboxylat-Ion verteilt seine Ladung auf beide Sauerstoffatome, und der Alkohol greift es kaum an. Dieser letzte Schritt macht die Spaltung **praktisch unumkehrbar**. Mit Natronlauge entsteht das Natriumsalz des langkettigen Carboxylats, also **Seife**.\n\n**Folgerung:** Das Hydroxid-Ion ist kein Katalysator. Sein Sauerstoffatom steckt am Ende im Carboxylat-Ion. Pro gespaltener Estergruppe fehlt der Lauge ein OH⁻.\n\n---\n\n**Deine Aufgabe: Ein Ester im Ring**\n\nBei diesem Ester ist die Estergruppe Teil eines Rings. Lies die Formel O–(CH₂)₄–C(=\\*O) von links nach rechts. Zwischen dem letzten Kohlenstoffatom und dem ersten Sauerstoffatom musst du noch eine Einfachbindung ergänzen. Die tiefgestellte 4 steht für vier CH₂-Gruppen in Folge. Das doppelt gebundene Sauerstoffatom trägt einen Stern. Betrachte einen einzigen Spaltungsvorgang ohne Austausch von Sauerstoffatomen.\n\n1. Wie sieht die Zwischenstufe nach dem Angriff eines Hydroxid-Ions aus? Beschreibe die Elektronenpaare und die Ladung. Du kannst die Bindung, die den Ring schließt, in Worten angeben.\n2. Wie öffnet sich der Ring bei der alkalischen Spaltung? Verfolge die Elektronenpaare und den Stern bis zum Endprodukt.\n3. Erkläre, warum dabei trotz der Spaltung nur ein organisches Teilchen entsteht und warum du für ein weiteres Molekül wieder ein Hydroxid-Ion brauchst.\n\nSchreib gern, wie weit du kommst. Wenn du an einer Stelle unsicher bist, erkläre ich dir die Stelle auch noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 2.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,969 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "9b08c366-94df-5e0c-bddf-336eceaffee9",
+ "label": "mass-is-conserved",
+ "title": "Die Masse bleibt erhalten",
+ "taskId": "e4632277-d8e5-5d88-9d58-75cac7b456dd",
+ "contentSha256": "sha256:05760b8c0397b97c6a304eb9de326e96a82ae2d58ebf8ecc8ff32e2fe3d722c7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 10: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in German before set_skillpilot_active_goal: \"Das Lernziel ist die einzige Option im Frontier, und du möchtest weiterlernen. Ich aktiviere es.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99f9b8d46ce7ccafeb1ca1bcb6894ab5719dd30f8e8f49819dbfd039650a19e5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8892e6fb",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "mass-is-conserved"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-8892e6fb/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:bb1133d39de228a01da6965ec8a955654009c165178dbce2718b55cde6f1ec8d",
+   "sha256": "sha256:837f1c76cd799f02283e157c552b80363bdb095fc525754fbab02420443a1b7e",
+   "bytes": 34580,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 6,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e4632277-d8e5-5d88-9d58-75cac7b456dd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6e38563b95e8c36bd57373b7709c4a5e7959cbda6098b45d0da19bbd8a0f8a48",
+    "rubricRevision": "sha256:ff87a10743d73f64e3cab280179f22df393941f13e7bea40e0bebd87c772f28e",
+    "fingerprint": "sha256:6501e2d28cca1bf3f5b3e5f4b9dc3c1abef605130d0b0b4abc237392510ba85b",
+    "passedAt": "2026-12-24T19:48:26.806279Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.986,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6e38563b95e8c36bd57373b7709c4a5e7959cbda6098b45d0da19bbd8a0f8a48",
+    "rubricRevision": "sha256:ff87a10743d73f64e3cab280179f22df393941f13e7bea40e0bebd87c772f28e",
+    "fingerprint": "sha256:6501e2d28cca1bf3f5b3e5f4b9dc3c1abef605130d0b0b4abc237392510ba85b",
+    "passedAt": "2026-12-24T19:48:26.806279Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+   "toTitle": "Konstante Massenverhältnisse beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "e4632277-d8e5-5d88-9d58-75cac7b456dd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "set_skillpilot_active_goal",
+   "text": "Das Lernziel ist die einzige Option im Frontier, und du möchtest weiterlernen. Ich aktiviere es."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:46:49.229Z",
+   "endedAt": "2026-12-24T19:47:18.666Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:47:19.359Z",
+   "endedAt": "2026-12-24T19:49:14.041Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1bdaf7f2-ff3b-455a-a7fb-95a44642762a": "Massenerhaltung bei Reaktionen erklären",
+  "e4632277-d8e5-5d88-9d58-75cac7b456dd": "Zwei Behälter auf einer Waage",
+  "e0d05c36-eaac-4c75-8ead-3fd5bdafefca": "Konstante Massenverhältnisse beschreiben",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen"
+ },
+ "cost": {
+  "coachUsd": 0.7443,
+  "learnerUsd": 0.1626,
+  "totalUsd": 0.9069
+ },
+ "startedAt": "2026-12-24T19:46:49.229Z",
+ "finishedAt": "2026-12-24T19:49:14.041Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Das Lernziel ist die einzige Option im Frontier, und du möchtest weiterlernen. Ich aktiviere es.",
+    "Dein aktives Lernziel: Massenerhaltung bei Reaktionen erklären\n\n**Einstieg:** Nach einem Lagerfeuer bleibt von einem schweren Holzscheit nur ein Häufchen Asche übrig. Wo ist die Masse geblieben?\n\nSchreib mir kurz deine Idee dazu. Falls du dir unsicher bist, sag es einfach, dann erkläre ich es dir Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1bdaf7f2-ff3b-455a-a7fb-95a44642762a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1bdaf7f2-ff3b-455a-a7fb-95a44642762a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das meiste ist als Rauch und Gas in die Luft gegangen, zum Beispiel als Kohlenstoffdioxid und Wasserdampf. Die Masse ist also nicht weg, sondern steckt in den Gasen, die man nicht sieht.",
+   "coach": [
+    "Genau, das stimmt. Die Masse ist nicht verschwunden. Sie steckt in den Gasen, die entweichen.\n\nEine Sache fehlt noch. Auch der **Sauerstoff aus der Luft** gehört zur Bilanz. Er reagiert mit dem Holz und steckt danach in den Gasen. Bei 1,00 kg Holz sind das etwa 1,38 kg Sauerstoff.\n\n\\[\n1{,}00\\,\\mathrm{kg}+1{,}38\\,\\mathrm{kg}=2{,}38\\,\\mathrm{kg}\\quad\\text{(vorher)}\n\\]\n\\[\n1{,}83\\,\\mathrm{kg}+0{,}54\\,\\mathrm{kg}+0{,}01\\,\\mathrm{kg}=2{,}38\\,\\mathrm{kg}\\quad\\text{(nachher: CO₂, Wasser, Asche)}\n\\]\n\nDas ist das **Gesetz der Massenerhaltung**. Bei einer chemischen Reaktion entstehen neue Stoffe, aber die Gesamtmasse aller beteiligten Stoffe bleibt gleich. Wenn die Waage bei der Asche weniger anzeigt, liegt das an der **Systemgrenze**. Das ist die gedachte Linie um alles, was du mitwiegst. Wiegst du nur Holz und Asche, fehlen der Sauerstoff und die Gase.\n\n**Aufgabe: Die schwerere Eisenwolle**\n\nIm Fachraum glüht Eisenwolle in einer offenen Schale. Ein Teil des Eisens reagiert mit Sauerstoff aus der Luft zu einem festen Stoff, dem Eisenoxid. Alles Feste bleibt in der Schale. Kein anderer Stoff wird aufgenommen oder abgegeben. Werte nur die gerundeten Daten aus.\n\n| Wägung | Masse |\n| --- | --- |\n| leere Schale | 32,6 g |\n| Schale mit Eisen vor dem Glühen | 36,8 g |\n| Schale mit Inhalt nach dem Abkühlen | 37,9 g |\n\n1. Was wurde bei den letzten beiden Wägungen jeweils mitgewogen? Berechne, wie viel Sauerstoff hinzugekommen ist.\n2. Eine Untersuchung ergibt, dass nachher 4,0 g Eisenoxid in der Schale liegen. Wie viel Eisen hat nicht reagiert? Zeige, wie du die leere Schale berücksichtigst.\n3. In einem anderen Versuch rostet feuchte Eisenwolle in einem dicht verschlossenen Glas. Auch dabei nimmt das Eisen Sauerstoff auf. Warum erwartest du beim Wiegen des ganzen Glases diesmal keine Zunahme?\n\nLass dir Zeit. Schreib mir deine Rechnung und deine Begründungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles gut, danke für dein Mitmachen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Massenerhaltung bei Reaktionen erklären\n\nWillkommen zurück! Wir starten mit einer Frage, die du sicher kennst. Nach einem Lagerfeuer bleibt von einem schweren Holzscheit nur ein Häufchen Asche übrig. **Wo ist die Masse geblieben?**\n\nSchreib mir kurz deine Idee, auch wenn du dir nicht sicher bist. Wenn dir das Thema neu ist, erkläre ich es dir gern mit einem Beispiel.\n\nFalls du dieses Ziel schon einmal bearbeitet hast, sag mir bitte in einem Satz, was du dabei schon gelöst hast. Dann wähle ich eine passende neue Aufgabe für dich."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Masse ist nicht weg. Das Holz verbrennt mit dem Sauerstoff aus der Luft, und es entstehen Gase wie Kohlenstoffdioxid und Wasserdampf, die in die Luft aufsteigen. Die Asche ist nur der Rest, der übrig bleibt.",
+   "coach": [
+    "Genau, das passt. Die Masse ist nicht weg. Sie steckt in den Gasen, die entweichen. Dazu kommt ein Teil, den man leicht vergisst: Der Sauerstoff aus der Luft reagiert mit, und seine Masse gehört zur Bilanz dazu. Beim Beispiel mit dem Holz sieht das so aus:\n\n- Vorher: 1,00 kg Holz + 1,38 kg Sauerstoff = 2,38 kg\n- Nachher: 1,83 kg Kohlenstoffdioxid + 0,54 kg Wasser + 0,01 kg Asche = 2,38 kg\n\nDie Waage zeigt bei der Asche trotzdem weniger an. Das liegt an der **Systemgrenze**, also an der Frage, was du mitwiegst. Wiegst du nur Holz und danach nur Asche, fehlen der Sauerstoff und die entwichenen Gase.\n\nJetzt bist du dran. Das ist eine Aufgabe zum Rechnen:\n\n**Die schwerere Eisenwolle**\nIm Fachraum glüht Eisenwolle in einer offenen Schale. Ein Teil des Eisens reagiert mit Sauerstoff aus der Luft zu einem festen Stoff, Eisenoxid. Alles Feste bleibt in der Schale. Kein anderer Stoff wird aufgenommen oder abgegeben. Werte nur die gerundeten Beispieldaten aus.\n\n| Wägung | Masse |\n| --- | --- |\n| leere Schale | 32,6 g |\n| Schale mit Eisen vor dem Glühen | 36,8 g |\n| Schale mit Inhalt nach dem Abkühlen | 37,9 g |\n\n1. Was wurde bei den letzten beiden Wägungen jeweils mitgewogen? Berechne, wie viel Sauerstoff hinzugekommen ist.\n2. Eine Untersuchung ergibt, dass nachher 4,0 g Eisenoxid in der Schale liegen. Wie viel Eisen hat nicht reagiert? Zeige, wie du die leere Schale berücksichtigst.\n3. In einem anderen Versuch rostet feuchte Eisenwolle in einem dicht verschlossenen Glas. Auch dabei nimmt das Eisen Sauerstoff auf. Warum erwartest du beim Wiegen des ganzen Glases diesmal keine Zunahme?\n\nSchreib deine Lösung und den Rechenweg ruhig in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Bei der vorletzten Wägung habe ich die Schale und das Eisen mitgewogen, bei der letzten die Schale mit allem, was nachher darin liegt (Eisen und Eisenoxid).\nEisen vorher: 36,8 g − 32,6 g = 4,2 g.\nDer Sauerstoff steckt im Eisenoxid, das in der Schale bleibt. Also gilt:\nSauerstoff = 37,9 g − 36,8 g = **1,1 g**.\n\n**2.** Zuerst ziehe ich die leere Schale ab, damit ich nur den Inhalt habe:\nInhalt nachher: 37,9 g − 32,6 g = 5,3 g.\nDavon sind 4,0 g Eisenoxid, der Rest ist Eisen:\n5,3 g − 4,0 g = **1,3 g Eisen** haben nicht reagiert.\n\nProbe: Reagiert haben 4,2 g − 1,3 g = 2,9 g Eisen. Dazu kommen 1,1 g Sauerstoff, das gibt 2,9 g + 1,1 g = 4,0 g Eisenoxid. Das passt.\n\n**3.** Im dicht verschlossenen Glas kann nichts hinein oder heraus. Der Sauerstoff, den das Eisen aufnimmt, kommt aus der Luft im Glas, die ich mitwiege. Er wandert also nur innerhalb des Glases vom Gas ins Eisen. Die Gesamtmasse bleibt gleich. Bei der offenen Schale kam der Sauerstoff von außerhalb der Waage, deshalb wurde sie dort schwerer.",
+   "coach": [
+    "Sehr gut gelöst, alle drei Teile stimmen.\n\n- **Teil 1:** Du hast richtig erkannt, was jeweils mitgewogen wurde. Die Zunahme von 1,1 g ist der aufgenommene Sauerstoff.\n- **Teil 2:** Du hast die leere Schale zuerst abgezogen. Das ergibt 5,3 g Inhalt und damit 1,3 g Eisen, das nicht reagiert hat. Deine Probe mit 2,9 g + 1,1 g = 4,0 g zeigt, dass die Bilanz aufgeht.\n- **Teil 3:** Du hast mit der Systemgrenze argumentiert. Im dichten Glas ist der Sauerstoff schon anfangs mitgewogen und wechselt nur vom Gas ins Eisen. Bei der offenen Schale kam er von außerhalb der Waage.\n\nZusammen mit deiner Erklärung zum Holzscheit ist das Ziel **„Massenerhaltung bei Reaktionen erklären“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes steht die Prüfung **„Zwei Behälter auf einer Waage“** an. Dort wertest du Wägungen mit verschiedenen Systemgrenzen aus, berechnest eine fehlende Gasmasse und erklärst, was eine gleich bleibende Gesamtmasse über eine Reaktion aussagt.\n\nMöchtest du direkt dorthin weitergehen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1bdaf7f2-ff3b-455a-a7fb-95a44642762a",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e4632277-d8e5-5d88-9d58-75cac7b456dd"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Behälter auf einer Waage\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles auf einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder mit dir besprechen. Du kannst höchstens **12 Punkte** erreichen. Zeig bitte bei allen Rechnungen deinen Rechenweg.\n\n**A · In der Modellfabrik**\nEine Computersimulation zeigt, wie aus den Gasen Stickstoff und Wasserstoff ein neuer Stoff entsteht, Ammoniak. Anfangs enthält der linke Behälter nur diese beiden Gase. Von jedem Gas reagiert nur ein Teil. Die Anlage trennt das gesamte Ammoniak ab und leitet es von links nach rechts. Die übrigen Gase bleiben links. Nach außen ist alles dicht.\n\nDie Waage in der Simulation zeigt die Masse der Behälter samt Inhalt an. Die Beispieldaten sind gerundet. Die Leitung zählt zum linken Behälter und ist bei beiden Wägungen leer.\n\n| Behälter | vorher | nachher |\n| --- | --- | --- |\n| links | 842,5 g | 835,7 g |\n| rechts | 315,4 g | verdeckt |\n\n1. Betrachte zuerst nur den linken Behälter. Berechne aus den Wägungen, wie viel Ammoniak entstanden ist. Warum kannst du seine Masse so bestimmen, obwohl die Waage auch den Behälter mitwiegt?\n2. Vor dem Start waren links 8,4 g Stickstoff und 1,8 g Wasserstoff. Am Ende sind noch 2,8 g Stickstoff übrig. Wie viel Wasserstoff blieb übrig? Zeige deinen Rechenweg. Wie viel Wasserstoff hat reagiert?\n3. Nun stehen beide Behälter gemeinsam auf einer Waage. Erkläre mit dem Gesetz der Massenerhaltung, welche Anzeige du vor und nach dem Versuch erwartest. Wo verläuft jetzt die Systemgrenze? Bestimme auch den verdeckten Wert in der Tabelle.\n\n**B · Ein Streit um die Waage**\nIn einem anderen Versuch werden zwei klare Lösungen in einem dicht verschlossenen Gefäß gemischt. Zuvor war in jeder ein Stoff gleichmäßig im Wasser verteilt. Erst beim Mischen zeigen sich feine gelbe Körnchen. Die Anzeige bleibt gleich.\n\nPrüfe diese erfundene Erklärung: „Es ist nichts aus dem Gefäß entwichen. Weil die Masse gleich geblieben ist, kann auch kein neuer Stoff entstanden sein.“\n\n- Was stimmt daran, und wo liegt der Denkfehler?\n- Welche Beobachtung spricht hier für eine Reaktion?\n- Was müsste man an den Körnchen noch prüfen?\n\nSchick mir deine vollständige Lösung gern in einer Nachricht. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e4632277-d8e5-5d88-9d58-75cac7b456dd",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4632277-d8e5-5d88-9d58-75cac7b456dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4632277-d8e5-5d88-9d58-75cac7b456dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · In der Modellfabrik**\n\n**1.** Ammoniak, das entstanden ist: 842,5 g − 835,7 g = **6,8 g**.\nDer Behälter selbst und die leere Leitung wiegen vorher und nachher gleich viel. Ihre Masse fällt bei der Differenz heraus. Die Abnahme links kommt nur daher, dass das Ammoniak den linken Behälter verlassen hat. Da die Anlage das gesamte Ammoniak abtrennt, ist diese Differenz genau seine Masse.\n\n**2.** Inhalt links vorher: 8,4 g + 1,8 g = 10,2 g.\nInhalt links nachher: 10,2 g − 6,8 g = 3,4 g. Das sind die übrigen Gase.\nÜbriger Wasserstoff: 3,4 g − 2,8 g (Stickstoff) = **0,6 g**.\nReagierter Wasserstoff: 1,8 g − 0,6 g = **1,2 g**.\nProbe: Stickstoff reagiert 8,4 g − 2,8 g = 5,6 g. Dann gilt 5,6 g + 1,2 g = 6,8 g Ammoniak. Das passt.\n\n**3.** Ich erwarte vor und nach dem Versuch dieselbe Anzeige. Die Systemgrenze liegt jetzt um beide Behälter samt Leitung. Nach außen ist alles dicht, es kommt nichts hinzu und nichts geht verloren. Das Ammoniak wandert nur von links nach rechts innerhalb des Systems. Nach dem Gesetz der Massenerhaltung bleibt die Gesamtmasse gleich.\nVorher: 842,5 g + 315,4 g = 1157,9 g.\nNachher muss es auch 1157,9 g sein. Verdeckter Wert rechts: 1157,9 g − 835,7 g = **322,2 g**.\nProbe: 315,4 g + 6,8 g = 322,2 g. Das passt.\n\n**B · Ein Streit um die Waage**\n\n- **Was stimmt:** Es ist nichts entwichen, und die Masse ist gleich geblieben. Das passt zur Massenerhaltung im dichten Gefäß.\n- **Denkfehler:** Die Masse bleibt in einem geschlossenen System bei jeder Reaktion gleich. Eine gleiche Anzeige sagt deshalb nicht, ob ein neuer Stoff entstanden ist. Man kann daraus weder auf eine Reaktion noch auf keine Reaktion schließen.\n- **Beobachtung für eine Reaktion:** Aus zwei klaren Lösungen entstehen beim Mischen plötzlich feine gelbe Körnchen. Ein neuer Feststoff mit neuer Farbe ist ein Hinweis auf einen neuen Stoff (eine Fällung).\n- **Was man prüfen müsste:** Man filtriert die Körnchen ab und vergleicht ihre Stoffeigenschaften mit denen der Ausgangsstoffe, zum Beispiel Farbe, Löslichkeit in Wasser, Schmelztemperatur und Dichte. Unterscheiden sie sich, ist ein neuer Stoff entstanden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Bestehensgrenze lag bei 10 Punkten. Die Prüfung „Zwei Behälter auf einer Waage“ ist bestanden und gespeichert.\n\n**A1 · Ammoniakmasse (3 von 3 Punkten):** Du hast 842,5 g − 835,7 g = 6,8 g gerechnet. Du hast auch erklärt, dass die Masse des Behälters beim Abziehen wegfällt. Dazu hast du gesagt, dass die Anlage das gesamte Ammoniak abtrennt, also ist die Differenz genau seine Masse.\n\n**A2 · Wasserstoff (3 von 3 Punkten):** Du hast zuerst 10,2 g − 6,8 g = 3,4 g für die übrigen Gase gerechnet. Davon hast du 2,8 g Stickstoff abgezogen und kamst auf 0,6 g übrigen Wasserstoff. Reagiert haben 1,2 g. Deine Probe über den Stickstoff (5,6 g + 1,2 g = 6,8 g) war ein guter Zusatz.\n\n**A3 · Beide Behälter zusammen (3 von 3 Punkten):** Du hast die Systemgrenze um beide Behälter samt Leitung gezogen. Daraus folgt eine gleich bleibende Anzeige von 1157,9 g. Der verdeckte Wert ist 322,2 g, und deine Gegenprobe über 315,4 g + 6,8 g stimmt.\n\n**B · Streit um die Waage (3 von 3 Punkten):** Du hast richtig getrennt, was stimmt und was nicht. Im dichten Gefäß ist nichts entwichen. Die Masse bleibt aber bei jeder Reaktion gleich, deshalb sagt die Anzeige nichts darüber, ob ein neuer Stoff entstanden ist. Die gelben Körnchen sind ein Hinweis, und du hast passende Eigenschaften zum Prüfen genannt. Die Musterlösung ergänzt nur, dass sich auch ein schon vorhandener Stoff als Feststoff abgesetzt haben könnte. Genau das klärt der Vergleich der Eigenschaften.\n\nDamit hast du beide Ziele in diesem Abschnitt gemeistert. Im aktuellen Lernkontext ist gerade kein weiteres Ziel freigegeben.\n\nMöchtest du eine Pause machen, oder soll ich schauen, was als Nächstes für dich bereitsteht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e4632277-d8e5-5d88-9d58-75cac7b456dd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e4632277-d8e5-5d88-9d58-75cac7b456dd",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e4632277-d8e5-5d88-9d58-75cac7b456dd",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte schau, was als Nächstes für mich bereitsteht.",
+   "coach": [
+    "Im Moment ist kein weiteres Lernziel freigegeben. Beide Ziele, die dein aktueller Fokus enthielt, hast du gemeistert. Damit es weitergehen kann, brauche ich von dir eine Entscheidung, in welchem Bereich du weiterlernen möchtest. Diese Bereiche stehen zur Auswahl:\n\n1. **Klasse 8** (Lernbereich im Curriculum)\n2. **Sekundarstufe I** (der gesamte Bereich)\n3. **Chemie**: Es gibt zwei Einträge mit diesem Namen, und beide decken das ganze Fach ab.\n\nIch würde **Klasse 8** nehmen, weil du dort gerade gearbeitet hast. So bleibst du beim Thema und bekommst das nächste passende Ziel. Der Bereich **Sekundarstufe I** ist breiter angelegt.\n\nWelchen Bereich soll ich einstellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Klasse 8**, so wie du es empfiehlst. Dort habe ich gerade gearbeitet, und ich möchte beim Thema bleiben und das nächste passende Ziel bekommen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Klasse 8**. Dort sind diese Ziele für dich freigegeben:\n\n1. Konstante Massenverhältnisse beschreiben\n2. Luftzusammensetzung für Verbrennungen beschreiben\n3. Exotherme und endotherme Reaktionen unterscheiden\n4. Reinstoffe und Gemische unterscheiden\n5. Aggregatzustände mit dem Teilchenmodell beschreiben\n6. Löslichkeit und Sättigung aus Daten erklären\n7. Lösungen nach Arbeitsanweisung herstellen\n8. Gefahrstoffkennzeichnungen deuten\n9. Chemische Daten nachvollziehbar dokumentieren\n10. Angeleitete chemische Untersuchungen sicher durchführen\n11. Chemische Alltagsfragen und prüfbare Hypothesen formulieren\n12. Die fehlenden Etiketten im Kalkwerk (Prüfung: Mahlen und chemische Umwandlung unterscheiden)\n\nWenn du beim Thema bleiben willst, empfehle ich **„Konstante Massenverhältnisse beschreiben“**. Es baut direkt auf Massenerhaltung und Massenbilanzen auf. Du hast die Rechnungen mit Eisen und Sauerstoff gerade erst gemacht. Sehr gut passt auch **„Luftzusammensetzung für Verbrennungen beschreiben“**. Sie knüpft an den Sauerstoff aus der Luft beim Holzfeuer an.\n\nWelches Ziel möchtest du als Nächstes angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Konstante Massenverhältnisse beschreiben**, so wie du es empfiehlst. Es baut auf den Rechnungen mit Eisen und Sauerstoff auf, die ich gerade gemacht habe.",
+   "coach": [
+    "Dein aktives Lernziel: Konstante Massenverhältnisse beschreiben\n\nDu kannst Saft mit beliebig viel Wasser mischen. Bei einer chemischen Verbindung geht das nicht. Das zeigt dieses Beispiel:\n\n- 3 g Magnesium + 2 g Sauerstoff → 5 g Magnesiumoxid\n- 6 g Magnesium + 4 g Sauerstoff → 10 g Magnesiumoxid\n\nTeilst du die zweite Zeile durch 2, kommt wieder 3 g und 2 g heraus. Das Massenverhältnis von Magnesium zu Sauerstoff ist in beiden Proben rund **3 : 2**. Bei Kupfer(I)-sulfid ist es ähnlich: Auf 4 g Kupfer kommen rund 1 g Schwefel.\n\nWichtig ist, dass nur das zählt, was **wirklich reagiert**. Liegen für 8 g Kupfer 3 g Schwefel bereit, reagieren nur rund 2 g davon. Es entstehen 10 g Sulfid, und etwa 1 g Schwefel bleibt übrig. Der Schwefelanteil im Sulfid steigt also nicht.\n\nJetzt bist du dran.\n\n**Was fehlt im Protokoll?**\nIm Fachraum entsteht in beiden Versuchen dasselbe Eisensulfid. Der gesamte Schwefel reagiert. Hier sind gerundete Beispieldaten.\n\n| Versuch | Eisen zu Beginn | Eisen übrig | Reines Eisensulfid |\n| --- | --- | --- | --- |\n| Klein | 7,8 g | 0,8 g | 11 g |\n| Groß | 14 g | nichts | 22 g |\n\n1. Wie viel Schwefel hat jeweils reagiert? Zeige an beiden Versuchen, in welchem Massenverhältnis sich Eisen und Schwefel verbinden.\n2. Jemand vergleicht im kleinen Versuch die Masse des Eisens zu Beginn mit deiner berechneten Schwefelmasse. Was ist an diesem Verhältnis für das Sulfid falsch?\n\nSchreib mir deinen Rechenweg und deine Begründung gern in einer Nachricht."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

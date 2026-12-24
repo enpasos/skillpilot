@@ -1,0 +1,1090 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ab956c3f-e79a-5521-ba97-b2990ec431f7",
+ "label": "electrons-change-partners",
+ "title": "Elektronen wechseln den Partner",
+ "taskId": "e96be91c-15eb-5e32-999a-53f5f12baf11",
+ "contentSha256": "sha256:0a47950dcad0c1f744b35cb844d6c239e91d9db3b9f61c2ea805235a8748a41c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ed564481683807ad409b685557ca2500e0f3b353ecd6e516361aaa79ce2eae7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b6fcd8ac",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "electrons-change-partners"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-b6fcd8ac/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:f2cc0c57087871f57aabc3df45e69e9f3788db9138fc5318b5277a965be2b824",
+   "sha256": "sha256:801c8d169d540c644db88bc27b0b3267ecdcdb6dc6fcb6ad698ff01131d6cb1e",
+   "bytes": 45740,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 19,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e96be91c-15eb-5e32-999a-53f5f12baf11",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:982c5a5021cc31ac416fb1d861765d14951469db8b1f703a2fccd298c705798d",
+    "rubricRevision": "sha256:c36309966656677bb5f0236cd108d1e21762f1dbd9f92c1f064800c40b0288df",
+    "fingerprint": "sha256:cb8f195b29bffdacb333315c191927f91d590cb97f5264aadcced758040137bb",
+    "passedAt": "2026-12-24T19:40:32.646518Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.94,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:982c5a5021cc31ac416fb1d861765d14951469db8b1f703a2fccd298c705798d",
+    "rubricRevision": "sha256:c36309966656677bb5f0236cd108d1e21762f1dbd9f92c1f064800c40b0288df",
+    "fingerprint": "sha256:cb8f195b29bffdacb333315c191927f91d590cb97f5264aadcced758040137bb",
+    "passedAt": "2026-12-24T19:40:32.646518Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+   "toTitle": "Halogene und ihre Verwendung charakterisieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "e96be91c-15eb-5e32-999a-53f5f12baf11",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:38:24.600Z",
+   "endedAt": "2026-12-24T19:39:17.997Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:39:18.688Z",
+   "endedAt": "2026-12-24T19:41:34.490Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162": "Redoxbegriffe sicher anwenden",
+  "17fe22c4-1248-5f37-9d0c-52ee4571d09f": "Bedeutung von Redoxreaktionen erörtern",
+  "e96be91c-15eb-5e32-999a-53f5f12baf11": "Das Betriebsheft der Bromfabrik",
+  "58486300-3f84-5aa1-9ed4-66186af62669": "Halogene und ihre Verwendung charakterisieren",
+  "e46ebb02-7e0c-5390-8371-34ff99d852b0": "Die Duftausstellung",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.8806,
+  "learnerUsd": 0.2348,
+  "totalUsd": 1.1154
+ },
+ "startedAt": "2026-12-24T19:38:24.600Z",
+ "finishedAt": "2026-12-24T19:41:34.490Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Redoxbegriffe sicher anwenden\n\n**Der Einstieg:** Ein Eisennagel liegt in einer Lösung mit Kupfer-Ionen. Danach ist er rotbraun überzogen. Auf ihm sitzt Kupfer, und in der Lösung sind Eisen-Ionen. Wie kommt das Kupfer auf den Nagel?\n\n**Der Kern:** Es werden Elektronen übertragen.\n\n- **Oxidation = Elektronenabgabe.** Ein Eisenatom wird zum Ion: Fe → Fe²⁺ + 2 e⁻\n- **Reduktion = Elektronenaufnahme.** Ein Kupfer-Ion nimmt diese zwei Elektronen auf und setzt sich als Atom ab: Cu²⁺ + 2 e⁻ → Cu\n- **Donator und Akzeptor:**\n  - Eisen spendet die Elektronen. Es ist der Donator und damit das **Reduktionsmittel**.\n  - Das Kupfer-Ion nimmt die Elektronen auf. Es ist der Akzeptor und damit das **Oxidationsmittel**.\n  - Der Name sagt, was das Teilchen beim Partner bewirkt. Selbst wird es dabei umgekehrt verändert.\n- **Redoxreaktion:** Abgabe und Aufnahme gehören immer zusammen. Die Elektronen kürzen sich heraus: Fe + Cu²⁺ → Fe²⁺ + Cu\n- Die Oxidation mit Sauerstoff, etwa 2 Mg + O₂ → 2 MgO, ist nur ein Sonderfall. Auch dort gibt Magnesium Elektronen ab.\n\n**Deine Aufgabe: Ein Fehler im Trickfilm**\n\nEin Trickfilm zeigt im einfachen Teilchenmodell, wie aus Natrium und Iod ein Salz entsteht. Aus Natriumatomen Na werden Ionen Na⁺. Aus einem Iodmolekül I₂ werden zwei Iodid-Ionen I⁻.\n\n1. Schreibe für ein Iodmolekül und die dazu passenden Natriumatome beide Teilgleichungen mit Elektronen auf. Welche zeigt die Oxidation, welche die Reduktion?\n2. Wer ist Donator, wer Akzeptor? Erkläre damit, wer als Oxidationsmittel und wer als Reduktionsmittel wirkt.\n3. Am Anfang sind acht Natriumatome und fünf Iodmoleküle zu sehen. Im letzten Bild sind nur noch Ionen da. Warum passt das nicht? Beschreibe ein richtiges Schlussbild, wenn so viele Teilchen wie möglich reagieren.\n\nProbier es gern selbst. Wenn du an einer Stelle nicht weiterkommst, sag Bescheid, dann erkläre ich genau diesen Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Teilgleichungen**\n- Oxidation (Elektronenabgabe): Na → Na⁺ + e⁻\n- Reduktion (Elektronenaufnahme): I₂ + 2 e⁻ → 2 I⁻\n\nEin I₂ braucht 2 Elektronen, also brauche ich 2 Natriumatome. Dann stimmt die Elektronenzahl:\n2 Na → 2 Na⁺ + 2 e⁻\nI₂ + 2 e⁻ → 2 I⁻\nGesamt: 2 Na + I₂ → 2 Na⁺ + 2 I⁻ (also 2 NaI)\n\n**2. Donator und Akzeptor**\n- Natrium ist der Elektronendonator. Es oxidiert selbst, bewirkt aber beim Iod eine Reduktion. Damit ist Natrium das **Reduktionsmittel**.\n- Iod ist der Elektronenakzeptor. Es wird selbst reduziert, bewirkt aber beim Natrium eine Oxidation. Damit ist Iod das **Oxidationsmittel**.\n\n**3. Der Fehler im Trickfilm**\nRechnung: 8 Na geben 8 e⁻ ab. Ein I₂ nimmt 2 e⁻ auf, also können 8 e⁻ nur 4 I₂ umsetzen (8 : 2 = 4).\nFür 5 I₂ bräuchte man 10 Elektronen, also 10 Natriumatome. Es gibt aber nur 8. Deshalb können nicht alle Teilchen zu Ionen werden.\n\nRichtiges Schlussbild: 8 Na⁺ und 8 I⁻, dazu ein übrig gebliebenes I₂-Molekül. Natrium ist vollständig verbraucht, Iod ist im Überschuss.\nKontrolle: Die Ladungen gleichen sich aus (8 × + und 8 × −), und Iodatome gibt es vorher 10, nachher 8 + 2 = 10. ✔",
+   "coach": [
+    "Das war sauber gelöst, und das Ergebnis ist gespeichert. Nach meiner Einschätzung hast du das Lernziel „Redoxbegriffe sicher anwenden“ gemeistert.\n\n**Was du gezeigt hast:**\n- **Teilgleichungen:** Beide Teilgleichungen waren richtig (Na → Na⁺ + e⁻ und I₂ + 2 e⁻ → 2 I⁻). Du hast selbst erkannt, dass ein I₂ zwei Natriumatome braucht, damit die Elektronenzahl stimmt.\n- **Donator und Akzeptor:** Du hast sie richtig zugeordnet. Natrium ist Donator und Reduktionsmittel, Iod ist Akzeptor und Oxidationsmittel. Deine Begründung über die Wirkung auf den Partner war genau richtig.\n- **Fehler im Trickfilm:** Du hast aus den Elektronen gerechnet. 8 Natriumatome liefern 8 e⁻ und können nur 4 I₂ umsetzen. Dein Schlussbild stimmt: 8 Na⁺, 8 I⁻ und ein übrig gebliebenes I₂. Die Kontrolle über Ladung und Iodatome war ein starker Abschluss.\n\nAls Nächstes wäre das Thema **„Bedeutung von Redoxreaktionen erörtern“** dran. Dabei erkennst du Oxidation und Reduktion an Beispielen aus Alltag und Technik und erörterst ihren Nutzen und ihre Folgen.\n\nPasst das für dich, oder möchtest du noch bei Redox bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "17fe22c4-1248-5f37-9d0c-52ee4571d09f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bedeutung von Redoxreaktionen erörtern\n\n**Der Einstieg:** Nach einer Fahrt im Regen ist deine Fahrradkette nass. In deiner Jackentasche steckt ein Handwärmer mit Eisenpulver. Was hat das warme Päckchen mit einer rostigen Kette zu tun?\n\n**Der Kern:** In beiden Fällen läuft dieselbe Redoxreaktion ab.\n\n- **Partner:** Eisen ist der Donator und wird oxidiert. Sauerstoff aus der Luft ist der Akzeptor und wird reduziert. Das geschieht im Wasserfilm auf der Kette.\n- **Folge an der Kette:** Es entsteht Rost. Allgemein heißt das Korrosion. Dabei geht tragendes Metall verloren, und Rost blättert ab und schützt das Eisen darunter schlecht. Deshalb trocknet und ölt man die Kette. Der Ölfilm hält Wasser und Sauerstoff vom Metall fern.\n- **Nutzen im Handwärmer:** Feines Eisenpulver reagiert schnell mit Sauerstoff, und dabei wird Wärme frei. Das ist auf einer kalten Tour nützlich. An der Kette läuft dieselbe Reaktion so langsam ab, dass man die Wärme nicht spürt.\n- **Grenze:** Der Wärmer heizt nur, solange noch Eisen als Donator da ist. Ein Einwegwärmer verbraucht also immer wieder neues Material.\n\nDieselbe Reaktion kann also schaden oder nützen. Das hängt vom Zusammenhang ab. Beim Erörtern wägst du genau das ab.\n\n**Deine Aufgabe: Die dunklen Sterne**\n\nEin glatter Silberanhänger ist dunkel angelaufen. Bei einem zweiten Anhänger hat eine Goldschmiedin absichtlich kleine Sterne in den Vertiefungen geschwärzt. In beiden Fällen besteht die dunkle Schicht aus Silbersulfid. Darin stecken Silber-Ionen Ag⁺.\n\nBeide Anhänger sollen wieder so aussehen wie beim Kauf. Nur beim glatten Anhänger war die ganze Oberfläche hell. In einer Werkstatt kann man jeden Anhänger in einer geeigneten Salzlösung mit Aluminiumfolie in Kontakt bringen. Die Behandlung wirkt auf der ganzen Oberfläche. Dabei gehen insgesamt Elektronen vom Aluminium auf die Silber-Ionen in der Schicht über.\n\n1. Wer ist Donator, wer Akzeptor? Erkläre, was oxidiert und was reduziert wird und warum die behandelten Stellen heller werden.\n2. Für welchen Anhänger empfiehlst du die Behandlung? Wäge für beide ab, was mit dem Aussehen und mit dem Aluminium geschieht.\n3. Was müsstest du vor einer Empfehlung wissen, wenn nur ein Foto eines dunklen Anhängers aus Silber vorliegt?\n\nProbier es gern selbst. Wenn du an einer Stelle nicht weiterkommst, sag Bescheid, dann erkläre ich genau diesen Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Die dunklen Sterne warten dann auf dich. Schönen Tag noch!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bedeutung von Redoxreaktionen erörtern\n\nWillkommen zurück! Dieses Ziel gehört zur Einheit „Elektronen wechseln den Partner“. Du kennst die Redoxbegriffe schon. Jetzt wendest du sie an und bewertest, was Redoxreaktionen nützen und welche Folgen sie haben.\n\n**Zum Einstieg:** Nach einer Fahrt im Regen ist deine Fahrradkette nass. In deiner Jackentasche steckt ein Handwärmer mit Eisenpulver. Was hat das warme Päckchen mit einer rostigen Kette zu tun?\n\n- An der feuchten Kette geben Eisenatome Elektronen ab. Eisen ist der **Donator** und wird **oxidiert**. Sauerstoff nimmt Elektronen auf. Er ist der **Akzeptor** und wird **reduziert**. Wenn ein Metall dabei durch seine Umgebung Schaden nimmt, nennt man das **Korrosion**.\n- Bei der Kette ist das ein Nachteil. Wo Eisen zu Rost wird, geht tragendes Metall verloren. Rost blättert ab und schützt das Eisen darunter schlecht. Trocknen und Ölen erschwert Wasser und Sauerstoff den Weg zum Metall.\n- Im Handwärmer läuft dieselbe Art von Reaktion ab, und die frei werdende Wärme ist erwünscht. Das viele feine Pulver reagiert schnell. Ist das Eisen verbraucht, fehlt der Donator und der Wärmer ist am Ende. Es ist also ein Einwegprodukt.\n\n**Deine Aufgabe: „Die dunklen Sterne“**\n\nEin glatter Silberanhänger ist dunkel angelaufen. Bei einem zweiten Anhänger hat eine Goldschmiedin absichtlich kleine Sterne in den Vertiefungen geschwärzt. In beiden Fällen besteht die dunkle Schicht aus Silbersulfid. Darin stecken Silber-Ionen $\\mathrm{Ag^+}$.\n\nBeide Anhänger sollen wieder so aussehen wie beim Kauf. Nur beim glatten Anhänger war die ganze Oberfläche hell. In einer Werkstatt kann man jeden Anhänger in einer geeigneten Salzlösung mit Aluminiumfolie in Kontakt bringen. Die Behandlung wirkt auf der ganzen Oberfläche. Dabei gehen insgesamt Elektronen vom Aluminium auf die Silber-Ionen in der Schicht über.\n\n1. Wer ist Donator, wer Akzeptor? Erkläre, was oxidiert und was reduziert wird und warum die behandelten Stellen heller werden.\n2. Für welchen Anhänger empfiehlst du die Behandlung? Wäge für beide ab, was mit dem Aussehen und mit dem Aluminium geschieht.\n3. Was müsstest du vor einer Empfehlung wissen, wenn nur ein Foto eines dunklen Anhängers aus Silber vorliegt?\n\nSchreib mir einfach deine Gedanken. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir die Stelle."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Donator und Akzeptor**\nAluminium ist der Donator. Es gibt Elektronen ab und wird oxidiert: Al → Al³⁺ + 3 e⁻.\nDie Silber-Ionen in der Schicht sind der Akzeptor. Sie nehmen Elektronen auf und werden reduziert: Ag⁺ + e⁻ → Ag.\nPro Al-Atom werden 3 e⁻ abgegeben, also werden 3 Ag⁺ zu Silber.\nDie Stellen werden heller, weil aus dem schwarzen Silbersulfid metallisches Silber wird. Das glänzt wieder hell. Das Sulfid bleibt dabei nicht als Schicht auf dem Silber liegen.\n\n**2. Empfehlung**\n- **Glatter Anhänger:** Ich empfehle die Behandlung. Die ganze Oberfläche soll wieder hell werden, und genau das passiert. Das Aluminium wird dabei verbraucht, die Folie wird also angegriffen. Das ist hier aber ein akzeptabler Preis, denn die Folie ist billig und das Silber bleibt erhalten.\n- **Anhänger mit Sternen:** Ich empfehle die Behandlung nicht. Sie wirkt auf der ganzen Oberfläche, also würden auch die absichtlich geschwärzten Sterne wieder zu hellem Silber. Das Design wäre dann weg, und das lässt sich nicht einfach rückgängig machen. Das Aluminium wird auch hier verbraucht, aber ohne Nutzen für die Goldschmiedin. Wenn nur die glatten Flächen sauber werden sollen, müsste man vorsichtig von Hand polieren und die Vertiefungen auslassen.\n\n**3. Was ich vor einer Empfehlung wissen müsste**\n- Ist der Anhänger wirklich aus Silber oder nur versilbert? Dann könnte die dünne Schicht Schaden nehmen.\n- Ist die dunkle Schicht wirklich Silbersulfid? Es könnte auch ein anderes Metall oder eine andere Verbindung sein.\n- Ist die Verfärbung gewollt, zum Beispiel als Patina oder Muster?\n- Sind Steine, Perlen oder Kleber daran, die die Salzlösung nicht vertragen?\n- Wie dick ist die Schicht, und ist der Anhänger vielleicht ein wertvolles Erbstück? Dann würde ich erst an einer unauffälligen Stelle testen.",
+   "coach": [
+    "Das war eine starke Antwort. In meiner Einschätzung hast du dieses Lernziel gemeistert, und ich habe es gespeichert.\n\n- **Teil 1:** Du hast Aluminium als Donator (oxidiert) und die Silber-Ionen als Akzeptor (reduziert) richtig zugeordnet. Die Halbgleichungen und das 1:3-Verhältnis stimmen. Dass aus schwarzem Silbersulfid wieder helles, metallisches Silber wird, hast du ebenfalls richtig erklärt.\n- **Teil 2:** Du hast für beide Anhänger Nutzen und Folgen abgewogen. Beim glatten Anhänger passt die Behandlung. Beim Sternen-Anhänger würde sie das Muster zerstören. Dass das Aluminium verbraucht wird, hast du in beide Abwägungen einbezogen.\n- **Teil 3:** Du hast die Zusammensetzung der Schicht und den Zweck der Färbung als fehlende Angaben genannt. Dazu kamen praktische Punkte wie Versilberung, Steine und ein Test an einer unauffälligen Stelle.\n\nAls Nächstes steht eine Prüfung an: „Das Betriebsheft der Bromfabrik“. Dabei erschließt du bei der Bromgewinnung den Elektronenübergang, ordnest die Rollen zu und beurteilst einen Betriebsvorschlag.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zu Redoxreaktionen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17fe22c4-1248-5f37-9d0c-52ee4571d09f",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e96be91c-15eb-5e32-999a-53f5f12baf11"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 12
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Betriebsheft der Bromfabrik\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal ab. Bis zur Abgabe kann ich nichts prüfen oder kommentieren und keine Hinweise geben. Du kannst höchstens **12 Punkte** erreichen. Schreib deine Antworten am Stück, dann bewerte ich sie.\n\n**Aufgabe**\n\nEine Fabrik gewinnt Brom für die Herstellung von Farbstoffen. Sie verarbeitet Sole, also eine konzentrierte Salzlösung. Darin sind Bromid-Ionen $\\mathrm{Br^-}$. In der Anlage reagiert Chlor $\\mathrm{Cl_2}$ mit ihnen. Es entstehen Brom $\\mathrm{Br_2}$ und Chlorid-Ionen $\\mathrm{Cl^-}$. Wir betrachten nur diese Reaktion in einem vereinfachten Teilchenmodell. Alle Teilchenzahlen sind Beispieldaten.\n\n**A · Die fehlenden Einträge**\n\nIn derselben Portion Sole zählt man vor dem Durchlauf $6$ Chlorid-Ionen und danach $32$.\n\n1. Wie viele Chlormoleküle haben reagiert? Schreibe die Teilgleichung mit den Elektronenzahlen für den ganzen Durchlauf. Begründe das Zahlenverhältnis und benenne den Vorgang.\n2. Von dem entstandenen Brom landen $11$ Moleküle im Auffanggefäß. Wie viele der neu gebildeten Brommoleküle fehlen dort? Leite die Zahl mit der Teilgleichung für alle Bromid-Ionen her, die in diesem Durchlauf reagiert haben. Benenne den Vorgang.\n3. Ordne den beiden reagierenden Teilchensorten die Begriffe Donator, Akzeptor, Oxidationsmittel und Reduktionsmittel zu. Erkläre an den Elektronenzahlen dieses Durchlaufs, warum die Vorgänge zusammengehören.\n\n**B · Ein Vorschlag aus der Fabrik**\n\nFür einen neuen Durchlauf stehen $30$ Bromid-Ionen zur Verfügung. Diesmal wird das gesamte entstehende Brom aufgefangen. Im Modell läuft die Reaktion so weit, bis einer der Ausgangsstoffe verbraucht ist. Die Fabrik möchte möglichst viel Brom gewinnen. Übrig gebliebenes Chlor müsste sie mit zusätzlichem Aufwand abtrennen.\n\n„Mit $24$ statt $12$ Chlormolekülen gewinnen wir mehr Brom, und zwar doppelt so viel. Deshalb lohnt sich die Verdopplung“, steht im erfundenen Betriebsheft.\n\n1. Berechne für beide Pläne die Zahl der Brommoleküle und prüfe damit die Behauptung.\n2. Wie begrenzt der Elektronenübergang die Brommenge?\n3. Wie viele Chlormoleküle blieben bei der Verdopplung übrig?\n4. Du darfst die Zahl der Chlormoleküle im Modell frei wählen. Begründe deine Empfehlung, indem du die Brommenge und den Aufwand für das Abtrennen von Chlor gegeneinander abwägst.\n\nGib deine Lösung gesammelt ab, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e96be91c-15eb-5e32-999a-53f5f12baf11",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e96be91c-15eb-5e32-999a-53f5f12baf11",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e96be91c-15eb-5e32-999a-53f5f12baf11",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die fehlenden Einträge**\n\n**1.** Neu gebildete Chlorid-Ionen: 32 − 6 = 26. Jedes Cl₂ liefert 2 Cl⁻, also haben 26 : 2 = **13 Chlormoleküle** reagiert.\nTeilgleichung: 13 Cl₂ + 26 e⁻ → 26 Cl⁻\nDas Verhältnis 1 : 2 : 2 kommt daher, dass ein Cl₂-Molekül zwei Cl-Atome hat und jedes Atom ein Elektron aufnimmt. Das ist eine **Reduktion**, also Elektronenaufnahme.\nKontrolle: 13 · 2 = 26 Elektronen und 26 Ionen, das passt.\n\n**2.** Die 26 Elektronen müssen von den Bromid-Ionen kommen. Jedes Br⁻ gibt 1 e⁻ ab, also haben 26 Br⁻ reagiert.\nTeilgleichung: 26 Br⁻ → 13 Br₂ + 26 e⁻\nEs entstanden 13 Br₂. Im Gefäß sind 11, also fehlen **2 Brommoleküle**. Das ist eine **Oxidation**, also Elektronenabgabe.\n\n**3.**\n- Br⁻ ist der **Donator** und das **Reduktionsmittel**. Es gibt Elektronen ab und reduziert dadurch das Chlor.\n- Cl₂ ist der **Akzeptor** und das **Oxidationsmittel**. Es nimmt Elektronen auf und oxidiert dadurch das Bromid.\n- Beide Vorgänge gehören zusammen, weil die 26 Elektronen, die die Bromid-Ionen abgeben, genau die 26 sind, die das Chlor aufnimmt. Freie Elektronen bleiben nicht übrig. Es ist eine Redoxreaktion.\n\n**B · Ein Vorschlag aus der Fabrik**\n\n**1.** Pro Br₂ werden 2 Br⁻ gebraucht und pro Cl₂ 2 Elektronen aufgenommen. Gleichung: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂.\n- **12 Cl₂:** Sie können 24 e⁻ aufnehmen, also reagieren 24 Br⁻. Das ergibt 12 Br₂. Es bleiben 6 Br⁻ übrig.\n- **24 Cl₂:** Sie könnten 48 e⁻ aufnehmen, es gibt aber nur 30 Br⁻ mit 30 e⁻. Es entstehen 30 : 2 = 15 Br₂.\n\nDie Behauptung stimmt nicht. Es sind 15 statt 12 Br₂, also nur 25 % mehr und nicht doppelt so viel.\n\n**2.** Die Bromidmenge liefert höchstens 30 Elektronen. Jedes Br₂ braucht 2 Elektronen, die abgegeben werden müssen. Mehr als 15 Br₂ sind deshalb nicht möglich, egal wie viel Chlor da ist. Bei 12 Cl₂ begrenzt dagegen das Chlor, weil es nur 24 Elektronen aufnehmen kann.\n\n**3.** Bei 24 Cl₂ reagieren nur 15 Cl₂ (30 e⁻ aufgenommen). Es bleiben 24 − 15 = **9 Chlormoleküle** übrig.\n\n**4.** Ich empfehle **15 Chlormoleküle**.\n- Dann nehmen sie genau 30 e⁻ auf, alle 30 Br⁻ reagieren und es entstehen 15 Br₂. Das ist die höchstmögliche Menge, und es bleibt kein Chlor übrig, das man abtrennen müsste.\n- Mit weniger als 15 Cl₂ (zum Beispiel 12) gewinnt man weniger Brom, und Bromid bleibt ungenutzt.\n- Mit mehr als 15 Cl₂ (zum Beispiel 24) gewinnt man nicht mehr Brom, hat aber 9 überschüssige Cl₂ und damit nur Mehraufwand beim Abtrennen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Zum Bestehen waren 10 nötig. In meiner Einschätzung ist die Prüfung bestanden und das Lernziel gemeistert. Ich habe es gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A1 (3/3):** Du bist von 32 − 6 = 26 neuen Chlorid-Ionen auf 13 reagierte Cl₂ gekommen. Die Teilgleichung 13 Cl₂ + 26 e⁻ → 26 Cl⁻ stimmt. Das Verhältnis hast du mit den zwei Chloratomen pro Molekül begründet und den Vorgang als Reduktion benannt.\n- **A2 (3/3):** Die Oxidation 26 Br⁻ → 13 Br₂ + 26 e⁻ ist richtig. Aus 13 gebildeten und 11 aufgefangenen Molekülen ergeben sich 2 fehlende.\n- **A3 (3/3):** Die Zuordnung ist vollständig. Bromid ist Donator und Reduktionsmittel, Chlor ist Akzeptor und Oxidationsmittel. Dass beide Vorgänge dieselben 26 Elektronen betreffen, hast du ausdrücklich gezeigt.\n- **B (3/3):** Du hast beide Pläne gerechnet, 12 und 15 Br₂. Die Behauptung „doppelt so viel“ hast du damit widerlegt. Die Grenze durch die 30 verfügbaren Elektronen hast du erklärt, und die 9 überschüssigen Cl₂ stimmen. Mit der Wahl von 15 Cl₂ gewinnst du das Maximum, ohne Chlor abtrennen zu müssen.\n\nDein Weg und die Musterlösung führen zum selben Ergebnis. Bei 12 Cl₂ hast du außerdem erwähnt, dass 6 Bromid-Ionen ungenutzt bleiben. Das zeigt, dass du beide Grenzfälle verstanden hast: Mal begrenzt das Chlor die Brommenge, mal das Bromid.\n\nDamit sind alle drei Ziele dieser Einheit „Elektronen wechseln den Partner“ gemeistert. Im Moment ist kein weiteres Ziel aktiv. Möchtest du jetzt eine Pause machen? Oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e96be91c-15eb-5e32-999a-53f5f12baf11",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e96be91c-15eb-5e32-999a-53f5f12baf11",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e96be91c-15eb-5e32-999a-53f5f12baf11",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 15
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Schön, dass du noch Zeit hast! Die Einheit „Elektronen wechseln den Partner“ ist abgeschlossen. Als Nächstes musst du einen Lernbereich wählen, denn ich kann kein Thema automatisch auswählen. Zur Wahl stehen:\n\n1. **Klasse 9**: der geplante Lernbereich für diese Klassenstufe.\n2. **Sekundarstufe I**: der Bereich für die gesamte Sekundarstufe I.\n3. **Chemie**: das ganze Fach als gemeinsame Wurzel. Es gibt noch zwei weitere Einträge mit demselben Namen. Einer ist ein geplanter Lernbereich aus der Curriculum-Ansicht, der andere die allgemeine Wurzel des Fachs am Gymnasium in Deutschland.\n\nIch würde „Klasse 9“ nehmen. Dort bist du gerade unterwegs. Dein Fortschritt hängt aber nicht an dieser Wahl. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 9**, so wie du es empfiehlst.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Klasse 9**.\n\n**Zuerst die Karteikarten:** In dieser Einheit sind 5 Karteikarten fällig. Möchtest du sie zuerst üben?\n\n**Danach kannst du ein Thema wählen.** Jedes davon kannst du direkt starten:\n\n*Lernthemen*\n1. Chemische Modelle nutzen und kritisch vergleichen\n2. Chemische Erkenntniswege und ihre Reichweite erklären\n3. Energiestufenmodell und Elektronenverteilung anwenden\n4. Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen\n5. Saure, alkalische und neutrale Lösungen unterscheiden\n6. Alkalimetalle und ihre Verbindungen charakterisieren\n7. Halogene und ihre Verwendung charakterisieren\n8. Elektrolyse einfacher Salze deuten\n9. Metallmodell aus Stoffeigenschaften entwickeln\n10. Chemische Informationen aus Quellen erschließen\n11. Partikelgröße und Oberflächen-Volumen-Verhältnis deuten\n\n*Prüfungen*\n12. Die Duftausstellung\n13. Zwei Filme über Ammoniak\n14. Lichtblitze am Eingang\n15. Alarm im Lager\n\nSag mir einfach, ob du mit den Karten anfangen willst. Und gib mir die Nummer oder den Namen des Themas, das du lernen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich fange gern mit den Karteikarten an.\n\nDanach möchte ich das Thema **Halogene und ihre Verwendung charakterisieren** lernen. Das passt gut zur Bromfabrik von eben.",
+   "coach": [
+    "Die 5 fälligen Karteikarten sind bereit. Du übst sie in der Karten-Ansicht, ich zeige sie hier im Chat nicht an.\n\nSag mir Bescheid, wenn du fertig bist. Dann geht es mit **Halogene und ihre Verwendung charakterisieren** weiter. Die Bromfabrik von eben passt dazu gut."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j9",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den 5 Karten fertig. Jetzt möchte ich mit dem Thema **Halogene und ihre Verwendung charakterisieren** weitermachen.",
+   "coach": [
+    "Zuerst lade ich den aktuellen Stand neu, weil sich durch die Karten etwas geändert hat.",
+    "Dein aktives Lernziel: Halogene und ihre Verwendung charakterisieren\n\nDie Bromfabrik passt gut dazu. Brom gehört selbst zu den Halogenen. Hier geht es jetzt um ihre Eigenschaften und darum, wozu man sie verwendet.\n\n**Einstieg:** Im Schwimmbad hilft Chlor, Keime abzutöten. Aufs Frühstücksei streust du Kochsalz, und darin steckt auch Chlor. Warum kannst du mit dem Salz würzen, obwohl Chlor giftig ist?\n\n- **Halogene** stehen in der Hauptgruppe VII des Periodensystems. Viele reagieren leicht mit anderen Stoffen, und mit Metallen bilden sie Salze. Halogen bedeutet „Salzbildner“.\n- **Chlor als Element:** Je zwei Chloratome bilden ein Chlormolekül. Chlor schmilzt bei etwa −101,5 °C und siedet bei −34 °C. Bei 20 °C liegt es deshalb als gelbgrünes, giftiges Gas vor.\n- **Im Schwimmbad:** Chlor reagiert mit Wasser, dabei entsteht unter anderem hypochlorige Säure. Sie kann Bakterien abtöten, das Wasser wird also desinfiziert.\n- **Im Kochsalz:** Natriumchlorid ist ein anderer Stoff als Chlorgas. Das Chlor ist darin chemisch gebunden. Der Stoff hat eigene Eigenschaften: Er ist weiß und schmeckt salzig.\n- **Sicherheit:** Mach zu Hause keine Versuche mit Halogenen. Mische niemals chlorhaltige mit säurehaltigen Reinigern, denn dabei kann giftiges Chlorgas frei werden.\n\n**Deine Aufgabe: „Was schützt die Zähne?“**\n\nAuf einer Zahnpastatube steht „mit Natriumfluorid“. Dieses Salz enthält Natrium und Fluor. Das Halogen Fluor ist blassgelb, giftig und sehr reaktionsfreudig. Es siedet bei normalem Luftdruck schon bei −188 °C.\n\n1. Für ein Schulheft brauchst du eine Bildunterschrift. Beschreibe das Element Fluor bei 18 °C und normalem Luftdruck. Begründe den Zustand und erkläre, in welcher Form Fluor in der Zahnpasta vorkommt.\n\n2. Zahnschmelz ist die harte Außenschicht am Zahn. Die Citronensäure im Zitronensaft kann zum Beispiel Mineralstoffe aus dem Zahnschmelz lösen. Im Labor wird jede von zwei gleichen Zahnschmelzproben mit einer anderen Zahnpasta behandelt. Die beiden Pasten unterscheiden sich nur im Zusatz von Natriumfluorid. Danach wirkt dieselbe Säure gleich lange auf beide Proben.\n\n| Beispieldaten | Verlust an Mineralstoffen |\n| --- | --- |\n| Zahnpasta ohne Zusatz | groß |\n| Zahnpasta mit Zusatz | klein |\n\nBegründe mit den Daten, warum das Salz in der Zahnpasta nützlich ist. Prüfe auch die Aussage: „Mit dieser Zahnpasta löst Säure gar nichts mehr aus dem Zahnschmelz.“\n\nSchreib mir einfach deine Gedanken. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir die Stelle."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "58486300-3f84-5aa1-9ed4-66186af62669",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 2.3
+   }
+  }
+ ]
+}

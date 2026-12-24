@@ -1,0 +1,808 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ed93f5e0-11c4-538a-89e5-538f5c0f4b90",
+ "label": "comparing-catalysts",
+ "title": "Katalysatoren im Vergleich",
+ "taskId": "d4fb9483-d6f7-5e1f-a337-f10e520d01b5",
+ "contentSha256": "sha256:4a4a506847141b96983dd4aa1733eb5b1c3babc23ad8289bc1e4e541bcbbcfeb",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9378957b3a89bd92a7c581f459b781fdc7b652d8f9f6c9859538b95d65354b9e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:27ea952915763f44d653927185359b85a5360e724a8e75b69e789634bd88f792",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-becffbaf",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "comparing-catalysts"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-becffbaf/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:f8631615c2eacfe4cb5db4eff6b65d43f5fff69c8f6a93c83ac1d0a4d93e72bb",
+   "sha256": "sha256:299f284722346e637a6aeb9882b259418e4b16f07b04e6b8177fbeeda5870e23",
+   "bytes": 40244,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "16f0dc69-6da8-5751-a00e-abbc1c882dbc",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "16f0dc69-6da8-5751-a00e-abbc1c882dbc",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d4fb9483-d6f7-5e1f-a337-f10e520d01b5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1558604bdd031fca67052f0a9b7f14f0900f9ce45f7e18c399b9c39f6b7b6dc5",
+    "rubricRevision": "sha256:e342c2e9fe3c7d5337a71c5e79267571a924c7891bfa60ea5cbd7685b56aeb64",
+    "fingerprint": "sha256:2f715a2c2ddc7b38b1d67e0c6c226b4dbb6a46015600335e964404a996915c2d",
+    "passedAt": "2026-12-24T20:26:58.994541Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1558604bdd031fca67052f0a9b7f14f0900f9ce45f7e18c399b9c39f6b7b6dc5",
+    "rubricRevision": "sha256:e342c2e9fe3c7d5337a71c5e79267571a924c7891bfa60ea5cbd7685b56aeb64",
+    "fingerprint": "sha256:2f715a2c2ddc7b38b1d67e0c6c226b4dbb6a46015600335e964404a996915c2d",
+    "passedAt": "2026-12-24T20:26:58.994541Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+   "toTitle": "Boltzmann-Verteilung deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "16f0dc69-6da8-5751-a00e-abbc1c882dbc",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "d4fb9483-d6f7-5e1f-a337-f10e520d01b5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:24:59.938Z",
+   "endedAt": "2026-12-24T20:25:35.808Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:25:37.470Z",
+   "endedAt": "2026-12-24T20:27:57.527Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "16f0dc69-6da8-5751-a00e-abbc1c882dbc": "Katalyseformen vergleichen",
+  "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef": "Autokatalysen untersuchen (LK)",
+  "d4fb9483-d6f7-5e1f-a337-f10e520d01b5": "Ein Stück fehlt am Eiweiß",
+  "d4720a9a-65e2-5661-aaaa-c393d144419a": "Boltzmann-Verteilung deuten",
+  "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7": "Arrhenius-Beziehung anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.7039,
+  "learnerUsd": 0.1756,
+  "totalUsd": 0.8795
+ },
+ "startedAt": "2026-12-24T20:24:59.938Z",
+ "finishedAt": "2026-12-24T20:27:57.527Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Katalyseformen vergleichen\n\nStell dir den Kontaktlinsenbehälter vor. Auf einer kleinen Scheibe sitzt Platin, und im Wasserstoffperoxid steigen Bläschen auf. Auch ein Enzym kann dieselbe Reaktion beschleunigen, und das ist ein Stoff aus lebenden Zellen. Wie können ein Metall und ein Enzym dasselbe bewirken?\n\nDer Zerfall lautet 2 H₂O₂ → 2 H₂O + O₂. Ohne Zusatz liegt die Aktivierungsenergie bei rund 76 kJ/mol. Mit Zusatz sieht es so aus:\n- **Iodid-Ionen**, gelöst: Die Hürde sinkt auf etwa 57 kJ/mol.\n- **Platin**, fest: Die Hürde sinkt auf etwa 49 kJ/mol.\n- **Enzym Katalase**: Die Hürde sinkt noch deutlicher.\n\n**Aufgabe: Welcher Zucker bleibt übrig?**\n\nEine Lösung enthält Milchzucker und Haushaltszucker. Beide lassen sich mit Wasser in kleinere Zucker spalten. Die Tabelle zeigt, wie viel von anfangs je 50 mmol in derselben Zeit gespalten wird. Ohne Zusatz ist keine Spaltung messbar. Die Zahlen sind erfundene Beispieldaten.\n\n| Zusatz | Milchzucker (mmol) | Haushaltszucker (mmol) |\n| --- | --- | --- |\n| gelöste Säure | 12 | 46 |\n| feste Kügelchen mit sauren Stellen | 7 | 31 |\n| gelöstes Enzym Laktase | 48 | 0 |\n\nDie Säure in Lösung und die sauren Stellen auf den Kügelchen geben vorübergehend ein Proton an den Zucker ab. Dadurch löst sich die Bindung zwischen den beiden Teilen leichter. In die Tasche der Laktase passt von den beiden Zuckern nur Milchzucker.\n\n1. Vergleiche die drei Wege. Wo treffen sich die Teilchen, und wie überwinden sie die Energiehürde leichter?\n2. Vom Milchzucker dürfen höchstens 5 mmol ungespalten bleiben. Der Haushaltszucker soll ganz erhalten bleiben. Welchen Zusatz wählst du? Belege es mit den Zahlen für das, was übrig bleibt.\n3. Nun befestigt man die Laktase an festen Kugeln. Die Taschen behalten ihre Form und bleiben frei zugänglich. Was ändert sich an der Art der Katalyse, an der Spezifität und am Abtrennen des Enzyms?\n\nSchreib mir gern deine eigenen Ideen. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16f0dc69-6da8-5751-a00e-abbc1c882dbc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16f0dc69-6da8-5751-a00e-abbc1c882dbc",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16f0dc69-6da8-5751-a00e-abbc1c882dbc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich der drei Wege**\n\n- **Gelöste Säure (homogen):** Zucker und Säure liegen im selben Lösungsmittel vor und treffen sich überall in der Lösung. Das Proton der Säure lagert sich vorübergehend an den Zucker an. Dadurch wird die Bindung zwischen den beiden Teilen leichter lösbar, die Aktivierungsenergie sinkt. Die Säure wirkt bei beiden Zuckern, ist also nicht spezifisch.\n- **Feste Kügelchen mit sauren Stellen (heterogen):** Die Zuckerteilchen müssen an die Oberfläche der Kügelchen gelangen. Dort geben die sauren Stellen ein Proton ab, das Prinzip ist dasselbe wie bei der gelösten Säure. Es wird weniger umgesetzt (7 und 31 mmol statt 12 und 46 mmol), weil nur die Oberfläche wirkt. Auch hier wirkt es bei beiden Zuckern.\n- **Gelöstes Enzym Laktase (homogen, biologisch):** Der Milchzucker bindet in der passenden Tasche, dem aktiven Zentrum. Dort wird die Bindung gespalten, und die Hürde sinkt stark. Haushaltszucker passt nicht in die Tasche, also gibt es 0 mmol Umsatz.\n\n**2. Auswahl des Zusatzes**\n\nÜbrig bleibt Anfangsmenge minus gespaltene Menge:\n\n- Säure: Milchzucker 50 − 12 = 38 mmol, Haushaltszucker 50 − 46 = 4 mmol\n- Kügelchen: Milchzucker 50 − 7 = 43 mmol, Haushaltszucker 50 − 31 = 19 mmol\n- Laktase: Milchzucker 50 − 48 = 2 mmol, Haushaltszucker 50 − 0 = 50 mmol\n\nIch wähle **Laktase**. Es bleiben nur 2 mmol Milchzucker ungespalten (höchstens 5 sind erlaubt), und der Haushaltszucker bleibt mit 50 mmol vollständig erhalten. Bei Säure und Kügelchen bleiben weit mehr als 5 mmol Milchzucker übrig (38 und 43 mmol), und der Haushaltszucker wird angegriffen.\n\n**3. Laktase an festen Kugeln**\n\n- **Art der Katalyse:** Sie wird heterogen, weil der Katalysator fest ist und die Zucker in Lösung sind. Die Reaktion läuft an der Oberfläche der Kugeln ab. Es bleibt aber eine Enzymkatalyse mit demselben Mechanismus über das aktive Zentrum.\n- **Spezifität:** Sie bleibt erhalten, weil die Taschen ihre Form behalten und frei zugänglich sind. Es wird weiterhin nur Milchzucker gespalten.\n- **Abtrennen:** Das wird viel einfacher. Man filtriert oder dekantiert die Kugeln ab und kann sie wiederverwenden, während gelöstes Enzym in der Lösung bleibt. Die Geschwindigkeit könnte etwas sinken, weil die Zucker erst zur Oberfläche gelangen müssen.\n\nPrüfung: Die Ergebnisse passen zu den Tabellenwerten, 50 − 48 = 2 ≤ 5.",
+   "coach": [
+    "Das Lernziel „Katalyseformen vergleichen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Vergleich der drei Wege:** Du hast die Katalyse sauber nach Phasenlage getrennt. Die gelöste Säure und die Laktase sind homogen, die Kügelchen sind heterogen. Bei den Säure-Wegen hast du den Protonenübergang als Grund für die niedrigere Hürde genannt. Bei der Laktase hast du die Tasche, also das aktive Zentrum, genannt.\n- **Wahl mit Zahlen:** Mit der Rechnung 50 − 48 = 2 mmol Milchzucker und 50 mmol erhaltenem Haushaltszucker hast du Laktase richtig begründet. Die anderen Zusätze hast du mit ihren Restmengen ausgeschlossen.\n- **Laktase an Kugeln:** Du hast richtig gesehen, dass die Katalyse heterogen wird und die Spezifität erhalten bleibt. Dass sich die Kugeln leichter abtrennen lassen, hast du auch genannt. Dein Hinweis auf den möglichen Tempoverlust durch den Transportweg zur Oberfläche ist ein guter Zusatz.\n\nDas nächste Thema wäre „Autokatalysen untersuchen (LK)“. Dort geht es darum, warum sich Permanganat mit Oxalsäure erst langsam und dann plötzlich schnell entfärbt. Passt es dir, damit weiterzumachen, oder möchtest du noch beim jetzigen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16f0dc69-6da8-5751-a00e-abbc1c882dbc",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16f0dc69-6da8-5751-a00e-abbc1c882dbc",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt bei „Katalyseformen vergleichen“ ist gespeichert. Frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Autokatalysen untersuchen (LK)\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Einstieg:** Du siehst ein Video: Eine violette Permanganat-Lösung bleibt lange fast unverändert und wird dann plötzlich fast schlagartig farblos. Am Anfang ist am meisten Permanganat da. Warum läuft die Reaktion dann nicht gerade da am schnellsten?\n\nDazu ein Beispiel mit Daten für c(MnO₄⁻) in mmol/L:\n\n| t in s | 0 | 20 | 40 | 60 | 80 | 100 |\n|---|---|---|---|---|---|---|\n| c | 1,20 | 1,16 | 0,94 | 0,26 | 0,04 | 0,00 |\n\nDie mittleren Geschwindigkeiten der fünf Abschnitte sind 0,002, 0,011, 0,034, 0,011 und 0,002 mmol/(L·s). Der mittlere Abschnitt ist also am schnellsten. Die Kurve verläuft flach, dann steil, dann wieder flach. Auf der rechten Seite der Reaktionsgleichung steht Mn²⁺. Diese Ionen beschleunigen die Reaktion, in der sie selbst entstehen. Das nennt man Autokatalyse.\n\nJetzt bist du dran:\n\n**Die Farbe kommt von selbst.** In einem erfundenen Modell für eine Druckfarbe zerfällt ein farbloser Stoff in einen blauen Farbstoff und einen farblosen Stoff P. Nur diese Reaktion läuft ab. Temperatur und Volumen bleiben konstant. Die Tabelle zeigt Beispieldaten.\n\n| Zeit in min | 0 | 5 | 10 | 20 | 30 |\n|---|---|---|---|---|---|\n| gebildeter Farbstoff in mmol | 0 | 1 | 6 | 22 | 24 |\n\n1. Wann bildet sich im Mittel am meisten Farbstoff je Minute? Berechne das Tempo für jeden Abschnitt. Warum reicht es nicht, nur die kräftigste Blaufärbung zu suchen?\n2. Zwei weitere Ansätze enthalten von Anfang an einen Zusatz, nämlich etwas Farbstoff oder etwas P. In den ersten 5 min bilden sich mit Farbstoffzusatz 1 mmol neuer Farbstoff, mit P dagegen 6 mmol. Alle anderen Startbedingungen sind gleich. Das zugesetzte P trägt eine Markierung, die sein Verhalten nicht ändert. Am Ende ist es vollständig und unverändert wieder da. Welche Erklärung für den ganzen Verlauf stützen die Daten? Erkläre auch, warum die Bildung am Ende wieder langsamer wird.\n3. Der Ansatz mit zugesetztem Farbstoff enthält nach 5 min insgesamt 8 mmol Farbstoff. Wie viel war schon zu Beginn da?\n\nSchreib mir gern auch, wie du dir die Aufgabe vorstellst. Wenn du bei einem Teil unsicher bist, erkläre ich dir den Zusammenhang auch noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nTempo = Δn / Δt:\n- 0–5 min: 1 mmol / 5 min = 0,2 mmol/min\n- 5–10 min: 5 mmol / 5 min = 1,0 mmol/min\n- 10–20 min: 16 mmol / 10 min = 1,6 mmol/min\n- 20–30 min: 2 mmol / 10 min = 0,2 mmol/min\n\nIm Mittel bildet sich zwischen 10 und 20 min am meisten Farbstoff je Minute (1,6 mmol/min).\n\nNur die kräftigste Blaufärbung zu suchen, reicht nicht. Die Farbe zeigt die insgesamt gebildete Menge, und die ist am Ende am größten (24 mmol), obwohl dort fast nichts mehr passiert. Das Tempo ist die Änderung pro Zeit, also die Steigung der Kurve. Außerdem sind die Abschnitte unterschiedlich lang, deshalb muss man durch Δt teilen.\n\n**Teil 2**\nOhne Zusatz bilden sich in den ersten 5 min 1 mmol Farbstoff. Mit Farbstoffzusatz sind es ebenfalls 1 mmol, also keine Beschleunigung. Der Farbstoff ist daher nicht der Beschleuniger. Mit P sind es dagegen 6 mmol, also deutlich schneller. P beschleunigt die Reaktion.\n\nDas markierte P ist am Ende vollständig und unverändert wieder da. Es wird also nicht verbraucht und ist ein Katalysator, kein Edukt. P entsteht aber selbst bei der Reaktion, denn der Stoff zerfällt in Farbstoff und P. Das ist Autokatalyse. Am Anfang ist kaum P da, deshalb läuft die Reaktion langsam (0,2 mmol/min). Mit steigender Menge P wird sie schneller, mit dem Maximum bei 10–20 min.\n\nAm Ende wird die Bildung wieder langsamer, weil der farblose Ausgangsstoff fast aufgebraucht ist. P ist zwar reichlich da, aber es fehlt Edukt, das noch reagieren könnte. Der Katalysator allein kann keinen Umsatz ohne Edukt liefern. Die Kurve flacht deshalb ab und nähert sich einem Grenzwert von etwa 24 bis 25 mmol.\n\n**Teil 3**\nIm Ansatz mit Zusatz haben sich in 5 min 1 mmol neu gebildet. Insgesamt sind es 8 mmol, also waren zu Beginn 8 − 1 = 7 mmol Farbstoff da.\nProbe: 7 + 1 = 8 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. Ich habe dieses Lernziel (Autokatalysen untersuchen (LK)) gespeichert. Nach meiner Einschätzung beherrschst du es.\n\n**Das hast du selbstständig gezeigt:**\n- **Teil 1:** Du hast die vier mittleren Geschwindigkeiten richtig berechnet (0,2 / 1,0 / 1,6 / 0,2 mmol/min). Du hast außerdem erkannt, dass die Farbe nur die insgesamt gebildete Menge zeigt. Das Tempo entspricht dagegen der Steigung. Dabei hast du auch die unterschiedlichen Abschnittslängen berücksichtigt.\n- **Teil 2:** Du hast die beiden Zusatzversuche sauber ausgewertet. Mit Farbstoff gibt es keine Beschleunigung. Mit P läuft die Reaktion deutlich schneller. Dass P unverändert zurückkommt, zeigt, dass es ein Katalysator ist. Weil P bei der Reaktion selbst entsteht, ist es Autokatalyse. Auch das Abflachen am Ende hast du richtig begründet: Es fehlt Edukt, obwohl reichlich P vorhanden ist.\n- **Teil 3:** 8 − 1 = 7 mmol Farbstoff waren schon zu Beginn da, mit passender Probe.\n\nAls Nächstes steht eine **Prüfung** an: „Ein Stück fehlt am Eiweiß“. Sie behandelt den Vergleich von Katalysewegen und autokatalytische Verläufe. Du bearbeitest sie allein wie eine Klausur und gibst sie am Ende einmal vollständig ab.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5cdf490f-bfb2-54c2-bbd7-7062cc69a2ef",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4fb9483-d6f7-5e1f-a337-f10e520d01b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4fb9483-d6f7-5e1f-a337-f10e520d01b5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 12.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung **„Ein Stück fehlt am Eiweiß“**. Du kannst höchstens 12 Punkte erreichen. Bearbeite alles allein und gib am Ende einmal vollständig ab. Vorher bespreche ich keine Teile und gebe keine Hinweise. Du kannst in Schrift oder Sprache antworten.\n\n---\n\nAn einem gelösten Protein V hängt ein kurzes Stück wie ein Fähnchen. Sobald es sich löst, bleibt ein aktives Enzym E übrig. Das Fähnchen selbst hat keine Wirkung. Beide Produkte bleiben erhalten. In diesem erfundenen Modell löst sich das Fähnchen von allein nur sehr langsam. Die Aktivierungsenergie beträgt dann 98 kJ/mol.\n\n**A · Drei Wege zum selben Schnitt.** Ein Labor untersucht drei Katalysatoren. Die Energien sind Modellwerte für die Spaltung von V.\n\n| Zusatz | Was geschieht an der Schnittstelle? | Aktivierungsenergie in kJ/mol |\n| --- | --- | --- |\n| M, ein gelöstes Metallion | Das Ion bindet dort kurz und lockert die Bindung. | 71 |\n| K, feste Körner | An der Oberfläche wird das Fähnchen beim Anheften von V gespannt. | 64 |\n| E, das gelöste Enzym | Eine Tasche hält das Fähnchen genau in der Lage, in der es leicht abgeht. | 43 |\n\nVergleiche die drei Reaktionswege. Wo treffen sich die Teilchen und wie erleichtert der Kontakt den Schnitt? Nenne jeweils alle zutreffenden Formen der Katalyse. Gib für jeden Weg an, um wie viel die Hürde sinkt.\n\nFür einen Test gibt es ein zweites Protein W. Sein Fähnchen ist breiter. M und K beschleunigen auch dessen Abspaltung. Bei E passt nur das schmale Fähnchen in die Tasche. Aus W entstehen nur unwirksame Produkte.\n\nEine Probe enthält genau einen der drei Katalysatoren. Seine Wirkung lässt sich bei jedem Protein, dessen Spaltung er beschleunigt, sicher nachweisen. Ein Sieb hält alle Körner zurück und lässt alle gelösten Stoffe durch. Das Labor siebt die Probe und teilt die Flüssigkeit auf zwei Reagenzgläser auf. Im Vergleich zu Proben ohne Zusatz reagiert V im ersten Glas schneller, W im zweiten dagegen nicht. Welcher Zusatz war in der Probe? Begründe die Zuordnung mit beiden Tests und der Form der Fähnchen. Was erwartest du bei W mit der ungesiebten Probe?\n\nEin Nanomol (nmol) ist ein milliardstel Mol. In einem neuen Ansatz sind zu Beginn 153 nmol V gelöst. Diesmal gibt das Labor nichts dazu. Temperatur und Volumen bleiben gleich. Hier sind Beispieldaten für die gesamte Stoffmenge der bisher abgetrennten Fähnchen.\n\n| Zeit in min | 0 | 9 | 15 | 27 |\n| --- | --- | --- | --- | --- |\n| freie Fähnchen in nmol | 0 | 36 | 114 | 150 |\n\nWie verändert sich das Tempo? Berechne für jeden Abschnitt, wie viele Nanomol Fähnchen im Mittel je Minute frei werden. Erkläre den Verlauf damit, was nach jedem Schnitt mit den Mengen an V und E geschieht. Wie viel E ist nach 15 min insgesamt entstanden?\n\n**B · Wo bleibt das Metall?** In einem getrennten Versuch beschleunigt ein anderes Metallion D die Spaltung von W. Das Labor verfolgt markierte D-Ionen. Im Modell sind sie entweder frei oder beim Schnitt an W gebunden. Keines verlässt die Probe. Anfangs sind alle 32 nmol frei, während der Spaltung sind es zu einem bestimmten Zeitpunkt nur 18 nmol, am Ende wieder 32 nmol.\n\n„In der Gesamtgleichung kann ich D weglassen. Also war D an keinem Reaktionsschritt beteiligt“, steht in einem erfundenen Protokoll. Prüfe beide Sätze anhand der drei Werte. Berechne auch, wie viel D zum mittleren Zeitpunkt gebunden ist.\n\n---\n\nSag mir Bescheid, wenn du alles fertig hast und abgeben möchtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4fb9483-d6f7-5e1f-a337-f10e520d01b5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A – Drei Wege**\n\nSenkung der Hürde gegenüber 98 kJ/mol:\n- **M:** 98 − 71 = **27 kJ/mol**. M ist gelöst wie V, also in derselben Phase. Das ist homogene Katalyse. Das Ion bindet kurz an die Schnittstelle, bildet eine Zwischenverbindung und lockert die Bindung. Danach wird es wieder frei.\n- **K:** 98 − 64 = **34 kJ/mol**. Die Körner sind fest, V ist gelöst. Das ist heterogene Katalyse. V heftet sich an die Oberfläche (Adsorption), das Fähnchen wird dort gespannt, dann löst sich das Produkt.\n- **E:** 98 − 43 = **55 kJ/mol**. E ist gelöst, also homogen, und zugleich ein Enzym, also Biokatalyse. Die Tasche hält das Fähnchen genau in der Lage, in der es leicht abgeht. Weil E bei der Reaktion selbst entsteht, ist es hier außerdem Autokatalyse.\n\nE senkt die Hürde am stärksten.\n\n**Zuordnung mit Sieb**\n- Das Filtrat enthält nur gelöste Stoffe. Dort beschleunigt sich V, also ist der Katalysator gelöst. K scheidet aus, denn die Körner bleiben im Sieb.\n- Es bleiben M und E. W (breites Fähnchen) wird im Filtrat nicht beschleunigt. M würde W beschleunigen, E nicht, weil das breite Fähnchen nicht in die Tasche passt.\n- Also war **E** in der Probe. Beide Tests passen dazu: schmales Fähnchen von V passt in die Tasche, breites von W nicht.\n- Bei der ungesiebten Probe erwarte ich bei W ebenfalls **keine Beschleunigung**. Die Probe enthält genau einen Katalysator, nämlich E, und keine Körner. Das Sieben ändert also nichts.\n\n**Tempo im neuen Ansatz** (Δn / Δt)\n- 0–9 min: 36 / 9 = **4,0 nmol/min**\n- 9–15 min: (114 − 36) / 6 = 78 / 6 = **13 nmol/min**\n- 15–27 min: (150 − 114) / 12 = 36 / 12 = **3,0 nmol/min**\n\nErklärung:\n- Bei jedem Schnitt wird ein V verbraucht. Dafür entstehen ein E und ein Fähnchen (1:1:1).\n- Am Anfang ist kaum E da, deshalb ist das Tempo klein.\n- Mit jedem Schnitt kommt E dazu und beschleunigt weitere Schnitte. Das Tempo steigt und ist im mittleren Abschnitt am größten. Dort ist von beidem noch viel da, E und V. Das ist bei etwa halbem Umsatz (76,5 nmol) der Fall, und der liegt im Abschnitt 9–15 min.\n- Danach ist V fast aufgebraucht (153 − 150 = 3 nmol übrig). Obwohl viel E vorhanden ist, fehlt Substrat, und das Tempo sinkt wieder.\n\n**E nach 15 min:** Es entsteht genauso viel E wie Fähnchen, also **114 nmol**. Probe: Übrig sind 153 − 114 = 39 nmol V.\n\n**Teil B – Wo bleibt das Metall?**\n\n- Gebunden zum mittleren Zeitpunkt: 32 − 18 = **14 nmol D**.\n- Satz 1 („In der Gesamtgleichung kann ich D weglassen“) stimmt. Am Ende sind wieder 32 nmol frei, D wird also nicht verbraucht und steht nicht in der Gesamtgleichung.\n- Satz 2 („D war an keinem Reaktionsschritt beteiligt“) ist falsch. Zwischendurch sind nur 18 nmol frei und 14 nmol gebunden, D war also an einem Zwischenschritt beteiligt. Es wird gebunden und danach zurückgebildet.\n- Dass etwas in der Gesamtgleichung fehlt, heißt also nicht, dass es nicht mitgewirkt hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten** (Bestehensgrenze: 10). Das Lernziel „Ein Stück fehlt am Eiweiß“ ist gespeichert.\n\n**Bewertung der Kriterien**\n\n- **A1 (3/3), drei Reaktionswege:**\n  - M ist homogen, K heterogen und E zugleich homogen und Enzymkatalyse.\n  - Du hast für jeden Weg den Kontakt an der Schnittstelle erklärt.\n  - Die Absenkungen stimmen: 27, 34 und 55 kJ/mol.\n  - Dass E hier auch autokatalytisch wirkt, hast du zusätzlich erkannt.\n- **A2 (3/3), Zuordnung mit Sieb:**\n  - Du hast E richtig bestimmt. Das Filtrat beschleunigt V, also ist der Katalysator gelöst. K scheidet damit aus.\n  - M scheidet aus, weil M auch W beschleunigen würde.\n  - Das breite Fähnchen passt nicht in die Tasche von E.\n  - Auch ohne Sieben erwartest du bei W keine Beschleunigung.\n  - Du hast die Spezifität also über die Fähnchenform begründet und nicht nur über die Phase.\n- **A3 (3/3), Tempo im Verlauf:**\n  - Die Werte 4, 13 und 3 nmol/min stimmen.\n  - Du hast den Anstieg mit dem wachsenden Anteil an wirksamem E erklärt und den Abfall mit dem knappen V.\n  - Auch die 114 nmol E nach 15 min stimmen, samt Gegenprobe mit 39 nmol V.\n- **B (3/3), Protokoll:**\n  - Satz 1 ist richtig: D kürzt sich aus der Gesamtgleichung.\n  - Satz 2 ist falsch, weil zwischenzeitlich 14 nmol D gebunden waren.\n  - Du hast den Fehlschluss von der Bilanz auf die Beteiligung deutlich widerlegt.\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich inhaltlich mit ihr. Ein Zusatz aus der Musterlösung ist die Vermehrung von E. Aus einem Schnitt gehen zwei aktive Enzymmoleküle hervor, das ursprüngliche und das neue. Deshalb steigt das Tempo, obwohl V abnimmt.\n\nWenn du möchtest, besprechen wir einzelne Punkte der Aufgabe oder der Lösung. Im Moment ist kein weiteres Lernziel zur Auswahl veröffentlicht. Soll ich schauen, ob es weitergehen kann, oder machst du hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d4fb9483-d6f7-5e1f-a337-f10e520d01b5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4fb9483-d6f7-5e1f-a337-f10e520d01b5",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4fb9483-d6f7-5e1f-a337-f10e520d01b5",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 17.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: In der Musterlösung entstehen aus einem Schnitt zwei aktive Enzyme. Heißt das, dass E in meiner Rechnung nicht nur 1:1 mit den Fähnchen mitwächst, sondern sich die Menge an aktivem E bei jedem Schnitt um eins erhöht, das ursprüngliche plus das neue?\n\nDanach möchte ich gern weiterlernen, ich habe heute noch Zeit. Kannst du schauen, ob es mit einem neuen Thema weitergehen kann?",
+   "coach": [
+    "Zuerst zu deiner Frage: **Ja, genau so ist es.** Die Rechnung passt dazu, wenn man sauber zwischen Menge und Vorgang unterscheidet.\n\n- **Ein Schnitt durch E:** E trifft auf V und trennt das Fähnchen ab. Dabei entsteht ein neues E. Das ursprüngliche E wird als Katalysator unverändert wieder frei. Es gilt also E + V → E + E + Fähnchen. Das ist die Aussage „aus einem Schnitt gehen zwei aktive Enzyme hervor“.\n- **Menge an aktivem E:** Sie steigt bei jedem Schnitt netto um genau eins. Das ursprüngliche E zählt nicht doppelt, es ist nur nach dem Schnitt weiter da. Das neue kommt dazu.\n- **Passung zu deiner Rechnung:** Du hast 1:1 gerechnet: 114 nmol freie Fähnchen entsprechen 114 nmol neu gebildetem E. Das ist dieselbe Aussage. Ein Schnitt erzeugt ein Fähnchen und ein E, und mehr als ein neues E entsteht nie.\n- **Warum es nicht „exponentiell auf einmal“ ist:** Beide Beschreibungen meinen dasselbe. Die Zahl der aktiven E wächst um eins pro Schnitt. Weil jedes aktive E weiter schneiden kann, nimmt die Schnittrate zu. Das zeigt das steigende Tempo.\n\nIn dieser Aufgabe war am Anfang kein zugesetztes E vorhanden. Die ersten Schnitte laufen von allein, nur sehr langsam. Danach kommt die Autokatalyse in Gang.\n\n**Weiter mit einem neuen Thema:** Ich habe nachgeschaut. Im Moment ist kein Lernziel zum direkten Start veröffentlicht, und eine automatische Fortsetzung ist gerade nicht verfügbar. Es gibt aber diese Lernbereiche, auf die du den Fokus setzen kannst:\n\n- **Reaktionswege erforschen** (der Bereich, in dem du gerade gearbeitet hast)\n- **Erweiterungen ohne festes Halbjahr**\n- **Sekundarstufe II**\n- **Chemie** (die gesamte Fachwurzel)\n\nWelchen Bereich möchtest du? Ich würde mit **Reaktionswege erforschen** weitermachen, weil er direkt an das anschließt, was du heute gelernt hast. Sag mir einfach Bescheid, dann setze ich den Fokus und schaue, welche Lernziele dort offen sind."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Erklärung, jetzt ist mir klar, dass die Menge an aktivem E pro Schnitt netto um eins steigt und das zu meiner 1:1-Rechnung passt.\n\nIch möchte gern mit **Reaktionswege erforschen** weitermachen, so wie du es empfiehlst. Ich habe heute noch Zeit. Kannst du bitte schauen, welche Lernziele dort offen sind?",
+   "coach": [
+    "Dein aktives Lernziel: Boltzmann-Verteilung deuten\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDer Fokus steht jetzt auf **Reaktionswege erforschen**. Das Lernziel „Boltzmann-Verteilung deuten“ ist offen. Danach kämen „Arrhenius-Beziehung anwenden“ und „Kinetische Mechanismen deuten“.\n\n**Einstieg:** Ein Knicklicht leuchtet im warmen Zimmer heller als draußen in der Kälte. Viele Reaktionen laufen schon bei 10 Grad mehr etwa doppelt so schnell. Dabei wächst die mittlere Bewegungsenergie der Teilchen nur um etwa 3 %. Wie passt das zusammen?\n\n**Die Idee:**\n- Teilchen haben nicht alle dieselbe Energie. Beim Stoßen tauschen sie Energie aus, und die Maxwell-Boltzmann-Verteilung zeigt, wie sie sich verteilen.\n- Die Kurve beginnt bei null, steigt steil an und läuft nach rechts langsam aus. Ihre Gesamtfläche steht für 100 % der Teilchen. Die Fläche über einem Abschnitt gibt den Anteil der Teilchen darin an.\n- Beim Erwärmen wird die Kurve breiter, ihr Gipfel liegt niedriger und weiter rechts. Links vom Schnittpunkt liegt die warme Kurve tiefer, rechts davon höher. Was rechts an Fläche dazukommt, fehlt links.\n- Entscheidend ist die Fläche rechts der Aktivierungsenergie E_A. Bei E_A = 50 kJ/mol haben bei 295 K etwa 7,31 von einer Milliarde Teilchen genug Energie, bei 305 K schon 14,03. Das ist das 1,92-Fache, obwohl die mittlere Energie nur um rund 3,4 % steigt. Die meisten Teilchen bleiben trotzdem unter der Schwelle.\n- Ein Katalysator lässt die Kurve bei gleicher Temperatur stehen. Er verschiebt die Schwelle nach links, und die Fläche rechts davon wächst.\n- Der Boltzmann-Faktor f = e^(−E_A/(R·T)) mit R = 0,008314 kJ/(mol·K) schätzt den Temperatureffekt grob ab: 1,40·10⁻⁹ bei 295 K und 2,73·10⁻⁹ bei 305 K. Er gibt aber nicht die Fläche rechts der Schwelle an.\n\n**Aufgabe: Ein Gas soll sich schon bei niedriger Temperatur umwandeln.** In einem Modell für eine Gasreaktion liegt die Schwelle ohne Katalysator bei 28 kJ/mol, mit Katalysator bei 24 kJ/mol. Die Tabelle zeigt, wie viele von einer Million Teilchen mindestens die angegebene Energie haben (aus den Flächen berechnet, gerundet).\n\n| Temperatur | ab 24 kJ/mol | ab 28 kJ/mol |\n| --- | --- | --- |\n| 350 K | 897 | 243 |\n| 360 K | 1114 | 314 |\n\n1. Beschreibe für beide Temperaturen die Kurven in einem gemeinsamen Diagramm. Wie verändern sich beim Erwärmen der Gipfel, die Breite und die Flächen links und rechts vom Schnittpunkt? Warum kann die wärmere Kurve nicht überall höher liegen?\n2. Ausgangspunkt ist das kühlere Gas ohne Katalysator. Du kannst es entweder erwärmen oder bei gleicher Temperatur einen Katalysator einsetzen. Welche Änderung vergrößert den Anteil mit genug Energie stärker? Berechne beide Verhältnisse zum Ausgangswert. Wie viele Teilchen pro Million liegen bei jeder der beiden Temperaturen zwischen den Schwellen?\n3. Ein Schüler addiert in der wärmeren Probe beide Tabelleneinträge, um alle Teilchen mit genug Energie für den katalysierten Weg zu zählen. Erkläre seinen Fehler. Erkläre außerdem, warum auch die richtige Zahl noch nicht die Zahl der Reaktionen pro Sekunde liefert.\n\nLeg gern los, auch mit einer ersten Idee. Wenn dir etwas unklar ist, erkläre ich es dir noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:8b25165a-d9b7-526b-ac84-bd35278c3b5b"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.2,
+    "learner": 3.1
+   }
+  }
+ ]
+}

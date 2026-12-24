@@ -1,0 +1,1127 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "40309f3a-caa4-5324-9ec4-ffc32b1f4778",
+ "label": "the-salt-content-of-seawater",
+ "title": "Der Salzgehalt von Meerwasser",
+ "taskId": "c9bcb4d7-bffb-5778-99f0-54233541ef29",
+ "contentSha256": "sha256:1e26e15ec55961c4c19ac9332c7023096fe23427cbf3c932ed681cfa14bf85ef",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 1: the coach mistyped the name of set_skillpilot_mastery; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:de79215d9a891c3b364b493b0753b03184fa6e56f5288592343064e5bfb9d514"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4033f183",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "the-salt-content-of-seawater"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4033f183/manual/walk-manual-transcript-14.json",
+   "finalSha256": "sha256:6e5fd504f0eaaeaa7e78d043029c8df8df977a22cebe147bf8a2bff955f08b81",
+   "sha256": "sha256:de919605395089b9058aa99474756a6a1efb1340c9712ca4f90fb643f8120def",
+   "bytes": 50511,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c9bcb4d7-bffb-5778-99f0-54233541ef29",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:38433cc1cb7d8c1cbbb32209f8c1a7be6f48a4624c9cae5955737869def81973",
+    "rubricRevision": "sha256:2b7a9e9df5a65839fd6da09c15470cf81b550f2acec99bfeaac8475e77a21cb1",
+    "fingerprint": "sha256:9bde24a4aebb39d98605c4ddb3e76207cf8bf1dc83c2b8853f911970cf3056ca",
+    "passedAt": "2026-12-24T19:46:13.533532Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.971,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:38433cc1cb7d8c1cbbb32209f8c1a7be6f48a4624c9cae5955737869def81973",
+    "rubricRevision": "sha256:2b7a9e9df5a65839fd6da09c15470cf81b550f2acec99bfeaac8475e77a21cb1",
+    "fingerprint": "sha256:9bde24a4aebb39d98605c4ddb3e76207cf8bf1dc83c2b8853f911970cf3056ca",
+    "passedAt": "2026-12-24T19:46:13.533532Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+   "toTitle": "Volumenanteile berechnen und deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "c9bcb4d7-bffb-5778-99f0-54233541ef29",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:43:31.689Z",
+   "endedAt": "2026-12-24T19:44:26.219Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:44:26.875Z",
+   "endedAt": "2026-12-24T19:47:16.143Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4aa3a130-b517-5ac5-87b2-147fe432cadd": "Die Aussagekraft chemischer Daten beurteilen",
+  "e313c1ee-a617-54ed-adea-c183da1e03d8": "Reinstoffgehalt in Stoffgemischen bestimmen",
+  "c9bcb4d7-bffb-5778-99f0-54233541ef29": "Ein Schild für die Bucht",
+  "49d42c38-419c-5048-b7e9-860645dd122d": "Volumenanteile berechnen und deuten",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.9555,
+  "learnerUsd": 0.3296,
+  "totalUsd": 1.2851
+ },
+ "startedAt": "2026-12-24T19:43:31.689Z",
+ "finishedAt": "2026-12-24T19:47:16.143Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Aussagekraft chemischer Daten beurteilen\n\nStell dir vor, du kommst von einem Badetag zurück. Du klopfst den Sand aus deinen Badehosentaschen in eine Schale und wiegst ihn. Darfst du die Zahl auf der Waage einfach als „Sandmenge“ übernehmen?\n\nIch gebe dir drei Denkanstöße:\n- **Was misst du eigentlich?** Du willst den trockenen Sand wissen. Zwischen den Körnern steckt aber noch Wasser, und das wiegst du mit. Dadurch wird der Wert zu hoch. Fallen beim Ausklopfen Körner daneben, wird er zu niedrig. Beide Fehler wirken in entgegengesetzte Richtungen.\n- **Was bringt mehrfaches Wiegen?** Angenommen, die Waage zeigt nacheinander 18 g, 19 g und 18 g. Die Werte streuen also um höchstens 1 g. Das Wasser hast du aber jedes Mal mitgewogen. Wiederholen zeigt also die Streuung, deckt aber nicht jeden Fehler auf. Wenn die Waage nur ganze Gramm anzeigt, können außerdem zwei leicht verschiedene Massen dieselbe Zahl ergeben.\n- **Was trägt das Ergebnis?** Wenn du den Sand trocknen lässt und die Masse danach gleich bleibt, spricht das dafür, dass er trocken ist. Über alle Badegäste sagen deine Taschen aber wenig. Dafür bräuchtest du Messungen von vielen Personen.\n\n**Aufgabe: Gleich viel Kakao in jedem Beutel?**\n\nDrei Beutel Kakaopulver aus einer Packung sind gleich groß. Wiegefehler kannst du vernachlässigen. Die Verpackung mit dem abgerissenen Streifen wurde beide Male mitgewogen.\n\n| Beutel | Vor dem Ausschütten | Danach | Beobachtung danach |\n| --- | --- | --- | --- |\n| A | 27 g | 2 g | leer |\n| B | 28 g | 3 g | leer |\n| C | 27 g | 4 g | Pulver klebt innen |\n\n1. Welche Masse wurde aus jedem Beutel ausgeschüttet? Zeigen die Werte, dass in B anfangs mehr Pulver war als in A?\n2. War anfangs in C wirklich am wenigsten Pulver? Begründe, in welche Richtung der Rest das Ergebnis verschiebt, und sag, wie du die Messung verbessern würdest.\n3. Was lässt sich über die Füllung aller Beutel dieser Sorte sagen? Welche weiteren Daten bräuchtest du?\n\nSchreib gern deine eigenen Gedanken dazu. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich sie dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4aa3a130-b517-5ac5-87b2-147fe432cadd"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ausgeschüttete Masse:**\nA: 27 g − 2 g = 25 g\nB: 28 g − 3 g = 25 g\nC: 27 g − 4 g = 23 g\n\nB hatte vorher 28 g und A 27 g, aber das liegt nur an der Verpackung, die unterschiedlich viel wiegt (3 g statt 2 g). Ausgeschüttet wurde aus A und B gleich viel, nämlich 25 g. Die Werte zeigen also nicht, dass in B anfangs mehr Pulver war als in A. Eher war gleich viel drin.\n\n**2.** Nein, das kann man nicht sagen. In C klebt Pulver innen, das habe ich bei \"Danach\" mitgewogen. Dadurch ist die ausgeschüttete Masse mit 23 g zu klein. Der Fehler geht also in Richtung \"zu wenig Pulver\". Wenn die Verpackung von C ähnlich viel wiegt wie die von A und B (also etwa 2 bis 3 g), dann sind vom Rest etwa 1 bis 2 g Pulver übrig. Dann wären anfangs in C auch etwa 25 g gewesen.\nVerbesserung: Den Beutel gründlich ausklopfen oder auskratzen, bis er leer ist, und danach noch einmal wiegen. Noch besser: die leere Verpackung wiegen und sie vom Anfangswert abziehen.\n\n**3.** Aus drei Beuteln einer Packung kann ich nur wenig über alle Beutel dieser Sorte sagen. Es spricht dafür, dass die Füllung etwa 25 g beträgt, aber drei Beutel sind wenig und stammen aus nur einer Packung. Ich bräuchte Beutel aus mehreren Packungen und Chargen, am besten aus verschiedenen Läden, und viele Messungen, um zu sehen, wie stark die Füllmenge streut. Außerdem wäre die Angabe auf der Verpackung wichtig zum Vergleichen.",
+   "coach": [
+    "Das war stark gelöst. Das Lernziel „Die Aussagekraft chemischer Daten beurteilen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Ausgeschüttete Massen:** Du hast 25 g, 25 g und 23 g richtig berechnet. Du hast erkannt, dass der Unterschied zwischen A und B nur von der Verpackung kommt. Deshalb zeigen die Werte nicht, dass in B mehr Pulver war.\n- **Fehlerrichtung bei C:** Das haftende Pulver wurde bei „Danach“ mitgewogen. Dadurch ist die ausgeschüttete Masse zu klein. Mit der abgeschätzten Verpackungsmasse von etwa 2 bis 3 g kommst du für C ebenfalls auf rund 25 g. Dein Verbesserungsvorschlag war gut: den Beutel gründlich entleeren und die leere Verpackung getrennt wiegen.\n- **Reichweite der Aussage:** Du hast dein Urteil auf die drei geprüften Beutel aus einer Packung begrenzt. Du hast außerdem passende weitere Daten genannt: mehrere Packungen und Chargen, viele Messungen und die Angabe auf der Verpackung.\n\nAls Nächstes steht das Ziel „Reinstoffgehalt in Stoffgemischen bestimmen“ an. Dabei bestimmst du den Gehalt eines Reinstoffs in einem Gemisch durch Experiment und Rechnung und bewertest, wie zuverlässig die Methode ist.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zum Beurteilen von Daten?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:80631863a79c7b96]",
+     "input": {
+      "goalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4aa3a130-b517-5ac5-87b2-147fe432cadd",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e313c1ee-a617-54ed-adea-c183da1e03d8"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reinstoffgehalt in Stoffgemischen bestimmen\n\nNach einem Tag am Meer sind weiße Ränder auf deinem T-Shirt. Wie viel Salz bleibt wohl von einem ganzen Liter Meerwasser übrig? Das bestimmst du, indem du Massen vergleichst.\n\n**Ein Beispiel aus dem Fachraum:**\n- 20,0 g trockenes Gemisch aus Sand und Kochsalz.\n- Du löst das Salz mit reinem Wasser heraus, filtrierst den Sand ab und spülst ihn mit etwas reinem Wasser nach.\n- Nach dem Eindampfen des gesamten Filtrats bleiben 12,0 g trockenes Kochsalz.\n- Der Massenanteil ist die Salzmasse geteilt durch die Masse des ursprünglichen Gemischs: w = 12,0 g / 20,0 g = 60 %.\n\nDas später zugegebene Wasser gehört nicht zum Gemisch. Bei Meerwasser gehört das Wasser dagegen von Anfang an dazu. Im offenen Ozean sind es rund 35 g Salze pro kg, also 3,5 %. Ein Liter wiegt etwa 1,025 kg und enthält damit etwa 36 g Salze. Beim Eindampfen bleiben verschiedene Salze zusammen zurück. Du schätzt also den Gesamtgehalt ab, nicht den Kochsalzanteil allein. Feuchte Reste erhöhen den Wert, Spritzer aus der Schale senken ihn.\n\n**Aufgabe: Eine geheime Mischung**\n\nDu bearbeitest hier nur die Beispieldaten. Die eigene Durchführung bleibt offen. Das Eindampfen im Backofen dürftest du nur mit einem Erwachsenen machen.\n\nDas Verfahren in Kürze: Jemand wiegt heimlich 5 bis 15 g Kochsalz in einer Auflaufform ab und gibt so viel mineralarmes Wasser dazu, dass die Lösung ohne Form 250 g wiegt. Die Lösung wird bei 100 °C eingedampft. Vor jeder Wägung kühlt die Form ab. Man wiegt, bis sich die Anzeige nicht mehr ändert, und hält alles in einem Rohprotokoll fest.\n\n**Beispieldaten:**\n- Form leer: 640 g\n- Form mit Lösung: 890 g\n- nach dem ersten Trocknen: 651 g\n- danach zweimal: 649 g\n- Die andere Person hatte auf einer feineren Waage 9,4 g Kochsalz abgewogen.\n\nFragen:\n1. Berechne den Massenanteil des Kochsalzes. Welchen Wert der Küchenwaage verwendest du für die getrocknete Probe, und warum?\n2. Vergleiche dein Ergebnis mit der geheimen Angabe. Was könnte eine Abweichung erklären?\n3. Die Küchenwaage rundet auf ganze Gramm. Bei jeder Wägung kann sie also bis zu 0,5 g nach oben oder unten runden. Rechne mit genau 250 g Lösung. Berücksichtige nur die Rundung bei der leeren Form und bei der Form mit trockenem Salz. Schätze die untere und obere Grenze für den Anteil ab. Passt die geheime Angabe dazu? Wie zuverlässig ist das Ergebnis?\n\nLeg einfach los. Wenn du an einer Stelle hängst, erkläre ich sie dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Das Ziel „Die Aussagekraft chemischer Daten beurteilen“ ist gespeichert. Wenn du wieder da bist, machst du bei „Reinstoffgehalt in Stoffgemischen bestimmen“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reinstoffgehalt in Stoffgemischen bestimmen\n\nNach einem Tag am Meer sind weiße Ränder auf deinem T-Shirt. Wie viel Salz würde ein ganzer Liter Meerwasser hinterlassen? Das ist unsere Leitfrage.\n\n**Ein Beispiel zum Einstieg:** In 20,0 g trockenem Gemisch stecken Sand und Kochsalz. Du löst das Salz mit reinem Wasser heraus, filtrierst den Sand ab und spülst ihn nach. Nach dem Eindampfen des gesamten Filtrats bleiben 12,0 g trockenes Salz.\n\nWelche Masse brauchst du für den Massenanteil des Salzes, und wie rechnest du? Schreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich es dir Schritt für Schritt.\n\nDu kannst auch gleich die Übung „Eine geheime Mischung“ nehmen. Das eigene Eindampfen im Ofen geht nur mit einer erwachsenen Person. Du kannst stattdessen mit den Beispieldaten rechnen:\n\n- Die leere Form wiegt 640 g.\n- Die Form mit Lösung wiegt 890 g.\n- Nach dem ersten Trocknen wiegt sie 651 g, danach zweimal 649 g.\n- Die andere Person hat auf einer feineren Waage 9,4 g Kochsalz abgewogen.\n\nDie Fragen dazu:\n1. Welchen Wert der Küchenwaage nimmst du für die getrocknete Probe, und warum?\n2. Wie groß ist der Massenanteil des Kochsalzes?\n3. Die Küchenwaage rundet auf ganze Gramm, bei jeder Wägung also bis zu 0,5 g nach oben oder unten. Zwischen welchen Grenzen liegt der Anteil, wenn du nur die Rundung bei der leeren Form und bei der Form mit trockenem Salz berücksichtigst? Passt die geheime Angabe dazu?\n\nWomit möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich fange mit dem Einstiegsbeispiel an. Für den Massenanteil brauche ich die Masse des Salzes (12,0 g) und die Gesamtmasse des Gemischs (20,0 g): w = 12,0 g : 20,0 g = 0,60, also 60 %. Das passt, weil dann für den Sand noch 8,0 g übrig bleiben.",
+   "coach": [
+    "Richtig, w = 12,0 g : 20,0 g = 60 %. Deine Probe mit den 8,0 g Sand ist eine gute Kontrolle. Die Gesamtmasse ist hier die des ursprünglichen trockenen Gemischs. Das Wasser, das du später zugegeben hast, gehört nicht dazu.\n\nJetzt kommt der Teil, in dem die Messung selbst zählt. Bitte rechne die Beispieldaten aus der Übung durch:\n\n- Die leere Form wiegt 640 g.\n- Die Form mit Lösung wiegt 890 g.\n- Nach dem ersten Trocknen wiegt sie 651 g, danach zweimal 649 g.\n- Die andere Person hat 9,4 g Kochsalz abgewogen.\n\n1. Welchen Wert der Küchenwaage nimmst du für die getrocknete Probe, und warum?\n2. Wie groß ist der Massenanteil des Kochsalzes? Vergleiche ihn danach mit der geheimen Angabe.\n3. Die Küchenwaage rundet auf ganze Gramm, bei jeder Wägung also bis zu 0,5 g nach oben oder unten. Rechne mit genau 250 g Lösung und berücksichtige nur die Rundung bei der leeren Form und bei der Form mit trockenem Salz. Zwischen welchen Grenzen liegt der Anteil? Passt die geheime Angabe dazu?\n\nSchreib mir gern deinen Rechenweg dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Rechenweg:\n\n1. Ich nehme 649 g. Die Masse ist zweimal gleich geblieben, also ist das Wasser vollständig verdampft. Die 651 g enthalten wahrscheinlich noch Restwasser.\n\n2. Salzmasse: 649 g − 640 g = 9 g\n Lösungsmasse: 890 g − 640 g = 250 g\n w = 9 g : 250 g = 0,036, also 3,6 %.\n Die geheime Angabe ergibt 9,4 g : 250 g = 0,0376, also 3,76 %. Mein Wert ist etwas kleiner, aber nah dran.\n\n3. Wegen der Rundung kann jede der beiden Wägungen bis zu 0,5 g abweichen.\n - Kleinste Salzmasse: 648,5 g − 640,5 g = 8,0 g, also 8,0 : 250 = 3,2 %.\n - Größte Salzmasse: 649,5 g − 639,5 g = 10,0 g, also 10,0 : 250 = 4,0 %.\n Der Anteil liegt also zwischen 3,2 % und 4,0 %.\n Die geheimen 3,76 % liegen in diesem Bereich. Die Angabe passt also zu meiner Messung. Die Abweichung kann allein durch die Rundung der Küchenwaage entstehen.\n\nKurze Kontrolle: 9,4 g liegt zwischen 8 g und 10 g, das stimmt.",
+   "coach": [
+    "Das ist richtig und sauber begründet.\n\n- **Teil 1:** 649 g ist der richtige Wert, weil die Anzeige konstant geblieben ist. Die 651 g enthalten noch Restwasser.\n- **Teil 2:** 9 g : 250 g = 3,6 % stimmt.\n- **Teil 3:** Deine Grenzen von 3,2 % bis 4,0 % stimmen. Die geheimen 3,76 % liegen darin, also ist die Abweichung durch die Rundung der Küchenwaage erklärbar.\n\nBisher hast du den Fall mit Sand und Salz sowie die Messunsicherheit gezeigt. Beim Meerwasser ist es anders, weil dort das Wasser von Anfang an zum Gemisch gehört. Dazu kommt die Frage, wie sich Fehler beim Eindampfen auswirken. Darauf bezieht sich die nächste Aufgabe:\n\nDu dampfst **500 g** Meerwasser aus einer Bucht vollständig ein. Der trockene Rückstand wiegt **17,5 g**. Ein Liter dieses Meerwassers wiegt etwa **1,025 kg**.\n\n1. Wie groß ist der Massenanteil der Salze im Meerwasser? Welche Gesamtmasse setzt du ein, und warum?\n2. Wie viel Salz hinterlässt ein ganzer Liter, in Gramm je Liter?\n3. Der Rückstand war beim Wiegen noch leicht feucht. Zusätzlich ist beim Eindampfen etwas Lösung aus der Schale gespritzt. Wie wirkt sich jeder der beiden Fehler auf den berechneten Salzgehalt aus: zu hoch, zu niedrig oder unklar? Begründe kurz.\n4. Kann man aus dem Rückstand sagen, wie viel davon Kochsalz ist? Begründe.\n\nSchreib mir gern wieder deinen Rechenweg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Rechenweg:\n\n1. Gesamtmasse: Ich setze 500 g ein, denn das ist die Masse des ganzen Meerwassers vor dem Eindampfen. Das Wasser gehört hier von Anfang an zum Gemisch.\n w = 17,5 g : 500 g = 0,035, also 3,5 %.\n\n2. Ein Liter wiegt 1,025 kg = 1025 g.\n Salzmasse = 0,035 · 1025 g = 35,875 g, also etwa 36 g Salz pro Liter.\n Kontrolle: 500 g sind knapp die Hälfte von 1025 g, und 17,5 g · 2,05 = 35,875 g. Das passt.\n\n3. - Rückstand noch leicht feucht: Die gewogene Masse ist dann zu groß, weil Restwasser mitgewogen wird. Der berechnete Salzgehalt ist zu hoch.\n - Lösung ist herausgespritzt: Mit der Lösung ist auch gelöstes Salz verloren gegangen. Im Rückstand fehlt Salz, aber ich rechne trotzdem mit 500 g. Der berechnete Salzgehalt ist zu niedrig.\n Beide Fehler wirken also in entgegengesetzte Richtungen. Wie sie sich zusammen auswirken, ist unklar, weil ich nicht weiß, wie groß jeder Fehler ist.\n\n4. Nein. Der Rückstand ist ein Gemisch aus verschiedenen Salzen, vor allem Natriumchlorid, aber auch z. B. Magnesium- und Calciumsalze und Sulfate. Durch das Wiegen allein weiß ich nur die Gesamtmasse der Salze, nicht den Anteil Kochsalz. Dafür bräuchte man ein weiteres Verfahren, um die Stoffe zu trennen oder nachzuweisen.",
+   "coach": [
+    "Das Lernziel „Reinstoffgehalt in Stoffgemischen bestimmen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du selbstständig gezeigt:\n- **Sand-Salz-Gemisch:** Du hast den Massenanteil richtig berechnet und die Messwerte begründet gewählt (649 g, weil die Anzeige konstant blieb).\n- **Messunsicherheit:** Du hast die Grenzen von 3,2 % bis 4,0 % aus der Rundung der Waage bestimmt und beurteilt, dass die geheime Angabe dazu passt.\n- **Meerwasser:** Du hast erkannt, dass das Wasser dort von Anfang an zum Gemisch gehört. Du hast 3,5 % und etwa 36 g je Liter berechnet und das gegengeprüft.\n- **Fehlerquellen:** Feuchter Rückstand macht den Wert zu hoch, Spritzer machen ihn zu niedrig. Aus dem Rückstand allein lässt sich der Kochsalzanteil nicht bestimmen.\n\nDas eigene Eindampfen mit Rohprotokoll bleibt offen, du hast hier mit Beispieldaten gearbeitet.\n\nAls Nächstes steht die Prüfung „Ein Schild für die Bucht“ an. Dort berechnest du den Salzgehalt einer Meerwasserprobe, beurteilst die Aussagekraft der Messungen und bestimmst selbst den Zuckeranteil eines Gemischs. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e313c1ee-a617-54ed-adea-c183da1e03d8",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c9bcb4d7-bffb-5778-99f0-54233541ef29"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Schild für die Bucht\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Bis dahin kann ich nichts prüfen, bestätigen oder Hinweise geben. Du kannst höchstens **20 Punkte** erreichen.\n\n---\n\n**A · Am Badesteg.** Eine Klasse plant ein Schild für eine Meeresbucht. Sie schöpft morgens am Steg einen Eimer Meerwasser und rührt um. Die Tabelle zeigt Beispieldaten für eine Portion daraus. Außer Wasser enthält sie nur gelöste Salze.\n\n| Messung | Ergebnis |\n| --- | --- |\n| Volumen der Portion | 500 mL |\n| Schale leer | 184,6 g |\n| Schale mit der Portion | 696,6 g |\n| Schale mit trockenem Rückstand | 201,5 g |\n\n1. Wie gewinnt die Klasse die Salze aus der Portion? Begründe das Verfahren. Berechne aus den Daten den Massenanteil der Salze in Prozent und ihre Masse je Liter. Runde beide Ergebnisse auf eine Nachkommastelle.\n2. Eine zweite Gruppe füllt aus demselben Eimer genau die gleiche Menge in einen Messbecher. Sie findet in ihrer Schale nur 15,6 g Rückstand. Nimm an, dass die erste Gruppe richtig gemessen hat und der zweiten genau eine Panne passiert ist. Entweder blieb beim Umfüllen ein Rest Lösung im Becher, oder nach dem Wiegen der leeren Schale fiel eine Muschel hinein und blieb darin. Welche Panne passt zum Ergebnis? Begründe für beide Fälle die Richtung des Fehlers. Wie viel Salz müsste die passende Panne erklären?\n3. Was darf für den Morgen auf dem Schild stehen? Schreibe einen Satz mit dem Wert je Liter für den Ort und die Zeit der Probe. Mache deutlich, ob du damit einzelne Salzarten unterscheiden kannst. Begründe, ob die Daten auch den Kochsalzgehalt der ganzen Bucht über das Jahr belegen. Wo und wann würdest du weitere Proben nehmen?\n\n**B · Die letzte Stelle.** In einem anderen Versuch zeigt eine Waage, auf ganze Gramm gerundet, für eine leere Schale 73 g an. Mit trockenem Rückstand zeigt sie beim dreimaligen Auflegen jeweils 79 g. Eine erfundene Notiz dazu lautet: „Die Anzeige schwankt nicht. Damit sind es genau 6,000 g Rückstand.\"\nPrüfe beide Sätze. Belege dein Urteil mit einem Beispiel. Gib je eine mögliche tatsächliche Masse für die leere Schale und für die Schale mit Rückstand an. Berechne die Differenz.\n\n**C · Würfel und Pulver.** Lege eine Handvoll ganzer Würfel aus reinem Zucker in eine trockene Schüssel. Streue einige Esslöffel Natron zwischen die Würfel. Trenne das Gemisch wieder und bestimme dabei selbst mit einer Küchenwaage den Massenanteil des Zuckers. Lass die Würfel heil. Lege dein eigenes Rohprotokoll mit Vorgehen, Waagenanzeigen und Beobachtungen samt Rechnung vor. Koste nichts davon. Löse beides danach in reichlich Wasser auf und spüle es weg.\nWerte zusätzlich diese Beispieldaten aus. Die Schüssel wiegt leer 142 g, mit dem Gemisch 222 g und mit den abgetrennten Würfeln 166 g.\n- Wie groß ist der Zuckeranteil?\n- In welche Richtung wirkt der Fehler, wenn du anhaftendes Natron mit den Würfeln wiegst?\n\n---\n\nDu kannst Teile als Text schreiben oder, wenn du magst, auch sprechen. Schick mir die Abgabe am besten in einer Nachricht. Wenn du nur einen Teil schickst, frage ich nach, ob noch etwas folgt. Wenn du feststeckst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c9bcb4d7-bffb-5778-99f0-54233541ef29",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9bcb4d7-bffb-5778-99f0-54233541ef29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9bcb4d7-bffb-5778-99f0-54233541ef29",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Schild für die Bucht**\n\n**A · Am Badesteg**\n\n**1.** Die Klasse dampft die Portion in der Schale ein, bis die Masse konstant bleibt. Das Wasser verdampft, die gelösten Salze verdampfen nicht und bleiben als trockener Rückstand zurück.\n\n- Masse der Portion: 696,6 g − 184,6 g = 512,0 g\n- Masse des Rückstands: 201,5 g − 184,6 g = 16,9 g\n- w = 16,9 g : 512,0 g = 0,0330, also **3,3 %**\n- Je Liter: 16,9 g in 500 mL, also 2 · 16,9 g = **33,8 g/L**\n- Kontrolle: 512 g sind etwa 1,024 kg je Liter. 3,3 % von 1024 g sind etwa 33,8 g. Das passt.\n\n**2.**\n- Rest Lösung im Becher: Es gelangt weniger Lösung in die Schale und damit weniger Salz. Der Rückstand fällt zu niedrig aus.\n- Muschel in der Schale: Die Muschel wird mit gewogen, obwohl die leere Schale ohne sie gewogen wurde. Der Rückstand fällt zu hoch aus.\n\nDie zweite Gruppe hat weniger gefunden (15,6 g statt 16,9 g), also passt **der Rest Lösung im Becher**. Die Differenz ist 16,9 g − 15,6 g = **1,3 g Salz**. Das entspricht 1,3 g : 0,0330 ≈ 39 g Lösung, also etwa 38 mL, die im Becher geblieben wären.\n\n**3.** Schild: „Am Badesteg enthielt das Meerwasser am Morgen der Probe etwa 34 g gelöste Salze je Liter.\"\n\n- Einzelne Salzarten kann ich damit nicht unterscheiden. Das Wiegen liefert nur die Gesamtmasse aller Salze, nicht den Kochsalzanteil.\n- Den Kochsalzgehalt der ganzen Bucht über das Jahr belegen die Daten nicht. Es ist nur eine Probe von einem Ort und einer Zeit. Regen, Verdunstung, Flussmündungen und Gezeiten können den Salzgehalt ändern.\n- Weitere Proben würde ich an mehreren Stellen nehmen: nahe einer Flussmündung, im offenen Wasser und in verschiedenen Tiefen. Dazu kämen verschiedene Tageszeiten, Ebbe und Flut, nach Regen und zu verschiedenen Jahreszeiten, jeweils mit Wiederholungen.\n\n**B · Die letzte Stelle**\n\n- „Die Anzeige schwankt nicht\": Das stimmt als Beobachtung. Es heißt aber nur, dass die gerundete Anzeige gleich bleibt. Es heißt nicht, dass die Masse auf Milligramm genau ist.\n- „Damit sind es genau 6,000 g\": Das ist falsch. Eine auf ganze Gramm gerundete Waage kann keine drei Nachkommastellen belegen.\n- Die leere Schale hat eine wahre Masse von 72,5 g bis 73,5 g, die Schale mit Rückstand von 78,5 g bis 79,5 g. Die Differenz liegt also zwischen 5,0 g und 7,0 g.\n- Beispiel: leere Schale 72,6 g, Schale mit Rückstand 79,4 g. Differenz: 79,4 g − 72,6 g = **6,8 g**. Das wären nicht 6,000 g, obwohl die Waage beide Male 73 g und 79 g anzeigt.\n\n**C · Würfel und Pulver**\n\n*Mein Rohprotokoll (zu Hause mit Küchenwaage, nichts probiert):*\n\nVorgehen: Ich wiege die leere Schüssel. Ich lege 8 ganze Zuckerwürfel hinein, streue 3 Esslöffel Natron dazwischen und wiege das Gemisch. Dann nehme ich die Würfel mit einem Löffel heraus, klopfe sie über der Schüssel ab und wiege sie. Zur Kontrolle wiege ich auch das Natron in der Schüssel.\n\nWaagenanzeigen:\n- Schüssel leer: 118 g\n- Schüssel mit Gemisch: 187 g, also 69 g Gemisch\n- Schüssel mit den abgetrennten Würfeln: 151 g, also 33 g Würfel\n- Schüssel mit dem restlichen Natron: 154 g, also 36 g Natron\n\nBeobachtungen: Beim ersten Wiegen zeigte die Waage 35 g für die Würfel, weil noch Natronstaub an ihnen haftete. Nach dem Abklopfen waren es 33 g. Ein Würfel hatte eine Ecke verloren, die Krümel habe ich aus dem Natron herausgesucht. Die Würfel sind sonst heil geblieben.\n\nRechnung:\n- w(Zucker) = 33 g : 69 g = 0,478, also etwa **48 %**\n- Kontrolle: 33 g + 36 g = 69 g, das passt zur Gemischmasse.\n- Die Rundung auf ganze Gramm macht den Wert unsicher. Die Würfelmasse kann etwa ±1 g abweichen, also liegt der Anteil ungefähr bei 45 % bis 51 %.\n\nEntsorgung: Zucker und Natron habe ich in reichlich Wasser gelöst und weggespült.\n\n*Auswertung der Beispieldaten:*\n- Gemisch: 222 g − 142 g = 80 g\n- Würfel: 166 g − 142 g = 24 g\n- Zuckeranteil: 24 g : 80 g = 0,30, also **30 %**\n- Wiege ich anhaftendes Natron mit den Würfeln, wird die Würfelmasse zu groß. Der berechnete Zuckeranteil ist dann **zu hoch**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Schild für die Bucht“ mit **20 von 20 Punkten** bestanden. Nach meiner Einschätzung ist das Ziel gemeistert und gespeichert. Zum Bestehen waren 17 Punkte nötig.\n\n**Bewertung nach Teilen**\n- **A1 (4/4):** Eindampfen mit Begründung, 16,9 g Salz in 512,0 g Portion. Das ergibt 3,3 % und 33,8 g je Liter. Du hast jeweils die Schalenmasse abgezogen und die Rechnung gegengeprüft.\n- **A2 (4/4):** Du hast die Fehlerrichtungen beider Pannen gegeneinander abgewogen. Der Rest Lösung im Becher passt zum zu niedrigen Wert, und 1,3 g Salz fehlen.\n- **A3 (4/4):** Der Schildsatz bezieht sich auf alle Salze zusammen, auf diesen Ort und diesen Morgen. Du hast Kochsalz nicht mit dem Gesamtgehalt gleichgesetzt und die Probe nicht auf die ganze Bucht übertragen. Deine Vorschläge für weitere Proben waren konkret.\n- **B (4/4):** Dein Gegenbeispiel mit 72,6 g und 79,4 g ergibt 6,8 g. Damit hast du „genau 6,000 g\" widerlegt und zugleich bestätigt, dass die gerundete Anzeige konstant bleibt.\n- **C (4/4):** Dein Rohprotokoll mit Vorgehen, Waagenanzeigen und Beobachtungen führt auf etwa 48 % mit Unsicherheit. Bei den Beispieldaten kommst du auf 30 %, und anhaftendes Natron macht den Wert zu hoch.\n\nEin kleiner Zusatz zur Musterlösung: Dort wird zusätzlich vorsichtig weiter getrocknet und erneut gewogen, bis die Anzeige konstant ist. Das hast du in Aufgabe A bei der Verfahrensbeschreibung schon angedeutet.\n\nAktuell ist in diesem Lernkontext kein weiteres Ziel freigegeben. Weitere Ziele, Prüfungen oder den Lernplan richtest du auf skillpilot.com im Cockpit ein. Möchtest du noch etwas zur Prüfung oder zur Musterlösung besprechen, oder machen wir hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c9bcb4d7-bffb-5778-99f0-54233541ef29"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9bcb4d7-bffb-5778-99f0-54233541ef29",
+      "expectedStateVersion": 13,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9bcb4d7-bffb-5778-99f0-54233541ef29",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 29.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Bei A2 hatte ich die Menge der Lösung im Becher mit etwa 38 mL angegeben. War es in Ordnung, dass ich dafür die Dichte der Portion (512 g auf 500 mL) benutzt habe, oder hätte ich einfach 39 g als Masse angeben sollen?\n\nDanach würde ich heute gern mit dem nächsten Thema weiterlernen, ich habe noch Zeit.",
+   "coach": [
+    "**Zu deiner Frage:** Dein Weg war in Ordnung. Du musstest keine 39 g als Masse angeben, denn die Aufgabe fragte nur, wie viel Salz die Panne erklären müsste. Das sind die 1,3 g. Die Lösungsmenge war darüber hinaus ein Zusatz von dir.\n\nBeide Wege führen auf dasselbe:\n- **Massenweg:** 1,3 g : 0,0330 ≈ 39 g Lösung.\n- **Volumenweg:** Die Portion hat 512 g auf 500 mL, also etwa 1,024 g/mL. 39 g : 1,024 g/mL ≈ 38 mL. Alternativ 1,3 g : 33,8 g/L ≈ 0,038 L.\n\nEin Hinweis zum Aufschreiben: Die Zwischenwerte sind gerundet, deshalb solltest du „etwa“ dazuschreiben. Gib den Wert als Masse an (≈ 39 g), wenn die Wägung gemeint ist, und als Volumen (≈ 38 mL), wenn du den Rest im Becher meinst. Dann ist klar, welche Größe du meinst.\n\n**Weiterlernen:** Dein aktueller Bereich „Salz aus Meerwasser“ ist abgeschlossen. Ein nächstes Ziel ist im Moment nicht automatisch vorgeschlagen. Du kannst einen Lernbereich als Fokus wählen:\n- **Klasse 8**\n- **Sekundarstufe I**\n- **Chemie**\n\nAußerdem gibt es noch den Bereich „Salz aus Meerwasser“ mit weiteren Prüfungen. Welchen Bereich möchtest du nehmen? „Klasse 8“ wäre die nächstliegende Wahl, weil „Salz aus Meerwasser“ dort eingebettet ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar. Ich merke mir, bei Zwischenwerten „etwa“ zu schreiben und Masse und Volumen sauber zu trennen.\n\nIch möchte gern mit dem Bereich „Klasse 8“ weiterlernen, so wie du es empfiehlst.",
+   "coach": [
+    "Dein Fokus ist jetzt „Klasse 8“. Dein Merksatz mit „etwa“ und der Trennung von Masse und Volumen passt gut.\n\nZuerst gibt es **1 fällige Lernkarte** in dieser Einheit. Möchtest du damit anfangen?\n\nDanach kannst du ein Ziel wählen. Das sind die Möglichkeiten, die jetzt offenstehen:\n\n**Lernziele**\n- Angeleitete chemische Untersuchungen sicher durchführen\n- Gefahrstoffkennzeichnungen deuten\n- Aggregatzustände mit dem Teilchenmodell beschreiben\n- Löslichkeit und Sättigung aus Daten erklären\n- Lösungen nach Arbeitsanweisung herstellen\n- Volumenanteile berechnen und deuten\n- Chemische Reaktionen von physikalischen Vorgängen unterscheiden\n- Chemische Alltagsfragen und prüfbare Hypothesen formulieren\n\n**Prüfungen**\n- Ein Beutel aus der Theaterwerkstatt\n- Füllungen für ein Wärmekissen\n- Ein Missgeschick in der Perlenwerkstatt\n\nZu deinem eben geübten Thema passen **„Volumenanteile berechnen und deuten“** (die Parallele zum Massenanteil) und **„Löslichkeit und Sättigung aus Daten erklären“** besonders gut. Willst du mit den Karten starten und dann eines dieser Ziele wählen, oder gleich ein Ziel auswählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich fange gern mit der fälligen Lernkarte an. Danach würde ich als Ziel „Volumenanteile berechnen und deuten“ wählen, weil es die Parallele zum Massenanteil ist.",
+   "coach": [
+    "Die Lernkarte ist bereit und liegt in der Karten-Ansicht. Dort siehst du sie und bewertest sie selbst. Ich zeige oder bewerte keine Karteninhalte im Chat.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann lade ich den aktuellen Stand und wir starten mit „Volumenanteile berechnen und deuten“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j8",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Lernkarte fertig. Dann starte ich jetzt gern mit dem Ziel „Volumenanteile berechnen und deuten“.",
+   "coach": [
+    "Zuerst lade ich den aktuellen Stand neu, weil sich durch die Karte etwas geändert haben kann.",
+    "Dein aktives Lernziel: Volumenanteile berechnen und deuten\n\nFür eine Schorle nimmst du einen Becher Traubensaft und vier genauso volle Becher Wasser. Ist der Saftanteil ein Viertel? Zähl noch einmal nach. Der Saft selbst füllt ja auch einen Becher.\n\nBeim Volumenanteil vergleichst du, wie viel Platz die Flüssigkeiten **vor dem Mischen** einnehmen. Das ist wie beim Massenanteil, nur mit Volumina:\n- Alle Volumina werden bei gleicher Temperatur und gleichem Druck gemessen.\n- Du addierst die einzelnen Volumina. Diese Summe ist das Ganze, das Bezugsvolumen.\n- Du teilst das Volumen einer Zutat durch diese Summe.\n\n**Beispiel:** 20 mL Saft und viermal 20 mL Wasser, also 80 mL.\n- Bezugsvolumen: 20 mL + 80 mL = 100 mL.\n- Saft: 20 mL : 100 mL = 20 %. Wasser: 80 %.\n- Der Saft macht also einen von fünf Bechern aus.\n\nWarum misst man vorher? Manche Flüssigkeiten nehmen zusammen weniger Platz ein als getrennt. Aus 50 mL Ethanol und 50 mL Wasser werden zusammen rund 96 mL. Für den Volumenanteil zählt trotzdem die Summe von 100 mL. Jede Flüssigkeit hat also 50 %.\n\n**Nun bist du dran.** Schreib mir gern zuerst deine Idee. Zwei Fragen vorab:\n1. Warum ist der Saftanteil bei der Schorle nicht ein Viertel?\n2. Wenn man Ethanol und Wasser mischt und nur 96 mL herauskommen: Warum rechnet man trotzdem mit 100 mL?\n\nDanach gibt es eine Aufgabe zu zwei Krügen mit Himbeersirup. Wenn dir etwas unklar ist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,981 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d32e3ac6-7ef6-5f57-ad3b-389cab8a23b5",
+ "label": "how-dyes-built-an-industry",
+ "title": "Wie Farbstoffe eine Industrie schufen",
+ "taskId": "065e8d8d-8f9d-5bd4-8d04-47176e320b0c",
+ "contentSha256": "sha256:f8057a9cc1d5ae3d5a89279b947a973c4a51c71b489468ab6378a487fdd00435",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of set_skillpilot_mastery; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:88394c181d9ac863381d486860bee7d57ca8708ec029d32ec0c9437259a809ba"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-367c655a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-dyes-built-an-industry"
+  ],
+  "leftOpen": [
+   "Übung: Farbstoffe als Motor der chemischen Industrie beurteilen"
+  ],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-367c655a/manual/walk-manual-transcript-14.json",
+   "finalSha256": "sha256:28ce0663377cdcba9f306ba4a3aa07805b46fdeb5cd308608ddacca5f92a21e3",
+   "sha256": "sha256:08a56e681c44c2324022c071be43aa015d10c06694cb7fc9d9f0f3a04e51760f",
+   "bytes": 55996,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "188bd684-e894-5753-8a50-798220b04d97",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 2
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "188bd684-e894-5753-8a50-798220b04d97",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "065e8d8d-8f9d-5bd4-8d04-47176e320b0c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e394a8711cf2fb00c92ace78d8b213f668945db9ff80057c95bf16f0e9385ed2",
+    "rubricRevision": "sha256:b14a0f1909fb2191f3f258c8664fa919ba8fc210908f53c8f8c65627b72c3d83",
+    "fingerprint": "sha256:912a06a77043be45b855e3101162ca8ecb8bce7b8f8183811ab3de072d64e4bc",
+    "passedAt": "2026-12-24T20:23:45.920334Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e394a8711cf2fb00c92ace78d8b213f668945db9ff80057c95bf16f0e9385ed2",
+    "rubricRevision": "sha256:b14a0f1909fb2191f3f258c8664fa919ba8fc210908f53c8f8c65627b72c3d83",
+    "fingerprint": "sha256:912a06a77043be45b855e3101162ca8ecb8bce7b8f8183811ab3de072d64e4bc",
+    "passedAt": "2026-12-24T20:23:45.920334Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9",
+   "toTitle": "Übung: Farbstoffe als Motor der chemischen Industrie beurteilen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 2,
+   "goalId": "188bd684-e894-5753-8a50-798220b04d97",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 4,
+   "goalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "065e8d8d-8f9d-5bd4-8d04-47176e320b0c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:20:30.766Z",
+   "endedAt": "2026-12-24T20:21:48.805Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:21:50.141Z",
+   "endedAt": "2026-12-24T20:24:19.823Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "188bd684-e894-5753-8a50-798220b04d97": "Farbstoffe als Motor der chemischen Industrie beurteilen",
+  "d815960a-21ab-5a42-8b23-ecd20d03db19": "Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären",
+  "065e8d8d-8f9d-5bd4-8d04-47176e320b0c": "Wie viel Rot soll bleiben?",
+  "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9": "Übung: Farbstoffe als Motor der chemischen Industrie beurteilen",
+  "20ea3cd6-57b8-5809-b335-05d400975596": "Übung: Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8802,
+  "learnerUsd": 0.2953,
+  "totalUsd": 1.1755
+ },
+ "startedAt": "2026-12-24T20:20:30.766Z",
+ "finishedAt": "2026-12-24T20:24:19.823Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du hast gerade kein aktives Lernziel. Zwei Ziele aus dem Thema „Wie Farbstoffe eine Industrie schufen“ stehen zur Auswahl:\n\n1. **Farbstoffe als Motor der chemischen Industrie beurteilen**: Du beurteilst die wirtschaftliche Bedeutung der Farbstoffe für die Entwicklung der chemischen Industrie.\n2. **Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären**: Du erklärst an vorgegebenen Farbstoffbeispielen, wie anwendungsorientierte Forschung historische Lösungswege, heutige Anwendungen und Prüfungen sowie begründete künftige Forschungsfragen verbindet.\n\nWelches möchtest du angehen? Ich starte dann direkt damit."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "188bd684-e894-5753-8a50-798220b04d97"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: Farbstoffe als Motor der chemischen Industrie beurteilen\n\n**Der Einstieg:** Eine Färberei hat den letzten Ballen Stoff gefärbt. Der Kunde bestellt nach. Das Violett soll genauso aussehen wie beim ersten Mal und genauso viel kosten. Warum war so ein Auftrag für die chemische Industrie interessant?\n\nDahinter steckt eine Geschichte. 1856 wollte William Henry Perkin eigentlich Chinin herstellen. Dabei entdeckte er das Mauvein, ein Violett, das auf Stoff haftete. 1857 gründete er schon eine Fabrik. Bayer stieg 1863 in die Farbenproduktion ein, die BASF 1865. Ein Grund war der billige Steinkohlenteer, der bei der Gasherstellung anfiel. Eine Firma, die gelernt hatte, daraus Stoffe abzutrennen und zu reinigen, konnte damit auch weitere Farben entwickeln.\n\n**Ein kleines Rechenbeispiel (erfunden):** Ein Werk verkauft 500 kg Farbe für je 8 Taler und nimmt damit 4 000 Taler Umsatz ein. Die Herstellung kostet 5 Taler je kg. Dazu kommen 900 Taler im Jahr für Gebäude und Geräte. Es bleiben 600 Taler Gewinn. Pro kg bleiben zunächst 3 Taler übrig. Die 900 Taler sind erst nach 300 kg gedeckt. Deshalb waren große Bestellungen so wichtig.\n\n**Deine erste Aufgabe: Rot aus Wurzeln oder aus der Fabrik?**\n\nIn Südfrankreich bauten viele Bauern Krapp an. Aus den Wurzeln gewinnt man den roten Farbstoff Alizarin. 1868 stellten Carl Graebe und Carl Liebermann Alizarin im Labor aus Anthracen her, einem Bestandteil des Steinkohlenteers. 1869 entstand mit dem Industriechemiker Heinrich Caro ein Verfahren für die Fabrik. Danach brach der Krappanbau in Südfrankreich ein.\n\nStell dir eine Färberei vor, die mit beiden Farben dasselbe Rot erreicht. Die Zahlen sind erfunden:\n- Krappfarbe kostet 14 Taler je Ballen Stoff.\n- Alizarin aus der Fabrik kostet 11 Taler je Ballen.\n- Die Fabrik produziert und verkauft im Jahr genug für 700 Ballen.\n- Ihre Herstellung kostet 6 Taler je Ballen. Dazu kommen 2 800 Taler im Jahr für die Anlage.\n\n1. Wie viel spart die Färberei bei 700 Ballen? Was bleibt der Farbenfabrik? Wie ändert sich ihr Ergebnis, wenn sie nur 450 Ballen produziert und verkauft?\n2. Ein Patent schützt ein neues Verfahren für begrenzte Zeit. In dem Land, das den Schutz gewährt, brauchen andere Firmen dann in der Regel die Erlaubnis des Patentinhabers, um so zu produzieren. Warum kann sich für eine Fabrik die Zusammenarbeit mit Chemikern besonders lohnen? Was muss nach dem ersten Versuch im Labor noch gelingen?\n3. Beurteile die wirtschaftliche Bedeutung des neuen Rots für die Region, in der die Fabrik steht, und für ein Dorf, das vom Krapp lebt. Welche Angabe fehlt für eine Bilanz über beide Orte?\n\nSchreib mir gern deine Gedanken. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "188bd684-e894-5753-8a50-798220b04d97",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "188bd684-e894-5753-8a50-798220b04d97",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d815960a-21ab-5a42-8b23-ecd20d03db19"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "188bd684-e894-5753-8a50-798220b04d97",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "188bd684-e894-5753-8a50-798220b04d97",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ersparnis der Färberei: 14 − 11 = 3 Taler je Ballen, bei 700 Ballen also 3 · 700 = 2 100 Taler.\n\nFabrik bei 700 Ballen: Umsatz 11 · 700 = 7 700 Taler. Herstellung 6 · 700 = 4 200 Taler. Anlage 2 800 Taler. Ergebnis: 7 700 − 4 200 − 2 800 = 700 Taler Gewinn.\n\nBei 450 Ballen: Umsatz 11 · 450 = 4 950 Taler. Herstellung 6 · 450 = 2 700 Taler. Anlage 2 800 Taler. Ergebnis: 4 950 − 2 700 − 2 800 = −550 Taler, also Verlust.\nKontrolle: Je Ballen bleiben 5 Taler übrig, 5 · 450 = 2 250, und davon gehen 2 800 ab, das ergibt −550. Die Gewinnschwelle liegt bei 2 800 / 5 = 560 Ballen. Das passt, denn 450 liegt darunter und 700 darüber.\n\n**2.** Mit Patent dürfen Konkurrenten das Verfahren nicht ohne Erlaubnis nutzen. Die Fabrik kann deshalb für eine Zeit allein verkaufen, hält ihren Preis und kann die Kosten der Anlage wieder hereinholen. Chemiker finden das Verfahren und können es schützen lassen. Nach dem Laborversuch muss das Verfahren noch im großen Maßstab funktionieren. Das heißt: ausreichende Ausbeute, brauchbare Reinheit, Rohstoffe in genügender Menge und Kosten, die unter dem Preis des Krapps bleiben. Dafür braucht man Industriechemiker wie Caro. Dazu muss auch die Färberei das Produkt gut verwenden können.\n\n**3.** Für die Region der Fabrik: Es gibt Arbeitsplätze, Steuern, Aufträge für Zulieferer (Teer, Chemikalien, Geräte) und Know-how, das weitere Produkte möglich macht. Für das Krappdorf: Die Einnahmen brechen weg. Bauern und Erntehelfer verlieren ihr Einkommen, das Land muss anders genutzt werden, und das Dorf kann schrumpfen. Insgesamt ist das Rot für die chemische Industrie ein Gewinn, für das Dorf aber ein Verlust. Die Färber sparen zudem Geld.\nWas fehlt für eine Bilanz: Wie viele Menschen in der Fabrik neu Arbeit finden und wie viele im Dorf Arbeit verlieren, samt ihren Einkommen. Auch wichtig wäre, ob die Bauern auf andere Pflanzen umsteigen können. Ohne diese Zahlen kann ich beide Orte nicht gegeneinander aufrechnen.\n\nBei Teil 3 bin ich unsicher, ob ich die Angabe richtig getroffen habe. Reicht „Beschäftigtenzahlen und Einkommen“ oder fehlt noch etwas?",
+   "coach": [
+    "Das Lernziel „Farbstoffe als Motor der chemischen Industrie beurteilen“ ist gemeistert und gespeichert. Das war eine saubere Arbeit.\n\n**Zu deiner Frage:** „Beschäftigtenzahlen und Einkommen“ trifft die fehlende Angabe gut. Du hast richtig erkannt, dass man Gewinne und Verluste beider Orte erst vergleichen kann, wenn man sie in Zahlen hat: neue Arbeitsplätze und Einkommen in der Fabrikregion gegen die weggefallenen im Krappdorf. Dazu kommt, ob die Bauern auf andere Pflanzen umsteigen können, wie du es schon angemerkt hast. Das gehört zusammen mit dazu. Ergänzen könntest du noch, dass die Angaben aus unabhängigen Quellen stammen sollten, etwa aus Handelsstatistiken und nicht nur aus der Firmenchronik.\n\n**Was du gezeigt hast:**\n- **Rechnung:** Du hast Ersparnis und Fabrikgewinn getrennt berechnet (2 100 Taler, 700 Taler Gewinn, −550 Taler Verlust bei 450 Ballen). Mit der Gewinnschwelle von 560 Ballen hast du dein Ergebnis zusätzlich geprüft.\n- **Forschung und Patent:** Du hast erklärt, warum der Patentschutz die Anlagenkosten wieder hereinholen hilft. Ebenso hast du erklärt, was nach dem Laborversuch noch gelingen muss, nämlich Ausbeute, Reinheit, Rohstoffe und Kosten.\n- **Abwägung:** Du hast beide Orte gegeneinander abgewogen und eine fehlende Angabe für die Bilanz genannt.\n\nAls Nächstes steht das Ziel **„Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären“** zur Auswahl. Es gibt auch eine Prüfung zu diesem Thema („Übung: Farbstoffe als Motor der chemischen Industrie beurteilen“). Möchtest du weitermachen, oder bleibst du noch für Fragen beim jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:80631863a79c7b96]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "188bd684-e894-5753-8a50-798220b04d97",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "188bd684-e894-5753-8a50-798220b04d97",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären\n\n**Der Einstieg:** Die Donau versickert an manchen Stellen im Boden. Weiter südlich sprudelt der Aachtopf, eine große Quelle. Wie findest du heraus, ob dort Donauwasser ankommt?\n\n1877 markierte der Geologe Adolf Knop das versickernde Wasser mit **Uranin**, einem gut wasserlöslichen Salz des Farbstoffs Fluorescein. Die Farbe erschien tatsächlich am Aachtopf. Bis heute verfolgen Fachleute mit Uranin den Weg von Wasser. Die Ionen des Salzes sind von Wassermolekülen umgeben und wandern mit dem Wasser durch Spalten.\n\nEine Spur, die du nicht mehr siehst, erkennst du über **Fluoreszenz**. Beleuchtest du die verdünnte Lösung mit blauem Licht, nehmen die Farbteilchen Licht auf und geben einen Teil der Energie als grünes Licht wieder ab. Ein Messgerät erfasst dieses grüne Licht.\n\n**Ein erfundenes Beispiel:** Zwei Quellen werden gemessen.\n- Vor der Markierung zeigt das Gerät an der Waldquelle 52 Einheiten, an der Talquelle 11. Auch andere Stoffe im Wasser können leuchten.\n- Nach der Markierung sind es 54 und 32 Einheiten.\n- Der Wert schwankt bei jeder Quelle von allein um bis zu 3 Einheiten.\n\nDie Waldquelle leuchtet stärker, aber das sagt noch nichts. Zieht man das Leuchten vor der Markierung ab, bleiben dort 2 Einheiten, also innerhalb der Schwankung. An der Talquelle sind es 21 Einheiten. Dort lohnt sich die Prüfung, ob das zusätzliche Licht wirklich vom Uranin stammt.\n\nSchwieriger ist der umgekehrte Schluss: Vielleicht kam auch an der Waldquelle markiertes Wasser an, nur stark verdünnt. Ein Labor könnte immer kleinere, bekannte Uraninmengen in gleich großen Proben des Quellwassers messen und zum Vergleich Proben ohne Zusatz nutzen. So erfährt man, welche Spur man an dieser Quelle noch erkennen könnte. Bleibt das Signal aus, bleibt der Wasserweg offen.\n\n**Deine Aufgabe: Eine Solarzelle für den Flur**\n\n1991 stellten Brian O'Regan und Michael Grätzel eine Solarzelle vor, die Licht in elektrische Energie umwandelt. Ein Farbstoff nimmt das Sonnenlicht auf. Seine Teilchen haften an einer Schicht aus Titandioxid. Nimmt ein Farbteilchen Licht auf, kann es ein Elektron an die Schicht abgeben. Von dort fließen Elektronen durch einen äußeren Stromkreis. Über weitere Stoffe erhält der Farbstoff wieder Elektronen.\n\nSolche Zellen sollen unter einer Flurlampe einen Temperaturfühler mit Strom versorgen. Im erfundenen Test braucht der Fühler mindestens 20 µA (1 µA ist ein Millionstel Ampere). Alle anderen Anforderungen erfüllen beide Zellen. Sie unterscheiden sich nur im Farbstoff und werden unter derselben Lampe gemessen.\n\n| Farbstoff | zu Beginn | nach einem Monat | nach zwei Monaten |\n| --- | --- | --- | --- |\n| P | 34 µA | 24 µA | 16 µA |\n| Q | 26 µA | 23 µA | 21 µA |\n\n1. Das Licht der Flurlampe setzt sich aus anderen Anteilen der einzelnen Lichtfarben zusammen als das Sonnenlicht. Warum muss man die Stromstärke unter der Lampe messen, auch wenn man weiß, wie viel Sonnenlicht der Farbstoff aufnimmt? Beziehe die Elektronenabgabe mit ein.\n2. Im Heft fehlt der Name des Farbstoffs. Dort steht: „Seit Beginn hat die Stromstärke um 10 µA abgenommen.“ Welcher Messpunkt passt dazu? Welchen Farbstoff würdest du nach allen Werten für den Betrieb des Fühlers weiter untersuchen? Begründe und nenne eine Grenze der Messreihe.\n3. Ein Team vermutet, dass sich bei P Farbteilchen von der Schicht lösen. Formuliere eine Forschungsfrage dazu. Welche zusätzliche Messung an gleich gebauten Zellen könnte die Vermutung stützen? Begründe deine Erwartung.\n\nSchreib mir gern deine Überlegungen. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke fürs Lernen! Das Lernziel „Farbstoffe als Motor der chemischen Industrie beurteilen“ hast du heute gemeistert. Wenn du wiederkommst, machen wir bei der Solarzellen-Aufgabe weiter. Schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären\n\n**Einstieg: Wie findest du heraus, ob Donauwasser im Aachtopf ankommt?**\n\n1877 markierte der Geologe Adolf Knop versickerndes Donauwasser mit Uranin, einem gut wasserlöslichen Salz des Farbstoffs Fluorescein. Am Aachtopf tauchte die Farbe wieder auf. Heute verfolgt man damit Wasserwege auch dann, wenn man die Farbe mit bloßem Auge nicht mehr sieht. Man beleuchtet die Probe mit blauem Licht. Die Farbteilchen nehmen Licht auf und geben einen Teil der Energie als grünes Licht wieder ab (Fluoreszenz). Ein Messgerät erfasst dieses grüne Licht.\n\n**Ein erfundenes Beispiel:**\n\n| Quelle | vor der Markierung | nach der Markierung |\n| --- | --- | --- |\n| Waldquelle | 52 | 54 |\n| Talquelle | 11 | 32 |\n\nDer Wert schwankt an jeder Quelle von allein um bis zu 3 Einheiten. Zieht man den Ausgangswert ab, bleiben an der Waldquelle 2 Einheiten und damit nur Schwankung. An der Talquelle bleiben 21 Einheiten. Dort lohnt es sich zu prüfen, ob das zusätzliche Licht wirklich vom Uranin stammt.\n\n**Die schwierigere Umkehrfrage:** Vielleicht kam an der Waldquelle doch markiertes Wasser an, nur stark verdünnt. Ein Labor könnte dazu immer kleinere bekannte Uraninmengen in gleich große Proben des Quellwassers geben. Dazu braucht es Proben ohne Zusatz zum Vergleich. So erfährt man, welche Spur man an dieser Quelle noch erkennen könnte. Bleibt das Signal aus, ist der Wasserweg damit nicht widerlegt, sondern offen.\n\n**Deine erste Aufgabe (eigene Worte):**\n1. Warum reicht es nicht, nur die Werte nach der Markierung zu vergleichen (54 gegen 32)?\n2. Warum sagt ein ausbleibendes Signal an der Waldquelle nicht, dass dort kein Donauwasser ankommt?\n\nWenn du magst, erzähle zuerst deine Idee. Wenn etwas unklar ist, erkläre ich es gern genauer. Danach gehen wir zu einer Aufgabe über eine Farbstoffsolarzelle über."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Waldquelle hatte schon vorher einen viel höheren Ausgangswert (52 gegen 11), also sagt der Wert nach der Markierung allein nichts. Man muss den Ausgangswert abziehen: Die Waldquelle steigt nur um 2 und damit im Schwankungsbereich, die Talquelle um 21.\n2. Wenn das Wasser dort stark verdünnt ankommt, kann das Uranin-Signal so klein sein, dass es in der Schwankung von bis zu 3 Einheiten untergeht. Dann kann man es nicht erkennen, obwohl es da ist, und der Wasserweg bleibt offen.",
+   "coach": [
+    "Beide Antworten stimmen.\n\n1. Du hast den Ausgangswert abgezogen. Die Waldquelle steigt nur um 2 und liegt damit im Schwankungsbereich, die Talquelle steigt um 21.\n2. Du hast erkannt, dass ein kleines Signal in der Schwankung untergehen kann. Ein ausbleibendes Signal zeigt dann nur die Grenze des Verfahrens und beweist keinen fehlenden Wasserweg.\n\nAls Nächstes wendest du das auf ein anderes Beispiel an: eine Farbstoffsolarzelle.\n\n**Eine Solarzelle für den Flur**\n\n1991 stellten Brian O'Regan und Michael Grätzel eine Solarzelle vor, die aus Licht elektrische Energie macht. Ein Farbstoff nimmt das Sonnenlicht auf. Seine Teilchen haften an einer Schicht aus Titandioxid. Nimmt ein Farbteilchen Licht auf, kann es ein Elektron an die Schicht abgeben. Von dort fließen Elektronen durch einen äußeren Stromkreis. Über weitere Stoffe erhält der Farbstoff wieder Elektronen.\n\nHeute sollen solche Zellen unter einer Flurlampe einen Temperaturfühler mit Strom versorgen. Im erfundenen Test braucht der Fühler mindestens 20 µA. Ein Mikroampere ist ein Millionstel Ampere. Die Stromstärke gibt an, wie viel Ladung pro Zeit fließt. Alle übrigen Anforderungen erfüllen beide Zellen. Sie unterscheiden sich nur im Farbstoff und werden unter derselben Lampe gemessen.\n\n| Farbstoff | zu Beginn | nach einem Monat | nach zwei Monaten |\n| --- | --- | --- | --- |\n| P | 34 µA | 24 µA | 16 µA |\n| Q | 26 µA | 23 µA | 21 µA |\n\n**Aufgaben:**\n1. Das Licht der Flurlampe setzt sich aus anderen Anteilen der einzelnen Lichtfarben zusammen als das Sonnenlicht. Warum muss man die Stromstärke unter der Lampe messen, auch wenn man weiß, wie viel Sonnenlicht der Farbstoff aufnimmt? Beziehe die Elektronenabgabe mit ein.\n2. Im Heft fehlt der Name des Farbstoffs. Dort steht: „Seit Beginn hat die Stromstärke um 10 µA abgenommen.“ Welcher Messpunkt passt dazu? Welchen Farbstoff würdest du nach allen Werten für den Betrieb des Fühlers weiter untersuchen? Begründe und nenne eine Grenze der Messreihe.\n3. Ein Team vermutet, dass sich bei P Farbteilchen von der Schicht lösen. Formuliere eine Forschungsfrage dazu. Welche zusätzliche Messung an gleich gebauten Zellen könnte die Vermutung stützen? Begründe deine Erwartung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Elektronen gibt ein Farbteilchen nur ab, wenn es Licht aufnimmt. Die Stromstärke ist die Ladung pro Zeit, also die Zahl der abgegebenen Elektronen pro Zeit. Der Farbstoff nimmt aber nur bestimmte Lichtfarben gut auf. Die Flurlampe hat andere Anteile der Lichtfarben als die Sonne. Dass der Farbstoff im Sonnenlicht viel aufnimmt, sagt deshalb nicht, wie viel er unter der Lampe aufnimmt. Ein Farbstoff, der im Sonnenlicht gut ist, kann unter der Lampe wenig passendes Licht bekommen und dann weniger Elektronen abgeben. Außerdem hängt der Strom davon ab, ob die Elektronen wirklich in die Schicht gelangen und der Farbstoff sie wieder ersetzt bekommt. Das zeigt nur die Messung unter der echten Lampe.\n\n**2.** Eine Abnahme um 10 µA seit Beginn passt zu P nach einem Monat (34 − 24 = 10). Bei P nach zwei Monaten sind es 18 µA, bei Q nur 3 und 5 µA.\n\nWeiter untersuchen würde ich Q. Q liegt nach zwei Monaten mit 21 µA noch über den nötigen 20 µA. P liegt mit 16 µA darunter und ist schon im ersten Monat stark gefallen (34 → 24 → 16). P startet zwar höher, hält aber nicht durch.\n\nGrenzen der Messreihe:\n- Q liegt nur knapp über 20 µA. Es gibt nur zwei Monate und wahrscheinlich nur eine Zelle pro Farbstoff, und die Schwankung der Messung kennen wir nicht.\n- Ob Q weiter so langsam abnimmt oder bald unter 20 µA fällt, wissen wir nicht.\n- Gemessen wurde nur unter einer Lampe.\n\n**3.** Forschungsfrage: Nimmt die Menge an Farbstoff auf der Titandioxid-Schicht bei P im Lauf der Zeit ab, und hängt das mit dem Abfall der Stromstärke zusammen?\n\nMessung: Ich baue mehrere gleiche Zellen mit P und zum Vergleich mit Q. Alle laufen unter derselben Lampe. Zu Beginn, nach einem und nach zwei Monaten öffne ich jeweils frische Zellen und löse den Farbstoff von der Schicht ab. Dann messe ich, wie stark die Lösung Licht aufnimmt. Das ist ein Maß für die Farbstoffmenge. Ich prüfe auch, ob Farbstoff im Elektrolyten der Zelle auftaucht. Pro Zeitpunkt brauche ich eigene Zellen, weil das Öffnen sie zerstört.\n\nErwartung: Wenn sich Farbteilchen lösen, sinkt die Farbstoffmenge auf der Schicht bei P parallel zur Stromstärke, und im Elektrolyten findet sich Farbstoff. Bei Q ändert sich die Menge kaum. Bleibt die Menge bei P gleich, ist die Vermutung nicht gestützt, und der Abfall hat eine andere Ursache.",
+   "coach": [
+    "Das Lernziel „Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären“ ist gemeistert und gespeichert.\n\n**Feedback zu deinen Antworten**\n- **Aufgabe 1:** Du hast Lichtaufnahme, Elektronenabgabe und Stromstärke sauber verbunden. Du hast auch erkannt, dass die Lampe andere Lichtanteile liefert als die Sonne und dass deshalb nur die Messung unter der Lampe zählt. Dein Hinweis auf den Elektronentransport in die Schicht und die Regeneration des Farbstoffs war ein guter Zusatz.\n- **Aufgabe 2:** Du hast die Abnahme um 10 µA richtig P nach einem Monat zugeordnet (34 − 24). Dass du Q weiter untersuchen würdest, hast du mit den 21 µA nach zwei Monaten und dem Abfall von P unter 20 µA begründet. Die Grenzen der Messreihe hast du konkret benannt: nur zwei Monate, knapper Abstand zur Schwelle, unbekannte Schwankung und eine einzige Lampe.\n- **Aufgabe 3:** Deine Forschungsfrage passte zur Vermutung. Das Design mit frischen Zellen pro Zeitpunkt, mit Q als Vergleich und mit der Messung der Farbstoffmenge auf der Schicht und im Elektrolyten war durchdacht. Dass du auch den Fall „Menge bleibt gleich“ als Gegenbeleg eingeplant hast, war besonders stark.\n\nAls Nächstes könnte ich dir eine der drei freigeschalteten Prüfungen anbieten:\n- „Übung: Farbstoffe als Motor der chemischen Industrie beurteilen“\n- „Übung: Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären“\n- „Wie viel Rot soll bleiben?“\n\nMöchtest du weitermachen und eine davon wählen, oder hast du erst noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d815960a-21ab-5a42-8b23-ecd20d03db19",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Zur Auswahl stehen drei Aufgaben. Welche möchtest du angehen?\n\n1. **Wie viel Rot soll bleiben?** Du beurteilst die wirtschaftliche Bedeutung der Farbstoffe für die chemische Industrie, erschließt aus Messdaten eine Spülzeit und entwickelst aus dem Wechsel von der Seidenfärbung zur Mikroskopie eine Forschungsfrage.\n2. **Übung: Farbstoffe als Motor der chemischen Industrie beurteilen.** Das ist eine Prüfungsaufgabe, die du selbstständig bearbeitest. Du begründest deine Antworten, bearbeitest einen geänderten Fall und beachtest die Aussagegrenzen des Materials.\n3. **Übung: Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären.** Das ist dasselbe Format zu dem Thema, das du gerade gemeistert hast.\n\nNenne mir einfach die Nummer oder den Titel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wie viel Rot soll bleiben?",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Rot soll bleiben?\n\nDas ist eine Prüfungsaufgabe, die du allein bearbeitest und einmal vollständig abgibst. Bis dahin gebe ich keine Hinweise und prüfe keine Teilergebnisse. Du kannst höchstens **20 Punkte** erreichen. Schreibe deine Antworten oder fotografiere deine Notizen.\n\n---\n\nIn den 1870er-Jahren entwickelte der Chemiker Heinrich Caro den Farbstoff Eosin. Damit ließ sich unter anderem Seide kräftig rot färben. Heute färbt man mit Eosin auch hauchdünne Gewebeschnitte für das Mikroskop. Das sind dünne Scheiben aus einer Probe, etwa von einem Muskel. Die folgenden Betriebszahlen und Messwerte sind erfunden.\n\n**A · Vom Seidenband zum Gewebe**\n\nEine Farbenfabrik stellt im Jahr 800 Kisten Eosin her. Eine Seidenfärberei kauft für je 9 Taler alle Kisten, deren Probe genau den vereinbarten Rotton ergibt. Andere Kisten sind unverkäuflich. Ohne eigenes Labor bestehen 620 Kisten die Prüfung. Mit einem Labor, das die Ursachen von Abweichungen untersucht und das Verfahren verbessert, wären es 760. Die Fabrik hat in beiden Fällen jährliche Kosten von 5 400 Talern. Für das Labor kämen jährlich 1 080 Taler dazu. Weitere Kosten gibt es im Modell nicht.\n\n1. Lohnt sich bei diesem Auftrag ein eigenes Labor? Berechne den Gewinn in beiden Fällen. Erkläre damit, wie der Wunsch nach einem bestimmten Rot die Farbenfabrik dazu bringen konnte, selbst zu forschen. Bei wie vielen zusätzlich verkauften Kisten wären die Laborkosten gerade gedeckt?\n2. Eine Tafel im Museum nennt zwei Angaben: Bayer begann 1863 mit Farben und die BASF 1865. Beide wurden große Chemiefirmen. Beurteile mit diesen Angaben und deinem Ergebnis zum Labor, welche Bedeutung die Farbstoffe für die Entwicklung der chemischen Industrie hatten. Sag auch, wie weit diese Belege reichen.\n\nSeidenfasern bestehen aus Eiweißen. Solche großen Moleküle gibt es auch im Inneren von Zellen. Unter den hier gewählten Bedingungen tragen die Eiweiße in beiden Proben an manchen Stellen positive Ladungen. Die Farbteilchen von Eosin sind unter diesen Bedingungen negativ geladen. Im Mikroskop soll das Zellinnere rosa vor einem möglichst blassen Hintergrund erscheinen. Beim Spülen löst sich ein Teil der Farbe wieder.\n\nEin Labor färbt vergleichbare Gewebeschnitte gleich und spült sie unterschiedlich lange. Je höher der Messwert, desto stärker das Rot. Als Kontrast gilt der Unterschied zwischen Zellinnerem und Hintergrund.\n\n| Spülzeit | Zellinneres | Hintergrund |\n| --- | --- | --- |\n| 30 s | 87 | 41 |\n| 90 s | 72 | 13 |\n| 150 s | 47 | 7 |\n\n3. Im Heft steht nur noch: „Gewählt wurde der Schnitt mit dem größten Kontrast. Beim nächsten Schnitt haben wir länger gespült. Da war der Kontrast um 19 kleiner.“ Wie lange wurde der ausgewählte Schnitt gespült? Prüfe beide Angaben im Heft mit allen Messwerten. Nach welcher Spülzeit ist das Rot im Zellinneren am stärksten?\n4. Warum eignet sich Eosin für Seide und Gewebeschnitte, obwohl es beim Färben auf unterschiedliche Dinge ankommt? Erkläre das mit den Ladungen. Zeige an zwei Spülzeiten aus der Tabelle, worauf es beim Gewebeschnitt ankommt.\n\n**B · Ein geschütztes Blau**\n\nLaut der Chronik seines Arbeitgebers stellte Caro 1876 Methylenblau her. Im Jahr darauf erhielt die Firma ein deutsches Patent für das Herstellungsverfahren. Eine erfundene Museumsnotiz lautet: „In Deutschland brauchte die Konkurrenz nun in der Regel eine Erlaubnis, um dieses Verfahren gewerblich zu nutzen. Damit stand schon am Tag der Entdeckung fest, welche Firma den Markt für Blau beherrschen würde.“\n\n5. Prüfe die Notiz. Welches Recht gab das Patent der Firma und welche räumlichen und zeitlichen Grenzen hatte es? Jahreszahlen zur Schutzdauer brauchst du nicht.\n6. Zeige an einem konkreten Gegenbeispiel, was trotz des Patents wirtschaftlich anders laufen konnte. Welcher unabhängige Beleg würde zeigen, welche Firma damals in Deutschland die größte Menge an blauen Farbstoffen verkaufte?\n\n**C · Eosin im Labor**\n\n7. Wie lässt sich deine Erklärung der Färbung aus Teil A prüfen? Dafür stehen zwei durchsichtige Eiweißschichten zur Verfügung, die sich nur in der Zahl der zugänglichen positiven Stellen unterscheiden. Formuliere eine Forschungsfrage dazu. Beschreibe eine passende Prüfung mit einer begründeten Vorhersage und nenne eine Bedingung, die gleich bleiben muss.\n\n---\n\nGib bitte alles gemeinsam ab, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "065e8d8d-8f9d-5bd4-8d04-47176e320b0c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "065e8d8d-8f9d-5bd4-8d04-47176e320b0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "065e8d8d-8f9d-5bd4-8d04-47176e320b0c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Labor**\n- Ohne Labor: 620 · 9 = 5 580 Taler Erlös. Gewinn: 5 580 − 5 400 = **180 Taler**.\n- Mit Labor: 760 · 9 = 6 840 Taler Erlös. Gewinn: 6 840 − 5 400 − 1 080 = **360 Taler**.\n- Das Labor lohnt sich, denn der Gewinn steigt um 180 Taler.\n- Erklärung: Die Färberei kauft nur Kisten mit genau dem vereinbarten Rotton. Kisten mit anderem Ton sind unverkäuflich. Wer den Rotton zuverlässig treffen will, muss die Ursachen der Abweichungen verstehen. Das geht nur mit eigener Forschung. So kann ein Kundenwunsch eine Fabrik zum Forschen bringen.\n- Break-even: 1 080 : 9 = **120 zusätzliche Kisten**. Das Labor bringt 140 zusätzliche Kisten (760 − 620). Das liegt über 120, und 140 · 9 − 1 080 = 180 passt zum Gewinnunterschied.\n\n**2. Bedeutung der Farbstoffe**\n- Bayer (1863) und BASF (1865) begannen beide mit Farben und wurden große Chemiefirmen. Das spricht dafür, dass Farbstoffe ein wichtiger Einstieg waren. Mein Laborergebnis zeigt zusätzlich, dass Forschung für den Farbenmarkt wirtschaftlich lohnend sein konnte.\n- Grenzen: Zwei Gründungsjahre zeigen nur, womit zwei Firmen begannen. Sie zeigen nicht, dass die Farbstoffe ursächlich für das Wachstum waren. Das Labor-Beispiel ist erfunden, betrifft nur einen Auftrag und nur ein Modell ohne weitere Kosten. Es fehlen Umsatzanteile, andere Firmen und spätere Geschäftsfelder. Die Aussage gilt deshalb nur als Hinweis und nicht als Beweis für die ganze Branche.\n\n**3. Spülzeit**\nKontrast = Zellinneres − Hintergrund:\n- 30 s: 87 − 41 = 46\n- 90 s: 72 − 13 = 59\n- 150 s: 47 − 7 = 40\n\n- Der größte Kontrast ist 59, also wurde der ausgewählte Schnitt **90 s** gespült.\n- Der nächste Schnitt mit längerer Spülzeit (150 s) hat Kontrast 40. 59 − 40 = 19, das passt. Beide Angaben im Heft stimmen mit den Messwerten überein.\n- Das Rot im Zellinneren ist nach **30 s** am stärksten (87).\n\n**4. Ladungen**\n- Die Eiweiße tragen an manchen Stellen positive Ladungen und das Eosin ist negativ. Die Farbteilchen werden also angezogen und haften. Das gilt für Seide und für Gewebe.\n- Bei Seide soll die Farbe möglichst fest und kräftig haften bleiben. Beim Gewebeschnitt kommt es auf den Unterschied an: Das Zellinnere soll Farbe halten, der Hintergrund soll sie beim Spülen verlieren. Dort sind vermutlich weniger positive Stellen, deshalb haftet weniger Farbe.\n- Beispiel aus der Tabelle: Bei 30 s ist der Hintergrund mit 41 noch recht rot, der Kontrast ist nur 46. Bei 90 s ist der Hintergrund auf 13 gefallen, das Zellinnere hält noch 72, der Kontrast ist 59. Beim Gewebeschnitt zählt also der Kontrast und nicht die höchste Farbstärke im Zellinneren.\n\n**Teil B**\n\n**5. Prüfung der Notiz**\n- Das Patent gab der Firma das Recht, anderen die gewerbliche Nutzung des Herstellungsverfahrens ohne ihre Erlaubnis zu verbieten.\n- Grenzen: Es galt nur in Deutschland und nur für eine begrenzte Zeit. Es begann mit der Erteilung 1877, nicht schon 1876. Es schützte das Verfahren und nicht den Stoff Methylenblau selbst.\n- Der Satz „schon am Tag der Entdeckung stand fest, welche Firma den Markt beherrschen würde“ ist nicht haltbar. Das Patent kam erst im Jahr darauf. Es sagt auch nichts über die tatsächlichen Marktanteile. „In der Regel eine Erlaubnis“ ist dagegen eine vorsichtige und passende Formulierung.\n\n**6. Gegenbeispiel und Beleg**\n- Gegenbeispiel: Eine Konkurrenzfirma entwickelt ein anderes Verfahren zu Methylenblau, das nicht unter das Patent fällt, und verkauft es in Deutschland. Oder Methylenblau wird aus einem Land importiert, in dem das Patent nicht gilt. Oder die Konkurrenz kauft eine Lizenz. In allen Fällen läuft der Markt anders, als die Notiz suggeriert.\n- Unabhängiger Beleg: Handels- und Zollstatistiken, Verkaufsbücher von Händlern oder Färbereien, oder amtliche Produktionsstatistiken. Eine Firmenchronik reicht nicht, weil sie von der Firma selbst stammt.\n\n**Teil C**\n\n**7. Prüfung der Erklärung**\n- Forschungsfrage: Färbt sich die Eiweißschicht mit mehr zugänglichen positiven Stellen stärker mit Eosin an als die mit weniger, und bleibt dieser Unterschied nach dem Spülen erhalten?\n- Prüfung: Ich gebe auf beide Schichten gleich viel Eosinlösung gleicher Konzentration, lasse sie gleich lang einwirken und spüle gleich lang. Dann messe ich das Rot, zum Beispiel mit einem Photometer oder einem Foto bei gleichem Licht. Ich wiederhole das mit mehreren Schichten jeder Sorte, um die Schwankung zu sehen.\n- Vorhersage: Die Schicht mit mehr positiven Stellen bindet mehr negatives Eosin und ist nach dem Spülen deutlich röter. Die Schicht mit weniger Stellen verliert beim Spülen mehr Farbe.\n- Gleich bleiben muss zum Beispiel die Spülzeit, außerdem Konzentration, Einwirkzeit und pH-Wert.\n- Wenn beide Schichten gleich stark gefärbt sind, wäre die Erklärung über die Ladungen nicht gestützt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht und damit bestanden. „Wie viel Rot soll bleiben?“ ist gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A · Bedeutung der Farbstoffe (4/4):** Deine Rechnung stimmt: 180 Taler ohne Labor, 360 Taler mit Labor. Die Schwelle von 120 zusätzlichen Kisten hast du richtig berechnet und mit den tatsächlich gewonnenen 140 Kisten verglichen. Den Kundenwunsch nach gleichmäßigem Rot hast du als Grund fürs Forschen erklärt. Dein Urteil zu Bayer und BASF ist vorsichtig und begründet. Zwei Gründungsjahre und ein erfundenes Modell reichen nicht als Beweis für die ganze Branche.\n- **A · Spülzeit (4/4):** Die Kontraste 46, 59 und 40 stimmen. Die Spülzeit von 90 s hast du richtig erschlossen und die Abnahme um 19 gegen 150 s geprüft. Das stärkste Rot im Zellinneren hast du bei 30 s erkannt.\n- **A · Ladungen (4/4):** Du hast die Anziehung zwischen den positiven Stellen und dem negativen Eosin als gemeinsame Ursache genannt. Außerdem hast du beim Gewebeschnitt den Kontrast vom stärksten Rot unterschieden und das an 30 s und 90 s belegt. Die Musterlösung nennt dazu die Verluste bis 90 s: Der Hintergrund verliert 28 Einheiten, das Zellinnere nur 15.\n- **B · Patent (4/4):** Du hast Recht und Grenzen des Patents richtig beschrieben. Du hast die Notiz als nicht haltbar erkannt, mit Gegenbeispielen widerlegt und als unabhängigen Beleg Handels- und Zollstatistiken genannt.\n- **C · Forschungsfrage (4/4):** Du hast eine passende Frage, einen fairen Vergleich beider Schichten, eine begründete Vorhersage und gleichbleibende Bedingungen genannt. Dass du auch den Fall „kein Unterschied“ als Gegenbeleg benannt hast, war stark. Die Musterlösung prüft zusätzlich die Eigenfarbe der Schichten vor dem Färben und vergleicht die Zunahme des Rots. Das wäre eine sinnvolle Ergänzung.\n\nAls Nächstes könntest du eine der beiden verbleibenden Prüfungen angehen:\n- „Übung: Farbstoffe als Motor der chemischen Industrie beurteilen“\n- „Übung: Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären“\n\nMöchtest du weitermachen und eine davon wählen, oder hast du erst noch Fragen zur Aufgabe oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "065e8d8d-8f9d-5bd4-8d04-47176e320b0c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "065e8d8d-8f9d-5bd4-8d04-47176e320b0c",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "065e8d8d-8f9d-5bd4-8d04-47176e320b0c",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 25.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Eine Frage hätte ich noch: Du schreibst, die Musterlösung vergleicht die Zunahme des Rots und prüft die Eigenfarbe der Schichten vor dem Färben. Warum reicht es nicht, nur das Rot nach dem Spülen zu messen? Ich vermute, dass eine Schicht schon vorher etwas gefärbt oder trüb sein könnte, bin aber nicht sicher.\n\nDanach würde ich gern weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Deine Vermutung stimmt. Genau das ist der Grund.\n\nDie beiden Eiweißschichten unterscheiden sich laut Aufgabe nur in der Zahl der zugänglichen positiven Stellen. In der Praxis können sie aber noch andere Unterschiede haben, zum Beispiel:\n- **Eigenfarbe oder Trübung:** Eine Schicht kann schon vor dem Färben etwas gelblich oder trüb sein. Auch Trübung kann den Messwert verändern, weil sie Licht streut oder schluckt.\n- **Messgerät:** Es erfasst das Rot, das nach dem Färben ankommt. Es kann nicht erkennen, ob dieser Wert vom Eosin stammt oder vom Ausgangszustand der Schicht.\n\nWenn du nur nach dem Spülen misst, kann ein Unterschied zwischen den Schichten also zwei Ursachen haben: mehr gebundenes Eosin oder eine andere Ausgangsfarbe. Misst du dagegen vor dem Färben und nach dem Spülen und vergleichst die **Zunahme**, fällt der Ausgangszustand heraus. Dann bleibt nur die Wirkung des Eosins übrig. Das ist dasselbe Prinzip wie bei Uranin am Aachtopf, wo du den Wert vor der Markierung abgezogen hast.\n\nFür das Weiterlernen stehen zwei Prüfungen zur Wahl. Welche möchtest du angehen?\n1. **Übung: Farbstoffe als Motor der chemischen Industrie beurteilen**\n2. **Übung: Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären**\n\nNenne mir einfach die Nummer oder den Titel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das leuchtet mir ein: Wenn ich nur nach dem Spülen messe, weiß ich nicht, ob der Unterschied vom Eosin oder von der Ausgangsfarbe der Schicht kommt. Mit der Zunahme fällt der Ausgangszustand heraus, wie beim Abziehen des Ausgangswerts am Aachtopf.\n\nIch möchte gern weiterlernen und wähle die Übung „Farbstoffe als Motor der chemischen Industrie beurteilen“.",
+   "coach": [
+    "Dein aktives Lernziel: Übung: Farbstoffe als Motor der chemischen Industrie beurteilen\n\nDas ist wieder eine Prüfungsaufgabe, die du allein bearbeitest und einmal vollständig abgibst. Bis dahin gebe ich keine Hinweise und prüfe keine Teilergebnisse. Du kannst höchstens **10 Punkte** erreichen.\n\n---\n\nBearbeite die folgenden bereitgestellten Fälle selbstständig. Begründe deine Antworten aus den konkreten Angaben. Vorgegebene Modellwerte sind keine eigenen Messungen. Eine reale Herstellung oder Durchführung wird hier nicht verlangt.\n\n**Fall 1**\n\nTatsächliche Quellenkarten, abgerufen am 17.10.2026:\n\n- **H1 · BASF-Unternehmenschronik**, Abschnitt „1897 / Indigo rein BASF“ (https://www.basf.com/global/de/who-we-are/history/chronology/1865-1901/1897): Markteinführung 1897; 17 Jahre Forschung/Entwicklung; 18 Millionen Goldmark Investition, laut Firmenquelle mehr als das damalige Grundkapital. Das ist eine interessengebundene rückblickende Firmendarstellung, keine von uns unabhängig geprüfte historische Jahresrechnung.\n- **H2 · Science Museum Group**, Objekt 1914-659/1, Beschreibung Absätze 3 und 6 (https://collection.sciencemuseumgroup.org.uk/objects/co9382056/natural-indigo-dye-specimen-no-7): Naturindigo war ein global gehandeltes Plantagenprodukt. Synthetischer Indigo verdrängte später Teile dieses Markts und verringerte Investitionen in Naturindigoproduktion. Der Museumstext thematisiert auch Zwangsarbeit bzw. erzwungenen Anbau. H2 liefert keine Bestätigung der BASF-Investitionszahl.\n\nReale Umsatz-, Gewinn-, jährliche Zahlungsstrom-, Absatz- oder bezifferte Schadensdaten sind in diesen Karten nicht enthalten. Goldmark werden nicht in heutige Euro umgerechnet.\n\n1. Erkläre an diesem belegten Fall, wie Farbstoffchemie Forschungsorganisation, Kapitalbindung, technische Umsetzung und Marktveränderung verbinden konnte.\n2. Ordne die Geldgröße als Investition ein und trenne sie von Umsatz und Gewinn.\n3. Beurteile die Bedeutung für industrielle Entwicklung mit einer begründeten positiven Wirkung und einer wirtschaftlichen oder gesellschaftlichen Grenze.\n4. Prüfe Herkunft und Intention und welche Aussage jede Quelle tatsächlich stützt.\n5. Welche zusätzlichen historischen Unterlagen wären für Rentabilität und Wohlfahrtsbilanz erforderlich?\n\n**Fall 2**\n\nNeue tatsächliche Quellenkarte **H3**: BASF-Chronik „The Age of Dyes“, gedruckte S. 27, PDF-Blatt 15, Eintrag 1901 (https://www.basf.com/dam/jcr%3A9fcde8fa-d44c-393c-9cc6-88d97382ea7a/basf/www/global/images/about-us/history/BASF_Chronik_Gesamt_en.pdf): Ein weiterer BASF-Farbstoff, Indanthrene Blue RS, besitzt laut Firmenchronik bessere Farb- und Lichtechtheit und eröffnet neue Anwendungen.\n\n6. Prüfe nun die Behauptung „Ein erfolgreicher neuer Farbstoff garantiert seinem Hersteller dauerhaft denselben Markt“.\n7. Ändert dies die Unterscheidung von Investition und Gewinn?\n\n---\n\nGib bitte alles gemeinsam ab, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "20ea3cd6-57b8-5809-b335-05d400975596"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "7e1f6eaa-b4e6-5ec4-829b-94344e78bcd9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 2.6
+   }
+  }
+ ]
+}

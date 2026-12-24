@@ -1,0 +1,868 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1f942818-b2a4-552b-a68d-68df2dcd37ce",
+ "label": "small-smaller-nano",
+ "title": "Klein, kleiner, nano",
+ "taskId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+ "contentSha256": "sha256:d683c6aad8358183c38de8cd597989483e2b765c4e6e3148dee3769afc78ffcc",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment small-smaller-nano: 2 learner message(s) before the hand-in",
+  "feedback small-smaller-nano: 11.5 of 12 points",
+  "pause Klein, kleiner, nano: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All criteria are shown. Writing mastery now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd418e0024886dd1f9c1f184976ee5c7345c909cfec6435a7d18de24fea66d91"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-badd074d",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "small-smaller-nano"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-badd074d/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:e530872b3ab8e4f8904bbee7949bcbe08f930a1de543ec8607d4f3ea47c435bc",
+   "sha256": "sha256:0d513c153414ac968c48aa8c69a08b37074ba4c2d31ff2637c274886b0d645b2",
+   "bytes": 33403,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 7,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5e2eb826-6e60-5273-91d6-c23f6dfa33b1",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5e2eb826-6e60-5273-91d6-c23f6dfa33b1",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba08381f900eb9d4562ac83685774b5bafe9f789966b71ba6e2893a627c99e30",
+    "rubricRevision": "sha256:668c8df6310ed037715a40be0ed58dd0661ac5eaa9c6e4023f47575b6569d500",
+    "fingerprint": "sha256:540d25dc165a7425723e744c376429d775d564e475c69c9d14907d40737f1b65",
+    "passedAt": "2026-12-24T19:40:42.015835Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 0.986,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba08381f900eb9d4562ac83685774b5bafe9f789966b71ba6e2893a627c99e30",
+    "rubricRevision": "sha256:668c8df6310ed037715a40be0ed58dd0661ac5eaa9c6e4023f47575b6569d500",
+    "fingerprint": "sha256:540d25dc165a7425723e744c376429d775d564e475c69c9d14907d40737f1b65",
+    "passedAt": "2026-12-24T19:40:42.015835Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+   "toTitle": "Kern-Hülle-Modell und Atombausteine beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5e2eb826-6e60-5273-91d6-c23f6dfa33b1",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria are shown. Writing mastery now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:39:06.212Z",
+   "endedAt": "2026-12-24T19:40:07.231Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:40:07.904Z",
+   "endedAt": "2026-12-24T19:41:28.348Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5e2eb826-6e60-5273-91d6-c23f6dfa33b1": "Partikelgröße und Oberflächen-Volumen-Verhältnis deuten",
+  "73cd90f8-69d1-5426-b19d-a5a5b49a179e": "Der Filter in der Museumsvitrine",
+  "72236f2c-771e-4ab6-933a-e549ee49d15b": "Kern-Hülle-Modell und Atombausteine beschreiben",
+  "e7c363d4-e02d-4895-8750-ba62c2eb63fe": "Chemische Symbole und Formeln sicher nutzen"
+ },
+ "cost": {
+  "coachUsd": 0.6679,
+  "learnerUsd": 0.1276,
+  "totalUsd": 0.7955
+ },
+ "startedAt": "2026-12-24T19:39:06.212Z",
+ "finishedAt": "2026-12-24T19:41:28.348Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein aktives Lernziel geladen und zeige jetzt das passende Bild dazu. Danach starten wir mit dem Thema.",
+    "Dein aktives Lernziel: Partikelgröße und Oberflächen-Volumen-Verhältnis deuten\n\n**Einstieg:** Feines Eisenpulver sprüht in einer Flamme Funken, ein Eisennagel aus demselben Eisen nicht. (Solche Versuche gehören nur in den Fachraum. Stäube nie Pulver in eine Flamme, auch kein Mehl.) Woran liegt das? Hast du schon eine Idee?\n\n**Kurz erklärt:** Zerteilst du einen Würfel in lauter kleine Würfel, bleiben Masse und Gesamtvolumen gleich. Die freie Oberfläche wächst aber stark.\n\n- Ein Würfel mit 1 cm Kante hat 6 cm² Oberfläche.\n- Halbierst du ihn in allen drei Richtungen, entstehen 8 Würfel. Jeder hat ein Viertel der alten Oberfläche, zusammen sind es 8 · ¼ = 2-mal so viel.\n- Bei 1 mm Kante sind es 10³ = 1000 Würfel mit zusammen 60 cm².\n- Bei 10 nm Kante sind es 10¹⁸ Würfel mit zusammen 600 m².\n\nDie Teilchen selbst schrumpfen dabei nicht. Jedes kleine Korn enthält nur weniger davon.\n\nZur Größenordnung: 1 nm ist ein Milliardstel Meter. Ein Wassermolekül misst etwa 0,3 nm. Nanopartikel sind etwa 1 bis 100 nm groß. Ein Bakterium ist rund 1000 nm breit, ein Haar rund 70 000 nm dick.\n\nBeim Eisenpulver reagiert heißes Eisen an der Oberfläche mit Sauerstoff aus der Luft, und dabei wird Wärme frei. Kleine Körner haben viel Oberfläche im Verhältnis zum Volumen. Der Sauerstoff erreicht deshalb einen größeren Anteil des Eisens zugleich, und die Körner glühen rasch als Funken. Beim Nagel verteilt sich die Wärme im übrigen Metall.\n\n**Deine Aufgabe: „Ein Würfel im Eistee“**\n\nStell dir einen festen Zuckerwürfel ohne Löcher vor. Seine Kante ist im Modell 20 mm lang. Du zerteilst ihn ohne Verlust in Würfel mit 5 mm Kantenlänge.\n\n1. Wie viele kleine Würfel erhältst du? Berechne die Oberfläche vor dem Zerteilen und die aller getrennten Würfel zusammen. Vergleiche beide bei gleichem Gesamtvolumen.\n2. Ein Würfel mit Kante a hat das Volumen a³ und die Oberfläche 6a². Wie findest du aus dem Gesamtvolumen und der gesamten Oberfläche die Kante eines kleinen Würfels wieder? Rechne zur Probe und gib die Kante auch in Nanometern an. Vergleiche sie mit der Größe eines Wasserteilchens und mit dem Größenbereich von Nanopartikeln.\n3. Im Tee lösen sich an den erreichbaren Flächen Zuckerteilchen ab. Löst sich der Zucker wohl schneller, wenn die kleinen Würfel getrennt im Eistee liegen oder wenn sie lückenlos in der alten Form zusammengepresst bleiben? Begründe deine Vermutung. Menge und Temperatur des Tees sind gleich und du rührst gleich stark. Was geschieht dabei mit den einzelnen Zuckerteilchen?\n\nSchreib mir gern zuerst deine Idee zum Eisenpulver. Wenn du magst, beginnst du auch gleich mit der Rechnung. Wenn etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e2eb826-6e60-5273-91d6-c23f6dfa33b1"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e2eb826-6e60-5273-91d6-c23f6dfa33b1",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e2eb826-6e60-5273-91d6-c23f6dfa33b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5e2eb826-6e60-5273-91d6-c23f6dfa33b1",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e2eb826-6e60-5273-91d6-c23f6dfa33b1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zum Eisenpulver:** Ich vermute, das Pulver hat im Verhältnis zum Volumen viel mehr Oberfläche als der Nagel. Der Sauerstoff kommt deshalb an viel mehr Eisen gleichzeitig heran, und es reagiert schnell und heiß genug zum Glühen.\n\n**Aufgabe 1**\nPro Richtung passen 20 mm : 5 mm = 4 Würfel. Insgesamt sind das 4³ = 64 kleine Würfel.\n- Oberfläche vorher: 6 · (20 mm)² = 6 · 400 mm² = 2400 mm²\n- Ein kleiner Würfel: 6 · (5 mm)² = 150 mm². Alle 64 zusammen: 64 · 150 mm² = 9600 mm²\n- Probe Volumen: vorher (20 mm)³ = 8000 mm³, nachher 64 · 125 mm³ = 8000 mm³. Das stimmt.\n- Vergleich: 9600 : 2400 = 4. Bei gleichem Volumen haben die kleinen Würfel zusammen 4-mal so viel Oberfläche.\n\n**Aufgabe 2**\nBei n gleichen Würfeln gilt: V = n · a³ und O = n · 6a².\nTeile ich V durch O, kürzt sich n weg: V/O = a³/(6a²) = a/6. Also gilt a = 6 · V/O.\n- Probe: a = 6 · 8000 mm³ / 9600 mm² = 48000/9600 mm = 5 mm. Das passt.\n- In Nanometern: 5 mm = 5 · 10⁶ nm = 5 000 000 nm.\n- Ein Wasserteilchen misst etwa 0,3 nm. 5 000 000 : 0,3 ≈ 1,7 · 10⁷, der Würfel ist also rund 17 Millionen Mal größer.\n- Nanopartikel sind 1 bis 100 nm groß. Unsere Würfel liegen mit 5 000 000 nm weit darüber, selbst der obere Wert 100 nm ist noch 50 000-mal kleiner. Es sind also keine Nanopartikel.\n\n**Aufgabe 3**\nIch vermute, dass sich der Zucker schneller löst, wenn die kleinen Würfel getrennt im Tee liegen. Dann kann das Wasser an die gesamten 9600 mm² heran. Bei den zusammengepressten Würfeln ist nur die äußere Fläche von 2400 mm² erreichbar. Mehr Fläche heißt, dass sich an mehr Stellen gleichzeitig Zuckerteilchen ablösen können.\nDabei lösen sich die einzelnen Zuckerteilchen von der Oberfläche, werden von Wasserteilchen umgeben und beim Rühren im Tee verteilt. Die Zuckerteilchen selbst bleiben dabei unverändert, sie sind nur nicht mehr im festen Würfel.",
+   "coach": [
+    "All criteria are shown. Writing mastery now.",
+    "Sehr gut gemacht! Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Das hast du gezeigt:**\n- **Rechnung:** 4³ = 64 Würfel. Die Oberfläche wächst von 2400 mm² auf 9600 mm², also auf das Vierfache, bei gleichem Volumen von 8000 mm³. Die Volumenprobe hast du selbst gemacht.\n- **Herleitung:** Aus V/O = a/6 folgt a = 6·V/O. Das n kürzt sich dabei weg. Die Probe ergibt 5 mm = 5 000 000 nm. Der Vergleich mit dem Wasserteilchen (etwa 17 Millionen Mal größer) und mit dem Nanobereich stimmt. Die Würfel sind keine Nanopartikel.\n- **Erklärung:** Beim Eisenpulver und beim Zucker hast du richtig mit der erreichbaren Oberfläche argumentiert. Die Zuckerteilchen bleiben beim Lösen unverändert und verteilen sich nur im Tee.\n\nAls Nächstes steht in deinem Curriculum die Prüfung **„Der Filter in der Museumsvitrine“**. Sie verbindet Größenordnungen, Flächendaten und die Wirkung eines Filters. Möchtest du damit weitermachen, oder willst du vorher noch etwas zum Thema fragen oder vertiefen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e2eb826-6e60-5273-91d6-c23f6dfa33b1",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e2eb826-6e60-5273-91d6-c23f6dfa33b1",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "73cd90f8-69d1-5426-b19d-a5a5b49a179e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Filter in der Museumsvitrine\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Die Höchstpunktzahl beträgt 12 Punkte. Schreib deine Lösung mit Rechenweg und Begründungen.\n\n**Aufgabe**\n\nIn einer Museumsvitrine soll ein Filter ein Gas aus der Luft abfangen. Im Modell bleiben Gasteilchen außen an glatten, würfelförmigen Körnern hängen. Auf gleich viel erreichbarer Fläche haben gleich viele Gasteilchen Platz. Alle Körner bestehen aus demselben Material. Die Größen sind Beispieldaten.\n\n**A · Welche Körner passen?**\n\nEin Gasteilchen ist 0,4 nm breit. Ein Korn der Sorte P hat eine Kantenlänge von 48 nm. Ein mit bloßem Auge sichtbarer Faden im Filter ist 0,48 mm dick.\n\n1. Um welchen Faktor wächst die Länge vom Teilchen zum Korn und vom Korn zum Faden? Ordne P mit Begründung einem Größenbereich zu.\n2. Von einer alten Sorte gibt es nur noch einen Zettel. Alle Körner waren gleich groß. Ihr gemeinsames Volumen betrug 25,6 mm³. Nebeneinander in einer einzigen Schicht bedeckten sie ohne Lücken 320 mm². Wie lang war eine Kante? Zeige deinen Weg und gib das Ergebnis auch in Nanometern an.\n3. Jetzt stehen P und eine neue Sorte R mit 16 nm Kantenlänge zur Wahl. Beide Füllungen enthalten gleich viel festes Material. Bei P erreicht das Gas die ganze Oberfläche. Bei R verdeckt der Kleber drei Viertel der Oberfläche. Den Rest erreicht das Gas. Welche Füllung kann mehr Gas aufnehmen? Vergleiche die Aufnahme beider Füllungen rechnerisch. Welcher Anteil der Oberfläche von R müsste für Gleichstand frei bleiben?\n\n**B · Die rote Farbe**\n\nNeben der Vitrine steht ein Glas mit fein verteilten Goldkörnern. Sie lassen die Flüssigkeit rot erscheinen. Ein großes Stück Gold glänzt gelb.\n\nEin Besucher sagt: „Die Farbe kann von der Korngröße abhängen. Dann sind in den winzigen Körnern wohl auch die einzelnen Goldteilchen geschrumpft. Das Rot beweist, dass ein neuer Stoff entstanden ist.“\n\nPrüfe seine Erklärung. Was passiert beim Zerteilen mit der Größe der Körner, der Größe ihrer Bausteine und der Zahl der Bausteine je Korn? Begründe, was sich aus der Farbe allein schließen lässt.\n\nSchick mir deine Lösung gesammelt, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein erstes Lernziel ist gespeichert. Die Prüfung „Der Filter in der Museumsvitrine“ bleibt offen, du kannst sie später in Ruhe angehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Der Filter in der Museumsvitrine**. Das ist eine Prüfung wie ein schriftlicher Test. Du arbeitest alles allein durch und gibst es einmal komplett ab. Vorher prüfe oder bespreche ich keine Teilaufgabe und gebe keine Hinweise. Maximal erreichbar sind **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nIn einer Museumsvitrine soll ein Filter ein Gas aus der Luft abfangen. Im Modell bleiben Gasteilchen außen an glatten, würfelförmigen Körnern hängen. Auf gleich viel erreichbarer Fläche haben gleich viele Gasteilchen Platz. Alle Körner bestehen aus demselben Material. Die Größen sind Beispieldaten.\n\n**A · Welche Körner passen?**\n\n1. Ein Gasteilchen ist 0,4 nm breit. Ein Korn der Sorte P hat eine Kantenlänge von 48 nm. Ein mit bloßem Auge sichtbarer Faden im Filter ist 0,48 mm dick. Um welchen Faktor wächst die Länge vom Teilchen zum Korn und vom Korn zum Faden? Ordne P mit Begründung einem Größenbereich zu.\n\n2. Von einer alten Sorte gibt es nur noch einen Zettel. Alle Körner waren gleich groß. Ihr gemeinsames Volumen betrug 25,6 mm³. Nebeneinander in einer einzigen Schicht bedeckten sie ohne Lücken 320 mm². Wie lang war eine Kante? Zeige deinen Weg und gib das Ergebnis auch in Nanometern an.\n\n3. Jetzt stehen P und eine neue Sorte R mit 16 nm Kantenlänge zur Wahl. Beide Füllungen enthalten gleich viel festes Material. Bei P erreicht das Gas die ganze Oberfläche. Bei R verdeckt der Kleber drei Viertel der Oberfläche. Den Rest erreicht das Gas. Welche Füllung kann mehr Gas aufnehmen? Vergleiche die Aufnahme beider Füllungen rechnerisch. Welcher Anteil der Oberfläche von R müsste für Gleichstand frei bleiben?\n\n**B · Die rote Farbe**\n\nNeben der Vitrine steht ein Glas mit fein verteilten Goldkörnern. Sie lassen die Flüssigkeit rot erscheinen. Ein großes Stück Gold glänzt gelb.\n\nEin Besucher sagt: „Die Farbe kann von der Korngröße abhängen. Dann sind in den winzigen Körnern wohl auch die einzelnen Goldteilchen geschrumpft. Das Rot beweist, dass ein neuer Stoff entstanden ist.\"\n\nPrüfe seine Erklärung. Was passiert beim Zerteilen mit der Größe der Körner, der Größe ihrer Bausteine und der Zahl der Bausteine je Korn? Begründe, was sich aus der Farbe allein schließen lässt.\n\n---\n\nSchick mir deine Lösung gern in einer oder mehreren Nachrichten. Sag am Ende bitte, dass es die vollständige Abgabe ist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung**\n\n**A1**\n- Teilchen → Korn: 48 nm : 0,4 nm = 120. Die Länge wächst um den Faktor 120.\n- Korn → Faden: 0,48 mm = 480 000 nm, und 480 000 : 48 = 10 000. Die Länge wächst um den Faktor 10 000.\n- P hat 48 nm Kantenlänge und liegt damit im Nanobereich (etwa 1 bis 100 nm). Es ist viel größer als ein Gasteilchen, aber weit kleiner als alles, was man mit bloßem Auge sieht.\n\n**A2**\n- Die Kantenlänge sei a und die Zahl der Körner n.\n- Gesamtvolumen: n·a³ = 25,6 mm³.\n- Bedeckte Fläche in einer Schicht: n·a² = 320 mm².\n- Teile ich beide Gleichungen: a = 25,6 : 320 = 0,08 mm.\n- In Nanometern: 0,08 mm = 80 µm = 80 000 nm.\n- Probe: n = 320 : 0,0064 = 50 000. Dann ist 50 000 · 0,000512 mm³ = 25,6 mm³. Das stimmt.\n\n**A3**\n- Bei gleichem Materialvolumen V ist n = V/a³. Die Gesamtoberfläche ist n·6a² = 6V/a. Sie ist also umgekehrt proportional zur Kantenlänge.\n- P: 6V/48 = V/8 = 0,125 V. Das Gas erreicht alles, also 0,125 V.\n- R: Die Gesamtoberfläche ist 6V/16 = 0,375 V, also dreimal so groß wie bei P. Erreichbar ist ein Viertel: 0,25 · 0,375 V = 0,094 V.\n- 0,094 V ist kleiner als 0,125 V. **P kann mehr Gas aufnehmen.** R schafft nur 75 % von P (0,094 : 0,125 = 0,75).\n- Gleichstand: x · 0,375 V = 0,125 V, also x = 1/3. Bei R müsste etwa ein Drittel (33 %) der Oberfläche frei bleiben, statt nur einem Viertel.\n\n**B**\n- Beim Zerteilen wird die Korngröße kleiner.\n- Die Bausteine (Goldatome) bleiben gleich groß. Sie schrumpfen nicht.\n- Die Zahl der Atome je Korn nimmt ab.\n- Der Besucher liegt also in zwei Punkten falsch. Die Atome werden nicht kleiner, und das Rot beweist keinen neuen Stoff. Es ist weiterhin Gold.\n- Aus der Farbe allein lässt sich nur schließen, dass eine Eigenschaft (die Farbe) von der Korngröße abhängen kann. Das stimmt zum Besucher, wenn er es so sagt.\n- Ob ein neuer Stoff entstanden ist, zeigt die Farbe nicht. Dafür bräuchte man andere Hinweise, zum Beispiel, ob sich wieder gelbes Gold ergibt, wenn man die Körner zusammenbringt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 11,5 von 12 Punkten**, und „Der Filter in der Museumsvitrine“ ist als gemeistert gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A1 | 3 / 3 | Die Faktoren 120 und 10 000 stimmen. Die Einordnung von P als Nanopartikel ist richtig begründet. |\n| A2 | 3 / 3 | Dein Weg ist sauber. Du teilst n·a³ durch n·a² und kommst auf a = 0,08 mm = 80 000 nm. Die Probe mit n = 50 000 passt. |\n| A3 | 3 / 3 | Du rechnest über 6V/a. R hat die dreifache Oberfläche, davon ist nur ein Viertel frei. Das ergibt 0,75 der Aufnahme von P. P ist also besser, und für Gleichstand muss ein Drittel frei bleiben. |\n| B | 2,5 / 3 | Die Atome schrumpfen nicht, und die Zahl der Atome je Korn nimmt ab. Du erkennst auch, dass die Farbe keinen neuen Stoff beweist. |\n\n**Zu B:** Den halben Punkt Abzug gibt es, weil die Begründung etwas dünn ist. Der Satz „Das stimmt zum Besucher, wenn er es so sagt“ ist unklar formuliert. Entscheidend ist dieser Gedanke: Eine Eigenschaft wie die Farbe kann von der Korngröße abhängen, ohne dass sich der Stoff ändert. Deshalb beweist die Farbe allein keine Stoffumwandlung.\n\n**Zur Musterlösung:** Dein Weg in A2 ist eleganter als der Weg dort. Die Musterlösung rechnet „Volumen durch Fläche unter den Körnern“, du teilst die beiden Gleichungen. Beides ist gleichwertig. Auch bei A3 kommst du mit dem Faktor 3 und dem Viertel auf dasselbe Ergebnis.\n\nAktuell ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du Fragen zur Aufgabe oder zur Musterlösung besprechen, oder soll ich schauen, was als Nächstes möglich ist?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+      "expectedStateVersion": 11,
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73cd90f8-69d1-5426-b19d-a5a5b49a179e",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 13.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage zu B habe ich noch: Reicht es für die volle Punktzahl, wenn ich schreibe „Die Farbe kann von der Korngröße abhängen, ohne dass sich der Stoff ändert, deshalb beweist sie allein keine Stoffumwandlung“? Oder fehlt noch etwas?\n\nDanach würde ich heute gern weiterlernen. Bitte schau, was als Nächstes möglich ist.",
+   "coach": [
+    "**Zu B:** Ja, dein Satz trägt den Kern, den die Aufgabe verlangt. Du sagst darin, dass die Farbe von der Korngröße abhängen kann, ohne dass sich der Stoff ändert. Damit begründest du, warum die Farbe allein keine Stoffumwandlung beweist. Für die vollen 3 Punkte zählt noch das Detail dazu: Beim Zerteilen bleiben die Goldteilchen gleich groß, aber jedes Korn enthält weniger davon. Das hattest du schon geschrieben, und zusammen mit deinem neuen Satz wäre B vollständig.\n\n**Wie es weitergeht:** Im Moment ist kein einzelnes Lernziel direkt startbar. Du kannst dir zuerst einen Lernbereich aussuchen, in dem es weitergeht. Zur Auswahl stehen:\n\n1. **Klasse 9**\n2. **Sekundarstufe I**\n3. **Chemie** (das gesamte Fach, Gymnasium Deutschland)\n\nKlasse 9 ist der engste Bereich und enthält zum Beispiel „Alarm an der Vitrine“, „Die Duftausstellung“ und „Perlen für die Atommodelle“. Welchen Bereich möchtest du wählen? Danach schaue ich, welche Lernziele dort als Nächstes möglich sind."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das ist jetzt klar. Dann ergänze ich bei B noch, dass die Goldteilchen beim Zerteilen gleich groß bleiben und nur jedes Korn weniger davon enthält.\n\nIch möchte gern weiterlernen und wähle **Klasse 9**, weil das der engste Bereich ist und du ihn als ersten genannt hast. Welche Lernziele sind dort als Nächstes möglich?",
+   "coach": [
+    "Mit deinem Zusatz bei B ist die Antwort vollständig. Die gespeicherte Bewertung bleibt unverändert.\n\nIn **Klasse 9** kannst du jetzt mit diesen acht Lernzielen starten:\n\n1. **Chemische Symbole und Formeln sicher nutzen:** Du liest Molekülformeln als Art und Anzahl der Atome und bildest Formeln einfacher Verbindungen.\n2. **Kern-Hülle-Modell und Atombausteine beschreiben:** Du beschreibst Protonen, Neutronen und Elektronen und begründest den Atomaufbau mit Rutherfords Streuversuch.\n3. **Chemische Erkenntniswege und ihre Reichweite erklären:** Du erklärst, wie Fragestellung, Methode, Beobachtung und Deutung zusammenwirken und wo die Grenzen liegen.\n4. **Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen**\n5. **Saure, alkalische und neutrale Lösungen unterscheiden:** Du nutzt dafür die Farbskala von Indikatoren.\n6. **Alkalimetalle und ihre Verbindungen charakterisieren**\n7. **Halogene und ihre Verwendung charakterisieren**\n8. **Leitfähigkeit von Stoffen vergleichen**\n9. **Chemische Informationen aus Quellen erschließen**\n\nEin Tipp: Dein Prüfungsthema war das Teilchenmodell, die Größenordnungen und Atome. Deshalb würde **„Kern-Hülle-Modell und Atombausteine beschreiben“** gut daran anknüpfen. Ebenso passt „Chemische Symbole und Formeln sicher nutzen“ als solide Grundlage. Das ist aber nur ein Vorschlag, du kannst jedes der Ziele wählen.\n\nWelches möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7c363d4-e02d-4895-8750-ba62c2eb63fe"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Kern-Hülle-Modell und Atombausteine beschreiben**, weil du es als Anschluss an mein bisheriges Thema empfohlen hast. Können wir damit starten?",
+   "coach": [
+    "Dein aktives Lernziel: **Kern-Hülle-Modell und Atombausteine beschreiben**\n\nEs knüpft an dein Prüfungsthema an. Das Atom ist winzig, und fast alles darin ist leerer Raum. Wir gehen es über ein berühmtes Experiment an.\n\n**Die Frage zum Einstieg:** Wirfst du eine Murmel gegen Alufolie, kann sie ein Loch hineinreißen. Bei Rutherfords Streuversuch schossen winzige, positiv geladene Alphateilchen auf hauchdünne Goldfolie. Fast alle flogen praktisch geradeaus hindurch. Wenige wurden abgelenkt. Eines von vielen Tausend flog sogar zurück.\n\nWas schließt du daraus über den Aufbau eines Goldatoms? Schreib einfach deine erste Idee auf, auch wenn du dir unsicher bist. Wenn das Thema neu ist, erkläre ich es dir auch gern zuerst. Sag mir dann einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e7c363d4-e02d-4895-8750-ba62c2eb63fe"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2.2
+   }
+  }
+ ]
+}

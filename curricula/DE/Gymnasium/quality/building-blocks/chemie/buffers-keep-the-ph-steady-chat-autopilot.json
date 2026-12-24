@@ -1,0 +1,996 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "73d7591d-4eaa-59f7-bc4e-7af7c937df7c",
+ "label": "buffers-keep-the-ph-steady",
+ "title": "Puffer halten den pH-Wert",
+ "taskId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+ "contentSha256": "sha256:fc7f6607e8ef0697b38b2511d4e709901efe8206f3544f6606eb38e85eacce68",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 4: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 7: working note before get_skillpilot_coach_context: \"Ratings changed state; reload context first.\"",
+  "turn 7: working note in English before confirm_skillpilot_completion_contract: \"Guidance says to confirm the pending contract first, then reload.\"",
+  "turn 7: working note in English before set_skillpilot_active_goal: \"Set the active goal (the exam is the autopilot choice).\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:defd0e69744d153fcd9427dd2a21c22d13cec538074a8d25b8a0f0c7121f6498"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-1410eff2",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "buffers-keep-the-ph-steady"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-1410eff2/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:79a32dc58e43dc9e3f07022c0a55f6072689096d7519e0f423f4d294428351c0",
+   "sha256": "sha256:f4663833b5c0f54d37a7080341723932f66ce4390ef1d58d60947108d6bd11fd",
+   "bytes": 48915,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 32,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "25729c34-33d5-553a-a723-046113a7da47",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "25729c34-33d5-553a-a723-046113a7da47",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ce7bd9dc4f58bfebe4c0f2f88d5630932a833c4454b47f581e47cfd161423bb4",
+    "rubricRevision": "sha256:5f038ffeaa9aa11caa1dfd981fdbbd18d8def3c8417b201e699e22641d38443f",
+    "fingerprint": "sha256:dff39686a130ec9f8ae9669a17a7cb179d9b1c3f57bbbf7da52df8bd39c7f97d",
+    "passedAt": "2026-12-24T19:22:20.056915Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.952,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ce7bd9dc4f58bfebe4c0f2f88d5630932a833c4454b47f581e47cfd161423bb4",
+    "rubricRevision": "sha256:5f038ffeaa9aa11caa1dfd981fdbbd18d8def3c8417b201e699e22641d38443f",
+    "fingerprint": "sha256:dff39686a130ec9f8ae9669a17a7cb179d9b1c3f57bbbf7da52df8bd39c7f97d",
+    "passedAt": "2026-12-24T19:22:20.056915Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+   "toTitle": "pH-Werte starker und schwacher einprotoniger Säuren berechnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "25729c34-33d5-553a-a723-046113a7da47",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 10,
+   "goalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 7,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Ratings changed state; reload context first."
+  },
+  {
+   "turn": 7,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Guidance says to confirm the pending contract first, then reload."
+  },
+  {
+   "turn": 7,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_active_goal",
+   "text": "Set the active goal (the exam is the autopilot choice)."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:18:35.761Z",
+   "endedAt": "2026-12-24T19:20:11.437Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:20:12.652Z",
+   "endedAt": "2026-12-24T19:22:58.883Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "25729c34-33d5-553a-a723-046113a7da47": "Säure-Base-Puffer erklären, auswählen und bewerten",
+  "a449e874-6fec-502b-9667-6f078adc4d64": "Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen",
+  "dc30d4ab-f165-594e-acfe-633d0b939f79": "Hartes Wasser im Labor",
+  "acdfc7d7-6d6b-5a1f-837c-79449c29a305": "pH-Werte starker und schwacher einprotoniger Säuren berechnen",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie"
+ },
+ "cost": {
+  "coachUsd": 0.8198,
+  "learnerUsd": 0.375,
+  "totalUsd": 1.1948
+ },
+ "startedAt": "2026-12-24T19:18:35.761Z",
+ "finishedAt": "2026-12-24T19:22:58.883Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Säure-Base-Puffer erklären, auswählen und bewerten\n\nSchön, dass du weitermachst. Eine Frage zum Einstieg: Hast du dieses Ziel schon einmal angefangen? Falls ja, sag mir kurz, was du davon schon allein gelöst hast. Von früheren Gesprächen sehe ich nichts.\n\n**Worum es geht:** Beim Eiweißabbau entstehen Säuren. Es kämen etwa 0,06 mol Oxonium-Ionen pro Tag zusammen. In 5 L reinem Wasser ergäbe das pH 1,9. Im arteriellen Blut bleibt der pH-Wert trotzdem zwischen 7,35 und 7,45. Ein Puffer sorgt dafür: Ein Säure-Base-Paar HA/A⁻ liegt reichlich vor. A⁻ fängt Oxonium-Ionen ab, HA fängt Hydroxid-Ionen ab. Der pH-Wert hängt vom Verhältnis c(HA)/c(A⁻) ab, nämlich c(H₃O⁺) = K_S · c(HA)/c(A⁻). Als Faustregel wählst du ein Paar, dessen pK_S höchstens 1 vom Ziel-pH entfernt ist.\n\n**Deine Aufgabe: „Basenpulver für das Blut?“**\n\nEin erfundener Shop wirbt: „Stress übersäuert dein Blut. Unser Basenpulver entsäuert es.“ Solche Pulver gibt es wirklich, manche enthalten Natron (Natriumhydrogencarbonat). Du brauchst für die Übung keins und sollst auch keins probieren.\n\nEine Testlösung soll bei 25 °C kleine Säure- und Basenzugaben bei **pH 7,4** abpuffern. Drei Paare stehen zur Wahl:\n\n| Paar | pK_S |\n| --- | --- |\n| Essigsäure und Acetat | 4,75 |\n| H₂PO₄⁻ und HPO₄²⁻ | 7,21 |\n| Salzsäure und Natriumchlorid | weit unter 0 |\n\n1. Welches Paar nimmst du, und warum taugen die beiden anderen nicht? Zeig mit **zwei Gleichungen**, wie dein Paar Oxonium-Ionen und Hydroxid-Ionen abfängt.\n2. Dann ins Internet. Deine Frage lautet: *Entsäuert Basenpulver das Blut gesunder Menschen?* Such **zwei echte Quellen**. Die eine soll solche Pulver verkaufen, die andere nichts daran verdienen. Notiere für jede Quelle Internetadresse und Abrufdatum, Urheber, Absicht, die genaue Behauptung und den Beleg. Welche Quelle beantwortet deine Frage besser, und warum?\n3. In einem ebenfalls erfundenen Forum steht: „Vor der Kur hatte mein Urin pH 5,5, jetzt hat er 7,5. Also ist mein Blut entsäuert.“ Nimm an, dass die Messwerte stimmen. Was belegen sie, und was belegen sie nicht? Beurteile damit die Werbung.\n\nFang gern mit Teil 1 an. Wenn du bei etwas unsicher bist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25729c34-33d5-553a-a723-046113a7da47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25729c34-33d5-553a-a723-046113a7da47",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25729c34-33d5-553a-a723-046113a7da47",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe dieses Ziel noch nicht angefangen und noch nichts allein gelöst. Ich beginne mit Teil 1 und mache Teil 2 und 3 danach.\n\n**Teil 1**\n\nIch nehme H₂PO₄⁻/HPO₄²⁻ mit pK_S = 7,21. Das liegt nur 0,19 vom Ziel-pH 7,4 entfernt, also deutlich innerhalb der Faustregel von höchstens 1.\n\nRechnung zur Kontrolle: pH = pK_S + lg(c(A⁻)/c(HA)). Daraus folgt lg(c(HPO₄²⁻)/c(H₂PO₄⁻)) = 7,4 − 7,21 = 0,19. Das Verhältnis ist 10^0,19 ≈ 1,55. Beide Teilchen liegen also in ähnlicher Menge vor, und das ist gut für einen Puffer.\n\nGleichungen:\n- Oxonium-Ionen werden abgefangen: HPO₄²⁻ + H₃O⁺ → H₂PO₄⁻ + H₂O\n- Hydroxid-Ionen werden abgefangen: H₂PO₄⁻ + OH⁻ → HPO₄²⁻ + H₂O\n\nWarum die anderen beiden nicht taugen:\n- **Essigsäure/Acetat (pK_S 4,75):** Der Abstand zu 7,4 beträgt 2,65. Für pH 7,4 bräuchte man c(Acetat)/c(Essigsäure) = 10^2,65 ≈ 450. Von der Säure HA wäre dann fast nichts da, nur etwa 1/450. Hydroxid-Ionen würden also kaum abgefangen, und der Puffer wäre bei diesem pH sehr schnell erschöpft.\n- **Salzsäure/Natriumchlorid:** HCl ist eine starke Säure und in Wasser praktisch vollständig dissoziiert. Es gibt also keine HA-Teilchen, die OH⁻ abfangen könnten. Cl⁻ ist eine extrem schwache Base und nimmt keine H₃O⁺ auf. Das ist kein Puffer, denn es fehlt das Paar mit einem pK_S in der Nähe von 7,4.\n\nBei einer Sache bin ich unsicher. Muss ich bei Phosphat noch beachten, dass es mehrere Protolysestufen hat? Ich habe nur die zweite Stufe betrachtet, weil der pK_S dort passt.",
+   "coach": [
+    "Teil 1 ist sauber gelöst. Das Paar ist richtig gewählt, die Rechnung stimmt (10^0,19 ≈ 1,55), die beiden Gleichungen sind korrekt, und beide Ausschlüsse sind gut begründet.\n\n**Zu deiner Frage:** Ja, Phosphorsäure H₃PO₄ ist dreiprotonig. Sie hat drei Stufen mit pK_S ≈ 2,1, 7,2 und 12,3. Jede Stufe ist ein eigenes Säure-Base-Paar. Für einen Puffer brauchst du immer nur das Paar, dessen pK_S in der Nähe des Ziel-pH liegt. Bei pH 7,4 ist das H₂PO₄⁻/HPO₄²⁻. Die anderen Stufen liegen weit weg:\n\n- Bei pH 7,4 ist H₃PO₄ fast nicht vorhanden. Der Abstand zum pK_S von 2,1 beträgt etwa 5,3.\n- PO₄³⁻ ist ebenfalls fast nicht vorhanden. Der Abstand zum pK_S von 12,3 beträgt etwa 4,9.\n\nDeine Beschränkung auf die zweite Stufe war also richtig. Sie ist sogar der Grund, warum Phosphat im Körper und im Labor bei neutralem pH so gut funktioniert.\n\nAls Nächstes folgen Teil 2 und Teil 3. Lass dir Zeit mit der Recherche. Für jede Quelle brauchst du Internetadresse und Abrufdatum, Urheber, Absicht, die genaue Behauptung und den Beleg. Schick mir beide Teile, wenn du so weit bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25729c34-33d5-553a-a723-046113a7da47",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Teil 2 und 3 – meine Abgabe\n\n**Teil 2: Recherche**\n\nIch habe nach „Basenpulver Blut entsäuern Übersäuerung“ gesucht. Zwei Seiten habe ich ganz gelesen. Eine weitere Seite (sunday.de, Natron-Kapseln) konnte ich nicht öffnen und habe sie deshalb nicht verwendet.\n\n**Quelle A (verkauft solche Pulver): Basica Vital Granulat, 200 g**\n- Adresse: https://www.aponeo.de/01865110-basica-vital-pulver.html. Abgerufen am 24.12.2026.\n- Urheber: Der Shop ist APONEO, eine Online-Apotheke. Hersteller ist die Protina Pharmazeutische GmbH, Ismaning. Einen einzelnen Autor gibt es nicht.\n- Veröffentlichungsdatum: nicht angegeben. Das späteste Datum auf der Seite ist „Stand: 24.12.2026“ beim Referenzpreis.\n- Absicht: verkaufen.\n- Behauptung: Das Pulver sei „Für den Säure-Basen-Haushalt“. Es enthalte basische Mineralstoffe und Spurenelemente. Mit Sternchen steht dabei: Zink trage zu einem normalen Säure-Basen-Haushalt bei.\n- Beleg: keiner. Die Seite nennt keine Studie. Sie verweist nur auf eine EU-Verordnung für die Nährwertbezugswerte. Von „Blut entsäuern“ steht dort nichts. Das Wort „Übersäuerung“ kommt auch nicht vor.\n\n**Quelle B (verdient nichts daran): „Säure-Basen-Ausgleich durch Nahrungsergänzungsmittel – Wem nützt das?“**\n- Adresse: https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/[opaque:40d6ffc48fd771ef]. Abgerufen am 24.12.2026.\n- Urheber: Verbraucherzentrale e.V. Ein einzelner Autor ist nicht genannt. Die Seite trägt den Stand 25.11.2025.\n- Absicht: Verbraucher informieren. Die Organisation verkauft keine Pulver.\n- Behauptung: Der Blut-pH ist eng geregelt (7,35 bis 7,45). Gesunde gleichen Säurelasten durch Puffer, Nieren und Lunge aus. „Durch Lebensmittel kann kein Körper übersäuern.“ Echte Azidose gibt es bei Krankheiten wie Nierenerkrankung oder entgleistem Diabetes, und die muss ärztlich behandelt werden. Basenpulver bestehen meist aus Citraten oder Natron. Nur für Zink ist der EU-Claim zum Säure-Basen-Stoffwechsel zugelassen. Die Seite folgert: „Nur einem nützen basische Nahrungsergänzungsmittel sicher – dem Hersteller.“\n- Beleg: Sie nennt Literatur, zum Beispiel Weberschock et al. (2008), Fenton et al. (2011), Han et al. (2021) und die EU-Verordnung 432/2012. Diese Studien selbst habe ich nicht gelesen. Ich kenne sie nur aus der Liste auf der Seite.\n\n**Welche Quelle beantwortet meine Frage besser?** Quelle B. Meine Frage lautet, ob Basenpulver das Blut gesunder Menschen entsäuert. B geht direkt darauf ein und begründet es mit Blutpuffer und Regelung, also mit dem, was wir in Teil 1 besprochen haben. B nennt auch Literatur, die sich prüfen lässt. A hat ein Verkaufsinteresse und liefert keinen Beleg. Außerdem sagt A gar nichts über das Blut. Das Sternchen zu Zink ist nur ein zugelassener Claim und kein Nachweis, dass das Pulver das Blut verändert. Einschränkung: B ist selbst keine Primärstudie. Ich muss ihr bei den Studien also vertrauen.\n\n**Teil 3: Das Forum**\n\nWenn die Messwerte stimmen, belegen sie nur eines: Der Urin hat jetzt einen höheren pH-Wert (5,5 → 7,5). Die Nieren scheiden also mehr Base aus. Das passt dazu, dass Natron oder Citrat gegeben wurde. Hydrogencarbonat und Citrat sind Basen, und der Körper scheidet überschüssige Base über den Urin aus. Das zeigt, dass der Puffer- und Ausscheidungsmechanismus arbeitet.\n\nNicht belegt ist, dass das Blut vorher sauer war oder jetzt „entsäuert“ ist.\n- Der Urin-pH hängt vor allem von Ernährung und Nierenarbeit ab. Die Verbraucherzentrale schreibt das ebenfalls.\n- Der Blut-pH liegt bei Gesunden vorher wie nachher bei 7,35 bis 7,45. Er wurde im Forum gar nicht gemessen.\n- Ein niedriger Urin-pH zeigt keine Übersäuerung. Gerade ein saurer Urin heißt, dass die Niere Säure ausscheidet und das Blut stabil hält.\n- Das ist ein einzelner Fall ohne Kontrollgruppe. Man weiß nicht, was sonst noch anders war, zum Beispiel die Ernährung.\n\nMit meinem Puffermodell: Das Blut ist bei pH 7,4 gepuffert. Die Niere hält den Blut-pH konstant, indem sie die Zusätze über den Urin ausscheidet, und deshalb verschiebt sich der Urin-pH.\n\nBeurteilung der Werbung: „Stress übersäuert dein Blut“ ist für Gesunde nicht belegt. Wäre das Blut wirklich übersäuert, läge es unter 7,35, und das wäre ein medizinischer Notfall. „Das Pulver entsäuert es“ ist damit nicht belegt. Der Urin-Wert aus dem Forum stützt die Werbung nicht. Er zeigt nur, dass der Körper die Base ausscheidet.\n\nDas ist meine vollständige Abgabe für Teil 2 und Teil 3.",
+   "coach": [
+    "Das Ziel „Säure-Base-Puffer erklären, auswählen und bewerten“ ist nach meiner Einschätzung gemeistert und gespeichert. Du hast alles allein gezeigt:\n\n- **Puffer auswählen:** Du hast das Phosphat-Paar über den pK_S-Wert gewählt, die beiden anderen Paare begründet ausgeschlossen und das Abfangen mit zwei Gleichungen gezeigt. Die Mehrstufigkeit des Phosphats hast du von dir aus angesprochen.\n- **Quellen prüfen:** Du hast zwei echte Quellen mit Adresse, Abrufdatum, Urheber, Absicht, Behauptung und Beleg verglichen. Dabei hast du auch benannt, dass du die Studien selbst nicht gelesen hast. Das ist quellenkritisch sauber. Auch dass du eine Seite, die sich nicht öffnen ließ, weggelassen hast, war richtig.\n- **Forumsbeitrag beurteilen:** Du hast klar getrennt, was der Urin-pH belegt und was nicht. Dafür hast du den fehlenden Blutwert, die fehlende Kontrollgruppe und die Rolle der Niere genannt. Damit hast du die Werbung begründet beurteilt.\n\nAls Nächstes steht „Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen“ an. Dabei rechnest du den pH-Wert aus dem Verhältnis von Base und Säure. Du bilanzierst Säure- und Basenzugaben und erkennst, wann die Näherung nicht mehr gilt.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du vorher noch Fragen zum Puffer-Thema stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25729c34-33d5-553a-a723-046113a7da47",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25729c34-33d5-553a-a723-046113a7da47",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Basenpulver Natron Blut entsäuern Übersäuerung Wirkung",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Übersäuerung Basenpulver Verbraucherzentrale Blut pH-Wert Puffer",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.sunday.de/natrium-bicarbonat-kapseln.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/[opaque:40d6ffc48fd771ef]",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Basica Vital Basenpulver Hersteller Protina Säure-Basen-Haushalt Produkt",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.aponeo.de/01865110-basica-vital-pulver.html",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 55.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert. Wenn du wieder lernen möchtest, starte einfach eine neue Sitzung auf skillpilot.com mit „Lernen starten“. Bis bald und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Puffer-pH mit der Henderson-Hasselbalch-Gleichung berechnen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nWillkommen zurück! Wenn du schon an diesem Ziel gearbeitet hast: Was hast du davon bereits selbst gelöst? Die neue Aufgabe verbindet alle Teile des Ziels.\n\n**Kernidee:** Eine Pufferlösung hält ihren pH-Wert nahe bei pKₛ. Der Wert hängt nur vom Verhältnis der Stoffmengen von Base und Säure ab:\n\n\\[\n\\mathrm{pH}=\\mathrm{p}K_\\mathrm{S}+\\lg\\frac{n(\\mathrm{A^-})}{n(\\mathrm{HA})}\n\\]\n\nZugaben von Säure oder Base verrechnest du zuerst in der Stoffmengenbilanz. Bei 0,010 mol HCl in einem Puffer mit je 0,10 mol Essigsäure und Acetat (pKₛ = 4,75) gilt:\n\n- Acetat sinkt auf 0,090 mol.\n- Essigsäure steigt auf 0,110 mol.\n- pH = 4,75 + lg(0,090/0,110) = 4,66.\n\nDie Näherung gilt nur, solange beide Pufferkomponenten noch vorhanden sind. Ist eine aufgebraucht, bestimmt der Überschuss der starken Säure oder Base den pH-Wert.\n\n**Deine Aufgabe: „Ein Bad für Leder“**\n\nEine Gerberei stellt für einen Lederfarbstoff pH 4,2 ein. Das Bad fasst 100 L. Es enthält Ameisensäure HCOOH (pKₛ = 3,75) und das Formiat-Ion HCOO⁻, zusammen 5,0 mol. Rechne mit Werten für 25 °C.\n\n1. Wie viel Mol von jeder Sorte sind im Bad?\n2. Im Modell bringt das Leder nur Reste einer starken Base mit, und das Volumen bleibt gleich. Der erste Stapel gibt 0,60 mol Hydroxid-Ionen ab. Welchen pH-Wert hat das Bad danach? Welchen hätten 100 L reines Wasser mit derselben Zugabe?\n3. Der zweite Stapel kommt in ein frisches Bad und gibt 1,5 mol Hydroxid-Ionen ab. Berechne auch hier den pH-Wert.\n4. Begründe für beide Stapel, ob du die Henderson-Hasselbalch-Gleichung benutzen durftest.\n\nSchreib mir gern deinen Rechenweg. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\npH = pKₛ + lg(n(HCOO⁻)/n(HCOOH))\n4,2 = 3,75 + lg(Verhältnis), also lg(Verhältnis) = 0,45 und Verhältnis = 10^0,45 ≈ 2,82.\nn(HCOOH) + n(HCOO⁻) = 5,0 mol, also n(HCOO⁻) = 2,82 · n(HCOOH).\nn(HCOOH) = 5,0 / 3,82 ≈ 1,31 mol\nn(HCOO⁻) ≈ 3,69 mol\nProbe: 3,69 / 1,31 ≈ 2,82, die Summe ist 5,0 mol. ✓\n\n**Zu 2:**\nDie Hydroxid-Ionen reagieren vollständig mit der Säure: HCOOH + OH⁻ → HCOO⁻ + H₂O.\nn(HCOOH) = 1,31 − 0,60 = 0,71 mol\nn(HCOO⁻) = 3,69 + 0,60 = 4,29 mol\npH = 3,75 + lg(4,29/0,71) = 3,75 + lg(6,04) = 3,75 + 0,78 ≈ **4,53**\n\nReines Wasser: c(OH⁻) = 0,60 mol / 100 L = 6,0·10⁻³ mol/L\npOH = 2,22, also pH = 14 − 2,22 ≈ **11,78**\nDas Bad ändert den pH-Wert nur um etwa 0,3 Einheiten, Wasser dagegen um etwa 4,8 Einheiten.\n\n**Zu 3:**\nEs sind nur 1,31 mol HCOOH da, aber 1,5 mol OH⁻ kommen dazu. Die Säure wird also komplett verbraucht.\nÜberschuss: n(OH⁻) = 1,5 − 1,31 = 0,19 mol\nc(OH⁻) = 0,19 mol / 100 L = 1,9·10⁻³ mol/L\npOH = −lg(1,9·10⁻³) ≈ 2,72, also pH ≈ **11,28**\nDas Formiat (0,05 mol/L) ist nur eine sehr schwache Base und liefert dagegen vernachlässigbar wenig OH⁻.\n\n**Zu 4:**\n- **Stapel 1:** Ja, ich durfte die Gleichung benutzen. Nach der Zugabe sind noch beide Komponenten in nennenswerter Menge da (0,71 mol und 4,29 mol). Das Verhältnis 6,04 liegt zwischen 0,1 und 10 und damit im Pufferbereich.\n- **Stapel 2:** Nein, ich durfte sie nicht benutzen. Die Säure HCOOH ist aufgebraucht, also gibt es keinen Puffer mehr (n(HA) = 0, der Logarithmus wäre nicht definiert). Der pH-Wert wird durch das überschüssige OH⁻ bestimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gute Arbeit, alles stimmt. In meiner Einschätzung ist dieses Lernziel damit gemeistert und gespeichert.\n\n**Das hast du selbstständig gezeigt:**\n- **Teil 1:** Du hast aus pH 4,2 das Verhältnis 10^0,45 ≈ 2,82 bestimmt. Mit der Mengenbedingung ergaben sich 1,31 mol HCOOH und 3,69 mol HCOO⁻, und du hast eine Probe gemacht.\n- **Teil 2:** Du hast die Bilanz richtig aufgestellt. Die Säure wird mit 0,60 mol OH⁻ auf 0,71 mol verringert, das Formiat steigt auf 4,29 mol. Daraus folgt pH 4,53. Reines Wasser käme auf pH 11,78. Der Vergleich zeigt die Pufferwirkung deutlich.\n- **Teil 3:** Du hast erkannt, dass die Säure verbraucht ist. Aus den übrigen 0,19 mol OH⁻ folgt pH 11,28. Dass das schwach basische Formiat vernachlässigbar ist, hast du richtig begründet.\n- **Teil 4:** Du hast die Grenze der Näherung sauber begründet. Beim ersten Stapel gibt es noch beide Komponenten im Pufferbereich, beim zweiten ist die Säure erschöpft und der Logarithmus nicht mehr definiert.\n\nAls Nächstes steht eine Prüfung an: „Hartes Wasser im Labor“. Dort wählst du ein Puffersystem für eine Wasseranalyse aus, begründest die Grenze der Henderson-Hasselbalch-Gleichung und bewertest eine Werbung quellenkritisch. Außerdem ist eine Lernkarte aus dieser Einheit fällig. Die würde ich dir vorher anbieten.\n\nPasst es für dich, weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a449e874-6fec-502b-9667-6f078adc4d64",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dc30d4ab-f165-594e-acfe-633d0b939f79"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt im Kartenfenster üben. Sag mir danach Bescheid, dann geht es weiter mit der Prüfung „Hartes Wasser im Labor“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "73d7591d-4eaa-59f7-bc4e-7af7c937df7c",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Dann können wir mit der Prüfung „Hartes Wasser im Labor“ weitermachen.",
+   "coach": [
+    "Ratings changed state; reload context first.",
+    "Guidance says to confirm the pending contract first, then reload.",
+    "Set the active goal (the exam is the autopilot choice).",
+    "Dein aktives Lernziel: Hartes Wasser im Labor\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nCalcium- und Magnesium-Ionen bestimmen die Wasserhärte. Eine Umwelt-AG bestimmt im Fachraum den Calciumgehalt. Für die Rechnung gilt dieses vereinfachte Modell:\n\n- Zu 100 mL Wasser kommen ein Farbstoff und tropfenweise ein Reagenz.\n- Für jedes gebundene Ca²⁺ entstehen zwei Oxonium-Ionen.\n- Ist alles Calcium gebunden, schlägt die Farbe um.\n- Nur von pH 9,5 bis einschließlich pH 10,5 ist der Umschlag deutlich.\n- Ein Puffer stellt zu Beginn pH 10,0 ein.\n- Vernachlässige andere Wasserinhaltsstoffe und Volumenänderungen.\n- Alle Werte gelten bei 25 °C.\n\n**A · Der Puffer für die Messung**\n\nIm Schrank stehen die Stoffe für drei Paare:\n\n| Säure | korrespondierende Base | pKₛ |\n| --- | --- | --- |\n| HCO₃⁻ | CO₃²⁻ | 10,33 |\n| NH₄⁺ | NH₃ | 9,25 |\n| HPO₄²⁻ | PO₄³⁻ | 12,3 |\n\nNatriumcarbonat ist billig und geruchlos. Ammoniaklösung riecht stechend. Calciumcarbonat und Calciumphosphat lösen sich kaum. Entsteht ein Feststoff, erfasst die Messung das darin gebundene Calcium nicht. Sonst stört keines der Paare.\n\n1. Welches Paar wählst du? Begründe die Wahl auch gegenüber den beiden anderen.\n2. In der ersten Probe entsteht im Vergleich zu beiden Puffermengen sehr wenig Säure. Bleibt der pH-Wert genau bei 10,0, sinkt er leicht oder stark? Erkläre das mit einer Reaktionsgleichung und dem Verhältnis der Pufferkomponenten. Gib auch die Gleichung für die Reaktion mit etwas Kalilauge an, die Hydroxid-Ionen liefert.\n3. In jede Probe kommt eine Portion deines Puffers. Sie enthält von beiden Teilchen zusammen 4,7 mmol. Welchen pH-Wert hat eine Probe mit 1,0 mmol/L Calcium-Ionen am Ende der Messung? Und wie viel Calcium darf ein Liter Wasser höchstens enthalten, damit der Farbumschlag noch deutlich ist? Schreib deine Rechnung Schritt für Schritt auf.\n\n**B · Eine haltbar gemachte Probe**\n\nEine Probe wurde schon am See mit Salpetersäure haltbar gemacht. In 100 mL sind deshalb 5,6 mmol Oxonium-Ionen. Tarik gibt eine Portion deines Puffers dazu, aber noch kein Reagenz. Er rechnet:\n\n> „Die Oxonium-Ionen haben fast die ganze Base verbraucht. Ein winziger Rest bleibt aber immer übrig, sagen wir 0,01 mmol. Dann ist das Verhältnis rund 1:470, und der pH-Wert liegt 2,7 unter dem pKₛ-Wert. Die Gleichung gilt eben immer, man muss nur den Rest einsetzen.“\n\nPrüfe Tariks Ansatz anhand deiner eigenen pH-Rechnung. Darfst du die Stoffmengen aus der Bilanz hier und in Teil A in die Henderson-Hasselbalch-Gleichung einsetzen? Begründe jeweils.\n\n**C · Geht es ohne Puffer?**\n\nDie AG überlegt, ob sie ein neues Testset kauft. Sie findet zwei Texte, beide sind erfunden.\n\n> **Onlineshop, der das Set verkauft:** „Nie wieder Puffer! Ein paar Tropfen Natronlauge bringen die Probe auf pH 10, das genügt. So gelangt weniger Chemie ins Abwasser. Und das Set misst genauso genau wie mit Puffer: Bei destilliertem Wasser zeigte es in zehn von zehn Messungen richtig 0,0 mmol/L Calcium an.“\n\n> **Labor einer Hochschule, das keine Testsets verkauft:** „Wir haben Calciumchlorid eingewogen und zwei Lösungen mit 1,7 und 3,0 mmol/L Calcium hergestellt. Jede haben wir zehnmal gemessen. Mit Puffer fanden wir beide Gehalte wieder. Ohne Puffer, mit Natronlauge auf pH 10 gebracht, sahen wir nie einen deutlichen Farbumschlag.“\n\nDie Messwerte beider Texte stimmen.\n\n1. Erkläre chemisch, warum die Ergebnisse zusammenpassen.\n2. Beurteile, ob der Shop sein „genauso genau“ belegt. Vergleiche dabei auch Urheber und Absicht der beiden Quellen.\n\n---\n\nDu kannst schriftlich antworten. Wenn du alles bearbeitet hast, schick mir deine vollständige Abgabe in einer Nachricht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dc30d4ab-f165-594e-acfe-633d0b939f79"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dc30d4ab-f165-594e-acfe-633d0b939f79"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Der Puffer für die Messung**\n\n**A1:** Ich wähle **NH₄⁺/NH₃** (pKₛ = 9,25).\n- Für pH 10,0 brauche ich ein Verhältnis n(Base)/n(Säure) = 10^(10,0 − 9,25) = 10^0,75 ≈ 5,6. Das liegt im Pufferbereich (0,1 bis 10), und der Puffer kann bei der Messung sowohl Säure als auch Base abfangen.\n- **Carbonat** (pKₛ 10,33) passt mit pKₛ rechnerisch am besten (Verhältnis 0,47). Aber es fällt CaCO₃ aus, und dieses Calcium erfasst die Messung nicht. Dass Natriumcarbonat billig und geruchlos ist, hilft dann nicht.\n- **Phosphat** (pKₛ 12,3) liegt 2,3 Einheiten über pH 10. Das Verhältnis wäre nur etwa 0,005, also fast keine Base, und die Pufferwirkung wäre schlecht. Außerdem fällt Calciumphosphat aus.\n- Ammoniak riecht stechend, aber das ist hier der geringste Nachteil. Man arbeitet im Abzug oder Fachraum.\n\n**A2:** Der pH-Wert sinkt nur **leicht**.\n- Gleichung: NH₃ + H₃O⁺ → NH₄⁺ + H₂O\n- Es entsteht sehr wenig Säure im Vergleich zu den Puffermengen. n(NH₃) sinkt etwas, n(NH₄⁺) steigt etwas, das Verhältnis ändert sich kaum. Der pH-Wert hängt über den Logarithmus nur vom Verhältnis ab, daher ändert er sich nur geringfügig. Ganz genau 10,0 bleibt er nicht.\n- Mit Kalilauge: NH₄⁺ + OH⁻ → NH₃ + H₂O\n\n**A3:**\nVerhältnis 5,62 und n(NH₃) + n(NH₄⁺) = 4,7 mmol:\n- n(NH₄⁺) = 4,7/6,62 ≈ 0,71 mmol\n- n(NH₃) ≈ 3,99 mmol\n\n*Probe mit 1,0 mmol/L Ca²⁺:*\n- 100 mL enthalten 0,10 mmol Ca²⁺ und bilden 0,20 mmol H₃O⁺.\n- NH₃: 3,99 − 0,20 = 3,79 mmol\n- NH₄⁺: 0,71 + 0,20 = 0,91 mmol\n- pH = 9,25 + lg(3,79/0,91) = 9,25 + lg 4,17 = 9,25 + 0,62 ≈ **9,87**\n\n*Maximaler Calciumgehalt:*\nDer pH-Wert darf am Ende höchstens auf 9,5 sinken. Dann ist das Verhältnis 10^0,25 = 1,78. Mit x = gebildete H₃O⁺ in mmol gilt:\n- (3,99 − x)/(0,71 + x) = 1,78\n- 3,99 − x = 1,264 + 1,78x\n- x ≈ 0,98 mmol\n- n(Ca²⁺) = x/2 ≈ 0,49 mmol in 100 mL\n\nProbe: NH₃ 3,01 mmol, NH₄⁺ 1,69 mmol, Verhältnis 1,78 ✓.\nDas sind **ca. 4,9 mmol/L Calcium pro Liter** (n(Ca²⁺) = 0,49 mmol in 0,1 L). Darüber ist der Umschlag nicht mehr deutlich.\n\n---\n\n**Teil B: Haltbar gemachte Probe**\n\nMeine Bilanz: 5,6 mmol H₃O⁺ treffen auf 3,99 mmol NH₃. Die Base wird **vollständig verbraucht**.\n- NH₃ + H₃O⁺ → NH₄⁺ + H₂O\n- Überschuss: 5,6 − 3,99 = 1,61 mmol H₃O⁺\n- c(H₃O⁺) = 1,61 mmol/0,1 L = 0,0161 mol/L, also pH = −lg(0,0161) ≈ **1,8**\n- NH₄⁺ (pKₛ 9,25) ist eine sehr schwache Säure und trägt dazu praktisch nichts bei.\n\n**Tariks Ansatz ist falsch.**\n- Die Gleichung beschreibt zwar ein Gleichgewicht, das immer gilt. Aber den Rest kann man nicht frei „sagen“, er ergibt sich aus dem pH-Wert. Bei pH 1,8 wäre das Verhältnis 10^(1,8 − 9,25) ≈ 3·10⁻⁸ und nicht 1:470.\n- Tarik würde pH ≈ 9,25 − 2,67 = 6,6 erhalten. Das ist unmöglich, denn 16 mmol/L starke Säure im Überschuss geben pH 1,8.\n- Bei aufgebrauchter Base bestimmt die überschüssige starke Säure den pH-Wert. Eine Pufferrechnung ist dort nicht erlaubt.\n\n**In Teil A durfte ich die Bilanzmengen einsetzen.** Beide Komponenten sind am Ende noch in größerer Menge vorhanden (Verhältnis 4,2 bzw. 1,8, im Bereich 0,1 bis 10). Die Reaktion mit H₃O⁺ läuft praktisch vollständig ab, und die Gleichgewichtsmengen von H₃O⁺ (10⁻¹⁰ mol/L) sind vernachlässigbar. Deshalb sind die Stoffmengen aus der Bilanz gute Näherungen für das Verhältnis.\n\n---\n\n**Teil C: Geht es ohne Puffer?**\n\n**C1:** Ohne Puffer steht bei pH 10 nur wenig OH⁻ zur Verfügung: c(OH⁻) = 10⁻⁴ mol/L, also 0,01 mmol in 100 mL.\n- Bei 1,7 mmol/L Ca²⁺ entstehen 0,17 mmol Ca²⁺ und damit 0,34 mmol H₃O⁺.\n- Das OH⁻ ist sofort aufgebraucht. Der Überschuss von etwa 0,33 mmol H₃O⁺ in 0,1 L gibt etwa pH 2,5. Das liegt weit unter 9,5, daher ist kein deutlicher Umschlag sichtbar. Bei 3,0 mmol/L ist es noch extremer.\n- Bei destilliertem Wasser ist kein Calcium da, es entsteht keine Säure, und der pH-Wert bleibt bei 10. „0,0 mmol/L“ wird dann richtig angezeigt. Beide Ergebnisse passen also zusammen: Ohne Puffer klappt nur der Fall ohne Calcium.\n\n**C2:** Der Shop belegt „genauso genau“ **nicht**.\n- Die Messung an destilliertem Wasser prüft nur den Nullwert. Ein defektes Set würde dort auch 0,0 anzeigen. Es fehlen Proben mit bekanntem Calciumgehalt und ein Vergleich mit Puffer.\n- Der Shop verkauft das Set, hat also ein wirtschaftliches Interesse. Die Absicht ist Werbung, mit Übertreibung („Nie wieder“) und einem Nebenargument („weniger Chemie“), das nichts über die Genauigkeit sagt. NaOH ist auch Chemie.\n- Das Hochschullabor verkauft nichts und hat keinen erkennbaren Vorteil von einem der Ergebnisse. Es wägt CaCl₂ ein (bekannte Gehalte), prüft zwei Konzentrationen, wiederholt zehnmal und vergleicht mit und ohne Puffer. Das ist ein aussagekräftiger Test. Einschränkung: Es sind nur zwei Konzentrationen, und die Methode sollte unabhängig wiederholt werden.\n- Die Hochschule ist deutlich glaubwürdiger. Der Shop liefert nur eine Teilwahrheit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Du hast die Prüfung bestanden.** Dieses Lernziel ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A1 (4/4):** Du hast NH₄⁺/NH₃ gewählt, weil pKₛ = 9,25 nur 0,75 unter pH 10 liegt. Carbonat hast du ausgeschlossen, weil CaCO₃ ausfällt und das Calcium der Messung entzieht. Phosphat hast du ausgeschlossen, weil der pKₛ zu weit weg liegt und auch hier Calcium ausfällt. Dass der Geruch nur eine Nebensache ist, hast du richtig eingeordnet.\n- **A2 (4/4):** Der pH-Wert sinkt nur leicht, denn das Verhältnis NH₄⁺/NH₃ ändert sich kaum. Die Gleichung mit H₃O⁺ und die mit Kalilauge (NH₄⁺ + OH⁻ → NH₃ + H₂O) waren beide richtig.\n- **A3 (4/4):** Du hast 0,71 mmol NH₄⁺ und 3,99 mmol NH₃ berechnet. Für die Probe mit 1,0 mmol/L Ca²⁺ ergibt sich pH 9,87. Für die Obergrenze bei pH 9,5 hast du beide Stoffmengen gleichzeitig verschoben und kamen auf höchstens 4,9 mmol/L Calcium. Deine Probe mit 1,78 war sauber.\n- **B (4/4):** Du hast gezeigt, dass die Base vollständig verbraucht ist. Der Überschuss von 1,61 mmol H₃O⁺ ergibt pH 1,8. Tariks „Rest“ ist willkürlich, denn er ergibt sich aus dem pH-Wert und beträgt nur etwa 10⁻⁸. Für Teil A hast du richtig begründet, dass beide Puffermengen weit über den freien H₃O⁺- und OH⁻-Mengen liegen.\n- **C (4/4):** Ohne Puffer sind bei pH 10 nur 0,01 mmol OH⁻ in 100 mL vorhanden, und die Säure aus der Calciumbindung senkt den pH-Wert weit unter 9,5. Bei destilliertem Wasser entsteht keine Säure, deshalb passen beide Texte zusammen. Der Shop belegt „genauso genau“ nicht. Beim Vergleich der Quellen hast du Urheber, Absicht und Testdesign sauber unterschieden und auch die Einschränkung der Hochschule genannt.\n\nEin winziger Hinweis zur Genauigkeit: Bei A3 stimmt deine Zeile „ca. 4,9 mmol/L pro Liter“ in der Einheit. Das „pro Liter“ ist nur doppelt gesagt.\n\nDamit hast du alle drei Ziele dieser Einheit „Puffer halten den pH-Wert“ gemeistert. Als Nächstes könntest du in „pH-Werte berechnen und halten“ weitermachen oder direkt eine weitere Prüfung angehen, zum Beispiel „Aus dem Kosmetikregal“. Möchtest du weitermachen, oder bleibst du lieber noch bei dieser Prüfung, um Fragen zu klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dc30d4ab-f165-594e-acfe-633d0b939f79"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+      "expectedStateVersion": 12,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc30d4ab-f165-594e-acfe-633d0b939f79",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 37.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Bei A3 habe ich bei 1,0 mmol/L Calcium pH 9,87 berechnet und für die Obergrenze pH 9,5 als Grenze genommen. Passt es, dass ich dort die untere Grenze des Umschlagbereichs als Maximum angesetzt habe, weil der pH-Wert beim Binden von Calcium immer nur sinkt?\n\nDanach möchte ich heute gern weiterlernen. Ich würde gern mit dem nächsten Thema anfangen, also „pH-Werte berechnen und halten“.",
+   "coach": [
+    "Ja, das passt. Deine Überlegung ist richtig.\n\n- **Die Richtung stimmt.** Pro gebundenem Ca²⁺ entstehen zwei H₃O⁺. Die Säure wird vom Puffer abgefangen: NH₃ sinkt, NH₄⁺ steigt, also sinkt das Verhältnis und damit der pH-Wert. Er geht beim Binden nur nach unten.\n- **Die Grenze stimmt.** Der Umschlag ist nur von pH 9,5 bis 10,5 deutlich. Der Puffer startet bei 10,0, also innerhalb dieses Bereichs. Die obere Grenze 10,5 wird nie erreicht. Entscheidend ist deshalb die untere Grenze 9,5. Das ist der Endwert, bei dem der Umschlag noch deutlich ist.\n- **Zur Schreibweise:** Du kannst dazusagen, dass bei genau pH 9,5 der Umschlag noch zählt. Die Aufgabe sagt „bis einschließlich“ für 10,5, die untere Grenze gehört ebenfalls zum Bereich. Deshalb ist der Wert 4,9 mmol/L ein Höchstwert.\n\nJetzt gehe ich mit dir zu „pH-Werte berechnen und halten“.",
+    "Der Abschnitt „pH-Werte berechnen und halten“ ist jetzt geöffnet. Du hast hier schon 3 von 11 Lernzielen mit eigenem Nachweis und 1 von 4 Pflichtprüfungen bestanden. Zur Auswahl stehen:\n\n**Lernziele für deinen Fokus**\n- pH-Werte starker und schwacher einprotoniger Säuren berechnen\n- Charakteristische pH-Werte von Titrationskurven berechnen\n- Titrationskurven datengestützt deuten\n- Halbtitration zur pK-Bestimmung nutzen\n\n**Unterstützung**\n- Konzentrationen durch Säure-Base-Titration bestimmen\n\n**Prüfungen, die du direkt versuchen kannst**\n- Aus dem Kosmetikregal\n- Ein Wasserfleck im Protokoll\n- Nachts in der Molkerei\n\nDie Reihenfolge der Lernziele geht von den Grundlagen zu den Anwendungen. Ich würde dir deshalb **„pH-Werte starker und schwacher einprotoniger Säuren berechnen“** als Einstieg empfehlen. Für die Titrationsthemen brauchst du diese Berechnungen. Welche Option möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Abschnitt wählen: pH-Werte berechnen und halten",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "chooseCompletionRoute",
+       "guidance": "unavailable",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "pH-Werte starker und schwacher einprotoniger Säuren berechnen\n\nDas nehme ich, so wie du es empfiehlst. Die Grundlagen brauche ich ja auch für die Titrationskurven. Ich bin gespannt auf die erste Aufgabe.",
+   "coach": [
+    "Dein aktives Lernziel: pH-Werte starker und schwacher einprotoniger Säuren berechnen\n\nLos geht's mit einer Denkfrage zum Einstieg:\n\nKüchenessig hat pH 2,4. Du füllst 10 mL davon mit destilliertem Wasser auf 1 L auf. Bei Salzsäure mit demselben pH-Wert würde der pH-Wert dabei um 2 steigen. Beim Essig steigt er nur um etwa 1. **Was denkst du, woran das liegt?** Schreib gern deine erste Idee auf, auch wenn du dir nicht sicher bist. Wenn das Thema neu ist, erkläre ich es dir gern direkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Zum Lernfokus hinzufügen: pH-Werte starker und schwacher einprotoniger Säuren berechnen",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.5
+   }
+  }
+ ]
+}

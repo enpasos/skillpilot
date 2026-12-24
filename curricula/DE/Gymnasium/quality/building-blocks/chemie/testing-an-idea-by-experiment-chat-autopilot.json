@@ -1,0 +1,855 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c15acef4-9008-5ec2-a166-c035570200b7",
+ "label": "testing-an-idea-by-experiment",
+ "title": "Eine Vermutung im Versuch prüfen",
+ "taskId": "d8910372-fa6d-5e0f-b0c6-debc41f01355",
+ "contentSha256": "sha256:473733b6540916b2af2106a2609255c65278ab4796c46995752ed05a33b7f1d3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5a363560820876a09e52f1863d933bde0a0a0054bbee0cd74c3cb4fb1a0668d0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-5befef4f",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "testing-an-idea-by-experiment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-5befef4f/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:15ecdc3aa65ca94f958cd693987da02b58b8f4af7fed19936b95e2d9b8a38eeb",
+   "sha256": "sha256:d983c03db221b4f3a2822415e91027bd71d894b42eb6921bb14aa05d8aa8170f",
+   "bytes": 43576,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 6,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "75e2eff1-f871-5461-9e3f-26d0b333ce2f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "75e2eff1-f871-5461-9e3f-26d0b333ce2f",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d8910372-fa6d-5e0f-b0c6-debc41f01355",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c2e90695576674647fb9fee957d5dc51c6cfa1fbc3b4eed1f3ad698e14a4adaa",
+    "rubricRevision": "sha256:a3b192133c6c48a14c566ca34bff147f9ac3b3a3c209964c287d6044e5521bc0",
+    "fingerprint": "sha256:6063912d34c2ede612f97fcedeea22e10710130f3de229fd2ab7b6e477f56b2f",
+    "passedAt": "2026-12-24T19:46:45.061724Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c2e90695576674647fb9fee957d5dc51c6cfa1fbc3b4eed1f3ad698e14a4adaa",
+    "rubricRevision": "sha256:a3b192133c6c48a14c566ca34bff147f9ac3b3a3c209964c287d6044e5521bc0",
+    "fingerprint": "sha256:6063912d34c2ede612f97fcedeea22e10710130f3de229fd2ab7b6e477f56b2f",
+    "passedAt": "2026-12-24T19:46:45.061724Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+   "toTitle": "Ein Löffel fürs Rezept",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "75e2eff1-f871-5461-9e3f-26d0b333ce2f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "d8910372-fa6d-5e0f-b0c6-debc41f01355",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:44:21.906Z",
+   "endedAt": "2026-12-24T19:44:47.489Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:44:48.194Z",
+   "endedAt": "2026-12-24T19:47:23.187Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "75e2eff1-f871-5461-9e3f-26d0b333ce2f": "Chemische Alltagsfragen und prüfbare Hypothesen formulieren",
+  "42391b16-bbae-5c77-84e1-d488e714167b": "Chemische Untersuchungen selbst planen und durchführen",
+  "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6": "Chemische Daten auswerten und auf Hypothesen beziehen",
+  "d8910372-fa6d-5e0f-b0c6-debc41f01355": "Flecken auf dem Pausenbrotpapier",
+  "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469": "Ein Löffel fürs Rezept",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.6912,
+  "learnerUsd": 0.2869,
+  "totalUsd": 0.9781
+ },
+ "startedAt": "2026-12-24T19:44:21.906Z",
+ "finishedAt": "2026-12-24T19:47:23.187Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Alltagsfragen und prüfbare Hypothesen formulieren\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Du lässt eine Brausetablette ins Wasser fallen. Jemand sagt: „Mit warmem Wasser geht das besser.“ Was heißt „besser“? Mehr Bläschen oder ein früher verschwundenes letztes Stück? Eine gute Untersuchungsfrage legt fest, was du genau beobachtest. Eine gute Hypothese ist begründet und prüfbar. Du solltest auch wissen, welcher Befund für sie spräche und welcher dagegen.\n\n**Deine Aufgabe: „Ein Spritzer Zitrone“**\n\nEin Tropfen Zitronensaft fällt auf die Schnittfläche eines Rotkohlblatts. An dieser Stelle wird es rötlich. In einem Glas hast du violetten Rotkohlsaft.\n\n1. Welche Frage zur Farbe im Glas könntest du mit Zitronensaft untersuchen? Formuliere dazu eine Hypothese und begründe sie mit der Beobachtung am Blatt.\n2. Wie könnte dir ein zweites Glas mit Rotkohlsaft und einem Schuss Wasser helfen? Nenne je ein Ergebnis, das für und eines, das gegen deine Hypothese spräche.\n\nSchreib einfach deine ersten Gedanken auf. Wenn du unsicher bist, sag Bescheid. Dann erkläre ich dir zuerst an einem Beispiel, wie man aus einer Alltagsbeobachtung eine prüfbare Hypothese macht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75e2eff1-f871-5461-9e3f-26d0b333ce2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "75e2eff1-f871-5461-9e3f-26d0b333ce2f",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75e2eff1-f871-5461-9e3f-26d0b333ce2f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Frage: Verändert Zitronensaft die Farbe von violettem Rotkohlsaft im Glas, und zwar zu Rot? \nHypothese: Wenn ich Zitronensaft zum Rotkohlsaft gebe, wird der Saft rötlich. Begründung: Am Blatt wurde die Stelle mit dem Zitronensaft rötlich, und der Farbstoff im Blatt ist wahrscheinlich derselbe wie im Saft. Deshalb sollte der Zitronensaft ihn im Glas genauso verändern.\n\n2. Das zweite Glas ist mein Vergleich. Ich gebe nur einen Schuss Wasser dazu, in derselben Menge wie der Zitronensaft. So sehe ich, ob die Farbe nur durch das Verdünnen heller oder anders wird und nicht wegen der Zitrone.\nFür die Hypothese spräche: Im Glas mit Zitronensaft wird der Saft rötlich, im Glas mit Wasser bleibt er violett (höchstens etwas heller).\nGegen die Hypothese spräche: Beide Gläser bleiben violett, oder beide werden gleich rötlich. Dann hätte nicht der Zitronensaft die Farbe verändert.",
+   "coach": [
+    "Das Lernziel „Chemische Alltagsfragen und prüfbare Hypothesen formulieren“ gilt als gemeistert und ist gespeichert. Gut gemacht!\n\nDas hast du richtig gemacht:\n- **Frage:** Deine Frage zielt auf eine Farbänderung, die man sehen kann: violett zu rötlich.\n- **Hypothese:** Du hast sie mit der Beobachtung am Blatt begründet. Dein Argument, dass es im Blatt und im Saft derselbe Farbstoff ist, macht sie nachvollziehbar.\n- **Vergleichsglas:** Du hast die Wassermenge genauso groß gewählt wie die Menge Zitronensaft. So siehst du, ob die Farbe nur durch Verdünnen anders wird.\n- **Befunde:** Du hast sowohl einen Befund genannt, der für die Hypothese spricht, als auch zwei, die dagegen sprechen. Das zeigt, dass du die Hypothese wirklich prüfbar gemacht hast.\n\nAls Nächstes steht das Ziel „Chemische Untersuchungen selbst planen und durchführen“ an. Dabei planst du einen fairen Vergleich, führst ihn selbst durch und protokollierst ihn.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "75e2eff1-f871-5461-9e3f-26d0b333ce2f",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "75e2eff1-f871-5461-9e3f-26d0b333ce2f",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Lernrunde! Dein Fortschritt ist gespeichert. Wenn du weitermachen willst, startest du auf skillpilot.com einfach eine neue Lernsitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Untersuchungen selbst planen und durchführen\n\nDu hast es eilig. Verschwindet eine Brausetablette in warmem Wasser schneller? Wie prüfst du das fair?\n\n**Beispiel:** Du änderst nur die Starttemperatur. Das ist deine *Einflussgröße*. Als Vergleichsbedingung dient Wasser mit 20 °C, verglichen mit 10 °C und 40 °C. Alles andere bleibt gleich: gleiche offene Gläser, je 200 mL Wasser, Vitaminbrausetabletten derselben Sorte (keine Arzneimittel), und es wird nirgends gerührt. Die *Messgröße* ist die Zeit, bis kein festes Stück mehr zu sehen ist. Du startest die Stoppuhr, sobald die Tablette das Wasser berührt. Pro Temperatur machst du drei Durchgänge mit frischem Wasser und neuer Tablette. Ein Rohprotokoll-Eintrag sieht so aus: „20 °C, 200 mL, nicht gerührt. Bläschen steigen auf, die Tablette wird kleiner. Nach 80 s sehe ich kein Stück mehr.“\n\n**Deine Aufgabe: Wie schnell kreist der Löffel?**\n\nDu vermutest, dass die letzten Salzkörner bei schnellem Rühren früher verschwinden als bei langsamem. Du hast feines Kochsalz ohne Zusätze, Wasser bei Zimmertemperatur, ein durchsichtiges Trinkglas, einen Messbecher, einen Teelöffel und eine Stoppuhr.\n\n1. Plane einen fairen Vergleich mit Wiederholungen. Wie machst du „schnell“ und „langsam“ so genau, dass jemand nach deinem Plan rühren kann? Lege auch fest, wann du die Uhr startest und stoppst.\n2. Führe den Versuch selbst durch. Stelle das Glas sicher hin und rühre vorsichtig, ohne zu spritzen. Koste nichts. Gieße das Salzwasser danach in den Ausguss und spüle alles.\n3. Gib dein eigenes Rohprotokoll ab, mit Mengen, Ablauf, Beobachtungen und Einzelzeiten.\n4. Was sagen die Zeiten über deine Vermutung?\n\nFalls du das letzte Korn nicht erkennen kannst, vermerke das statt einer Zeit. Fehlen dir Zeiten für den Vergleich, nutze für die Auswertung diese Beispieldaten: langsam 52 s und 48 s, schnell 29 s und 31 s. Die Daten ersetzen dein Protokoll nicht.\n\nSchick mir deinen Plan und dein Protokoll, wenn du so weit bist. Wenn du vorher Fragen hast, stell sie einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Plan**\n\nEinflussgröße: Rührgeschwindigkeit. Messgröße: Zeit, bis ich kein Salzkorn mehr am Boden sehe.\n\n- „Langsam\" heißt 1 Umdrehung pro Sekunde. „Schnell\" heißt etwa 3 Umdrehungen pro Sekunde. Den Takt zähle ich laut mit, die Stoppuhr läuft daneben.\n- Gleich bleibt: dasselbe Glas, 200 mL Wasser aus dem Messbecher (Leitungswasser, Zimmertemperatur), 2 gestrichene Teelöffel feines Kochsalz, derselbe Löffel, derselbe Kreis nah an der Glaswand, immer ohne Pause. Außerdem habe ich immer denselben dunklen Hintergrund.\n- Start: Die Uhr läuft, sobald das Salz das Wasser berührt und ich mit dem Rühren beginne. Stopp: Ich sehe von der Seite und von oben kein Korn mehr.\n- Pro Geschwindigkeit mache ich 3 Durchgänge, jeweils mit frischem Wasser. Die Reihenfolge wechselt ich ab: langsam, schnell, langsam, schnell, ...\n\n**2. und 3. Durchführung und Rohprotokoll**\n\nIch habe alles auf dem Küchentisch gemacht, Glas auf einem festen Untergrund, nichts probiert. Danach habe ich das Salzwasser in den Ausguss gegossen und alles gespült.\n\nPro Durchgang: 200 mL Wasser, 2 gestrichene TL Salz.\n\n| Durchgang | Geschwindigkeit | Zeit | Beobachtung |\n|---|---|---|---|\n| 1 | langsam | 64 s | Salz sinkt als weißer Haufen ab, der Haufen wird kleiner, am Schluss bleibt ein Korn am Rand. |\n| 2 | schnell | 33 s | Das Wasser wird schnell trüb, der Haufen löst sich in einem Wirbel auf. |\n| 3 | langsam | 58 s | wie bei 1 |\n| 4 | schnell | 29 s | wie bei 2 |\n| 5 | langsam | 71 s | Ich habe den Takt zwischendurch kurz verloren, danach wieder 1 pro Sekunde. |\n| 6 | schnell | 36 s | Etwas Wasser spritzte über den Rand, ich habe es aufgewischt. Die Menge ist trotzdem etwa gleich geblieben. |\n\nWas schiefging: Bei Durchgang 2 war ich unsicher, ob schon alles weg ist. Ich habe ein Korn am Rand erst später gesehen und die Zeit dann nachträglich notiert, deshalb ist der Wert etwas ungenau. Außerdem konnte ich die Temperatur nicht messen, weil ich kein Thermometer habe. Ich habe immer Wasser aus demselben Hahn genommen.\n\n**4. Auswertung**\n\n- Langsam: (64 + 58 + 71) s : 3 = 193 s : 3 ≈ 64 s\n- Schnell: (33 + 29 + 36) s : 3 = 98 s : 3 ≈ 33 s\n\nBeim schnellen Rühren brauchte das Salz also ungefähr halb so lange. Selbst die langsamste schnelle Zeit (36 s) ist kürzer als die schnellste langsame (58 s). Der Unterschied ist also größer als die Streuung innerhalb einer Gruppe, und meine Vermutung wird gestützt. Ich habe aber nur je 3 Durchgänge und kann die Zeit nur auf ein paar Sekunden genau ablesen, deshalb ist das ein Hinweis und kein Beweis.\n\nMeine Erklärung: Beim Rühren wird Wasser, das schon viel Salz gelöst hat, von den Körnern weggetragen, und frisches Wasser kommt an die Körner.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe. Ich habe das Lernziel „Chemische Untersuchungen selbst planen und durchführen“ als gemeistert gespeichert.\n\n- **Plan:** Du hast „schnell“ und „langsam“ mit 1 und 3 Umdrehungen pro Sekunde so festgelegt, dass jemand anderes sie nachmachen kann. Dazu kommen gleiche Bedingungen (Glas, 200 mL, 2 TL Salz, Löffel, Rührkreis, Hintergrund), klare Start- und Stoppregeln, drei Wiederholungen pro Stufe und eine wechselnde Reihenfolge.\n- **Protokoll:** Mengen, Ablauf, Beobachtungen und alle Einzelzeiten sind festgehalten. Du hast auch Abweichungen notiert: den verlorenen Takt, das Spritzen, die nachträglich notierte Zeit und das fehlende Thermometer. Das macht dein Protokoll glaubwürdig.\n- **Auswertung:** Die Mittelwerte stimmen (≈ 64 s und ≈ 33 s). Dein Vergleich der Streuung innerhalb der Gruppen mit dem Unterschied zwischen den Gruppen ist überzeugend. Du sagst auch, dass die Daten die Vermutung stützen und nicht beweisen.\n\nWeiter geht es mit dem nächsten Thema: „Chemische Daten auswerten und auf Hypothesen beziehen“. Dort wertest du Messdaten in Tabellen und Diagrammen aus und prüfst, ob sie eine Hypothese stützen oder ihr widersprechen.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42391b16-bbae-5c77-84e1-d488e714167b",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 17.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Daten auswerten und auf Hypothesen beziehen\n\nIm warmen Wasser ist von der Brausetablette schon nichts mehr zu sehen, im kühleren Glas liegt noch ein Stück. Reicht das für die Aussage „Je wärmer das Wasser, desto früher verschwindet das letzte Stück“?\n\n**Beispiel:** Jede Zeit gehört zu einer neuen Tablette derselben Sorte in 200 mL Wasser. Nur die Starttemperatur wurde verändert, und niemand hat gerührt.\n\n| Temperatur | erste Zeit | zweite Zeit | dritte Zeit |\n| --- | --- | --- | --- |\n| 10 °C | 112 s | 108 s | 110 s |\n| 20 °C | 80 s | 82 s | 78 s |\n| 40 °C | 35 s | 33 s | 37 s |\n\nDie Zeiten in einer Zeile sind verschieden, deshalb bildest du den Mittelwert. Bei drei Messungen teilst du die Summe durch drei. Für 20 °C ist das (80 + 82 + 78) : 3 = 80, also 80 s. Für 10 °C und 40 °C ergeben sich 110 s und 35 s. Stell dir ein Säulendiagramm vor: Unten stehen die Temperaturen von kalt nach warm, die Höhe jeder Säule zeigt die mittlere Zeit. Die Säulen werden von links nach rechts immer niedriger. Das ist der Trend. Er stützt die Hypothese für diese Tabletten und Temperaturen, beweist sie aber nicht für jede Sorte und jede Temperatur.\n\n**Deine Aufgabe: Das nasse Sportshirt**\n\nEin nasses Sportshirt hängt zum Trocknen auf der Leine. Eine Gruppe vermutet, dass es in jeder halben Stunde gleich viel Wasser verliert. Sie wiegt das Shirt in drei Durchgängen unter gleichen Bedingungen. Die Daten zeigen, wie viel Wasser seit dem Aufhängen insgesamt verdunstet ist.\n\n| Zeit | erster Durchgang | zweiter Durchgang | dritter Durchgang |\n| --- | --- | --- | --- |\n| 30 min | 42 g | 38 g | 40 g |\n| 60 min | 68 g | 72 g | 70 g |\n| 90 min | 81 g | 80 g | 79 g |\n\n1. Berechne die Mittelwerte. Stelle sie als Säulendiagramm dar oder beschreibe die Achsen und Säulenhöhen in Worten.\n2. Wie viel Wasser geht im Mittel in jeder einzelnen halben Stunde verloren?\n3. Begründe, ob die Daten die Hypothese stützen.\n\nSchick mir deine Lösung, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittelwerte**\n\n- 30 min: (42 + 38 + 40) : 3 = 120 : 3 = 40 g\n- 60 min: (68 + 72 + 70) : 3 = 210 : 3 = 70 g\n- 90 min: (81 + 80 + 79) : 3 = 240 : 3 = 80 g\n\nSäulendiagramm in Worten: Auf der x-Achse stehen die Zeiten 30, 60 und 90 min. Auf der y-Achse steht die insgesamt verdunstete Wassermenge in g, von 0 bis etwa 90 g. Die Säulen sind 40 g, 70 g und 80 g hoch. Sie werden also immer höher, aber der Zuwachs wird kleiner.\n\n**2. Verlust in jeder einzelnen halben Stunde**\n\nDie Daten sind Gesamtmengen seit dem Aufhängen. Deshalb muss ich die Unterschiede zwischen den Mittelwerten bilden:\n\n- 0 bis 30 min: 40 g\n- 30 bis 60 min: 70 g − 40 g = 30 g\n- 60 bis 90 min: 80 g − 70 g = 10 g\n\nKontrolle: 40 + 30 + 10 = 80 g, das passt zum Wert bei 90 min.\n\n**3. Begründung**\n\nDie Daten stützen die Hypothese nicht. Wenn in jeder halben Stunde gleich viel verdunsten würde, müssten es jedes Mal etwa 40 g sein, und die Gesamtmengen wären 40, 80 und 120 g. Gemessen wurden aber 40, 70 und 80 g. Die Verluste pro halbe Stunde sinken von 40 g auf 30 g und dann auf 10 g, das Shirt trocknet also immer langsamer. Das ist auch mehr als die Streuung innerhalb einer Zeile, die nur etwa ±2 bis 4 g beträgt. Eine mögliche Erklärung ist, dass gegen Ende weniger Wasser im Stoff ist und weniger Wasser an der Oberfläche verdunsten kann. Das ist aber nur eine Vermutung, die diese Daten nicht beweisen. Ich weiß auch nicht, wie nass das Shirt am Anfang war. Außerdem gilt das Ergebnis nur für dieses Shirt und diese Bedingungen.",
+   "coach": [
+    "Das Lernziel „Chemische Daten auswerten und auf Hypothesen beziehen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Mittelwerte und Darstellung:** Deine Mittelwerte (40, 70 und 80 g) stimmen. Die Achsen und Säulenhöhen hast du klar beschrieben.\n- **Zeitabschnitte:** Du hast erkannt, dass die Werte Gesamtmengen sind. Daraus hast du die Verluste pro halbe Stunde berechnet (40, 30 und 10 g) und mit der Summe kontrolliert.\n- **Begründung:** Du hast mit dem Vergleich zur erwarteten Gleichverteilung (40, 80 und 120 g) argumentiert. Dass die Unterschiede größer sind als die Streuung, hast du auch genannt. Zugleich hast du deine Erklärung als Vermutung gekennzeichnet und die Grenzen der Daten benannt.\n\nAls Nächstes steht die Prüfung „Flecken auf dem Pausenbrotpapier“ an. Sie funktioniert wie eine schriftliche Arbeit. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Dabei plant, protokolliert und wertest du einen eigenen Versuch mit Öl auf Filterpapier aus. Das dauert etwas länger.\n\nPasst es, wenn wir damit weitermachen, oder möchtest du vorher noch etwas fragen oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8910372-fa6d-5e0f-b0c6-debc41f01355",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8910372-fa6d-5e0f-b0c6-debc41f01355",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Flecken auf dem Pausenbrotpapier\n\nDas ist eine Prüfung mit allen Teilen auf einmal. Du arbeitest allein und gibst einmal ab. Bis zur vollständigen Abgabe kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. **Maximal erreichbar: 20 Punkte.**\n\n**A · Wie breit wird der Fleck?**\n\nAuf dem Papier um dein Pausenbrot sind Ölflecken unterschiedlich groß. Du hast Speiseöl, eine Tropfpipette, Kaffeefilter aus Papier, einen Teller, eine Uhr mit Sekundenanzeige und ein Lineal. Drücke das Gummihütchen der Tropfpipette vorsichtig, um einzelne Öltropfen abzugeben.\n\nFormuliere eine eigene Frage zum Zusammenhang zwischen Ölmenge und Fleckbreite. Stelle dazu eine begründete, prüfbare Hypothese auf. Gib die Ölmengen genau an, zum Beispiel als Tropfenzahlen. Welche Beobachtung spräche dafür, welche dagegen?\n\nPlane vor dem Versuch einen fairen Vergleich. Lege fest, was du änderst, was du gleich hältst und wie du die Flecken beschreibst und misst. Plane Wiederholungen ein. Gib an, wann deine Wartezeit beginnt.\n\nEine andere Gruppe hat nur die Papiersorte verändert. Sie hatte auf einer der Sorten im Mittel breitere Flecken erwartet. Ihre Notiz zu den Beispieldaten lautet „Im Mittel war es genau umgekehrt.“ Wie lautete ihre ursprüngliche Hypothese? Gib die Mittelwerte in einer Tabelle an und begründe deinen Schluss mit dem Unterschied in Millimetern. War der Versuch nützlich? Begründe mit einem Vergleich des ersten Messpaars und des Gesamtergebnisses.\n\n| Papier | erster Fleck | zweiter Fleck | dritter Fleck | vierter Fleck |\n| --- | --- | --- | --- | --- |\n| P | 19 mm | 16 mm | 16 mm | 17 mm |\n| Q | 18 mm | 23 mm | 22 mm | 21 mm |\n\n**B · Zwei Flaschen.**\n\nIn einem erfundenen Bericht steht: „Auf demselben Papier war der Fleck von Rapsöl nach 75 s breiter als der von Olivenöl nach 25 s. Wir nahmen von jedem Öl einen Tropfen. Beide Tropfen waren gleich groß. Also liegt es an der Ölsorte.“\n\nNenne eine Bedingung, die sinnvollerweise gleich blieb. Erkläre den Fehler und verbessere den Vergleich.\n\n**C · Dein Versuch.**\n\nFühre deinen Plan auf einem Teller durch. Nimm für jeden Fleck eine frische, einzelne Lage Filterpapier ohne Naht. Koste nichts. Wische Ölreste auf. Gib benutztes Papier in den Restmüll und spüle die Geräte.\n\nBeschreibe in deinem eigenen Rohprotokoll, wie du tatsächlich vorgegangen bist. Halte die Beobachtungen und alle Einzelmessungen in einer Tabelle fest. Vergleiche die Mittelwerte mit deiner Hypothese. Was kannst du daraus schließen?\n\nIst eine Breite nicht ablesbar, vermerke das in der Tabelle. Hast du für eine Menge weniger als zwei brauchbare Messwerte, prüfe stattdessen mit den Beispieldaten aus A die Vermutung, dass sich die mittleren Breiten auf den beiden Papieren um mindestens 6 mm unterscheiden. Die Daten ersetzen dein Protokoll nicht.\n\nGib alle Teile gemeinsam ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8910372-fa6d-5e0f-b0c6-debc41f01355",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Wie breit wird der Fleck?**\n\n*Frage:* Wird der Ölfleck auf dem Filterpapier breiter, wenn ich mehr Öl auftropfe?\n\n*Hypothese:* Je mehr Tropfen Öl ich auftropfe, desto breiter ist der Fleck nach 120 s. Mehr Öl verteilt sich in den Papierfasern und benetzt mehr Fläche.\n\n- **Dafür spricht:** Die Flecken mit 3 Tropfen sind im Mittel deutlich breiter als die mit 1 Tropfen, und die beiden Gruppen überlappen sich nicht.\n- **Dagegen spricht:** Die Flecken sind gleich breit oder schmaler, oder der Unterschied liegt innerhalb der Streuung.\n\n*Plan:*\n- **Ändere ich:** die Ölmenge, nämlich 1 Tropfen oder 3 Tropfen.\n- **Gleich halte ich:**\n  - dasselbe Speiseöl und dieselbe Pipette, aus etwa 1 cm Höhe auf dieselbe Stelle getropft\n  - dieselbe Kaffeefiltersorte, immer eine frische, einzelne Lage\n  - derselbe Teller und Zimmertemperatur\n  - dieselbe Wartezeit\n- **Messen:** Ich messe die breiteste Stelle des Flecks von oben mit dem Lineal in mm. Zum Fleck gehört der ganze durchscheinende Bereich.\n- **Wartezeit:** Sie beginnt, wenn der letzte Tropfen das Papier berührt. Nach 120 s messe ich sofort.\n- **Wiederholungen:** Ich mache 3 gültige Durchgänge pro Menge. Die Reihenfolge wechselt: 1, 3, 1, 3, …\n\n*Beispieldaten der anderen Gruppe:*\n\n| Papier | Summe | Mittelwert |\n|---|---|---|\n| P | 19 + 16 + 16 + 17 = 68 mm | 68 : 4 = 17 mm |\n| Q | 18 + 23 + 22 + 21 = 84 mm | 84 : 4 = 21 mm |\n\n- **Ursprüngliche Hypothese:** Papier P macht im Mittel breitere Flecken als Q. „Genau umgekehrt“ heißt, dass Q breiter war.\n- **Schluss:** Q ist im Mittel 21 mm − 17 mm = 4 mm breiter als P. Die Werte überlappen sich aber (P: 16 bis 19 mm, Q: 18 bis 23 mm). Der Unterschied ist also ein Hinweis, kein Beweis.\n- **Nützlich?** Ja. Das erste Paar (P 19 mm, Q 18 mm) hätte die Hypothese mit 1 mm Vorsprung für P gestützt. Das Gesamtergebnis zeigt das Gegenteil, nämlich 4 mm für Q. Erst die Wiederholungen haben das erste Paar korrigiert. Ein einzelnes Paar wäre irreführend gewesen.\n- Die 6-mm-Prüfung brauche ich nicht, denn ich habe genug eigene Werte (siehe C).\n\n**B · Zwei Flaschen**\n\n- **Sinnvoll gleich:** dasselbe Papier, also dieselbe Papiersorte. Gleich bleiben sollten auch die Tropfengröße und die Raumtemperatur.\n- **Fehler:** Die Wartezeit war verschieden (75 s gegen 25 s). Ein Fleck wird mit der Zeit breiter. Es wurden also zwei Dinge gleichzeitig geändert, Ölsorte und Zeit. Der breitere Fleck kann allein an der längeren Zeit liegen. Außerdem gibt es nur einen Tropfen pro Öl und keine Wiederholung. Der Schluss „liegt an der Ölsorte“ ist deshalb nicht belegt.\n- **Verbesserung:** Ich ändere nur die Ölsorte. Beide Öle bekommen gleich viele Tropfen auf dasselbe Papier und werden nach derselben Zeit gemessen, z. B. nach 60 s. Ich mache mindestens 3 Durchgänge pro Öl mit frischem Papier, wechsle die Reihenfolge und vergleiche die Mittelwerte mit der Streuung.\n\n**C · Mein Versuch**\n\n*Durchführung:* Ich habe alles zu Hause auf einem Teller gemacht, die Mengen waren 1 Tropfen und 3 Tropfen Speiseöl. Ich habe nichts probiert. Danach habe ich Ölreste aufgewischt, das Papier in den Restmüll gegeben und Pipette und Teller gespült.\n\n| Durchgang | Menge | Breite nach 120 s | Beobachtung |\n|---|---|---|---|\n| 1 | 1 Tropfen | 15 mm | runder, recht scharfer Rand |\n| 2 | 3 Tropfen | 25 mm | Mitte sehr durchscheinend, Rand scharf |\n| 3 | 1 Tropfen | 14 mm | wie 1 |\n| 4 | 3 Tropfen | 28 mm | Rand etwas unscharf, Messung etwa ±2 mm unsicher |\n| 5 | 1 Tropfen | nicht ablesbar | Der Filter war leicht geknickt. Das Öl lief in die Falte, der Fleck wurde unrund. Nicht gewertet, ich habe wiederholt (Durchgang 7). |\n| 6 | 3 Tropfen | 24 mm | wie 2 |\n| 7 | 1 Tropfen (Wiederholung von 5) | 16 mm | wie 1 |\n\n*Mittelwerte:*\n- 1 Tropfen: (15 + 14 + 16) : 3 = 45 : 3 = 15 mm\n- 3 Tropfen: (25 + 28 + 24) : 3 = 77 : 3 ≈ 26 mm\n- Kontrolle: 3 × 26 = 78, das passt zur Summe 77.\n\n*Auswertung:* Mit 3 Tropfen war der Fleck im Mittel etwa 11 mm breiter (26 mm gegen 15 mm). Die Einzelwerte von 1 Tropfen liegen bei 14 bis 16 mm, die von 3 Tropfen bei 24 bis 28 mm. Sie überlappen sich nicht, der Unterschied ist also viel größer als die Streuung. Meine Hypothese wird für diese Papiersorte und diese beiden Mengen gestützt.\n\nDreimal so viel Öl macht den Fleck aber nur etwa 1,7-mal so breit. Das passt dazu, dass sich das Öl eher auf der Fläche ausbreitet, denn 26² : 15² ≈ 3. Das ist nur eine Vermutung, die ich mit zwei Mengen nicht prüfen kann.\n\n*Grenzen:* Ich habe nur zwei Mengen, nur eine Papiersorte und je drei Durchgänge. Die Tropfen waren vielleicht nicht ganz gleich groß, und die Randmessung ist auf etwa 1 bis 2 mm ungenau. Mit weiteren Mengen (2 und 4 Tropfen) könnte man den Zusammenhang besser prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: **20 von 20 Punkten**. Das Ergebnis ist gespeichert, und die Prüfung „Flecken auf dem Pausenbrotpapier“ gilt damit als bestanden.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Hypothese | 4/4 | Du hast eine begründete, prüfbare Hypothese mit konkreten Mengen (1 gegen 3 Tropfen) formuliert. Auch die Befunde dafür und dagegen sind klar. |\n| A2 Plan | 4/4 | Nur die Menge ändert sich, alles andere ist festgelegt. Du hast Mess- und Beschreibungsregeln, Wiederholungen mit wechselnder Reihenfolge und einen Wartezeitstart (letzter Tropfen berührt das Papier) angegeben. |\n| A3 Rückwärtsfrage | 4/4 | P-Mittel 17 mm, Q-Mittel 21 mm, Unterschied 4 mm. Die Hypothese „P breiter“ hast du richtig erschlossen. Das erste Paar (19 gegen 18 mm) hätte in die Irre geführt. Die Wiederholungen haben das korrigiert. |\n| B Zwei Flaschen | 4/4 | Du hast erkannt, dass sich Ölsorte und Wartezeit gleichzeitig geändert haben. Als gleich gehaltene Bedingung hast du das Papier genannt. Der verbesserte Vergleich hat gleiche Zeit, mehrere Durchgänge und gleiche Tropfenzahl. |\n| C Eigener Versuch | 4/4 | Dein Rohprotokoll ist echt und nachvollziehbar. Du hast den geknickten Filter als nicht ablesbar vermerkt und wiederholt, die unsichere Messung benannt und mit den Mittelwerten (15 mm gegen ≈ 26 mm) auf die Hypothese bezogen. Du hast auch die Grenzen genannt. |\n\nZur Musterlösung: Sie wählt eine feste Wartezeit von 45 s, du 120 s. Beides ist gleichwertig, weil die Zeit für alle Durchgänge gleich bleibt. Bei B schlägt sie vor, beide Öle nach 75 s zu vergleichen. Dein Vorschlag mit 60 s ist genauso gut.\n\nDamit sind alle vier Ziele dieses Abschnitts gemeistert. Aktuell ist kein weiteres Ziel direkt freigegeben. Weitere Lerninhalte findest du auf skillpilot.com.\n\nMöchtest du noch etwas zu deiner Prüfung oder zur Musterlösung besprechen, oder wollen wir hier aufhören?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d8910372-fa6d-5e0f-b0c6-debc41f01355",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8910372-fa6d-5e0f-b0c6-debc41f01355",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8910372-fa6d-5e0f-b0c6-debc41f01355",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 32.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung und die Hinweise zur Musterlösung. Eine Frage habe ich noch: Du schreibst, dass 120 s und 45 s gleichwertig sind. Würde sich bei einer kürzeren Wartezeit der Unterschied zwischen 1 und 3 Tropfen eher verkleinern oder vergrößern, weil der Fleck dann noch wächst?\n\nIch habe heute noch Zeit und möchte gern weiterlernen, auch wenn gerade kein weiteres Ziel direkt freigegeben ist. Gibt es ein nächstes Thema, mit dem ich anfangen kann?",
+   "coach": [
+    "**Zu deiner Frage:** Das kann ich dir nicht sicher beantworten, es lässt sich aber gut prüfen.\n\n- Bei sehr kurzer Wartezeit sind beide Flecken noch klein, und der absolute Unterschied in mm ist vermutlich kleiner als nach 120 s. Dazu kommt, dass die Messung relativ ungenauer wird, weil der Rand noch wandert.\n- Möglich ist auch, dass der 3-Tropfen-Fleck anfangs schneller wächst. Dann könnte der Unterschied früh sogar deutlich ausfallen und später nur noch langsam zunehmen. Ob und wann der Fleck aufhört zu wachsen, wissen wir nicht, ohne es zu messen.\n- Für beide Wartezeiten gilt: Entscheidend ist, dass sie für alle Durchgänge gleich sind. Deshalb sind 45 s und 120 s als Plan gleichwertig.\n\nDu könntest dazu einen eigenen Versuch machen. Ändere nur die Wartezeit, zum Beispiel 30 s, 60 s und 120 s, bei 1 und 3 Tropfen, mit je drei Durchgängen. So siehst du selbst, wie sich der Unterschied entwickelt.\n\n**Weiterlernen:** Gerade ist kein Ziel direkt freigegeben und kein Plan aktiv. Du kannst aber einen Lernbereich als Fokus wählen, und das System schlägt dann passende Ziele vor. Zur Auswahl stehen:\n\n- **Klasse 8**\n- **Sekundarstufe I**\n- **Chemie**\n\n„Klasse 8“ passt am besten zu dem, was du gerade gemacht hast. Welchen Bereich möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung. Ich verstehe, dass die Wartezeit nur gleich bleiben muss und dass man den Einfluss der Zeit am besten selbst misst. Den Versuch mit 30 s, 60 s und 120 s merke ich mir als Idee.\n\nIch möchte gern mit „Klasse 8“ weitermachen, so wie du es empfiehlst.",
+   "coach": [
+    "Dein aktives Lernziel: Ein Löffel fürs Rezept\n\nDas ist wieder eine Prüfung mit allen Teilen auf einmal. Du arbeitest allein und gibst einmal ab. Bis zur vollständigen Abgabe kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. **Maximal erreichbar: 20 Punkte.**\n\n**A · Die Kochgruppe zu Besuch.**\n\nIm Chemieraum untersucht eure Gruppe Mengenangaben aus Rezepten. Am Nebentisch soll gleich ein Versuch mit Flüssigkeiten beginnen. Für die Person, die nur die Werte an die Tafel schreibt, fehlt eine Schutzbrille. Darf die Klasse schon anfangen? Begründe und schlage eine sichere Lösung vor.\n\nZwei Gruppen wiegen nacheinander dieselbe Portion Kochsalz in derselben Schale auf derselben Waage. Die leere Schale wiegt 84 g. Mit dem Salz liest die erste Gruppe 91 g ab, die zweite nur 7 g. Welchen Handgriff hat nur die zweite Gruppe vor dem Einfüllen gemacht? Belege deine Erklärung mit den Anzeigen.\n\nEin gestrichener Löffel ist bis zum Rand gefüllt. Ein gehäufter trägt oben einen kleinen Berg. Eure Gruppe vermutet, dass die Massen bei gestrichenen Portionen weniger schwanken als bei gehäuften. Denn beim Abstreichen gibt der Rand die Höhe vor.\n\nPrüfe das selbst zu Hause. Nimm eine Küchenwaage, die schon kleine Portionen aufs Gramm anzeigt, eine trockene Schale und für alle Portionen denselben trockenen Teelöffel und dasselbe feine Kochsalz. Arbeite auf einem Tablett, damit sich verstreutes Salz auffangen lässt. Koste nichts. Fülle den Löffel für jede Messung neu. Streiche bei drei Portionen das Salz mit einer geraden Karte am Löffelrand glatt. Lass drei weitere Portionen gehäuft. Wiege jedes Mal nur das Salz dieser einen Portion. Gib das Salz danach in den Restmüll und spüle die Geräte.\n\nGib als Beleg dein eigenes Rohprotokoll ab. Halte beim Arbeiten fest, wie du sicher vorgehst, was du gleich hältst und wie du jede Portion wiegst. Schreib auch auf, wohin das Salz danach kommt. Notiere für jede Füllung sofort Uhrzeit, Füllart, Masse mit Einheit und was dir auffällt.\n\n**B · Welche Löffel passen besser zusammen?**\n\nDer Kommentar unter der Tabelle bezieht sich auf diese Beispieldaten.\n\n| Füllung | erster Löffel | zweiter Löffel | dritter Löffel |\n| --- | --- | --- | --- |\n| gestrichen | 6 g | 6 g | 6 g |\n| gehäuft | 8 g | 9 g | 7 g |\n\n„Gehäuft war jedes Mal mehr drauf. Also bekomme ich so die gleichmäßigeren Portionen.“\n\nWas stimmt an diesem erfundenen Kommentar und wo liegt der Denkfehler? Erkläre, wie dein Versuch die Vermutung prüft. Vergleiche dazu für jede Füllart den größten mit dem kleinsten Wert. Was folgt aus deinen Daten? Falls nötig, nutze die Beispieldaten.\n\nGib alle Teile gemeinsam ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2790a53e-d1d7-57c9-81d3-f1fe1b2e5469",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2.4
+   }
+  }
+ ]
+}

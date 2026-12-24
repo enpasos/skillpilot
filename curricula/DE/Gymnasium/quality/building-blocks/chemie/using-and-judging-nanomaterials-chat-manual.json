@@ -1,0 +1,1167 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d81929d8-73a1-5132-a401-fd239feb2473",
+ "label": "using-and-judging-nanomaterials",
+ "title": "Nanomaterialien nutzen und beurteilen",
+ "taskId": "a9fedc14-93ea-500d-90a2-9f1ffbc38610",
+ "contentSha256": "sha256:1d58fed3405a371c7cdfa646667c28633bf6ac061e5bfe1bf2cdc30f897181e6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 38: set_skillpilot_active_goal answered INVALID_INPUT, repaired in the same turn",
+  "connector: turn 38: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 26: working note in English before set_skillpilot_mastery: \"All aspects shown. Write mastery.\"",
+  "harness: the harness changed during the walk, from conversation 4 on"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bacfeed600fffe99653299c8ce6831ecb9e0fb7ffa1f59f5be18858dd0fe09c7"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  },
+  {
+   "fromConversation": 4,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  },
+  {
+   "fromConversation": 7,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  },
+  {
+   "fromConversation": 7,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:27ea952915763f44d653927185359b85a5360e724a8e75b69e789634bd88f792",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  },
+  {
+   "fromConversation": 7,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  },
+  {
+   "fromConversation": 7,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:4ccb424ddae64a99b2bf4bd3e8a303a8b8f1c76766ebb24276338517bae5cb73",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-6a263d86",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "foam-from-two-components",
+   "using-and-judging-nanomaterials",
+   "what-is-inside-a-black-felt-tip-pen"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 49,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-6a263d86/manual/walk-manual-transcript-49.json",
+   "finalSha256": "sha256:9af1f275cbaf13fb046661990fab5ac3136e2ae58ef3fec450a923bc06766fe8",
+   "sha256": "sha256:d7ed23172c6e358c1b6a2b44c0f9c81fe0c1070f7bee497b61633f337f6e409a",
+   "bytes": 213153,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 32,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 24,
+   "firstGoalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 25
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+     "completed": true,
+     "turn": 26,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+     "completed": true,
+     "turn": 34,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 28,
+   "conversation": 4,
+   "stoppedAtGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 5,
+   "turn": 29,
+   "newLearningSession": true,
+   "resumedAtGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a9fedc14-93ea-500d-90a2-9f1ffbc38610",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fdb34b0d4c40a176e6f50268e21346baf6c5882f8313c16c881c4acce94a12a5",
+    "rubricRevision": "sha256:f26d1215515e59253e4baf32ea261008d8bf3d6bdb8d9b8dac7e1cfe70d3029e",
+    "fingerprint": "sha256:7ed32b4f465b456d108c29bb1f9c89ba91d29e6f67ae0d8ee2167bea743a83d5",
+    "passedAt": "2026-12-24T19:07:36.786674Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 36,
+   "taskCoverage": 0.968,
+   "handedInTurn": 37,
+   "evaluatedInTurn": 37,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 37,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 37,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fdb34b0d4c40a176e6f50268e21346baf6c5882f8313c16c881c4acce94a12a5",
+    "rubricRevision": "sha256:f26d1215515e59253e4baf32ea261008d8bf3d6bdb8d9b8dac7e1cfe70d3029e",
+    "fingerprint": "sha256:7ed32b4f465b456d108c29bb1f9c89ba91d29e6f67ae0d8ee2167bea743a83d5",
+    "passedAt": "2026-12-24T19:07:36.786674Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+   "toTitle": "Planare chromatografische Trennungen durchführen und auswerten",
+   "to": {
+    "block": "what-is-inside-a-black-felt-tip-pen",
+    "unitId": "ff080a15-7b78-5a95-bd69-23c91822129c"
+   },
+   "turn": 38,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 25,
+   "goalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 27,
+   "goalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "a9fedc14-93ea-500d-90a2-9f1ffbc38610",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 38,
+   "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 26,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All aspects shown. Write mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 4,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:03:42.987Z",
+   "endedAt": "2026-12-24T19:04:59.813Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:05:01.027Z",
+   "endedAt": "2026-12-24T19:08:12.719Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known",
+    "tools-no-unexpected-errors"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dfbccd62-1203-5d1b-927d-65a4ca41bbad": "Nanomaterialien und nanostrukturierte Oberflächen erklären",
+  "afa7dae7-9378-5687-aa8d-69a04afaa0d8": "Nanostrukturierte Silberwerkstoffe einordnen",
+  "a9fedc14-93ea-500d-90a2-9f1ffbc38610": "Der Becher an der Obsttheke",
+  "978a6f25-0601-5457-9211-aab206c95603": "Planare chromatografische Trennungen durchführen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.9792,
+  "learnerUsd": 0.4077,
+  "totalUsd": 1.3869
+ },
+ "startedAt": "2026-12-24T19:03:42.987Z",
+ "finishedAt": "2026-12-24T19:08:12.719Z",
+ "transcript": [
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du bist in Chemie (Leistungskurs, Sekundarstufe II) und hast bisher 7 von 13 Lernzielen in diesem Abschnitt gemeistert. Damit es weitergeht, wähle eines der drei Lernziele, die jetzt offen sind:\n\n1. **Nanomaterialien und nanostrukturierte Oberflächen erklären**: Du erklärst an einer Anwendung, wie Nanostrukturen Stoffeigenschaften verändern. Beispiele sind die große Oberfläche kleiner Partikel und feine Noppen, die die Benetzung beeinflussen. Dabei wägst du Chancen und Risiken ab.\n2. **Nanostrukturierte Silberwerkstoffe einordnen**: Am Beispiel von Silber-Nanopartikeln in antimikrobiellen Polyolefin-Verpackungen beschreibst du Nanostrukturen und stellst Nutzen-Risiko-Bezüge her.\n3. **Planare chromatografische Trennungen durchführen und auswerten**: Du wählst stationäre Phase und Laufmittel begründet aus. Du dokumentierst Startlinie, Laufmittelfront und eigene Rohdaten und vergleichst Rf-Werte mit Referenzen.\n\nDie Nano-Themen bauen aufeinander auf. Deshalb passt Nr. 1 gut als Einstieg, und Nr. 2 folgt dann als konkretes Beispiel.\n\nDu kannst auch eine Prüfung direkt versuchen, wenn du dein Wissen zeigen möchtest. Zum Beispiel gibt es „Der Becher an der Obsttheke“ oder „Safran zum halben Preis“.\n\nWomit möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dfbccd62-1203-5d1b-927d-65a4ca41bbad"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dfbccd62-1203-5d1b-927d-65a4ca41bbad"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Render required first.",
+    "Dein aktives Lernziel: Nanomaterialien und nanostrukturierte Oberflächen erklären\n\n**Worum es geht:** Ein Eisennagel liegt jahrelang ruhig in der Schublade. Sehr feines Eisenpulver glüht dagegen an der Luft von selbst auf. Auf einem Lotusblatt perlt Regen zu Kugeln und rollt mit dem Schmutz davon. Beides braucht keinen neuen Stoff, sondern nur eine besondere Größe von 1 bis 100 nm.\n\n**Die Kernideen:**\n- **Oberfläche:** Zerlegst du einen Eisenwürfel mit 1 cm Kante in Würfel mit 10 nm Kante, wächst die Gesamtoberfläche von 6 cm² auf 600 m². Die Masse bleibt gleich. Atomen an der Oberfläche fehlen Nachbarn, deshalb reagieren sie leichter.\n- **Benetzung:** Das Lotusblatt hat winzige Noppen mit Wachsröhrchen. Wachs ist hydrophob, und zwischen den Noppen bleibt Luft. Der Tropfen ruht nur auf den Spitzen, und sein Kontaktwinkel liegt über 150°. Auf glattem Wachs sind es nur etwa 110°. Raue hydrophile Flächen saugen Wasser dagegen in ihre Lücken.\n- **Bewertung:** „Nano“ nennt nur die Größe und bedeutet nicht automatisch „giftig“. Frage bei jeder Anwendung: Was nützt sie? Wohin gelangen Teilchen? Was weiß man noch nicht?\n\n**Deine Aufgabe: Regen auf Wand und Fenster**\n\nEine Hauswand ist mit einer Farbe gestrichen, die beim Trocknen feine hydrophobe Noppen bildet. Das Fenster daneben trägt eine dünne Schicht aus Titandioxid, TiO₂. An ihrer Oberfläche sitzen viele OH-Gruppen. Im Sonnenlicht hilft die Schicht dem Sauerstoff der Luft, fettigen Schmutz zu zersetzen. Nach einem Regen sind Wand und Fenster sauber.\n\n1. Wie liegt das Regenwasser auf der Wand, wie auf dem Fenster? Erkläre es mit den Kräften und mit dem Bau der Oberfläche. Wie verschwindet der Schmutz jeweils?\n2. Die Schicht auf dem Glas besteht aus Teilchen, die du dir als Würfel mit 20 nm Kante vorstellen darfst. Welche Oberfläche haben die Teilchen aus 1 cm³ Titandioxid zusammen? Warum hilft das beim Zersetzen von Schmutz?\n3. Auf dem Fenster ist die Schicht fest eingebrannt. Eine erfundene Firma bietet dieselben Teilchen auch als Spray für das Sofa an. Bewerte beide Anwendungen: Was nützen sie, welches Risiko haben sie, und was müsstest du noch wissen?\n\nNimm dir Zeit und antworte in deinen eigenen Worten. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "afa7dae7-9378-5687-aa8d-69a04afaa0d8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Regenwasser auf Wand und Fenster**\n\nWand: Die Noppen sind hydrophob, und zwischen ihnen bleibt Luft. Das Wasser berührt nur die Spitzen. Die Anziehung zwischen Wasser und Oberfläche ist schwach, die Kohäsion der Wassermoleküle (Wasserstoffbrücken) überwiegt. Deshalb zieht sich das Wasser zu Kugeln zusammen, mit einem Kontaktwinkel über 150°. Die Tropfen rollen ab und nehmen den Schmutz mit, der auf den Spitzen kaum haftet (Lotuseffekt).\n\nFenster: Die TiO₂-Oberfläche hat viele OH-Gruppen und ist hydrophil. Das Wasser bildet Wasserstoffbrücken zu ihnen, die Adhäsion überwiegt. Der Kontaktwinkel ist sehr klein, und das Wasser breitet sich als dünner Film aus. Der fettige Schmutz wird im Sonnenlicht erst zersetzt, weil das TiO₂ als Photokatalysator mit Sauerstoff reagiert. Die Reste spült der Wasserfilm danach ab.\n\n**2. Oberfläche der Teilchen**\n\nRechenweg:\n- Volumen eines Würfels: (20 nm)³ = 8·10⁻²⁴ m³\n- Anzahl: 1 cm³ = 10⁻⁶ m³, also N = 10⁻⁶ / 8·10⁻²⁴ = 1,25·10¹⁷\n- Oberfläche eines Würfels: 6·(20·10⁻⁹ m)² = 2,4·10⁻¹⁵ m²\n- Gesamt: 1,25·10¹⁷ · 2,4·10⁻¹⁵ m² = 300 m²\n\nKontrolle: A = 6·V/a = 6 · 10⁻⁶ m³ / 2·10⁻⁸ m = 300 m². Das passt. Der ungeteilte Würfel hat nur 6 cm².\n\nEine große Oberfläche bedeutet viele Oberflächenatome, an denen Schmutz, O₂ und Licht gleichzeitig angreifen können. Die Reaktion läuft nur an der Oberfläche ab, also gibt es viele aktive Plätze und der Abbau geht schneller.\n\n**3. Bewertung der beiden Anwendungen**\n\nFenster (fest eingebrannt):\n- Nutzen: Das Fenster reinigt sich selbst, spart Putzmittel und Arbeit.\n- Risiko: Die Teilchen sind fest gebunden, daher ist die Freisetzung gering. Eventuell lösen sich durch Abrieb oder beim Entsorgen Teilchen.\n- Offene Fragen: Wie stabil ist die Schicht über Jahre? Was passiert beim Abriss oder Recycling?\n\nSofaspray:\n- Nutzen: Es könnte Gerüche oder Schmutz abbauen, aber der Nutzen ist unklar, weil im Wohnraum wenig UV-Licht ankommt.\n- Risiko: Die Teilchen sind lose und können als Staub in die Luft gelangen. Man könnte sie einatmen oder über die Haut aufnehmen, und sie landen im Abwasser. Die Photokatalyse könnte auch Textilfasern angreifen.\n- Offene Fragen: Wie viele Teilchen werden freigesetzt? Wie giftig sind sie beim Einatmen? Hilft das Spray überhaupt ohne Sonnenlicht? Gibt es Langzeitstudien?\n\nInsgesamt halte ich die feste Schicht für deutlich unbedenklicher als das Spray. „Nano“ allein sagt aber nichts über die Giftigkeit, entscheidend sind Freisetzung und Exposition.",
+   "coach": [
+    "All aspects shown. Write mastery.",
+    "Sehr stark, [name]. Nach meiner Einschätzung ist dieses Lernziel gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Benetzung:** Du hast Wand und Fenster sauber mit Kräften und Oberflächenbau erklärt. An der Wand überwiegt die Kohäsion des Wassers, und der Tropfen ruht auf den Spitzen über Luft. Am Fenster bilden die OH-Gruppen Wasserstoffbrücken zum Wasser, und es entsteht ein Film. Du hast außerdem beide Wege der Reinigung unterschieden: Abrollen bei der Wand, Photokatalyse mit anschließendem Abspülen beim Fenster.\n- **Rechnung:** Du bist auf 300 m² gekommen und hast das Ergebnis mit A = 6·V/a gegengeprüft. Auch die Begründung stimmt: Viele Oberflächenatome bieten viele aktive Plätze, und die Reaktion läuft nur an der Oberfläche ab.\n- **Bewertung:** Du hast Fenster und Spray getrennt nach Nutzen, Freisetzung und offenen Fragen beurteilt. Dein Schluss, dass Freisetzung und Exposition entscheiden und nicht das Wort „nano“, trifft den Kern.\n\nAls nächstes Thema wäre **Nanostrukturierte Silberwerkstoffe einordnen** dran. Dort geht es um Silber-Nanopartikel in antimikrobiellen Verpackungen und ihr Nutzen-Risiko-Verhältnis. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "afa7dae7-9378-5687-aa8d-69a04afaa0d8"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nanostrukturierte Silberwerkstoffe einordnen\n\n**Worum es geht:** Ein Silberlöffel hält Nudelsalat nicht frisch. Eine Dose mit winzigen Silberteilchen in der Wand soll das aber können. Warum wirkt Silber als Nanopartikel anders als ein Löffel?\n\n**Die Kernideen:**\n- **Wirkung durch Ionen:** Gegen Bakterien wirken vor allem Ag⁺-Ionen. Sie entstehen an der Silberoberfläche, wenn Feuchtigkeit und Sauerstoff dazukommen: 4 Ag + O₂ + 4 H⁺ → 4 Ag⁺ + 2 H₂O. Die Ionen lagern sich an Bakterieneiweiße an und stören sie.\n- **Oberfläche:** Je mehr Silberatome außen liegen, desto mehr Ionen können entstehen. 1 g Silber als Löffelstück hat etwa 1 cm² Oberfläche. Als 10-nm-Würfel sind es etwa 57 m², also über 500 000-mal so viel. Es ist aber nicht mehr Silber, nur liegen viel mehr Atome außen.\n- **Polyolefin:** Polyethen und Polypropen sind unpolare Thermoplaste. Man schmilzt sie, mischt das Silber ein und formt die Dose. Die Ketten halten die Teilchen auf Abstand, sonst würden sie verklumpen und die Oberfläche wäre wieder klein. Weil der Kunststoff kaum Wasser hineinlässt, liefern fast nur Teilchen dicht an der Oberfläche Ionen.\n- **Nutzen und Risiko:** Beides kommt von denselben Ionen. Sie bremsen Bakterien auf feuchtem Essen. Im Abwasser treffen sie aber auch nützliche Bakterien in der Kläranlage, Bakterien können resistent werden, und wie viel Silber sich über Jahre löst, ist oft nicht gemessen. Ob sich die Dose lohnt, zeigt nur der Vergleich mit der gleichen Dose ohne Silber.\n\n**Deine Aufgabe: Käse in neuer Folie**\n\nEine erfundene Firma verpackt Käse in Folie aus Polyethen mit Silber-Nanopartikeln. Alle Angaben sind Modellwerte. Für eine Packung braucht sie 12 g Folie, und in jedem Kilogramm Folie sind 0,25 g Silber verteilt. Stell dir die Teilchen als Würfel mit 30 nm Kante vor. 1 cm³ Silber wiegt 10,5 g.\n\n1. Welche Aufgabe hat in dieser Folie das Polyethen, welche das Silber? Berechne, wie viel Silber in einer Packung steckt und welche Oberfläche es hat. Vergleiche mit einem Silberlöffel, der 30 g wiegt und etwa 30 cm² Oberfläche hat.\n2. Ein Hersteller bietet andere Silber-Nanopartikel an. Er nennt nur ihre Oberfläche, 120 m² je Kubikzentimeter Silber. Rechne rückwärts: Wie lang ist die Kante dieser Teilchen? Würde die gleiche Masse davon mehr Ionen liefern als das Silber in der Folie oder weniger?\n3. Ein Labor lagert Käse sieben Tage lang. Danach zählt es je Gramm die lebenden Bakterien, die ihn verderben:\n\n| Folie | außen am Käse | innen im Käse |\n| --- | --- | --- |\n| ohne Silber | 90 000 | 400 |\n| mit Silber | 3 000 | 400 |\n\n   Was zeigen diese Zahlen, und was zeigen sie nicht?\n4. Die Firma rechnet mit vier Millionen Packungen im Jahr. Wie viel Silber ist das? Stell Nutzen und Risiken gegenüber. Würdest du die Folie einführen?\n\nAntworte in deinen eigenen Worten. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "978a6f25-0601-5457-9211-aab206c95603"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, [name]. Heute hast du „Nanomaterialien und nanostrukturierte Oberflächen erklären“ gemeistert. Die Aufgabe „Käse in neuer Folie“ bleibt offen, du kannst sie beim nächsten Mal angehen.\n\nBis zum nächsten Mal und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nanostrukturierte Silberwerkstoffe einordnen\n\nDu hast dieses Ziel schon begonnen, und die Voraussetzungen „Kunststoffe einteilen“ und „Struktur-Eigenschafts-Zusammenhänge ableiten“ sind erledigt. Ich kann nicht sehen, was du früher dazu gelöst hast. Deshalb zuerst eine Frage: Was hast du davon schon selbst bearbeitet, zum Beispiel Oberflächenrechnung, Deutung von Messdaten oder Nutzen-Risiko-Abwägung?\n\n**Der Einstieg:** Ein Silberlöffel im Nudelsalat hält ihn nicht frisch. Eine Dose mit winzigen Silberteilchen in der Wand soll das aber können. Warum wirkt Silber als Nanopartikel anders als als Löffel? Wie lautet deine erste Idee?\n\nWenn du gleich mit einer Aufgabe starten willst, nimm diese:\n\n**Käse in neuer Folie** (alle Angaben sind Modellwerte)\nEine erfundene Firma verpackt Käse in Folie aus Polyethen mit Silber-Nanopartikeln. Für eine Packung braucht sie 12 g Folie. In jedem Kilogramm Folie sind 0,25 g Silber verteilt. Stell dir die Teilchen als Würfel mit 30 nm Kante vor. 1 cm³ Silber wiegt 10,5 g.\n\n1. Welche Aufgabe hat in dieser Folie das Polyethen, welche das Silber? Berechne, wie viel Silber in einer Packung steckt und welche Oberfläche es hat. Vergleiche mit einem Silberlöffel (30 g, etwa 30 cm² Oberfläche).\n2. Ein Hersteller bietet andere Silber-Nanopartikel an. Er nennt nur ihre Oberfläche: 120 m² je Kubikzentimeter Silber. Rechne rückwärts: Wie lang ist die Kante dieser Teilchen? Würde die gleiche Masse davon mehr Ionen liefern als das Silber in der Folie oder weniger?\n3. Ein Labor lagert Käse sieben Tage lang. Danach zählt es je Gramm die lebenden Bakterien, die ihn verderben:\n\n| Folie | außen am Käse | innen im Käse |\n| --- | --- | --- |\n| ohne Silber | 90 000 | 400 |\n| mit Silber | 3 000 | 400 |\n\n   Was zeigen diese Zahlen, und was zeigen sie nicht?\n4. Die Firma rechnet mit vier Millionen Packungen im Jahr. Wie viel Silber ist das? Stell Nutzen und Risiken gegenüber. Würdest du die Folie einführen? Begründe deine Entscheidung.\n\nDu kannst die Aufgabe Teil für Teil bearbeiten. Wenn dir etwas unklar ist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "978a6f25-0601-5457-9211-aab206c95603"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Von den drei Bereichen habe ich noch nichts richtig bearbeitet, nur die Voraussetzungen. Meine erste Idee: Nanopartikel haben im Verhältnis zur Masse eine viel größere Oberfläche als ein Löffel, also können viel mehr Silberatome Ag⁺-Ionen abgeben, und diese schädigen die Bakterien.",
+   "coach": [
+    "Das ist eine gute erste Idee. Du hast die Kernkette richtig benannt: große Oberfläche, viele Silberatome außen, mehr Ag⁺-Ionen und damit eine Wirkung auf die Bakterien.\n\nZwei Punkte kannst du noch schärfen:\n\n- **Die Menge bleibt gleich.** Es ist nicht mehr Silber da. Ein Gramm Silber bleibt ein Gramm, aber viel mehr Atome liegen außen. Nur dort können sie mit Feuchtigkeit und Sauerstoff reagieren: 4 Ag + O₂ + 4 H⁺ → 4 Ag⁺ + 2 H₂O.\n- **Du kannst es mit Zahlen belegen.** Würfel mit 10 nm Kante haben 600 m² Oberfläche je cm³. Ein Gramm Silber entspricht 1/10,5 cm³, also etwa 57 m². Der Löffel hat dagegen nur rund 1 cm² je Gramm. Das ist über 500 000-mal so viel.\n\nProbier es jetzt selbst an Teil 1 der Aufgabe. Du darfst gern Schritt für Schritt vorgehen:\n\n1. Welche Aufgabe hat das Polyethen in der Folie, welche das Silber? Hinweis: Überleg, was ohne das Polymer mit den Teilchen passieren würde und wie viel Wasser durch ein unpolares Polyolefin kommt.\n2. Wie viel Silber steckt in einer Packung mit 12 g Folie? Rechne mit 0,25 g Silber je kg Folie.\n3. Welche Oberfläche hat dieses Silber bei Würfeln mit 30 nm Kante? Du kannst vom Wert 600 m² je cm³ bei 10 nm ausgehen. Überleg, wie sich die Oberfläche ändert, wenn die Kante dreimal so lang ist.\n4. Wie vergleicht sich das mit dem Silberlöffel (30 g, etwa 30 cm²)?\n\nSchreib mir deine Überlegungen und Rechenschritte, auch wenn du bei einem Schritt unsicher bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\n**a) Aufgaben:**\n- Polyethen ist der Träger (Matrix). Es gibt der Folie Form und Stabilität, hält die Partikel getrennt und fest, damit sie nicht verklumpen und nicht direkt in den Käse gelangen. Es ist unpolar, lässt nur wenig Wasser durch und gibt dadurch Ag⁺ eher langsam ab.\n- Silber ist der Wirkstoff: Ag⁺-Ionen schädigen Bakterien.\n\n**b) Silbermasse:**\n12 g = 0,012 kg\n0,012 kg · 0,25 g/kg = 0,003 g = 3 mg Silber pro Packung\n\n**c) Oberfläche:**\nVolumen: V = 0,003 g : 10,5 g/cm³ = 2,86·10⁻⁴ cm³\nFür einen Würfel gilt A/V = 6a²/a³ = 6/a. Bei 10 nm gibt das 600 m²/cm³, das passt zu deinem Wert. Bei 30 nm ist die Kante dreimal so lang, also ist A/V nur ein Drittel: 200 m²/cm³ = 2·10⁶ cm²/cm³.\nA = 2,86·10⁻⁴ cm³ · 2·10⁶ cm²/cm³ ≈ 571 cm² ≈ 0,057 m²\n\n**d) Vergleich mit dem Löffel:**\n- Absolut: 571 cm² gegenüber 30 cm² ist etwa 19-mal so viel Oberfläche, obwohl die Packung nur 3 mg Silber enthält und der Löffel 30 g, also 10 000-mal mehr.\n- Je Gramm: Löffel 30 cm²/30 g = 1 cm²/g. Folie 571 cm²/0,003 g ≈ 190 000 cm²/g (19 m²/g). Das ist etwa 190 000-mal so viel Oberfläche je Gramm.\n\n**Kontrolle:** 19 m²/g liegt unter den 57 m²/g bei 10 nm. Das passt, weil größere Würfel weniger Oberfläche haben, nämlich ein Drittel.\n\nUnsicher bin ich bei der Rolle des Polyethens: Wenn es kaum Wasser durchlässt, wie kommen dann genug Ag⁺-Ionen an die Käseoberfläche? Liegt es daran, dass nur Partikel nahe der Folienoberfläche reagieren?",
+   "coach": [
+    "Teil 1 ist vollständig richtig: die Rollen von Polyethen und Silber, 3 mg Silber, A/V = 6/a, rund 571 cm² und der Vergleich mit dem Löffel. Auch deine Kontrolle gegen die 57 m²/g stimmt.\n\n**Zu deiner Frage:** Ja, genau so ist es. Dazu zwei Ergänzungen:\n\n- Nur Partikel direkt an der Folienoberfläche liefern Ionen. Dort reicht der Kontakt mit dem feuchten Käse für Feuchtigkeit und Sauerstoff. Teilchen tief in der Wand sind vom Wasser abgeschnitten.\n- Die berechneten 571 cm² sind deshalb eine obere Grenze. Wirksam ist nur der Teil an der Folienoberfläche. Bakterien brauchen aber nur wenig Ag⁺, um gestört zu werden, und daher reicht eine langsame, kleine Abgabe an der Kontaktfläche. Das Polyethen wirkt hier wie ein Bremsklotz. Es hält die Teilchen getrennt, und es verhindert, dass alles Silber auf einmal herausgelöst wird.\n\n**Weiter mit Teil 2:** Ein Hersteller nennt für seine Silber-Nanopartikel nur die Oberfläche: 120 m² je cm³ Silber.\n\n1. Rechne rückwärts: Wie lang ist die Kante dieser Würfel? Nutze A/V = 6/a.\n2. Würde die gleiche Masse dieser Teilchen mehr Ag⁺ liefern als das Silber in der Folie (30 nm, 200 m²/cm³) oder weniger? Begründe es kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 2**\n\n**a) Kante rückwärts:**\nA/V = 6/a, also a = 6 / (A/V).\n120 m²/cm³ = 120 · 10⁴ cm² / cm³ = 1,2·10⁶ cm²/cm³\na = 6 / (1,2·10⁶ cm⁻¹) = 5·10⁻⁶ cm = 50 nm\n\nKontrolle: Bei 30 nm sind es 200 m²/cm³, bei 10 nm 600 m²/cm³. 50 nm liegt über 30 nm, also muss die Oberfläche kleiner als 200 m²/cm³ sein. 120 m²/cm³ passt dazu. Auch die Proportion stimmt: 200 · 30/50 = 120.\n\n**b) Vergleich der Ionenabgabe bei gleicher Masse:**\nGleiche Masse heißt gleiches Volumen Silber. Die Oberfläche je cm³ ist bei den neuen Teilchen kleiner (120 statt 200 m²/cm³), nämlich nur 60 % davon. Weniger Oberfläche heißt, dass weniger Silberatome außen liegen und mit Wasser und Sauerstoff reagieren können. Die neuen Teilchen würden also bei gleicher Masse weniger Ag⁺ liefern als die Teilchen in der Folie, ungefähr 0,6-mal so viel.\n\nEinschränkung: Das gilt nur, wenn die Abgabe proportional zur Oberfläche ist und alles andere gleich bleibt (gleiche Feuchtigkeit, gleiche Lage der Teilchen in der Folie). Das ist eine Modellannahme.\n\nIst es richtig, dass ich hier nur die Oberfläche vergleiche und die Geschwindigkeit der Abgabe nicht extra betrachten muss?",
+   "coach": [
+    "Teil 2 ist richtig und sauber begründet: 50 nm, die Kontrolle über die Proportionalität und das Verhältnis von etwa 0,6. Dass du die Modellannahme selbst nennst, ist genau die Haltung, die hier gefragt ist.\n\n**Zu deiner Frage:** Ja, für diese Aufgabe reicht der Vergleich der Oberflächen. Im Modell gilt: Je mehr Oberfläche, desto mehr Ionen je Zeit. Die Geschwindigkeit der Abgabe ist darin schon enthalten. Die Aufgabe fragt nur, welche Teilchen mehr liefern, und das lässt sich mit der Oberfläche beantworten. In der Wirklichkeit käme noch dazu, wie viel Wasser an die Teilchen gelangt und wie sie in der Folie liegen. Diese Einschränkung hast du schon genannt.\n\n**Weiter mit Teil 3:** Ein Labor lagert Käse sieben Tage lang. Danach zählt es je Gramm die lebenden Bakterien, die ihn verderben:\n\n| Folie | außen am Käse | innen im Käse |\n| --- | --- | --- |\n| ohne Silber | 90 000 | 400 |\n| mit Silber | 3 000 | 400 |\n\nWas zeigen diese Zahlen, und was zeigen sie nicht? Geh dabei auf die Außenseite und die Innenseite getrennt ein. Überleg auch, was du noch wissen müsstest, um sicher zu sein, dass die Folie den Käse insgesamt länger frisch hält."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 3**\n\n**Außenseite:**\nOhne Silber sind es 90 000, mit Silber 3 000 Bakterien je Gramm. Das ist etwa 30-mal weniger (90 000 : 3 000 = 30), also eine Abnahme um rund 97 %. Die Silberfolie hemmt also die Bakterien dort, wo sie Kontakt zum Käse hat. Das passt zum Modell: Nur an der Kontaktfläche gelangen Ag⁺-Ionen an den Käse.\n\n**Innenseite:**\nInnen sind es mit und ohne Silber 400. Hier zeigt sich kein Unterschied. Das heißt: Die Ag⁺-Ionen wirken offenbar nicht in die Tiefe des Käses, oder sie kommen dort nicht an. Die Innenseite ist durch die Folie nicht geschützt.\n\n**Was die Zahlen nicht zeigen:**\n- Sie zeigen nicht, dass der Käse insgesamt länger frisch bleibt. Verderb hängt auch von Geruch, Geschmack, Schimmel und Konsistenz ab, nicht nur von der Zahl dieser einen Bakterienart.\n- Wir haben nur einen Zeitpunkt (nach 7 Tagen). Ohne Messung am Anfang sehen wir nicht, ob die Silberfolie das Wachstum wirklich bremst oder ob die Werte vorher schon verschieden waren.\n- Wir wissen nicht, wie viele Wiederholungen es gab. Ein einzelner Ansatz kann zufällig abweichen.\n- Es steht nicht da, ob die Bakterien abgetötet oder nur gehemmt wurden und ob das Silber in den Käse gewandert ist.\n- Die Zählung sagt nichts über andere Mikroorganismen wie Schimmelpilze oder Hefen.\n\n**Was ich noch wissen müsste:**\n- Startwerte der Bakterienzahl zu Beginn (Tag 0) und Werte an mehreren Tagen.\n- Mehrere Proben und Wiederholungen mit Streuung.\n- Sensorische Prüfung (Geruch, Aussehen) und Haltbarkeit insgesamt.\n- Ob Silber in den Käse übergeht, wie viel, und ob es für den Menschen unbedenklich ist.\n\n**Mein Fazit:** Die Daten zeigen eine deutliche Wirkung an der Oberfläche, aber keine Wirkung im Inneren. Dass der Käse insgesamt länger frisch bleibt, folgt daraus noch nicht.\n\nUnsicher bin ich bei einem Punkt: Wenn die Bakterien innen gleich bleiben, kann es sein, dass sie von Anfang an dort waren und gar nicht von außen kommen? Dann würde die Folie das Innere nie beeinflussen können.",
+   "coach": [
+    "Teil 3 ist sehr gut. Du trennst Außen und Innen sauber, deutest die Außenwirkung über die Kontaktfläche und nennst klar, was die Zahlen offenlassen: fehlender Startwert, Wiederholungen, Verderb insgesamt, hemmen oder abtöten, Übergang von Silber.\n\n**Zu deiner Frage:** Ja, das ist eine plausible Erklärung. Bakterien können schon im Käse sein, etwa aus der Milch oder der Herstellung. Eine Folie von außen erreicht sie dann nicht, weil die Ionen nur an der Kontaktfläche entstehen. Die 400 innen sprechen dafür, dass die Folie dort nichts ändert. Beweisen können die Zahlen es allein aber nicht. Dafür bräuchte man den Startwert an Tag 0, den du ja schon genannt hast.\n\n**Weiter mit Teil 4, dem letzten Teil:** Die Firma rechnet mit vier Millionen Packungen im Jahr.\n\n1. Wie viel Silber ist das insgesamt? Gib das Ergebnis in einer sinnvollen Einheit an.\n2. Stell Nutzen und Risiken gegenüber. Verbinde sie dabei mit den Silber-Ionen und mit dem, was du aus Teil 3 weißt.\n3. Würdest du die Folie einführen? Begründe deine Entscheidung und sag, welcher Nachweis dir noch fehlt, um sie zu treffen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Teil 4**\n\n**a) Silbermenge pro Jahr:**\nPro Packung 3 mg Silber.\n4 000 000 · 3 mg = 12 000 000 mg = 12 000 g = 12 kg Silber pro Jahr\n\nKontrolle: 12 g Folie je Packung · 4·10⁶ = 48 000 kg Folie. Davon 0,25 g/kg: 48 000 · 0,25 g = 12 000 g = 12 kg. Das passt.\n\n**b) Nutzen und Risiken:**\n\nNutzen:\n- Ag⁺-Ionen an der Kontaktfläche hemmen Bakterien. Außen sinkt die Zahl von 90 000 auf 3 000 je Gramm (etwa 30-mal weniger).\n- Dadurch könnte der Käse an der Oberfläche langsamer verderben, und es gäbe vielleicht weniger weggeworfene Lebensmittel.\n- Die Menge Silber ist klein: 3 mg je Packung. Das Polyethen bremst die Abgabe.\n\nRisiken:\n- Ag⁺ kann in den Käse übergehen und von Menschen aufgenommen werden. Die Daten sagen dazu nichts.\n- Ag⁺ wirkt nicht gezielt nur auf Verderbniskeime. Es kann auch nützliche Bakterien schädigen, etwa in Umwelt und Kläranlagen.\n- Nanopartikel können sich beim Entsorgen oder Verbrennen der Folie freisetzen, und 12 kg Silber im Jahr gelangen in den Müll oder in die Umwelt.\n- Resistenzen: Bakterien könnten sich an Silber anpassen. Das wäre ein Problem, wenn Silber auch in der Medizin genutzt wird.\n- Die Folie könnte Verbrauchern eine Frische vortäuschen, obwohl innen die Bakterienzahl gleich ist (400) und andere Keime wie Schimmel nicht untersucht wurden.\n\n**c) Entscheidung:**\nNach den bisherigen Daten würde ich die Folie noch nicht einführen. Der Nutzen ist nur an der Außenseite belegt, und die Daten zeigen nicht, dass der Käse insgesamt länger haltbar ist. Die Risiken für Gesundheit und Umwelt sind dagegen noch nicht untersucht. Die Silbermenge ist zwar klein, aber ohne Nachweis, dass sich der Nutzen lohnt, wäre es nicht gerechtfertigt.\n\n**Was mir noch fehlt:**\n- Messung, wie viel Silber in den Käse übergeht (Migration), und eine Bewertung, ob diese Menge für Menschen unbedenklich ist.\n- Haltbarkeitsversuch mit Startwert an Tag 0, mehreren Tagen, Wiederholungen und Geruchs- und Geschmackstest.\n- Untersuchung, wie viel Silber bei der Entsorgung freigesetzt wird.\n\nWenn diese Nachweise vorliegen und der Übergang gering ist, wäre ich bereit, die Folie für Käse mit langer Lagerzeit zu befürworten, weil der Nutzen dann belegt wäre.\n\nIst es in Ordnung, dass ich die Entscheidung von fehlenden Nachweisen abhängig mache, statt klar Ja oder Nein zu sagen?",
+   "coach": [
+    "Die Rechnung stimmt: 12 kg Silber im Jahr, und deine Gegenprobe über die Folienmasse passt dazu. Deine Gegenüberstellung von Nutzen und Risiken ist gut. Du verbindest beides mit den Ag⁺-Ionen und beziehst die Daten aus Teil 3 ein. Das Risiko einer vorgetäuschten Frische hast du selbst erkannt.\n\n**Zu deiner Frage:** Ja, das ist in Ordnung. Eine Entscheidung ist hier nur dann stark, wenn du sie begründest. „Noch nicht, solange Migration, Haltbarkeit und Entsorgung nicht geklärt sind“ ist eine klare Position, weil du die fehlenden Nachweise konkret benennst.\n\nNach meiner Einschätzung hast du das Lernziel **„Nanostrukturierte Silberwerkstoffe einordnen“** gemeistert, und das ist gespeichert. Du hast die Aufgaben von Polyethen und Silber genannt, die Oberfläche (rund 571 cm²) berechnet und rückwärts auf 50 nm geschlossen. Außerdem hast du die Zählung gedeutet und ihre Grenzen benannt. Zuletzt hast du Nutzen und Risiken abgewogen und die Entscheidung begründet.\n\nAls Nächstes steht eine Prüfung zur Wahl: **„Der Becher an der Obsttheke“**. Sie greift Silber-Ionen, Oberfläche und Nutzen-Risiko wieder auf. Die Alternative ist **„Planare chromatografische Trennungen durchführen und auswerten“**.\n\nIst es für dich in Ordnung, weiterzumachen? Wenn ja, sag mir, welches von beiden du möchtest. Du kannst auch noch bei Fragen zu diesem Ziel bleiben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "afa7dae7-9378-5687-aa8d-69a04afaa0d8",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a9fedc14-93ea-500d-90a2-9f1ffbc38610"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Bei „weiter“ bin ich nicht sicher, welches Ziel du meinst. Die Prüfung läuft wie eine Klausur: Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst einmal ab. Deshalb frage ich kurz nach.\n\n1. **Der Becher an der Obsttheke** (Prüfung): Oberflächen mit feinen Noppen, Silber-Ionen aus Bechern, Rückschluss von der Oberfläche auf die Korngröße und eine Nutzen-Risiko-Abwägung. Das ist inhaltlich die direkte Fortsetzung des gerade gemeisterten Ziels.\n2. **Planare chromatografische Trennungen durchführen und auswerten**: ein neues Thema mit stationärer Phase, Laufmittel, Rohdaten und Rf-Werten.\n\nWelche der beiden Möglichkeiten soll es sein?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich möchte Option 1, „Der Becher an der Obsttheke“, weil sie direkt an das Silberthema anschließt.",
+   "coach": [
+    "Dein aktives Lernziel: Der Becher an der Obsttheke\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird dann so bewertet, wie es vorliegt.\n\n---\n\nEine erfundene Firma hat einen Becher aus Polypropen entwickelt. In der Wand stecken Silberteilchen, die Lebensmittel länger frisch halten sollen. Der Deckel ist innen mit feinen Noppen aus demselben Polypropen bedeckt, jede etwa 80 nm breit. Alle Angaben sind Modellwerte. Stell dir die Silberteilchen als Würfel vor.\n\n**A · Deckel, Wand und Pulver**\n\nObstsaft bleibt innen am Deckel in Kugeln liegen und rollt ab, der Kontaktwinkel beträgt 155°. Nun füllt jemand Olivenöl ein und schüttelt den Becher. Ölmoleküle bestehen vor allem aus langen Ketten von Kohlenstoff und Wasserstoff.\n\n- Wie verhält sich das Öl am Deckel? Erkläre den Unterschied zum Saft mit den Kräften und mit dem Bau der Oberfläche.\n- Ein anderer Deckel wurde mit einem rauen Schwamm gescheuert. Wasser bildet darauf nur noch einen Winkel von 104°. Was hat dieser Deckel verloren, was nicht?\n\nVon der Wand gibt es drei Versionen. Jeder Becher stand einen Tag lang mit 100 mL Wasser gefüllt. Danach wurde gemessen, wie viel Silber als Ionen im Wasser war. 1 µg ist ein Tausendstel Milligramm.\n\n| Becher | Silber | Kante der Teilchen | Ort des Silbers | Silber-Ionen im Wasser |\n| --- | --- | --- | --- | --- |\n| K | 2,0 mg | 15 nm | in der ganzen Wand | 1,8 µg |\n| L | 2,0 mg | 90 nm | in der ganzen Wand | 0,3 µg |\n| M | 0,1 mg | 15 nm | in einer dünnen Schicht auf der Innenseite | 2,4 µg |\n\n- Warum gibt K gerade sechsmal so viel ab wie L?\n- Warum gibt M am meisten ab, obwohl darin am wenigsten Silber steckt?\n\nFür die Serie wird neues Silberpulver geliefert. Auf der Dose steht „Nanopartikel, 25 nm“. Ein Messgerät findet für 1 g des Pulvers eine Oberfläche von 4,0 m². 1 cm³ Silber wiegt 10,5 g.\n\n- Wie lang ist die Kante der Körner wirklich?\n- Ist der Name auf der Dose berechtigt?\n- Nenne zwei mögliche Ursachen für diesen Messwert.\n\n**B · Ein Fall für ein Verbot?**\n\nOle liest an der Theke „mit Nano-Silber“ und sagt: „Ein Silberlöffel ist harmlos, aber dieses Silber schadet Bakterien. Also ist es ein anderer Stoff, und zwar ein giftiger. Nano heißt eben giftig. So ein Becher gehört für alle Lebensmittel verboten.“\n\n- Was stimmt daran, was nicht?\n- Wie erklärst du die Wirkung stattdessen?\n\nAn der Theke soll es drei Füllungen geben: Melonenstücke in ihrem Saft, Olivenöl zum Dippen und geröstete Mandeln.\n\n- Bei welcher Füllung kann das Silber überhaupt etwas nützen?\n- Wäg für diese Füllung Nutzen und Risiko ab und entscheide.\n- Welche Angabe fehlt dir noch?\n\n---\n\nSchick deine vollständige Bearbeitung, wenn du fertig bist, geschrieben oder gesprochen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a9fedc14-93ea-500d-90a2-9f1ffbc38610",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9fedc14-93ea-500d-90a2-9f1ffbc38610",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "978a6f25-0601-5457-9211-aab206c95603"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9fedc14-93ea-500d-90a2-9f1ffbc38610",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Der Becher an der Obsttheke**\n\n**A · Deckel, Wand und Pulver**\n\n*Öl am Deckel*\n- Das Öl bleibt nicht als Kugel liegen, sondern benetzt den Deckel und breitet sich aus. Der Kontaktwinkel ist klein, und es rollt nicht ab.\n- Kräfte: Wasser hat starke Kräfte zwischen den Molekülen (Wasserstoffbrücken). Zum unpolaren Polypropen hat es nur schwache van-der-Waals-Kräfte. Deshalb zieht sich Saft zur Kugel zusammen.\n- Öl und Polypropen sind beide unpolar und haben nur van-der-Waals-Kräfte. Die Anziehung zwischen Öl und Deckel ist ähnlich stark wie die im Öl selbst, deshalb benetzt es.\n- Bau der Oberfläche: Beim Saft bleibt zwischen den Noppen Luft. Der Tropfen sitzt auf den Spitzen und auf dem Luftpolster, und es bleibt wenig Kontaktfläche (Lotus-Effekt).\n- Das Öl kriecht dagegen zwischen die Noppen und verdrängt die Luft. Die Noppen schützen also nur vor Wasser, nicht vor Öl.\n\n*Gescheuerter Deckel (104°)*\n- Verloren hat er die Nanostruktur, also die Noppen. Dadurch gibt es kein Luftpolster mehr, und die Superhydrophobie (155°) ist weg.\n- Nicht verloren hat er das Material und die chemische Eigenschaft. Das Polypropen ist weiterhin unpolar und wasserabweisend (104° ist größer als 90°).\n\n*Becher K, L, M*\n- K gegen L: Die Silbermasse ist gleich (2,0 mg), aber L hat eine sechsmal so lange Kante (90 nm gegenüber 15 nm). Mit A/V = 6/a hat L pro Volumen nur ein Sechstel der Oberfläche. Ionen entstehen nur an der Oberfläche (4 Ag + O₂ + 4 H⁺ → 4 Ag⁺ + 2 H₂O), deshalb gibt L ein Sechstel ab: 1,8 µg : 0,3 µg = 6.\n- M: Das Silber liegt in einer dünnen Schicht an der Innenseite und hat direkten Kontakt mit dem Wasser. In K und L liegen die meisten Teilchen tief im Polypropen, das kaum Wasser durchlässt. Dort können sie nicht reagieren.\n- Je mg Silber gibt M 24 µg/mg ab, K nur 0,9 µg/mg. Das ist rund 27-mal so viel. Entscheidend ist also, wie viel Oberfläche das Wasser erreicht, nicht die gesamte Silbermasse.\n\n*Pulver*\n- Rechnung: A/V = 4,0 m²/g · 10,5 g/cm³ = 42 m²/cm³ = 4,2·10⁵ cm²/cm³\n- a = 6 / (A/V) = 6 / (4,2·10⁵ cm⁻¹) ≈ 1,43·10⁻⁵ cm ≈ 143 nm\n- Kontrolle: Bei 25 nm wären es 6/(25·10⁻⁷ cm) = 2,4·10⁶ cm²/cm³ = 240 m²/cm³, also 22,9 m²/g. Gemessen sind 4,0 m²/g, das ist 5,7-mal weniger. Dazu passt 143 nm : 25 nm ≈ 5,7.\n- Der Name ist nicht berechtigt. Nano heißt etwa 1 bis 100 nm, und 143 nm liegt darüber. Das gilt, wenn man die Körner als Würfel annimmt.\n- Zwei mögliche Ursachen:\n  1. Die Teilchen sind verklumpt oder zusammengesintert (Agglomerate). Dann liegt ein Teil der Oberfläche innen und wird nicht gemessen. Die Einzelkörner könnten trotzdem 25 nm groß sein.\n  2. Die Körner haben sehr verschiedene Größen. Wenige große Körner tragen viel Masse, aber wenig Oberfläche, und der Mittelwert wird größer. Auch eine Beschichtung oder Verunreinigung, die Oberfläche verdeckt, wäre möglich.\n\n**B · Ein Fall für ein Verbot?**\n\n*Was stimmt, was nicht?*\n- Es stimmt, dass Ag⁺-Ionen Bakterien schädigen. Das gilt aber auch für Silber im Löffel, nur viel schwächer.\n- Es stimmt nicht, dass es ein anderer Stoff ist. Es ist derselbe Stoff, Silber (Ag), nur fein verteilt. Die Teilchen sind die gleichen Atome.\n- Es stimmt nicht, dass Nano giftig bedeutet. Wirkung und Risiko hängen davon ab, wie viel Ag⁺ freigesetzt wird und wie viel ein Mensch aufnimmt (Dosis). Die Teilchengröße allein sagt das nicht.\n- Ein Verbot für alle Lebensmittel ist zu pauschal. Es kommt auf die Füllung an, ob das Silber überhaupt wirkt oder freigesetzt wird.\n\n*Meine Erklärung*\n- Beim Nanosilber liegen bei gleicher Masse viel mehr Atome außen (A/V = 6/a). Dort reagieren sie mit Wasser, Sauerstoff und H⁺ zu Ag⁺.\n- Das Ag⁺ bindet an Proteine und Enzyme der Bakterien und stört sie. Beim Löffel entsteht dagegen nur sehr wenig Ag⁺.\n- Der Unterschied ist also ein Mengenunterschied durch die Oberfläche, kein anderer Stoff.\n\n*Füllungen*\n- Nützen kann das Silber nur bei den Melonenstücken in ihrem Saft. Ag⁺ entsteht nur mit Wasser und gelangt nur in einer wässrigen Lösung zu den Bakterien, und Melonensaft ist feucht und für Keime gut.\n- Olivenöl enthält kaum Wasser, und die Ionen lösen sich nicht in unpolarem Öl. Bakterien wachsen dort ohnehin kaum.\n- Geröstete Mandeln sind trocken, dort gibt es kaum Bakterienwachstum und keine Ionenbildung.\n\n*Abwägung für Melone*\n- Nutzen: Der Saft hat Kontakt mit der Wand, und die Keime in der Kontaktzone werden gehemmt (wie in der Folie: Außenseite 30-mal weniger). Das könnte das Obst länger frisch halten und Abfall verringern.\n- Risiko: Die Ionen gehen in den Saft über und werden gegessen. Saft ist sauer, das heißt mehr H⁺, und deshalb könnte mehr Ag⁺ frei werden als im Wassertest. Außerdem gelangt Silber über den Müll in die Umwelt, Bakterien könnten Resistenzen entwickeln, und Frische könnte vorgetäuscht werden.\n- Die Mengen im Test sind klein (0,3 bis 2,4 µg je 100 mL und Tag).\n- Entscheidung: Ich würde den Becher nur für die Melone zulassen, mit Becher L oder K (Silber in der Wand, geringe Abgabe) und nicht mit M, das am meisten abgibt. Dafür müsste die Migration unter einem Grenzwert liegen und der Nutzen belegt sein. Für Öl und Mandeln sind die Becher überflüssig, dort würde ich sie nicht einsetzen.\n\n*Welche Angabe fehlt mir noch?*\n- Wie viel Silber bei Saft (sauer, kühl und mehrere Tage) wirklich in die Melone übergeht, und der Grenzwert, den ein Mensch täglich ohne Schaden aufnehmen darf.\n- Ein Haltbarkeitsversuch mit Melone und Saft, mit Startwert an Tag 0, mehreren Tagen, Wiederholungen und Geruchs- und Geschmackstest, der zeigt, dass der Becher wirklich länger frisch hält.\n- Wie viel Silber bei der Entsorgung freigesetzt wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten**. Nach meiner Einschätzung ist „Der Becher an der Obsttheke“ damit gemeistert, und das ist gespeichert.\n\n**Bewertung der Teile**\n\n- **A1, Deckel (3 von 3):** Du hast richtig erklärt, warum der Saft auf den Noppenspitzen und dem Luftpolster liegt. Das Öl benetzt den Deckel, weil beide nur van-der-Waals-Kräfte haben, und es zieht in die Lücken. Aus 104° hast du richtig geschlossen, dass die Noppen fehlen und der Deckel noch hydrophob ist.\n- **A2, Becher K, L und M (3 von 3):** Du hast alles mit der Silberoberfläche begründet, die das Wasser erreicht, und nicht mit der Silbermasse. Den Faktor 6 hast du aus den Kantenlängen hergeleitet. Dass M am meisten abgibt, hast du mit der Lage direkt am Wasser erklärt.\n- **A3, Pulver (3 von 3):** Du kommst auf 143 nm und hast den Namen „Nanopartikel“ zu Recht abgelehnt. Als Ursachen nennst du Verklumpung und eine breite Größenverteilung. Dazu hast du eine saubere Gegenprobe mit 25 nm gerechnet.\n- **B, Verbot (3 von 3):** Du hast Oles Fehlschluss richtig aufgelöst: derselbe Stoff, nur mit mehr Oberfläche, und es kommt auf die Dosis an. Öl und Mandeln scheiden aus, weil dort kein Wasser für die Ionen da ist. Für die Melone hast du Nutzen und Risiko abgewogen und die fehlenden Angaben benannt.\n\n**Zur Musterlösung:** Sie stimmt in allen Kernpunkten mit deiner Bearbeitung überein. Nur bei der Entscheidung für die Melone kommt sie zu einem anderen Ergebnis. Sie würde den Becher auch dafür nicht einführen, solange kein deutlicher Vorteil gegenüber dem gleichen Becher ohne Silber belegt ist. Du lässt ihn dagegen unter Bedingungen zu, nämlich mit Grenzwert und Haltbarkeitsnachweis. Beides ist gleichwertig begründet, denn die Aufgabe verlangt eine begründete Entscheidung und keine bestimmte. Ein Gedanke aus der Musterlösung fehlt bei dir noch: Du hast den Vergleich mit dem gleichen Becher ohne Silber nicht ausdrücklich genannt. Geschnittene Melone wird oft am selben Tag gegessen und lässt sich kühlen, deshalb ist dieser Vergleich wichtig.\n\nAls Nächstes steht **„Planare chromatografische Trennungen durchführen und auswerten“** an. Ist es für dich in Ordnung, damit weiterzumachen? Du kannst auch noch bei Fragen zur Prüfung bleiben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a9fedc14-93ea-500d-90a2-9f1ffbc38610",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a9fedc14-93ea-500d-90a2-9f1ffbc38610",
+      "expectedStateVersion": 26,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a9fedc14-93ea-500d-90a2-9f1ffbc38610",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "978a6f25-0601-5457-9211-aab206c95603"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.5,
+    "learner": 36.1
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Planare chromatografische Trennungen durchführen und auswerten\n\nDie Voraussetzung „Reinstoffe und Gemische unterscheiden“ ist erledigt. Zum Einstieg: Ein Wassertropfen fällt auf einen schwarzen Filzstiftstrich, und am Rand wird es blau und rosa. Aus welchen Farben besteht schwarze Tinte, und wie könntest du das zu Hause mit Papier und Wasser herausfinden?\n\nWie würdest du das aufbauen? Überleg dir zum Beispiel, was die stationäre Phase ist und was das Laufmittel. Überleg auch, wo du die Startlinie ziehst und womit.\n\nDanach ist diese Aufgabe dran: **Zwei schwarze Stifte im Vergleich**.\n\n**Material:**\n- zwei schwarze, auswaschbare Filzstifte von verschiedenen Herstellern\n- zwei bunte Stifte aus einer der beiden Packungen\n- große Kaffeefilter oder Löschpapier\n- zwei Gläser, die höher als 10 cm sind\n- zwei Untertassen zum Abdecken\n- Bleistift, Lineal, Büroklammern, Kochsalz\n\nWasserfeste Stifte, Alkohol und andere Lösemittel lässt du weg.\n\n**Durchführung:**\n1. Schneide zwei Rechtecke aus demselben Papier, 8 cm breit und 10 cm hoch. Zieh 2 cm über dem unteren Rand die Startlinie.\n2. Setz vier kleine Punkte im Abstand von 2 cm darauf: Schwarz 1, Schwarz 2 und die beiden bunten. Lass sie trocknen und tupf noch zweimal nach.\n3. Roll jedes Papier zu einer Röhre und klammere es nur oben zusammen, ohne dass sich die Ränder unten berühren.\n4. In Glas 1 kommt 1 cm hoch Wasser. In Glas 2 kommt gleich hoch Salzwasser, dafür löst du einen gestrichenen Teelöffel Kochsalz in 200 mL Wasser.\n5. Stell die Röhren hinein und deck ab. Steht die Front etwa 6 cm über der Startlinie, nimmst du das Papier heraus und markierst sie sofort. Das dauert je nach Papier ungefähr zehn bis dreißig Minuten.\n6. Miss nach dem Trocknen. Das Papier kommt in den Restmüll, das Wasser in den Ausguss.\n\n**Rohprotokoll:** Schreib auf, welches Papier und welches Laufmittel du benutzt hast, wie lange es gedauert hat, wo die Front stand und für jeden Punkt Farbe und Strecke jedes Flecks. Auch was misslingt, gehört hinein.\n\n**Auswertung:**\n- Welches Laufmittel trennt besser? Begründe es mit deinen Flecken und berechne damit die Rf-Werte.\n- Bestehen beide Schwarz aus denselben Farben?\n- Welche Farbe darin könnte dieselbe sein wie in einem bunten Stift, welche ist es sicher nicht?\n- Warum bleibt auch die beste Übereinstimmung nur ein Hinweis?\n\n**Falls du den Versuch nicht machen kannst:** Im Wasser liefen alle Farben als ein Streifen mit der Front. Im Salzwasser kam die Front 6,6 cm weit.\n\n| Punkt | Flecken im Salzwasser |\n| --- | --- |\n| Schwarz 1 | rot 2,3 cm, gelb 3,7 cm, blau 5,9 cm |\n| Schwarz 2 | violett 1,2 cm, gelb 3,7 cm, blau 5,9 cm |\n| Gelb | gelb 3,0 cm |\n| Blau | blau 5,9 cm |\n\nMit diesen Daten kannst du die Fragen beantworten. Die eigene Durchführung bleibt dann aber offen.\n\nFang gern mit deiner Idee zum Aufbau an. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "INVALID_INPUT",
+      "message": "clientRequestId must be a UUID."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "978a6f25-0601-5457-9211-aab206c95603",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "978a6f25-0601-5457-9211-aab206c95603",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,827 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "8da670ac-9496-504e-9b82-dc86321468b8",
+ "label": "one-reaction-as-heater-or-battery",
+ "title": "Dieselbe Reaktion als Heizung oder Batterie",
+ "taskId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+ "contentSha256": "sha256:333bff10c00931af1d6a37a070827f13f1cf9930bd7f5ceac4493c5bc5cadc25",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 9: choose_skillpilot_completion_route answered INVALID_INPUT, repaired in the same turn",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll retry with the registered one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8eccb22da1f1d16686ae4422dd669b95b547ced9b784efdf3532c071a46c70cd"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ee91d0e3",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "one-reaction-as-heater-or-battery"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-ee91d0e3/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:a59d4cf2f587ee3a98363b770103749e02daf7f2d327cfd286416270aea091e0",
+   "sha256": "sha256:be2bdcc6111d525e00f258bf5c6d47a521edde39688777580f14ee5c987c9d1e",
+   "bytes": 44642,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f2fcf83131e4b5c257c7f8cc0818da1a744e0e7ecf9cab5124278197f7799c8d",
+    "rubricRevision": "sha256:f1323545b949766546a469fea9eae49f6316251d99b1b217cc3546499282bb55",
+    "fingerprint": "sha256:cada16e9be51f58039f17b078e36239c28eca5191653afce09e897ae505eaeef",
+    "passedAt": "2026-12-24T20:32:24.446643Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f2fcf83131e4b5c257c7f8cc0818da1a744e0e7ecf9cab5124278197f7799c8d",
+    "rubricRevision": "sha256:f1323545b949766546a469fea9eae49f6316251d99b1b217cc3546499282bb55",
+    "fingerprint": "sha256:cada16e9be51f58039f17b078e36239c28eca5191653afce09e897ae505eaeef",
+    "passedAt": "2026-12-24T20:32:24.446643Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+   "toTitle": "Der fehlende Druckwert",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+   "preparedStart": false,
+   "by": "backend",
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll retry with the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:29:40.337Z",
+   "endedAt": "2026-12-24T20:30:46.900Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:30:48.315Z",
+   "endedAt": "2026-12-24T20:33:08.099Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-no-unexpected-errors"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cc803809-fa7f-517c-b356-9f2f7caf21a5": "Energiekonzept auf Donator-Akzeptor-Reaktionen anwenden",
+  "96fd8608-8d98-53f0-9b86-1311c3220fd3": "Elektrische Arbeit galvanischer Zellen ermitteln",
+  "cbe229d6-e0a7-520e-84b2-336d24f0567a": "Wie viel Gas brauchte das Modellauto?",
+  "4dafd8f0-bffb-59cf-b73a-416927ccfdd9": "Der fehlende Druckwert"
+ },
+ "cost": {
+  "coachUsd": 0.7097,
+  "learnerUsd": 0.238,
+  "totalUsd": 0.9477
+ },
+ "startedAt": "2026-12-24T20:29:40.337Z",
+ "finishedAt": "2026-12-24T20:33:08.099Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll retry with the registered one.",
+    "Dein aktives Lernziel: Energiekonzept auf Donator-Akzeptor-Reaktionen anwenden\n\nSchön, dass du weitermachst! Hast du an diesem Ziel schon gearbeitet? Falls ja, sag mir kurz, was du davon schon gelöst hast. Dann setze ich genau dort an.\n\n**Worum es geht:** Mit derselben Reaktion kannst du einen Taschenwärmer oder eine Batterie bauen. Beim Taschenwärmer geht die Energie als Wärme in die Lösung. Das misst du über die Temperatur:\n\nQ = m · c · ΔT, mit c = 4,18 J/(g·K) für verdünnte Lösungen.\n\nBeispiel: In 50 g Lösung reagieren 0,0050 mol Cu²⁺ mit Zink (Zn + Cu²⁺ → Zn²⁺ + Cu). Die Temperatur steigt um 5,2 K. Die Lösung nimmt dabei 1086,8 J auf. Die Reaktion gibt diese Wärme ab, deshalb gilt:\n\nΔ_rH ≈ −1,0868 kJ / 0,0050 mol ≈ −220 kJ/mol\n\n**Aufgabe: Wie oft musst du ablesen?**\n\nBeim Versuch zum Satz von Hess hast du nur mit Anfangs- und Tiefsttemperatur gerechnet. Diesmal nimmst du eine ganze Messreihe auf.\n\n*Versuch (falls du ihn zu Hause machen willst):*\n- Du brauchst Haushaltsessig (5 % Säure, keine Essigessenz), reines Natron, eine hohe Schüssel mit schmalem Boden und ein digitales Küchenthermometer (0,1 °C).\n- Lass alles eine Stunde nebeneinander stehen.\n- Trag eine Schutzbrille und probiere nichts. Lass das Gefäß offen und plane reichlich Platz für Schaum ein.\n- Gib 100 mL Essig in die Schüssel. Miss die Temperatur in der Flüssigkeit, ohne den Boden zu berühren.\n- Rühre insgesamt 5 g Natron in kleinen Portionen ein. Starte die Uhr bei der ersten Zugabe.\n- Lies alle 15 s ab, auch während der Zugabe. Hör erst auf, wenn das Natron ganz eingerührt ist, das Schäumen nachlässt und die Temperatur wieder steigt oder stabil bleibt.\n- Notiere Mengen, Ablauf, Zeiten, alle Werte samt Startwert und Beobachtungen sofort.\n- Gib den Rest nach dem Schäumen mit viel Wasser in den Ausguss.\n\n*Fragen:*\n1. Wie ändert sich die Temperatur bis zum tiefsten Wert? Warum lässt du vorher alles nebeneinander stehen?\n2. Natron liefert Hydrogencarbonat-Ionen (HCO₃⁻). Mit Essigsäure entsteht kurzzeitig Kohlensäure (H₂CO₃), die zerfällt. Erkläre den Schaum und ordne Donator und Akzeptor zu.\n3. Schätze mit den Beispieldaten die Wärme ab, die die Flüssigkeit aufnimmt oder abgibt. Rechne näherungsweise mit 100 g Flüssigkeit und c = 4,18 J/(g·K).\n4. Welchen Wert bekämst du, wenn du ab dem Start nur jede zweite Ablesung verwendest?\n5. Was folgt daraus für den gesamten Vorgang und was für den Protonenübergang allein?\n\n*Beispieldaten* (Abstand 15 s ab dem Start): 22,1 °C, 20,4 °C, 19,2 °C, 18,9 °C, 19,0 °C. Du kannst die Reihe auswerten, auch wenn deine eigene Messung misslingt. Die eigene Messung bleibt dann offen.\n\nSchreib mir gern deine Gedanken, auch unvollständige. Wenn dir etwas unklar ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96fd8608-8d98-53f0-9b86-1311c3220fd3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe an diesem Ziel noch nicht gearbeitet, daher fange ich mit dieser Aufgabe an. Ich habe den Versuch nicht selbst durchgeführt, sondern nur die Beispieldaten ausgewertet. Meine eigene Messung bleibt offen.\n\n**1. Temperaturverlauf**\nDie Temperatur fällt von 22,1 °C auf 18,9 °C (Minimum nach 45 s), also um 3,2 K. Danach steigt sie leicht auf 19,0 °C. Ich lasse alles eine Stunde nebeneinander stehen, damit Essig, Natron, Schüssel und Thermometer dieselbe Temperatur haben. So ist der Startwert verlässlich, und die Abkühlung kommt von der Reaktion und nicht von einem Temperaturunterschied der Ausgangsstoffe.\n\n**2. Schaum, Donator und Akzeptor**\nHCO₃⁻ + CH₃COOH → H₂CO₃ + CH₃COO⁻\nDie Essigsäure gibt ein H⁺ ab und ist der Donator. Das Hydrogencarbonat nimmt es auf und ist der Akzeptor. Die entstehende Kohlensäure zerfällt: H₂CO₃ → H₂O + CO₂. Das CO₂-Gas steigt in Blasen auf, das ist der Schaum.\n\n**3. Wärme mit den Beispieldaten**\nΔT = 18,9 °C − 22,1 °C = −3,2 K\nQ = m · c · ΔT = 100 g · 4,18 J/(g·K) · (−3,2 K) ≈ −1338 J ≈ −1,3 kJ\nDie Flüssigkeit gibt also etwa 1,3 kJ ab. Das Vorzeichen zeigt, dass die Reaktion diese Wärme aufnimmt.\n\n**4. Nur jede zweite Ablesung**\nIch verwende 22,1 °C (0 s), 19,2 °C (30 s) und 19,0 °C (60 s). Der tiefste Wert ist dann 19,0 °C.\nΔT = −3,1 K\nQ = 100 · 4,18 · (−3,1) ≈ −1296 J ≈ −1,3 kJ\nDer Wert ist etwa 3 % kleiner, weil das Minimum bei 45 s fehlt.\n\n**5. Folgerung**\n- **Gesamter Vorgang:** Er ist endotherm. Die Flüssigkeit kühlt ab, und der Wert hängt etwas von der Ablesedichte ab. Mit größerem Abstand unterschätzt man die Abkühlung. Auch der Wärmeaustausch mit der Umgebung und das Einrühren bei Raumtemperatur verfälschen den Wert.\n- **Protonenübergang allein:** Darüber sagt die Messung nichts direkt. Die gemessene Wärme enthält auch das Freisetzen von CO₂ (Gas entsteht, das ist endotherm) und das Mischen. Man kann sie nicht allein dem Protonenübergang zuordnen. Ich vermute, dass die Abkühlung vor allem vom CO₂-Zerfall kommt. Das kann ich hier aber nicht belegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Auswertung ist sauber. Ich habe sie so gelesen:\n\n- **Temperaturänderung:** ΔT = −3,2 K, und die Begründung für die gemeinsame Starttemperatur stimmt.\n- **Donator und Akzeptor:** Du hast sie richtig zugeordnet und den Schaum über den Zerfall von H₂CO₃ erklärt.\n- **Wärme:** Q ≈ −1,3 kJ und die Rechnung mit jeder zweiten Ablesung (≈ −1,3 kJ, etwa 3 % kleiner) stimmen. Du hast die Aussage auch richtig auf den gesamten Vorgang begrenzt. Dass du die CO₂-Vermutung als unbelegt kennzeichnest, ist genau richtig.\n\nDeine eigene Messreihe bleibt offen, das ist in Ordnung.\n\nDas Lernziel verlangt aber auch die **Elektronenübertragung** und die Umrechnung auf die Stoffmenge. Das hast du noch nicht selbst gezeigt, deshalb speichere ich es noch nicht. Hier ist die passende Aufgabe:\n\n**Zink in Silbernitratlösung** (Fachraum-Versuch, nur gedanklich):\n\nZn + 2 Ag⁺ → Zn²⁺ + 2 Ag\n\nIn 80 g verdünnter Lösung reagieren 0,0040 mol Ag⁺ vollständig mit Zink. Die Temperatur steigt um 2,3 K. Nimm c = 4,18 J/(g·K) und vernachlässige Wärmeverluste.\n\n1. Gib an, welches Teilchen Elektronen abgibt (Donator) und welches sie aufnimmt (Akzeptor).\n2. Berechne die Wärme, die die Lösung aufnimmt, und gib dann die Reaktionsenthalpie Δ_rH mit Vorzeichen an. Gib sie **je mol Ag⁺** und **je Formelumsatz** (laut Gleichung) an. Runde auf Zehner.\n3. Ein zweiter Ansatz hat nur 40 g Lösung und dieselbe Stoffmenge Ag⁺. Welchen Temperaturanstieg erwartest du, und was sagt das über den Satz „größerer ΔT bedeutet mehr Energie je Mol“?\n4. Warum liefert dieselbe Reaktion in einer Batterie weniger Wärme in der Lösung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Donator und Akzeptor**\nZn gibt Elektronen ab: Zn → Zn²⁺ + 2 e⁻. Zn ist der Donator.\nAg⁺ nimmt Elektronen auf: Ag⁺ + e⁻ → Ag. Ag⁺ ist der Akzeptor.\nPro Zn werden 2 e⁻ übertragen, die von 2 Ag⁺ aufgenommen werden.\n\n**2. Wärme und Reaktionsenthalpie**\nQ = m · c · ΔT = 80 g · 4,18 J/(g·K) · 2,3 K = 769,1 J ≈ 0,769 kJ\nDie Lösung nimmt 0,769 kJ auf, die Reaktion gibt sie ab. Daher ist Δ_rH negativ.\n\nJe mol Ag⁺: Δ_rH ≈ −0,769 kJ / 0,0040 mol ≈ −192 kJ/mol, gerundet auf Zehner **−190 kJ/mol Ag⁺**.\n\nJe Formelumsatz: Laut Gleichung reagieren 2 mol Ag⁺, also ist n(Umsatz) = 0,0040 mol / 2 = 0,0020 mol.\nΔ_rH ≈ −0,769 kJ / 0,0020 mol ≈ −384 kJ/mol, gerundet **−380 kJ/mol** (je Formelumsatz).\nKontrolle: 2 · (−192) = −384, passt.\n\n**3. Nur 40 g Lösung**\nDieselbe Stoffmenge setzt dieselbe Wärme frei (0,769 kJ). Die Masse ist halb so groß, also ist ΔT doppelt so groß:\nΔT = 769,1 J / (40 g · 4,18 J/(g·K)) ≈ 4,6 K\nDer größere ΔT bedeutet aber nicht mehr Energie je mol. Die Energie je mol ist gleich geblieben (−190 kJ/mol Ag⁺). ΔT hängt auch von der Masse der Lösung ab. Man muss immer Q berechnen und durch die Stoffmenge teilen.\n\n**4. Batterie**\nIn einer Batterie laufen Oxidation und Reduktion räumlich getrennt ab, und die Elektronen fließen über den äußeren Stromkreis. Ein Teil der frei werdenden Energie wird als elektrische Arbeit genutzt (z. B. im Verbraucher). Nur der Rest geht als Wärme in die Lösung. Die gesamte Energie, die die Reaktion freisetzt, ist dieselbe (Δ_rH), sie verteilt sich nur anders. Ganz ohne Wärmeverlust ist eine Batterie nicht, weil auch der Innenwiderstand Wärme erzeugt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Energiekonzept auf Donator-Akzeptor-Reaktionen anwenden“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du selbst gezeigt:\n- **Protonenübertragung:** Du hast die Messreihe ausgewertet und die Wärme mit Vorzeichen berechnet. Dabei hast du die Aussage richtig auf den gesamten Vorgang begrenzt.\n- **Elektronenübertragung:** Du hast Donator und Akzeptor sicher zugeordnet. Q = 769 J und Δ_rH = −190 kJ/mol Ag⁺ bzw. −380 kJ/mol je Formelumsatz stimmen. Deine Kontrolle mit dem Faktor 2 war genau richtig.\n- **Zusammenhang von ΔT, Masse und Energie je mol:** Du hast verstanden, dass ein größerer Temperaturanstieg nicht mehr Energie je mol bedeutet.\n- **Batterie:** Du hast erklärt, dass die Reaktionsenergie in der Batterie auf Arbeit und Wärme verteilt wird.\n\nAls Nächstes steht „Elektrische Arbeit galvanischer Zellen ermitteln“ an. Dort berechnest du die elektrische Arbeit aus U, I und t und ordnest sie als umgewandelte chemische Energie ein.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei Fragen zu diesem Ziel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Elektrische Arbeit galvanischer Zellen ermitteln**\n\nStell dir vor, auf deinem Schreibtisch dreht ein kleiner Motor ein Windrad. Die Zink-Kupfer-Zelle daneben bleibt fast kalt. Wo bleibt die Energie aus der Reaktion?\n\nEin Teil davon kommt als elektrische Arbeit beim Motor an. Du kannst sie aus Messwerten bestimmen:\n\n|W_el| = U · I · t\n\nDas setzt voraus, dass Spannung und Stromstärke in dem betrachteten Abschnitt gleich bleiben und zur selben Messung unter Last gehören.\n\n**Beispiel:** Am Motor liegen 0,80 V an und es fließen 20 mA = 0,020 A. In 300 s gilt:\n|W_el| = 0,80 · 0,020 · 300 J = 4,8 J.\n\nAus Sicht der Zelle ist das W_el = −4,8 J, denn sie gibt die Energie ab.\n\nBeachte auch:\n- Die Leerlaufspannung (ohne Motor, fast kein Strom) gehört nicht zum Strom des laufenden Motors. Du brauchst die Spannung unter Last.\n- Ändern sich die Werte, rechnest du abschnittsweise und addierst die Arbeiten.\n- Gibt die Zelle zusätzlich Wärme ab, addierst du die Beträge von Arbeit und Wärme. Bei gleichem Druck und ohne weitere Arbeit erhältst du so den Betrag der Enthalpieänderung.\n\n**Deine Aufgabe: „Eine Leuchte mit Pause“**\n\nEine Akkuzelle versorgt eine Leselampe. Die Werte gelten jeweils für den ganzen Abschnitt. Den winzigen Strom durch den Spannungsmesser kannst du vernachlässigen.\n- Bis 90 s nach dem Einschalten liegen 1,20 V an und es fließen 150 mA.\n- Von 90 s bis 130 s ist die Lampe ganz vom Akku getrennt. Ein Messgerät zeigt am Akku 1,32 V.\n- Von 130 s bis 250 s leuchtet die Lampe bei 1,15 V und 120 mA.\n\n1. Wie viel elektrische Arbeit erhält die Lampe insgesamt? Weshalb brauchst du eine der Spannungen dafür nicht?\n2. Die Zelle gibt im selben Versuch außerdem 8,24 J Wärme ab. Sie ist am Ende wieder so warm wie am Anfang, der Druck bleibt gleich. Weitere Arbeit und Kabelverluste vernachlässigst du. Woher stammt die Energie der Lampe, und wie groß ist die Enthalpieänderung der Zelle für diesen Lauf?\n3. In welcher der beiden Leuchtphasen fließt mehr Ladung durch die Lampe? Kannst du das schon an der Stromstärke erkennen? Begründe.\n\nProbier es gern erst einmal selbst. Wenn dir etwas unklar ist, erkläre ich es dir an einem weiteren Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Elektrische Arbeit der Lampe**\n\nAbschnitt 1 (0 bis 90 s): |W| = 1,20 V · 0,150 A · 90 s = 16,2 J\nAbschnitt 2 (90 bis 130 s): Lampe getrennt, kein Strom, also W = 0 J\nAbschnitt 3 (130 bis 250 s): Dauer 120 s, |W| = 1,15 V · 0,120 A · 120 s = 16,56 J\n\nInsgesamt: 16,2 J + 16,56 J = 32,76 J, also etwa 32,8 J.\n\nDie 1,32 V aus der Pause brauche ich nicht. Das ist die Leerlaufspannung ohne nennenswerten Strom, und die Lampe bekommt in der Pause keine Energie. Außerdem gehört sie nicht zum Strom der Leuchtphasen.\n\n**2. Energiequelle und Enthalpieänderung**\n\nDie Energie der Lampe stammt aus der chemischen Reaktion in der Zelle, also aus der Abnahme ihrer inneren Energie bzw. Enthalpie.\nDie Zelle gibt 32,76 J elektrische Arbeit und 8,24 J Wärme ab:\n|ΔH| = 32,76 J + 8,24 J = 41,00 J\nDa die Zelle Energie abgibt, gilt ΔH = −41,0 J für diesen Lauf.\n\n**3. Mehr Ladung**\n\nLadung Q = I · t.\nPhase 1: Q = 0,150 A · 90 s = 13,5 C\nPhase 3: Q = 0,120 A · 120 s = 14,4 C\n\nIn Phase 3 fließt mehr Ladung, obwohl die Stromstärke kleiner ist. Man sieht es nicht allein an der Stromstärke, weil die Dauer auch zählt. Phase 3 dauert länger (120 s statt 90 s), und das gleicht den kleineren Strom mehr als aus.\n\nKurze Kontrolle: 13,5 C · 1,20 V = 16,2 J und 14,4 C · 1,15 V = 16,56 J, das passt zu Teil 1.",
+   "coach": [
+    "Das Lernziel „Elektrische Arbeit galvanischer Zellen ermitteln“ ist gemeistert und gespeichert. Dein Ergebnis ist richtig, und du hast alle Teile selbstständig gelöst.\n\n- **Arbeit abschnittsweise:** Du hast W = U · I · t für beide Leuchtphasen berechnet (16,2 J und 16,56 J) und zu 32,76 J addiert. Die Pause trägt 0 J bei, weil kein Strom fließt.\n- **Spannungsauswahl:** Du hast erkannt, dass die 1,32 V eine Leerlaufspannung sind. Sie gehört nicht zur Messung unter Last und wird nicht gebraucht.\n- **Energiebilanz:** Die Energie der Lampe stammt aus der chemischen Reaktion. Mit 32,76 J Arbeit und 8,24 J Wärme ergibt sich ΔH = −41,0 J.\n- **Ladung:** Du hast Q = I · t genutzt (13,5 C gegenüber 14,4 C). Daran hast du gezeigt, dass die Stromstärke allein nicht reicht, weil die Dauer mitzählt. Deine Kontrolle über Q · U war ebenfalls gut.\n\nAls Nächstes steht im Lernpfad die Prüfung **„Wie viel Gas brauchte das Modellauto?“** an. Sie ist eine schriftliche Prüfung mit drei Teilen, die du einmal komplett und allein abgibst. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung **„Wie viel Gas brauchte das Modellauto?“**. Du kannst höchstens 20 Punkte erreichen. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher kann ich keinen Teil prüfen, kommentieren oder dir Hinweise geben. Die Antworten kannst du schreiben oder sprechen.\n\n---\n\nEin Modellauto fährt mit einer Brennstoffzelle. Das ist eine galvanische Zelle, der man die Ausgangsstoffe laufend zuführt. Wasserstoff gibt Elektronen ab, Sauerstoff nimmt sie auf. Es entsteht flüssiges Wasser. Im Labor kann man dieselbe Reaktion auch direkt ablaufen lassen.\n\n2 H₂ + O₂ → 2 H₂O\n\nDie folgenden Beispieldaten gelten für gleichbleibenden Druck. Die Produkte haben am Ende dieselbe Temperatur wie die Ausgangsstoffe zu Beginn. Außer Volumenarbeit ist nur elektrische Arbeit möglich.\n\n**A · Auf dem Prüfstand.** Bei der direkten Reaktion nimmt ein Ölbad die ganze abgegebene Wärme auf. Für das Öl gilt c = 2,00 J/(g·K).\n\n| Versuch | Verbrauch an Wasserstoff | Masse des Öls | Temperaturanstieg |\n| --- | --- | --- | --- |\n| P | 0,0040 mol | 143 g | 4,0 K |\n| R | 0,0060 mol | 429 g | 2,0 K |\n\nWelches Bad nimmt insgesamt mehr Wärme auf? Vergleiche die Wärmeabgabe je Mol Wasserstoff mit Rechenweg. Wie kommt der Unterschied am Thermometer zustande?\n\nNun gibt die Zelle Wärme ans Ölbad ab. Der Motor läuft außerhalb des Bads. Die Zelle versorgt nur ihn. Verluste in den Leitungen kannst du vernachlässigen. Vor dem Lauf zeigte die Zelle bei abgetrenntem Motor 0,98 V. Beide Messgeräte starten gleichzeitig. Sie zeichnen nur Änderungen auf. Für jede Größe gilt der letzte Wert, bis das zugehörige Gerät einen neuen meldet.\n\n| Zeitpunkt | Spannung | Stromstärke |\n| --- | --- | --- |\n| Start | 0,73 V | 600 mA |\n| nach 180 s | 0,67 V | kein Eintrag |\n| nach 360 s, Gangwechsel | 0,64 V | 850 mA |\n| nach 560 s | Ende | Ende |\n\nWie viel elektrische Arbeit kommt während des ganzen Laufs am Motor an? Zeig den Rechenweg und begründe deine Auswahl der Spannungen. Mit welchem Vorzeichen steht diese Arbeit in der Bilanz der Zelle?\n\nDas Bad hat in diesem Lauf die gesamte Wärme der Zelle aufgenommen, 312 J. Die Anzeige für den Gasverbrauch ist ausgefallen. Wie viel Wasserstoff hat die Zelle verbraucht? Begründe deinen Ansatz mit der Herkunft der Energie am Motor. Die Stoffe haben bei beiden Wegen dieselben Anfangs- und Endzustände. Warum muss das Bad für diese Rechnung vom Motor getrennt sein?\n\n**B · Die nächste Fahrt.** Ein erfundener Testbericht enthält folgende Überlegung: „Im langsamen Gang messen wir 0,75 V bei 450 mA, im schnellen 0,55 V bei 900 mA. Im langsamen Gang bekommt der Motor also bei gleicher Ladungsmenge mehr Energie. Damit bekommt er auch in gleicher Zeit mehr Energie.“\n\nPrüfe beide Schlüsse. Rechne für je 80 s mit konstanten Werten und erkläre, welche Rolle die Ladung spielt.\n\n**C · Deine Messung.** Leg dein eigenes Rohprotokoll zu einer Temperaturmessung bei einem Protonenübergang vor. Du kannst dein Protokoll aus der Übung nutzen. Zeig daran mit Mengen, Ablauf, Zeiten und unveränderten Temperaturwerten, wie du die Temperaturänderung ermittelt hast. Was lässt sich aus deiner Messreihe über die Wärmeaufnahme des gesamten Vorgangs schließen? Wie könntest du bei einer Wiederholung einen kurzen Tiefpunkt zwischen zwei Ablesungen besser erfassen?\n\n*Beispieldaten ersetzen dein Protokoll nicht.*\n\n---\n\nWenn du nur einen Teil bearbeiten kannst, darfst du abgeben, was du hast. Es wird so bewertet, wie es vorliegt. Du kannst auch ohne Wertung aussteigen. Schick deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Wie viel Gas brauchte das Modellauto?**\n\n**A · Auf dem Prüfstand**\n\n*Wärme je Mol Wasserstoff (Q = c · m · ΔT):*\n- P: Q = 2,00 · 143 · 4,0 J = 1144 J. Je Mol H₂: 1144 J / 0,0040 mol = 286 000 J/mol = 286 kJ/mol.\n- R: Q = 2,00 · 429 · 2,0 J = 1716 J. Je Mol H₂: 1716 J / 0,0060 mol = 286 000 J/mol = 286 kJ/mol.\n\nDas Bad in R nimmt insgesamt mehr Wärme auf (1716 J gegen 1144 J). Je Mol Wasserstoff ist die Wärme in beiden Versuchen gleich. Der Temperaturanstieg ist in R trotzdem kleiner, weil dort zwar 1,5-mal so viel Wärme anfällt, die Ölmasse aber 3-mal so groß ist. Also gilt ΔT = 1,5/3 = 0,5 des Werts in P, und das sind 2,0 K statt 4,0 K.\n\n*Elektrische Arbeit am Motor:*\nIch nehme die Spannung unter Last. Die 0,98 V ohne Motor sind die Leerlaufspannung und gehören nicht zum Strom. Beim Strom gilt 600 mA von 0 bis 360 s, weil bei 180 s kein neuer Wert kommt. Danach gelten 850 mA.\n- 0–180 s: 0,73 V · 0,600 A · 180 s = 78,84 J\n- 180–360 s: 0,67 V · 0,600 A · 180 s = 72,36 J\n- 360–560 s: 0,64 V · 0,850 A · 200 s = 108,8 J\n\nSumme: |W_el| = 260,0 J. In der Bilanz der Zelle steht W_el = −260 J, weil die Zelle die Energie abgibt.\n\n*Verbrauchter Wasserstoff:*\nDie Energie am Motor und die Wärme im Bad stammen aus der Abnahme der Enthalpie der Zelle:\n|ΔH| = 260 J + 312 J = 572 J, also ΔH = −572 J.\nAus der direkten Reaktion gilt −286 kJ/mol H₂. Daraus folgt n(H₂) = 572 J / 286 000 J/mol = 0,0020 mol.\nKontrolle: 0,0020 mol · 286 kJ/mol = 0,572 kJ. Das passt.\n\nDie Anfangs- und Endzustände sind in beiden Wegen gleich, und ΔH ist eine Zustandsgröße. Deshalb darf ich den Wert aus dem Prüfstand übertragen. Das Bad muss vom Motor getrennt sein, weil es sonst auch die Wärme aus dem Motor aufnehmen würde. Dann wäre die Wärme nicht mehr nur die der Zelle, und die Arbeit würde ich doppelt zählen oder falsch aufteilen.\n\n**B · Die nächste Fahrt**\n\n*Schluss 1 (gleiche Ladung):* Energie je Ladung ist U. Im langsamen Gang sind das 0,75 J/C, im schnellen 0,55 J/C. Bei gleicher Ladung bekommt der Motor im langsamen Gang also mehr Energie. Der Schluss stimmt.\n\n*Schluss 2 (gleiche Zeit):* Ich rechne mit 80 s.\n- Langsam: Q = 0,450 A · 80 s = 36 C und W = 0,75 V · 36 C = 27 J.\n- Schnell: Q = 0,900 A · 80 s = 72 C und W = 0,55 V · 72 C = 39,6 J.\n\nIm schnellen Gang bekommt der Motor in gleicher Zeit mehr Energie. Der zweite Schluss ist also falsch. Die Ladung verbindet beide Aussagen über W = U · Q. Im schnellen Gang ist die Energie je Ladung kleiner, aber es fließt doppelt so viel Ladung. Man darf also nicht nur die Spannung vergleichen.\n\n**C · Meine Messung (Rohprotokoll)**\n\n*Versuch:* Zitronensäure und Natron in Wasser (Protonenübergang von der Säure auf Hydrogencarbonat).\n*Material:* Isolierter Becher mit Deckel, Küchenthermometer (Anzeige 0,1 °C), Küchenwaage, Handy-Stoppuhr.\n*Mengen:* 200 g Leitungswasser, 10,0 g Zitronensäure (wasserfrei, ≈ 0,052 mol), 8,0 g Natron (NaHCO₃, ≈ 0,095 mol).\n\n*Ablauf:*\n1. Die Säure wurde vorher gelöst, und ich habe die Starttemperatur eine Weile beobachtet.\n2. Ablesung alle 30 s.\n3. Bei t = 150 s habe ich das Natron auf einmal hineingegeben und umgerührt.\n\n*Rohwerte (unverändert):*\n\n| t in s | 0 | 30 | 60 | 90 | 120 | 150 | 180 | 210 | 240 | 270 | 300 | 330 | 360 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| T in °C | 21,6 | 21,6 | 21,5 | 21,5 | 21,5 | 21,5 | 19,8 | 19,2 | 19,5 | 19,7 | 19,9 | 20,0 | 20,1 |\n\n*Was schiefging:* Beim Eingeben habe ich die Ablesung bei 150 s erst nach dem Natron gemacht. Der Schaum hat bei 180 s den Fühler umgeben. Der tiefste Punkt lag vermutlich zwischen 180 und 240 s, und ich habe ihn nur grob erwischt. Der Becher ist außerdem nicht perfekt isoliert, deshalb steigt die Temperatur nachher wieder.\n\n*Auswertung:*\n- Vor der Zugabe war T ≈ 21,5 °C. Der tiefste gemessene Wert ist 19,2 °C, also ΔT ≈ −2,3 K. Der echte Tiefpunkt war wohl noch etwas tiefer, deshalb schätze ich ΔT ≈ −2,3 bis −2,5 K.\n- Die Masse im Becher ist etwa 218 g, mit c ≈ 4,18 J/(g·K) für die Lösung.\n- Q ≈ 218 · 4,18 · 2,4 J ≈ 2,2 kJ.\n\nDie Lösung kühlt sich ab, also nimmt der Vorgang Wärme aus der Umgebung auf. Er ist endotherm, ΔH ist positiv. Je Mol Natron (das ist der begrenzende Stoff) sind das ungefähr +23 kJ/mol. Das ist ein Mindestwert, weil aus der Raumluft Wärme nachfloss. Das Gas CO₂ und der Becher selbst sind in der Rechnung auch nicht berücksichtigt. Mehr als diese Größenordnung lässt die Messreihe nicht zu.\n\n*Verbesserung bei einer Wiederholung:*\n- Alle 5 bis 10 s ablesen, oder das Thermometer mit dem Handy filmen und danach genau auswerten.\n- Ein Thermometer mit Minimalwert-Speicher benutzen.\n- Ständig rühren und das Natron in kleinen Portionen zugeben, damit kein Schaum den Fühler stört.\n- Die Abkühlkurve nach dem Tiefpunkt zurück auf den Zugabezeitpunkt extrapolieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Du hast die Prüfung bestanden, und das Ergebnis ist gespeichert.** Das Lernziel „Wie viel Gas brauchte das Modellauto?“ ist damit gemeistert. Die Bestehensgrenze lag bei 17 Punkten.\n\n**A1 (4/4):** Du hast 1144 J in P und 1716 J in R berechnet. Je Mol Wasserstoff ergeben sich in beiden Versuchen 286 kJ. Dass der Anstieg in R nur halb so groß ist, hast du richtig erklärt: Es ist die 1,5-fache Wärme, verteilt auf die dreifache Ölmasse.\n\n**A2 (4/4):** Du hast die Leerlaufspannung von 0,98 V zu Recht nicht verwendet. Den ersten Gang hast du in zwei Abschnitte geteilt (78,84 J und 72,36 J) und den zweiten Gang mit 108,8 J berechnet. Das ergibt 260 J, bei der Zelle mit dem Vorzeichen −260 J. Die Musterlösung rechnet dasselbe in einem Schritt: (0,73 + 0,67) · 0,600 · 180 J = 151,2 J.\n\n**A3 (4/4):** Du hast Wärme (312 J) und Arbeit (260 J) als zwei Anteile derselben umgewandelten chemischen Energie addiert und kamst auf 0,0020 mol. Auch die Doppelzählung, wenn der Motor im Bad läuft, hast du richtig begründet.\n\n**B (4/4):** Der erste Schluss gilt, denn U ist die Energie je Ladung. Der zweite ist falsch. Du hast 27 J gegen 39,6 J in 80 s berechnet und die doppelte Ladungsmenge im schnellen Gang als Grund genannt.\n\n**C (4/4):** Dein eigenes Protokoll enthielt Mengen, Ablauf, Zeiten und Rohwerte. Du hast ΔT ≈ −2,3 K bestimmt und daraus auf einen endothermen Vorgang geschlossen. Die Abschätzung von rund +23 kJ/mol Natron als Mindestwert war ehrlich. Deine Verbesserungen (engere Ablesungen, Minimalwert-Speicher, Rühren, Extrapolation) treffen genau das Problem des kurzen Tiefpunkts.\n\nEine kleine Anmerkung zu C: Bei einer Wiederholung solltest du die Ablesung genau zum Zeitpunkt der Zugabe festhalten. Dann ist der Startwert eindeutig.\n\nDu hast in diesem Abschnitt jetzt alle drei Ziele gemeistert. Möchtest du als Nächstes weitermachen, zum Beispiel mit einer der weiteren Prüfungen oder einem anderen Abschnitt? Oder machst du hier erst einmal Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24,
+    "learner": 34
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, besonders für den Hinweis zu C. Bei der Wiederholung lese ich genau beim Zugeben ab, damit der Startwert eindeutig ist. Ich habe heute noch Zeit und möchte gern weiterlernen, am liebsten mit dem nächsten Thema im Lernpfad, also einer der weiteren Prüfungen.",
+   "coach": [
+    "Gern, nutzen wir die Zeit. Die Prüfung zum Modellauto ist bestanden und gespeichert. Ich habe deinen Plan zum Ablesen beim Zugeben notiert.\n\nZum Thema galvanische Zellen passen als Nächstes die übrigen Prüfungen im Abschnitt „Galvanische Zellen genau untersucht“:\n\n- **Der fehlende Druckwert**\n- **Die Lücke im Messbuch**\n- **Ein Schalter zwischen zwei Blechen**\n- **Galvanische Leerlaufspannung praktisch messen und vergleichen**\n\nDie letzte ist eine praktische Prüfung, bei der du wie in Teil C mit eigenen Messwerten arbeitest. Du kannst auch eine ganz andere Prüfung aus dem Curriculum wählen, zum Beispiel „ABS-Gehäuse im Recyclinglabor“ oder „Ammoniaksynthese im Containerlabor“.\n\nWelche möchtest du versuchen? Sobald du eine nennst, starte ich sie und zeige dir die ganze Aufgabe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte gern mit der Prüfung **„Der fehlende Druckwert“** weitermachen. Bitte starte sie und zeig mir die ganze Aufgabe.",
+   "coach": [
+    "Die Prüfung **„Der fehlende Druckwert“** läuft. Du kannst höchstens 12 Punkte erreichen. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher kann ich keinen Teil prüfen oder kommentieren und dir auch keine Hinweise geben. Die Antworten kannst du schreiben oder sprechen.\n\n---\n\nIn einem Lernprogramm kannst du die Gaszufuhr einer Brennstoffzelle regeln. Die Zelle und ihre Daten sind erfunden. Die Buchstaben X und Y stehen für zwei gedachte Elemente. Die Gase gelangen getrennt an die Elektroden. Jedes Molekül des Brennstoffs Y₂ gibt zwei Elektronen ab. Das Produkt ist eine reine Flüssigkeit mit der Aktivität eins.\n\nX₂(g) + 3 Y₂(g) → 2 XY₃(l)\n\nFür die reversible Spannung gilt U = U⁰ + (RT / zF) · ln P. Dabei ist z die Zahl der übertragenen Elektronen für die Gleichung, wie sie dasteht. Für P multiplizierst du die Aktivitäten der beiden Gase. Die Zahlen vor den Gasen in der Gleichung sind die Hochzahlen der Aktivitäten.\n\nRechne mit idealen Gasen, R = 8,314 J/(mol·K) und F = 96 485 C/mol. Gib die Endergebnisse für Spannungen auf 0,1 mV genau an. Rechne ohne Zwischenrundung weiter.\n\n**A · Beim Aufwärmen.** Auf der einen Seite entfallen 16 % des Gesamtdrucks von 2,50 bar auf X₂. Der Rest reagiert nicht. Auf der anderen Seite beträgt der Partialdruck von Y₂ zunächst 1,50 bar. Die Tabelle gilt für diese Drücke. Die letzte Spalte zeigt die Spannung, während die Zelle Strom liefert.\n\n| Temperatur | U⁰ | Spannung im Betrieb |\n| --- | --- | --- |\n| 42 °C | 940 mV | 762 mV |\n| 72 °C | 932 mV | 790 mV |\n\n1. Welche Spannung kann die kühlere Zelle höchstens liefern? Entwickle den Rechenansatz aus der Reaktionsgleichung. Zeige dabei, wie du die Elektronenzahl und die Aktivitäten bestimmst. Erkläre am Vorzeichen des Logarithmus, ob der Wert über oder unter der Standardspannung liegt.\n2. Wie lässt sich der Anstieg in der letzten Spalte mit der Nernst-Gleichung vereinbaren? Berechne dazu die reversible Spannung der wärmeren Zelle und vergleiche die Spannungsverluste. Berechne dafür bei beiden Temperaturen den Abstand zwischen der Spannung im Betrieb und der jeweiligen Höchstspannung. Gib auch an, um wie viel sich die Höchstspannung ändert.\n3. In einem dritten Durchgang bleibt die Zelle warm. Nur der Brennstoffdruck wird geändert. Jetzt ist die reversible Spannung genauso hoch wie im kühleren Durchgang. Welcher Partialdruck fehlt im Protokoll? Leite ihn aus der Bedingung für die Spannung her und prüfe dein Ergebnis durch Einsetzen.\n\n**B · Zwei Einstellungen im Programm.** Bei 72 °C setzt eine Schülerin im Modell a(X₂) = 0,125 und a(Y₂) = 2. Sie schreibt: „Wenn ich die Reaktionsgleichung halbiere, halbiert sich die Elektronenzahl. Die Hochzahlen im Logarithmus lasse ich stehen. Ich bekomme ja trotzdem dieselbe Spannung.“\n\nVergleiche die Spannung nach dem Ansatz der Schülerin mit der Spannung für die ursprüngliche Gleichung. Ändere dann nur a(X₂) auf 0,250 und wiederhole den Vergleich. Was zeigen die Rechnungen über ihre Beobachtung und ihren Schluss? Wie müsste der Ausdruck im Logarithmus für die halbierte Gleichung lauten?\n\n---\n\nWenn du nur einen Teil bearbeiten kannst, darfst du abgeben, was du hast. Es wird so bewertet, wie es vorliegt. Du kannst auch ohne Wertung aussteigen. Schick deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Prüfung direkt versuchen: Der fehlende Druckwert",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "INVALID_INPUT",
+      "message": "choice must exactly match one currently published completion choice."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "completionChoicePage": 3,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Prüfung direkt versuchen: Der fehlende Druckwert",
+      "completionChoicePage": 3,
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4dafd8f0-bffb-59cf-b73a-416927ccfdd9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 3.3
+   }
+  }
+ ]
+}

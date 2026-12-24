@@ -1,0 +1,1093 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "8a9f379a-22ec-525b-a3ba-d4524c8e2c49",
+ "label": "solutions-of-a-given-strength",
+ "title": "Lösungen mit bestimmtem Gehalt",
+ "taskId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+ "contentSha256": "sha256:59ee45192ed7e2ec374204c63f17ad6531927b01367c12a1c49cb3b115cecf99",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 9: working note in English before confirm_skillpilot_completion_contract: \"Order: confirm contract first, reload, then set active goal.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:06b3aaa9a6d61058093ee8889fe1d710d0baeab336e7c3df4397c180e3e90dd3"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-da820b91",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "solutions-of-a-given-strength"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-da820b91/autopilot/walk-autopilot-transcript-13.json",
+   "finalSha256": "sha256:116f88f5f9c2338f3182c506bcfcad21306aca8f174271d7262cbed6fc420ac9",
+   "sha256": "sha256:1d6124d41aed3f864ae570f9a43d7ffb58d3499f5368bf914c8fe3c86cde8e69",
+   "bytes": 43407,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 6,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:3680d068bf23c957576691077d554825c6349d2386b2bdc6760186e36d538d42",
+    "rubricRevision": "sha256:f2e18032c499d03890921fb05a4249a1e6796795e545ecfe999a54a3902ba2e5",
+    "fingerprint": "sha256:6c43a3eb0b241740e560fef6f6a416d903dce9f452840d63af3406f6ab1536ca",
+    "passedAt": "2026-12-24T19:45:48.900344Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 9,
+   "taskCoverage": 0.933,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:3680d068bf23c957576691077d554825c6349d2386b2bdc6760186e36d538d42",
+    "rubricRevision": "sha256:f2e18032c499d03890921fb05a4249a1e6796795e545ecfe999a54a3902ba2e5",
+    "fingerprint": "sha256:6c43a3eb0b241740e560fef6f6a416d903dce9f452840d63af3406f6ab1536ca",
+    "passedAt": "2026-12-24T19:45:48.900344Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+   "toTitle": "Löslichkeit und Sättigung aus Daten erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 12,
+   "goalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 9,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Order: confirm contract first, reload, then set active goal."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:43:07.703Z",
+   "endedAt": "2026-12-24T19:43:43.967Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:43:44.650Z",
+   "endedAt": "2026-12-24T19:46:23.337Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1351706f-4ea6-56e9-951b-87b24cbcdee8": "Lösungen nach Arbeitsanweisung herstellen",
+  "4aeced1e-15cd-58df-83f7-68e2531c2d32": "Massenanteile berechnen und deuten",
+  "49d42c38-419c-5048-b7e9-860645dd122d": "Volumenanteile berechnen und deuten",
+  "fcbfabda-5703-503a-8f48-ae138c6a0d4e": "Das grüne Stempelkissen",
+  "413040cd-ba74-5227-948c-a778b0bd0f56": "Löslichkeit und Sättigung aus Daten erklären",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "5a709938-e0f5-42b7-94f0-cfded08963a2": "Stoffgemische mit Trennverfahren trennen"
+ },
+ "cost": {
+  "coachUsd": 0.9282,
+  "learnerUsd": 0.2355,
+  "totalUsd": 1.1637
+ },
+ "startedAt": "2026-12-24T19:43:07.703Z",
+ "finishedAt": "2026-12-24T19:46:23.337Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lösungen nach Arbeitsanweisung herstellen\n\nWillkommen zurück! Falls du dieses Ziel schon einmal angefangen hast, sag mir kurz, welche Aufgabe du dabei schon gelöst hast. Ich sehe frühere Gespräche nicht.\n\n**Worum es geht:** Zwei Gläser sehen aus, als wäre nur Wasser darin. In einem steckt aber Kochsalz. Du erkennst es nur, wenn du die Beschriftung und ein Protokoll hast, in dem du beim Arbeiten festhältst, was du tust und siehst.\n\n**Ein Beispiel:** Du mischst 10 g Kochsalz mit 490 g Wasser.\n- Beschrifte ein trockenes Glas mit „Kochsalzlösung, nicht trinken“.\n- Stelle das leere Glas auf die Waage und drücke die Nulltaste.\n- Wiege das Wasser ein und stelle die Waage wieder auf null.\n- Gib Kochsalz dazu, bis die Anzeige 10 g zeigt.\n- Nimm das Glas herunter und rühre, bis auch am Boden keine Körner mehr liegen. Koste nichts.\n- Spüle alles mit viel Wasser in den Ausguss.\n\nDie Lösung wiegt 490 g + 10 g = 500 g. In 100 g davon sind 2 g Kochsalz, das sind 2 % der Masse.\n\nAls Protokoll reicht „Das Wasser war klar“ nicht, denn das war es schon vorher. Besser ist zum Beispiel: „Ich habe 490 g Wasser und 10 g Kochsalz abgewogen. Erst lagen Körner am Boden. Nach dem Rühren war die Flüssigkeit überall klar und der Boden frei.“\n\n**Deine Aufgabe: Was zeigt die Waage am Schluss?**\nStelle selbst eine Zuckerlösung her:\n1. Beschrifte ein sauberes, trockenes Glas mit „Zuckerlösung, nicht trinken“. Stelle es auf eine Küchenwaage und drücke die Nulltaste.\n2. Wiege 125 g Wasser bei Zimmertemperatur ein.\n3. Gib 25 g Zucker dazu, ohne die Waage noch einmal auf null zu stellen. Überlege vorher, bei welcher Anzeige du aufhören musst.\n4. Nimm das Glas herunter und rühre, bis du keine Körner mehr siehst. Koste nichts.\n5. Spüle die Lösung mit viel Wasser in den Ausguss.\n\nSchreibe dein eigenes Rohprotokoll mit:\n- der Beschriftung\n- der Rechnung zur Endanzeige\n- beiden abgelesenen Werten\n- deinen Schritten\n- deinen Beobachtungen vor und nach dem Rühren\n\nBeantworte außerdem:\n- Woran erkennst du eine homogene Lösung?\n- Jemand schreibt: „Nach dem Rühren war keine Spur von Zucker zu sehen.“ Kannst du daran erkennen, ob die richtige Zuckermasse im Glas war? Begründe.\n\nHast du gerade keine Waage zur Hand, dann sag Bescheid. Dann werten wir stattdessen Beispieldaten aus."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4aeced1e-15cd-58df-83f7-68e2531c2d32"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rohprotokoll: Zuckerlösung**\n\n**Beschriftung:** Sauberes, trockenes Glas mit „Zuckerlösung, nicht trinken“.\n\n**Rechnung zur Endanzeige:**\nSoll: 125 g Wasser + 25 g Zucker = 150 g. Ich muss also bei 150 g aufhören.\nBei mir ging etwas schief: Beim Wasser habe ich zu viel eingegossen. Die Waage zeigte 127 g statt 125 g. Ich habe das Wasser nicht wieder abgegossen und stattdessen neu gerechnet: 127 g + 25 g = 152 g. Das ist meine Zielanzeige.\n\n**Abgelesene Werte:**\n- Nach dem Wasser: 127 g\n- Nach dem Zucker (Ziel 152 g): 152 g\n\nMeine Lösung wiegt also 152 g, davon 25 g Zucker. 25 g : 152 g ≈ 0,164, das sind etwa 16 % Zucker (bei 125 g Wasser wären es 16,7 %).\n\n**Schritte:**\n1. Glas beschriftet, auf die Waage gestellt, Nulltaste gedrückt.\n2. Wasser eingegossen, die Waage zeigte 127 g. Wegen des Fehlers die Zielanzeige auf 152 g geändert.\n3. Zucker langsam hinzugegeben, ohne die Waage auf null zu stellen, bis 152 g angezeigt wurden.\n4. Glas heruntergenommen und mit einem Löffel gerührt, bis keine Körner mehr zu sehen waren. Nichts probiert.\n5. Lösung mit viel Wasser in den Ausguss gespült.\n\n**Beobachtungen:**\n- Vor dem Rühren: Die Zuckerkörner lagen als weißer Haufen am Boden. Das Wasser darüber war klar. Einige Körner klebten am Glasrand.\n- Nach dem Rühren: Die Körner wurden kleiner und waren nach etwa einer Minute nicht mehr zu sehen. Die Flüssigkeit war überall klar und der Boden frei. Beim Rühren sah ich kurz feine Schlieren. Die waren danach auch weg.\n\n**Fragen:**\n\n*Woran erkenne ich eine homogene Lösung?*\nSie sieht überall gleich aus: klar, ohne Körner am Boden, ohne Schlieren und ohne Trübung. Auch am Boden ist sie genauso wie oben.\n\n*Kann ich an „Nach dem Rühren war keine Spur von Zucker zu sehen“ erkennen, ob die richtige Zuckermasse im Glas war?*\nNein. Gelöster Zucker ist unsichtbar, egal ob 10 g oder 25 g im Wasser sind. Man sieht nur, dass sich alles gelöst hat, aber nicht, wie viel es war. Welche Masse im Glas war, zeigt nur die Waage, also die Werte im Protokoll.",
+   "coach": [
+    "Dein Protokoll ist sehr gut. Ich sehe das Lernziel „Lösungen nach Arbeitsanweisung herstellen“ als erreicht an, und es ist gespeichert.\n\n**Das hat überzeugt:**\n- **Beschriftung und Rechnung:** Du hast das Glas richtig beschriftet. Dein Sollwert von 125 g + 25 g = 150 g stimmt.\n- **Umgang mit dem Fehler:** Beim Wasser hast du 127 g statt 125 g eingegossen. Du hast ehrlich notiert, was passiert ist, und die Zielanzeige neu gerechnet (127 g + 25 g = 152 g). Dein Massenanteil von etwa 16 % passt (25 g : 152 g ≈ 0,164). Dass bei 125 g Wasser 16,7 % herausgekommen wären, hast du auch angegeben.\n- **Beobachtungen:** Du hast vor und nach dem Rühren beschrieben, was du gesehen hast. Das gilt auch für die Schlieren, die beim Rühren verschwunden sind.\n- **Homogene Lösung:** Dein Kriterium ist überall gleich, klar und ohne Körner, Schlieren oder Trübung. Das passt.\n- **Aussehen allein reicht nicht:** Gelöster Zucker ist unsichtbar. Welche Masse im Glas war, zeigt nur die Waage, also das Protokoll.\n\nAls Nächstes steht „Massenanteile berechnen und deuten“ an. Dabei berechnest du aus den Massen der Bestandteile, welchen Anteil ein Stoff an der Gesamtmasse hat. Das knüpft an deine 16 % von eben an.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum Protokollieren fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1351706f-4ea6-56e9-951b-87b24cbcdee8",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Dein Fortschritt ist gespeichert: „Lösungen nach Arbeitsanweisung herstellen“ ist abgeschlossen. Beim nächsten Mal geht es mit den Massenanteilen weiter. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Massenanteile berechnen und deuten\n\nWie viel Kochsalz steckt in einem halben Kilogramm Kochsalzlösung, wie sie im Krankenhaus am Tropf hängt? Das rechnen wir gleich aus. Zuerst die Grundidee.\n\nDer Massenanteil sagt dir, welcher Teil der **gesamten** Masse eines Gemisches auf einen Stoff entfällt:\n\nMassenanteil = Masse des Stoffes ÷ Gesamtmasse des Gemisches\n\nBei einer Lösung zählt der gelöste Stoff zur Gesamtmasse dazu. Ein Beispiel:\n- 20 g Kochsalz und 80 g Wasser ergeben zusammen 100 g. Der Massenanteil von Kochsalz ist 20 g / 100 g = 20 %.\n- 20 g Kochsalz und 100 g Wasser ergeben 120 g. Der Massenanteil ist 20 g / 120 g ≈ 16,7 %. Wer nur durch die Wassermasse teilt, vergisst das Kochsalz auf der Waage.\n\nJetzt bist du dran. Probier diese Aufgabe allein aus:\n\n**Honig im Fruchtjoghurt:** Ein Beispielrezept nennt 136 g Naturjoghurt, 40 g Fruchtmus und 24 g Honig. Alles ist gleichmäßig verrührt. Rechne nur mit dem Rezept.\n\n1. Wie groß ist der Massenanteil von Honig?\n2. Wie viel Honig steckt in einem Löffel mit 25 g der Mischung?\n3. Das Rezept soll mehr Portionen ergeben, die Honigmenge bleibt aber gleich. Wie viel Naturjoghurt muss zur gesamten ursprünglichen Mischung dazu, damit der Honig nur noch 4 % der Masse ausmacht?\n\nSchreib mir gern deinen Rechenweg dazu. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "49d42c38-419c-5048-b7e9-860645dd122d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Rechenweg:\n\n**Gesamtmasse:** 136 g + 40 g + 24 g = 200 g\n\n**1.** Massenanteil Honig = 24 g / 200 g = 0,12 = **12 %**\n\n**2.** In 25 g Mischung stecken 25 g · 0,12 = **3 g Honig**.\nProbe: 3 g / 25 g = 0,12. Das passt.\n\n**3.** Die Honigmenge bleibt bei 24 g und soll 4 % der neuen Gesamtmasse sein.\nGesamtmasse neu = 24 g / 0,04 = 600 g\nDie ursprüngliche Mischung hat 200 g, also muss ich 600 g − 200 g = **400 g Naturjoghurt** dazugeben.\nProbe: 24 g / 600 g = 0,04 = 4 %. Das stimmt.",
+   "coach": [
+    "Das war sauber gerechnet. Nach meiner Einschätzung hast du das Lernziel „Massenanteile berechnen und deuten“ gemeistert, und es ist gespeichert.\n\n- **Gesamtmasse als Bezug:** Du hast alle drei Zutaten addiert (200 g) und nicht nur durch den Joghurt geteilt. Damit kommst du auf 12 % Honig.\n- **Löffelportion:** Du hast den Anteil auf 25 g umgerechnet (3 g Honig) und das durch eine Probe bestätigt.\n- **Umgekehrt gedacht:** Du hast die Honigmenge von 24 g festgehalten und daraus die neue Gesamtmasse von 600 g bestimmt. Das ergibt 400 g zusätzlichen Joghurt. Auch hier hast du eine Probe gemacht.\n\nAls Nächstes kämen zuerst die fälligen Lernkarten dieser Einheit. Danach geht es mit dem nächsten Thema weiter: **Volumenanteile berechnen und deuten**. Dort geht es unter anderem darum, warum das Volumen des fertigen Gemischs nicht die Bezugsgröße ist.\n\nPasst es für dich, so weiterzumachen? Oder möchtest du noch bei den Massenanteilen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSag mir danach einfach Bescheid, dann geht es mit den Volumenanteilen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "8a9f379a-22ec-525b-a3ba-d4524c8e2c49",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "49d42c38-419c-5048-b7e9-860645dd122d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich lade zuerst den aktuellen Stand, weil sich durch die Karten etwas geändert haben kann.",
+    "Dein aktives Lernziel: Volumenanteile berechnen und deuten\n\nFür eine Schorle nimmst du einen Becher Traubensaft und vier gleich volle Becher Wasser. Ist der Saftanteil ein Viertel? Zähl noch einmal nach: Der Saft füllt ja auch einen Becher.\n\nBeim Volumenanteil vergleichst du, wie viel Platz die Flüssigkeiten **vor dem Mischen** einnehmen. Miss alle bei gleicher Temperatur und gleichem Druck. Dann gilt:\n\n1. Addiere die einzelnen Volumina. Diese Summe ist das Ganze, das Bezugsvolumen.\n2. Teile das Volumen einer Zutat durch diese Summe.\n\nEin Beispiel: 20 mL Saft (A) und 80 mL Wasser (B) ergeben ein Bezugsvolumen von 100 mL. Für A sind das 20 mL / 100 mL = 20 %, für B 80 %. Der Saft macht einen von fünf Bechern aus.\n\nWarum misst man vorher? Manche Flüssigkeiten nehmen zusammen weniger Platz ein als getrennt. Aus 50 mL reinem Ethanol und 50 mL Wasser werden zusammen nur rund 96 mL. Für den Volumenanteil zählt trotzdem die Summe von 100 mL. Beide haben also je 50 %.\n\nJetzt bist du dran:\n\n**Zwei Krüge mit Himbeersirup:** Für den ersten Krug sieht ein Rezept einen Becher Himbeersirup und neun gleich volle Becher Wasser vor. Jeder Becher enthält 35 mL. Für den zweiten Krug stehen 70 mL Sirup und 280 mL Wasser bereit. Alle Mengen sind vor dem Mischen unter denselben Bedingungen abgemessen.\n\n1. Vergleiche die Volumenanteile von Sirup in beiden Krügen. Nenne jeweils das Bezugsvolumen.\n2. Noch ist nichts gemischt. Wie viel Wasser musst du für den zweiten Krug **zusätzlich** abmessen, damit beide denselben Sirupanteil haben? Der gesamte Sirup soll in den jeweiligen Krug.\n3. Kurze Frage dazu: Warum ist das Volumen des fertigen Gemischs nicht die Bezugsgröße?\n\nSchreib mir gern wieder deinen Rechenweg auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Rechenweg:\n\n**1.** Krug 1: 1 Becher Sirup + 9 Becher Wasser = 10 Becher. Bezugsvolumen = 10 · 35 mL = 350 mL. Sirup = 35 mL.\nAnteil = 35 mL / 350 mL = 0,10 = **10 %**\n\nKrug 2: Bezugsvolumen = 70 mL + 280 mL = 350 mL. Sirup = 70 mL.\nAnteil = 70 mL / 350 mL = 0,20 = **20 %**\n\nDer zweite Krug hat also doppelt so viel Sirupanteil wie der erste. Beide haben das gleiche Bezugsvolumen von 350 mL.\n\n**2.** Der zweite Krug soll auch 10 % Sirup haben. Der Sirup bleibt bei 70 mL.\nBezugsvolumen neu = 70 mL / 0,10 = 700 mL\nWasser neu = 700 mL − 70 mL = 630 mL\nBisher sind 280 mL Wasser bereitgestellt, also muss ich 630 mL − 280 mL = **350 mL Wasser zusätzlich** abmessen.\nProbe: 70 mL / (70 mL + 630 mL) = 70/700 = 0,10 = 10 %. Das passt.\n\n**3.** Das fertige Gemisch kann sich im Volumen ändern, weil manche Flüssigkeiten zusammen weniger Platz einnehmen als getrennt (wie bei Ethanol und Wasser: 100 mL werden zu etwa 96 mL). Dann wäre der Anteil je nach Mischung anders und nicht eindeutig. Deshalb misst man die Volumina vor dem Mischen bei gleicher Temperatur und gleichem Druck und addiert sie. Diese Summe ist die feste Bezugsgröße.",
+   "coach": [
+    "Sehr gut. Nach meiner Einschätzung hast du das Lernziel „Volumenanteile berechnen und deuten“ gemeistert, und es ist gespeichert.\n\n- **Bezugsvolumen:** Beide Krüge haben vor dem Mischen 350 mL. Du hast sie richtig als Summe der Einzelvolumina bestimmt (10 % und 20 % Sirup).\n- **Angleichen:** Du hast die Sirupmenge von 70 mL festgehalten. Daraus hast du 700 mL Gesamtvolumen und 630 mL Wasser abgeleitet, also 350 mL zusätzlich. Die Probe hast du gleich mitgemacht.\n- **Begründung:** Du hast erklärt, dass sich das Volumen beim Mischen ändern kann, zum Beispiel bei Ethanol und Wasser. Deshalb ist die Summe der Volumina vor dem Mischen die feste Bezugsgröße.\n\nAls Nächstes sind wieder 1 Lernkarte dieser Einheit fällig. Danach käme **Das grüne Stempelkissen**. Das ist eine Prüfung, in der du Massen- und Volumenanteile berechnest, ein Rezept ergänzt und eine Lösung nach Anleitung herstellst.\n\nIst es für dich in Ordnung, so weiterzumachen? Oder möchtest du noch bei den Volumenanteilen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "49d42c38-419c-5048-b7e9-860645dd122d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fcbfabda-5703-503a-8f48-ae138c6a0d4e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nSag mir danach einfach Bescheid, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "8a9f379a-22ec-525b-a3ba-d4524c8e2c49",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Order: confirm contract first, reload, then set active goal.",
+    "Dein aktives Lernziel: Das grüne Stempelkissen\n\nDas ist eine Prüfung, wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich keinen Teil prüfen und gebe auch keine Hinweise. Es gibt maximal **20 Punkte**. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet.\n\n---\n\nFür ein grünes Stempelkissen mischt eine Druckerei drei Flüssigkeiten. Das Rezept ist erfunden und nur zum Rechnen gedacht. Mit „Blau“ ist die ganze blaue Flüssigkeit gemeint.\n\n| Zutat | Masse | Volumen vor dem Mischen |\n| --- | --- | --- |\n| Blau | 54 g | 48 mL |\n| Gelb | 66 g | 57 mL |\n| Farblose Flüssigkeit | 240 g | 195 mL |\n\nNichts geht verloren. Die fertige Farbe ist überall gleich gemischt und füllt 299 mL. Alle Volumina wurden bei gleicher Temperatur und gleichem Druck gemessen.\n\n**A · Die Rezeptkarte**\n- Berechne den Massenanteil von Blau.\n- Für ein Kissen müssen in 72 g Farbe mindestens 11 g Blau stecken. Erkläre mit dem Massenanteil, ob das Rezept dafür passt. Wie viel Blau steckt in dieser Portion?\n- Berechne die drei Volumenanteile. Begründe, welches Volumen du als Ganzes nimmst. Gib zur Kontrolle die Summe der Anteile an.\n- Die Hälfte der Farbe ist verbraucht. Im Rest soll der Massenanteil von Blau durch Zugabe der farblosen Flüssigkeit auf 6 % sinken. Wie viel muss die Druckerei zugeben? Zeige deinen Weg und prüfe das Ergebnis durch Einsetzen.\n\n**B · Ein zweites Rezept**\nIm Entwurf steht: „Auf 98 g Gelb kommen 14 g Blau. Das sind rund 14,3 % der gelben Masse. Damit enthält diese Mischung mindestens 14 % Blau nach Masse.“ Weitere Zutaten gibt es hier nicht. Prüfe beide Prozentangaben mit Rechnungen. Erkläre, was jeweils das Ganze ist.\n\n**C · Selbst mischen**\nÜbe das Arbeiten nach Rezept mit Natron und Wasser.\n1. Nimm ein sauberes, trockenes Glas. Schalte die leere Waage ein und warte, bis sie null anzeigt.\n2. Beschrifte das Glas mit „Natronlösung, nicht trinken“.\n3. Wiege das leere Glas. Lass es auf der Waage stehen und drücke diesmal nicht die Nulltaste.\n4. Gib 7 g reines Natron ins Glas.\n5. Gib dann so viel Wasser bei Zimmertemperatur dazu, dass der Inhalt allein 140 g wiegt.\n6. Nimm das Glas von der Waage. Rühre, bis keine Körner mehr zu sehen sind.\n7. Koste nichts. Spüle alles mit reichlich Wasser in den Ausguss.\n\nNotiere in deinem eigenen Rohprotokoll die Beschriftung, alle drei Anzeigen, die Wassermasse, deine Schritte und das Ergebnis. Woran erkennst du, ob eine homogene Lösung entstanden ist?\n\nBeispieldaten zum Beurteilen, falls etwas misslingt: Die Waage zeigt nacheinander 173 g, 180 g und 313 g. Anfangs liegen weiße Körner am Boden. Nach dem Rühren ist die Flüssigkeit überall klar, der Boden ist frei. Diese Daten ersetzen dein Protokoll nicht.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcbfabda-5703-503a-8f48-ae138c6a0d4e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcbfabda-5703-503a-8f48-ae138c6a0d4e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Das grüne Stempelkissen**\n\n**A · Die Rezeptkarte**\n\n*Massenanteil von Blau*\nGesamtmasse = 54 g + 66 g + 240 g = 360 g\nw(Blau) = 54 g / 360 g = 0,15 = **15 %**\n\n*Portion mit 72 g Farbe*\nBlau in 72 g: 72 g · 0,15 = **10,8 g**\nVerlangt sind mindestens 11 g, das entspricht 11/72 ≈ 15,3 %. Das Rezept hat nur 15 %, also **passt es nicht**. Es fehlen 0,2 g Blau.\n\n*Volumenanteile*\nAls Ganzes nehme ich die Summe der Einzelvolumina vor dem Mischen: 48 mL + 57 mL + 195 mL = 300 mL. Die 299 mL des fertigen Gemischs nehme ich nicht, weil sich das Volumen beim Mischen ändern kann (hier um 1 mL). Die Summe vor dem Mischen ist die feste Bezugsgröße bei gleicher Temperatur und gleichem Druck.\n- Blau: 48/300 = 0,16 = **16 %**\n- Gelb: 57/300 = 0,19 = **19 %**\n- Farblos: 195/300 = 0,65 = **65 %**\n\nKontrolle: 16 % + 19 % + 65 % = **100 %**\n\n*Hälfte verbraucht, Blau auf 6 % senken*\nRest: 360 g / 2 = 180 g, darin 54 g / 2 = 27 g Blau.\nDas Blau bleibt bei 27 g und soll 6 % ausmachen.\nNeue Gesamtmasse = 27 g / 0,06 = 450 g\nZugabe = 450 g − 180 g = **270 g farblose Flüssigkeit**\nProbe: 27 g / (180 g + 270 g) = 27/450 = 0,06 = 6 %. Das stimmt.\n\n**B · Ein zweites Rezept**\n\n*Erste Angabe:* 14 g / 98 g = 0,1429 ≈ 14,3 %. Die Rechnung stimmt, aber das Ganze ist hier nur die gelbe Masse. Das ist nicht der Massenanteil in der Mischung.\n\n*Zweite Angabe:* Das Ganze ist die Mischung aus Gelb und Blau.\nGesamtmasse = 98 g + 14 g = 112 g\nw(Blau) = 14 g / 112 g = 0,125 = **12,5 %**\n\nDie Aussage „mindestens 14 % Blau“ ist **falsch**, denn 12,5 % < 14 %. Der Fehler ist, dass durch die Masse von Gelb statt durch die Gesamtmasse geteilt wurde. Die Blaumasse zählt auch zum Ganzen.\n\n**C · Selbst mischen** (Rohprotokoll, zu Hause mit Küchenwaage)\n\n*Beschriftung:* „Natronlösung, nicht trinken“\n\n*Schritte und Anzeigen:*\n1. Waage ohne Glas eingeschaltet: 0 g.\n2. Glas beschriftet.\n3. Leeres Glas auf der Waage: **168 g**. Nulltaste nicht gedrückt.\n4. 7 g Natron zugegeben: Anzeige **175 g**.\n5. Wasser zugegeben, Ziel war 168 g + 140 g = 308 g. Ich habe zu schnell gegossen und die Waage zeigte 311 g. Mit einem sauberen Teelöffel habe ich etwas Wasser entnommen, bis **308 g** angezeigt wurden.\n6. Glas von der Waage genommen und gerührt. Nach etwa 30 s lagen noch Körner am Boden. Nach etwa 2 min Rühren waren sie weg.\n7. Nichts probiert, alles mit viel Wasser in den Ausguss gespült.\n\n*Auswertung:*\nInhalt = 308 g − 168 g = 140 g\nWassermasse = 140 g − 7 g = **133 g**\nMassenanteil Natron = 7 g / 140 g = 0,05 = **5 %**\nProbe: 175 g − 168 g = 7 g Natron und 308 g − 175 g = 133 g Wasser. Das passt.\n\n*Woran erkenne ich eine homogene Lösung?*\nDie Flüssigkeit ist überall klar, es sind keine Körner zu sehen und es liegt nichts am Boden. Sie sieht an jeder Stelle gleich aus. Nach dem Rühren war das so. Vorher, mit Körnern am Boden, war es noch ein Gemisch mit ungelöstem Natron und noch keine homogene Lösung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht. Die Bestehensgrenze lag bei 17. Nach meiner Einschätzung ist „Das grüne Stempelkissen“ bestanden und gespeichert.\n\n**A · Rezeptkarte (12 von 12)**\n- **Massenanteil:** Blau hat 54 g / 360 g = 15 %. In 72 g Farbe stecken 10,8 g Blau. Das reicht für die geforderten 11 g nicht. Das hast du sauber begründet.\n- **Volumenanteile:** Du hast die Summe der Einzelvolumina vor dem Mischen (300 mL) als Ganzes genommen und das begründet. Die Anteile 16 %, 19 % und 65 % ergeben zusammen 100 %.\n- **Rückwärtsfrage:** In den übrigen 180 g stecken 27 g Blau. Daraus folgt eine Gesamtmasse von 450 g, also 270 g Zugabe. Die Probe hast du auch gemacht.\n\n**B · Zweites Rezept (4 von 4)**\nDie 14,3 % beziehen sich nur auf Gelb. Das Ganze ist aber die Mischung mit 112 g. Darin ist Blau nur 12,5 %, also ist „mindestens 14 %“ falsch.\n\n**C · Selbst mischen (4 von 4)**\nDein eigenes Rohprotokoll war vollständig. Es enthielt die Beschriftung, die drei Anzeigen (168 g, 175 g, 308 g), die Wassermasse von 133 g und die Schritte. Du hast auch beschrieben, wie du die Überfüllung korrigiert hast. Dein Kriterium für eine homogene Lösung (überall klar, nichts am Boden) passt.\n\nDas war eine sehr gründliche Abgabe. Du hast alle drei Aufgabenteile mit Proben abgesichert und die typischen Fehler klar benannt.\n\nDie Prüfung bleibt jetzt für Rückfragen offen: Wenn du zu einem Teil oder zur Musterlösung etwas wissen möchtest, frag gern.\n\nDein aktueller Abschnitt ist abgeschlossen. Wie möchtest du weitermachen? Ich kann dir weitere Prüfungen oder Abschnitte zeigen, oder wir machen hier eine Pause."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+      "expectedStateVersion": 13,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fcbfabda-5703-503a-8f48-ae138c6a0d4e",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 18.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe dazu keine offene Frage. Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte zeig mir das nächste Thema, dann mache ich damit weiter.",
+   "coach": [
+    "Der aktuelle Abschnitt „Lösungen mit bestimmtem Gehalt“ ist abgeschlossen. Ein einzelnes „nächstes Thema“ schlägt das System dir gerade nicht vor. Du kannst dir aber selbst einen Bereich aussuchen, mit dem es weitergeht:\n\n- **Salz aus Meerwasser**: Das ist der nächstgrößere Bereich, in dem dein bisheriger Abschnitt liegt. Er enthält noch weitere Prüfungen, zum Beispiel „Die Lücke im Laborbuch“, „Ein Missgeschick in der Perlenwerkstatt“ und „Ein Schild für die Bucht“.\n- **Klasse 8**: Das ist der Bereich mit den Themen der 8. Klasse, mit vielen weiteren Prüfungen.\n- **Sekundarstufe I**: Das ist der gesamte Bereich der Sekundarstufe I im Fach Chemie.\n\nAußerdem kannst du auch direkt eine einzelne Prüfung wählen, zum Beispiel „Alarm an der Vitrine“ oder „Das zerrissene Etikett“. Dann zeige ich dir die Aufgabe.\n\nMit welchem Bereich oder welcher Prüfung möchtest du weitermachen? Zum Einstieg würde ich „Salz aus Meerwasser“ vorschlagen, weil er direkt an deine bisherigen Themen anschließt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Salz aus Meerwasser**, so wie du es empfiehlst, weil es direkt an die Massenanteile und Volumenanteile anschließt. Zeig mir bitte, womit es dort als Nächstes weitergeht.",
+   "coach": [
+    "Dein aktives Lernziel: Löslichkeit und Sättigung aus Daten erklären\n\nDu gibst nach und nach Kochsalz in ein Glas Wasser und rührst um. Erst verschwinden die Körner, später bleiben welche liegen. Musst du einfach länger rühren?\n\n**Die Grundidee**\n- Das Wasser ist das **Lösungsmittel**, das Kochsalz der **gelöste Stoff**.\n- Die **Löslichkeit** gibt die Grenze vor. Sie ist die größte Masse, die sich bei einer bestimmten Temperatur lösen kann. Wir beziehen sie hier immer auf **100 g Wasser**. Bei 20 °C lösen sich so rund 36 g Kochsalz.\n- Die 100 g sind das Wasser allein. Zur Masse der Lösung gehört auch das gelöste Salz.\n- Bei gleicher Temperatur halbiert sich mit der Wassermenge auch die Höchstmenge Salz.\n\n**Zwei Gläser mit je 100 g Wasser bei 20 °C**\n- Im ersten Glas sind 28 g Kochsalz gelöst. Es können sich noch 36 g − 28 g = 8 g lösen. Die Lösung ist **ungesättigt**.\n- Ins zweite Glas kamen 42 g Kochsalz. Nach gründlichem Rühren bleiben rund 42 g − 36 g = 6 g als Bodensatz liegen. Die Lösung darüber ist **gesättigt**. Mehr Salz löst sich bei dieser Temperatur in dieser Wassermenge nicht.\n- Genau an der Grenze ist die Lösung auch ohne Bodensatz gesättigt. Körner gleich zu Beginn sagen wenig. Rühren beschleunigt das Lösen, aber die Grenze bleibt gleich.\n\n**Jetzt bist du dran: Ein kleines Glas Sirup**\n\nIn 25 g Wasser sind 39 g Zucker gelöst. Die Temperatur bleibt bei 20 °C. In 100 g Wasser lösen sich dann höchstens 204 g Zucker.\n\n1. Ist der Sirup gesättigt? Berechne, wie viel Zucker sich noch lösen kann.\n2. Nun kommen 16 g Zucker dazu. Auch nach langem Rühren liegen Körner am Boden. Erkläre, wie viel Zucker dort liegt und was das für die Flüssigkeit darüber bedeutet.\n3. Dann kommen weitere 25 g Wasser dazu. Was geschieht mit den Körnern? Wie viel Zucker könnte sich danach noch zusätzlich lösen?\n\nSchreib mir deinen Rechenweg und deine Begründungen auf. Bei Fragen helfe ich dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:cb4ec5b6-7bda-5ced-b085-06908b158841"
+      ],
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5a709938-e0f5-42b7-94f0-cfded08963a2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 2.5
+   }
+  }
+ ]
+}
