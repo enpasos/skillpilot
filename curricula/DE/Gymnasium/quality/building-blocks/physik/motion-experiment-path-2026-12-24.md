@@ -1,30 +1,32 @@
 Verdict: confirmed
 
-Edition: sha256:b7a9a38ce7f721b21fe85ed41f8752d62c909abc60cbc162b06dd592d00b2da8
+Edition: sha256:78470f80f98eac22ff1b55f142c6dd936e330bc16f45ae317233121ddce4eea6
+
+Picture: Correct. Tick spacing, window midpoints (0,15 and 0,55 s), 0,40 and 1,20 m/s and 2,0 m/s² all check out; it matches its description and the lesson's method, and I see nothing misleading.
 
 Path:
-- Goal 1: Teachable from the swimmer lesson and lift exercise: signed velocity change, mean acceleration, missing velocity, reversal assuming constant acceleration.
-- Goal 2: Teachable from the pen lesson, fall exercise and car exercise: three time diagrams, slopes, signed areas, reversal.
-- Goal 3: Teachable from the marble lesson and film exercise: windows, midpoints, error bounds, constancy check, planning.
+- Goal 1: Swimmer lesson and lift exercise teach signed velocity change, mean acceleration, recovering a missing velocity and reversal under an explicit constant-acceleration model.
+- Goal 2: Pen lesson, fall and car exercises teach the three time diagrams, slopes, signed areas and reversal.
+- Goal 3: Marble lesson and film exercise teach windows, midpoint spacing, reading-error bounds, constancy checks and planning.
 
 Closing task:
-- A (scoring sentence changed): Proves goal 3, using goal 1's signs. Taught in the marble lesson, film exercise and swimmer lesson. New: drive levels, self-chosen windows, leftward speeding up. My solution from part A: midpoints 0.25/1.75 s; velocities −6/−18 and −8/−32 cm/s; accelerations −8 and −16 cm/s², each ±0.54; separated ranges; all four half-second windows fit constancy. This matches the model. Left-positive gives +8/+16, correctly accepted. "Negative means braking" or speeds without direction lose A2, leaving at most 9 < 10.
-- B (unchanged): Proves goal 1 (swimmer lesson, lift exercise). New: recovery combined with reversal. +6 cm/s and 1.5 s are correct. Without the model-assumption core it fails.
-- C (unchanged): Proves goal 2 (pen lesson, car exercise). New: refuting a claim. Reversal at 1.5 s and 14.25 cm, end at 12 cm are correct. A straight falling position graph fails.
+- A (changed scoring): Proves goal 3 with goal 1's signs; taught in the marble lesson, film exercise and swimmer lesson. New: drive levels, self-chosen windows, leftward speeding up. My solution: midpoints 0,25/1,75 s; velocities −6/−18 and −8/−32 cm/s; accelerations −8 and −16 cm/s², each within ±0,54; ranges separate; all half-second windows fit constancy. This agrees with the model solution. Both changed scoring sentences match the task. "Negative means braking" or directionless speeds lose A2, leaving at most 9 points.
+- B (unchanged): Proves goal 1; taught in the swimmer lesson and lift exercise. New: recovery combined with reversal. +6 cm/s and 1,5 s are correct. Omitting the role of the model assumption fails the step.
+- C (unchanged): Proves goal 2; taught in the pen lesson and car exercise. New: refuting a claim. 1,5 s, 14,25 cm and end position 12 cm are correct. A straight falling position graph fails.
 
 Must fix:
 - none (the earlier report had none, so nothing needed settling)
 
 Should improve:
-- A2, changed sentence: "Wer nach links … festlegt" reads awkwardly, and "sie" gets its noun only in the second alternative. Suggestion: "Wer die Richtung nach links ausdrücklich als positiv festlegt oder zu jedem Betrag die richtige Richtung nennt, hat die Richtung richtig angegeben."
-- A2: state whether one sentence such as "Der Zug fährt nach links und wird schneller" covers both magnitudes.
-- A2 detail: add "je Fahrt" to "mindestens einem weiteren Fenster", since the task asks about both runs.
+- A2: Write "die richtige Richtung nennt". Read literally, naming any direction would count.
+- A2: State whether one sentence such as "Der Zug fährt nach links und wird schneller" covers all magnitudes.
+- Goal-image description: The last sentence is compressed. Suggestion: "Die Geschwindigkeitsänderung von 0,80 m/s, geteilt durch den Mittenabstand von 0,40 s, ergibt näherungsweise 2,0 m/s²."
 - Goal 3 includes performing an experiment, but the closing task makes this optional. State where it is verified.
-- Fall exercise: explain "deinem Protokoll" and "Prager Versuch", and replace "Abwürfe" for a ball released from rest.
-- Fall solution: add that the lowest point of the position graph is the ball's highest physical position.
+- Fall exercise: Explain "deinem Protokoll" and "Prager Versuch", and replace "Abwürfe" for balls released from rest.
+- Fall solution: Add that the position graph's lowest point is the ball's highest physical position.
 
 ---
 
-Read on 2026-12-24 in 6 rounds. The reader of the first round had the complete block. Every later reader had the report before, each changed passage and the complete new edition. The report above is the last one.
+Read on 2026-12-24 in 7 rounds. The reader of the first round had the complete block. Every later reader had the report before, each changed passage and the complete new edition. The report above is the last one. Its reader also had the new goal picture.
 
-Rounds 1, 2, 3, 4 and 5 confirmed the edition of that round without a point that had to be corrected. Later editions only followed suggestions for improvement.
+Rounds 1, 2, 3, 4, 5 and 6 confirmed the edition of that round without a point that had to be corrected. Later editions only followed suggestions for improvement, the last one also the new goal picture.

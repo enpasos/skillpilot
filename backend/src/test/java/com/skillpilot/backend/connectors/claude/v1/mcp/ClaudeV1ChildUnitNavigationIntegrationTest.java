@@ -77,6 +77,7 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
     private static final String BERLIN = "de-be-gym-sekii-math-gk";
     private static final String BERLIN_FILE = "mathematik/de-be-sekii-gk.view.json";
     private static final String HESSE_PHYSICS = "de-he-gym-physics-gk";
+    private static final String HESSE_MATHEMATICS = "de-he-gym-sekii-math-gk";
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String ENGLISH = "c8c84073-46ae-57ec-898a-882d08d7a72f";
     private static final String ITALIAN = "25c6b527-10d6-5d92-9d76-fab23585f29b";
@@ -206,8 +207,7 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
 
     /**
      * A child with one open target is offered; once the learner has passed all its targets it is not, while its siblings
-     * stay. A child without a regular target for the learner is never offered. The child is the first one of Q1 without
-     * a card deck (a deck counts by its cards, not by a stored result).
+     * stay. The child is the first one of Q1 without a card deck (a deck counts by its cards, not by a stored result).
      */
     @Test
     void aChildIsOfferedWhileOneOfItsTargetsIsOpenAndNotOnceItIsComplete() throws Exception {
@@ -230,11 +230,10 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
                 targetsByChild.put(candidate, List.copyOf(atoms));
             }
         }
-        // Every child with a regular target is offered. "Vertiefung der Analysis" holds only goals of the Leistungskurs,
-        // which a Grundkurs learner does not have: a section without a regular target is never offered.
-        assertThat(withoutTarget).as("children of Q1 without a regular target in the Grundkurs")
-                .containsExactly(section(BERLIN, "math-source-5ebfc509-0b4c-5c60-befb-2477eb24d4b5-sekii-q1"));
-        assertThat(optionIds()).containsAll(children).doesNotContainAnyElementsOf(withoutTarget);
+        // Every child with a regular target is offered. Since the Grundkurs teaches the product rule (24 December 2026),
+        // "Vertiefung der Analysis" holds one as well.
+        assertThat(withoutTarget).as("children of Q1 without a regular target in the Grundkurs").isEmpty();
+        assertThat(optionIds()).containsAll(children);
         assertThat(targetsByChild).as("a child of Q1 without a card deck").isNotEmpty();
         String child = targetsByChild.keySet().iterator().next();
         List<String> childTargets = targetsByChild.get(child);
@@ -243,6 +242,21 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         assertThat(optionIds()).as("one target of %s is open", child).contains(child).containsAll(siblings);
         pass(List.of(childTargets.getLast()));
         assertThat(optionIds()).as("every target of %s is passed", child).doesNotContain(child).containsAll(siblings);
+    }
+
+    /**
+     * A child without a regular target for the learner is never offered. In Hesse the section on Taylor polynomials of
+     * E.7 holds only goals of the Leistungskurs; the Grundkurs gets its siblings on sequences and series.
+     */
+    @Test
+    void aChildWithoutATargetForTheCourseIsNeverOffered() throws Exception {
+        createLearner(MATHEMATICS, "DE-HE", "SekII", "GK", false);
+        learnerService.setPlannedGoals(learnerId, Set.of(section(HESSE_MATHEMATICS, "he-upper-0-e-7")));
+        assertThat(authoredChildSections("mathematik/de-he-sekii-gk.view.json", "he-upper-0-e-7")).containsExactly(
+                "he-upper-0-e-7-sequences", "he-upper-0-e-7-series", "he-upper-0-e-7-taylor-polynomials");
+        assertThat(optionIds()).contains(section(HESSE_MATHEMATICS, "he-upper-0-e-7-sequences"),
+                        section(HESSE_MATHEMATICS, "he-upper-0-e-7-series"))
+                .doesNotContain(section(HESSE_MATHEMATICS, "he-upper-0-e-7-taylor-polynomials"));
     }
 
     /**

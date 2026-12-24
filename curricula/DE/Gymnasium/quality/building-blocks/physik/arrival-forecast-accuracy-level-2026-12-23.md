@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:486b22b64b661e5a3313ce534a10f4ca32e42ffe917b22e009284e584cc11344
+Edition: sha256:ef91f89c0071c8dc2b51b12a59227e92fe6d85ca44bf475957667e65ca7bd294
 
 Real tasks compared:
 - IQB 2026, g, GNFEfp1 1c and 2b, p.2 (expectations p.5): two uncertainty sources with their effect; interval of a derived quantity from a 5 % uncertainty via a diagram. https://www.iqb.hu-berlin.de/media/exercise_files/Abituraufgaben_PHYSIK/2026GNFEfp1_Aufgabe.pdf
@@ -20,4 +20,6 @@ Must fix: none.
 Should improve: none.
 
 Change since the previous edition:
-Only the card physics_e_cov_001 changed; the card teaches the distinction that closing part A asks for, on a simpler case, and adds no demand. The comparison with the real tasks therefore still supports the verdict.
+In an earlier revision only the card physics_e_cov_001 changed; the card teaches the distinction that closing part A asks for, on a simpler case, and adds no demand. The comparison with the real tasks therefore still supports the verdict.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:486b22b64b661e5a3313ce534a10f4ca32e42ffe917b22e009284e584cc11344 with this one. The cart exercise now gives 0.1 s per timestamp and 0.2 s for an elapsed time, so the check of 3.2 s spans 3.0 to 3.4 s; the largest deviations are 0.4 s from the 3.0 s prediction and 0.3 s from the 3.3 s prediction, both within the 0.5 s target, in German and English alike. The new error-type image description fits the goal; closing task and rubric are unchanged.

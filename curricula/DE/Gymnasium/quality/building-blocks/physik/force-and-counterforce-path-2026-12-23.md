@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:e64c2154de2ef2e58dfe5c509cb7c09db8c7082658ff35351c637eb2eceb6809
+Edition: sha256:0283bd03d3c7aadebce811481f7772e511ae663e152706910fab55a1f33c434e
 Path:
 - Newton's third law: two bodies, simultaneous equal and opposite forces, check with hooked spring balances, end of contact; scooter-board example and curtain exercise correct.
 - Apply the third law: interaction pair versus balance on one body, hand pressing on the book; book example and lamp exercise correct.
@@ -11,3 +11,5 @@ Closing task:
 Must fix: none.
 Should improve:
 none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:e64c2154de2ef2e58dfe5c509cb7c09db8c7082658ff35351c637eb2eceb6809 with this one. Only the third-law image description is new: the two magnet carts facing north pole to north pole repel, B on A to the left and A on B to the right, equal in size and each starting on its own cart. This agrees with the law and the records.

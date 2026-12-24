@@ -1,7 +1,9 @@
 Verdict: confirmed (at or above)
-Edition: sha256:9ba974e8fd6bf133e5c8b83513ccf12cfd6de3b295e5738f349936b1eaf9f77c
+Edition: sha256:fee0b1cb602452e3ce79253eed5b2ad857ace6921cd87c9baae73077edda3745
 Real tasks compared: 2023 grundlegend, part B (calculator), Analysis WTR_2 2b; 2025 grundlegend, part B (MMS), Analysis MMS_2 d and e; 2024 grundlegend, part B (MMS), Analysis MMS_2 2a. No basic-level part found that asks for tool settings, a reproducible protocol or display errors.
 Comparison: Real tool parts: solve f(x)=c with the tool in context; find longest and shortest value on an interval; name and explain the task behind given computation lines. Method choice is free, mostly one to three steps. The closing task demands more reasoning: compare parameter runs and infer s from a wanted duration (A), interpret output and justify it from the term, write the typed input, tool operations and intervals, explain two display artefacts (B), set up an equation from the context, refute a table-based "exact" value and name operation and interval for a cross-check (C). Tool operation is shown as a written plan, which is what a text chat allows.
 What real tasks demand beyond this: solving f(x)=c≠0 from a context sentence; comparing interval ends for a minimum or maximum (extremum block); derivative and integral commands (later blocks).
 Must fix: none.
 Should improve: B's switch times and maximum can still be read directly from the supplied list, and C's extract at 0.4 and 0.5 suggests the search interval. Omitting some listed values, or placing the extract after the cross-check question as a separate step, would make the choice more independent.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:9ba974e8fd6bf133e5c8b83513ccf12cfd6de3b295e5738f349936b1eaf9f77c with this one. Changed only picture descriptions for the digital-tool goals. For x^3-3x+1 the values at -1.88, 0.35, 1.53 recompute to -0.0047, -0.0071, -0.0084 and the extrema are (-1|3), (1|-1); the record's notes on the derivative in the goal 2 picture and on 'roots' versus 'zeros' are still true.

@@ -47,8 +47,22 @@ interface CourseTaskLayer {
   previousCatalogSha256WithoutLearningUnits: string
 }
 
+/** What a goal had before a reviewed edit: texts, prerequisites, tags and the data of its picture. An exam never changes here. */
+interface GoalEditionLayer {
+  goals: Record<string, {
+    currentSha256: string
+    previous: Partial<Record<typeof editedTexts[number], string>> & Partial<Record<typeof editedLists[number], string[]>>
+      & { picture?: Partial<Record<typeof editedPictureFields[number], string>> }
+  }>
+  previousCatalogSha256WithoutLearningUnits: string
+}
+const editedTexts = ['title', 'titleEn', 'description', 'descriptionEn'] as const
+const editedLists = ['requires', 'tags'] as const
+const editedPictureFields = ['title', 'url', 'provider', 'altText', 'license', 'reviewStatus'] as const
+
 export interface MathCoursePrerequisiteDelta {
   courseTasks?: CourseTaskLayer
+  goalEditions?: GoalEditionLayer
   assessmentEditions?: AssessmentEditionLayer[]
   currentCatalogSha256WithoutLearningUnits: string
   q3Assessments?: {
@@ -92,7 +106,7 @@ export interface MathCoursePrerequisiteDelta {
 interface MathCatalog {
   goals?: {
     id?: string; type?: string; nodeKind?: string; examData?: unknown; requires?: string[]; contains?: string[]
-    description?: string; descriptionEn?: string; semanticKind?: string; extendedData?: unknown; resourceLinks?: unknown
+    title?: string; titleEn?: string; description?: string; descriptionEn?: string; semanticKind?: string; extendedData?: unknown; resourceLinks?: unknown
     applicability?: { jurisdiction?: string[] }; tags?: string[]
   }[]
 }
@@ -247,6 +261,70 @@ function removeCourseTasks(catalog: MathCatalog, layer: CourseTaskLayer) {
   }
 }
 
+type EditedGoal = NonNullable<MathCatalog['goals']>[number]
+const pictureOf = (goal: EditedGoal) => {
+  const links = Array.isArray(goal.resourceLinks) ? goal.resourceLinks as Record<string, unknown>[] : []
+  const pictures = links.filter(link => link?.type === 'goal-visualization')
+  return pictures.length === 1 ? pictures[0] : undefined
+}
+const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right)
+const formerText = (old: unknown, current: unknown) => typeof old === 'string' && !!old.trim() && typeof current === 'string' && old !== current
+
+/** Give every edited goal back the text, prerequisites and picture data the calendar knows. */
+function restoreGoalEditions(catalog: MathCatalog, layer: GoalEditionLayer) {
+  const goals = new Map(catalog.goals?.map(goal => [goal.id, goal] as const))
+  const entries = Object.entries(layer.goals)
+  if (Object.keys(layer).length !== 2 || !entries.length) throw new Error('Invalid Mathematics goal editions')
+  for (const [id, edition] of entries) {
+    const goal = goals.get(id)
+    const { picture, ...fields } = edition.previous
+    const link = goal && pictureOf(goal)
+    if (goal?.type !== 'atomic' || Object.keys(edition).length !== 2 || differs(goal, edition, 'currentSha256')
+      || !Object.keys(edition.previous).length
+      || Object.entries(fields).some(([key, old]) => editedTexts.some(field => field === key)
+        ? !formerText(old, goal[key as typeof editedTexts[number]])
+        : !editedLists.some(field => field === key) || !identifiers(old) || same(old, goal[key as typeof editedLists[number]]))
+      || (picture !== undefined && (!link || !Object.keys(picture).length || Object.entries(picture).some(([key, old]) =>
+        !editedPictureFields.some(field => field === key) || !formerText(old, link[key]))))) {
+      throw new Error('Invalid Mathematics goal edition: ' + id)
+    }
+    Object.assign(goal, structuredClone(fields))
+    if (picture && link) Object.assign(link, picture)
+  }
+  if (differs(catalog, layer, 'previousCatalogSha256WithoutLearningUnits')) {
+    throw new Error('Mathematics goal editions do not restore the previous catalog')
+  }
+}
+
+/**
+ * Record what the edited goals had before. An entry keeps the value of the first edit, so that the calendar still finds
+ * its own catalog. An edit of any other field needs a rule of its own, and the replay refuses it.
+ */
+export function recordMathGoalEditions(live: MathCatalog, before: MathCatalog, layer: GoalEditionLayer | undefined): GoalEditionLayer | undefined {
+  const former = new Map(before.goals?.map(goal => [goal.id, goal] as const))
+  const goals = structuredClone(layer?.goals ?? {})
+  for (const goal of live.goals ?? []) {
+    const old = former.get(goal.id)
+    if (!old || !goal.id || goal.type !== 'atomic') continue
+    const previous = goals[goal.id]?.previous ?? {}
+    for (const key of [...editedTexts, ...editedLists]) {
+      if (!same(old[key], goal[key]) && !(key in previous)) Object.assign(previous, { [key]: old[key] })
+      if (key in previous && same(previous[key], goal[key])) delete previous[key]
+    }
+    const [oldPicture, picture] = [pictureOf(old), pictureOf(goal)]
+    const data: Record<string, string> = { ...previous.picture }
+    for (const key of editedPictureFields) {
+      if (oldPicture && picture && oldPicture[key] !== picture[key] && !(key in data)) data[key] = oldPicture[key] as string
+      if (key in data && data[key] === picture?.[key]) delete data[key]
+    }
+    if (Object.keys(data).length) previous.picture = data
+    else delete previous.picture
+    if (Object.keys(previous).length) goals[goal.id] = { currentSha256: goals[goal.id]?.currentSha256 ?? '', previous }
+    else delete goals[goal.id]
+  }
+  return Object.keys(goals).length ? { goals, previousCatalogSha256WithoutLearningUnits: layer?.previousCatalogSha256WithoutLearningUnits ?? '' } : undefined
+}
+
 /** Undo just the two appended prerequisites before checking the earlier task and image pins. */
 function restoreApplicationPreparations(
   catalog: MathCatalog, change: MathCoursePrerequisiteDelta['pathB']['applicationPreparations'],
@@ -353,6 +431,7 @@ export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, de
   const { pathB, ...earlier } = delta
   const previous = structuredClone(live)
   if (delta.courseTasks) removeCourseTasks(previous, delta.courseTasks)
+  if (delta.goalEditions) restoreGoalEditions(previous, delta.goalEditions)
   for (const layer of [...delta.assessmentEditions ?? []].reverse()) restoreAssessmentEditions(previous, layer)
   if ('q3Assessments' in delta) restoreQ3Assessments(previous, delta.q3Assessments)
   if ('applicationPreparations' in pathB) restoreApplicationPreparations(previous, pathB.applicationPreparations)

@@ -1,0 +1,7 @@
+Verdict: confirmed (at or above)
+Edition: sha256:ac66cb851817a5bd58ba9785ef4f1067c27ea9b0e5e4738e636642ec9a80f018
+Real tasks compared: IQB Physics, elevated: 2025 QMmg5 parts 1b-c (sodium level diagram, transition for a measured line) and 2a-b (effective charge and screening). I found no pool part on hydrogen-like ions themselves.
+Comparison: The real parts give the level values or the formula and ask to draw, assign or solve once for Z*, then explain screening. The closing task demands clearly more independence on the same ability: A works back from a line and a binding ratio to Z and ionic charge; B reconstructs the initial level of a second ion (Z=22, ending on level 9), where the first ion's ratio of quantum numbers cannot be copied, and explains the ambiguity; C computes excited levels and compares ionisation; D judges a given assignment to neutral boron using screening. Steps are linked and include reverse questions and a claim to judge. No part needs more than elevated level: only the one-electron formula with Z squared and qualitative screening.
+What real tasks demand beyond this: Converting a measured wavelength into a level difference and drawing a scaled level diagram (2025 QMmg5 1b-c) are not asked here; they belong to the earlier spectral-line block a004c664. Fitting an effective charge to a many-electron atom (2a) is a short extension of this formula, qualitatively covered by D.
+Must fix: none.
+Should improve: none.

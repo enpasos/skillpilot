@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `app/public/data/goal-source-rationales-math-public.json`
 
-Generated: 2026-12-24T10:25:06.171Z
+Generated: 2026-12-24T15:04:24.163Z
 
 Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung schon skaliert. Er ist ein Status- und Arbeitslisten-Artefakt: offene Eintraege blockieren die Runtime nicht, machen aber sichtbar, welche Ziel- und Relationstexte noch aufgebaut werden muessen.
 
@@ -16,10 +16,10 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 
 | Metric | Value |
 | --- | --- |
-| Alle Mathematik-Ziele | 1412 |
-| Atomare Blattleernziele | 1134 |
+| Alle Mathematik-Ziele | 1464 |
+| Atomare Blattleernziele | 1186 |
 | Davon relevant fuer Quellenbegruendung | 814 |
-| Memory-/Nicht-Content-Blattziele | 320 |
+| Memory-/Nicht-Content-Blattziele | 372 |
 | Clusterziele | 278 |
 | Runtime-Quellenbegruendungen | 759 |
 | Runtime-Ziele mit klassischem Quellenweg | 759 |
@@ -30,8 +30,8 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Relevante Blattziele mit Runtime-Classic-Gap | 0 |
 | Cluster mit direkter Runtime-Quellenbegruendung | 0/278 |
 | Cluster ohne direkte Runtime-Quellenbegruendung | 278 |
-| contains-Relationen mit Begruendungstext | 0/1546 |
-| requires-Relationen mit Begruendungstext | 0/1841 |
+| contains-Relationen mit Begruendungstext | 0/1598 |
+| requires-Relationen mit Begruendungstext | 0/1968 |
 
 ## Interpretation
 
@@ -86,7 +86,7 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Goal | Phase | Area | Topic | Path |
 | --- | --- | --- | --- | --- |
 | Schnittfiguren von Ebenen mit Polyedern bestimmen (LK) | Q2 | unknown | - | Mathematik > Analytische Geometrie, lineare Algebra und vertiefte Analysis > Raum, Matrizen und lineare Modelle (Sek II) > Lagebeziehungen und Schnittmengen im Raum > Vertiefende Untersuchungen im Raum (LK) > Schnittfiguren von Ebenen mit Polyedern bestimmen (LK) |
-| Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen (LK) (canonical_math_q2_use_composed_functions_for_quantifiable_models_lk) | Q2 | unknown | - | Mathematik > Analytische Geometrie, lineare Algebra und vertiefte Analysis > Vertiefung der Analysis > Produktregel, Kettenregel und zusammengesetzte Funktionen nutzen (LK) > Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen (LK) |
+| Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen (canonical_math_q2_use_composed_functions_for_quantifiable_models_lk) | Q2 | unknown | - | Mathematik > Analytische Geometrie, lineare Algebra und vertiefte Analysis > Vertiefung der Analysis > Produktregel, Kettenregel und zusammengesetzte Funktionen nutzen (LK) > Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen |
 | Den Betrag eines ebenen Vektors bestimmen (planar_vector_magnitude) | J9 | Mathematik | PLANAR_VECTOR_MAGNITUDE | Mathematik > Den Betrag eines ebenen Vektors bestimmen |
 | Parameter für vorgegebene Nullstellen bestimmen | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Funktionenscharen und Parameteruntersuchungen (Sek II) > Funktionenscharen und Parameteruntersuchungen > Parameter für vorgegebene Nullstellen bestimmen |
 | Parameter zur Modellierung von Sachsituationen bestimmen | Q4 | unknown | - | Mathematik > Funktionenscharen, Argumentieren und komplexe Zahlen > Funktionenscharen, Argumentieren und komplexe Zahlen (Sek II) > Funktionenscharen und Parameteruntersuchungen (Sek II) > Funktionenscharen und Parameteruntersuchungen > Parameter zur Modellierung von Sachsituationen bestimmen |
@@ -299,5 +299,5 @@ Weitere 218 Eintraege stehen in der JSON-Begleitdatei.
 
 - Landscape: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 - Runtime index: `app/public/data/goal-source-rationales-math-public.json`
-- Runtime index generated: 2026-12-12T06:21:28.134Z
+- Runtime index generated: 2026-12-24T09:02:38.901Z
 

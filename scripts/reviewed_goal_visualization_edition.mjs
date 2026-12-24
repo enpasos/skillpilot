@@ -8,7 +8,7 @@ export function isDatedGoalVisualizationUrl(subject, goalId, publicUrl) {
 
   const prefix = `/assets/goal-visualizations/${subject}/${goalId}/${goalId}.`
   return typeof publicUrl === 'string' && publicUrl.startsWith(prefix)
-    && /^[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{8}\.png$/u.test(publicUrl.slice(prefix.length))
+    && /^[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{8}\.(?:png|jpg)$/u.test(publicUrl.slice(prefix.length))
 }
 
 // The caller must compare this ledger digest with the bytes it actually reads.

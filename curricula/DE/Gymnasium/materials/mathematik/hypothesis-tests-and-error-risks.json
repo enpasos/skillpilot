@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+      "de": {
+        "title": "Welche Impfquote wird geprüft?",
+        "prompt": "In einer Gemeinde war der Anteil der Personen mit dokumentierter Impfung bisher $0{,}71$. Das erste Team sucht Belege für einen Rückgang. Ein zweites Team will auch auf einen Anstieg reagieren. Formuliere für beide Teams die Hypothesen und die Testrichtung. Erkläre, worauf sich $p$ bezieht und weshalb die relative Häufigkeit der Stichprobe dafür nicht eingesetzt werden darf.",
+        "hint": "Was müsste jedes Team aufgeben, wenn es das findet, wonach es sucht?",
+        "solution": "Für eine zufällig ausgewählte Person der Gemeinde ist $p$ die Wahrscheinlichkeit einer dokumentierten Impfung. Für den Rückgang passen $H_0:p\\ge0{,}71$ und $H_1:p<0{,}71$, also ein linksseitiger Test. Für eine Änderung in beide Richtungen gelten $H_0:p=0{,}71$ und $H_1:p\\ne0{,}71$, also ein zweiseitiger Test. Der Stichprobenanteil $h_n$ ist beobachtbar und schwankt von Stichprobe zu Stichprobe. Die Teams fragen nach der Quote in der Gemeinde.",
+        "evidenceCriteria": [
+          "Ordne beiden Absichten Hypothesen und Testrichtung zu, einschließlich des Gleichheitsfalls.",
+          "Unterscheide die Impfquote der Gemeinde vom beobachteten Anteil."
+        ]
+      },
+      "en": {
+        "title": "Which vaccination rate is being tested?",
+        "prompt": "In one town the proportion of residents with a recorded vaccination used to be $0.71$. One team seeks evidence of a fall. A second team also wants to detect a rise. State the hypotheses and the direction of each test. Explain what $p$ refers to and why the sample relative frequency cannot take its place.",
+        "hint": "What claim would each team give up if it found the evidence it was looking for?",
+        "solution": "For a randomly selected resident, $p$ is the probability of a recorded vaccination. To detect a fall use $H_0:p\\ge0.71$ and $H_1:p<0.71$, a left-tailed test. To detect either change use $H_0:p=0.71$ and $H_1:p\\ne0.71$, a two-sided test. The sample proportion $h_n$ is observable and varies between samples. The teams are asking about the town as a whole.",
+        "evidenceCriteria": [
+          "Match each purpose to hypotheses and a test direction, including the equality case.",
+          "Distinguish the town’s vaccination rate from the observed proportion."
+        ]
+      }
+    },
+    {
+      "goalId": "eb2cecd6-5dca-5a2e-988b-a29b24c20345",
+      "de": {
+        "title": "Eine Liste mit zwei Spalten",
+        "prompt": "Bei $52$ voneinander unabhängigen Lieferungen gilt dieselbe Wahrscheinlichkeit $p$ für eine Verspätung. Geprüft wird die Zusage $p\\le0{,}26$. Die Liste verzeichnet $37$ pünktliche Lieferungen. Außerdem wurden bei $6$ der verspäteten Lieferungen die Kunden benachrichtigt. Definiere die Testgröße und bestimme ihren beobachteten Wert. Gib am Rand der Zusage Verteilung, Erwartungswert und Standardabweichung an.",
+        "hint": "Welche Lieferungen gehören schon zu einer anderen Angabe in der Liste?",
+        "solution": "$X$ zählt die verspäteten Lieferungen. Beobachtet wurden $52-37=15$, einschließlich der angekündigten Verspätungen. Am Rand gilt $X\\sim\\operatorname{Bin}(52;0{,}26)$ mit $\\mu=52\\cdot0{,}26=13{,}52$ und $\\sigma=\\sqrt{13{,}52\\cdot0{,}74}\\approx3{,}16$.",
+        "evidenceCriteria": [
+          "Definiere den Treffer und ermittle den beobachteten Wert ohne Doppelzählung.",
+          "Bestimme die Binomialverteilung und beide Kenngrößen am Rand der Zusage."
+        ]
+      },
+      "en": {
+        "title": "A record with two columns",
+        "prompt": "For $52$ independent deliveries the probability $p$ of arriving late is constant. The promise under test is $p\\le0.26$. The record lists $37$ on-time deliveries. Customers were notified about $6$ of the late deliveries. Define the test statistic and find its observed value. Give its distribution, mean and standard deviation at the boundary of the promise.",
+        "hint": "Which deliveries are already included in another count?",
+        "solution": "$X$ counts late deliveries. The observed value is $52-37=15$, including those for which notice was given. At the boundary, $X\\sim\\operatorname{Bin}(52,0.26)$ with $\\mu=52\\cdot0.26=13.52$ and $\\sigma=\\sqrt{13.52\\cdot0.74}\\approx3.16$.",
+        "evidenceCriteria": [
+          "Define a hit and find the observed value without double counting.",
+          "Find the binomial distribution and both measures at the boundary of the promise."
+        ]
+      }
+    },
+    {
+      "goalId": "677be619-5f0a-59bf-9730-0071c7d3f150",
+      "de": {
+        "title": "Eine Änderung bei den Rücksendungen",
+        "prompt": "Ein Versandhaus will erkennen, ob der Anteil zurückgesandter Waren von $0{,}22$ abweicht. Es prüft $54$ unabhängige Bestellungen mit gleicher Rücksendewahrscheinlichkeit. Für beide Richtungen zusammen sind höchstens $0{,}06$ Fehlalarmrisiko vorgesehen, gleich aufgeteilt. Lege die Entscheidungsregel fest und belege beide Grenzen mit der Tabelle der Rücksendezahlen (gerundet).\n\n| $k$ | $P(X\\le k)$ ($p=0{,}22$) |\n| --- | --- |\n| $4$ | $0{,}0040$ |\n| $5$ | $0{,}0124$ |\n| $6$ | $0{,}0318$ |\n| $7$ | $0{,}0693$ |\n| $16$ | $0{,}9314$ |\n| $17$ | $0{,}9631$ |\n| $18$ | $0{,}9816$ |\n| $19$ | $0{,}9914$ |",
+        "hint": "Welche Wahrscheinlichkeit darf auf einer Seite höchstens liegen?",
+        "solution": "Je Seite sind $0{,}03$ erlaubt. Links gilt $P(X\\le5)\\approx0{,}0124$, aber $P(X\\le6)\\approx0{,}0318$. Rechts gilt $P(X\\ge19)\\approx1-0{,}9816=0{,}0184$, aber $P(X\\ge18)\\approx1-0{,}9631=0{,}0369$. Verwirf bei $X\\le5$ oder $X\\ge19$, sonst nicht.",
+        "evidenceCriteria": [
+          "Bestimme für beide Seiten die äußerste Erweiterung des Verwerfungsbereichs, die das Teilniveau einhält.",
+          "Belege beide Entscheidungen mit der jeweils nächsten Trefferzahl und gib die vollständige Regel an."
+        ]
+      },
+      "en": {
+        "title": "A change in returns",
+        "prompt": "A mail-order business wants to detect departures from its return rate of $0.22$. It checks $54$ independent orders with the same probability of a return. The total false-alarm risk must be at most $0.06$, split equally between the tails. Set the decision rule and justify both cutoffs using the table of return counts (rounded).\n\n| $k$ | $P(X\\le k)$ ($p=0.22$) |\n| --- | --- |\n| $4$ | $0.0040$ |\n| $5$ | $0.0124$ |\n| $6$ | $0.0318$ |\n| $7$ | $0.0693$ |\n| $16$ | $0.9314$ |\n| $17$ | $0.9631$ |\n| $18$ | $0.9816$ |\n| $19$ | $0.9914$ |",
+        "hint": "How much probability may lie in either tail?",
+        "solution": "Each tail may contain at most $0.03$. On the left $P(X\\le5)\\approx0.0124$, but $P(X\\le6)\\approx0.0318$. On the right $P(X\\ge19)\\approx1-0.9816=0.0184$, but $P(X\\ge18)\\approx1-0.9631=0.0369$. Reject for $X\\le5$ or $X\\ge19$ and retain the claim otherwise.",
+        "evidenceCriteria": [
+          "Find how far each rejection tail can extend while staying within its share of the level.",
+          "Check the next count in each direction and state the complete rule."
+        ]
+      }
+    },
+    {
+      "goalId": "78bfbde4-8e16-529e-bd53-4e29d960b2b2",
+      "de": {
+        "title": "Zwei Ausgaben für dieselbe Regel",
+        "prompt": "Ein Großhändler beanstandet eine Lieferung, wenn bei $57$ unabhängigen Prüfungen mehr als $12$ Gläser einen Sprung haben. Die gemeinsame Fehlerquote darf höchstens $0{,}14$ betragen. Berechne das größte Risiko einer falschen Beanstandung und das Risiko einer verpassten Beanstandung bei $p=0{,}29$. Beschreibe die Eingaben für ein digitales Werkzeug. Du kannst seine gerundeten Ausgaben aus der Tabelle verwenden.\n\n| $k$ | $P(X\\le k)$ ($p=0{,}14$) | $P(X\\le k)$ ($p=0{,}29$) |\n| --- | --- | --- |\n| $10$ | $0{,}8335$ | $0{,}0347$ |\n| $11$ | $0{,}9060$ | $0{,}0671$ |\n| $12$ | $0{,}9512$ | $0{,}1178$ |\n| $13$ | $0{,}9767$ | $0{,}1895$ |\n| $14$ | $0{,}9897$ | $0{,}2815$ |",
+        "hint": "Bei welcher Quote gehört das Durchlassen zur Fehlentscheidung?",
+        "solution": "In der kumulierten Binomialverteilung gibst du $n=57$ und die Obergrenze $12$ ein, zunächst bei $p=0{,}14$, dann bei $p=0{,}29$. Am Vertragsrand gilt $\\alpha=P(X\\ge13)\\approx1-0{,}9512=0{,}0488$. Bei der schlechteren Quote ist Durchlassen der Fehler, also $\\beta=P(X\\le12)\\approx0{,}1178$.",
+        "evidenceCriteria": [
+          "Gib Verteilung, Umfang, jeweilige Quote und letzte mitgezählte Zahl für die digitale Rechnung an.",
+          "Berechne beide Fehlerrisiken aus den zur jeweiligen Entscheidung passenden Summenwerten."
+        ]
+      },
+      "en": {
+        "title": "Two outputs for one rule",
+        "prompt": "A wholesaler conducts $57$ independent checks and challenges the shipment if more than $12$ glasses are cracked. The common fault rate must be at most $0.14$. Calculate the greatest risk of a false complaint and the risk of missing a breach at $p=0.29$. Describe the inputs for a digital tool. You may use its rounded outputs in the table.\n\n| $k$ | $P(X\\le k)$ ($p=0.14$) | $P(X\\le k)$ ($p=0.29$) |\n| --- | --- | --- |\n| $10$ | $0.8335$ | $0.0347$ |\n| $11$ | $0.9060$ | $0.0671$ |\n| $12$ | $0.9512$ | $0.1178$ |\n| $13$ | $0.9767$ | $0.1895$ |\n| $14$ | $0.9897$ | $0.2815$ |",
+        "hint": "At which rate does letting the shipment pass count as a mistake?",
+        "solution": "For the cumulative binomial probability enter $n=57$ and the upper count $12$, first at $p=0.14$ and then at $p=0.29$. At the contract boundary $\\alpha=P(X\\ge13)\\approx1-0.9512=0.0488$. At the worse rate, letting the shipment pass is the error, so $\\beta=P(X\\le12)\\approx0.1178$.",
+        "evidenceCriteria": [
+          "Identify the distribution, sample size, rate for each case and last included count for the digital calculation.",
+          "Find both error probabilities from the cumulative values for the corresponding decisions."
+        ]
+      }
+    },
+    {
+      "goalId": "4b58b855-cd26-538c-8e6f-304f4cfd8ad6",
+      "de": {
+        "title": "Darf im See gebadet werden?",
+        "prompt": "Vor der Badesaison lässt das Gesundheitsamt Wasserproben aus einem See untersuchen. $p$ ist die Wahrscheinlichkeit, dass eine Probe zu viele Keime enthält. Der See gilt als sauber, wenn $p<0{,}04$ ist, sonst als belastet. Das Baden soll nur in einem sauberen See erlaubt werden. Das Amt fürchtet vor allem, dass Badende krank werden. Zur Wahl stehen die Nullhypothesen $H_0:p\\ge0{,}04$ und $H_0:p\\le0{,}04$. Zu welcher rätst du dem Amt? Begründe mit der Fehlentscheidung, deren Risiko das Signifikanzniveau begrenzt. In einem Jahr blieb der See gesperrt, obwohl er sauber war. In einem anderen Jahr wurde er freigegeben, obwohl er belastet war. Ordne beide Fälle bei deiner Wahl einer Fehlerart zu und nenne jeweils die Folge.",
+        "hint": "Was würde das Amt entscheiden, wenn es die eine oder die andere Nullhypothese verwirft?",
+        "solution": "Das Amt prüft $H_0:p\\ge0{,}04$. Verwirft es diese Aussage, erlaubt es das Baden. Der Fehler erster Art ist dann, einen belasteten See freizugeben. Genau dieses Risiko begrenzt das Signifikanzniveau. Bei $H_0:p\\le0{,}04$ wäre nur das Risiko begrenzt, einen sauberen See zu sperren. Im ersten Jahr war $H_0$ falsch und wurde nicht verworfen. Das ist ein Fehler zweiter Art, und die Badegäste mussten unnötig verzichten. Im anderen Jahr war $H_0$ wahr und wurde verworfen. Das ist ein Fehler erster Art, und Badende konnten krank werden.",
+        "evidenceCriteria": [
+          "Wähle die Nullhypothese so, dass die gefürchtete Freigabe der Fehler erster Art ist, und begründe das mit dem Signifikanzniveau.",
+          "Ordne beide Fälle über den tatsächlichen Zustand des Sees und die Entscheidung einer Fehlerart zu und nenne jeweils die Folge."
+        ]
+      },
+      "en": {
+        "title": "Can the lake open for swimming?",
+        "prompt": "Before the swimming season the health office has water samples from a lake tested. $p$ is the probability that a sample contains too many germs. The lake counts as clean if $p<0.04$ and as contaminated otherwise. Swimming should be allowed only in a clean lake. The office’s main fear is that swimmers fall ill. It can choose between the null hypotheses $H_0:p\\ge0.04$ and $H_0:p\\le0.04$. Which one do you recommend? Justify your advice using the wrong decision whose risk the significance level limits. One year the lake stayed closed although it was clean. Another year it was opened although it was contaminated. Under your choice, decide which type of error each case is and name its consequence.",
+        "hint": "What would the office decide if it rejected one null hypothesis or the other?",
+        "solution": "The office should test $H_0:p\\ge0.04$. If it rejects this claim, it allows swimming. The Type I error is then to open a contaminated lake. The significance level limits exactly this risk. With $H_0:p\\le0.04$, only the risk of closing a clean lake would be limited. In the first year $H_0$ was false and was not rejected. This is a Type II error, and people missed out on swimming for no reason. In the other year $H_0$ was true and was rejected. This is a Type I error, and swimmers could have fallen ill.",
+        "evidenceCriteria": [
+          "Choose the null hypothesis that makes the feared opening the Type I error, and justify this using the significance level.",
+          "Use the actual condition of the lake and the decision to classify each case, and name its consequence."
+        ]
+      }
+    },
+    {
+      "goalId": "0a7ff229-bf90-523c-a6b4-dad2ecd54ed8",
+      "de": {
+        "title": "Was darf in die Nachricht?",
+        "prompt": "Ein Händler beanstandet die Fehlerquote einer Lieferung, sobald mindestens $14$ geprüfte Ordner nicht schließen. Im Protokoll stehen $67$ geprüfte Ordner, von denen $53$ schließen. Der Entwurf für die Nachricht lautet: „Damit ist sicher, dass der Lieferant die zugesagte Quote überschritten hat.“ Schreibe eine verständliche Nachricht mit Entscheidung und korrigiere den Schluss anhand der Zählung.",
+        "hint": "Zählt die Grenze selbst schon zur Beanstandung? Was kann der Zufall trotz eingehaltenem Vertrag bewirken?",
+        "solution": "„Von den geprüften Ordnern schließen $67-53=14$ nicht. Damit ist die Grenze erreicht, und wir beanstanden die Lieferung. Die Stichprobe spricht für eine zu hohe Fehlerquote. Auch bei zulässiger Quote kann eine Stichprobe zufällig so viele Fehler enthalten.“",
+        "evidenceCriteria": [
+          "Stütze die Entscheidung auf den gezählten Wert und den eingeschlossenen Grenzfall.",
+          "Erkläre in Alltagssprache, warum die Beanstandung die Überschreitung nicht beweist."
+        ]
+      },
+      "en": {
+        "title": "What can the message say?",
+        "prompt": "A dealer challenges the fault rate of a shipment if at least $14$ binders in the sample fail to close. The record lists $67$ binders tested, of which $53$ close. A draft message says: “This proves the supplier exceeded the promised rate.” Write a plain-language message giving the decision and use the count to correct the conclusion.",
+        "hint": "Does the cutoff itself trigger a complaint? What could chance produce even if the contract was met?",
+        "solution": "“Of the binders tested, $67-53=14$ fail to close. The cutoff is reached, so we are challenging the shipment. The sample is evidence of an excessive fault rate. Even with an acceptable rate, a sample can contain this many faults by chance.”",
+        "evidenceCriteria": [
+          "Base the decision on the observed count and the inclusive cutoff.",
+          "Explain in plain language why the complaint does not prove a breach."
+        ]
+      }
+    }
+  ]
+}

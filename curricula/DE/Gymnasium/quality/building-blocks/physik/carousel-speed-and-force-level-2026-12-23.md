@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:f5cb13028e2e5b2fb87b3af0aed879fe025e7ba566ef67dc10d4d0cfdfd0eaed
+Edition: sha256:6b875bfa4321c42f1403bdde8fe1be169145ab91eebef54d8a141eaa7774b20e
 Change since sha256:220de203e43e6abc1e8413ffa896dd4ea0b8fbadbfc5df426d48599f0b41da6d: the model solution (parts B, C, D) writes F for the net force towards the centre instead of F_z (German) and F_c (English); verdict unchanged.
 Real tasks compared:
 - Saxony-Anhalt Abitur, basic level (gAN; the paper prints no expectations), 2024, G 1 no. 2.2 (3 BE, p. 3): derive q/m = v/(rB) for ions on circular paths. https://www.bildung-lsa.de/files/7b813937649657c8710d2f97f06bb735/2024_Phy_gAN_Aufgaben_V_.pdf. Near.
@@ -17,3 +17,7 @@ Must fix: none.
 
 Should improve:
 - One item where the force is a familiar one (for example static friction on a turntable) and must be set equal to mv²/r.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:f5cb13028e2e5b2fb87b3af0aed879fe025e7ba566ef67dc10d4d0cfdfd0eaed with this one. Both image descriptions were checked and both pictures opened: the derivation image now writes a_z and F_z, its 2 N arrow is twice the 1 N bar; the model train gives 2·3²/1.5=12 N with an arrow twice the 6 N bar. The record's wish about the notation in goal image 2 is solved.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:21773cf8fd9d8c9230bd91e5857caad75e455ad2d2070c588c48c3a93e601542 with this one. The two goal texts were typeset, 'Beträge' was added for the tangential and angular speed, and the net force is now called F instead of F_z or F_c. F=mv²/r agrees with the derivation in the lesson (which still names it F_z) and with the model solution; German and English say the same, and no rubric step depends on the symbol.

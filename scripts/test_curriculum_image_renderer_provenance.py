@@ -141,7 +141,7 @@ def main() -> int:
         # Its registered successor must reject both its predecessor and rejected candidates.
         phase2 = {goal: row for goal, row in math.items()
                   if "/math-phase2-20261203-renderer-v1/" in row["manifestPath"]}
-        assert len(phase2) == 17
+        assert len(phase2) == 13  # 17 drawings, four of them replaced by corrected pictures on 23 December 2026
         assert "636b3e2d-c687-5469-8850-e085df06878d" not in phase2  # deferred from this release
         assert {
             "34200b88-c616-58f6-aa03-efb9fd766f88",  # geometry

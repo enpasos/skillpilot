@@ -1,0 +1,112 @@
+{
+  "id": "4f164ff4-dc86-5d59-9a24-04bf6d29394a",
+  "shortKey": "assess_wind_generator_field_log",
+  "type": "atomic",
+  "nodeKind": "exam",
+  "tags": [
+    "LK",
+    "canonical",
+    "phase:SekII",
+    "Practice",
+    "Assessment",
+    "ExamTask"
+  ],
+  "weight": 1,
+  "description": "Die lernende Person berechnet einen Spannungsverlauf, erschließt Feldstärke und Flussverlauf und beurteilt eine Markierung für den Rotor.",
+  "descriptionEn": "The learner calculates a voltage curve, infers flux density and flux history, and assesses a timing mark for a rotor.",
+  "requires": [
+    "d18d4190-ddc1-5181-b1b6-e79947b737c2"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityFromRequires": true
+  },
+  "dimensionTags": {
+    "framework": "canonical-gymnasium-physics",
+    "demandLevel": "AB3",
+    "processCompetencies": [
+      "PK2_MODELLIEREN",
+      "PK3_MATHEMATISIEREN"
+    ],
+    "guidingIdeas": [
+      "LI_FELDER"
+    ],
+    "phase": "Q2",
+    "area": "Elektromagnetische Induktion",
+    "topicCode": "CANONICAL.PHYSICS.Q2.ASSESS_WIND_GENERATOR_FIELD_LOG"
+  },
+  "sourceRef": "curricula/DE/Gymnasium/assessments/physik/wind-generator-field-log-20261223-v1/author-assessment.json",
+  "title": "Was verrät die Spannung im Windgenerator?",
+  "titleEn": "What can a wind generator’s voltage reveal?",
+  "examData": {
+    "reviewStatus": "draft",
+    "reviewNote": "Independent review and course placement pending.",
+    "coveredGoalIds": [
+      "d18d4190-ddc1-5181-b1b6-e79947b737c2"
+    ],
+    "coveredStrands": [
+      "LI_FELDER"
+    ],
+    "demandLevels": [
+      "AB1",
+      "AB2",
+      "AB3"
+    ],
+    "scoring": {
+      "maxPoints": 12,
+      "passingPoints": 10.0,
+      "steps": [
+        {
+          "id": "A",
+          "points": 3,
+          "description": "Kern: Den Spannungsverlauf der gesamten Wicklung aus der zeitlichen Ableitung des zusammengesetzten Flusses bestimmen. Wer den Flusswert selbst benutzt, die innere Ableitung $\\omega$ oder $2\\omega$ weglässt, die Windungsspannung als Gesamtspannung ausgibt oder das Minuszeichen für beliebig erklärt, erreicht den Kern nicht. Detail: Das negative Vorzeichen bei $t=0$ mit dem anfangs steigenden Fluss begründen. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Ohne Kern oder bei ausdrücklichem Widerspruch zum Kern zählt der Schritt null. Gleichwertige Belege zählen überall in der Antwort. Bei tragfähigem Kern kosten kleine Rechen-, Einheiten-, Schreib- und Rundungsfehler zusammen höchstens den Detailpunkt. Das gilt auch für ein versehentlich falsch übertragenes Vorzeichen, sofern es der physikalischen Deutung nicht widerspricht. Konsistente Folgefehler werden nur einmal gewertet.",
+          "descriptionEn": "Core: Determine the voltage across the winding from the time derivative of the combined flux. Using the flux value itself, omitting the inner derivative $\\omega$ or $2\\omega$, reporting a single turn’s voltage as the total or treating the minus sign as arbitrary misses the core. Detail: Explain the negative sign at $t=0$ from the initially rising flux. For all steps: A supported core earns $2.5$ marks and the detail a further $0.5$. A missing or explicitly contradicted core earns zero for that step. Accept equivalent evidence anywhere in the response. With a sound core, minor arithmetic, unit, notation and rounding errors together cost at most the detail mark. This also applies to a sign copied incorrectly if it does not contradict the physical interpretation. Penalise a consistent carried-forward error only once."
+        },
+        {
+          "id": "B",
+          "points": 3,
+          "description": "Kern: Die Flussdichte aus der Scheitelspannung und der richtigen Umlaufzeit erschließen. Zwischen dem positiven und dem folgenden negativen Scheitel liegt eine halbe Umdrehung, also ist $T=88\\,\\mathrm{ms}$. Wer mit $T=44\\,\\mathrm{ms}$ rechnet oder die Scheitelspannung mit dem Fluss einer einzelnen Windung gleichsetzt, erreicht den Kern nicht. Detail: Die Scheitelspannung $NBA\\omega$ aus dem aufgestellten Fluss $\\Phi(t)$ herleiten.",
+          "descriptionEn": "Core: Infer the flux density from the peak voltage and the correct period. Half a revolution lies between the positive peak and the following negative peak, so $T=88\\,\\mathrm{ms}$. Using $T=44\\,\\mathrm{ms}$ or equating peak voltage with the flux of a single turn misses the core. Detail: Derive the peak voltage $NBA\\omega$ from the expression for the flux $\\Phi(t)$."
+        },
+        {
+          "id": "C",
+          "points": 3,
+          "description": "Kern: Den durch die Spannungen festgelegten Flussverlauf je Windung bis auf eine gemeinsame Höhenverschiebung rekonstruieren. Wer Spannungsstufen als Flussstufen übernimmt, die Windungszahl vergisst, den Fluss bei positiver Spannung steigen lässt oder einen eindeutigen absoluten Fluss behauptet, erreicht den Kern nicht. Detail: Die Frage nach der Rückkehr zur Anfangshöhe mit der bleibenden Flussdifferenz beantworten.",
+          "descriptionEn": "Core: Reconstruct the flux curve per turn fixed by the voltages up to a common vertical shift. Copying voltage steps as flux steps, omitting the number of turns, making flux rise during positive voltage or claiming a unique absolute flux misses the core. Detail: Use the net flux difference to decide whether the curve can return to its initial height."
+        },
+        {
+          "id": "D",
+          "points": 3,
+          "description": "Kern: Das positive Flussmaximum bei vertauschten Anschlüssen am Wechsel der Anzeige von positiv zu negativ erkennen, weil der Fluss davor steigt und danach fällt. Wer den positiven Scheitel übernimmt, den Wechsel von negativ zu positiv nennt oder beide Nulldurchgänge ohne Unterscheidung markiert, erreicht den Kern nicht. Detail: Den Verlauf der Anzeige für eine Umdrehung angeben und erklären, warum das Merkmal bei doppelter Drehfrequenz erhalten bleibt.",
+          "descriptionEn": "Core: With the connections swapped, identify maximum positive flux by the change of the display from positive to negative, because the flux rises before it and falls after it. Accepting the positive peak, naming the change from negative to positive or marking both zero crossings indiscriminately misses the core. Detail: Give the course of the display over one revolution and explain why the feature persists at twice the rotation frequency."
+        }
+      ]
+    },
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/physik/wind-generator-field-log-20261223-v1/author-assessment.json",
+    "taskContent": "**A.** Im Windgenerator erfasst eine unbelastete Wicklung mit $145$ gleichartigen Windungen ein ungleichmäßiges Feld. Ihr Fluss je Windung ist $\\Phi(t)=0{,}72\\,\\mathrm{mWb}\\sin(\\omega t)+0{,}09\\,\\mathrm{mWb}\\sin(2\\omega t)$ mit $\\omega=38\\,\\mathrm{s^{-1}}$. Bestimme für ein zum positiven Wicklungssinn gepoltes Messgerät die momentane Spannung als Funktion der Zeit. Welches Vorzeichen hat die Spannung bei $t=0$, und warum?\n\n**B.** Ein zweiter Rotor ist eine ebene Spule, die sich gleichmäßig in einem homogenen Feld dreht. Die Drehachse liegt in der Windungsebene und steht senkrecht zum Feld. Stelle den Fluss $\\Phi(t)$ je Windung als Term auf und leite daraus einen Term für die Scheitelspannung her. Den Zeitnullpunkt darfst du selbst wählen. Das Spannungsprotokoll nennt einen positiven Scheitel bei $13\\,\\mathrm{ms}$ und den unmittelbar folgenden negativen bei $57\\,\\mathrm{ms}$. Die Scheitelspannung beträgt $3{,}85\\,\\mathrm V$. Erschließe die magnetische Flussdichte für $187$ Windungen mit je $0{,}0022\\,\\mathrm{m^2}$ Fläche. Begründe, welche Zeitspanne du für eine Umdrehung verwendest. Du kannst $\\pi\\approx3{,}142$ verwenden.\n\n**C.** Eine weitere Wicklung mit $165$ Windungen liefert im Modell erst $+3{,}3\\,\\mathrm V$ für $16\\,\\mathrm{ms}$, unmittelbar darauf $-1{,}65\\,\\mathrm V$ für $26\\,\\mathrm{ms}$. Die Polung bleibt gleich. Rekonstruiere für die Zeitachse von links nach rechts einen möglichen Flussverlauf je Windung, der keine Sprünge macht. Gib auch die Höhen an den drei Abschnittsgrenzen an. Eine Beschreibung genügt. Lässt sich die Anfangshöhe so wählen, dass der Fluss am Ende zum Ausgangswert zurückkehrt? Begründe.\n\n**D.** Eine Werkstatt möchte bei gleichmäßiger Rotation im homogenen Feld den Augenblick des größten positiven Flusses markieren. Sie will die Markierung beim positiven Scheitel der Anzeige setzen. Die Anschlüsse des Messgeräts sind hier gegenüber Teil A vertauscht. Skizziere oder beschreibe die Anzeige für eine volle Umdrehung, die beim größten positiven Fluss beginnt. Prüfe damit den Vorschlag und gib mit Begründung ein Merkmal der Anzeige an, das den gesuchten Augenblick eindeutig trifft. Gilt es auch bei doppelter Drehfrequenz?",
+    "solutionContent": "**A.** Beide Flussanteile ändern sich. Die innere Ableitung ist beim ersten $\\omega$ und beim zweiten $2\\omega$. Daraus folgt $U_\\text{ind}(t)=-145\\cdot38\\,[0{,}00072\\cos(\\omega t)+0{,}00018\\cos(2\\omega t)]\\,\\mathrm V$. Zu Beginn steigt der Fluss in beiden Anteilen. Das Gerät zeigt daher eine negative Spannung, rund $-4{,}96\\,\\mathrm V$.\n\n**B.** Der Zeitnullpunkt liegt dort, wo die Flächennormale in Feldrichtung zeigt. Dann gilt $\\Phi(t)=BA\\cos(\\omega t)$. Ableiten liefert $U_\\text{ind}(t)=-N\\cdot\\frac{\\mathrm d\\Phi}{\\mathrm dt}=NBA\\omega\\sin(\\omega t)$. Der Sinus wird höchstens eins, also ist die Scheitelspannung $NBA\\omega$. Vom positiven zum nächsten negativen Scheitel dreht sich die Spule nur um eine halbe Umdrehung. Die Umlaufzeit ist deshalb $T=2(57-13)\\,\\mathrm{ms}=88\\,\\mathrm{ms}$. Damit ist $\\omega=2\\pi/T\\approx71{,}4\\,\\mathrm{s^{-1}}$ und $B=3{,}85/(187\\cdot0{,}0022\\cdot71{,}4)\\,\\mathrm T\\approx0{,}131\\,\\mathrm T$.\n\n**C.** Ein möglicher Startwert ist $0\\,\\mathrm{mWb}$. Die Steigungen sind $-3{,}3/165\\,\\mathrm{Wb/s}=-0{,}020\\,\\mathrm{Wb/s}$ und $+1{,}65/165\\,\\mathrm{Wb/s}=+0{,}010\\,\\mathrm{Wb/s}$. Der Fluss fällt geradlinig auf $-0{,}32\\,\\mathrm{mWb}$ und steigt anschließend geradlinig auf $-0{,}06\\,\\mathrm{mWb}$. Verschiebt man alle Höhen etwa um $+0{,}41\\,\\mathrm{mWb}$, bleiben beide Steigungen gleich. Der absolute Startwert ist offen. Der Endwert liegt jedoch für jede Wahl um $0{,}06\\,\\mathrm{mWb}$ unter dem Startwert. Keine Anfangshöhe schließt die Kurve.\n\n**D.** Mit vertauschten Anschlüssen zeigt das Gerät $-U_\\text{ind}(t)=N\\cdot\\frac{\\mathrm d\\Phi}{\\mathrm dt}$ an. Die Anzeige ist also positiv, solange der Fluss steigt, und negativ, solange er fällt. Sie beginnt bei null, wird negativ und hat nach einer Viertelumdrehung ihren negativen Scheitel. Nach einer halben Umdrehung ist der Fluss am kleinsten und die Anzeige null. Danach wird sie positiv, erreicht nach drei Vierteln der Umdrehung ihren positiven Scheitel und endet bei null. Am positiven Scheitel ist der Fluss null und steigt am schnellsten. Der Vorschlag setzt die Markierung also eine Viertelumdrehung zu früh. Eindeutig ist der Nulldurchgang von positiv zu negativ, denn davor steigt der Fluss und danach fällt er. Der andere Nulldurchgang gehört zum kleinsten Fluss. Bei doppelter Drehfrequenz dauert eine Umdrehung halb so lange, und die Scheitelspannung verdoppelt sich. Die Reihenfolge der Vorzeichen bleibt gleich, deshalb trifft das Merkmal weiterhin.",
+    "taskContentEn": "**A.** In a wind generator, an open-circuit winding of $145$ identical turns samples a nonuniform field. The flux per turn is $\\Phi(t)=0.72\\,\\mathrm{mWb}\\sin(\\omega t)+0.09\\,\\mathrm{mWb}\\sin(2\\omega t)$ with $\\omega=38\\,\\mathrm{s^{-1}}$. Determine the instantaneous voltage as a function of time for a meter connected to match the positive winding orientation. What is the sign of the voltage at $t=0$, and why?\n\n**B.** A second rotor is a flat coil turning steadily in a uniform field. The rotation axis lies in the plane of the turns and is perpendicular to the field. Write down an expression for the flux $\\Phi(t)$ per turn and use it to derive an expression for the peak voltage. You may choose time zero yourself. The voltage log shows a positive peak at $13\\,\\mathrm{ms}$ and the very next negative peak at $57\\,\\mathrm{ms}$. The peak voltage is $3.85\\,\\mathrm V$. Infer the magnetic flux density for $187$ turns of area $0.0022\\,\\mathrm{m^2}$ each. Explain which time interval you use for one revolution. You may use $\\pi\\approx3.142$.\n\n**C.** Another winding with $165$ turns gives $+3.3\\,\\mathrm V$ for $16\\,\\mathrm{ms}$, immediately followed by $-1.65\\,\\mathrm V$ for $26\\,\\mathrm{ms}$ in the model. The meter connections stay the same. Reconstruct one possible flux curve per turn that has no jumps, with time running left to right. Give its heights at the three interval boundaries. A description is sufficient. Can you choose a starting height that makes the final flux equal to the initial flux? Explain.\n\n**D.** A workshop wants to mark the instant of maximum positive flux during steady rotation in a uniform field. It proposes setting the mark at the positive peak of the display. Here the meter connections are swapped compared with part A. Sketch or describe the display for one full revolution starting at maximum positive flux. Use this to assess the proposal. Give a feature of the display that identifies the required instant unambiguously, and justify it. Does it also work at twice the rotation frequency?",
+    "solutionContentEn": "**A.** Both flux components vary. The inner derivative is $\\omega$ for the first and $2\\omega$ for the second. This gives $U_\\text{ind}(t)=-145\\cdot38\\,[0.00072\\cos(\\omega t)+0.00018\\cos(2\\omega t)]\\,\\mathrm V$. Initially both components are increasing, so the meter reads a negative voltage of about $-4.96\\,\\mathrm V$.\n\n**B.** Take time zero when the area normal points along the field. Then $\\Phi(t)=BA\\cos(\\omega t)$. Differentiating gives $U_\\text{ind}(t)=-N\\cdot\\frac{\\mathrm d\\Phi}{\\mathrm dt}=NBA\\omega\\sin(\\omega t)$. The sine is at most one, so the peak voltage is $NBA\\omega$. From the positive peak to the next negative peak the coil turns only half a revolution. The period is therefore $T=2(57-13)\\,\\mathrm{ms}=88\\,\\mathrm{ms}$. This gives $\\omega=2\\pi/T\\approx71.4\\,\\mathrm{s^{-1}}$ and $B=3.85/(187\\cdot0.0022\\cdot71.4)\\,\\mathrm T\\approx0.131\\,\\mathrm T$.\n\n**C.** One possible start is $0\\,\\mathrm{mWb}$. The slopes are $-3.3/165\\,\\mathrm{Wb/s}=-0.020\\,\\mathrm{Wb/s}$ and $+1.65/165\\,\\mathrm{Wb/s}=+0.010\\,\\mathrm{Wb/s}$. Flux falls linearly to $-0.32\\,\\mathrm{mWb}$ and then rises linearly to $-0.06\\,\\mathrm{mWb}$. Shifting every height by, for instance, $+0.41\\,\\mathrm{mWb}$ preserves both slopes. The absolute initial flux is undetermined. For every choice, however, the final flux is $0.06\\,\\mathrm{mWb}$ below the start. No initial height will close the curve.\n\n**D.** With the connections swapped, the meter shows $-U_\\text{ind}(t)=N\\cdot\\frac{\\mathrm d\\Phi}{\\mathrm dt}$. The display is therefore positive while the flux rises and negative while it falls. It starts at zero, turns negative and has its negative peak after a quarter of a revolution. After half a revolution the flux is at its minimum and the display is zero. It then turns positive, reaches its positive peak after three quarters of a revolution and ends at zero. At the positive peak the flux is zero and rising fastest. The proposal therefore sets the mark a quarter of a revolution too early. The unambiguous feature is the zero crossing from positive to negative, because the flux rises before it and falls after it. The other zero crossing belongs to minimum flux. At twice the rotation frequency one revolution takes half as long and the peak voltage doubles. The order of the signs stays the same, so the feature still works."
+  },
+  "phase": "Q2"
+}

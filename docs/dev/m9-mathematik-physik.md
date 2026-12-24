@@ -6,17 +6,17 @@ Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt Aufbau und Kursgrenzen f
 
 ## 1. Wo wir stehen
 
-Der Zuschnitt ist da: 283 Bausteine in Mathematik, 215 in Physik. Die ersten fünf haben M9, die Bausteine zur Bewegung in der Physik (24. Dezember 2026). Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
+Der Zuschnitt ist da: 283 Bausteine in Mathematik, 216 in Physik. Die ersten fünf haben M9, die Bausteine zur Bewegung in der Physik (24. Dezember 2026). Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
 
 Das lokale Dashboard zeigt auf der Startseite, was bis M9 fehlt, woran wir gerade arbeiten und wann ein Ziel bei gleichbleibendem Tempo erreicht wäre. Gestartet wird es mit `python3 scripts/progress_dashboard.py`. Die Reihenfolge der Pakete steht in `scripts/config/school-m9-packages.json`. Ein Datum erscheint erst, wenn mindestens fünf Bausteine an mindestens drei Tagen geprüft sind. Es reicht höchstens zehnmal so weit wie das bisher Geschaffte.
 
 | Kursteil | Bausteine | Lernziele | mit eigener Abschlussaufgabe |
 | --- | ---: | ---: | ---: |
-| Sek II bis zum Grundkurs (E und GK) | 148 | 430 | 22 |
-| Leistungskurs-Kern | 62 | 129 | 10 |
-| Sek I | 182 | 450 | 27 |
-| Erweiterungen | 106 | 317 | 36 |
-| **Summe** | **498** | **1.326** | **95** |
+| Sek II bis zum Grundkurs (E und GK) | 147 | 425 | 142 |
+| Leistungskurs-Kern | 63 | 133 | 60 |
+| Sek I | 182 | 450 | 24 |
+| Erweiterungen | 107 | 318 | 35 |
+| **Summe** | **499** | **1.326** | **261** |
 
 **Der größte Abstand liegt in den Lerntexten.** In der Linearen Algebra erklärt jedes Ziel seinen Stoff an einem durchgerechneten Beispiel, im Mittel mit 3.075 Zeichen. In Mathematik sind es 189 Zeichen, in Physik 232. Dort steht meist nur, was man können soll. Der Coach erklärt aus eigenem Wissen, und niemand kann prüfen, ob der Weg gangbar ist.
 
@@ -76,14 +76,14 @@ Höchstens fünf Bausteine sind zugleich in Arbeit. Schwere Läufe übernimmt di
 
 Jede Lieferung endet mit Links zum Ansehen. Nach Q3 und nach der Klasse 10 folgen eine unabhängige Lesung des Kurses für M8 und vollständige Prüfungsaufgaben, in der Oberstufe auf Abiturniveau. Die Auswertung von M8 und M9 für einen ganzen Schulkurs bauen wir bis zum Ende von Q3.
 
-**Nach dem Probelauf entscheiden wir neu.** Braucht ein Baustein mehr als das Doppelte des geschätzten Aufwands, ändern wir das Verfahren, bevor wir es auf 498 Bausteine anwenden. Ein Datum nennen wir erst mit gemessenem Tempo.
+**Nach dem Probelauf entscheiden wir neu.** Braucht ein Baustein mehr als das Doppelte des geschätzten Aufwands, ändern wir das Verfahren, bevor wir es auf 499 Bausteine anwenden. Ein Datum nennen wir erst mit gemessenem Tempo.
 
 ### Ein Paket einbauen
 
 Lektionen, Übungen, Aufgaben, unverzichtbare Leistungen und die große Frage in beiden Sprachen entstehen in einem Ordner außerhalb des Repositories. In der Physik kann `image-texts.json` dort auch die Texte zu Zielbildern ergänzen, vor allem die englischen. Der Einbau läuft in dieser Reihenfolge und lässt sich nach einer Korrektur wiederholen.
 
 1. **Einbauen.** `python3 -B scripts/integrate_building_block_package.py --subject physik --package <Ordner> --date <Datum>` legt die Dateien ab, trägt sie in die Register ein und gibt jedem Baustein seine Abschlussaufgabe. Vorher schreibt `npm --prefix app run report:applicability` den Geltungsbereich jedes Ziels, denn die Aufgabe gilt genau dort, wo alle ihre Voraussetzungen gelten.
-2. **Voraussetzungen prüfen.** `npx tsx scripts/auditTransitiveMinimality.ts --check` läuft vor der Lesung. Eine Aufgabe nennt unter `requires` nur Ziele, die kein anderes ihrer Ziele schon voraussetzt. Unter `coveredGoalIds` stehen alle Ziele des Bausteins. Eine einzige überflüssige Voraussetzung senkt das ganze Fach auf M0.
+2. **Voraussetzungen prüfen.** `npx tsx scripts/auditTransitiveMinimality.ts --check` läuft vor der Lesung. Eine Aufgabe nennt unter `requires` nur Ziele, die kein anderes ihrer Ziele schon voraussetzt. Unter `coveredGoalIds` stehen alle Ziele des Bausteins. Eine einzige überflüssige Voraussetzung senkt das ganze Fach auf M0. Eine neue Voraussetzung zwischen Zielen muss außerdem zur Themenfolge jedes Landes passen. Das zeigen `scripts/normalize_mathematics_stage_views.py --report <Datei>` (keine offenen Lernfenster, keine Konflikte) und die Ländersichten der Physik mit `scripts/generate_laender_physics_stage_views.py --check`. Widerspricht sie einer Folge oder bringt sie Ländern nur zusätzliche Vorbereitungen, bleibt sie weg, und ein Satz in der Lektion erklärt, was fehlt. Den Bindeschritt der Mathematik ruft man nach geänderten Zielen mit `--before <früherer Katalog>` auf.
 3. **Lesen lassen.** Geänderte Karten stehen vor der Lesung im Stapel, weil die Fassung des Bausteins sie einschließt. `schoolBuildingBlockPacket.ts` schreibt die Lesepakete und nennt Formeln, die nur in einer der beiden Sprachen stehen. Das klären wir vor der Lesung. Der Auftrag nennt je Baustein die gelesene Fassung (`contentSha256`). Nach einer Korrektur bekommen dieselben Leser nur den Unterschied.
 4. **Nachweise eintragen.** `recordBuildingBlockEvidence.ts` bindet Weg, Niveau und Abnahme an die Fassung.
 5. **Abgeleitete Dateien erneuern**, siehe Tabelle. Bringt ein Paket beide Fächer mit, kommt die Mathematik zuerst, weil die Physiksichten ihre Ziele als Vorbereitung lesen.

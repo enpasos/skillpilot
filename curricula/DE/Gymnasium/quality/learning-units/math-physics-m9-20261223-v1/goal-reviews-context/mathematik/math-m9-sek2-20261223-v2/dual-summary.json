@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:c05f5399d696c8748a4c917a5b2d277b7bfddc80694cb85e784baca538d385bd",
+  "reviewInputFingerprint": "sha256:0c4603636644af349598982945a2f051ea1de9cd3138b203dafb0ca458a5e900",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "math-m9-sek2-20261223-v2-a",
+      "roundId": "math-m9-sek2-20261223-v2-first-pass-a",
+      "independenceGroupId": "math-m9-sek2-20261223-v2-independent-a",
+      "runIds": [
+        "math-m9-sek2-20261223-v2-first-pass-a.batch-001-sonnet"
+      ],
+      "providers": [
+        "Anthropic Claude Code"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude Code::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-m9-sek2-20261223-v2-b",
+      "roundId": "math-m9-sek2-20261223-v2-first-pass-b",
+      "independenceGroupId": "math-m9-sek2-20261223-v2-independent-b",
+      "runIds": [
+        "math-m9-sek2-20261223-v2-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-astra::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "firstRecordId": "math-m9-sek2-20261223-v2-first-pass-a.batch-001-sonnet-bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "secondRecordId": "math-m9-sek2-20261223-v2-first-pass-b.batch-001-codex-bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "firstRunId": "math-m9-sek2-20261223-v2-first-pass-a.batch-001-sonnet",
+      "secondRunId": "math-m9-sek2-20261223-v2-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

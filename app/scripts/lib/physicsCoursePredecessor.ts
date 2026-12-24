@@ -91,9 +91,10 @@ export function physicsBeforeCourse(repoRoot: string, live: SkillLandscape) {
   jurisdictions.sort()
   for (const [id, fields] of Object.entries(delta.previousTextByGoalId)) {
     const goal = goals.get(id)
-    assert(goal && (id === bohr.id || Object.hasOwn(delta.previousRequiresByGoalId, id)) && Object.keys(fields).length, id)
+    assert(goal && Object.keys(fields).length && (id === bohr.id || Object.hasOwn(delta.previousRequiresByGoalId, id)
+      || Object.keys(fields).join() === 'title'), id)
     for (const [key, text] of Object.entries(fields)) {
-      assert(key === 'description' || key === 'descriptionEn' || key === 'titleEn', id)
+      assert(['title', 'titleEn', 'description', 'descriptionEn'].includes(key), id)
       assert(typeof text === 'string' && Reflect.get(goal, key) !== text, id)
     }
     Object.assign(goal, fields)

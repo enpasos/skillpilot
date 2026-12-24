@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:62103f7e0cf81484a7fd3e5999da7b63aa9048458616c4cce45caefc4b328f94
+Edition: sha256:4854a1986828d126be7cf464f458786c59d5089ef9ba386792de643c29fdd550
 Path:
 - 839ecc8f Conservation of momentum: system, force pair, impulse as momentum change, external impulses; example and exercise correct.
 Closing task:
@@ -9,4 +9,6 @@ Closing task:
 - D: uses the external impulse of 839ecc8f; transfer: direction of the total after a push from outside.
 Must fix: none.
 Should improve:
-- Model solution D: smooth the sentence "deshalb gleicht an den Modulen nichts diesen Beitrag aus".
+- Model solution D: smooth the sentence "deshalb gleicht an den Modulen nichts diesen Beitrag aus". (solved)
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:62103f7e0cf81484a7fd3e5999da7b63aa9048458616c4cce45caefc4b328f94 with this one. Two sentences in model solution D were reworded (pin belongs to the surroundings, so the light module gets no matching westward impulse) in DE and EN, plus the skater picture description. I checked the wording against task D and its rubric, which still score cancellation of the spring contributions, the remaining eastward pin contribution and naming the pin as surroundings.
