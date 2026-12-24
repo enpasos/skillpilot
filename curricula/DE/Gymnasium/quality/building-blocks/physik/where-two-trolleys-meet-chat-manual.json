@@ -1,0 +1,948 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "e731801c-04dd-58b8-b8fc-834a821ab26f",
+ "label": "where-two-trolleys-meet",
+ "title": "Der Treffpunkt zweier Wagen",
+ "taskId": "627f0953-1c61-5215-922e-158b39b78428",
+ "contentSha256": "sha256:2ded6a7c88fb71c53c33d35dc293731d6fb453900cf2185247de1f180f7fe931",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a57b2050dfc0ec3575ac88ac1e346d0d2267c0b4",
+  "backendBuild": "a57b2050dfc0ec3575ac88ac1e346d0d2267c0b4",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e7a9cc0987b2dae2e5ce698d6d8cf0aba9664f023e706ebd5e6315b12334ea60"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:f393b4817a2f28afea09f97e7940247eac446f72adef5c3145fdd4c954fe28f1",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4591f30741438f0f3ffa297985f129e93f897cf9695ae0d828ef8e83a9918cec",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d593bbe6121034a1b6edde6c3dc49e253113c3f07b7351f8bb8f8bc94620c30f"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f2b24531",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "where-two-trolleys-meet",
+   "measuring-acceleration-in-a-motion-experiment",
+   "average-and-instantaneous-velocity",
+   "position-and-distance-travelled-after-reversing-direction",
+   "uniform-motion-on-a-position-time-graph"
+  ],
+  "leftOpen": [
+   "Eine Bewegung messen und im Zeit-Ort-Diagramm deuten"
+  ],
+  "status": "complete",
+  "turns": 69,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-f2b24531/manual/walk-manual-transcript-69.json",
+   "finalSha256": "sha256:637f9277fb84796684baaf0d176ba3d2059255db1e118547e44c4b3e74b5e418",
+   "sha256": "sha256:24125ab35a720bea781b7d9a31662454ac6d52ccac6157a042372c5988093bf5",
+   "bytes": 227799,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 56,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 41
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+     "completed": true,
+     "turn": 46,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 43,
+   "conversation": 5,
+   "stoppedAtGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 44,
+   "newLearningSession": true,
+   "resumedAtGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "627f0953-1c61-5215-922e-158b39b78428",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e30d797ae84feb9edb0880fc150edda0d96a81561f3262ac479b69de8357813d",
+    "rubricRevision": "sha256:88060502d4b43311b2519833fbd35f060e8b8645beeea42ea1aa0bf61f5ebab1",
+    "fingerprint": "sha256:7c4d0bcabe01f79877e1d0c96fc184ab76b765317cec82b5a025d0f3cfa9558f",
+    "passedAt": "2026-12-24T10:02:51.691071Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 49,
+   "taskCoverage": 1,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e30d797ae84feb9edb0880fc150edda0d96a81561f3262ac479b69de8357813d",
+    "rubricRevision": "sha256:88060502d4b43311b2519833fbd35f060e8b8645beeea42ea1aa0bf61f5ebab1",
+    "fingerprint": "sha256:7c4d0bcabe01f79877e1d0c96fc184ab76b765317cec82b5a025d0f3cfa9558f",
+    "passedAt": "2026-12-24T10:02:51.691071Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a8dc0290-9f80-5763-8943-e16b8d2aa860",
+   "toTitle": "Beschleunigungsprotokoll: Geschwindigkeit, Ort und Modellgrenzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 51,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 41,
+   "goalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "627f0953-1c61-5215-922e-158b39b78428",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "a8dc0290-9f80-5763-8943-e16b8d2aa860",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T09:58:51.791Z",
+   "endedAt": "2026-12-24T10:01:02.260Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T10:01:02.873Z",
+   "endedAt": "2026-12-24T10:03:09.680Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "262f807a-30d0-503e-986f-856cbd048e8e": "Bewegungen mit Zeit-Ort- und Zeit-Geschwindigkeits-Gesetzen beschreiben",
+  "627f0953-1c61-5215-922e-158b39b78428": "Gelingt die Übergabe?",
+  "a8dc0290-9f80-5763-8943-e16b8d2aa860": "Beschleunigungsprotokoll: Geschwindigkeit, Ort und Modellgrenzen",
+  "cd182a3c-be23-5f5a-87f6-0898ea16cb74": "Eine Bewegung messen und im Zeit-Ort-Diagramm deuten",
+  "bf8517a9-142b-5789-826a-767f3b277998": "Durchschnitts- und Momentangeschwindigkeit unterscheiden",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 1.005,
+  "learnerUsd": 0.2483,
+  "totalUsd": 1.2533
+ },
+ "startedAt": "2026-12-24T09:58:51.791Z",
+ "finishedAt": "2026-12-24T10:03:09.680Z",
+ "transcript": [
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Durchschnitts- und Momentangeschwindigkeit unterscheiden\n\nIn diesem Abschnitt geht es darum, aus gemessenen Orten und Zeiten herauszufinden, wie ein Wagen wirklich gefahren ist. Heute klären wir, was „wie schnell“ eigentlich heißt: über eine ganze Strecke oder genau in einem Augenblick.\n\n**Ein Einstieg zum Überlegen:**\nDu fährst mit dem Rad 600 m zur Schule und brauchst dafür 2 Minuten. Unterwegs stehst du kurz an einer Ampel, danach trittst du kräftig in die Pedale.\n\n1. Welche Geschwindigkeit kannst du aus diesen Angaben berechnen, in m/s?\n2. Kannst du daraus auch sagen, was dein Tacho genau 30 Sekunden nach dem Start angezeigt hat? Warum oder warum nicht?\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel. Und falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt.\n\nDein aktives Lernziel: Bewegungen mit Zeit-Ort- und Zeit-Geschwindigkeits-Gesetzen beschreiben\n\nBisher hast du einzelne Werte berechnet. Jetzt geht es darum, eine Bewegung als **Gesetz** aufzuschreiben, also x(t) und v(t), und damit Vorhersagen zu treffen.\n\n**Ein Einstieg:** Zwei Wagen fahren auf geraden Bahnen. Die Uhr startet bei t = 0 s.\n\n- **Wagen A:** Sein t-x-Diagramm ist eine Gerade durch (0 s | 20 m) und (5 s | 5 m).\n- **Wagen B:** Sein t-v-Diagramm ist eine Gerade durch (0 s | 2 m/s) und (4 s | 10 m/s). Er startet am Ort x = 6 m.\n\n1. Stelle für beide Wagen v(t) und x(t) auf.\n2. Erkläre, wie du die einzelnen Bestandteile aus den Diagrammen abliest und wie x(t) und v(t) zusammenhängen. Bei B hilft dir dein Wissen über Flächen.\n3. Wo ist jeder Wagen bei t = 3 s, und wie schnell ist er dort?\n\nProbier es einfach. Wenn du zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gesetze**\n\n**Wagen A** (t-x-Diagramm ist eine Gerade, also konstante Geschwindigkeit):\n- v = Δx/Δt = (5 m − 20 m) / (5 s − 0 s) = −3 m/s\n- **v(t) = −3 m/s**\n- **x(t) = 20 m − 3 m/s · t**\n\n**Wagen B** (t-v-Diagramm ist eine Gerade, also konstante Beschleunigung):\n- a = Δv/Δt = (10 − 2) m/s / 4 s = 2 m/s²\n- **v(t) = 2 m/s + 2 m/s² · t**\n- **x(t) = 6 m + 2 m/s · t + 1 m/s² · t²**\n\n**2. Ablesen und Zusammenhang**\n\nBei A ist der Achsenabschnitt im t-x-Diagramm der Startort (20 m), und die Steigung ist die Geschwindigkeit. Sie ist negativ, also fährt A rückwärts, in Richtung kleinerer x.\n\nBei B ist der Achsenabschnitt im t-v-Diagramm die Anfangsgeschwindigkeit (2 m/s), und die Steigung ist die Beschleunigung. Der Startort 6 m steht nicht im Diagramm, er ist extra angegeben. Die Fläche unter der v-Geraden ist die Ortsänderung: ein Rechteck 2 m/s · t plus ein Dreieck ½ · t · (2 m/s² · t) = 1 m/s² · t². Dazu kommt noch der Startort.\n\nUmgekehrt ist v(t) die Steigung von x(t).\n\n**3. Bei t = 3 s**\n- A: x = 20 m − 9 m = **11 m**, v = **−3 m/s** (also 3 m/s schnell, rückwärts)\n- B: x = 6 m + 6 m + 9 m = **21 m**, v = 2 + 6 = **8 m/s**\n\nProbe für B mit der mittleren Geschwindigkeit: (2 + 8)/2 m/s · 3 s = 15 m, und 6 m + 15 m = 21 m. Passt.",
+   "coach": [
+    "**Alles richtig.** Beide Gesetze stimmen, die Vorhersagen auch, und du hast sauber erklärt, was Achsenabschnitt, Steigung und Fläche jeweils bedeuten. Die Probe mit der mittleren Geschwindigkeit ist ein schöner Gegencheck.\n\nEines fehlt noch: Bei B kam das Gesetz aus dem **t-v-Diagramm**. Was, wenn du bei einer beschleunigten Bewegung nur das **t-x-Diagramm** hast?\n\n**Aufgabe:** Ein Wagen fährt mit konstanter Beschleunigung auf einer geraden Bahn. Beobachtet wird er von der Uhrzeit 2 s bis 7 s. Sein t-x-Diagramm ist eine gekrümmte Linie:\n\n- Sie beginnt im Punkt (2 s | 4 m).\n- Die Tangente in diesem Startpunkt geht auch durch (4 s | 16 m).\n- Die Kurve geht außerdem durch (6 s | 12 m).\n\n- **a)** Stelle x und v als Gesetze auf und erkläre, wie du jede Größe aus dem Diagramm gewinnst.\n- **b)** Wo ist der Wagen bei der Uhrzeit 7 s, und welche Geschwindigkeit hat er dann?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das aktuelle Lernziel ist noch offen, die letzte Aufgabe musst du jetzt nicht mehr bearbeiten.\n\nWenn du weitermachen möchtest, starte am besten über **„Lernen starten“** auf [skillpilot.com](https://skillpilot.com/). Bis dann und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bewegungen mit Zeit-Ort- und Zeit-Geschwindigkeits-Gesetzen beschreiben\n\nEs geht darum, aus einem Diagramm die beiden Gesetze zu gewinnen und damit vorherzusagen, wo ein Wagen zu einem bestimmten Zeitpunkt ist und wie schnell er fährt.\n\n**Aufgabe: Warum stimmen die Uhren nicht überein?**\n\nMia filmt einen Wagen auf einer geraden Bahn. Die Ortsmarken werden nach rechts größer. Bei 4 s Filmzeit passiert die Spitze des Wagens die Marke −2 m. Pilot startet in diesem Augenblick seine Stoppuhr.\n\nIm Geschwindigkeitsdiagramm zum Film (waagerecht die Filmzeit in s, senkrecht die Geschwindigkeit in m/s) verläuft eine Gerade von (4 s | +4 m/s) bis (8 s | −4 m/s).\n\n1. Stelle für den ganzen Ausschnitt die Gesetze für Geschwindigkeit und Ort auf. Begründe beide am Diagramm.\n2. Wie können Mia und Pilot ihre jeweilige Uhr dazu benutzen? Vergleiche ihre Vorhersagen beim Bild mit der Filmzeit 7 s.\n3. Wie findest du aus dem Ort auf diesem Bild und dem Geschwindigkeitsgraphen die Anfangsmarke wieder?\n\nArbeite gern Schritt für Schritt und schreib deine Überlegungen mit auf. Wenn dir etwas unklar ist oder du erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Falls du zu diesem Lernziel früher schon etwas gelöst hast, erwähne kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gesetze (t = Filmzeit, gültig für 4 s ≤ t ≤ 8 s)**\n\n*Geschwindigkeit:* Das Diagramm ist eine Gerade, also ist die Beschleunigung konstant. Die Steigung ist a = (−4 − 4) m/s : (8 s − 4 s) = −2 m/s². Bei t = 4 s ist v = +4 m/s:\n\nv(t) = 4 m/s − 2 m/s² · (t − 4 s)\n\n*Ort:* Die Ortsänderung ist die Fläche unter dem v-Graphen, mit Vorzeichen. Von 4 s bis t ist das ein Trapez: 4·(t−4) − (t−4)² (in SI-Einheiten). Dazu kommt der Startort −2 m:\n\nx(t) = −2 m + 4 m/s · (t − 4 s) − 1 m/s² · (t − 4 s)²\n\n**2. Die beiden Uhren**\n\nMia nimmt die Filmzeit t. Pilots Stoppuhr zeigt τ = t − 4 s, weil sie erst bei Filmzeit 4 s startet. Bei ihm heißt es also:\n\nv(τ) = 4 m/s − 2 m/s² · τ\nx(τ) = −2 m + 4 m/s · τ − 1 m/s² · τ² (für 0 ≤ τ ≤ 4 s)\n\nBeim Bild mit Filmzeit 7 s setzt Mia t = 7 s ein und Pilot τ = 3 s. In beiden Fällen rechnet man:\n\nx = −2 + 4·3 − 3² = **+1 m**\nv = 4 − 2·3 = **−2 m/s**\n\nDie Vorhersagen sind gleich. Die Uhren zeigen nur verschiedene Zahlen für denselben Augenblick. Der Wagen fährt dann schon wieder nach links.\n\n**3. Anfangsmarke zurückfinden**\n\nIch kenne x = +1 m bei 7 s und ziehe die Ortsänderung von 4 s bis 7 s ab:\n\n- 4 s bis 6 s: Dreieck über der Achse, ½ · 2 s · 4 m/s = +4 m\n- 6 s bis 7 s: Dreieck unter der Achse, ½ · 1 s · (−2 m/s) = −1 m\n\nZusammen sind das +3 m, also x(4 s) = 1 m − 3 m = **−2 m**. Das passt zur Marke im Film.",
+   "coach": [
+    "**Alles richtig und sauber begründet.**\n\n- Du hast die Beschleunigung aus der Steigung bestimmt und den Ort aus der vorzeichenbehafteten Fläche, auch über die Umkehr bei 6 s hinweg.\n- Du hast klar getrennt, dass Mias und Pilots Uhren denselben Augenblick nur verschieden benennen.\n- Beim Zurückrechnen hast du richtig die Ortsänderung vom Ort unterschieden.\n\nDamit sitzt der Weg vom Geschwindigkeitsdiagramm zu den Gesetzen bei beschleunigter Bewegung. Offen ist noch der Weg vom **Zeit-Ort-Diagramm** aus, auch für eine gleichförmige Bewegung.\n\n**Nächste Aufgabe: Zwei Wagen, nur Ortsdiagramme**\n\nIn beiden Diagrammen steht waagerecht die Zeit τ in s und senkrecht der Ort x in m.\n\n- **Wagen A:** Der Graph ist eine Gerade von (0 s | 9 m) bis (5 s | −1 m).\n- **Wagen B:** Der Graph ist ein Parabelbogen (konstante Beschleunigung) von (0 s | −3 m) bis (4 s | 13 m). Die Tangente im Startpunkt geht außerdem durch (2 s | −1 m).\n\n1. Bestimme für beide Wagen das Zeit-Ort- und das Zeit-Geschwindigkeits-Gesetz. Erkläre jeweils, was du wie aus dem Diagramm abliest.\n2. Sage für beide Ort und Geschwindigkeit bei τ = 2 s voraus.\n3. Wie müsste die Tangente an B bei τ = 2 s verlaufen? Begründe, was ihre Steigung bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gesetze**\n\n**Wagen A (0 s ≤ τ ≤ 5 s):** Der Graph ist eine Gerade, also ist die Geschwindigkeit konstant und gleich der Steigung:\n\nv = (−1 m − 9 m) : 5 s = −2 m/s\n\nDen Startort lese ich bei τ = 0 ab: 9 m.\n\n- v_A(τ) = −2 m/s\n- x_A(τ) = 9 m − 2 m/s · τ\n\nProbe: x_A(5 s) = 9 − 10 = −1 m ✓\n\n**Wagen B (0 s ≤ τ ≤ 4 s):** Der Startort ist x₀ = −3 m. Die Anfangsgeschwindigkeit ist die Steigung der Starttangente:\n\nv₀ = (−1 m − (−3 m)) : 2 s = 1 m/s\n\nDie Beschleunigung bekomme ich aus dem Endpunkt, mit x = x₀ + v₀·τ + ½·a·τ²:\n\n13 = −3 + 1·4 + ½·a·16, also 12 = 8a und a = 1,5 m/s²\n\n- v_B(τ) = 1 m/s + 1,5 m/s² · τ\n- x_B(τ) = −3 m + 1 m/s · τ + 0,75 m/s² · τ²\n\nProbe: x_B(4 s) = −3 + 4 + 12 = 13 m ✓\n\n**2. Vorhersagen bei τ = 2 s**\n\n- A: x = 9 − 4 = **5 m**, v = **−2 m/s** (fährt nach links)\n- B: x = −3 + 2 + 3 = **2 m**, v = 1 + 3 = **4 m/s** (fährt nach rechts)\n\n**3. Tangente an B bei τ = 2 s**\n\nSie muss durch den Punkt (2 s | 2 m) gehen und die Steigung 4 m/s haben, also zum Beispiel auch durch (1 s | −2 m) und (3 s | 6 m).\n\nDie Steigung der Tangente ist die Momentangeschwindigkeit, also wie schnell und in welche Richtung sich der Ort genau in diesem Augenblick ändert.\n\nKontrolle: Die mittlere Geschwindigkeit von 0 s bis 4 s ist 16 m : 4 s = 4 m/s. Bei konstanter Beschleunigung ist das gleich der Geschwindigkeit in der Zeitmitte, also bei 2 s ✓. Die Tangente ist damit parallel zur Verbindungslinie von Start- und Endpunkt.",
+   "coach": [
+    "**Wieder alles richtig.**\n\n- Bei A hast du die konstante Geschwindigkeit als Steigung und den Startort als Achsenabschnitt abgelesen.\n- Bei B hast du v₀ aus der Starttangente und a aus dem Endpunkt bestimmt und mit der Probe abgesichert.\n- Du hast die Tangentensteigung als Momentangeschwindigkeit erklärt. Dein Vergleich mit der mittleren Geschwindigkeit über das ganze Intervall war eine schöne zusätzliche Kontrolle.\n\nAus meiner Sicht beherrschst du das Lernziel **„Bewegungen mit Zeit-Ort- und Zeit-Geschwindigkeits-Gesetzen beschreiben“**, und es ist als gemeistert gespeichert.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du mit einem neuen Lernziel oder einer Prüfungsaufgabe weitermachen.\n\nMöchtest du jetzt die Lernkarte wiederholen, oder hast du vorher noch Fragen zu den Bewegungsgesetzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "262f807a-30d0-503e-986f-856cbd048e8e",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte zur Einheit „Der Treffpunkt zweier Wagen“ ist bereit. Wiederhole und bewerte sie im Kartenfenster.\n\nWenn du fertig bist, schreib mir einfach „weiter“, dann machen wir mit dem nächsten Schritt weiter. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e731801c-04dd-58b8-b8fc-834a821ab26f",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 34,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte ist erledigt. Du kannst jetzt wählen, womit es weitergeht.\n\n**Mein Vorschlag: „Gelingt die Übergabe?“** Diese Prüfungsaufgabe passt direkt zu dem, was du gerade gezeigt hast. Du gewinnst Gesetze aus Geschwindigkeitsgraphen, stimmst zwei Bewegungen ab und prüfst die Grenzen einer Vorhersage.\n\n**Weitere Pflichtprüfungen zu Bewegungen:**\n- Beschleunigungsprotokoll: Geschwindigkeit, Ort und Modellgrenzen\n- An welcher Marke legte die Fähre ab?\n- Die Marke am Papierband\n- Wie schnell steigt die Tiefensonde?\n- Welche Antriebsstufe zieht stärker an?\n- Prüfungsaufgabe: Einen angeleiteten Beschleunigungsversuch planen, durchführen und vergleichen (mit eigenem Experiment)\n\n**Lernkarten:**\n- Lernkarten zur mittleren Beschleunigung\n\n**Freiwillig:**\n- Eine Bewegung messen und im Zeit-Ort-Diagramm deuten\n- Fährt der Wagen gleichförmig?\n- Was zeigt der Tacho des Messwagens?\n- Wo endet die Fahrt des Kameraschlittens?\n\nEine Prüfungsaufgabe läuft wie ein schriftlicher Test: Du bearbeitest sie allein, ohne Tipps, gibst einmal alles ab und bekommst danach die Bewertung.\n\nWas möchtest du machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gelingt die Übergabe?\n\nIch habe dein „weiter“ als Ja zu meinem Vorschlag verstanden. Wenn du lieber etwas anderes machen möchtest, sag es einfach.\n\n**Prüfungsaufgabe (20 Punkte)**\n\nZwei Modellwagen fahren auf geraden, parallelen Schienen. Beide Schienen tragen dieselben Ortsmarken, die nach rechts größer werden. Für die Übergabe eines Päckchens müssen die Wagen im selben Augenblick an derselben Marke sein und mit derselben gerichteten Geschwindigkeit fahren. Ihre vorderen Kanten gelten als Messpunkte.\n\nDas Zeit-Geschwindigkeits-Diagramm zeigt den Ausschnitt von Sekunde 1 bis Sekunde 5 des Films. Für den blauen Wagen verläuft der Graph geradlinig von (1 s | −1 m/s) nach (5 s | +3 m/s). Für den gelben Wagen ist es eine waagerechte Linie bei +2 m/s. Im ersten Bild des Ausschnitts befindet sich die vordere Kante des blauen Wagens an der Marke −2 m, die des gelben an der Marke −6,5 m.\n\n**A.** Kann die Übergabe in diesem Ausschnitt gelingen? Falls ja, wann und wo? Begründe, ob es einen weiteren möglichen Zeitpunkt gibt. Zeige dazu für beide Wagen, wie du aus dem Diagramm Gesetze für Geschwindigkeit und Ort zu jeder Filmzeit im Ausschnitt gewinnst. Gib ihren Gültigkeitsbereich an und prüfe sie an einem bekannten Wert.\n\n**B.** Beim nächsten Versuch fährt Blau genau wie zuvor. Der gelbe Wagen fährt wieder gleichförmig. Die Übergabe soll bei Filmzeit 3 s gelingen. Welche Geschwindigkeit und welche Ortsmarke bei Filmzeit 1 s muss das Team für Gelb einstellen? Überprüfe beide Bedingungen für die Übergabe.\n\n**C.** Zu einer anderen Fahrt hat das Team nur zwei Ortsmessungen. Die Messung nach 2 s ergibt 9 m, die nach 8 s ergibt 3 m. Im Protokoll steht\n\n(3 m − 9 m) / (8 s − 2 s) = −1 m/s.\n\nMia will damit die Geschwindigkeit bei 8 s angeben. Erkläre an einem Zeit-Ort-Diagramm, was die Rechnung bedeutet. Prüfe Mias Aussage anhand zweier möglicher Fahrten mit diesen Messwerten. Du kannst die Graphen auch in Worten eindeutig beschreiben.\n\n---\n\nBearbeite alle drei Teile allein und gib deine Lösung **einmal vollständig** ab. Vorher prüfe oder kommentiere ich nichts und gebe keine Hinweise."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "627f0953-1c61-5215-922e-158b39b78428",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "627f0953-1c61-5215-922e-158b39b78428",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "627f0953-1c61-5215-922e-158b39b78428",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung zur Übergabe.** t ist die Filmzeit, gültig für 1 s ≤ t ≤ 5 s. In den Rechnungen lasse ich die Einheiten teils weg (t in s, x in m, v in m/s).\n\n## A. Gelingt die Übergabe?\n\n**Blau:** Der v-Graph ist eine Gerade, also ist die Beschleunigung konstant. Sie ist die Steigung:\n\na = (3 − (−1)) m/s : (5 s − 1 s) = 1 m/s²\n\nMit v(1 s) = −1 m/s und dem Startort −2 m (der Ort ist der Startort plus die Fläche unter dem Graphen mit Vorzeichen):\n\n- v_B(t) = −1 m/s + 1 m/s² · (t − 1 s)\n- x_B(t) = −2 m − 1 m/s · (t − 1 s) + 0,5 m/s² · (t − 1 s)²\n\nProbe bei 5 s: v_B = +3 m/s ✓. Die Formel gibt x_B = −2 − 4 + 8 = 2 m. Über die Flächen: 1 s bis 2 s ergibt −0,5 m, 2 s bis 5 s ergibt +4,5 m, also −2 + 4 = 2 m ✓.\n\n**Gelb:** Der v-Graph ist waagerecht, die Geschwindigkeit ist also konstant. Die Ortsänderung ist eine Rechteckfläche.\n\n- v_G(t) = 2 m/s\n- x_G(t) = −6,5 m + 2 m/s · (t − 1 s)\n\nProbe: x_G(1 s) = −6,5 m ✓, und bei 5 s ist x_G = 1,5 m = −6,5 m + 8 m ✓.\n\n**Übergabe:** Zuerst müssen die Geschwindigkeiten gleich sein:\n\n−1 + (t − 1) = 2, also t = 4 s\n\nDann prüfe ich die Orte:\n\n- x_B(4 s) = −2 − 3 + 4,5 = −0,5 m\n- x_G(4 s) = −6,5 + 6 = −0,5 m\n\n**Die Übergabe gelingt bei Filmzeit 4 s an der Marke −0,5 m, beide fahren mit +2 m/s.**\n\n**Weiterer Zeitpunkt?** Nein. Die Geschwindigkeiten sind nur bei 4 s gleich, weil v_B stetig wächst und den Wert 2 m/s nur einmal erreicht. Auch beim Ort gibt es nur diese eine Begegnung:\n\nx_B − x_G = 0,5 · (t − 4)² (in m)\n\nDas ist nur bei t = 4 s null. Sonst liegt Blau vor Gelb. Über die Zeit außerhalb des Ausschnitts sagt das Diagramm nichts.\n\n## B. Übergabe bei 3 s\n\nBlau bei 3 s:\n\n- v_B = −1 + 2 = 1 m/s\n- x_B = −2 − 2 + 2 = −2 m\n\nGelb fährt gleichförmig, braucht also **v_G = +1 m/s**. Für den Ort gilt x₁ + 1 m/s · 2 s = −2 m, also **x₁ = −4 m** bei Filmzeit 1 s.\n\nPrüfung: x_G(t) = −4 m + 1 m/s · (t − 1 s). Bei 3 s ist x_G = −2 m = x_B ✓ und v_G = 1 m/s = v_B ✓.\n\n## C. Mias Aussage\n\n**Bedeutung der Rechnung:** Im x-t-Diagramm liegen die Punkte (2 s | 9 m) und (8 s | 3 m). −1 m/s ist die Steigung der Verbindungsgeraden (Sekante), also die **mittlere** Geschwindigkeit zwischen 2 s und 8 s. Der Ort hat sich im Mittel pro Sekunde um 1 m nach links verschoben. Die Geschwindigkeit bei 8 s wäre die Steigung der Tangente dort.\n\n**Fahrt 1 (gleichförmig):** x(t) = 9 m − 1 m/s · (t − 2 s). Der Graph ist die Gerade durch beide Punkte. Bei 8 s ist v = −1 m/s.\n\n**Fahrt 2 (aus der Ruhe beschleunigt):** x(t) = 9 m − (1/6) m/s² · (t − 2 s)². Der Graph ist ein nach unten geöffneter Parabelbogen. Er beginnt bei (2 s | 9 m) mit waagerechter Tangente und fällt immer steiler bis (8 s | 3 m).\n\nProbe: x(8 s) = 9 − 36/6 = 3 m ✓. Die Geschwindigkeit ist v(t) = −(1/3) m/s² · (t − 2 s), bei 8 s also **−2 m/s**.\n\n**Ergebnis:** Beide Fahrten passen zu den Messwerten, haben aber bei 8 s verschiedene Geschwindigkeiten. Mias Aussage folgt also nicht aus den zwei Messungen. Sie wäre nur richtig, wenn man zusätzlich wüsste, dass der Wagen gleichförmig fährt (oder zufällig bei 8 s gerade −1 m/s hat).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 Punkten** (nötig waren 17). Aus meiner Sicht ist **„Gelingt die Übergabe?“** damit gemeistert, und es ist gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| Geschwindigkeitsgesetze | 4/4 | Steigung am Diagramm gedeutet, Zeitbezug und Gültigkeit 1 s bis 5 s genannt |\n| Ortsgesetze mit Startmarken | 4/4 | Über die Fläche begründet, für Blau doppelt geprüft |\n| Übergabe in A | 4/4 | Geschwindigkeit und Ort geprüft: 4 s, −0,5 m, +2 m/s, Eindeutigkeit begründet |\n| Einstellungen in B | 4/4 | +1 m/s und −4 m bei Filmzeit 1 s, beide Bedingungen kontrolliert |\n| Mias Aussage in C | 4/4 | Sekante als mittlere Geschwindigkeit, zwei Fahrten mit verschiedenem Endwert, rechnerisch geprüft |\n\n**Vergleich mit der Musterlösung:**\n- Sie rechnet mit τ = t − 1 s, also der Zeit seit dem ersten Bild. Dadurch werden die Gesetze etwas kürzer: x_B = −2 − τ + τ²/2 (in SI-Einheiten). Deine Form ist genauso richtig.\n- In C wählt sie als Gegenbeispiel eine Fahrt, die bei 8 s gerade zum Stehen kommt (v = 0). Deine aus der Ruhe startende Fahrt mit −2 m/s zeigt dasselbe: Zwei Ortsmessungen legen die Geschwindigkeit bei 8 s nicht fest.\n\nAls Nächstes könntest du eine weitere Aufgabe wählen, zum Beispiel **„Beschleunigungsprotokoll: Geschwindigkeit, Ort und Modellgrenzen“**. Das ist die zweite Pflichtprüfung im Abschnitt „Der Treffpunkt zweier Wagen“.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zur Bewertung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "627f0953-1c61-5215-922e-158b39b78428",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "627f0953-1c61-5215-922e-158b39b78428",
+      "expectedStateVersion": 36,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "627f0953-1c61-5215-922e-158b39b78428",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 16.3
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beschleunigungsprotokoll: Geschwindigkeit, Ort und Modellgrenzen\n\n**Prüfungsaufgabe (20 BE)**\n\n**A.** Ein Wagen auf einer geraden Bahn hat bei t = 2 s den Ort s = 5 m und v = −1 m/s. Das t-a-Protokoll gibt a = +2 m/s² auf [2; 4] s.\n\n1. Konstruiere t-a, t-v und t-s, bestimme die Ortsmarken bei 2,5; 3 und 4 s und kennzeichne den Richtungswechsel. Erkläre die a-Fläche als Geschwindigkeitsänderung und die vorzeichenbehafteten v-Flächen als Ortsänderungen. Bestimme Ortsänderung und gesamte Strecke; erkläre, warum sie verschieden sind. Eine Kontrollmarke bei 4 s lautet (7,03 ± 0,05) m. Prüfe die Übereinstimmung. **(12 BE)**\n\n**B.** Ein reales Fahrzeug bremst ab t = 0 mit v₀ = 6 m/s und a = −2 m/s² bis zum Stillstand. Stelle v(t) und die Ortsänderung ab s₀ = 0 auf. Zeichne die drei Diagramme, bestimme Stoppzeit und Bremsweg. Ein Programm setzt a unverändert bis 5 s fort. Bestimme die vom Programm vorhergesagten Werte für Geschwindigkeit und Ort bei 5 s. Erläutere, was es dann vorhersagt und warum dies ohne zusätzliche Kraftbegründung kein Modell eines stehen bleibenden Fahrzeugs ist. **(8 BE)**\n\n---\n\n**Zur Abgabe:** Die Diagramme müssen wirklich gezeichnet sein, eine Beschreibung in Worten reicht hier nicht. Zeichne sie zum Beispiel auf Papier und schick gut lesbare Fotos mit. Die Erklärungen und Rechnungen kannst du tippen oder mit abfotografieren.\n\nGib alles **einmal vollständig** ab. Vorher prüfe ich nichts und gebe keine Hinweise."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a8dc0290-9f80-5763-8943-e16b8d2aa860",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8dc0290-9f80-5763-8943-e16b8d2aa860",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8dc0290-9f80-5763-8943-e16b8d2aa860",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.2
+   }
+  }
+ ]
+}

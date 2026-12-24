@@ -1,0 +1,975 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "8eafd1ce-aec4-5942-bf1f-f0a8a89a31be",
+ "label": "average-and-instantaneous-velocity",
+ "title": "Durchschnitts- und Momentangeschwindigkeit",
+ "taskId": "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+ "contentSha256": "sha256:261838a858e218bcaa720bea73918415b851abee14d5efc73465f236b8ed28ba",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order average-and-instantaneous-velocity: goals outside the block became active before its closing task: 235a6d5f-efc1-5c67-8cf4-c7301c82f6de"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a57b2050dfc0ec3575ac88ac1e346d0d2267c0b4",
+  "backendBuild": "a57b2050dfc0ec3575ac88ac1e346d0d2267c0b4",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e7a9cc0987b2dae2e5ce698d6d8cf0aba9664f023e706ebd5e6315b12334ea60"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:f393b4817a2f28afea09f97e7940247eac446f72adef5c3145fdd4c954fe28f1",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4591f30741438f0f3ffa297985f129e93f897cf9695ae0d828ef8e83a9918cec",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d593bbe6121034a1b6edde6c3dc49e253113c3f07b7351f8bb8f8bc94620c30f"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f2b24531",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "uniform-motion-on-a-position-time-graph",
+   "position-and-distance-travelled-after-reversing-direction",
+   "average-and-instantaneous-velocity",
+   "measuring-acceleration-in-a-motion-experiment",
+   "where-two-trolleys-meet"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-f2b24531/autopilot/walk-autopilot-transcript-71.json",
+   "finalSha256": "sha256:413143d59bd703753d3c912380792776b4451158424343bc09e1a58b66c3e046",
+   "sha256": "sha256:7195609322eabed6052f243cc00d488a0ef423a04839719aa9a9d4ba58967395",
+   "bytes": 229991,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 56,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 27,
+   "firstGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+   "chosenBy": "backend",
+   "startedInTurn": 26
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+     "completed": true,
+     "turn": 33,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 29,
+   "conversation": 5,
+   "stoppedAtGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 30,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ceca5358b28d6d5d22e4002c057ae08a8267bf692b96a995a47d7dc83caa2e4f",
+    "rubricRevision": "sha256:1f9cf9fd43d42e845a0de4d016d8ed654e160d0ae50930801b341d75cf4b92d0",
+    "fingerprint": "sha256:6f2f964589b3ad0b3ee79588132ebe8de0e55f2db0500a9e53a7a526d280822e",
+    "passedAt": "2026-12-24T10:01:12.432050Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 37,
+   "taskCoverage": 0.895,
+   "handedInTurn": 38,
+   "evaluatedInTurn": 38,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 38,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 38,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ceca5358b28d6d5d22e4002c057ae08a8267bf692b96a995a47d7dc83caa2e4f",
+    "rubricRevision": "sha256:1f9cf9fd43d42e845a0de4d016d8ed654e160d0ae50930801b341d75cf4b92d0",
+    "fingerprint": "sha256:6f2f964589b3ad0b3ee79588132ebe8de0e55f2db0500a9e53a7a526d280822e",
+    "passedAt": "2026-12-24T10:01:12.432050Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+   "toTitle": "Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen",
+   "to": {
+    "block": "measuring-acceleration-in-a-motion-experiment",
+    "unitId": "7108eee3-95d4-5f99-aeec-c6575259b7a5"
+   },
+   "turn": 38,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 26,
+   "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 36,
+   "goalId": "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 38,
+   "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T09:58:49.560Z",
+   "endedAt": "2026-12-24T09:59:07.541Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T09:59:08.113Z",
+   "endedAt": "2026-12-24T10:01:17.096Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bf8517a9-142b-5789-826a-767f3b277998": "Durchschnitts- und Momentangeschwindigkeit unterscheiden",
+  "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea": "Wie schnell steigt die Tiefensonde?",
+  "235a6d5f-efc1-5c67-8cf4-c7301c82f6de": "Was zeigt der Tacho des Messwagens?",
+  "19872eeb-cfb0-5251-9a54-faaccb780fe1": "Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen",
+  "5601b8ca-4ca1-5ea2-884f-0db166b349d2": "An welcher Marke legte die Fähre ab?",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.9719,
+  "learnerUsd": 0.2335,
+  "totalUsd": 1.2054
+ },
+ "startedAt": "2026-12-24T09:58:49.560Z",
+ "finishedAt": "2026-12-24T10:01:17.096Z",
+ "transcript": [
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Probefahrt**\n\nMittlere Geschwindigkeit = Ortsänderung / Zeitdauer. Waagerechte Achse: t in s. Senkrechte Achse: mittlere Geschwindigkeit in m/s, positiv Richtung Ostufer.\n\n| Anfang | Ende | Rechnung | Höhe |\n|---|---|---|---|\n| 0 s | 3 s | (4,5 − 6,0) m / 3 s | −0,5 m/s |\n| 3 s | 4 s | (4,5 − 4,5) m / 1 s | 0 m/s |\n| 4 s | 8 s | (5,5 − 4,5) m / 4 s | +0,25 m/s |\n\nVorzeichen: Jeder abgelesene Ort kann um bis zu 0,05 m abweichen, eine Ortsänderung also um bis zu 0,1 m.\n\n- **0 bis 3 s:** Δx liegt zwischen −1,6 m und −1,4 m. Das Vorzeichen steht fest (**negativ**).\n- **3 bis 4 s:** Δx liegt zwischen −0,1 m und +0,1 m. Das Vorzeichen steht **nicht fest**: Der Mittelwert kann positiv, negativ oder null sein.\n- **4 bis 8 s:** Δx liegt zwischen +0,9 m und +1,1 m. Das Vorzeichen steht fest (**positiv**).\n\n**B · Die Rückfahrt**\n\nGraph: waagerecht bei −0,8 m/s von 0 bis 2 s, dann geradlinig von (2 | −0,8) bis (8 | +0,4), dann waagerecht bei +0,4 m/s bis 11 s.\n\nVon 2 bis 8 s steigt v um 1,2 m/s in 6 s, also um 0,2 m/s pro Sekunde. Null wird v nach weiteren 4 s, also bei **t = 6 s**. Dort wechselt die Richtung von West (v < 0) nach Ost (v > 0).\n\nFlächen:\n\n- 0 bis 2 s: 2 s · (−0,8 m/s) = −1,6 m\n- 2 bis 6 s: ½ · 4 s · (−0,8 m/s) = −1,6 m\n- 6 bis 8 s: ½ · 2 s · 0,4 m/s = +0,4 m\n- 8 bis 11 s: 3 s · 0,4 m/s = +1,2 m\n\nVor der Umkehr sind es −3,2 m, danach +1,6 m, zusammen −1,6 m.\n\n- **Abfahrtsmarke:** x₀ = 7,4 m − (−1,6 m) = **9,0 m**\n- **Umkehrort:** 9,0 m − 3,2 m = **5,8 m** bei 6 s\n- **Probe:** 5,8 m + 1,6 m = 7,4 m, das passt.\n- **Streckenzähler:** 3,2 m + 1,6 m = **4,8 m**\n\nDas Stück nach der Umkehr (1,6 m Richtung Ost) macht einen Teil der Westfahrt rückgängig. In der Ortsänderung zählt es deshalb positiv, und beim Zurückrechnen auf x₀ wird es abgezogen: x₀ = 7,4 m − 1,6 m + 3,2 m = 9,0 m. Im Zähler wird es dagegen addiert, weil er jeden Meter unabhängig von der Richtung zählt.\n\n**C · Der Eintrag**\n\nOrtsänderung: Δx = +0,25 m/s · 4 s = +1 m. Gefahrene Strecke laut Zähler: 3 m.\n\nBei durchgehender Fahrt nach Osten müssten Strecke und Ortsänderung gleich sein. Wegen 3 m ≠ 1 m ist der **Schluss falsch**: Die Fähre ist auch nach Westen gefahren. Der positive Mittelwert sagt nur, dass sie am Ende weiter östlich war als am Anfang.\n\nMit o = Meter nach Osten und w = Meter nach Westen gilt:\n\n- o + w = 3 m\n- o − w = 1 m\n\nDaraus folgt **o = 2 m nach Osten** und **w = 1 m nach Westen**. Probe: 2 + 1 = 3 und 2 − 1 = 1. Wann und in welcher Reihenfolge sie in welche Richtung fuhr, lässt sich daraus nicht sagen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 BE, bestanden** (nötig waren 10). Nach meiner Einschätzung beherrschst du „An welcher Marke legte die Fähre ab?“, und das ist gespeichert.\n\n| Teil | BE | Was du gezeigt hast |\n|---|---|---|\n| **A** Probefahrt | 3 / 3 | Alle drei Mittelwerte (−0,5, 0, +0,25 m/s) stimmen, mit beschriebenen Achsen. Die Rundung hast du für jedes Intervall begründet. |\n| **B** Umkehr | 3 / 3 | Umkehr bei 6 s begründet, alle Weganteile aus den Flächen, Umkehrmarke 5,8 m. |\n| **B** Rückwärtsrechnung | 3 / 3 | Abfahrtsmarke 9,0 m und Zählerstand 4,8 m, mit Probe. Das Stück nach der Umkehr hast du richtig eingeordnet. |\n| **C** Eintrag | 3 / 3 | Schluss widerlegt (1 m Ortsänderung gegen 3 m Strecke), dazu 2 m nach Osten und 1 m nach Westen. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg. Stark ist deine Bemerkung in C, dass die Einträge nicht verraten, wann und in welcher Reihenfolge die Fähre in welche Richtung fuhr.\n\nAls Nächstes käme das Lernziel **„Durchschnitts- und Momentangeschwindigkeit unterscheiden“**.\n\n**Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zu dieser Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
+      "expectedStateVersion": 23,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5601b8ca-4ca1-5ea2-884f-0db166b349d2",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Durchschnitts- und Momentangeschwindigkeit unterscheiden\n\nDu untersuchst gerade, was Messdaten über die Fahrt eines Wagens verraten. Heute geht es darum, was „wie schnell?“ eigentlich meint: über eine ganze Zeitspanne oder genau in einem Augenblick.\n\nStell dir das vor:\n\n> Zwei Wagen fahren auf einer geraden Bahn vorwärts. Beide brauchen von 0 m bis 9 m genau 3 s. Der erste wird dabei immer schneller, der zweite fährt mit gleichbleibendem Tempo.\n\n**Müssen ihre Tachos nach 1 s dasselbe anzeigen? Warum oder warum nicht?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19872eeb-cfb0-5251-9a54-faaccb780fe1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube nicht. Beide haben im Schnitt 9 m : 3 s = 3 m/s, aber der erste wird immer schneller und ist deshalb nach 1 s wahrscheinlich noch langsamer als 3 m/s, während der zweite die ganze Zeit genau 3 m/s anzeigt.",
+   "coach": [
+    "Genau, gleicher Durchschnitt heißt nicht gleiche Tachoanzeige. Der zweite Wagen zeigt durchgehend 3 m/s. Beim ersten muss die Anzeige mal unter und mal über 3 m/s liegen. Dein „wahrscheinlich“ ist gut gesetzt: Allein aus „wird immer schneller“ folgt noch nicht, was er genau nach 1 s anzeigt.\n\nDas finden wir jetzt heraus. Beim ersten Wagen wird gemessen:\n\n| Zeit | 0,9 s | 1,0 s | 1,1 s |\n|---|---|---|---|\n| Ort | 0,81 m | 1,00 m | 1,21 m |\n\n1. Berechne die mittlere Geschwindigkeit von 0,9 s bis 1,0 s und von 1,0 s bis 1,1 s.\n2. Was schätzt du für die Tachoanzeige genau bei 1,0 s, und warum?\n3. Warum bleibt das trotzdem nur eine Schätzung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Start war gut. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Durchschnitts- und Momentangeschwindigkeit unterscheiden\n\nIn diesem Abschnitt bestimmst du aus gemessenen Orten und Zeiten, wie schnell ein Wagen fährt. Heute geht es darum, was „wie schnell“ für eine ganze Zeitspanne und für einen einzelnen Augenblick bedeutet.\n\n**Zum Einstieg:** Zwei Wagen fahren auf einer geraden Bahn vorwärts. Beide brauchen von 0 m bis 9 m genau 3 s. Der erste wird dabei immer schneller, der zweite fährt mit gleichbleibendem Tempo.\n\n**Müssen ihre Tachos nach 1 s dasselbe anzeigen?** Sag, was du vermutest und warum. Eine erste Idee reicht, sie muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "19872eeb-cfb0-5251-9a54-faaccb780fe1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, nein: Der erste Wagen wird ja erst schneller, also ist er nach 1 s wahrscheinlich noch langsamer als der zweite, obwohl beide im Durchschnitt 9 m : 3 s = 3 m/s fahren. Der zweite zeigt die ganze Zeit 3 m/s an.",
+   "coach": [
+    "Ja, gut begründet. Du trennst die **Durchschnittsgeschwindigkeit** (9 m : 3 s = 3 m/s, für die ganze Fahrt) von dem, was der Tacho **in einem Augenblick** zeigt. Beim zweiten Wagen stimmt beides immer überein, beim ersten nicht unbedingt.\n\nDein „wahrscheinlich“ ist berechtigt: Dass er schneller wird, legt noch nicht fest, wie groß sein Tempo genau nach 1 s ist. Dafür brauchen wir Messwerte.\n\n**Beim ersten Wagen wird gemessen:**\n\n| Zeit | Ort |\n|---|---|\n| 0,9 s | 0,81 m |\n| 1,0 s | 1,00 m |\n| 1,1 s | 1,21 m |\n\n1. Berechne die mittlere Geschwindigkeit von 0,9 s bis 1,0 s und von 1,0 s bis 1,1 s.\n2. Was schätzt du, zeigt der Tacho genau nach 1 s?\n3. Warum ist das nur eine Schätzung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Mittlere Geschwindigkeiten**\n   - 0,9 s bis 1,0 s: (1,00 m − 0,81 m) : (1,0 s − 0,9 s) = 0,19 m : 0,1 s = 1,9 m/s\n   - 1,0 s bis 1,1 s: (1,21 m − 1,00 m) : 0,1 s = 0,21 m : 0,1 s = 2,1 m/s\n\n2. **Schätzung für den Tacho nach 1 s:** etwa 2,0 m/s, also der Mittelwert aus 1,9 m/s und 2,1 m/s. Zur Kontrolle: Von 0,9 s bis 1,1 s sind es 0,40 m : 0,2 s = 2,0 m/s. Das ist auch weniger als die 3 m/s vom zweiten Wagen und passt damit zu meiner Vermutung.\n\n3. **Warum nur eine Schätzung:** Die beiden Werte sind nur Durchschnitte über 0,1 s. Was genau dazwischen passiert, weiß ich nicht. Weil der Wagen immer schneller wird, liegt der Wert bei 1 s vermutlich zwischen 1,9 und 2,1 m/s. Man könnte die Zeitabschnitte noch kleiner machen, um näher heranzukommen. Außerdem haben die Messwerte ja auch Messfehler, oder?",
+   "coach": [
+    "Stark, alles richtig. Besonders gut ist deine Begründung: Wenn der Wagen durchgehend schneller wird, muss der Wert bei 1 s zwischen 1,9 und 2,1 m/s liegen.\n\n**Zu den Messfehlern: ja.** Ist jeder Ort nur auf 1 cm genau, kann der Abstand zweier Orte um bis zu 2 cm falsch sein. Bei 0,1 s macht das bis zu 0,2 m/s aus, also so viel wie der ganze Unterschied zwischen deinen beiden Werten. Kürzere Abschnitte helfen deshalb nur, solange man genau genug messen kann.\n\n**Jetzt das Ganze im Zeit-Ort-Diagramm** (waagerecht die Zeit in s, senkrecht der Ort in m). Die Fahrt des ersten Wagens ist eine glatte Kurve, die immer steiler wird. Auf ihr liegen:\n\n- A (0 | 0)\n- P (1 | 1)\n- B (3 | 9)\n\nDie **Sekante** ist eine Gerade durch zwei Punkte der Kurve. Die **Tangente** in P ist die Gerade, die dort dieselbe Richtung hat wie die Kurve. Sie verläuft durch P und den Hilfspunkt H (2 | 3).\n\n1. Berechne die Steigungen der Geraden AB und PH, jeweils mit Einheit. Welche Geschwindigkeit beschreibt jede davon?\n2. Berechne auch die Steigungen von AP und PB. Vergleiche sie mit deinen 1,9 und 2,1 m/s: Was passiert mit den Sekanten, wenn der zweite Punkt von links oder rechts immer näher an P rückt?\n3. H steht nicht in einer Messung. Was bedeutet dieser Punkt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "1. **Steigungen von AB und PH**\n   - AB: (9 m − 0 m) : (3 s − 0 s) = 3 m/s. Das ist die Durchschnittsgeschwindigkeit für die ganze Fahrt.\n   - PH: (3 m − 1 m) : (2 s − 1 s) = 2 m/s. Das ist die Momentangeschwindigkeit bei 1 s, weil PH die Tangente in P ist. Das passt zu meiner Schätzung.\n\n2. **Sekanten AP und PB**\n   - AP: (1 m − 0 m) : 1 s = 1 m/s\n   - PB: (9 m − 1 m) : (3 s − 1 s) = 8 m : 2 s = 4 m/s\n\n   Von links wird aus 1 m/s (ab 0 s) dann 1,9 m/s (ab 0,9 s). Von rechts wird aus 4 m/s (bis 3 s) dann 2,1 m/s (bis 1,1 s). Beide Seiten nähern sich also 2 m/s. Die Sekanten drehen sich dabei immer mehr in die Richtung der Tangente.\n\n3. **Punkt H:** Er ist kein Ort, an dem der Wagen wirklich war, sondern nur ein Hilfspunkt auf der Tangente, um ihre Steigung abzulesen. Ich glaube, er zeigt, wo der Wagen bei 2 s wäre, wenn er ab 1 s mit gleichbleibend 2 m/s weiterfahren würde. In Wirklichkeit wird er ja schneller und müsste dann schon weiter als 3 m sein.",
+   "coach": [
+    "Das ist vollständig richtig. Du hast Durchschnitts- und Momentangeschwindigkeit berechnet, verglichen und als Sekanten- und Tangentensteigung gedeutet. Du hast auch erklärt, wie sich die Sekanten von beiden Seiten der Tangente nähern. Auch deine Deutung von H stimmt: Er zeigt, wo der Wagen bei 2 s wäre, wenn er ab P mit 2 m/s gleichförmig weiterführe.\n\n**Das Lernziel „Durchschnitts- und Momentangeschwindigkeit unterscheiden“ ist damit geschafft und gespeichert.**\n\nAls Nächstes ist **1 Karteikarte** aus dieser Lerneinheit fällig. Danach kannst du zum Beispiel mit der mittleren Beschleunigung weitermachen.\n\nSollen wir mit der Karte weitermachen, oder hast du noch Fragen zu Sekante und Tangente?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bf8517a9-142b-5789-826a-767f3b277998",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Karteikarte** aus dieser Lerneinheit ist fällig. Übe sie im Kartenfenster und schreib mir danach kurz „fertig“, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "8eafd1ce-aec4-5942-bf1f-f0a8a89a31be",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Ich habe deinen Stand neu geladen: Es ist keine Karte mehr fällig. Jetzt folgt die nächste Aufgabe.\n\nDein aktives Lernziel: Was zeigt der Tacho des Messwagens?\n\nDas ist eine **freiwillige Zusatzprüfung mit höchstens 8 BE**. Du bearbeitest sie ohne Hilfe und gibst A und B zusammen in einer Nachricht ab. Wenn du lieber mit der mittleren Beschleunigung weitermachen möchtest, sag das einfach.\n\n---\n\nEin Messwagen fährt auf einer geraden Bahn. Im Zeit-Ort-Diagramm liegt die Zeit in Sekunden waagerecht und der Ort in Metern senkrecht. Auf der glatten Kurve liegen die Punkte $(1\\mid 10)$, $(2\\mid 5)$ und $(5\\mid 2)$. Die eingezeichnete Tangente bei 2 s verläuft durch die Hilfspunkte $(0\\mid 13)$ und $(4\\mid -3)$. Der Tacho zeigt den Geschwindigkeitsbetrag in m/s.\n\n**A. (4 BE)** Welche mittlere Geschwindigkeit hat der Wagen von 1 bis 5 s? Erkläre, welche Gerade in der Zeichnung die Antwort liefert und welches Vorzeichen sich ergibt.\n\n**B. (4 BE)** Was zeigt der Tacho bei 2 s? Nutze das Diagramm, um auch die gerichtete Geschwindigkeit in diesem Augenblick zu bestimmen. Erkläre, ob sie mit der Antwort aus A übereinstimmen muss oder davon abweichen kann. Könntest du denselben Tachowert allein aus den drei Kurvenpunkten sicher bestimmen?\n\nBegründe deine Antworten. Eindeutige Beschreibungen der Diagramme mit Achsen, Einheiten, Punkten und Verlauf genügen im Chat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Mittlere Geschwindigkeit von 1 s bis 5 s**\n\nv = (2 m − 10 m) : (5 s − 1 s) = −8 m : 4 s = **−2 m/s**\n\nDie Antwort liefert die **Sekante** durch die Kurvenpunkte (1 | 10) und (5 | 2), denn ihre Steigung ist die mittlere Geschwindigkeit. Sie fällt von links nach rechts, deshalb ist das Vorzeichen negativ. Das bedeutet, dass der Ort kleiner wird: Der Wagen ist bei 5 s 8 m weiter in negativer Richtung als bei 1 s.\n\n**B. Tacho und Geschwindigkeit bei 2 s**\n\nIch nehme die **Tangente** durch (0 | 13) und (4 | −3):\n\nv(2 s) = (−3 m − 13 m) : (4 s − 0 s) = −16 m : 4 s = **−4 m/s**\n\nKontrolle: Von (0 | 13) aus ist man nach 2 s bei 13 m − 8 m = 5 m. Die Gerade geht also wirklich durch den Kurvenpunkt (2 | 5).\n\n- **Tacho:** 4 m/s, weil er nur den Betrag zeigt.\n- **Gerichtete Geschwindigkeit:** −4 m/s, der Wagen fährt also in negativer Richtung.\n\n**Vergleich mit A:** Die beiden Werte müssen nicht übereinstimmen. A ist ein Durchschnitt über 4 s, B gilt nur für den Augenblick bei 2 s. Gleich sein müssten sie bei gleichförmiger Bewegung, dann wäre die Kurve eine Gerade. Hier weichen sie ab (−4 m/s und −2 m/s). Das passt zur Kurve: Von 1 s bis 2 s sind es im Mittel −5 m/s, von 2 s bis 5 s nur −1 m/s, der Wagen wird also insgesamt langsamer.\n\n**Nur aus den drei Kurvenpunkten?** Nein, sicher geht das nicht. Durch die drei Punkte kann man verschiedene glatte Kurven legen, die bei 2 s unterschiedlich steil sind. Aus den Punkten bekommt man nur Sekantensteigungen, also Durchschnitte (−5 m/s, −1 m/s, −2 m/s). Damit kann man höchstens schätzen. Für den genauen Wert braucht man die Tangente oder mehr Messpunkte ganz nah bei 2 s.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 8 von 8 BE.** Die Prüfung „Was zeigt der Tacho des Messwagens?“ ist damit geschafft und gespeichert.\n\n**A: 4 von 4 BE**\n- Du hast die richtige Sekante gewählt und −2 m/s sauber berechnet.\n- Das Minuszeichen hast du richtig gedeutet: Der Ort wird kleiner.\n\n**B: 4 von 4 BE**\n- Du hast aus der Tangente −4 m/s bestimmt und davon die Tachoanzeige 4 m/s unterschieden.\n- Du hast begründet, warum der Augenblickswert vom Mittelwert abweichen kann.\n- Richtig ist auch, dass die drei Kurvenpunkte nicht reichen, weil verschiedene glatte Kurven durch sie passen.\n\n**Zur Musterlösung:** Sie geht denselben Weg wie du. Sie betont zusätzlich, dass die Hilfspunkte (0 | 13) und (4 | −3) nur auf der Tangente liegen und keine Messwerte sind.\n\n**Eine kleine Präzisierung ohne Abzug:** Auch mehr Messpunkte nahe bei 2 s liefern nur eine immer bessere Schätzung, nicht automatisch den exakten Wert.\n\nAls Nächstes steht die Prüfung **„Wie schnell steigt die Tiefensonde?“** an. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum Messwagen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+      "expectedStateVersion": 27,
+      "earnedPoints": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie schnell steigt die Tiefensonde?\n\nDiese Prüfung hat **höchstens 12 BE**. Bearbeite A, B und C ohne Hilfe und gib alles zusammen in einer Nachricht ab.\n\n---\n\n**A · Die Bergung**\n\nEine Sonde wird an einer senkrechten Leine eingeholt. Ihre Tiefe zählt von der Wasseroberfläche **nach unten positiv**. Ein glatter Modellgraph geht durch diese Punkte:\n\n| Zeit in s | 2 | 3 | 4 | 5 | 8 |\n|---|---|---|---|---|---|\n| Tiefe in m | 6,00 | 5,85 | 5,60 | 5,25 | 3,60 |\n\nFür das Bergungsprotokoll werden die mittlere gerichtete Geschwindigkeit zwischen Sekunde 2 und 8 sowie die Anzeige eines reinen Tempomessers bei Sekunde 4 gebraucht.\n\n- Bestimme beide Werte, zeige deine Rechnung und deute die Werte im Zeit-Tiefe-Diagramm.\n- Begründe, wie du den Wert für den Augenblick gewinnst und wie sicher er ist.\n- Welche Richtung und welches Tempo beschreibt jeder Wert?\n- Vergleiche den Augenblick mit dem ganzen Intervall.\n\n**B · Die beschädigte Kopie**\n\nEin anderes Protokoll zeigt bei Sekunde 4 dieselbe Tiefe von 5,6 m. Die Sonde bewegt sich dort mit einem Tempo von 0,35 m/s zur Oberfläche.\n\nDenk dir an den Graphen dieses anderen Protokolls bei Sekunde 4 die Tangente gezeichnet. Welche Tiefe zeigt diese Tangente bei Sekunde 6? Ist das auch die tatsächliche Tiefe der Sonde zu dieser Zeit? Begründe beides.\n\n**C · Der Bericht**\n\nBei einem weiteren Versuch sinkt die Sonde erst um 3 m mit 0,30 m/s und dann ohne Pause um weitere 12 m mit 0,60 m/s. Im Bericht steht:\n\n> „Die mittlere gerichtete Geschwindigkeit betrug 0,45 m/s, denn das ist die Mitte zwischen beiden Werten.“\n\nBeurteile diese Begründung mit einer eigenen Rechnung. Unter welcher Bedingung ist die Mitte der richtige Wert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Bergung**\n\n**Mittlere gerichtete Geschwindigkeit von 2 s bis 8 s:**\nv = (3,60 m − 6,00 m) : (8 s − 2 s) = −2,40 m : 6 s = **−0,40 m/s**\n\nIm Zeit-Tiefe-Diagramm ist das die Steigung der Sekante durch (2 s | 6,00 m) und (8 s | 3,60 m).\n\n**Tempomesser bei 4 s:** Das ist die Steigung der Tangente bei (4 s | 5,60 m). Sie ist nicht gegeben, deshalb nähere ich sie mit Sekanten an:\n\n- 3 s bis 4 s: (5,60 − 5,85) m : 1 s = −0,25 m/s\n- 4 s bis 5 s: (5,25 − 5,60) m : 1 s = −0,35 m/s\n- 3 s bis 5 s: (5,25 − 5,85) m : 2 s = −0,30 m/s\n\nDie Geschwindigkeit bei 4 s ist also etwa −0,30 m/s, und der Tempomesser zeigt **etwa 0,30 m/s**.\n\n**Sicherheit:** Es ist eine Schätzung. Wenn die Sonde zwischen 3 s und 5 s durchgehend schneller wird, liegt das Tempo zwischen 0,25 und 0,35 m/s. Die Punkte sehen danach aus, weil die Änderungen pro Sekunde gleichmäßig wachsen (0,15 m, 0,25 m, 0,35 m). Aber zwischen den Punkten könnte die Kurve auch anders verlaufen, die Punkte allein legen die Tangente nicht sicher fest.\n\n**Richtung und Tempo:** Beide Werte sind negativ. Die Tiefe nimmt also ab, und die Sonde bewegt sich **nach oben** zur Oberfläche. Im Intervall ist sie im Mittel 0,40 m/s schnell, bei 4 s etwa 0,30 m/s.\n\n**Vergleich:** Bei 4 s ist die Sonde langsamer als im Mittel über das ganze Intervall. Die Tangente ist dort flacher als die Sekante von 2 s bis 8 s. Das passt dazu, dass sie später schneller ist.\n\n**B · Die beschädigte Kopie**\n\n„Zur Oberfläche“ heißt, die gerichtete Geschwindigkeit ist −0,35 m/s. Die Tangente hat diese Steigung und geht durch (4 s | 5,6 m):\n\nTiefe bei 6 s = 5,6 m − 0,35 m/s · 2 s = **4,9 m**\n\nDas muss **nicht** die tatsächliche Tiefe sein. Die Tangente gibt nur die Richtung des Graphen bei 4 s an. Die 4,9 m stimmen sicher, wenn die Sonde von 4 s bis 6 s gleichförmig mit 0,35 m/s weiterfährt. Wird sie schneller oder langsamer, weicht die wirkliche Tiefe im Allgemeinen davon ab.\n\n**C · Der Bericht**\n\nDie Begründung ist falsch, weil die beiden Abschnitte verschieden lang dauern:\n\n- t₁ = 3 m : 0,30 m/s = 10 s\n- t₂ = 12 m : 0,60 m/s = 20 s\n- v = (3 m + 12 m) : (10 s + 20 s) = 15 m : 30 s = **0,50 m/s**\n\nDas Vorzeichen ist positiv, weil die Sonde sinkt und die Tiefe nach unten positiv zählt.\n\nDie Sonde fährt doppelt so lange mit 0,60 m/s wie mit 0,30 m/s, deshalb liegt der Mittelwert näher an 0,60 m/s. Die Mitte (0,45 m/s) ist dann richtig, wenn beide Abschnitte **gleich lange dauern** (bei gleicher Richtung und jeweils konstantem Tempo). Gleich lange Strecken würden dafür nicht reichen.\n\nKontrolle: 0,50 m/s · 30 s = 15 m ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 BE.** Die Prüfung „Wie schnell steigt die Tiefensonde?“ ist damit geschafft und gespeichert.\n\n- **Mittelwert (3 von 3 BE):** −0,40 m/s als Sekantensteigung ist richtig, ebenso deine Deutung des Minuszeichens: Die Sonde steigt.\n- **Augenblickswert (3 von 3 BE):** Du hast 0,30 m/s aus den Sekanten auf beiden Seiten gewonnen und mit dem Intervall verglichen. Du hast auch begründet, warum das eine Schätzung ist und unter welcher Annahme die Grenzen 0,25 und 0,35 m/s gelten.\n- **Beschädigte Kopie (3 von 3 BE):** 4,9 m ist der Wert auf der Tangente. Du hast ihn sauber von der tatsächlichen Tiefe unterschieden.\n- **Bericht (3 von 3 BE):** Du hast mit 10 s und 20 s auf 0,50 m/s gerechnet und die richtige Bedingung genannt: gleich lange Dauern, nicht gleich lange Strecken.\n\n**Zur Musterlösung:** Sie kommt zu denselben Ergebnissen. Für den Augenblickswert nennt sie zusätzlich einen zweiten Weg: am gezeichneten Graphen eine Tangente anlegen und ihre Steigung aus zwei Punkten ablesen.\n\nAls Nächstes geht es um die **mittlere Beschleunigung aus zwei Geschwindigkeiten**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Tiefensonde?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 13.4
+   }
+  }
+ ]
+}

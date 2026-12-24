@@ -1,0 +1,1312 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "71774e62-0942-5c6c-b518-121a0e797c4a",
+ "label": "uniform-motion-on-a-position-time-graph",
+ "title": "Gleichförmige Fahrt im Zeit-Ort-Diagramm",
+ "taskId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+ "contentSha256": "sha256:3694eb7a736065cb3b8ca2991e1a19d8bd1169e8f2551387b2bba51bd3472355",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment uniform-motion-on-a-position-time-graph: 1 learner message(s) before the hand-in",
+  "order uniform-motion-on-a-position-time-graph: goals outside the block became active before its closing task: 1e459a1b-4159-5049-84eb-9928129c1610, bf8517a9-142b-5789-826a-767f3b277998, e4b38061-1f28-43ad-8371-a3e7c0e81856, 262f807a-30d0-503e-986f-856cbd048e8e, 627f0953-1c61-5215-922e-158b39b78428, a8dc0290-9f80-5763-8943-e16b8d2aa860, bc2d44e7-f3e1-57ae-9f00-52fc50150e6a, d9b27c8f-22d0-5d5a-90f8-d81c816a2dea, 5601b8ca-4ca1-5ea2-884f-0db166b349d2"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a57b2050dfc0ec3575ac88ac1e346d0d2267c0b4",
+  "backendBuild": "a57b2050dfc0ec3575ac88ac1e346d0d2267c0b4",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e7a9cc0987b2dae2e5ce698d6d8cf0aba9664f023e706ebd5e6315b12334ea60"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:f393b4817a2f28afea09f97e7940247eac446f72adef5c3145fdd4c954fe28f1",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4591f30741438f0f3ffa297985f129e93f897cf9695ae0d828ef8e83a9918cec",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d593bbe6121034a1b6edde6c3dc49e253113c3f07b7351f8bb8f8bc94620c30f"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f2b24531",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "where-two-trolleys-meet",
+   "measuring-acceleration-in-a-motion-experiment",
+   "average-and-instantaneous-velocity",
+   "position-and-distance-travelled-after-reversing-direction",
+   "uniform-motion-on-a-position-time-graph"
+  ],
+  "leftOpen": [
+   "Eine Bewegung messen und im Zeit-Ort-Diagramm deuten"
+  ],
+  "status": "complete",
+  "turns": 69,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-f2b24531/manual/walk-manual-transcript-69.json",
+   "finalSha256": "sha256:637f9277fb84796684baaf0d176ba3d2059255db1e118547e44c4b3e74b5e418",
+   "sha256": "sha256:24125ab35a720bea781b7d9a31662454ac6d52ccac6157a042372c5988093bf5",
+   "bytes": 227799,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 56,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 9,
+   "firstGoalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 13
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+     "completed": true,
+     "turn": 14,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+     "completed": true,
+     "turn": 20,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "1e459a1b-4159-5049-84eb-9928129c1610",
+    "bf8517a9-142b-5789-826a-767f3b277998",
+    "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+    "262f807a-30d0-503e-986f-856cbd048e8e",
+    "627f0953-1c61-5215-922e-158b39b78428",
+    "a8dc0290-9f80-5763-8943-e16b8d2aa860",
+    "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+    "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea",
+    "5601b8ca-4ca1-5ea2-884f-0db166b349d2"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 2,
+   "stoppedAtGoalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 3,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b26732594c2e5b2b400dcd636f89bbbfe3db1057a4028b8a044c6183557b20af",
+    "rubricRevision": "sha256:f5514efd88732715293ceaf09dd8a41c89365f7db1772eea4789531b0f50dd56",
+    "fingerprint": "sha256:04527e217dd74aa4d80196cf903f5b094d120044299386d7e393c861f2519091",
+    "passedAt": "2026-12-24T10:08:00.525594Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 65,
+   "taskCoverage": 1,
+   "handedInTurn": 67,
+   "evaluatedInTurn": 67,
+   "learnerMessagesBeforeHandIn": 1,
+   "savedInTurn": 67,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 67,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b26732594c2e5b2b400dcd636f89bbbfe3db1057a4028b8a044c6183557b20af",
+    "rubricRevision": "sha256:f5514efd88732715293ceaf09dd8a41c89365f7db1772eea4789531b0f50dd56",
+    "fingerprint": "sha256:04527e217dd74aa4d80196cf903f5b094d120044299386d7e393c861f2519091",
+    "passedAt": "2026-12-24T10:08:00.525594Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+   "toTitle": "Eine Bewegung messen und im Zeit-Ort-Diagramm deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 68,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 13,
+   "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 68,
+   "goalId": "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T09:53:20.774Z",
+   "endedAt": "2026-12-24T09:55:54.290Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 3,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T09:55:54.874Z",
+   "endedAt": "2026-12-24T09:57:25.495Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "continue",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T10:07:26.298Z",
+   "endedAt": "2026-12-24T10:08:21.437Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ce431132-dfc4-42c2-aff6-bd72035190f8": "Bewegungen messen und im t-s-Diagramm darstellen",
+  "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd": "Gleichförmige Bewegung und Geschwindigkeit",
+  "4780423d-6e9c-51d3-a7af-c4952b7eb0b1": "Die Marke am Papierband",
+  "1e459a1b-4159-5049-84eb-9928129c1610": "t-v-Diagramm und Ortsänderung als Fläche",
+  "cd182a3c-be23-5f5a-87f6-0898ea16cb74": "Eine Bewegung messen und im Zeit-Ort-Diagramm deuten",
+  "bf8517a9-142b-5789-826a-767f3b277998": "Durchschnitts- und Momentangeschwindigkeit unterscheiden",
+  "e4b38061-1f28-43ad-8371-a3e7c0e81856": "Gleichmäßig beschleunigte Bewegung und Beschleunigung",
+  "262f807a-30d0-503e-986f-856cbd048e8e": "Bewegungen mit Zeit-Ort- und Zeit-Geschwindigkeits-Gesetzen beschreiben",
+  "627f0953-1c61-5215-922e-158b39b78428": "Gelingt die Übergabe?",
+  "a8dc0290-9f80-5763-8943-e16b8d2aa860": "Beschleunigungsprotokoll: Geschwindigkeit, Ort und Modellgrenzen",
+  "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a": "Welche Antriebsstufe zieht stärker an?",
+  "d9b27c8f-22d0-5d5a-90f8-d81c816a2dea": "Wie schnell steigt die Tiefensonde?",
+  "5601b8ca-4ca1-5ea2-884f-0db166b349d2": "An welcher Marke legte die Fähre ab?",
+  "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b": "Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten",
+  "327d1635-b6fe-546d-a779-3c82b57b6f62": "Lernkarten zur mittleren Beschleunigung",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "74cc92a7-129c-5ba0-a4cc-96d89b68b458": "Fährt der Wagen gleichförmig?"
+ },
+ "cost": {
+  "coachUsd": 1.3235,
+  "learnerUsd": 0.2923,
+  "totalUsd": 1.6158
+ },
+ "startedAt": "2026-12-24T09:53:20.774Z",
+ "finishedAt": "2026-12-24T10:08:21.437Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten\n\nDie Frage für heute: **Rollt eine Murmel auf einer etwas steileren Rinne anders an?** Das findest du mit einem eigenen kleinen Versuch heraus. Du planst ihn, filmst ihn und wertest deine Messwerte aus.\n\n**Material:** eine kurze Papprinne, eine Murmel, ein Lineal, eine Handykamera und ein Handtuch.\n\n**Grundaufbau:** Ein Ende der Rinne hebst du nur wenig an. Ans untere Ende legst du das Handtuch, damit die Murmel sicher gestoppt wird.\n\n**Plane zuerst, noch ohne zu messen:**\n\n1. Was veränderst du zwischen den zwei Fahrten, und was hältst du gleich?\n2. Wie stellst du Kamera und Lineal auf, und woher weißt du, wie viel Zeit zwischen zwei Bildern liegt?\n3. Aus welchen Abschnitten des Films willst du die Geschwindigkeiten bestimmen, und warum gerade aus diesen?\n\nSchreib mir deine Ideen, auch wenn sie noch unfertig sind. Wenn dir etwas davon neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Und hast du das Material gerade nicht da, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ce431132-dfc4-42c2-aff6-bd72035190f8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bewegungen messen und im t-s-Diagramm darstellen\n\nIch habe mit diesem Ziel weitergemacht. Die Prüfungsaufgabe und die Lernkarten kannst du weiterhin wählen, sag dann einfach Bescheid.\n\nMessen und ablesen kannst du schon gut. Neu ist, eine ganze Bewegung als Bild zu lesen. Stell dir vor: Ein Wagen rollt neben einem Maßband, du schaust kurz weg, und danach steht er wieder an derselben Marke. War er die ganze Zeit dort?\n\n**Deine Aufgabe:**\n\n1. **Aufnehmen:** Lege dein Lineal oder ein Maßband an eine gerade Strecke und filme einen Gegenstand mit einer gut erkennbaren Marke. Bewege ihn so:\n   - langsam vorwärts,\n   - dann schneller vorwärts,\n   - kurz anhalten,\n   - wieder zurück.\n2. **Protokollieren:** Notiere mindestens acht Paare aus Zeit und Ort, auch Start, Anfang und Ende der Pause und das Ende. Schreib dazu, wo null ist, welche Richtung positiv zählt und wie genau du Ort und Zeit ablesen kannst.\n3. **Zeichnen:** Trage die Zeit waagerecht und den Ort senkrecht auf. Du kannst ein Foto deiner Zeichnung schicken oder Achsen, Punkte und Verlauf beschreiben.\n4. **Deuten:** Woran erkennst du **im Diagramm** Ruhe, Richtung und schnellere oder langsamere Abschnitte? Was kann dir wegen der Messgenauigkeit oder zwischen zwei Messpunkten entgehen?\n\nSchick mir deine Werte, das Diagramm und deine Deutung. Wenn du vorher etwas zum Diagramm erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich hab ein Spielzeugauto mit einem Klebepunkt am Maßband entlang geschoben und mit 30 Bildern/s gefilmt. Beim ersten Versuch hat meine Hand den Punkt verdeckt, deshalb habe ich neu gefilmt und das Auto hinten angefasst.\n\n**Festlegungen:** 0 cm ist der Anfang des Maßbands, positiv ist nach rechts, t = 0 ist das erste Bild der Bewegung (t = Bildnummer/30). Den Ort kann ich auf etwa ±0,3 cm ablesen, die Zeit auf ±0,03 s. Wann genau die Pause anfängt und endet, sehe ich aber nur auf etwa ±0,1 s.\n\n| t in s | x in cm | Bemerkung |\n|---|---|---|\n| 0,0 | 5,0 | Start |\n| 1,0 | 9,1 | |\n| 2,0 | 13,0 | |\n| 3,0 | 17,2 | ab hier schneller |\n| 3,5 | 23,0 | |\n| 4,0 | 29,5 | |\n| 4,6 | 36,0 | Pause beginnt |\n| 6,0 | 36,0 | Pause endet |\n| 7,0 | 29,8 | |\n| 8,0 | 22,9 | |\n| 9,0 | 16,1 | |\n| 10,0 | 10,0 | Ende |\n\n**Diagramm:** t waagerecht von 0 bis 10 s (1 Kästchen = 0,5 s), x senkrecht von 0 bis 40 cm (1 Kästchen = 2 cm). Die Punkte habe ich geradlinig verbunden:\n- 0–3 s: flach ansteigend\n- 3–4,6 s: steil ansteigend\n- 4,6–6 s: waagerecht\n- 6–10 s: fallend, steiler als am Anfang, aber flacher als im schnellen Teil\n\n**Deutung** (Steigung v = Δx/Δt):\n- 0–3 s: 12,2/3 ≈ +4,1 cm/s, langsam vorwärts\n- 3–4,6 s: 18,8/1,6 ≈ +12 cm/s, schneller vorwärts\n- 4,6–6 s: 0 cm/s, Ruhe (waagerechte Linie)\n- 6–10 s: −26/4 = −6,5 cm/s, zurück\n\nDie Richtung erkenne ich am Vorzeichen der Steigung (steigend heißt vorwärts, fallend zurück), das Tempo daran, wie steil die Linie ist. Die Höhe im Diagramm sagt nur, wo das Auto ist, nicht wie schnell es ist.\n\n**Kontrolle:** Vorwärts sind es 31 cm, zurück 26 cm, also 57 cm Weg. Das Auto ist am Ende aber nur 5 cm vom Start entfernt.\n\n**Was mir entgehen kann:**\n- Zwischen zwei Punkten kenne ich die Bewegung nicht. Die geraden Stücke sind eine Annahme, das Auto könnte dort geruckelt, kurz gehalten oder sogar kurz zurückgefahren sein. Ich habe von Hand geschoben, gleichmäßig war das sicher nicht ganz.\n- Die scharfen Knicke gibt es in Wirklichkeit nicht, weil das Tempo sich nicht sprunghaft ändern kann.\n- In der Pause könnte es minimal gekrochen sein. Bei ±0,3 cm je Ort und 1,4 s würde ich alles unter etwa 0,4 cm/s nicht bemerken.\n- Zu deinem Beispiel: Wenn das Auto zweimal an derselben Marke steht, kann es dazwischen trotzdem weg gewesen sein. Meine Linie geht bei etwa 9 s auch wieder durch Orte vom Anfang (um 2,3 s war es auch bei ungefähr 14–16 cm).",
+   "coach": [
+    "**Auch dieses Lernziel ist geschafft und gespeichert.** Aufnahme, Protokoll, Diagramm und Deutung passen zusammen.\n\n- **Stark:** Du trennst Höhe und Steigung sauber und auch Weg (57 cm) und Abstand vom Start (5 cm). Die geraden Verbindungsstücke behandelst du richtig als Annahme.\n- **Pause:** Deine Grenze von etwa 0,4 cm/s ist passend abgeschätzt.\n- **Eine Kleinigkeit:** Die 16,1 cm bei 9 s erreicht deine Linie auf dem Hinweg erst bei etwa 2,7 s, nicht bei 2,3 s (dort sind es rund 14 cm). An deinem Schluss ändert das nichts: Gleicher Ort heißt nicht, dass das Auto dazwischen stillstand.\n\n**1 Lernkarte aus dieser Einheit ist fällig.** Danach könntest du mit **Gleichförmige Bewegung und Geschwindigkeit** weitermachen. Zur Wahl stehen auch die Prüfungsaufgaben „Eine Bewegung messen und im Zeit-Ort-Diagramm deuten“ und die zum Beschleunigungsversuch.\n\nMöchtest du zuerst die Karte machen, oder hast du noch Fragen zu deinem Diagramm?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 14.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Karte gestartet. Deck dort die Antwort erst auf, wenn du sie dir selbst überlegt hast, und bewerte dann ehrlich.\n\nWenn du fertig bist, schreib **„weiter“**, dann machen wir mit dem nächsten Schritt weiter. Falls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "71774e62-0942-5c6c-b518-121a0e797c4a",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 18,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gleichförmige Bewegung und Geschwindigkeit\n\nDie Leitfrage der Einheit heißt: **Kann der Wagen in dieser Zeit drei Meter gefahren sein?** Dafür brauchst du ein Modell, mit dem du vorhersagen kannst, und eine Prüfung, ob es passt.\n\n**Dein Versuch:** Nimm dein Spielzeugauto. Lass es möglichst gleichmäßig geradeaus fahren, angeschoben oder mit Motor. Filme die Fahrt und lies an mindestens vier Stellen Zeit und Ort ab.\n\n1. **Messen:** Schreib deine Werte mit Ablesegenauigkeit auf. Die **letzte** Messung legst du erst einmal beiseite.\n2. **Erkennen:** Zeichne die übrigen Punkte in ein t-s-Diagramm. Ist die Fahrt dort gleichförmig? In welchem Abschnitt, und woran prüfst du das?\n3. **Definieren:** Was ist Geschwindigkeit? Erkläre es in eigenen Worten und auch, was das Vorzeichen und was der Betrag sagt.\n4. **Bestimmen und vorhersagen:** Berechne den Geschwindigkeitsbetrag. Sage dann voraus, wann das Auto den zurückgelegten Ort erreicht.\n5. **Prüfen:** Vergleiche mit deiner beiseitegelegten Messung. Passt das Modell im Rahmen deiner Genauigkeit?\n\nSchick mir Werte, Diagramm (Foto oder Beschreibung) und deine Antworten. Wenn die Fahrt nicht gleichförmig war, ist das auch ein Ergebnis: Zeig mir dann, woran du es erkennst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“, falls diese Sitzung dann abgelaufen ist.\n\nSchöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Gleichförmige Bewegung und Geschwindigkeit**\n\nAm Ende kannst du gleichförmige Fahrt im Diagramm erkennen, die Geschwindigkeit erklären und das Tempo selbst messen. So lässt sich auch prüfen, ob ein Wagen in einer bestimmten Zeit wirklich eine bestimmte Strecke gefahren sein kann.\n\n**Zum Einstieg:** Ein Wagen fährt an einem Maßband entlang, dessen Zahlen nach rechts größer werden. Die Werte sind hier als exakt angenommen.\n\n| Zeit | 2 s | 5 s | 9 s |\n|---|---|---|---|\n| Ort | 50 cm | 38 cm | 22 cm |\n\n1. Fährt der Wagen gleichförmig? Begründe mit den Werten.\n2. Wie sähe das Zeit-Ort-Diagramm aus?\n3. Wie groß ist die Geschwindigkeit, und was sagt ihr Vorzeichen?\n\nSchreib einfach deine erste Idee auf, sie muss nicht perfekt sein. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, er fährt gleichförmig, denn (38 − 50) cm / 3 s = −4 cm/s und (22 − 38) cm / 4 s = −4 cm/s, also ist das Diagramm eine fallende Gerade. Die Geschwindigkeit ist −4 cm/s, und das Minus heißt, dass der Wagen nach links fährt, also zu den kleineren Zahlen auf dem Maßband.",
+   "coach": [
+    "**Richtig, und gut begründet.** Beide Abschnitte liefern trotz verschiedener Dauer dieselben −4 cm/s. Daraus folgt bei diesen exakten Werten die fallende Gerade, und das Vorzeichen hast du passend zum Maßband gedeutet.\n\nJetzt fehlt noch, dass du das **Tempo selbst im Experiment bestimmst**.\n\n**Dein Versuch**\n1. Lege ein Lineal oder Maßband als Ortsachse hin. Lass daran ein Spielzeugauto möglichst gleichmäßig geradeaus rollen, oder schiebe einen Radiergummi gleichmäßig entlang.\n2. Filme das mit fest stehendem Handy. Lies an **mindestens vier Zeitpunkten** Zeit und Ort ab und schätze, wie genau du den Ort ablesen kannst.\n3. Halte den letzten Messpunkt zunächst zurück. Zeichne die anderen in ein Zeit-Ort-Diagramm und prüfe, ob eine Gerade im Rahmen der Ablesegenauigkeit passt.\n4. Bestimme daraus die Geschwindigkeit und das Tempo. Erkläre dabei in eigenen Worten den Unterschied zwischen beiden.\n5. Sage aus Geschwindigkeit und früheren Punkten voraus, **wann** der Gegenstand den Ort deines letzten Messpunkts erreicht. Vergleiche erst danach mit der gemessenen Zeit.\n\nSchick mir deinen Aufbau in einem Satz, die Messwerte mit Einheiten, deine Rechnung und am besten ein Foto des Diagramms. Wenn du gerade nicht messen kannst, sag Bescheid. Dann können wir das Vorgehen besprechen und den Versuch später nachholen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufbau:** Ich habe ein 50-cm-Lineal auf den Tisch gelegt (Zahlen nach rechts größer), das Handy fest an einen Bücherstapel gelehnt und einen Radiergummi mit der Hand daran entlanggeschoben. Zuerst hatte ich ein Spielzeugauto genommen, aber das wurde beim Rollen deutlich langsamer.\n\n**Messwerte** (Vorderkante des Radiergummis, Ort etwa auf ±0,5 cm ablesbar, weil das Bild leicht verschwommen ist):\n\n| t in s | 0,0 | 0,8 | 1,6 | 2,4 | zurückgehalten: 3,2 |\n|---|---|---|---|---|---|\n| x in cm | 4,0 | 10,5 | 16,5 | 23,0 | 29,5 |\n\n**Diagramm** (ein Foto habe ich nicht, deshalb beschreibe ich es): t nach rechts, x nach oben. Ich habe eine Gerade durch den ersten und den vierten Punkt gezogen. Sie liefert bei 0,8 s etwa 10,3 cm (gemessen 10,5) und bei 1,6 s etwa 16,7 cm (gemessen 16,5). Die Abweichungen von rund 0,2 cm sind kleiner als 0,5 cm, also passt eine Gerade, und die Bewegung ist im Rahmen der Genauigkeit gleichförmig.\n\n**Geschwindigkeit:**\nv = (23,0 cm − 4,0 cm) / (2,4 s − 0,0 s) = 19,0 cm / 2,4 s ≈ +7,9 cm/s\n\nDas Tempo ist der Betrag davon, also 7,9 cm/s. Die Geschwindigkeit sagt zusätzlich über das Vorzeichen, in welche Richtung es geht: Plus heißt hier nach rechts. Hätte ich zurückgeschoben, wäre v negativ, das Tempo aber trotzdem positiv.\n\n**Vorhersage für x = 29,5 cm:**\nt = (29,5 cm − 4,0 cm) / 7,9 cm/s ≈ 3,2 s\n\nGemessen habe ich 3,2 s, das passt. Weil jeder Ort um 0,5 cm daneben liegen kann, ist v aber nur auf etwa ±0,4 cm/s genau (1 cm von 19 cm).",
+   "coach": [
+    "**Sehr sauber gearbeitet.** Ich bewerte **„Gleichförmige Bewegung und Geschwindigkeit“ als erreicht, und das ist gespeichert.**\n\n- **Modell geprüft:** Du hast die inneren Punkte mit der Geraden verglichen und die Abweichungen an der Ablesegenauigkeit gemessen.\n- **Geschwindigkeit und Tempo:** Du hast +7,9 cm/s richtig bestimmt und die Rolle des Vorzeichens klar erklärt.\n- **Vorhersage:** Der zurückgehaltene Punkt passt zu deinem Modell. Auch deine Abschätzung von etwa ±0,4 cm/s stimmt.\n- **Versuch:** Dass du das langsamer werdende Auto durch den Radiergummi ersetzt hast, war eine gute Entscheidung.\n\nAus dieser Einheit ist **1 Lernkarte fällig**. Danach könnte es zum Beispiel mit **„t-v-Diagramm und Ortsänderung als Fläche“** weitergehen.\n\nMöchtest du jetzt die Lernkarte machen, oder hast du noch Fragen zum Versuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib hier **„weiter“**, dann schauen wir, womit es weitergeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "71774e62-0942-5c6c-b518-121a0e797c4a",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit ist jetzt keine Lernkarte mehr fällig. Wie soll es weitergehen?\n\n**Mein Vorschlag:** **t-v-Diagramm und Ortsänderung als Fläche**. Das knüpft direkt an deine Geschwindigkeiten an: Du liest aus dem Zeit-Geschwindigkeits-Diagramm ab, wo ein Wagen ankommt und wie weit er gefahren ist, auch wenn er umkehrt.\n\n**Oder:**\n- **Durchschnitts- und Momentangeschwindigkeit unterscheiden**\n- **Lernkarten zur mittleren Beschleunigung**\n- **eine Prüfungsaufgabe zum Zeigen, was du kannst:**\n  - „Fährt der Wagen gleichförmig?“ (nah an dem, was du gerade gemacht hast)\n  - „Die Marke am Papierband“\n  - „Eine Bewegung messen und im Zeit-Ort-Diagramm deuten“\n  - „Einen angeleiteten Beschleunigungsversuch planen, durchführen und vergleichen“\n\nSag einfach „Vorschlag“ oder nenne, was du lieber machen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: t-v-Diagramm und Ortsänderung als Fläche**\n\nDie Idee dahinter: Fährt ein Wagen 2 s lang mit 3 m/s, ändert sich sein Ort um 3 m/s · 2 s = 6 m. Im t-v-Diagramm ist das die **Fläche des Rechtecks** mit der Breite 2 s und der Höhe 3 m/s.\n\n**Probier es aus:** Ein Wagen fährt auf einer geraden Schiene, die Ortswerte werden nach rechts größer. In jedem Abschnitt fährt er gleichförmig oder steht.\n\n| t in s | 0 | 3 | 5 | 9 |\n|---|---|---|---|---|\n| x in m | 2 | 14 | 14 | 6 |\n\n1. Berechne die Geschwindigkeit in jedem der drei Abschnitte.\n2. Beschreibe das t-v-Diagramm: Auf welcher Höhe und über welchem Zeitraum liegt jeder Strich?\n3. Was bedeuten die Flächen zwischen den Strichen und der Zeitachse, auch unterhalb der Achse?\n4. Wie kommst du mit den Flächen vom Startort zum Endort? Und welche Strecke ist der Wagen insgesamt gefahren?\n\nSchreib auf, was du schon weißt. Wenn dir die negative Fläche oder der Unterschied zwischen Ortsänderung und Strecke noch unklar ist, frag einfach, dann erkläre ich es zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Marke am Papierband\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Es gilt wieder: alle Teile selbstständig bearbeiten und **einmal gesammelt** abgeben. Vorher gebe ich keine Hinweise und prüfe nichts. Wenn du nicht weiterkommst, kannst du abgeben, was du hast (es wird so bewertet), oder die Prüfung ohne Wertung verlassen.\n\n---\n\n### A · Die Aufnahme\n\nEin bedrucktes Band läuft in einem Lesegerät vor und zurück. Eine feste Kamera schaut senkrecht auf die Skala. Die Striche sind von links nach rechts ab null nummeriert und liegen jeweils 2 cm auseinander. Im ersten Bild startet die Uhr. Vier Bildabstände dauern genau eine Sekunde.\n\nHier steht, wo die Mitte des roten Punkts auf der nummerierten Skala jeweils liegt. Die Angabe 11,5 liegt mitten zwischen den Strichen 11 und 12. Die Ortsablesung kann um höchstens 1 cm abweichen.\n\n| Bildnummer | 0 | 4 | 12 | 16 | 24 | 28 | 32 |\n|---|---|---|---|---|---|---|---|\n| Strichnummer | 8 | 11,5 | 16,5 | 20 | 20 | 13,5 | 8 |\n\n- Erstelle aus den Bildern dein Messprotokoll.\n- Zeichne das Zeit-Ort-Diagramm oder beschreibe es so, dass jemand es zeichnen kann. Nenne Bereich und Maßstab beider Achsen.\n- Welche Bewegungsabschnitte erkennst du? Wo wäre eine Pause möglich, und ist sie durch die Bilder gesichert? Begründe.\n- Prüfe, ob eine gleichförmige Hinfahrt im Rahmen der Ablesegenauigkeit zu allen ihren Messwerten passt.\n- Berechne gerichtete Geschwindigkeit und Tempo für Hin- und Rückfahrt und vergleiche die beiden Fahrten mit Zahlen.\n\n### B · Der Start\n\nFür einen neuen Durchlauf soll der Punkt zur Uhrzeit 11 s die Lesemarke bei 46 cm erreichen. Er beginnt bei 16 cm und läuft ab dem Start gleichförmig wie auf der Hinfahrt in A. Zu welcher Uhrzeit muss die Bandsteuerung im Modell starten? Begründe und prüfe deinen Wert.\n\n### C · Der Prüfvermerk\n\nIn einem anderen Film mit derselben Skala liegen zwei aufeinanderfolgende Ortsablesungen bei 24 cm und 25 cm, jede mit höchstens 1 cm Fehler. Im Prüfvermerk steht: „Der Punkt ist zwischen den Bildern sicher nach rechts gewandert.“ Prüfe das mit den beiden Ablesebereichen und konkreten möglichen Ortswerten.\n\n---\n\nAlle Antworten sind als Text möglich. Du kannst auch ein gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Marke am Papierband\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen ab. Vorher gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\n### A · Die Aufnahme\n\nEin bedrucktes Band läuft in einem Lesegerät vor und zurück. Eine feste Kamera schaut senkrecht auf die Skala. Die Striche sind von links nach rechts ab null nummeriert und liegen jeweils 2 cm auseinander. Im ersten Bild startet die Uhr. Vier Bildabstände dauern genau eine Sekunde. Hier steht, wo die Mitte des roten Punkts auf der nummerierten Skala jeweils liegt. Die Angabe 11,5 liegt mitten zwischen den Strichen 11 und 12. Die Ortsablesung kann um höchstens 1 cm abweichen.\n\n| Bildnummer | 0 | 4 | 12 | 16 | 24 | 28 | 32 |\n|---|---|---|---|---|---|---|---|\n| Strichnummer | 8 | 11,5 | 16,5 | 20 | 20 | 13,5 | 8 |\n\n1. Erstelle aus den Bildern dein Messprotokoll.\n2. Zeichne das Zeit-Ort-Diagramm oder beschreibe es so, dass jemand es zeichnen kann. Nenne Bereich und Maßstab beider Achsen.\n3. Welche Bewegungsabschnitte erkennst du? Wo wäre eine Pause möglich, und ist sie durch die Bilder gesichert? Begründe.\n4. Prüfe, ob eine gleichförmige Hinfahrt im Rahmen der Ablesegenauigkeit zu allen ihren Messwerten passt.\n5. Berechne gerichtete Geschwindigkeit und Tempo für Hin- und Rückfahrt und vergleiche die beiden Fahrten mit Zahlen.\n\n### B · Der Start\n\nFür einen neuen Durchlauf soll der Punkt zur Uhrzeit 11 s die Lesemarke bei 46 cm erreichen. Er beginnt bei 16 cm und läuft ab dem Start gleichförmig wie auf der Hinfahrt in A. Zu welcher Uhrzeit muss die Bandsteuerung im Modell starten? Begründe und prüfe deinen Wert.\n\n### C · Der Prüfvermerk\n\nIn einem anderen Film mit derselben Skala liegen zwei aufeinanderfolgende Ortsablesungen bei 24 cm und 25 cm, jede mit höchstens 1 cm Fehler. Im Prüfvermerk steht: „Der Punkt ist zwischen den Bildern sicher nach rechts gewandert.“ Prüfe das mit den beiden Ablesebereichen und konkreten möglichen Ortswerten.\n\n---\n\nDu kannst alles als Text beantworten. Ein Foto deiner Zeichnung oder deiner Rechnungen geht auch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Aufnahme**\n\n**1. Messprotokoll**\n4 Bildabstände = 1 s, also t = Bildnummer : 4 s. Ein Strichabstand ist 2 cm, also x = Strichnummer · 2 cm. Der Nullpunkt liegt bei Strich 0, positiv ist nach rechts.\n\n| Bild | 0 | 4 | 12 | 16 | 24 | 28 | 32 |\n|---|---|---|---|---|---|---|---|\n| t in s | 0 | 1 | 3 | 4 | 6 | 7 | 8 |\n| x in cm (±1) | 16 | 23 | 33 | 40 | 40 | 27 | 16 |\n\n**2. Diagramm**\n- Rechtsachse: t von 0 bis 8 s, 1 cm auf dem Papier = 1 s.\n- Hochachse: x von 0 bis 45 cm, 1 cm auf dem Papier = 5 cm.\n- Punkte: (0|16), (1|23), (3|33), (4|40), (6|40), (7|27), (8|16), jeweils mit Fehlerbalken ±1 cm.\n- Modell: eine Gerade von (0|16) nach (4|40), eine gestrichelte waagerechte Linie bis (6|40) und eine Gerade von (6|40) nach (8|16).\n\n**3. Abschnitte**\n- 0 bis 4 s: Fahrt nach rechts\n- 4 bis 6 s: mögliche Pause\n- 6 bis 8 s: Fahrt nach links\n\nDie Pause ist nicht gesichert. Bei 4 s und 6 s wird zwar beide Male 40 cm abgelesen, dazwischen gibt es aber kein Bild. Der Punkt könnte zum Beispiel noch bis 43 cm gefahren und wieder zurückgekommen sein. Außerdem können die wahren Orte irgendwo zwischen 39 und 41 cm liegen, also auch verschieden sein.\n\n**4. Gleichförmige Hinfahrt?**\nModell: x = 16 cm + 6 cm/s · t\n\n| t in s | Modell in cm | abgelesen in cm | Abweichung in cm |\n|---|---|---|---|\n| 0 | 16 | 16 | 0 |\n| 1 | 22 | 23 | 1 |\n| 3 | 34 | 33 | 1 |\n| 4 | 40 | 40 | 0 |\n\nAlle Abweichungen sind höchstens 1 cm. Eine gleichförmige Hinfahrt passt also zu den Werten (bei 1 s und 3 s gerade noch am Rand). Bewiesen ist sie damit nicht, weil man zwischen den Bildern nichts sieht.\n\n**5. Geschwindigkeit und Tempo**\n- Hin: v = (40 − 16) cm / (4 − 0) s = **+6 cm/s**, Tempo 6 cm/s\n- Rück: v = (16 − 40) cm / (8 − 6) s = **−12 cm/s**, Tempo 12 cm/s\n\nBeide Male sind es 24 cm, zurück aber in der halben Zeit (2 s statt 4 s). Das Tempo ist also doppelt so groß (6 cm/s mehr), und die Richtung ist entgegengesetzt. Dabei nehme ich an, dass die Rückfahrt erst bei 6 s beginnt. Der Wert bei 7 s passt dazu: Das Modell gibt 40 − 12 = 28 cm, abgelesen sind 27 cm.\n\n**B · Der Start**\nWeg: 46 cm − 16 cm = 30 cm\nFahrzeit: 30 cm : 6 cm/s = 5 s\nStartzeit: 11 s − 5 s = **6 s**\n\nProbe: 16 cm + 6 cm/s · (11 s − 6 s) = 46 cm ✓\n\nDas gilt im Modell, wenn das Band sofort mit 6 cm/s läuft.\n\n**C · Der Prüfvermerk**\n- Erste Ablesung: wahrer Ort zwischen 23 und 25 cm\n- Zweite Ablesung: wahrer Ort zwischen 24 und 26 cm\n\nDie Bereiche überlappen von 24 bis 25 cm. Möglich sind zum Beispiel:\n- 23,5 cm → 25,5 cm: nach rechts\n- 24,5 cm → 24,5 cm: beide Male am selben Ort\n- 24,8 cm → 24,2 cm: nach links\n\nDer Vermerk ist also **falsch**: Eine Bewegung nach rechts ist möglich, aber nicht sicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Bewertung beherrschst du „Die Marke am Papierband“, und das ist gespeichert.\n\n| Schritt | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1:** Protokoll, Diagramm, Pause | 3 / 3 | Beide Maßstäbe richtig genutzt, Achsen und Verlauf vollständig beschrieben. Du hast begründet, warum die Pause nicht gesichert ist. |\n| **A2:** Gleichförmigkeit, Geschwindigkeiten | 3 / 3 | Beide inneren Werte mit der Ablesegenauigkeit geprüft, +6 cm/s und −12 cm/s richtig bestimmt und die Tempi verglichen. |\n| **B:** Startzeit | 3 / 3 | 6 s sauber hergeleitet und durch Einsetzen geprüft. |\n| **C:** Prüfvermerk | 3 / 3 | Überschneidung der Bereiche erklärt und mit konkreten Gegenbeispielen widerlegt. |\n\n**Vergleich mit der Musterlösung**\n- Deine Ergebnisse stimmen mit ihr überein. Sie wählt die Ortsachse bis 50 cm, deine bis 45 cm reicht aber genauso.\n- Bei der Rückfahrt prüft sie wie du den Wert bei 7 s: Das Modell sagt 28 cm, abgelesen sind 27 cm. Das passt innerhalb von 1 cm.\n- Sie betont, dass 6 cm/s und 12 cm/s Werte für ganze Abschnitte sind. Kleine Schwankungen zwischen den Bildern bleiben möglich.\n\nIst es für dich in Ordnung, wenn wir zum nächsten Thema weitergehen und du eines auswählst, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4780423d-6e9c-51d3-a7af-c4952b7eb0b1",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 10,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe keine Fragen mehr dazu und möchte gern weiterlernen. Nimm bitte das Thema, das du als nächsten Schritt empfiehlst, und wenn du keins besonders empfiehlst, das erste in der Liste.",
+   "coach": [
+    "Dein aktives Lernziel: Eine Bewegung messen und im Zeit-Ort-Diagramm deuten\n\nIch habe kein bestimmtes Thema empfohlen bekommen und deshalb wie gewünscht das erste der Liste genommen. Es ist als **freiwillig** gekennzeichnet. Es ist wieder eine Prüfungsaufgabe, und du brauchst dafür einen **eigenen kleinen Versuch**. Bearbeite alles selbstständig und gib es zusammen ab.\n\n---\n\n### A. Eigener Versuch\n\nBewege einen Gegenstand auf einer geraden Bahn hin, halte kurz an und bewege ihn zurück. Miss mindestens acht Zeit-Ort-Paare, darunter Beginn und Ende der Pause. Gib dein unverändertes Protokoll ab. Beschreibe Messgeräte, Zeitbasis, Bezugspunkt am Gegenstand, Nullpunkt und positive Richtung. Wie genau kannst du Zeit und Ort ablesen?\n\n### B. Fahrt und Pause\n\nZeichne dein Zeit-Ort-Diagramm. Begründe an deinen Messpunkten, wann der Gegenstand ruht und in welche Richtung er sich davor und danach bewegt.\n\n### C. Vergleich\n\nWähle je einen Abschnitt der Hin- und Rückfahrt. Woran erkennst du im Diagramm, in welchem Abschnitt der Gegenstand schneller war? Begründe auch einen Gleichstand oder ein unsicheres Ergebnis. Zeige an zwei konkreten Ablesungen aus deinem Versuch, wie die Ablesegenauigkeit eine deiner Aussagen begrenzt.\n\n---\n\nIm Chat genügt statt einer Zeichnung eine eindeutige Beschreibung von Achsen, Einheiten, Punkten und Verlauf. Jeder Teil zählt 4 BE, insgesamt 12 BE. Bestanden ist die Aufgabe ab 10 BE.\n\nWenn du gerade keinen Versuch machen kannst oder möchtest, sag Bescheid. Dann können wir ein anderes Thema wählen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "74cc92a7-129c-5ba0-a4cc-96d89b68b458"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2.2
+   }
+  }
+ ]
+}
