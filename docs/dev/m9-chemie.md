@@ -6,16 +6,16 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-Der Zuschnitt ist fertig: 246 Bausteine für 455 Lernziele. Gebaut sind die Einführungsphase und Q1. Ihre 57 Bausteine haben Lektionen, Übungen und je eine eigene Abschlussaufgabe. Sie erfüllen vier der fünf Bedingungen für M9. Es fehlt der Durchlauf im Chat, deshalb hat noch kein Baustein M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-chemie.json`.
+Der Zuschnitt ist fertig: 247 Bausteine für 456 Lernziele. Gebaut sind die Einführungsphase und Q1. Ihre 57 Bausteine haben Lektionen, Übungen und je eine eigene Abschlussaufgabe. Sie erfüllen vier der fünf Bedingungen für M9. Es fehlt der Durchlauf im Chat, deshalb hat noch kein Baustein M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-chemie.json`.
 
 | Kursteil | Bausteine | Lernziele | mit eigener Abschlussaufgabe | mit Lektionen und Übungen |
 | --- | ---: | ---: | ---: | ---: |
-| Klassen 8 bis 10 | 61 | 105 | 0 | 0 |
+| Klassen 8 bis 10 | 62 | 106 | 0 | 0 |
 | E1 und E2 | 29 | 55 | 29 | 29 |
 | Grundkurs, Q1 bis Q3 | 39 | 77 | 16 | 15 |
-| Leistungskurs-Kern, Q1 bis Q3 | 31 | 61 | 14 | 13 |
-| Erweiterungen | 86 | 157 | 33 | 0 |
-| **Summe** | **246** | **455** | **92** | **57** |
+| Leistungskurs-Kern, Q1 bis Q3 | 32 | 62 | 14 | 13 |
+| Erweiterungen | 85 | 156 | 33 | 0 |
+| **Summe** | **247** | **456** | **92** | **57** |
 
 In den übrigen Bausteinen sagt bisher nur die Zielbeschreibung, was man können soll. Von ihren 35 Aufgaben verlangen 33 mehr als 85 Prozent der Punkte. Sie bekommen beim Bau eine neue Ausgabe.
 
@@ -67,8 +67,9 @@ Chemie beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind 
 1. **Zuschnitt und Bericht.** Fertig.
 2. **Der Kurs ohne Land nach dem Zuschnitt.** Fertig seit dem 23. Dezember 2026. Die fünf Chemie-Ansichten ohne Land entstehen aus den Bausteinen, wie bei Mathematik und Physik. Gespeicherte Pläne und Lernstände bleiben gültig. 15 Länder hatten für eine einzelne Stufe keine eigene Chemie-Ansicht und lasen die ohne Land. Jetzt hat jedes Land für jede Stufe eine eigene. Dabei fiel auf, dass 46 Lernziele in einzelnen Ländern Pflicht waren, obwohl der Lehrplan sie dort nicht nennt, zusammen 117 Fälle. Sie sind dort jetzt Vorbereitung und werden gelernt, wo der Kurs sie braucht. Wer ein solches Ziel schon im Plan hat, behält es. Die [Überwachung der Chemie-Belege](canonical-gymnasium-chemistry-evidence-watch-status.md) führt diesen Stand als neue Ausgangslage. Zuvor fielen [15 falsche Voraussetzungen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen/README.md) weg.
 3. **Die Oberstufe Halbjahr für Halbjahr**, von E1 bis Q3. In der Qualifikationsphase kommt der Grundkurs vor dem Leistungskurs. E1 und E2 sind seit dem 23. Dezember 2026 gebaut, bis auf den Durchlauf im Chat. Zuvor haben wir 26 Lernziele geprüft und ihre Voraussetzungen, Texte oder Länder berichtigt. Die [Gründe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen-einfuehrungsphase/README.md) stehen bei den Nachweisen. Q1 ist seit dem 24. Dezember 2026 gebaut, 15 Bausteine im Grundkurs und 13 im Leistungskurs, ebenfalls bis auf den Durchlauf im Chat. Dafür haben wir 35 Lernziele berichtigt oder neu gefasst und der Mesomerie ein eigenes Lernziel gegeben. Auch hier stehen die [Gründe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen-q1/README.md) bei den Nachweisen. Als Nächstes kommen Q2 und Q3.
-4. **Die Klassen 8 bis 10.** Fehlt der Oberstufe eine Grundlage, bauen wir sie sofort mit.
-5. **Die Erweiterungen.**
+4. **Die Grundlagen für den Rest des Kurses.** Fertig seit dem 24. Dezember 2026. Vor dem Bau von Q2, Q3, den Klassen 8 bis 10 und den Erweiterungen haben wir alle übrigen Lernziele gelesen und ihre Voraussetzungen ergänzt. „Molekülgeometrien mit dem EPA-Modell erklären“ verlangte zum Beispiel gar nichts. 240 Lernziele haben jetzt andere Voraussetzungen, 153 einen klareren Text. Reinstoffe und Gemische haben ein eigenes Lernziel am Anfang von Klasse 8. Alle Lernzielbilder wurden einzeln angesehen, 246 neu gezeichnet. Die Lernkarten gibt es auf Deutsch und Englisch. Was sich warum geändert hat und wie es geprüft wurde, steht in der [Übersicht der Nachweise](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen-fundament-nachweise/README.md).
+5. **Die Klassen 8 bis 10.** Fehlt der Oberstufe eine Grundlage, bauen wir sie sofort mit.
+6. **Die Erweiterungen.**
 
 Jedes Paket bringt Lektionen, Übungen, Abschlussaufgaben und unverzichtbare Leistungen auf Deutsch und Englisch, dazu die unabhängige Lesung.
 
@@ -109,7 +110,7 @@ Für die Klassen 8 bis 10 fehlt ein solcher Maßstab noch, wie in Mathematik und
 
 ## 5. Befunde im Bestand
 
-- **In den Klassen 8 bis 10, in Q2, Q3 und den Erweiterungen fehlen noch viele Voraussetzungen.** „Molekülgeometrien mit dem EPA-Modell erklären“ verlangt zum Beispiel gar nichts. Jede Änderung braucht neue Prüfungen, deshalb ergänzen wir die fehlenden Kanten zusammen, bevor Q2 und Q3 eingebaut werden.
 - **Acht Abiturvorschläge und drei Abschlussaufgaben** hängen an Zielen, die sie nicht prüfen. Fünf Aufgaben des Grundkurses stehen deshalb in keiner Ansicht ohne Land, und in Q4 hat er noch keine Abituraufgabe. Die Kanten werden wie in Mathematik auf die geprüften Ziele gekürzt, bevor Q4 gebaut wird.
-- **Viele Lernzielbilder enthalten Fehler.** Oft fehlen Elektronenpaare, oder ein Atom hat zu viele Bindungen. Ein solches Bild wird neu gezeichnet, bevor sein Baustein M9 bekommt. In der Einführungsphase waren es zwei, in Q1 19. Als Nächstes ist „Ionen als Ladungsträger erklären“ an der Reihe: Dort wechseln die Ionen die Farbe, und die Wassermoleküle am Chlorid-Ion sind falsch gedreht.
+- **Einige amtliche Zeilen der Länder** hängen an einem Lernziel, das nur ungefähr passt, zum Beispiel beim Löslichkeitsprodukt, bei der Korrosion und bei der Nernst-Gleichung. Sie werden genauer zugeordnet, wenn die Länderansichten an der Reihe sind.
+- **Kein Lernziel lehrt die Massenkonzentration in Gramm je Liter.** Berlin, Brandenburg, Rheinland-Pfalz, das Saarland und Sachsen nennen sie.
 - **Der Durchlauf im Chat** (Kriterium 4) fehlt noch. Er kommt als durchgehender Lernweg je Halbjahr mit einer Pause in jedem Baustein, einmal mit und einmal ohne AutoPilot. Bis dahin erreichen fertige Bausteine höchstens vier von fünf Kriterien.

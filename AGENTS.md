@@ -40,19 +40,19 @@ digest of its block.
 
 Chemistry takes the same way, side by side with
 Mathematics and Physics and led by its own [working plan](docs/dev/m9-chemie.md). The canonical
-course is cut in `scripts/config/canonical-course-chemie.json` (246 blocks, 455 goals). The basic
+course is cut in `scripts/config/canonical-course-chemie.json` (247 blocks, 456 goals). The basic
 level of the KMK standards decides the GK, the elevated level the LK core, everything else is an
 extension: the Land counts for the Chemistry GK are known to be too high. The five views without a Land
 follow this cut since 23 December 2026, and stored plans stay valid. Each Land has its own Chemistry view
 for every stage, because a course without a Land never serves a Land (`CompositionViewServiceTest`). A goal
-the Land's curriculum does not name is a preparation there and is learned where the course needs it (46 goals,
-117 cases in 15 Länder). A plan that already holds such a goal keeps it
-(`former-preparations-20261217.json`). A cluster with no goal in the learner's learning basis is no target
+the Land's curriculum does not name is a preparation there and is learned where the course needs it. A plan that
+already holds such a goal keeps it (`former-preparations-20261217.json`). A cluster with no goal in the learner's learning basis is no target
 (`LearnerService`). After a change of Chemistry goals
 or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. The 29 blocks of the
 introductory phase and the 28 blocks of Q1 are built since 24 December 2026: lessons, exercises, closing tasks and
-the readings of path, level and approval. The walk in chat is open for them. Next come the missing prerequisites of
-all remaining goals, then Q2 and Q3.
+the readings of path, level and approval. The walk in chat is open for them. The prerequisites of all remaining goals
+are read and completed since the same day, with new goal images where the old ones were wrong and seven card decks in
+both languages. Next come Q2 and Q3, then grades 8 to 10 and the extensions.
 
 ## Product decision of 17 December 2026 · M8 for the map, M9 for the learning
 

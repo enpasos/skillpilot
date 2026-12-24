@@ -174,7 +174,7 @@ Lernziel `31cce65a-480a-5111-ab3c-da2feb3d4065` · Bild-SHA-256 `addd645e105a09e
 
 Das Bild folgt dem Weg der neuen Beschreibung von der Stärke über Glucose und Gärung zum Bioethanol und endet mit der Frage nach Tank oder Teller. Glucose erscheint nur als Sechseck. Ihren Molekülbau und die Gleichung der Gärung bringt die Lektion.
 
-Lernziel `a76ab487-4663-5005-8454-cb3196f3773b` · Bild-SHA-256 `97febe97dec99bf3b349e261532e9afcab8c9f5925d8a475736467ec6075943a`
+Lernziel `a76ab487-4663-5005-8454-cb3196f3773b` · Bild-SHA-256 `ac9a49024ba67724d72ea3a325ed9d1616c1da5dc20c81e0a7c27f573e839ad0`
 
 ### Halogenkohlenwasserstoffe quellenkritisch bewerten
 
