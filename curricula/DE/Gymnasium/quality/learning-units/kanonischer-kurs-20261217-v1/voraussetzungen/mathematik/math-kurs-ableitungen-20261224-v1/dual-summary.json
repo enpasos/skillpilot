@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:9f57413e601bd66af8d75c7259eb27f32089847243adf5ad9d9d09db4a4a238c",
+  "reviewInputFingerprint": "sha256:77a33f1a4608ad3d81e011e29cac34aa299380e82b8ec0d3ef5e378174975992",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "math-kurs-ableitungen-20261224-v1-a",
+      "roundId": "math-kurs-ableitungen-20261224-v1-first-pass-a",
+      "independenceGroupId": "math-kurs-ableitungen-20261224-v1-independent-a",
+      "runIds": [
+        "math-kurs-ableitungen-20261224-v1-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic"
+      ],
+      "modelIdentities": [
+        "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-kurs-ableitungen-20261224-v1-b",
+      "roundId": "math-kurs-ableitungen-20261224-v1-first-pass-b",
+      "independenceGroupId": "math-kurs-ableitungen-20261224-v1-independent-b",
+      "runIds": [
+        "math-kurs-ableitungen-20261224-v1-first-pass-b.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic"
+      ],
+      "modelIdentities": [
+        "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "Anthropic"
+    ],
+    "sharedModelIdentities": [
+      "Anthropic::claude-sonnet-5-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "firstRecordId": "math-kurs-ableitungen-20261224-v1-first-pass-a.batch-001-claude-6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "secondRecordId": "math-kurs-ableitungen-20261224-v1-first-pass-b.batch-001-claude-6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "firstRunId": "math-kurs-ableitungen-20261224-v1-first-pass-a.batch-001-claude",
+      "secondRunId": "math-kurs-ableitungen-20261224-v1-first-pass-b.batch-001-claude",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

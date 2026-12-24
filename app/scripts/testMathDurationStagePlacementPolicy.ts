@@ -313,6 +313,30 @@ for (const { id } of images) {
   assert.throws(() => replayImages(id), /Path B visualization:/); negatives++
   assert.throws(() => replayImages(undefined, id), /Path B visualization:/); negatives++
 }
+// A later edit of a goal is undone before any other layer: its image link, its prerequisites and one of its texts.
+const [{ id: pictured, previous: picture }] = images
+function replayLaterEdits(laterEditsByGoalId: MathCoursePrerequisiteDelta['laterEditsByGoalId']) {
+  const link = { ...picture, url: '/later.png', altText: 'Later', altTextEn: 'Later' }
+  const catalog = { goals: current.goals.map(goal => goal.id === pictured ? { ...goal, resourceLinks: [link] }
+    : goal.id === dimensions ? { ...goal, descriptionEn: 'Later' } : goal.id === 'lesson' ? { ...goal, requires: ['later'] } : goal) }
+  return replayMathCoursePrerequisites(catalog, {
+    ...finalDelta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(catalog), laterEditsByGoalId,
+  })
+}
+const image = { url: picture.url, altText: picture.altText, altTextEn: null }
+const recorded = { [pictured]: { image }, [dimensions]: { descriptionEn: 'Check measurements' }, lesson: { requires: ['now'] } }
+assert.deepEqual(replayLaterEdits(recorded), earlier)
+for (const edits of [
+  { absent: { image } }, { [pictured]: {} }, { [pictured]: { image: {} } }, { [dimensions]: { image } },
+  { [pictured]: { image: { ...image, url: '/later.png' } } }, { [pictured]: { image: { ...image, title: 'other' } } },
+  { [pictured]: { image: { ...image, descriptionEn: null } } },
+  { lesson: { requires: ['later'] } }, { lesson: { title: 'other' } },
+]) {
+  assert.throws(() => replayLaterEdits({ ...recorded, ...edits }), /Invalid earlier goal/); negatives++
+}
+for (const incomplete of [undefined, { [pictured]: recorded[pictured] }, { ...recorded, [pictured]: { image: { ...image, altText: 'Wrong' } } }]) {
+  assert.throws(() => replayLaterEdits(incomplete), /Mathematics/); negatives++
+}
 const altered = (id: string, change: object) => current.goals.map(g => g.id === id ? { ...g, ...change } : g)
 for (const goals of [
   [...updated, ...closings.slice().reverse()], [...updated, closings[0]],

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { createHash } from 'node:crypto'
+import { restoreGoalFields, type EarlierGoalFields } from './lib/earlierGoalFields'
 
 interface Node {
   kind: string
@@ -48,6 +49,8 @@ interface CourseTaskLayer {
 }
 
 export interface MathCoursePrerequisiteDelta {
+  /** Edits of later packages. They are undone before any other layer, so the digests of those layers stay as recorded. */
+  laterEditsByGoalId?: EarlierGoalFields
   courseTasks?: CourseTaskLayer
   assessmentEditions?: AssessmentEditionLayer[]
   currentCatalogSha256WithoutLearningUnits: string
@@ -352,6 +355,7 @@ export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, de
   }
   const { pathB, ...earlier } = delta
   const previous = structuredClone(live)
+  restoreGoalFields(previous.goals ?? [], delta.laterEditsByGoalId ?? {})
   if (delta.courseTasks) removeCourseTasks(previous, delta.courseTasks)
   for (const layer of [...delta.assessmentEditions ?? []].reverse()) restoreAssessmentEditions(previous, layer)
   if ('q3Assessments' in delta) restoreQ3Assessments(previous, delta.q3Assessments)

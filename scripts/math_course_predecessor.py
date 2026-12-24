@@ -5,6 +5,7 @@ import hashlib
 import json
 
 from curriculum_learning_units import project_out_learning_units
+from earlier_goal_fields import restore_goal_fields
 
 HARMONIC_ASSESSMENT = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
 Q3_ASSESSMENT_EDITIONS = {
@@ -242,6 +243,7 @@ def _before_path_b(catalog, delta):
         raise ValueError('Unreviewed Mathematics course catalog')
     path = delta['pathB']
     previous = deepcopy(catalog)
+    restore_goal_fields(previous['goals'], delta.get('laterEditsByGoalId', {}))
     if 'courseTasks' in delta:
         _remove_course_tasks(previous, delta['courseTasks'])
     for layer in reversed(delta.get('assessmentEditions', [])):

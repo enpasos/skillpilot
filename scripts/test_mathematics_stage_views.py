@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 import unittest
 from unittest.mock import patch
 
+from earlier_goal_fields import restore_goal_fields
 from generate_mathematics_foreign_acquisition_policy import authored_places, earliest_consumer
 from generate_mathematics_seki_excerpts import POLICY as SEKI_POLICY, build_excerpt
 from math_course_predecessor import Q3_ASSESSMENT_EDITIONS
@@ -16,6 +17,13 @@ from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR
 
 HARMONIC_TASK = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
 PREVIOUS_Q3 = {current: former for former, current in Q3_ASSESSMENT_EDITIONS.items()}
+
+
+def catalog_before_later_edits(replay):
+    """The live catalog without the edits of later packages, as the replay reads it first."""
+    catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+    restore_goal_fields(catalog['goals'], replay.get('laterEditsByGoalId', {}))
+    return catalog
 
 
 def understands(goal):
@@ -80,7 +88,7 @@ class MathematicsPathBReplayTest(unittest.TestCase):
         change = replay['q3Assessments']
         self.assertEqual(change['previousCatalogSha256WithoutLearningUnits'],
                          'b45e491ab1ba053983c88a1792cd6a21968e5cf4aa9ce8e842f84fa0f81c2902')
-        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        catalog = catalog_before_later_edits(replay)
         _remove_course_tasks(catalog, replay['courseTasks'])
         for layer in reversed(replay['assessmentEditions']):  # Later layers are undone first, as in the replay.
             _restore_assessment_editions(catalog, layer)
@@ -105,7 +113,7 @@ class MathematicsPathBReplayTest(unittest.TestCase):
     def test_a_revised_edition_restores_only_its_unchanged_predecessor(self):
         from math_course_predecessor import _remove_course_tasks, _restore_assessment_editions, _sha256
         replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
-        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        catalog = catalog_before_later_edits(replay)
         _remove_course_tasks(catalog, replay['courseTasks'])
         layer = replay['assessmentEditions'][-1]
         _restore_assessment_editions(copy.deepcopy(catalog), layer)
@@ -127,8 +135,8 @@ class MathematicsPathBReplayTest(unittest.TestCase):
 
     def test_course_tasks_leave_the_calendar_only_as_they_were_released(self):
         from math_course_predecessor import _remove_course_tasks, _sha256
-        layer = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['courseTasks']
-        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
+        layer, catalog = replay['courseTasks'], catalog_before_later_edits(replay)
         listed = read(ROOT / 'scripts/config/mathematics-course-tasks.json')['tasks']
         self.assertEqual([task['goalId'] for task in listed], [task['goalId'] for task in layer['tasks']])
         _remove_course_tasks(copy.deepcopy(catalog), layer)
@@ -178,6 +186,23 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                          dict(currentSha256ByGoalId={late: _sha256(current[0]), sample: _sha256(old[1])})):
             with self.assertRaisesRegex(ValueError, 'Path B application'):
                 restore(current, **override)
+
+    def test_a_later_edit_of_a_goal_is_undone(self):
+        link = dict(type='goal-visualization', title='Bild', url='/neu.png', altText='Neu', altTextEn='New')
+        former = dict(type='goal-visualization', title='Bild', url='/alt.jpg', altText='Alt')
+        source = dict(type='lesson', url='/quelle')
+        catalog = [dict(id='named', descriptionEn='New', requires=['new'], resourceLinks=[source, link]),
+                   dict(id='other', resourceLinks=[dict(link)])]
+        image = dict(url='/alt.jpg', altText='Alt', altTextEn=None)
+        restored = copy.deepcopy(catalog)
+        restore_goal_fields(restored, dict(named=dict(descriptionEn='Old', requires=[], image=image)))
+        self.assertEqual(restored, [dict(id='named', descriptionEn='Old', requires=[], resourceLinks=[source, former]), catalog[1]])
+        for goal_id, fields in (('absent', dict(image=image)), ('absent', dict(requires=[])), ('named', {}), ('named', dict(image={})),
+                                ('named', dict(requires=['new'])), ('named', dict(title='Anderes Ziel')), ('other', dict(requires=[])),
+                                ('named', dict(image=dict(url='/neu.png'))), ('named', dict(image=dict(title='Anderes Bild'))),
+                                ('named', dict(image=dict(descriptionEn=None)))):
+            with self.subTest(goal_id, **fields), self.assertRaisesRegex(ValueError, 'Invalid earlier goal: ' + goal_id):
+                restore_goal_fields(copy.deepcopy(catalog), {goal_id: fields})
 
     def test_only_versioned_distribution_images_restore_the_original_urls(self):
         from math_course_predecessor import _restore_path_b_visualizations, _sha256
