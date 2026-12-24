@@ -3508,6 +3508,18 @@ class Normalizer:
         prior = self.course_replay()
         return self.refresh_course_preparations(prior.normalize_legacy(value), prior)
 
+    @staticmethod
+    def left_by_earlier_run(child, unit, goal):
+        """The same section or entry, holding nothing but passive references to the goal."""
+        if child['kind'] != unit['kind'] or child.get('id') != unit.get('id'):
+            return False
+        if child['kind'] == 'structure':
+            return bool(child['children']) and all(
+                Normalizer.left_by_earlier_run(part, dict(kind=part['kind'], id=part.get('id')), goal)
+                for part in child['children'])
+        return (child['kind'] == 'goalEntry' and child['goalId'] == goal
+                and child.get('projectionRole') == 'prerequisiteOnly' and not child.get('acquisitionPlacement'))
+
     def place_earlier(self, view, learning, targets, added):
         """Advance a needed learning place across year boundaries only by first use."""
         # First-use adjustments are confined to the changed dependencies.
@@ -3554,7 +3566,11 @@ class Normalizer:
                     raise ValueError(f"{view['viewId']}: distinct single-skill topic label needed for {goal}")
                 unit['label'] = label
             source.remove(unit)
-            dest[-1]['children'].insert(dest[-1]['children'].index(first), unit)
+            siblings = dest[-1]['children']
+            # An earlier run left its place here as a passive reference to the
+            # same goal. The returning entry takes that address over again.
+            siblings[:] = [child for child in siblings if child is first or not self.left_by_earlier_run(child, unit, goal)]
+            siblings.insert(siblings.index(first), unit)
             self.moves.append(dict(viewId=view['viewId'], goalId=goal, requiredBy=use,
                                    sourcePlacement=[periods[term]['id']], learningPlacement=[periods[earlier]['id']],
                                    reason='Prerequisite needed by first use. Original target membership and role retained.'))

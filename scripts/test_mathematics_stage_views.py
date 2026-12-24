@@ -3299,6 +3299,27 @@ class MathematicsStageViewsTest(unittest.TestCase):
             self.assertEqual([(r['goalId'], r['requiredBy']) for r in n.moves], [('counting', 'coefficient')])
             self.assertEqual(counting['projectionRole'], 'prerequisiteOnly')
 
+    def test_a_repeated_advance_leaves_no_second_reference(self):
+        """Each run places a new preparation late and advances it. The former entry must not pile up."""
+        n = copy.copy(self.normalizer)
+        n.moves = []
+        n.changed_demands = {'consumer'}
+        n.goals = {'consumer': {'requires': ['skill']}, 'skill': {'requires': []}, 'other': {}, 'later': {}}
+        passive = dict(kind='goalEntry', goalId='skill', projectionRole='prerequisiteOnly')
+        other = dict(kind='goalEntry', goalId='other', projectionRole='prerequisiteOnly')
+        for wrap in (lambda entry: entry, lambda entry: structure('topic', 'Kreis', [entry])):
+            with self.subTest(section=wrap(passive)['kind']):
+                placed = wrap({**passive, 'acquisitionPlacement': True})
+                consumer = dict(kind='goalEntry', goalId='consumer')
+                lower = structure('s1', 'Jahrgangsstufen 5/6', [wrap(dict(passive)), other, wrap(dict(passive)), consumer])
+                kept = structure('elsewhere', 'Prüfungen', [dict(passive), dict(kind='goalEntry', goalId='later')])
+                upper = structure('s2', 'Jahrgangsstufe 7', [placed, kept])
+                view = dict(viewId='sample', rootNodes=[structure('i', 'Sekundarstufe I', [lower, upper])])
+                n.place_earlier(view, set(n.goals), {'consumer', 'later'}, {'skill'})
+                self.assertEqual(lower['children'], [other, placed, consumer])
+                self.assertEqual(upper['children'], [kept])
+                self.assertEqual(kept['children'][0], passive)
+
     def test_advancing_a_single_skill_keeps_its_section_and_distinguishes_its_topic(self):
         coefficient = 'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a'
         n = copy.copy(self.normalizer)
