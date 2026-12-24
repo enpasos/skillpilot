@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHmac } from 'node:crypto'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -10,6 +10,7 @@ import {
   evidenceFileName, loadAllows, mathSnippets, namedGoalIds, openingGoalIds, planBatch, priorGoalIds, renderLearnerTranscript, scoreStated, seededGoalIds,
   signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence, unicodeMathTurns,
   usageMonitor, validateWalkthroughConfig, waitForLoad, writeBlockEvidence,
+  examSnippets, forCourse, programEnvironment, withForeignGoals, wordGroups, wordShare,
 } from './claude_block_walkthrough.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
@@ -1020,4 +1021,75 @@ test('other plain notations of the same formulas count as shown, and a missing o
   assert.equal(others.length, 5)
   assert.equal(snippetShare(others, 'x\u0302, p = Ax\u0302, ‖Ax − b‖², b = C + D·t, dim(**S** + **W**)'), 1)
   assert.equal(snippetShare(others, 'x, p = Ax, |Ax − b|, b = C − D·t, dim(S ∩ W)'), 0)
+})
+
+// --- School courses ---------------------------------------------------------------------------------
+
+test('a school course may name its learner model, a rule for its learner and, for a further level, its view, learner and subject', () => {
+  const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'))
+  const config = json(WALKTHROUGH_CONFIG)
+  const [basic, elevated] = [forCourse(config, 'chemie'), forCourse(config, 'chemie', 'LK')]
+  assert.deepEqual([basic.course.viewId, elevated.course.viewId], ['de-de-gym-sekii-chemistry-gk', 'de-de-gym-sekii-chemistry-lk'])
+  assert.deepEqual([basic.learnerModel, elevated.learnerModel, config.learnerModel], ['claude-sonnet-5-6', 'claude-sonnet-5-6', 'claude-sonnet-5-5'])
+  for (const persona of [elevated.persona, elevated.walk.persona]) assert.ok(persona.includes('Chemie im Leistungskurs') && !persona.includes('Lineare Algebra'))
+  const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
+  for (const { course } of [basic, elevated]) assert.ok(learnerProfiles[course.learnerProfile] && !('levels' in course) && !('learnerModel' in course))
+  const { levels, learnerModel, personaAddition, ...plain } = config.schoolCourses.chemie
+  const other = { ...config, schoolCourses: { physik: plain } }
+  const physics = forCourse(other, 'physik')
+  assert.equal(physics.learnerModel, config.learnerModel)
+  // Both personas get the rule: the learner invents no experiment that needs a supervised laboratory.
+  assert.deepEqual([basic.persona, basic.walk.persona], [physics.persona, physics.walk.persona].map(persona => `${persona} ${personaAddition}`))
+  assert.throws(() => forCourse(other, 'physik', 'LK'), /The course physik has no view and learner for LK/u)
+  assert.throws(() => forCourse(other, 'chemie'), /Unknown course chemie; known: physik/u)
+  assert.equal(forCourse(config, null), config)
+})
+
+test('prerequisites from another subject come from the catalogs beside the course', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'catalogs-'))
+  try {
+    const goals = [{ id: 'velocity', requires: ['slope'] }]
+    writeFileSync(join(directory, 'physics.json'), JSON.stringify({ goals }))
+    writeFileSync(join(directory, 'mathematics.json'), JSON.stringify({ goals: [{ id: 'slope', requires: ['ratio'] }, { id: 'ratio' }] }))
+    const read = own => [...withForeignGoals(new Map(own.map(goal => [goal.id, goal])), join(directory, 'physics.json')).keys()]
+    assert.deepEqual(read(goals), ['velocity', 'slope', 'ratio'])
+    assert.deepEqual(read([{ id: 'mass', requires: [] }]), ['mass'], 'a course that needs no other subject reads none')
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+const WORD_TASK = '**Teil 1** Ein Gas entweicht, und Kalkwasser wird trüb. Erkläre in eigenen Worten, warum $\\mathrm{CO_2}$ dafür verantwortlich ist.\n\n**Teil 2** Nenne zwei Quellen für dieses Gas im Alltag und begründe deine Auswahl in ganzen Sätzen.'
+
+test('a closing task of words counts as shown only with every paragraph, however the coach typesets it', () => {
+  const words = wordGroups(WORD_TASK)
+  assert.deepEqual([words.length, wordShare(words, WORD_TASK)], [2, 1])
+  const typeset = 'Hier ist die Aufgabe.\n\n1. Ein Gas entweicht, und Kalkwasser wird trüb. Erkläre in eigenen Worten, warum CO₂ dafür verantwortlich ist!\n2. Nenne *zwei Quellen* für dieses Gas im Alltag und begründe deine Auswahl – in ganzen Sätzen.'
+  assert.ok(wordShare(words, typeset) >= 0.6)
+  for (const part of WORD_TASK.split('\n\n')) assert.equal(wordShare(words, part), 0, 'half of the task')
+  assert.equal(wordShare(words, 'Nenne ein Gas aus dem Alltag.'), 0)
+  assert.equal(wordShare([], 'Text'), 0)
+})
+
+test('a closing task of words needs a worked hand-in and stays free of its solution, as one with formulas does', () => {
+  const solution = 'Kohlenstoffdioxid bildet mit dem gelösten Calciumhydroxid schwer lösliches Calciumcarbonat, das als feiner weißer Niederschlag sichtbar wird. Es entsteht beim Atmen und beim Verbrennen von Holz.'
+  const course = { school: true, goals: new Map([['t', { id: 't', examData: { taskContent: WORD_TASK, solutionContent: solution } }]]) }
+  const work = `Das ist meine vollständige Abgabe. ${'Das trübe Kalkwasser zeigt einen feinen Niederschlag, den dieses Gas gebildet hat. '.repeat(4)}`
+  const judge = (learner, coach = [WORD_TASK], measure = examSnippets(course, 't', 'de')) => {
+    const run = { ...manualRun(), taskSnippets: [], solutionSnippets: [], ...measure }
+    run.turns[7].coach = coach
+    run.turns[8].learner = learner
+    return evaluateWalkthrough(run)
+  }
+  assert.deepEqual([judge(work).result, judge(work).reasons], ['confirmed', []])
+  assert.equal(judge('Meine vollständige Abgabe: Das Gas trübt es.').phases.assessment.observed, false, 'a claim is no work')
+  assert.equal(judge('Das Gas trübt es, weil ein Niederschlag entsteht. '.repeat(6)).phases.assessment.observed, false, 'no declared hand-in')
+  assert.equal(judge(work, [WORD_TASK.split('\n\n')[0]]).phases.assessment.observed, false, 'half of the task')
+  assert.match(judge(work, [`${WORD_TASK}\n\n${solution}`]).reasons.join(' '), /solution was shown/u)
+  assert.equal(judge(work, [WORD_TASK], { taskSnippets: mathSnippets(WORD_TASK) }).phases.assessment.observed, false, 'a course read by its formulas still needs mathematical work')
+})
+
+test('a detached run and the backend command keep the settings they read, and nothing else of the environment passes', () => {
+  const settings = { PATH: '/bin', SKILLPILOT_CLAUDE_CLI: '/opt/claude', POSTGRES_HOST: '127.0.0.1', POSTGRES_PORT: '55432' }
+  assert.deepEqual(programEnvironment({ ...settings, POSTGRES_USER: '', LD_LIBRARY_PATH: '/lib', OTHER: 'x' }), settings)
 })
