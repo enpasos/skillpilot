@@ -172,6 +172,11 @@ test('formulas are compared without their typesetting, systems line by line, and
   assert.ok(scoreStated('# Ergebnis: Prüfung zu Teil I: **20 von 20 Punkten, bestanden**', 20, 20))
   assert.ok(!scoreStated('# Ergebnis: Prüfung zu Teil I: **19 von 20 Punkten, bestanden**', 20, 20))
   assert.ok(!scoreStated('Teil i: 20 von 20 Punkten', 20, 20))
+  // A term of a calculation in the explanation is no mark on a wrong scale.
+  const carnot = mark => `Bestanden: **${mark} von 20 Punkten**, bei 17 nötigen.\n- **A1 (4/4):** Du hast η = 1 − 278/300 ≈ 7,3 % berechnet.`
+  assert.ok(scoreStated(carnot(20), 20, 20))
+  assert.ok(!scoreStated(carnot(19), 20, 20))
+  assert.ok(!scoreStated('Du hast 9/10 erreicht.', 20, 18))
   // The observed grading of a Markov task: column sums in the explanation have the denominator of the point scale.
   const markov = (note, head = '# Ergebnis: 12 von 12 Punkten') => `${head}\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| Markov-Test $P, Q$ | 0,5 / 0,5 | ${note} |\n| Fixvektor | 11,5 / 11,5 | geprüft |`
   assert.ok(scoreStated(markov('Die Spaltensummen sind $11/12$ und $13/12$.'), 12, 12))

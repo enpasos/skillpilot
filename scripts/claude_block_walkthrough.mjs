@@ -480,6 +480,9 @@ function reportedScores(text, maxPoints) {
         || (number(match[2]) !== maxPoints && /^\s*(?!(?:Punkt|point|erreicht|erzielt|bekommen|geschafft|bestanden|nicht|passed|failed|earned|scored)[a-z]*\b)\p{L}{3,}/iu.test(after)))) continue
       // An equation in the explanation can have the same denominator as the point scale.
       if (!explicit && /[=<>≠≤≥]\s*$/u.test(before)) continue
+      // "Du hast η = 1 − 278/300 berechnet" shows a term of a calculation on another scale, no mark.
+      if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) !== maxPoints
+        && /[=≈<>≤≥][^=≈<>≤≥;]*[-−+·×*:/]\s*$/u.test(before)) continue
       if (/(?:maximal(?:e|en)?(?:\s+erreichbare)?|höchstens|maximum)(?:\s+(?:Punktzahl|score))?\s*:?\s*$/iu.test(before)
         || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:möglich|erreichbar|available|possible)\b/iu.test(after)) continue
       // "Die Bestehensgrenze liegt bei 11" names the threshold. In "Du hast die
